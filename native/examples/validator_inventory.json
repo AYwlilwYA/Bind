@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "entry": "reserve",
+  "defs": {
+    "reserve": {
+      "params": {
+        "stock": "i64",
+        "requested": "i64"
+      },
+      "returns": {
+        "record": {
+          "accepted": "bool",
+          "available": "i64",
+          "held": "i64"
+        }
+      },
+      "body": [
+        {
+          "op": "bind",
+          "target": "cap",
+          "value": {
+            "op": "const",
+            "value": 6
+          }
+        },
+        {
+          "op": "bind",
+          "target": "allowed",
+          "value": {
+            "op": "prim",
+            "name": "and",
+            "args": [
+              {
+                "op": "prim",
+                "name": "and",
+                "args": [
+                  {
+                    "op": "prim",
+                    "name": "gt",
+                    "args": [
+                      {
+                        "op": "ref",
+                        "id": "requested"
+                      },
+                      {
+                        "op": "const",
+                        "value": 0
+                      }
+                    ]
+                  },
+                  {
+                    "op": "prim",
+                    "name": "le",
+                    "args": [
+                      {
+                        "op": "ref",
+                        "id": "requested"
+                      },
+                      {
+                        "op": "ref",
+                        "id": "stock"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "prim",
+                "name": "le",
+                "args": [
+                  {
+                    "op": "ref",
+                    "id": "requested"
+                  },
+                  {
+                    "op": "ref",
+                    "id": "cap"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "bind",
+          "target": "held",
+          "value": {
+            "op": "prim",
+            "name": "select",
+            "args": [
+              {
+                "op": "ref",
+                "id": "allowed"
+              },
+              {
+                "op": "ref",
+                "id": "requested"
+              },
+              {
+                "op": "const",
+                "value": 0
+              }
+            ]
+          }
+        },
+        {
+          "op": "end",
+          "value": {
+            "op": "record",
+            "fields": {
+              "accepted": {
+                "op": "ref",
+                "id": "allowed"
+              },
+              "available": {
+                "op": "prim",
+                "name": "sub",
+                "args": [
+                  {
+                    "op": "ref",
+                    "id": "stock"
+                  },
+                  {
+                    "op": "ref",
+                    "id": "held"
+                  }
+                ]
+              },
+              "held": {
+                "op": "ref",
+                "id": "held"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

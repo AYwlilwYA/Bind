@@ -1,0 +1,221 @@
+{
+  "generic_ref_then_text": {
+    "native_check": {
+      "exit": 0,
+      "receipt": {
+        "entry": "main",
+        "functions": 3,
+        "ok": true,
+        "status": "checked"
+      }
+    },
+    "native_run": {
+      "exit": 0,
+      "receipt": {
+        "mode": "lowered_vm",
+        "ok": true,
+        "peak_frames": 2,
+        "steps": 13,
+        "value": true
+      }
+    },
+    "python_check": {
+      "exit": 0,
+      "receipt": {
+        "graph_hash": "846455ad6ac046e810a659494a64f08e2d9f8308f71442f4b9222480db8f08ae",
+        "ok": true,
+        "status": "checked",
+        "version": 1
+      }
+    },
+    "python_run": {
+      "exit": 0,
+      "receipt": {
+        "cells": {},
+        "context": 1,
+        "execution": {
+          "active": 0,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "steps": 13,
+          "time": 0
+        },
+        "graph_hash": "846455ad6ac046e810a659494a64f08e2d9f8308f71442f4b9222480db8f08ae",
+        "handles_are_inspection_only": true,
+        "metrics": {
+          "calls": 4,
+          "commits": 0,
+          "peak_active": 2,
+          "peak_contexts": 2,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "spawns": 0,
+          "transaction_attempts": 0
+        },
+        "ok": true,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": null,
+          "exits": [
+            "value"
+          ],
+          "reason": "value",
+          "status": "returned",
+          "time": 0,
+          "value": true,
+          "version": 1
+        },
+        "status": "executed",
+        "version": 1
+      }
+    }
+  },
+  "matching_closure": {
+    "native_check": {
+      "exit": 0,
+      "receipt": {
+        "entry": "main",
+        "functions": 4,
+        "ok": true,
+        "status": "checked"
+      }
+    },
+    "native_run": {
+      "exit": 0,
+      "receipt": {
+        "mode": "lowered_vm",
+        "ok": true,
+        "peak_frames": 2,
+        "steps": 8,
+        "value": true
+      }
+    },
+    "python_check": {
+      "exit": 0,
+      "receipt": {
+        "graph_hash": "91d536908d7f8ae5249f2ad1ee5384522b6ab87c71fffaf4b904f12c95994f25",
+        "ok": true,
+        "status": "checked",
+        "version": 1
+      }
+    },
+    "python_run": {
+      "exit": 0,
+      "receipt": {
+        "cells": {},
+        "context": 1,
+        "execution": {
+          "active": 0,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "steps": 8,
+          "time": 0
+        },
+        "graph_hash": "91d536908d7f8ae5249f2ad1ee5384522b6ab87c71fffaf4b904f12c95994f25",
+        "handles_are_inspection_only": true,
+        "metrics": {
+          "calls": 3,
+          "commits": 0,
+          "peak_active": 2,
+          "peak_contexts": 2,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "spawns": 0,
+          "transaction_attempts": 0
+        },
+        "ok": true,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": null,
+          "exits": [
+            "value"
+          ],
+          "reason": "value",
+          "status": "returned",
+          "time": 0,
+          "value": true,
+          "version": 1
+        },
+        "status": "executed",
+        "version": 1
+      }
+    }
+  },
+  "mismatched_closure": {
+    "native_check": {
+      "exit": 0,
+      "receipt": {
+        "entry": "main",
+        "functions": 4,
+        "ok": true,
+        "status": "checked"
+      }
+    },
+    "native_run": {
+      "exit": 0,
+      "receipt": {
+        "mode": "lowered_vm",
+        "ok": true,
+        "peak_frames": 2,
+        "steps": 8,
+        "value": true
+      }
+    },
+    "python_check": {
+      "exit": 0,
+      "receipt": {
+        "graph_hash": "7c56280da21b593ee5c0aeae256ee09789d394794aa65f1495d982046571abac",
+        "ok": true,
+        "status": "checked",
+        "version": 1
+      }
+    },
+    "python_run": {
+      "exit": 0,
+      "receipt": {
+        "cells": {},
+        "context": 1,
+        "execution": {
+          "active": 0,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "steps": 8,
+          "time": 0
+        },
+        "graph_hash": "7c56280da21b593ee5c0aeae256ee09789d394794aa65f1495d982046571abac",
+        "handles_are_inspection_only": true,
+        "metrics": {
+          "calls": 3,
+          "commits": 0,
+          "peak_active": 2,
+          "peak_contexts": 2,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "spawns": 0,
+          "transaction_attempts": 0
+        },
+        "ok": true,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": null,
+          "exits": [
+            "value"
+          ],
+          "reason": "value",
+          "status": "returned",
+          "time": 0,
+          "value": true,
+          "version": 1
+        },
+        "status": "executed",
+        "version": 1
+      }
+    }
+  }
+}

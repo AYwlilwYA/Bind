@@ -1,0 +1,65 @@
+{
+  "Make": {"life":"once","exits":["value"]},
+  "Make.s": {"ref":"alloc"},
+  "Make.s.type": "int",
+  "Make.s.init": {"ref":"arg.initial"},
+  "Make.s.start": {"ref":"local.start"},
+
+  "Make.f": {"ref":"F"},
+  "Make.f.cell": {"ref":"local.s.addr"},
+  "Make.set": {"ref":"write"},
+  "Make.set.addr": {"ref":"local.s.addr"},
+  "Make.end.value": {
+    "ref":"local.s.done",
+    "value":{"f":{"ref":"local.f"},"set":{"ref":"local.set"}}
+  },
+
+  "F": {"life":"once","exits":["value"]},
+  "F.test": {"ref":"less"},
+  "F.test.a": {"ref":"arg.n"},
+  "F.test.b": 1,
+  "F.test.start": {"ref":"local.start"},
+
+  "F.base": {"ref":"read"},
+  "F.base.addr": {"ref":"arg.cell"},
+  "F.base.start": {"ref":"local.test.out","when":true},
+  "F.end.value#base": {"ref":"local.base.out"},
+
+  "F.prev": {"ref":"int_add"},
+  "F.prev.a": {"ref":"arg.n"},
+  "F.prev.b": -1,
+  "F.prev.start": {"ref":"local.test.out","when":false},
+
+  "F.child": {"ref":"F"},
+  "F.child.cell": {"ref":"arg.cell"},
+  "F.child.n": {"ref":"local.prev.out"},
+  "F.child.start": {"ref":"local.prev.out"},
+
+  "F.add": {"ref":"int_add"},
+  "F.add.a": {"ref":"arg.n"},
+  "F.add.b": {"ref":"local.child.done.value"},
+  "F.add.start": {"ref":"local.child.done.value"},
+  "F.end.value#sum": {"ref":"local.add.out"},
+
+  "Demo": {"life":"once","exits":["value"]},
+  "Demo.make": {"ref":"Make"},
+  "Demo.make.initial": 10,
+  "Demo.make.start": {"ref":"local.start"},
+
+  "Demo.before": {"ref":"local.make.done.value.f"},
+  "Demo.before.n": 3,
+  "Demo.before.start": {"ref":"local.make.done.value"},
+
+  "Demo.change": {"ref":"local.make.done.value.set"},
+  "Demo.change.value": 20,
+  "Demo.change.start": {"ref":"local.before.done.value"},
+
+  "Demo.after": {"ref":"local.make.done.value.f"},
+  "Demo.after.n": 3,
+  "Demo.after.start": {"ref":"local.change.done"},
+
+  "Demo.end.value": {
+    "ref":"local.after.done.value",
+    "value":{"before":{"ref":"local.before.done.value"},"after":{"ref":"local.after.done.value"}}
+  }
+}

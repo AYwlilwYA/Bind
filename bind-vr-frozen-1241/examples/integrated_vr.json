@@ -1,0 +1,4703 @@
+{
+  "defs": {
+    "Box.get": {
+      "body": [
+        {
+          "op": "end",
+          "value": {
+            "args": [
+              {
+                "id": "cell",
+                "op": "ref"
+              }
+            ],
+            "name": "read",
+            "op": "prim"
+          }
+        }
+      ],
+      "params": {
+        "cell": {
+          "cell": "T"
+        }
+      },
+      "returns": "T",
+      "type_params": [
+        "T"
+      ]
+    },
+    "Box.make": {
+      "body": [
+        {
+          "op": "end",
+          "value": {
+            "args": [
+              {
+                "id": "value",
+                "op": "ref"
+              }
+            ],
+            "name": "alloc",
+            "op": "prim"
+          }
+        }
+      ],
+      "params": {
+        "value": "T"
+      },
+      "returns": {
+        "cell": "T"
+      },
+      "type_params": [
+        "T"
+      ]
+    },
+    "Box.set": {
+      "body": [
+        {
+          "op": "bind",
+          "target": "written",
+          "value": {
+            "args": [
+              {
+                "id": "cell",
+                "op": "ref"
+              },
+              {
+                "id": "value",
+                "op": "ref"
+              }
+            ],
+            "name": "write",
+            "op": "prim"
+          }
+        },
+        {
+          "op": "end",
+          "value": {
+            "op": "const",
+            "value": null
+          }
+        }
+      ],
+      "params": {
+        "cell": {
+          "cell": "T"
+        },
+        "value": "T"
+      },
+      "returns": "unit",
+      "type_params": [
+        "T"
+      ]
+    },
+    "Compute": {
+      "body": [
+        {
+          "op": "end",
+          "value": {
+            "args": [
+              {
+                "port": "x",
+                "value": {
+                  "args": [
+                    {
+                      "port": "cell",
+                      "value": {
+                        "id": "cell",
+                        "op": "ref"
+                      }
+                    },
+                    {
+                      "port": "n",
+                      "value": {
+                        "id": "n",
+                        "op": "ref"
+                      }
+                    }
+                  ],
+                  "op": "call",
+                  "target": "F"
+                }
+              }
+            ],
+            "op": "call",
+            "target": "Delta"
+          }
+        }
+      ],
+      "params": {
+        "cell": {
+          "cell": "any"
+        },
+        "n": "i64"
+      },
+      "returns": "i64"
+    },
+    "Delta": {
+      "body": [
+        {
+          "op": "end",
+          "value": {
+            "args": [
+              {
+                "id": "x",
+                "op": "ref"
+              },
+              {
+                "op": "const",
+                "value": 1
+              }
+            ],
+            "name": "add",
+            "op": "prim"
+          }
+        }
+      ],
+      "params": {
+        "x": "i64"
+      },
+      "returns": "i64"
+    },
+    "Demo": {
+      "body": [
+        {
+          "op": "bind",
+          "target": "box",
+          "value": {
+            "args": [
+              {
+                "port": "initial",
+                "value": {
+                  "op": "const",
+                  "value": 10
+                }
+              }
+            ],
+            "op": "call",
+            "target": "Make"
+          }
+        },
+        {
+          "op": "bind",
+          "target": "f",
+          "value": {
+            "args": [
+              {
+                "id": "box",
+                "op": "ref"
+              },
+              {
+                "op": "const",
+                "value": "f"
+              }
+            ],
+            "name": "get",
+            "op": "prim"
+          }
+        },
+        {
+          "op": "bind",
+          "target": "set",
+          "value": {
+            "args": [
+              {
+                "id": "box",
+                "op": "ref"
+              },
+              {
+                "op": "const",
+                "value": "set"
+              }
+            ],
+            "name": "get",
+            "op": "prim"
+          }
+        },
+        {
+          "op": "bind",
+          "target": "before",
+          "value": {
+            "args": [
+              {
+                "port": "n",
+                "value": {
+                  "op": "const",
+                  "value": 3
+                }
+              }
+            ],
+            "op": "invoke",
+            "value": {
+              "id": "f",
+              "op": "ref"
+            }
+          }
+        },
+        {
+          "op": "bind",
+          "target": "changed",
+          "value": {
+            "args": [
+              {
+                "port": "value",
+                "value": {
+                  "op": "const",
+                  "value": 20
+                }
+              }
+            ],
+            "op": "invoke",
+            "value": {
+              "id": "set",
+              "op": "ref"
+            }
+          }
+        },
+        {
+          "op": "end",
+          "value": {
+            "fields": {
+              "after": {
+                "args": [
+                  {
+                    "port": "n",
+                    "value": {
+                      "op": "const",
+                      "value": 3
+                    }
+                  }
+                ],
+                "op": "invoke",
+                "value": {
+                  "id": "f",
+                  "op": "ref"
+                }
+              },
+              "before": {
+                "id": "before",
+                "op": "ref"
+              }
+            },
+            "op": "record"
+          }
+        }
+      ],
+      "params": {},
+      "returns": "any"
+    },
+    "F": {
+      "body": [
+        {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "port": "cell",
+                    "value": {
+                      "id": "cell",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": "Box.get"
+              }
+            }
+          ],
+          "cond": {
+            "args": [
+              {
+                "id": "n",
+                "op": "ref"
+              },
+              {
+                "op": "const",
+                "value": 1
+              }
+            ],
+            "name": "lt",
+            "op": "prim"
+          },
+          "else": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "id": "n",
+                    "op": "ref"
+                  },
+                  {
+                    "args": [
+                      {
+                        "port": "cell",
+                        "value": {
+                          "id": "cell",
+                          "op": "ref"
+                        }
+                      },
+                      {
+                        "port": "n",
+                        "value": {
+                          "args": [
+                            {
+                              "id": "n",
+                              "op": "ref"
+                            },
+                            {
+                              "op": "const",
+                              "value": 1
+                            }
+                          ],
+                          "name": "sub",
+                          "op": "prim"
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": "F"
+                  }
+                ],
+                "name": "add",
+                "op": "prim"
+              }
+            }
+          ],
+          "mode": "once",
+          "op": "activate"
+        }
+      ],
+      "params": {
+        "cell": {
+          "cell": "any"
+        },
+        "n": "i64"
+      },
+      "returns": "i64"
+    },
+    "Integrated.step": {
+      "body": [
+        {
+          "body": [
+            {
+              "op": "bind",
+              "target": "total",
+              "value": {
+                "args": [
+                  {
+                    "port": "xs",
+                    "value": {
+                      "args": [
+                        {
+                          "id": "state",
+                          "op": "ref"
+                        },
+                        {
+                          "op": "const",
+                          "value": "computed_values"
+                        }
+                      ],
+                      "name": "get",
+                      "op": "prim"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": "List.sum"
+              }
+            },
+            {
+              "op": "bind",
+              "target": "decision",
+              "value": {
+                "args": [
+                  {
+                    "port": "state",
+                    "value": {
+                      "id": "state",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "event",
+                    "value": {
+                      "id": "event",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": "Payment.step"
+              }
+            },
+            {
+              "op": "end",
+              "value": {
+                "fields": {
+                  "commands": {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "id": "decision",
+                            "op": "ref"
+                          },
+                          {
+                            "op": "const",
+                            "value": "commands"
+                          }
+                        ],
+                        "name": "get",
+                        "op": "prim"
+                      },
+                      {
+                        "fields": {
+                          "name": {
+                            "op": "const",
+                            "value": "compute.total"
+                          },
+                          "op": {
+                            "op": "const",
+                            "value": "emit"
+                          },
+                          "value": {
+                            "id": "total",
+                            "op": "ref"
+                          }
+                        },
+                        "op": "record"
+                      }
+                    ],
+                    "name": "append",
+                    "op": "prim"
+                  },
+                  "state": {
+                    "args": [
+                      {
+                        "id": "decision",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "state"
+                      }
+                    ],
+                    "name": "get",
+                    "op": "prim"
+                  }
+                },
+                "op": "record"
+              }
+            }
+          ],
+          "cond": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "id": "event",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": "kind"
+                  }
+                ],
+                "name": "get",
+                "op": "prim"
+              },
+              {
+                "op": "const",
+                "value": "start"
+              }
+            ],
+            "name": "eq",
+            "op": "prim"
+          },
+          "else": [],
+          "mode": "once",
+          "op": "activate"
+        },
+        {
+          "op": "end",
+          "value": {
+            "args": [
+              {
+                "port": "state",
+                "value": {
+                  "id": "state",
+                  "op": "ref"
+                }
+              },
+              {
+                "port": "event",
+                "value": {
+                  "id": "event",
+                  "op": "ref"
+                }
+              }
+            ],
+            "op": "call",
+            "target": "Payment.step"
+          }
+        }
+      ],
+      "params": {
+        "event": "any",
+        "state": "any"
+      },
+      "returns": "any"
+    },
+    "List.append": {
+      "body": [
+        {
+          "op": "end",
+          "value": {
+            "args": [
+              {
+                "id": "xs",
+                "op": "ref"
+              },
+              {
+                "id": "item",
+                "op": "ref"
+              }
+            ],
+            "name": "append",
+            "op": "prim"
+          }
+        }
+      ],
+      "params": {
+        "item": "any",
+        "xs": {
+          "list": "any"
+        }
+      },
+      "returns": {
+        "list": "any"
+      }
+    },
+    "List.map_plus": {
+      "body": [
+        {
+          "op": "bind",
+          "target": "out",
+          "value": {
+            "items": [],
+            "op": "list"
+          }
+        },
+        {
+          "op": "bind",
+          "target": "i",
+          "value": {
+            "op": "const",
+            "value": 0
+          }
+        },
+        {
+          "body": [
+            {
+              "op": "bind",
+              "target": "out",
+              "value": {
+                "args": [
+                  {
+                    "id": "out",
+                    "op": "ref"
+                  },
+                  {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "id": "xs",
+                            "op": "ref"
+                          },
+                          {
+                            "id": "i",
+                            "op": "ref"
+                          }
+                        ],
+                        "name": "get",
+                        "op": "prim"
+                      },
+                      {
+                        "id": "n",
+                        "op": "ref"
+                      }
+                    ],
+                    "name": "add",
+                    "op": "prim"
+                  }
+                ],
+                "name": "append",
+                "op": "prim"
+              }
+            },
+            {
+              "op": "bind",
+              "target": "i",
+              "value": {
+                "args": [
+                  {
+                    "id": "i",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": 1
+                  }
+                ],
+                "name": "add",
+                "op": "prim"
+              }
+            }
+          ],
+          "cond": {
+            "args": [
+              {
+                "id": "i",
+                "op": "ref"
+              },
+              {
+                "args": [
+                  {
+                    "id": "xs",
+                    "op": "ref"
+                  }
+                ],
+                "name": "len",
+                "op": "prim"
+              }
+            ],
+            "name": "lt",
+            "op": "prim"
+          },
+          "else": [],
+          "mode": "keep",
+          "op": "activate"
+        },
+        {
+          "op": "end",
+          "value": {
+            "id": "out",
+            "op": "ref"
+          }
+        }
+      ],
+      "params": {
+        "n": "i64",
+        "xs": {
+          "list": "i64"
+        }
+      },
+      "returns": {
+        "list": "i64"
+      }
+    },
+    "List.positive": {
+      "body": [
+        {
+          "op": "bind",
+          "target": "out",
+          "value": {
+            "items": [],
+            "op": "list"
+          }
+        },
+        {
+          "op": "bind",
+          "target": "i",
+          "value": {
+            "op": "const",
+            "value": 0
+          }
+        },
+        {
+          "body": [
+            {
+              "op": "bind",
+              "target": "item",
+              "value": {
+                "args": [
+                  {
+                    "id": "xs",
+                    "op": "ref"
+                  },
+                  {
+                    "id": "i",
+                    "op": "ref"
+                  }
+                ],
+                "name": "get",
+                "op": "prim"
+              }
+            },
+            {
+              "body": [
+                {
+                  "op": "bind",
+                  "target": "out",
+                  "value": {
+                    "args": [
+                      {
+                        "id": "out",
+                        "op": "ref"
+                      },
+                      {
+                        "id": "item",
+                        "op": "ref"
+                      }
+                    ],
+                    "name": "append",
+                    "op": "prim"
+                  }
+                }
+              ],
+              "cond": {
+                "args": [
+                  {
+                    "id": "item",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": 0
+                  }
+                ],
+                "name": "gt",
+                "op": "prim"
+              },
+              "else": [],
+              "mode": "once",
+              "op": "activate"
+            },
+            {
+              "op": "bind",
+              "target": "i",
+              "value": {
+                "args": [
+                  {
+                    "id": "i",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": 1
+                  }
+                ],
+                "name": "add",
+                "op": "prim"
+              }
+            }
+          ],
+          "cond": {
+            "args": [
+              {
+                "id": "i",
+                "op": "ref"
+              },
+              {
+                "args": [
+                  {
+                    "id": "xs",
+                    "op": "ref"
+                  }
+                ],
+                "name": "len",
+                "op": "prim"
+              }
+            ],
+            "name": "lt",
+            "op": "prim"
+          },
+          "else": [],
+          "mode": "keep",
+          "op": "activate"
+        },
+        {
+          "op": "end",
+          "value": {
+            "id": "out",
+            "op": "ref"
+          }
+        }
+      ],
+      "params": {
+        "xs": {
+          "list": "i64"
+        }
+      },
+      "returns": {
+        "list": "i64"
+      }
+    },
+    "List.remove": {
+      "body": [
+        {
+          "op": "end",
+          "value": {
+            "args": [
+              {
+                "id": "xs",
+                "op": "ref"
+              },
+              {
+                "id": "index",
+                "op": "ref"
+              }
+            ],
+            "name": "remove",
+            "op": "prim"
+          }
+        }
+      ],
+      "params": {
+        "index": "i64",
+        "xs": {
+          "list": "any"
+        }
+      },
+      "returns": {
+        "list": "any"
+      }
+    },
+    "List.sum": {
+      "body": [
+        {
+          "op": "bind",
+          "target": "total",
+          "value": {
+            "op": "const",
+            "value": 0
+          }
+        },
+        {
+          "op": "bind",
+          "target": "i",
+          "value": {
+            "op": "const",
+            "value": 0
+          }
+        },
+        {
+          "body": [
+            {
+              "op": "bind",
+              "target": "total",
+              "value": {
+                "args": [
+                  {
+                    "id": "total",
+                    "op": "ref"
+                  },
+                  {
+                    "args": [
+                      {
+                        "id": "xs",
+                        "op": "ref"
+                      },
+                      {
+                        "id": "i",
+                        "op": "ref"
+                      }
+                    ],
+                    "name": "get",
+                    "op": "prim"
+                  }
+                ],
+                "name": "add",
+                "op": "prim"
+              }
+            },
+            {
+              "op": "bind",
+              "target": "i",
+              "value": {
+                "args": [
+                  {
+                    "id": "i",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": 1
+                  }
+                ],
+                "name": "add",
+                "op": "prim"
+              }
+            }
+          ],
+          "cond": {
+            "args": [
+              {
+                "id": "i",
+                "op": "ref"
+              },
+              {
+                "args": [
+                  {
+                    "id": "xs",
+                    "op": "ref"
+                  }
+                ],
+                "name": "len",
+                "op": "prim"
+              }
+            ],
+            "name": "lt",
+            "op": "prim"
+          },
+          "else": [],
+          "mode": "keep",
+          "op": "activate"
+        },
+        {
+          "op": "end",
+          "value": {
+            "id": "total",
+            "op": "ref"
+          }
+        }
+      ],
+      "params": {
+        "xs": {
+          "list": "i64"
+        }
+      },
+      "returns": "i64"
+    },
+    "Make": {
+      "body": [
+        {
+          "op": "bind",
+          "target": "s",
+          "value": {
+            "args": [
+              {
+                "port": "value",
+                "value": {
+                  "id": "initial",
+                  "op": "ref"
+                }
+              }
+            ],
+            "op": "call",
+            "target": "Box.make"
+          }
+        },
+        {
+          "op": "end",
+          "value": {
+            "fields": {
+              "f": {
+                "captures": [
+                  {
+                    "port": "cell",
+                    "value": {
+                      "id": "s",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "closure",
+                "target": "F"
+              },
+              "set": {
+                "captures": [
+                  {
+                    "port": "cell",
+                    "value": {
+                      "id": "s",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "closure",
+                "target": "Set"
+              }
+            },
+            "op": "record"
+          }
+        }
+      ],
+      "params": {
+        "initial": "any"
+      },
+      "returns": "any"
+    },
+    "MakeWork": {
+      "body": [
+        {
+          "op": "bind",
+          "target": "shared",
+          "value": {
+            "args": [
+              {
+                "port": "value",
+                "value": {
+                  "id": "initial",
+                  "op": "ref"
+                }
+              }
+            ],
+            "op": "call",
+            "target": "Box.make"
+          }
+        },
+        {
+          "op": "end",
+          "value": {
+            "captures": [
+              {
+                "port": "cell",
+                "value": {
+                  "id": "shared",
+                  "op": "ref"
+                }
+              }
+            ],
+            "op": "closure",
+            "target": "Compute"
+          }
+        }
+      ],
+      "params": {
+        "initial": "i64"
+      },
+      "returns": "any"
+    },
+    "Payment.advance": {
+      "body": [
+        {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "port": "state",
+                    "value": {
+                      "id": "state",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "reason",
+                    "value": {
+                      "op": "const",
+                      "value": "unknown"
+                    }
+                  },
+                  {
+                    "port": "value",
+                    "value": {
+                      "fields": {
+                        "reason": {
+                          "op": "const",
+                          "value": "confirmed_by_reconciliation"
+                        }
+                      },
+                      "op": "record"
+                    }
+                  },
+                  {
+                    "port": "prefix",
+                    "value": {
+                      "id": "prefix",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "known",
+                    "value": {
+                      "op": "const",
+                      "value": "confirmed"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": "Payment.finish"
+              }
+            }
+          ],
+          "cond": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "id": "state",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": "known"
+                  }
+                ],
+                "name": "get",
+                "op": "prim"
+              },
+              {
+                "op": "const",
+                "value": "confirmed"
+              }
+            ],
+            "name": "eq",
+            "op": "prim"
+          },
+          "else": [],
+          "mode": "once",
+          "op": "activate"
+        },
+        {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "port": "state",
+                    "value": {
+                      "id": "state",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "round",
+                    "value": {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "id": "state",
+                              "op": "ref"
+                            },
+                            {
+                              "op": "const",
+                              "value": "round"
+                            }
+                          ],
+                          "name": "get",
+                          "op": "prim"
+                        },
+                        {
+                          "op": "const",
+                          "value": 1
+                        }
+                      ],
+                      "name": "add",
+                      "op": "prim"
+                    }
+                  },
+                  {
+                    "port": "prefix",
+                    "value": {
+                      "id": "prefix",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": "Payment.attempt"
+              }
+            }
+          ],
+          "cond": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "id": "state",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": "round"
+                  }
+                ],
+                "name": "get",
+                "op": "prim"
+              },
+              {
+                "args": [
+                  {
+                    "id": "state",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": "limit"
+                  }
+                ],
+                "name": "get",
+                "op": "prim"
+              }
+            ],
+            "name": "lt",
+            "op": "prim"
+          },
+          "else": [],
+          "mode": "once",
+          "op": "activate"
+        },
+        {
+          "op": "end",
+          "value": {
+            "args": [
+              {
+                "port": "state",
+                "value": {
+                  "id": "state",
+                  "op": "ref"
+                }
+              },
+              {
+                "port": "reason",
+                "value": {
+                  "op": "const",
+                  "value": "unknown"
+                }
+              },
+              {
+                "port": "value",
+                "value": {
+                  "fields": {
+                    "reason": {
+                      "op": "const",
+                      "value": "attempt_limit"
+                    }
+                  },
+                  "op": "record"
+                }
+              },
+              {
+                "port": "prefix",
+                "value": {
+                  "id": "prefix",
+                  "op": "ref"
+                }
+              },
+              {
+                "port": "known",
+                "value": {
+                  "op": "const",
+                  "value": "unknown"
+                }
+              }
+            ],
+            "op": "call",
+            "target": "Payment.finish"
+          }
+        }
+      ],
+      "params": {
+        "prefix": {
+          "list": "any"
+        },
+        "state": "any"
+      },
+      "returns": "any"
+    },
+    "Payment.attempt": {
+      "body": [
+        {
+          "op": "bind",
+          "target": "next_state",
+          "value": {
+            "fields": {
+              "key": {
+                "args": [
+                  {
+                    "id": "state",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": "key"
+                  }
+                ],
+                "name": "get",
+                "op": "prim"
+              },
+              "known": {
+                "args": [
+                  {
+                    "id": "state",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": "known"
+                  }
+                ],
+                "name": "get",
+                "op": "prim"
+              },
+              "limit": {
+                "args": [
+                  {
+                    "id": "state",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": "limit"
+                  }
+                ],
+                "name": "get",
+                "op": "prim"
+              },
+              "params": {
+                "args": [
+                  {
+                    "id": "state",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": "params"
+                  }
+                ],
+                "name": "get",
+                "op": "prim"
+              },
+              "policy": {
+                "args": [
+                  {
+                    "id": "state",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": "policy"
+                  }
+                ],
+                "name": "get",
+                "op": "prim"
+              },
+              "replaySafe": {
+                "args": [
+                  {
+                    "id": "state",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": "replaySafe"
+                  }
+                ],
+                "name": "get",
+                "op": "prim"
+              },
+              "round": {
+                "id": "round",
+                "op": "ref"
+              },
+              "timer_error": {
+                "args": [
+                  {
+                    "id": "state",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": "timer_error"
+                  }
+                ],
+                "name": "get",
+                "op": "prim"
+              }
+            },
+            "op": "record"
+          }
+        },
+        {
+          "op": "end",
+          "value": {
+            "fields": {
+              "commands": {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "id": "prefix",
+                            "op": "ref"
+                          },
+                          {
+                            "fields": {
+                              "context": {
+                                "id": "round",
+                                "op": "ref"
+                              },
+                              "op": {
+                                "op": "const",
+                                "value": "open"
+                              },
+                              "parent": {
+                                "op": "const",
+                                "value": "root"
+                              },
+                              "timeout": {
+                                "op": "const",
+                                "value": 3000
+                              }
+                            },
+                            "op": "record"
+                          }
+                        ],
+                        "name": "append",
+                        "op": "prim"
+                      },
+                      {
+                        "fields": {
+                          "allow_closed": {
+                            "op": "const",
+                            "value": [
+                              "paid"
+                            ]
+                          },
+                          "allow_expired": {
+                            "op": "const",
+                            "value": [
+                              "paid"
+                            ]
+                          },
+                          "context": {
+                            "id": "round",
+                            "op": "ref"
+                          },
+                          "endpoint": {
+                            "op": "const",
+                            "value": "simulated_charge"
+                          },
+                          "lease": {
+                            "op": "const",
+                            "value": {
+                              "retain_on_expired": true,
+                              "watch_action": "terminate_if_isolated",
+                              "watchdog_ms": 5000
+                            }
+                          },
+                          "metadata": {
+                            "fields": {
+                              "round": {
+                                "id": "round",
+                                "op": "ref"
+                              }
+                            },
+                            "op": "record"
+                          },
+                          "op": {
+                            "op": "const",
+                            "value": "dispatch"
+                          },
+                          "operation_key": {
+                            "args": [
+                              {
+                                "id": "state",
+                                "op": "ref"
+                              },
+                              {
+                                "op": "const",
+                                "value": "key"
+                              }
+                            ],
+                            "name": "get",
+                            "op": "prim"
+                          },
+                          "payload": {
+                            "args": [
+                              {
+                                "id": "state",
+                                "op": "ref"
+                              },
+                              {
+                                "op": "const",
+                                "value": "params"
+                              }
+                            ],
+                            "name": "get",
+                            "op": "prim"
+                          },
+                          "priorities": {
+                            "op": "const",
+                            "value": {
+                              "declined": 20,
+                              "failed": 20,
+                              "invalid_receipt": 20,
+                              "network": 20,
+                              "paid": 2,
+                              "pending409": 20
+                            }
+                          },
+                          "receipt_kind": {
+                            "op": "const",
+                            "value": "receipt"
+                          }
+                        },
+                        "op": "record"
+                      }
+                    ],
+                    "name": "append",
+                    "op": "prim"
+                  },
+                  {
+                    "fields": {
+                      "after": {
+                        "args": [
+                          {
+                            "args": [
+                              {
+                                "id": "state",
+                                "op": "ref"
+                              },
+                              {
+                                "op": "const",
+                                "value": "timer_error"
+                              }
+                            ],
+                            "name": "get",
+                            "op": "prim"
+                          },
+                          {
+                            "op": "const",
+                            "value": 0
+                          },
+                          {
+                            "op": "const",
+                            "value": 3000
+                          }
+                        ],
+                        "name": "select",
+                        "op": "prim"
+                      },
+                      "context": {
+                        "id": "round",
+                        "op": "ref"
+                      },
+                      "kind": {
+                        "args": [
+                          {
+                            "args": [
+                              {
+                                "id": "state",
+                                "op": "ref"
+                              },
+                              {
+                                "op": "const",
+                                "value": "timer_error"
+                              }
+                            ],
+                            "name": "get",
+                            "op": "prim"
+                          },
+                          {
+                            "op": "const",
+                            "value": "timer_failed"
+                          },
+                          {
+                            "op": "const",
+                            "value": "timeout"
+                          }
+                        ],
+                        "name": "select",
+                        "op": "prim"
+                      },
+                      "op": {
+                        "op": "const",
+                        "value": "schedule"
+                      },
+                      "payload": {
+                        "fields": {
+                          "round": {
+                            "id": "round",
+                            "op": "ref"
+                          }
+                        },
+                        "op": "record"
+                      },
+                      "priority": {
+                        "op": "const",
+                        "value": 10
+                      }
+                    },
+                    "op": "record"
+                  }
+                ],
+                "name": "append",
+                "op": "prim"
+              },
+              "state": {
+                "id": "next_state",
+                "op": "ref"
+              }
+            },
+            "op": "record"
+          }
+        }
+      ],
+      "params": {
+        "prefix": {
+          "list": "any"
+        },
+        "round": "i64",
+        "state": "any"
+      },
+      "returns": "any"
+    },
+    "Payment.finish": {
+      "body": [
+        {
+          "op": "bind",
+          "target": "commands",
+          "value": {
+            "args": [
+              {
+                "id": "prefix",
+                "op": "ref"
+              },
+              {
+                "fields": {
+                  "name": {
+                    "args": [
+                      {
+                        "op": "const",
+                        "value": "view."
+                      },
+                      {
+                        "id": "reason",
+                        "op": "ref"
+                      }
+                    ],
+                    "name": "concat",
+                    "op": "prim"
+                  },
+                  "op": {
+                    "op": "const",
+                    "value": "emit"
+                  },
+                  "value": {
+                    "id": "value",
+                    "op": "ref"
+                  }
+                },
+                "op": "record"
+              }
+            ],
+            "name": "append",
+            "op": "prim"
+          }
+        },
+        {
+          "body": [
+            {
+              "op": "bind",
+              "target": "commands",
+              "value": {
+                "args": [
+                  {
+                    "id": "commands",
+                    "op": "ref"
+                  },
+                  {
+                    "fields": {
+                      "name": {
+                        "args": [
+                          {
+                            "op": "const",
+                            "value": "reconcile."
+                          },
+                          {
+                            "id": "reason",
+                            "op": "ref"
+                          }
+                        ],
+                        "name": "concat",
+                        "op": "prim"
+                      },
+                      "op": {
+                        "op": "const",
+                        "value": "emit"
+                      },
+                      "value": {
+                        "args": [
+                          {
+                            "id": "state",
+                            "op": "ref"
+                          },
+                          {
+                            "op": "const",
+                            "value": "key"
+                          }
+                        ],
+                        "name": "get",
+                        "op": "prim"
+                      }
+                    },
+                    "op": "record"
+                  }
+                ],
+                "name": "append",
+                "op": "prim"
+              }
+            }
+          ],
+          "cond": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "id": "reason",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": "unknown"
+                  }
+                ],
+                "name": "eq",
+                "op": "prim"
+              },
+              {
+                "args": [
+                  {
+                    "id": "reason",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": "cancelled"
+                  }
+                ],
+                "name": "eq",
+                "op": "prim"
+              }
+            ],
+            "name": "or",
+            "op": "prim"
+          },
+          "else": [],
+          "mode": "once",
+          "op": "activate"
+        },
+        {
+          "op": "bind",
+          "target": "commands",
+          "value": {
+            "args": [
+              {
+                "id": "commands",
+                "op": "ref"
+              },
+              {
+                "fields": {
+                  "context": {
+                    "op": "const",
+                    "value": "root"
+                  },
+                  "op": {
+                    "op": "const",
+                    "value": "close"
+                  }
+                },
+                "op": "record"
+              }
+            ],
+            "name": "append",
+            "op": "prim"
+          }
+        },
+        {
+          "op": "end",
+          "value": {
+            "fields": {
+              "commands": {
+                "id": "commands",
+                "op": "ref"
+              },
+              "reconcile": {
+                "fields": {
+                  "front": {
+                    "id": "reason",
+                    "op": "ref"
+                  },
+                  "key": {
+                    "args": [
+                      {
+                        "id": "state",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "key"
+                      }
+                    ],
+                    "name": "get",
+                    "op": "prim"
+                  },
+                  "known": {
+                    "id": "known",
+                    "op": "ref"
+                  },
+                  "params": {
+                    "args": [
+                      {
+                        "id": "state",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "params"
+                      }
+                    ],
+                    "name": "get",
+                    "op": "prim"
+                  },
+                  "policy": {
+                    "args": [
+                      {
+                        "id": "state",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "policy"
+                      }
+                    ],
+                    "name": "get",
+                    "op": "prim"
+                  }
+                },
+                "op": "record"
+              },
+              "state": {
+                "id": "state",
+                "op": "ref"
+              }
+            },
+            "op": "record"
+          }
+        }
+      ],
+      "params": {
+        "known": "text",
+        "prefix": {
+          "list": "any"
+        },
+        "reason": "text",
+        "state": "any",
+        "value": "any"
+      },
+      "returns": "any"
+    },
+    "Payment.initial": {
+      "body": [
+        {
+          "op": "end",
+          "value": {
+            "fields": {
+              "key": {
+                "args": [
+                  {
+                    "id": "request",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": "key"
+                  }
+                ],
+                "name": "get",
+                "op": "prim"
+              },
+              "known": {
+                "op": "const",
+                "value": "unknown"
+              },
+              "limit": {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "id": "request",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "replaySafe"
+                      }
+                    ],
+                    "name": "get",
+                    "op": "prim"
+                  },
+                  {
+                    "op": "const",
+                    "value": 3
+                  },
+                  {
+                    "op": "const",
+                    "value": 1
+                  }
+                ],
+                "name": "select",
+                "op": "prim"
+              },
+              "params": {
+                "args": [
+                  {
+                    "id": "request",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": "params"
+                  }
+                ],
+                "name": "get",
+                "op": "prim"
+              },
+              "policy": {
+                "op": "const",
+                "value": "v1"
+              },
+              "replaySafe": {
+                "args": [
+                  {
+                    "id": "request",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": "replaySafe"
+                  }
+                ],
+                "name": "get",
+                "op": "prim"
+              },
+              "round": {
+                "op": "const",
+                "value": 0
+              },
+              "timer_error": {
+                "args": [
+                  {
+                    "id": "request",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": "timer_error"
+                  }
+                ],
+                "name": "get",
+                "op": "prim"
+              }
+            },
+            "op": "record"
+          }
+        }
+      ],
+      "params": {
+        "request": "any"
+      },
+      "returns": "any"
+    },
+    "Payment.late_reconcile": {
+      "body": [
+        {
+          "op": "bind",
+          "target": "commands",
+          "value": {
+            "items": [
+              {
+                "fields": {
+                  "op": {
+                    "op": "const",
+                    "value": "resolve"
+                  },
+                  "operation_key": {
+                    "args": [
+                      {
+                        "id": "state",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "key"
+                      }
+                    ],
+                    "name": "get",
+                    "op": "prim"
+                  },
+                  "status": {
+                    "op": "const",
+                    "value": "confirmed"
+                  }
+                },
+                "op": "record"
+              },
+              {
+                "fields": {
+                  "name": {
+                    "op": "const",
+                    "value": "reconcile.late"
+                  },
+                  "op": {
+                    "op": "const",
+                    "value": "emit"
+                  },
+                  "value": {
+                    "args": [
+                      {
+                        "id": "receipt",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "result"
+                      }
+                    ],
+                    "name": "get",
+                    "op": "prim"
+                  }
+                },
+                "op": "record"
+              }
+            ],
+            "op": "list"
+          }
+        },
+        {
+          "body": [
+            {
+              "op": "bind",
+              "target": "reconciled",
+              "value": {
+                "fields": {
+                  "front": {
+                    "args": [
+                      {
+                        "id": "state",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "front"
+                      }
+                    ],
+                    "name": "get",
+                    "op": "prim"
+                  },
+                  "key": {
+                    "args": [
+                      {
+                        "id": "state",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "key"
+                      }
+                    ],
+                    "name": "get",
+                    "op": "prim"
+                  },
+                  "known": {
+                    "op": "const",
+                    "value": "confirmed"
+                  },
+                  "params": {
+                    "args": [
+                      {
+                        "id": "state",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "params"
+                      }
+                    ],
+                    "name": "get",
+                    "op": "prim"
+                  },
+                  "policy": {
+                    "args": [
+                      {
+                        "id": "state",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "policy"
+                      }
+                    ],
+                    "name": "get",
+                    "op": "prim"
+                  }
+                },
+                "op": "record"
+              }
+            },
+            {
+              "op": "end",
+              "value": {
+                "fields": {
+                  "commands": {
+                    "id": "commands",
+                    "op": "ref"
+                  },
+                  "reconcile": {
+                    "id": "reconciled",
+                    "op": "ref"
+                  },
+                  "state": {
+                    "id": "reconciled",
+                    "op": "ref"
+                  }
+                },
+                "op": "record"
+              }
+            }
+          ],
+          "cond": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "id": "event",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": "root_phase"
+                  }
+                ],
+                "name": "get",
+                "op": "prim"
+              },
+              {
+                "op": "const",
+                "value": "Closed"
+              }
+            ],
+            "name": "eq",
+            "op": "prim"
+          },
+          "else": [],
+          "mode": "once",
+          "op": "activate"
+        },
+        {
+          "op": "end",
+          "value": {
+            "fields": {
+              "commands": {
+                "id": "commands",
+                "op": "ref"
+              },
+              "state": {
+                "fields": {
+                  "key": {
+                    "args": [
+                      {
+                        "id": "state",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "key"
+                      }
+                    ],
+                    "name": "get",
+                    "op": "prim"
+                  },
+                  "known": {
+                    "op": "const",
+                    "value": "confirmed"
+                  },
+                  "limit": {
+                    "args": [
+                      {
+                        "id": "state",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "limit"
+                      }
+                    ],
+                    "name": "get",
+                    "op": "prim"
+                  },
+                  "params": {
+                    "args": [
+                      {
+                        "id": "state",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "params"
+                      }
+                    ],
+                    "name": "get",
+                    "op": "prim"
+                  },
+                  "policy": {
+                    "args": [
+                      {
+                        "id": "state",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "policy"
+                      }
+                    ],
+                    "name": "get",
+                    "op": "prim"
+                  },
+                  "replaySafe": {
+                    "args": [
+                      {
+                        "id": "state",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "replaySafe"
+                      }
+                    ],
+                    "name": "get",
+                    "op": "prim"
+                  },
+                  "round": {
+                    "args": [
+                      {
+                        "id": "state",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "round"
+                      }
+                    ],
+                    "name": "get",
+                    "op": "prim"
+                  },
+                  "timer_error": {
+                    "args": [
+                      {
+                        "id": "state",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "timer_error"
+                      }
+                    ],
+                    "name": "get",
+                    "op": "prim"
+                  }
+                },
+                "op": "record"
+              }
+            },
+            "op": "record"
+          }
+        }
+      ],
+      "params": {
+        "event": "any",
+        "receipt": "any",
+        "state": "any"
+      },
+      "returns": "any"
+    },
+    "Payment.receipt": {
+      "body": [
+        {
+          "op": "bind",
+          "target": "receipt",
+          "value": {
+            "args": [
+              {
+                "id": "event",
+                "op": "ref"
+              },
+              {
+                "op": "const",
+                "value": "receipt"
+              }
+            ],
+            "name": "get",
+            "op": "prim"
+          }
+        },
+        {
+          "op": "bind",
+          "target": "outcome",
+          "value": {
+            "args": [
+              {
+                "id": "receipt",
+                "op": "ref"
+              },
+              {
+                "op": "const",
+                "value": "outcome"
+              }
+            ],
+            "name": "get",
+            "op": "prim"
+          }
+        },
+        {
+          "body": [
+            {
+              "body": [
+                {
+                  "op": "end",
+                  "value": {
+                    "args": [
+                      {
+                        "port": "state",
+                        "value": {
+                          "id": "state",
+                          "op": "ref"
+                        }
+                      },
+                      {
+                        "port": "event",
+                        "value": {
+                          "id": "event",
+                          "op": "ref"
+                        }
+                      },
+                      {
+                        "port": "receipt",
+                        "value": {
+                          "id": "receipt",
+                          "op": "ref"
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": "Payment.late_reconcile"
+                  }
+                }
+              ],
+              "cond": {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "id": "event",
+                            "op": "ref"
+                          },
+                          {
+                            "op": "const",
+                            "value": "phase"
+                          }
+                        ],
+                        "name": "get",
+                        "op": "prim"
+                      },
+                      {
+                        "op": "const",
+                        "value": "Closed"
+                      }
+                    ],
+                    "name": "eq",
+                    "op": "prim"
+                  },
+                  {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "id": "event",
+                            "op": "ref"
+                          },
+                          {
+                            "op": "const",
+                            "value": "root_phase"
+                          }
+                        ],
+                        "name": "get",
+                        "op": "prim"
+                      },
+                      {
+                        "op": "const",
+                        "value": "Closed"
+                      }
+                    ],
+                    "name": "eq",
+                    "op": "prim"
+                  }
+                ],
+                "name": "or",
+                "op": "prim"
+              },
+              "else": [],
+              "mode": "once",
+              "op": "activate"
+            },
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "port": "state",
+                    "value": {
+                      "id": "state",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "reason",
+                    "value": {
+                      "op": "const",
+                      "value": "paid"
+                    }
+                  },
+                  {
+                    "port": "value",
+                    "value": {
+                      "args": [
+                        {
+                          "id": "receipt",
+                          "op": "ref"
+                        },
+                        {
+                          "op": "const",
+                          "value": "result"
+                        }
+                      ],
+                      "name": "get",
+                      "op": "prim"
+                    }
+                  },
+                  {
+                    "port": "prefix",
+                    "value": {
+                      "items": [
+                        {
+                          "fields": {
+                            "op": {
+                              "op": "const",
+                              "value": "resolve"
+                            },
+                            "operation_key": {
+                              "args": [
+                                {
+                                  "id": "state",
+                                  "op": "ref"
+                                },
+                                {
+                                  "op": "const",
+                                  "value": "key"
+                                }
+                              ],
+                              "name": "get",
+                              "op": "prim"
+                            },
+                            "status": {
+                              "op": "const",
+                              "value": "confirmed"
+                            }
+                          },
+                          "op": "record"
+                        }
+                      ],
+                      "op": "list"
+                    }
+                  },
+                  {
+                    "port": "known",
+                    "value": {
+                      "op": "const",
+                      "value": "confirmed"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": "Payment.finish"
+              }
+            }
+          ],
+          "cond": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "id": "outcome",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "paid"
+                      }
+                    ],
+                    "name": "eq",
+                    "op": "prim"
+                  },
+                  {
+                    "args": [
+                      {
+                        "id": "receipt",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "authorized"
+                      }
+                    ],
+                    "name": "get",
+                    "op": "prim"
+                  }
+                ],
+                "name": "and",
+                "op": "prim"
+              },
+              {
+                "args": [
+                  {
+                    "id": "receipt",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": "terminal"
+                  }
+                ],
+                "name": "get",
+                "op": "prim"
+              }
+            ],
+            "name": "and",
+            "op": "prim"
+          },
+          "else": [],
+          "mode": "once",
+          "op": "activate"
+        },
+        {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "fields": {
+                  "commands": {
+                    "items": [],
+                    "op": "list"
+                  },
+                  "state": {
+                    "id": "state",
+                    "op": "ref"
+                  }
+                },
+                "op": "record"
+              }
+            }
+          ],
+          "cond": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "id": "event",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "phase"
+                      }
+                    ],
+                    "name": "get",
+                    "op": "prim"
+                  },
+                  {
+                    "op": "const",
+                    "value": "Expired"
+                  }
+                ],
+                "name": "eq",
+                "op": "prim"
+              },
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "id": "event",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "phase"
+                      }
+                    ],
+                    "name": "get",
+                    "op": "prim"
+                  },
+                  {
+                    "op": "const",
+                    "value": "Closed"
+                  }
+                ],
+                "name": "eq",
+                "op": "prim"
+              }
+            ],
+            "name": "or",
+            "op": "prim"
+          },
+          "else": [],
+          "mode": "once",
+          "op": "activate"
+        },
+        {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "fields": {
+                  "commands": {
+                    "items": [],
+                    "op": "list"
+                  },
+                  "state": {
+                    "id": "state",
+                    "op": "ref"
+                  }
+                },
+                "op": "record"
+              }
+            }
+          ],
+          "cond": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "id": "event",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": "context"
+                  }
+                ],
+                "name": "get",
+                "op": "prim"
+              },
+              {
+                "args": [
+                  {
+                    "id": "state",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": "round"
+                  }
+                ],
+                "name": "get",
+                "op": "prim"
+              }
+            ],
+            "name": "ne",
+            "op": "prim"
+          },
+          "else": [],
+          "mode": "once",
+          "op": "activate"
+        },
+        {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "port": "state",
+                    "value": {
+                      "id": "state",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "reason",
+                    "value": {
+                      "op": "const",
+                      "value": "declined"
+                    }
+                  },
+                  {
+                    "port": "value",
+                    "value": {
+                      "args": [
+                        {
+                          "id": "receipt",
+                          "op": "ref"
+                        },
+                        {
+                          "op": "const",
+                          "value": "result"
+                        }
+                      ],
+                      "name": "get",
+                      "op": "prim"
+                    }
+                  },
+                  {
+                    "port": "prefix",
+                    "value": {
+                      "items": [
+                        {
+                          "fields": {
+                            "op": {
+                              "op": "const",
+                              "value": "resolve"
+                            },
+                            "operation_key": {
+                              "args": [
+                                {
+                                  "id": "state",
+                                  "op": "ref"
+                                },
+                                {
+                                  "op": "const",
+                                  "value": "key"
+                                }
+                              ],
+                              "name": "get",
+                              "op": "prim"
+                            },
+                            "status": {
+                              "op": "const",
+                              "value": "failed"
+                            }
+                          },
+                          "op": "record"
+                        }
+                      ],
+                      "op": "list"
+                    }
+                  },
+                  {
+                    "port": "known",
+                    "value": {
+                      "op": "const",
+                      "value": "failed"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": "Payment.finish"
+              }
+            }
+          ],
+          "cond": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "id": "outcome",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "declined"
+                      }
+                    ],
+                    "name": "eq",
+                    "op": "prim"
+                  },
+                  {
+                    "args": [
+                      {
+                        "id": "receipt",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "authorized"
+                      }
+                    ],
+                    "name": "get",
+                    "op": "prim"
+                  }
+                ],
+                "name": "and",
+                "op": "prim"
+              },
+              {
+                "args": [
+                  {
+                    "id": "receipt",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": "terminal"
+                  }
+                ],
+                "name": "get",
+                "op": "prim"
+              }
+            ],
+            "name": "and",
+            "op": "prim"
+          },
+          "else": [],
+          "mode": "once",
+          "op": "activate"
+        },
+        {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "fields": {
+                  "commands": {
+                    "items": [
+                      {
+                        "fields": {
+                          "context": {
+                            "args": [
+                              {
+                                "id": "event",
+                                "op": "ref"
+                              },
+                              {
+                                "op": "const",
+                                "value": "context"
+                              }
+                            ],
+                            "name": "get",
+                            "op": "prim"
+                          },
+                          "op": {
+                            "op": "const",
+                            "value": "close"
+                          }
+                        },
+                        "op": "record"
+                      },
+                      {
+                        "fields": {
+                          "after": {
+                            "op": "const",
+                            "value": 250
+                          },
+                          "context": {
+                            "op": "const",
+                            "value": "root"
+                          },
+                          "kind": {
+                            "op": "const",
+                            "value": "backoff"
+                          },
+                          "op": {
+                            "op": "const",
+                            "value": "schedule"
+                          },
+                          "payload": {
+                            "fields": {
+                              "round": {
+                                "args": [
+                                  {
+                                    "id": "state",
+                                    "op": "ref"
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": "round"
+                                  }
+                                ],
+                                "name": "get",
+                                "op": "prim"
+                              }
+                            },
+                            "op": "record"
+                          },
+                          "priority": {
+                            "op": "const",
+                            "value": 30
+                          }
+                        },
+                        "op": "record"
+                      }
+                    ],
+                    "op": "list"
+                  },
+                  "state": {
+                    "id": "state",
+                    "op": "ref"
+                  }
+                },
+                "op": "record"
+              }
+            }
+          ],
+          "cond": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "id": "outcome",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": "network"
+                  }
+                ],
+                "name": "eq",
+                "op": "prim"
+              },
+              {
+                "args": [
+                  {
+                    "id": "outcome",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": "pending409"
+                  }
+                ],
+                "name": "eq",
+                "op": "prim"
+              }
+            ],
+            "name": "or",
+            "op": "prim"
+          },
+          "else": [],
+          "mode": "once",
+          "op": "activate"
+        },
+        {
+          "op": "end",
+          "value": {
+            "args": [
+              {
+                "port": "state",
+                "value": {
+                  "id": "state",
+                  "op": "ref"
+                }
+              },
+              {
+                "port": "reason",
+                "value": {
+                  "op": "const",
+                  "value": "unknown"
+                }
+              },
+              {
+                "port": "value",
+                "value": {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "id": "outcome",
+                          "op": "ref"
+                        },
+                        {
+                          "op": "const",
+                          "value": "invalid_receipt"
+                        }
+                      ],
+                      "name": "eq",
+                      "op": "prim"
+                    },
+                    {
+                      "op": "const",
+                      "value": {
+                        "detail": "unmatched receipt",
+                        "source": "charge"
+                      }
+                    },
+                    {
+                      "args": [
+                        {
+                          "id": "receipt",
+                          "op": "ref"
+                        },
+                        {
+                          "op": "const",
+                          "value": "result"
+                        }
+                      ],
+                      "name": "get",
+                      "op": "prim"
+                    }
+                  ],
+                  "name": "select",
+                  "op": "prim"
+                }
+              },
+              {
+                "port": "prefix",
+                "value": {
+                  "items": [],
+                  "op": "list"
+                }
+              },
+              {
+                "port": "known",
+                "value": {
+                  "op": "const",
+                  "value": "unknown"
+                }
+              }
+            ],
+            "op": "call",
+            "target": "Payment.finish"
+          }
+        }
+      ],
+      "params": {
+        "event": "any",
+        "state": "any"
+      },
+      "returns": "any"
+    },
+    "Payment.step": {
+      "body": [
+        {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "port": "state",
+                    "value": {
+                      "args": [
+                        {
+                          "port": "request",
+                          "value": {
+                            "id": "state",
+                            "op": "ref"
+                          }
+                        }
+                      ],
+                      "op": "call",
+                      "target": "Payment.initial"
+                    }
+                  },
+                  {
+                    "port": "round",
+                    "value": {
+                      "op": "const",
+                      "value": 1
+                    }
+                  },
+                  {
+                    "port": "prefix",
+                    "value": {
+                      "items": [],
+                      "op": "list"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": "Payment.attempt"
+              }
+            }
+          ],
+          "cond": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "id": "event",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": "kind"
+                  }
+                ],
+                "name": "get",
+                "op": "prim"
+              },
+              {
+                "op": "const",
+                "value": "start"
+              }
+            ],
+            "name": "eq",
+            "op": "prim"
+          },
+          "else": [],
+          "mode": "once",
+          "op": "activate"
+        },
+        {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "port": "state",
+                    "value": {
+                      "id": "state",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "event",
+                    "value": {
+                      "id": "event",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": "Payment.receipt"
+              }
+            }
+          ],
+          "cond": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "id": "event",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": "kind"
+                  }
+                ],
+                "name": "get",
+                "op": "prim"
+              },
+              {
+                "op": "const",
+                "value": "receipt"
+              }
+            ],
+            "name": "eq",
+            "op": "prim"
+          },
+          "else": [],
+          "mode": "once",
+          "op": "activate"
+        },
+        {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "port": "state",
+                    "value": {
+                      "id": "state",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "reason",
+                    "value": {
+                      "op": "const",
+                      "value": "cancelled"
+                    }
+                  },
+                  {
+                    "port": "value",
+                    "value": {
+                      "fields": {
+                        "reason": {
+                          "op": "const",
+                          "value": "cancelled"
+                        }
+                      },
+                      "op": "record"
+                    }
+                  },
+                  {
+                    "port": "prefix",
+                    "value": {
+                      "items": [],
+                      "op": "list"
+                    }
+                  },
+                  {
+                    "port": "known",
+                    "value": {
+                      "args": [
+                        {
+                          "id": "state",
+                          "op": "ref"
+                        },
+                        {
+                          "op": "const",
+                          "value": "known"
+                        }
+                      ],
+                      "name": "get",
+                      "op": "prim"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": "Payment.finish"
+              }
+            }
+          ],
+          "cond": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "id": "event",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": "kind"
+                  }
+                ],
+                "name": "get",
+                "op": "prim"
+              },
+              {
+                "op": "const",
+                "value": "cancel"
+              }
+            ],
+            "name": "eq",
+            "op": "prim"
+          },
+          "else": [],
+          "mode": "once",
+          "op": "activate"
+        },
+        {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "port": "state",
+                    "value": {
+                      "id": "state",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "event",
+                    "value": {
+                      "id": "event",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": "Payment.timeout"
+              }
+            }
+          ],
+          "cond": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "id": "event",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": "kind"
+                  }
+                ],
+                "name": "get",
+                "op": "prim"
+              },
+              {
+                "op": "const",
+                "value": "timeout"
+              }
+            ],
+            "name": "eq",
+            "op": "prim"
+          },
+          "else": [],
+          "mode": "once",
+          "op": "activate"
+        },
+        {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "port": "state",
+                    "value": {
+                      "id": "state",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "reason",
+                    "value": {
+                      "op": "const",
+                      "value": "unknown"
+                    }
+                  },
+                  {
+                    "port": "value",
+                    "value": {
+                      "fields": {
+                        "source": {
+                          "op": "const",
+                          "value": "timer"
+                        }
+                      },
+                      "op": "record"
+                    }
+                  },
+                  {
+                    "port": "prefix",
+                    "value": {
+                      "items": [],
+                      "op": "list"
+                    }
+                  },
+                  {
+                    "port": "known",
+                    "value": {
+                      "op": "const",
+                      "value": "unknown"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": "Payment.finish"
+              }
+            }
+          ],
+          "cond": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "id": "event",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": "kind"
+                  }
+                ],
+                "name": "get",
+                "op": "prim"
+              },
+              {
+                "op": "const",
+                "value": "timer_failed"
+              }
+            ],
+            "name": "eq",
+            "op": "prim"
+          },
+          "else": [],
+          "mode": "once",
+          "op": "activate"
+        },
+        {
+          "body": [
+            {
+              "body": [
+                {
+                  "op": "end",
+                  "value": {
+                    "args": [
+                      {
+                        "port": "state",
+                        "value": {
+                          "id": "state",
+                          "op": "ref"
+                        }
+                      },
+                      {
+                        "port": "prefix",
+                        "value": {
+                          "items": [],
+                          "op": "list"
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": "Payment.advance"
+                  }
+                }
+              ],
+              "cond": {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "id": "event",
+                            "op": "ref"
+                          },
+                          {
+                            "op": "const",
+                            "value": "payload"
+                          }
+                        ],
+                        "name": "get",
+                        "op": "prim"
+                      },
+                      {
+                        "op": "const",
+                        "value": "round"
+                      }
+                    ],
+                    "name": "get",
+                    "op": "prim"
+                  },
+                  {
+                    "args": [
+                      {
+                        "id": "state",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "round"
+                      }
+                    ],
+                    "name": "get",
+                    "op": "prim"
+                  }
+                ],
+                "name": "eq",
+                "op": "prim"
+              },
+              "else": [],
+              "mode": "once",
+              "op": "activate"
+            }
+          ],
+          "cond": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "id": "event",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": "kind"
+                  }
+                ],
+                "name": "get",
+                "op": "prim"
+              },
+              {
+                "op": "const",
+                "value": "backoff"
+              }
+            ],
+            "name": "eq",
+            "op": "prim"
+          },
+          "else": [],
+          "mode": "once",
+          "op": "activate"
+        },
+        {
+          "op": "end",
+          "value": {
+            "fields": {
+              "commands": {
+                "items": [],
+                "op": "list"
+              },
+              "state": {
+                "id": "state",
+                "op": "ref"
+              }
+            },
+            "op": "record"
+          }
+        }
+      ],
+      "params": {
+        "event": "any",
+        "state": "any"
+      },
+      "returns": "any"
+    },
+    "Payment.timeout": {
+      "body": [
+        {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "port": "state",
+                    "value": {
+                      "id": "state",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "prefix",
+                    "value": {
+                      "items": [
+                        {
+                          "fields": {
+                            "context": {
+                              "args": [
+                                {
+                                  "id": "event",
+                                  "op": "ref"
+                                },
+                                {
+                                  "op": "const",
+                                  "value": "context"
+                                }
+                              ],
+                              "name": "get",
+                              "op": "prim"
+                            },
+                            "op": {
+                              "op": "const",
+                              "value": "expire"
+                            },
+                            "ttl": {
+                              "op": "const",
+                              "value": 5000
+                            }
+                          },
+                          "op": "record"
+                        }
+                      ],
+                      "op": "list"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": "Payment.advance"
+              }
+            }
+          ],
+          "cond": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "id": "event",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": "context"
+                  }
+                ],
+                "name": "get",
+                "op": "prim"
+              },
+              {
+                "args": [
+                  {
+                    "id": "state",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": "round"
+                  }
+                ],
+                "name": "get",
+                "op": "prim"
+              }
+            ],
+            "name": "eq",
+            "op": "prim"
+          },
+          "else": [],
+          "mode": "once",
+          "op": "activate"
+        },
+        {
+          "op": "end",
+          "value": {
+            "fields": {
+              "commands": {
+                "items": [],
+                "op": "list"
+              },
+              "state": {
+                "id": "state",
+                "op": "ref"
+              }
+            },
+            "op": "record"
+          }
+        }
+      ],
+      "params": {
+        "event": "any",
+        "state": "any"
+      },
+      "returns": "any"
+    },
+    "Scan": {
+      "body": [
+        {
+          "op": "bind",
+          "target": "row_index",
+          "value": {
+            "op": "const",
+            "value": 0
+          }
+        },
+        {
+          "body": [
+            {
+              "op": "bind",
+              "target": "row",
+              "value": {
+                "args": [
+                  {
+                    "id": "input",
+                    "op": "ref"
+                  },
+                  {
+                    "id": "row_index",
+                    "op": "ref"
+                  }
+                ],
+                "name": "get",
+                "op": "prim"
+              }
+            },
+            {
+              "body": [],
+              "cond": {
+                "args": [
+                  {
+                    "id": "row",
+                    "op": "ref"
+                  }
+                ],
+                "name": "is_list",
+                "op": "prim"
+              },
+              "else": [
+                {
+                  "op": "end",
+                  "reason": "error",
+                  "value": {
+                    "id": "row",
+                    "op": "ref"
+                  }
+                }
+              ],
+              "mode": "once",
+              "op": "activate"
+            },
+            {
+              "op": "bind",
+              "target": "cell_index",
+              "value": {
+                "op": "const",
+                "value": 0
+              }
+            },
+            {
+              "body": [
+                {
+                  "op": "bind",
+                  "target": "item",
+                  "value": {
+                    "args": [
+                      {
+                        "id": "row",
+                        "op": "ref"
+                      },
+                      {
+                        "id": "cell_index",
+                        "op": "ref"
+                      }
+                    ],
+                    "name": "get",
+                    "op": "prim"
+                  }
+                },
+                {
+                  "body": [
+                    {
+                      "op": "end",
+                      "reason": "ok",
+                      "value": {
+                        "op": "const",
+                        "value": "found"
+                      }
+                    }
+                  ],
+                  "cond": {
+                    "args": [
+                      {
+                        "id": "item",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "found"
+                      }
+                    ],
+                    "name": "eq",
+                    "op": "prim"
+                  },
+                  "else": [],
+                  "mode": "once",
+                  "op": "activate"
+                },
+                {
+                  "body": [
+                    {
+                      "op": "bind",
+                      "target": "cell_index",
+                      "value": {
+                        "args": [
+                          {
+                            "id": "row",
+                            "op": "ref"
+                          }
+                        ],
+                        "name": "len",
+                        "op": "prim"
+                      }
+                    }
+                  ],
+                  "cond": {
+                    "args": [
+                      {
+                        "id": "item",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "skip"
+                      }
+                    ],
+                    "name": "eq",
+                    "op": "prim"
+                  },
+                  "else": [
+                    {
+                      "body": [],
+                      "cond": {
+                        "args": [
+                          {
+                            "id": "item",
+                            "op": "ref"
+                          },
+                          {
+                            "op": "const",
+                            "value": "more"
+                          }
+                        ],
+                        "name": "eq",
+                        "op": "prim"
+                      },
+                      "else": [
+                        {
+                          "op": "end",
+                          "reason": "error",
+                          "value": {
+                            "id": "item",
+                            "op": "ref"
+                          }
+                        }
+                      ],
+                      "mode": "once",
+                      "op": "activate"
+                    }
+                  ],
+                  "mode": "once",
+                  "op": "activate"
+                },
+                {
+                  "op": "bind",
+                  "target": "cell_index",
+                  "value": {
+                    "args": [
+                      {
+                        "id": "cell_index",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": 1
+                      }
+                    ],
+                    "name": "add",
+                    "op": "prim"
+                  }
+                }
+              ],
+              "cond": {
+                "args": [
+                  {
+                    "id": "cell_index",
+                    "op": "ref"
+                  },
+                  {
+                    "args": [
+                      {
+                        "id": "row",
+                        "op": "ref"
+                      }
+                    ],
+                    "name": "len",
+                    "op": "prim"
+                  }
+                ],
+                "name": "lt",
+                "op": "prim"
+              },
+              "else": [],
+              "mode": "keep",
+              "op": "activate"
+            },
+            {
+              "op": "bind",
+              "target": "row_index",
+              "value": {
+                "args": [
+                  {
+                    "id": "row_index",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": 1
+                  }
+                ],
+                "name": "add",
+                "op": "prim"
+              }
+            }
+          ],
+          "cond": {
+            "args": [
+              {
+                "id": "row_index",
+                "op": "ref"
+              },
+              {
+                "args": [
+                  {
+                    "id": "input",
+                    "op": "ref"
+                  }
+                ],
+                "name": "len",
+                "op": "prim"
+              }
+            ],
+            "name": "lt",
+            "op": "prim"
+          },
+          "else": [],
+          "mode": "keep",
+          "op": "activate"
+        },
+        {
+          "op": "end",
+          "reason": "ok",
+          "value": {
+            "op": "const",
+            "value": "not-found"
+          }
+        }
+      ],
+      "exits": [
+        "ok",
+        "error",
+        "cancelled"
+      ],
+      "params": {
+        "input": {
+          "list": "any"
+        }
+      },
+      "returns": "any"
+    },
+    "Set": {
+      "body": [
+        {
+          "op": "end",
+          "value": {
+            "args": [
+              {
+                "port": "cell",
+                "value": {
+                  "id": "cell",
+                  "op": "ref"
+                }
+              },
+              {
+                "port": "value",
+                "value": {
+                  "id": "value",
+                  "op": "ref"
+                }
+              }
+            ],
+            "op": "call",
+            "target": "Box.set"
+          }
+        }
+      ],
+      "params": {
+        "cell": {
+          "cell": "any"
+        },
+        "value": "any"
+      },
+      "returns": "unit"
+    },
+    "Wave": {
+      "body": [
+        {
+          "op": "bind",
+          "target": "worker",
+          "value": {
+            "args": [
+              {
+                "port": "initial",
+                "value": {
+                  "id": "initial",
+                  "op": "ref"
+                }
+              }
+            ],
+            "op": "call",
+            "target": "MakeWork"
+          }
+        },
+        {
+          "op": "bind",
+          "target": "group",
+          "value": {
+            "args": [
+              {
+                "id": "workers",
+                "op": "ref"
+              },
+              {
+                "id": "pending",
+                "op": "ref"
+              }
+            ],
+            "name": "group_new",
+            "op": "prim"
+          }
+        },
+        {
+          "op": "bind",
+          "target": "i",
+          "value": {
+            "op": "const",
+            "value": 0
+          }
+        },
+        {
+          "body": [
+            {
+              "op": "bind",
+              "target": "task_id",
+              "value": {
+                "args": [
+                  {
+                    "id": "ids",
+                    "op": "ref"
+                  },
+                  {
+                    "id": "i",
+                    "op": "ref"
+                  }
+                ],
+                "name": "get",
+                "op": "prim"
+              }
+            },
+            {
+              "args": [
+                {
+                  "port": "f",
+                  "value": {
+                    "id": "worker",
+                    "op": "ref"
+                  }
+                },
+                {
+                  "port": "id",
+                  "value": {
+                    "id": "task_id",
+                    "op": "ref"
+                  }
+                },
+                {
+                  "port": "counter",
+                  "value": {
+                    "id": "counter",
+                    "op": "ref"
+                  }
+                }
+              ],
+              "bind": "ticket",
+              "group": {
+                "id": "group",
+                "op": "ref"
+              },
+              "op": "spawn",
+              "target": "Worker"
+            },
+            {
+              "body": [
+                {
+                  "body": [
+                    {
+                      "op": "bind",
+                      "target": "cancel_result",
+                      "value": {
+                        "args": [
+                          {
+                            "id": "group",
+                            "op": "ref"
+                          },
+                          {
+                            "id": "ticket",
+                            "op": "ref"
+                          }
+                        ],
+                        "name": "group_cancel",
+                        "op": "prim"
+                      }
+                    }
+                  ],
+                  "cond": {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "id": "task_id",
+                            "op": "ref"
+                          },
+                          {
+                            "id": "cancel_mod",
+                            "op": "ref"
+                          }
+                        ],
+                        "name": "mod",
+                        "op": "prim"
+                      },
+                      {
+                        "op": "const",
+                        "value": 0
+                      }
+                    ],
+                    "name": "eq",
+                    "op": "prim"
+                  },
+                  "else": [],
+                  "mode": "once",
+                  "op": "activate"
+                }
+              ],
+              "cond": {
+                "args": [
+                  {
+                    "id": "cancel_mod",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": 0
+                  }
+                ],
+                "name": "gt",
+                "op": "prim"
+              },
+              "else": [],
+              "mode": "once",
+              "op": "activate"
+            },
+            {
+              "op": "bind",
+              "target": "i",
+              "value": {
+                "args": [
+                  {
+                    "id": "i",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": 1
+                  }
+                ],
+                "name": "add",
+                "op": "prim"
+              }
+            }
+          ],
+          "cond": {
+            "args": [
+              {
+                "id": "i",
+                "op": "ref"
+              },
+              {
+                "args": [
+                  {
+                    "id": "ids",
+                    "op": "ref"
+                  }
+                ],
+                "name": "len",
+                "op": "prim"
+              }
+            ],
+            "name": "lt",
+            "op": "prim"
+          },
+          "else": [],
+          "mode": "keep",
+          "op": "activate"
+        },
+        {
+          "body": [
+            {
+              "event": "append",
+              "op": "wait",
+              "target": "addition",
+              "timeout": {
+                "op": "const",
+                "value": 10
+              }
+            },
+            {
+              "body": [
+                {
+                  "op": "bind",
+                  "target": "more_ids",
+                  "value": {
+                    "args": [
+                      {
+                        "id": "addition",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "value"
+                      }
+                    ],
+                    "name": "get",
+                    "op": "prim"
+                  }
+                },
+                {
+                  "op": "bind",
+                  "target": "i",
+                  "value": {
+                    "op": "const",
+                    "value": 0
+                  }
+                },
+                {
+                  "body": [
+                    {
+                      "op": "bind",
+                      "target": "task_id",
+                      "value": {
+                        "args": [
+                          {
+                            "id": "more_ids",
+                            "op": "ref"
+                          },
+                          {
+                            "id": "i",
+                            "op": "ref"
+                          }
+                        ],
+                        "name": "get",
+                        "op": "prim"
+                      }
+                    },
+                    {
+                      "args": [
+                        {
+                          "port": "f",
+                          "value": {
+                            "id": "worker",
+                            "op": "ref"
+                          }
+                        },
+                        {
+                          "port": "id",
+                          "value": {
+                            "id": "task_id",
+                            "op": "ref"
+                          }
+                        },
+                        {
+                          "port": "counter",
+                          "value": {
+                            "id": "counter",
+                            "op": "ref"
+                          }
+                        }
+                      ],
+                      "bind": "ticket",
+                      "group": {
+                        "id": "group",
+                        "op": "ref"
+                      },
+                      "op": "spawn",
+                      "target": "Worker"
+                    },
+                    {
+                      "body": [
+                        {
+                          "body": [
+                            {
+                              "op": "bind",
+                              "target": "cancel_result",
+                              "value": {
+                                "args": [
+                                  {
+                                    "id": "group",
+                                    "op": "ref"
+                                  },
+                                  {
+                                    "id": "ticket",
+                                    "op": "ref"
+                                  }
+                                ],
+                                "name": "group_cancel",
+                                "op": "prim"
+                              }
+                            }
+                          ],
+                          "cond": {
+                            "args": [
+                              {
+                                "args": [
+                                  {
+                                    "id": "task_id",
+                                    "op": "ref"
+                                  },
+                                  {
+                                    "id": "cancel_mod",
+                                    "op": "ref"
+                                  }
+                                ],
+                                "name": "mod",
+                                "op": "prim"
+                              },
+                              {
+                                "op": "const",
+                                "value": 0
+                              }
+                            ],
+                            "name": "eq",
+                            "op": "prim"
+                          },
+                          "else": [],
+                          "mode": "once",
+                          "op": "activate"
+                        }
+                      ],
+                      "cond": {
+                        "args": [
+                          {
+                            "id": "cancel_mod",
+                            "op": "ref"
+                          },
+                          {
+                            "op": "const",
+                            "value": 0
+                          }
+                        ],
+                        "name": "gt",
+                        "op": "prim"
+                      },
+                      "else": [],
+                      "mode": "once",
+                      "op": "activate"
+                    },
+                    {
+                      "op": "bind",
+                      "target": "i",
+                      "value": {
+                        "args": [
+                          {
+                            "id": "i",
+                            "op": "ref"
+                          },
+                          {
+                            "op": "const",
+                            "value": 1
+                          }
+                        ],
+                        "name": "add",
+                        "op": "prim"
+                      }
+                    }
+                  ],
+                  "cond": {
+                    "args": [
+                      {
+                        "id": "i",
+                        "op": "ref"
+                      },
+                      {
+                        "args": [
+                          {
+                            "id": "more_ids",
+                            "op": "ref"
+                          }
+                        ],
+                        "name": "len",
+                        "op": "prim"
+                      }
+                    ],
+                    "name": "lt",
+                    "op": "prim"
+                  },
+                  "else": [],
+                  "mode": "keep",
+                  "op": "activate"
+                }
+              ],
+              "cond": {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "id": "addition",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "status"
+                      }
+                    ],
+                    "name": "get",
+                    "op": "prim"
+                  },
+                  {
+                    "op": "const",
+                    "value": "event"
+                  }
+                ],
+                "name": "eq",
+                "op": "prim"
+              },
+              "else": [],
+              "mode": "once",
+              "op": "activate"
+            }
+          ],
+          "cond": {
+            "id": "append_event",
+            "op": "ref"
+          },
+          "else": [],
+          "mode": "once",
+          "op": "activate"
+        },
+        {
+          "op": "bind",
+          "target": "closed",
+          "value": {
+            "args": [
+              {
+                "id": "group",
+                "op": "ref"
+              }
+            ],
+            "name": "group_close",
+            "op": "prim"
+          }
+        },
+        {
+          "group": {
+            "id": "group",
+            "op": "ref"
+          },
+          "op": "join",
+          "target": "results"
+        },
+        {
+          "op": "end",
+          "value": {
+            "id": "results",
+            "op": "ref"
+          }
+        }
+      ],
+      "params": {
+        "append_event": "bool",
+        "cancel_mod": "i64",
+        "counter": "text",
+        "ids": {
+          "list": "i64"
+        },
+        "initial": "i64",
+        "pending": "i64",
+        "workers": "i64"
+      },
+      "returns": {
+        "list": "any"
+      }
+    },
+    "Worker": {
+      "body": [
+        {
+          "op": "bind",
+          "target": "retried",
+          "value": {
+            "op": "const",
+            "value": false
+          }
+        },
+        {
+          "body": [
+            {
+              "event": "reply",
+              "op": "wait",
+              "target": "first",
+              "timeout": {
+                "op": "const",
+                "value": 3
+              }
+            },
+            {
+              "body": [
+                {
+                  "op": "bind",
+                  "target": "retried",
+                  "value": {
+                    "op": "const",
+                    "value": true
+                  }
+                },
+                {
+                  "event": "reply",
+                  "op": "wait",
+                  "target": "second",
+                  "timeout": {
+                    "op": "const",
+                    "value": 1
+                  }
+                }
+              ],
+              "cond": {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "id": "first",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "status"
+                      }
+                    ],
+                    "name": "get",
+                    "op": "prim"
+                  },
+                  {
+                    "op": "const",
+                    "value": "timeout"
+                  }
+                ],
+                "name": "eq",
+                "op": "prim"
+              },
+              "else": [],
+              "mode": "once",
+              "op": "activate"
+            }
+          ],
+          "cond": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "id": "id",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": 97
+                  }
+                ],
+                "name": "mod",
+                "op": "prim"
+              },
+              {
+                "op": "const",
+                "value": 0
+              }
+            ],
+            "name": "eq",
+            "op": "prim"
+          },
+          "else": [],
+          "mode": "once",
+          "op": "activate"
+        },
+        {
+          "op": "bind",
+          "target": "adjusted",
+          "value": {
+            "args": [
+              {
+                "port": "n",
+                "value": {
+                  "args": [
+                    {
+                      "id": "id",
+                      "op": "ref"
+                    },
+                    {
+                      "op": "const",
+                      "value": 5
+                    }
+                  ],
+                  "name": "mod",
+                  "op": "prim"
+                }
+              }
+            ],
+            "op": "invoke",
+            "value": {
+              "id": "f",
+              "op": "ref"
+            }
+          }
+        },
+        {
+          "body": [
+            {
+              "op": "bind",
+              "target": "old_count",
+              "value": {
+                "args": [
+                  {
+                    "id": "counter",
+                    "op": "ref"
+                  }
+                ],
+                "name": "cell_read",
+                "op": "prim"
+              }
+            },
+            {
+              "op": "bind",
+              "target": "committed",
+              "value": {
+                "args": [
+                  {
+                    "id": "counter",
+                    "op": "ref"
+                  },
+                  {
+                    "args": [
+                      {
+                        "id": "old_count",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": 1
+                      }
+                    ],
+                    "name": "add",
+                    "op": "prim"
+                  }
+                ],
+                "name": "cell_write",
+                "op": "prim"
+              }
+            }
+          ],
+          "op": "atomic"
+        },
+        {
+          "op": "end",
+          "value": {
+            "fields": {
+              "id": {
+                "id": "id",
+                "op": "ref"
+              },
+              "retried": {
+                "id": "retried",
+                "op": "ref"
+              },
+              "value": {
+                "id": "adjusted",
+                "op": "ref"
+              }
+            },
+            "op": "record"
+          }
+        }
+      ],
+      "params": {
+        "counter": "text",
+        "f": "any",
+        "id": "i64"
+      },
+      "returns": "any"
+    }
+  },
+  "entry": "Integrated.step",
+  "schema": 1
+}

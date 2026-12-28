@@ -1,0 +1,1020 @@
+{
+  "schema": 1,
+  "entry": "main",
+  "defs": {
+    "main": {
+      "params": {
+        "mode": "i64",
+        "a": "i64",
+        "b": "i64",
+        "label": "text"
+      },
+      "returns": "any",
+      "body": [
+        {
+          "op": "activate",
+          "mode": "once",
+          "cond": {
+            "op": "prim",
+            "name": "eq",
+            "args": [
+              {
+                "op": "ref",
+                "id": "mode"
+              },
+              {
+                "op": "const",
+                "value": 0
+              }
+            ]
+          },
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "op": "prim",
+                "name": "div",
+                "args": [
+                  {
+                    "op": "ref",
+                    "id": "a"
+                  },
+                  {
+                    "op": "ref",
+                    "id": "b"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "op": "activate",
+          "mode": "once",
+          "cond": {
+            "op": "prim",
+            "name": "eq",
+            "args": [
+              {
+                "op": "ref",
+                "id": "mode"
+              },
+              {
+                "op": "const",
+                "value": 1
+              }
+            ]
+          },
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "op": "call",
+                "target": "factorial",
+                "args": [
+                  {
+                    "port": "n",
+                    "value": {
+                      "op": "ref",
+                      "id": "a"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "op": "activate",
+          "mode": "once",
+          "cond": {
+            "op": "prim",
+            "name": "eq",
+            "args": [
+              {
+                "op": "ref",
+                "id": "mode"
+              },
+              {
+                "op": "const",
+                "value": 2
+              }
+            ]
+          },
+          "body": [
+            {
+              "op": "bind",
+              "target": "xs",
+              "value": {
+                "op": "list",
+                "items": [
+                  {
+                    "op": "const",
+                    "value": 1
+                  },
+                  {
+                    "op": "ref",
+                    "id": "a"
+                  },
+                  {
+                    "op": "const",
+                    "value": 3
+                  }
+                ]
+              }
+            },
+            {
+              "op": "bind",
+              "target": "xs",
+              "value": {
+                "op": "prim",
+                "name": "append",
+                "args": [
+                  {
+                    "op": "ref",
+                    "id": "xs"
+                  },
+                  {
+                    "op": "ref",
+                    "id": "b"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "bind",
+              "target": "xs",
+              "value": {
+                "op": "prim",
+                "name": "remove",
+                "args": [
+                  {
+                    "op": "ref",
+                    "id": "xs"
+                  },
+                  {
+                    "op": "const",
+                    "value": 0
+                  }
+                ]
+              }
+            },
+            {
+              "op": "end",
+              "value": {
+                "op": "record",
+                "fields": {
+                  "items": {
+                    "op": "call",
+                    "target": "identity",
+                    "args": [
+                      {
+                        "port": "x",
+                        "value": {
+                          "op": "ref",
+                          "id": "xs"
+                        }
+                      }
+                    ]
+                  },
+                  "label": {
+                    "op": "prim",
+                    "name": "concat",
+                    "args": [
+                      {
+                        "op": "ref",
+                        "id": "label"
+                      },
+                      {
+                        "op": "const",
+                        "value": " 世界"
+                      }
+                    ]
+                  },
+                  "length": {
+                    "op": "prim",
+                    "name": "len",
+                    "args": [
+                      {
+                        "op": "ref",
+                        "id": "label"
+                      }
+                    ]
+                  },
+                  "null": {
+                    "op": "const",
+                    "value": null
+                  },
+                  "flag": {
+                    "op": "call",
+                    "target": "identity",
+                    "args": [
+                      {
+                        "port": "x",
+                        "value": {
+                          "op": "const",
+                          "value": true
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "op": "activate",
+          "mode": "once",
+          "cond": {
+            "op": "prim",
+            "name": "eq",
+            "args": [
+              {
+                "op": "ref",
+                "id": "mode"
+              },
+              {
+                "op": "const",
+                "value": 3
+              }
+            ]
+          },
+          "body": [
+            {
+              "op": "bind",
+              "target": "f",
+              "value": {
+                "op": "call",
+                "target": "make",
+                "args": [
+                  {
+                    "port": "base",
+                    "value": {
+                      "op": "ref",
+                      "id": "a"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "op": "bind",
+              "target": "first",
+              "value": {
+                "op": "invoke",
+                "value": {
+                  "op": "ref",
+                  "id": "f"
+                },
+                "args": [
+                  {
+                    "port": "delta",
+                    "value": {
+                      "op": "ref",
+                      "id": "b"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "op": "bind",
+              "target": "second",
+              "value": {
+                "op": "invoke",
+                "value": {
+                  "op": "ref",
+                  "id": "f"
+                },
+                "args": [
+                  {
+                    "port": "delta",
+                    "value": {
+                      "op": "const",
+                      "value": 3
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "op": "end",
+              "value": {
+                "op": "list",
+                "items": [
+                  {
+                    "op": "ref",
+                    "id": "first"
+                  },
+                  {
+                    "op": "ref",
+                    "id": "second"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "op": "activate",
+          "mode": "once",
+          "cond": {
+            "op": "prim",
+            "name": "eq",
+            "args": [
+              {
+                "op": "ref",
+                "id": "mode"
+              },
+              {
+                "op": "const",
+                "value": 4
+              }
+            ]
+          },
+          "body": [
+            {
+              "op": "bind",
+              "target": "i",
+              "value": {
+                "op": "const",
+                "value": 0
+              }
+            },
+            {
+              "op": "bind",
+              "target": "total",
+              "value": {
+                "op": "const",
+                "value": 0
+              }
+            },
+            {
+              "op": "activate",
+              "mode": "keep",
+              "cond": {
+                "op": "prim",
+                "name": "lt",
+                "args": [
+                  {
+                    "op": "ref",
+                    "id": "i"
+                  },
+                  {
+                    "op": "ref",
+                    "id": "a"
+                  }
+                ]
+              },
+              "body": [
+                {
+                  "op": "bind",
+                  "target": "total",
+                  "value": {
+                    "op": "prim",
+                    "name": "add",
+                    "args": [
+                      {
+                        "op": "ref",
+                        "id": "total"
+                      },
+                      {
+                        "op": "ref",
+                        "id": "i"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "op": "bind",
+                  "target": "i",
+                  "value": {
+                    "op": "prim",
+                    "name": "add",
+                    "args": [
+                      {
+                        "op": "ref",
+                        "id": "i"
+                      },
+                      {
+                        "op": "const",
+                        "value": 1
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "op": "bind",
+              "target": "i",
+              "value": null
+            },
+            {
+              "op": "bind",
+              "target": "i",
+              "value": {
+                "op": "const",
+                "value": true
+              }
+            },
+            {
+              "op": "end",
+              "value": {
+                "op": "record",
+                "fields": {
+                  "total": {
+                    "op": "ref",
+                    "id": "total"
+                  },
+                  "rebuilt": {
+                    "op": "ref",
+                    "id": "i"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "op": "activate",
+          "mode": "once",
+          "cond": {
+            "op": "prim",
+            "name": "eq",
+            "args": [
+              {
+                "op": "ref",
+                "id": "mode"
+              },
+              {
+                "op": "const",
+                "value": 5
+              }
+            ]
+          },
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "op": "prim",
+                "name": "add",
+                "args": [
+                  {
+                    "op": "ref",
+                    "id": "a"
+                  },
+                  {
+                    "op": "ref",
+                    "id": "b"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "op": "activate",
+          "mode": "once",
+          "cond": {
+            "op": "prim",
+            "name": "eq",
+            "args": [
+              {
+                "op": "ref",
+                "id": "mode"
+              },
+              {
+                "op": "const",
+                "value": 6
+              }
+            ]
+          },
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "op": "call",
+                "target": "countdown",
+                "args": [
+                  {
+                    "port": "n",
+                    "value": {
+                      "op": "ref",
+                      "id": "a"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "op": "activate",
+          "mode": "once",
+          "cond": {
+            "op": "prim",
+            "name": "eq",
+            "args": [
+              {
+                "op": "ref",
+                "id": "mode"
+              },
+              {
+                "op": "const",
+                "value": 7
+              }
+            ]
+          },
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "op": "prim",
+                "name": "and",
+                "args": [
+                  {
+                    "op": "const",
+                    "value": false
+                  },
+                  {
+                    "op": "prim",
+                    "name": "eq",
+                    "args": [
+                      {
+                        "op": "prim",
+                        "name": "div",
+                        "args": [
+                          {
+                            "op": "const",
+                            "value": 1
+                          },
+                          {
+                            "op": "const",
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "op": "const",
+                        "value": 0
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "op": "activate",
+          "mode": "once",
+          "cond": {
+            "op": "prim",
+            "name": "eq",
+            "args": [
+              {
+                "op": "ref",
+                "id": "mode"
+              },
+              {
+                "op": "const",
+                "value": 8
+              }
+            ]
+          },
+          "body": [
+            {
+              "op": "bind",
+              "target": "cell",
+              "value": {
+                "op": "prim",
+                "name": "alloc",
+                "args": [
+                  {
+                    "op": "ref",
+                    "id": "a"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "bind",
+              "target": "wrote",
+              "value": {
+                "op": "prim",
+                "name": "write",
+                "args": [
+                  {
+                    "op": "ref",
+                    "id": "cell"
+                  },
+                  {
+                    "op": "ref",
+                    "id": "b"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "end",
+              "value": {
+                "op": "prim",
+                "name": "read",
+                "args": [
+                  {
+                    "op": "ref",
+                    "id": "cell"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "op": "activate",
+          "mode": "once",
+          "cond": {
+            "op": "prim",
+            "name": "eq",
+            "args": [
+              {
+                "op": "ref",
+                "id": "mode"
+              },
+              {
+                "op": "const",
+                "value": 9
+              }
+            ]
+          },
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "op": "call",
+                "target": "diff",
+                "args": [
+                  {
+                    "port": "right",
+                    "value": {
+                      "op": "ref",
+                      "id": "b"
+                    }
+                  },
+                  {
+                    "port": "left",
+                    "value": {
+                      "op": "ref",
+                      "id": "a"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "op": "activate",
+          "mode": "once",
+          "cond": {
+            "op": "prim",
+            "name": "eq",
+            "args": [
+              {
+                "op": "ref",
+                "id": "mode"
+              },
+              {
+                "op": "const",
+                "value": 10
+              }
+            ]
+          },
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "op": "call",
+                "target": "outcome",
+                "args": [
+                  {
+                    "port": "flag",
+                    "value": {
+                      "op": "prim",
+                      "name": "eq",
+                      "args": [
+                        {
+                          "op": "ref",
+                          "id": "a"
+                        },
+                        {
+                          "op": "const",
+                          "value": 0
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "op": "end",
+          "value": {
+            "op": "const",
+            "value": null
+          }
+        }
+      ]
+    },
+    "factorial": {
+      "params": {
+        "n": "i64"
+      },
+      "returns": "i64",
+      "body": [
+        {
+          "op": "activate",
+          "mode": "once",
+          "cond": {
+            "op": "prim",
+            "name": "le",
+            "args": [
+              {
+                "op": "ref",
+                "id": "n"
+              },
+              {
+                "op": "const",
+                "value": 0
+              }
+            ]
+          },
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "op": "const",
+                "value": 1
+              }
+            }
+          ],
+          "else": [
+            {
+              "op": "end",
+              "value": {
+                "op": "prim",
+                "name": "mul",
+                "args": [
+                  {
+                    "op": "ref",
+                    "id": "n"
+                  },
+                  {
+                    "op": "call",
+                    "target": "factorial",
+                    "args": [
+                      {
+                        "port": "n",
+                        "value": {
+                          "op": "prim",
+                          "name": "sub",
+                          "args": [
+                            {
+                              "op": "ref",
+                              "id": "n"
+                            },
+                            {
+                              "op": "const",
+                              "value": 1
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "countdown": {
+      "params": {
+        "n": "i64"
+      },
+      "returns": "i64",
+      "body": [
+        {
+          "op": "activate",
+          "mode": "once",
+          "cond": {
+            "op": "prim",
+            "name": "le",
+            "args": [
+              {
+                "op": "ref",
+                "id": "n"
+              },
+              {
+                "op": "const",
+                "value": 0
+              }
+            ]
+          },
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "op": "const",
+                "value": 0
+              }
+            }
+          ],
+          "else": [
+            {
+              "op": "end",
+              "value": {
+                "op": "call",
+                "target": "countdown",
+                "args": [
+                  {
+                    "port": "n",
+                    "value": {
+                      "op": "prim",
+                      "name": "sub",
+                      "args": [
+                        {
+                          "op": "ref",
+                          "id": "n"
+                        },
+                        {
+                          "op": "const",
+                          "value": 1
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "identity": {
+      "params": {
+        "x": "T"
+      },
+      "returns": "T",
+      "body": [
+        {
+          "op": "end",
+          "value": {
+            "op": "ref",
+            "id": "x"
+          }
+        }
+      ],
+      "type_params": [
+        "T"
+      ]
+    },
+    "step": {
+      "params": {
+        "captured": "i64",
+        "delta": "i64"
+      },
+      "returns": "i64",
+      "body": [
+        {
+          "op": "bind",
+          "target": "captured",
+          "value": {
+            "op": "prim",
+            "name": "add",
+            "args": [
+              {
+                "op": "ref",
+                "id": "captured"
+              },
+              {
+                "op": "ref",
+                "id": "delta"
+              }
+            ]
+          }
+        },
+        {
+          "op": "end",
+          "value": {
+            "op": "ref",
+            "id": "captured"
+          }
+        }
+      ]
+    },
+    "make": {
+      "params": {
+        "base": "i64"
+      },
+      "returns": {
+        "closure": {
+          "target": "step",
+          "params": {
+            "delta": "i64"
+          },
+          "returns": "i64"
+        }
+      },
+      "body": [
+        {
+          "op": "end",
+          "value": {
+            "op": "closure",
+            "target": "step",
+            "captures": [
+              {
+                "port": "captured",
+                "value": {
+                  "op": "ref",
+                  "id": "base"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "diff": {
+      "params": {
+        "left": "i64",
+        "right": "i64"
+      },
+      "returns": "i64",
+      "body": [
+        {
+          "op": "end",
+          "value": {
+            "op": "prim",
+            "name": "sub",
+            "args": [
+              {
+                "op": "ref",
+                "id": "left"
+              },
+              {
+                "op": "ref",
+                "id": "right"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "outcome": {
+      "params": {
+        "flag": "bool"
+      },
+      "returns": "i64",
+      "body": [
+        {
+          "op": "activate",
+          "mode": "once",
+          "cond": {
+            "op": "ref",
+            "id": "flag"
+          },
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "op": "const",
+                "value": 5
+              },
+              "reason": "ok"
+            }
+          ],
+          "else": [
+            {
+              "op": "end",
+              "value": {
+                "op": "const",
+                "value": 6
+              },
+              "reason": "no"
+            }
+          ]
+        }
+      ],
+      "exits": [
+        "ok",
+        "no"
+      ]
+    }
+  }
+}

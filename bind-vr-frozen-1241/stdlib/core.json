@@ -1,0 +1,519 @@
+{
+  "defs": {
+    "Box.get": {
+      "body": [
+        {
+          "op": "end",
+          "value": {
+            "args": [
+              {
+                "id": "cell",
+                "op": "ref"
+              }
+            ],
+            "name": "read",
+            "op": "prim"
+          }
+        }
+      ],
+      "params": {
+        "cell": {
+          "cell": "T"
+        }
+      },
+      "returns": "T",
+      "type_params": [
+        "T"
+      ]
+    },
+    "Box.make": {
+      "body": [
+        {
+          "op": "end",
+          "value": {
+            "args": [
+              {
+                "id": "value",
+                "op": "ref"
+              }
+            ],
+            "name": "alloc",
+            "op": "prim"
+          }
+        }
+      ],
+      "params": {
+        "value": "T"
+      },
+      "returns": {
+        "cell": "T"
+      },
+      "type_params": [
+        "T"
+      ]
+    },
+    "Box.set": {
+      "body": [
+        {
+          "op": "bind",
+          "target": "written",
+          "value": {
+            "args": [
+              {
+                "id": "cell",
+                "op": "ref"
+              },
+              {
+                "id": "value",
+                "op": "ref"
+              }
+            ],
+            "name": "write",
+            "op": "prim"
+          }
+        },
+        {
+          "op": "end",
+          "value": {
+            "op": "const",
+            "value": null
+          }
+        }
+      ],
+      "params": {
+        "cell": {
+          "cell": "T"
+        },
+        "value": "T"
+      },
+      "returns": "unit",
+      "type_params": [
+        "T"
+      ]
+    },
+    "List.append": {
+      "body": [
+        {
+          "op": "end",
+          "value": {
+            "args": [
+              {
+                "id": "xs",
+                "op": "ref"
+              },
+              {
+                "id": "item",
+                "op": "ref"
+              }
+            ],
+            "name": "append",
+            "op": "prim"
+          }
+        }
+      ],
+      "params": {
+        "item": "any",
+        "xs": {
+          "list": "any"
+        }
+      },
+      "returns": {
+        "list": "any"
+      }
+    },
+    "List.map_plus": {
+      "body": [
+        {
+          "op": "bind",
+          "target": "out",
+          "value": {
+            "items": [],
+            "op": "list"
+          }
+        },
+        {
+          "op": "bind",
+          "target": "i",
+          "value": {
+            "op": "const",
+            "value": 0
+          }
+        },
+        {
+          "body": [
+            {
+              "op": "bind",
+              "target": "out",
+              "value": {
+                "args": [
+                  {
+                    "id": "out",
+                    "op": "ref"
+                  },
+                  {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "id": "xs",
+                            "op": "ref"
+                          },
+                          {
+                            "id": "i",
+                            "op": "ref"
+                          }
+                        ],
+                        "name": "get",
+                        "op": "prim"
+                      },
+                      {
+                        "id": "n",
+                        "op": "ref"
+                      }
+                    ],
+                    "name": "add",
+                    "op": "prim"
+                  }
+                ],
+                "name": "append",
+                "op": "prim"
+              }
+            },
+            {
+              "op": "bind",
+              "target": "i",
+              "value": {
+                "args": [
+                  {
+                    "id": "i",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": 1
+                  }
+                ],
+                "name": "add",
+                "op": "prim"
+              }
+            }
+          ],
+          "cond": {
+            "args": [
+              {
+                "id": "i",
+                "op": "ref"
+              },
+              {
+                "args": [
+                  {
+                    "id": "xs",
+                    "op": "ref"
+                  }
+                ],
+                "name": "len",
+                "op": "prim"
+              }
+            ],
+            "name": "lt",
+            "op": "prim"
+          },
+          "else": [],
+          "mode": "keep",
+          "op": "activate"
+        },
+        {
+          "op": "end",
+          "value": {
+            "id": "out",
+            "op": "ref"
+          }
+        }
+      ],
+      "params": {
+        "n": "i64",
+        "xs": {
+          "list": "i64"
+        }
+      },
+      "returns": {
+        "list": "i64"
+      }
+    },
+    "List.positive": {
+      "body": [
+        {
+          "op": "bind",
+          "target": "out",
+          "value": {
+            "items": [],
+            "op": "list"
+          }
+        },
+        {
+          "op": "bind",
+          "target": "i",
+          "value": {
+            "op": "const",
+            "value": 0
+          }
+        },
+        {
+          "body": [
+            {
+              "op": "bind",
+              "target": "item",
+              "value": {
+                "args": [
+                  {
+                    "id": "xs",
+                    "op": "ref"
+                  },
+                  {
+                    "id": "i",
+                    "op": "ref"
+                  }
+                ],
+                "name": "get",
+                "op": "prim"
+              }
+            },
+            {
+              "body": [
+                {
+                  "op": "bind",
+                  "target": "out",
+                  "value": {
+                    "args": [
+                      {
+                        "id": "out",
+                        "op": "ref"
+                      },
+                      {
+                        "id": "item",
+                        "op": "ref"
+                      }
+                    ],
+                    "name": "append",
+                    "op": "prim"
+                  }
+                }
+              ],
+              "cond": {
+                "args": [
+                  {
+                    "id": "item",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": 0
+                  }
+                ],
+                "name": "gt",
+                "op": "prim"
+              },
+              "else": [],
+              "mode": "once",
+              "op": "activate"
+            },
+            {
+              "op": "bind",
+              "target": "i",
+              "value": {
+                "args": [
+                  {
+                    "id": "i",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": 1
+                  }
+                ],
+                "name": "add",
+                "op": "prim"
+              }
+            }
+          ],
+          "cond": {
+            "args": [
+              {
+                "id": "i",
+                "op": "ref"
+              },
+              {
+                "args": [
+                  {
+                    "id": "xs",
+                    "op": "ref"
+                  }
+                ],
+                "name": "len",
+                "op": "prim"
+              }
+            ],
+            "name": "lt",
+            "op": "prim"
+          },
+          "else": [],
+          "mode": "keep",
+          "op": "activate"
+        },
+        {
+          "op": "end",
+          "value": {
+            "id": "out",
+            "op": "ref"
+          }
+        }
+      ],
+      "params": {
+        "xs": {
+          "list": "i64"
+        }
+      },
+      "returns": {
+        "list": "i64"
+      }
+    },
+    "List.remove": {
+      "body": [
+        {
+          "op": "end",
+          "value": {
+            "args": [
+              {
+                "id": "xs",
+                "op": "ref"
+              },
+              {
+                "id": "index",
+                "op": "ref"
+              }
+            ],
+            "name": "remove",
+            "op": "prim"
+          }
+        }
+      ],
+      "params": {
+        "index": "i64",
+        "xs": {
+          "list": "any"
+        }
+      },
+      "returns": {
+        "list": "any"
+      }
+    },
+    "List.sum": {
+      "body": [
+        {
+          "op": "bind",
+          "target": "total",
+          "value": {
+            "op": "const",
+            "value": 0
+          }
+        },
+        {
+          "op": "bind",
+          "target": "i",
+          "value": {
+            "op": "const",
+            "value": 0
+          }
+        },
+        {
+          "body": [
+            {
+              "op": "bind",
+              "target": "total",
+              "value": {
+                "args": [
+                  {
+                    "id": "total",
+                    "op": "ref"
+                  },
+                  {
+                    "args": [
+                      {
+                        "id": "xs",
+                        "op": "ref"
+                      },
+                      {
+                        "id": "i",
+                        "op": "ref"
+                      }
+                    ],
+                    "name": "get",
+                    "op": "prim"
+                  }
+                ],
+                "name": "add",
+                "op": "prim"
+              }
+            },
+            {
+              "op": "bind",
+              "target": "i",
+              "value": {
+                "args": [
+                  {
+                    "id": "i",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": 1
+                  }
+                ],
+                "name": "add",
+                "op": "prim"
+              }
+            }
+          ],
+          "cond": {
+            "args": [
+              {
+                "id": "i",
+                "op": "ref"
+              },
+              {
+                "args": [
+                  {
+                    "id": "xs",
+                    "op": "ref"
+                  }
+                ],
+                "name": "len",
+                "op": "prim"
+              }
+            ],
+            "name": "lt",
+            "op": "prim"
+          },
+          "else": [],
+          "mode": "keep",
+          "op": "activate"
+        },
+        {
+          "op": "end",
+          "value": {
+            "id": "total",
+            "op": "ref"
+          }
+        }
+      ],
+      "params": {
+        "xs": {
+          "list": "i64"
+        }
+      },
+      "returns": "i64"
+    }
+  },
+  "entry": "List.sum",
+  "schema": 1
+}

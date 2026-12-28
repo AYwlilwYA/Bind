@@ -1,0 +1,283 @@
+{
+  "schema": 1,
+  "entry": "demo",
+  "imports": {
+    "c.add": {
+      "package": "BindC",
+      "version": "1",
+      "operation": "i64_add",
+      "abi": "bind-c-v1",
+      "params": {
+        "a": "i64",
+        "b": "i64"
+      },
+      "returns": "i64"
+    },
+    "c.pair": {
+      "package": "BindC",
+      "version": "1",
+      "operation": "pair_adjust",
+      "abi": "bind-c-v1",
+      "params": {
+        "value": {
+          "record": {
+            "x": "i64",
+            "y": "i64",
+            "enabled": "bool"
+          }
+        }
+      },
+      "returns": {
+        "record": {
+          "x": "i64",
+          "y": "i64",
+          "enabled": "bool"
+        }
+      }
+    },
+    "c.reverse": {
+      "package": "BindC",
+      "version": "1",
+      "operation": "bytes_reverse",
+      "abi": "bind-c-v1",
+      "params": {
+        "bytes": {
+          "list": "i64"
+        }
+      },
+      "returns": {
+        "list": "i64"
+      }
+    },
+    "c.new": {
+      "package": "BindC",
+      "version": "1",
+      "operation": "counter_new",
+      "abi": "bind-c-v1",
+      "params": {
+        "initial": "i64"
+      },
+      "returns": {
+        "resource": "BindC.Counter"
+      }
+    },
+    "c.bump": {
+      "package": "BindC",
+      "version": "1",
+      "operation": "counter_add",
+      "abi": "bind-c-v1",
+      "params": {
+        "handle": {
+          "resource": "BindC.Counter"
+        },
+        "delta": "i64"
+      },
+      "returns": "i64"
+    },
+    "c.close": {
+      "package": "BindC",
+      "version": "1",
+      "operation": "counter_close",
+      "abi": "bind-c-v1",
+      "params": {
+        "handle": {
+          "resource": "BindC.Counter"
+        }
+      },
+      "returns": "unit"
+    }
+  },
+  "defs": {
+    "demo": {
+      "params": {},
+      "returns": {
+        "record": {
+          "sum": "i64",
+          "pair": {
+            "record": {
+              "x": "i64",
+              "y": "i64",
+              "enabled": "bool"
+            }
+          },
+          "reversed": {
+            "list": "i64"
+          },
+          "counter": "i64"
+        }
+      },
+      "body": [
+        {
+          "op": "bind",
+          "target": "sum",
+          "value": {
+            "op": "call",
+            "target": "c.add",
+            "args": [
+              {
+                "port": "a",
+                "value": {
+                  "op": "const",
+                  "value": 40
+                }
+              },
+              {
+                "port": "b",
+                "value": {
+                  "op": "const",
+                  "value": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "op": "bind",
+          "target": "pair",
+          "value": {
+            "op": "call",
+            "target": "c.pair",
+            "args": [
+              {
+                "port": "value",
+                "value": {
+                  "op": "record",
+                  "fields": {
+                    "x": {
+                      "op": "const",
+                      "value": 7
+                    },
+                    "y": {
+                      "op": "const",
+                      "value": 5
+                    },
+                    "enabled": {
+                      "op": "const",
+                      "value": true
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "op": "bind",
+          "target": "reversed",
+          "value": {
+            "op": "call",
+            "target": "c.reverse",
+            "args": [
+              {
+                "port": "bytes",
+                "value": {
+                  "op": "list",
+                  "items": [
+                    {
+                      "op": "const",
+                      "value": 0
+                    },
+                    {
+                      "op": "const",
+                      "value": 255
+                    },
+                    {
+                      "op": "const",
+                      "value": 17
+                    },
+                    {
+                      "op": "const",
+                      "value": 128
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "op": "bind",
+          "target": "handle",
+          "value": {
+            "op": "call",
+            "target": "c.new",
+            "args": [
+              {
+                "port": "initial",
+                "value": {
+                  "op": "const",
+                  "value": 10
+                }
+              }
+            ]
+          }
+        },
+        {
+          "op": "bind",
+          "target": "counter",
+          "value": {
+            "op": "call",
+            "target": "c.bump",
+            "args": [
+              {
+                "port": "handle",
+                "value": {
+                  "op": "ref",
+                  "id": "handle"
+                }
+              },
+              {
+                "port": "delta",
+                "value": {
+                  "op": "const",
+                  "value": 5
+                }
+              }
+            ]
+          }
+        },
+        {
+          "op": "bind",
+          "target": "released",
+          "value": {
+            "op": "call",
+            "target": "c.close",
+            "args": [
+              {
+                "port": "handle",
+                "value": {
+                  "op": "ref",
+                  "id": "handle"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "op": "end",
+          "value": {
+            "op": "record",
+            "fields": {
+              "sum": {
+                "op": "ref",
+                "id": "sum"
+              },
+              "pair": {
+                "op": "ref",
+                "id": "pair"
+              },
+              "reversed": {
+                "op": "ref",
+                "id": "reversed"
+              },
+              "counter": {
+                "op": "ref",
+                "id": "counter"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

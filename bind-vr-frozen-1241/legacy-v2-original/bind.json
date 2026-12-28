@@ -1,0 +1,97 @@
+{
+  "scan": {"life":"once","exits":["ok","error","cancelled"]},
+  "scan.start": {"ref":"ui.scan"},
+  "scan.end.cancelled": {"ref":"ui.stopScan"},
+
+  "scan.outer": {"life":"once","exits":["ok","error"]},
+  "scan.outer.start": {"ref":"scan.start"},
+  "scan.outer.rows": {"ref":"next"},
+  "scan.outer.rows.over": {"ref":"scan.input"},
+  "scan.outer.rows.start#first": {"ref":"scan.outer.start"},
+  "scan.outer.rows.start#again": {"ref":"scan.outer.inner.done.next"},
+  "scan.outer.end.ok#empty": {"ref":"scan.outer.rows.eof","value":"not-found"},
+  "scan.outer.end.error#read": {"ref":"scan.outer.rows.failed"},
+
+  "scan.outer.inner": {"life":"once","exits":["next","error"]},
+  "scan.outer.inner.start": {"ref":"scan.outer.rows.item"},
+
+  "scan.outer.inner.f": {"life":"once","exits":["value","empty","error"],"domains":{"value":["more","skip","found"]}},
+  "scan.outer.inner.f.start#first": {"ref":"scan.outer.inner.start"},
+  "scan.outer.inner.f.start#again": {"ref":"scan.outer.inner.f.done.value","when":"more"},
+  "scan.outer.inner.f.cell": {"ref":"next"},
+  "scan.outer.inner.f.cell.over": {"ref":"scan.outer.inner.input"},
+  "scan.outer.inner.f.cell.start": {"ref":"scan.outer.inner.f.start"},
+  "scan.outer.inner.f.end.value": {"ref":"scan.outer.inner.f.cell.item"},
+  "scan.outer.inner.f.end.empty": {"ref":"scan.outer.inner.f.cell.eof"},
+  "scan.outer.inner.f.end.error": {"ref":"scan.outer.inner.f.cell.failed"},
+
+  "scan.outer.inner.end.next#empty": {"ref":"scan.outer.inner.f.done.empty"},
+  "scan.outer.inner.end.next#skip": {"ref":"scan.outer.inner.f.done.value","when":"skip"},
+  "scan.outer.end.ok#hit": {"ref":"scan.outer.inner.f.done.value","when":"found"},
+  "scan.outer.inner.end.error": {"ref":"scan.outer.inner.f.done.error"},
+  "scan.outer.end.error#inner": {"ref":"scan.outer.inner.done.error"},
+  "scan.end.ok": {"ref":"scan.outer.done.ok"},
+  "scan.end.error": {"ref":"scan.outer.done.error"},
+
+  "view.scanResult": {"ref":"scan.done.ok"},
+  "view.scanError": {"ref":"scan.done.error"},
+  "view.scanCancelled": {"ref":"scan.done.cancelled"},
+
+  "pay": {"life":"once","exits":["paid","declined","unknown","cancelled"]},
+  "pay.start": {"ref":"ui.pay"},
+  "pay.end.cancelled": {"ref":"ui.stopPay"},
+
+  "pay.limit": {"ref":"select"},
+  "pay.limit.start": {"ref":"pay.start"},
+  "pay.limit.cond": {"ref":"pay.input.replaySafe"},
+  "pay.limit.yes": 3,
+  "pay.limit.no": 1,
+
+  "pay.attempt": {"life":"once","exits":["paid","declined","timeout","error"]},
+  "pay.attempt.start#first": {"ref":"pay.limit.out","value":1},
+  "pay.attempt.start#again": {"ref":"pay.inc.out"},
+
+  "pay.attempt.A": {"ref":"mock.charge"},
+  "pay.attempt.A.key": {"ref":"pay.input.key"},
+  "pay.attempt.A.params": {"ref":"pay.input.params"},
+  "pay.attempt.A.start": {"ref":"pay.attempt.start"},
+
+  "pay.attempt.B": {"ref":"mock.timer"},
+  "pay.attempt.B.ms": 3000,
+  "pay.attempt.B.start": {"ref":"pay.attempt.start"},
+
+  "pay.attempt.end.paid": {"ref":"pay.attempt.A.paid"},
+  "pay.attempt.end.declined": {"ref":"pay.attempt.A.declined"},
+  "pay.attempt.end.error#A": {"ref":"pay.attempt.A.failed"},
+  "pay.attempt.end.error#B": {"ref":"pay.attempt.B.failed"},
+  "pay.attempt.end.timeout": {"ref":"pay.attempt.B.elapsed","value":{"ref":"pay.attempt.input"}},
+
+  "pay.attempt.A.stop": {"ref":"pay.attempt.closed"},
+  "pay.attempt.B.stop": {"ref":"pay.attempt.closed"},
+  "pay.attempt.A.watch": {"ref":"pay.attempt.closed","value":5000},
+  "pay.attempt.A.terminate": {"ref":"pay.attempt.A.watch.expired"},
+  "pay.attempt.A.release": {"ref":"pay.attempt.A.stopped"},
+  "pay.attempt.B.release": {"ref":"pay.attempt.B.stopped"},
+
+  "pay.end.paid": {"ref":"pay.attempt.done.paid"},
+  "pay.end.declined": {"ref":"pay.attempt.done.declined"},
+  "pay.end.unknown#error": {"ref":"pay.attempt.done.error"},
+
+  "pay.check": {"ref":"less"},
+  "pay.check.start": {"ref":"pay.attempt.done.timeout"},
+  "pay.check.a": {"ref":"pay.attempt.done.timeout"},
+  "pay.check.b": {"ref":"pay.limit.out"},
+  "pay.end.unknown#exhausted": {"ref":"pay.check.out","when":false,"value":{"reason":"timeout"}},
+
+  "pay.inc": {"ref":"int_add"},
+  "pay.inc.start": {"ref":"pay.check.out","when":true},
+  "pay.inc.a": {"ref":"pay.attempt.done.timeout"},
+  "pay.inc.b": 1,
+
+  "view.paid": {"ref":"pay.done.paid"},
+  "view.declined": {"ref":"pay.done.declined"},
+  "view.unknown": {"ref":"pay.done.unknown"},
+  "view.cancelled": {"ref":"pay.done.cancelled"},
+  "reconcile.unknown": {"ref":"pay.done.unknown","value":{"ref":"request.key"}},
+  "reconcile.cancelled": {"ref":"pay.done.cancelled","value":{"ref":"request.key"}}
+}

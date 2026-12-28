@@ -1,0 +1,330 @@
+{
+  "schema": 1,
+  "entry": "main",
+  "defs": {
+    "Diff": {
+      "params": {
+        "a": "i64",
+        "b": "i64"
+      },
+      "returns": "i64",
+      "body": [
+        {
+          "op": "end",
+          "value": {
+            "op": "prim",
+            "name": "sub",
+            "args": [
+              {
+                "op": "ref",
+                "id": "a"
+              },
+              {
+                "op": "ref",
+                "id": "b"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "Write": {
+      "params": {
+        "cell": {
+          "cell": "i64"
+        },
+        "x": "i64"
+      },
+      "returns": "i64",
+      "body": [
+        {
+          "op": "bind",
+          "target": "written",
+          "value": {
+            "op": "prim",
+            "name": "write",
+            "args": [
+              {
+                "op": "ref",
+                "id": "cell"
+              },
+              {
+                "op": "ref",
+                "id": "x"
+              }
+            ]
+          }
+        },
+        {
+          "op": "end",
+          "value": {
+            "op": "const",
+            "value": 7
+          }
+        }
+      ]
+    },
+    "Read": {
+      "params": {
+        "cell": {
+          "cell": "i64"
+        }
+      },
+      "returns": "i64",
+      "body": [
+        {
+          "op": "end",
+          "value": {
+            "op": "prim",
+            "name": "read",
+            "args": [
+              {
+                "op": "ref",
+                "id": "cell"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "Identity": {
+      "params": {
+        "value": "T"
+      },
+      "returns": "T",
+      "body": [
+        {
+          "op": "end",
+          "value": {
+            "op": "ref",
+            "id": "value"
+          }
+        }
+      ],
+      "type_params": [
+        "T"
+      ]
+    },
+    "main": {
+      "params": {},
+      "returns": "any",
+      "body": [
+        {
+          "op": "bind",
+          "target": "cell",
+          "value": {
+            "op": "prim",
+            "name": "alloc",
+            "args": [
+              {
+                "op": "const",
+                "value": 0
+              }
+            ]
+          }
+        },
+        {
+          "op": "bind",
+          "target": "ordered",
+          "value": {
+            "op": "call",
+            "target": "Diff",
+            "args": [
+              {
+                "port": "b",
+                "value": {
+                  "op": "call",
+                  "target": "Write",
+                  "args": [
+                    {
+                      "port": "cell",
+                      "value": {
+                        "op": "ref",
+                        "id": "cell"
+                      }
+                    },
+                    {
+                      "port": "x",
+                      "value": {
+                        "op": "const",
+                        "value": 5
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "port": "a",
+                "value": {
+                  "op": "call",
+                  "target": "Read",
+                  "args": [
+                    {
+                      "port": "cell",
+                      "value": {
+                        "op": "ref",
+                        "id": "cell"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "op": "bind",
+          "target": "x",
+          "value": {
+            "op": "const",
+            "value": 3
+          }
+        },
+        {
+          "op": "bind",
+          "target": "x",
+          "value": null
+        },
+        {
+          "op": "bind",
+          "target": "x",
+          "value": {
+            "op": "const",
+            "value": 4
+          }
+        },
+        {
+          "op": "end",
+          "value": {
+            "op": "record",
+            "fields": {
+              "ordered": {
+                "op": "ref",
+                "id": "ordered"
+              },
+              "rebound": {
+                "op": "ref",
+                "id": "x"
+              },
+              "exact": {
+                "op": "prim",
+                "name": "add",
+                "args": [
+                  {
+                    "op": "const",
+                    "value": 9223372036854775806
+                  },
+                  {
+                    "op": "const",
+                    "value": 1
+                  }
+                ]
+              },
+              "unicode": {
+                "op": "prim",
+                "name": "concat",
+                "args": [
+                  {
+                    "op": "const",
+                    "value": "你好"
+                  },
+                  {
+                    "op": "const",
+                    "value": "🧪"
+                  }
+                ]
+              },
+              "length": {
+                "op": "prim",
+                "name": "len",
+                "args": [
+                  {
+                    "op": "const",
+                    "value": "你好🧪"
+                  }
+                ]
+              },
+              "collection": {
+                "op": "prim",
+                "name": "remove",
+                "args": [
+                  {
+                    "op": "prim",
+                    "name": "append",
+                    "args": [
+                      {
+                        "op": "list",
+                        "items": [
+                          {
+                            "op": "const",
+                            "value": 1
+                          },
+                          {
+                            "op": "const",
+                            "value": 2
+                          }
+                        ]
+                      },
+                      {
+                        "op": "const",
+                        "value": 3
+                      }
+                    ]
+                  },
+                  {
+                    "op": "const",
+                    "value": 1
+                  }
+                ]
+              },
+              "generic_text": {
+                "op": "call",
+                "target": "Identity",
+                "args": [
+                  {
+                    "port": "value",
+                    "value": {
+                      "op": "const",
+                      "value": "text"
+                    }
+                  }
+                ]
+              },
+              "generic_i64": {
+                "op": "call",
+                "target": "Identity",
+                "args": [
+                  {
+                    "port": "value",
+                    "value": {
+                      "op": "const",
+                      "value": 17
+                    }
+                  }
+                ]
+              },
+              "boolean": {
+                "op": "prim",
+                "name": "eq",
+                "args": [
+                  {
+                    "op": "const",
+                    "value": true
+                  },
+                  {
+                    "op": "const",
+                    "value": true
+                  }
+                ]
+              },
+              "unit": {
+                "op": "const",
+                "value": null
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

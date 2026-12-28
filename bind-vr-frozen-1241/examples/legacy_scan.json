@@ -1,0 +1,290 @@
+{
+  "defs": {
+    "Scan": {
+      "body": [
+        {
+          "op": "bind",
+          "target": "row_index",
+          "value": {
+            "op": "const",
+            "value": 0
+          }
+        },
+        {
+          "body": [
+            {
+              "op": "bind",
+              "target": "row",
+              "value": {
+                "args": [
+                  {
+                    "id": "input",
+                    "op": "ref"
+                  },
+                  {
+                    "id": "row_index",
+                    "op": "ref"
+                  }
+                ],
+                "name": "get",
+                "op": "prim"
+              }
+            },
+            {
+              "body": [],
+              "cond": {
+                "args": [
+                  {
+                    "id": "row",
+                    "op": "ref"
+                  }
+                ],
+                "name": "is_list",
+                "op": "prim"
+              },
+              "else": [
+                {
+                  "op": "end",
+                  "reason": "error",
+                  "value": {
+                    "id": "row",
+                    "op": "ref"
+                  }
+                }
+              ],
+              "mode": "once",
+              "op": "activate"
+            },
+            {
+              "op": "bind",
+              "target": "cell_index",
+              "value": {
+                "op": "const",
+                "value": 0
+              }
+            },
+            {
+              "body": [
+                {
+                  "op": "bind",
+                  "target": "item",
+                  "value": {
+                    "args": [
+                      {
+                        "id": "row",
+                        "op": "ref"
+                      },
+                      {
+                        "id": "cell_index",
+                        "op": "ref"
+                      }
+                    ],
+                    "name": "get",
+                    "op": "prim"
+                  }
+                },
+                {
+                  "body": [
+                    {
+                      "op": "end",
+                      "reason": "ok",
+                      "value": {
+                        "op": "const",
+                        "value": "found"
+                      }
+                    }
+                  ],
+                  "cond": {
+                    "args": [
+                      {
+                        "id": "item",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "found"
+                      }
+                    ],
+                    "name": "eq",
+                    "op": "prim"
+                  },
+                  "else": [],
+                  "mode": "once",
+                  "op": "activate"
+                },
+                {
+                  "body": [
+                    {
+                      "op": "bind",
+                      "target": "cell_index",
+                      "value": {
+                        "args": [
+                          {
+                            "id": "row",
+                            "op": "ref"
+                          }
+                        ],
+                        "name": "len",
+                        "op": "prim"
+                      }
+                    }
+                  ],
+                  "cond": {
+                    "args": [
+                      {
+                        "id": "item",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "skip"
+                      }
+                    ],
+                    "name": "eq",
+                    "op": "prim"
+                  },
+                  "else": [
+                    {
+                      "body": [],
+                      "cond": {
+                        "args": [
+                          {
+                            "id": "item",
+                            "op": "ref"
+                          },
+                          {
+                            "op": "const",
+                            "value": "more"
+                          }
+                        ],
+                        "name": "eq",
+                        "op": "prim"
+                      },
+                      "else": [
+                        {
+                          "op": "end",
+                          "reason": "error",
+                          "value": {
+                            "id": "item",
+                            "op": "ref"
+                          }
+                        }
+                      ],
+                      "mode": "once",
+                      "op": "activate"
+                    }
+                  ],
+                  "mode": "once",
+                  "op": "activate"
+                },
+                {
+                  "op": "bind",
+                  "target": "cell_index",
+                  "value": {
+                    "args": [
+                      {
+                        "id": "cell_index",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": 1
+                      }
+                    ],
+                    "name": "add",
+                    "op": "prim"
+                  }
+                }
+              ],
+              "cond": {
+                "args": [
+                  {
+                    "id": "cell_index",
+                    "op": "ref"
+                  },
+                  {
+                    "args": [
+                      {
+                        "id": "row",
+                        "op": "ref"
+                      }
+                    ],
+                    "name": "len",
+                    "op": "prim"
+                  }
+                ],
+                "name": "lt",
+                "op": "prim"
+              },
+              "else": [],
+              "mode": "keep",
+              "op": "activate"
+            },
+            {
+              "op": "bind",
+              "target": "row_index",
+              "value": {
+                "args": [
+                  {
+                    "id": "row_index",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": 1
+                  }
+                ],
+                "name": "add",
+                "op": "prim"
+              }
+            }
+          ],
+          "cond": {
+            "args": [
+              {
+                "id": "row_index",
+                "op": "ref"
+              },
+              {
+                "args": [
+                  {
+                    "id": "input",
+                    "op": "ref"
+                  }
+                ],
+                "name": "len",
+                "op": "prim"
+              }
+            ],
+            "name": "lt",
+            "op": "prim"
+          },
+          "else": [],
+          "mode": "keep",
+          "op": "activate"
+        },
+        {
+          "op": "end",
+          "reason": "ok",
+          "value": {
+            "op": "const",
+            "value": "not-found"
+          }
+        }
+      ],
+      "exits": [
+        "ok",
+        "error",
+        "cancelled"
+      ],
+      "params": {
+        "input": {
+          "list": "any"
+        }
+      },
+      "returns": "any"
+    }
+  },
+  "entry": "Scan",
+  "schema": 1
+}

@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "entry": "main",
+  "defs": {
+    "main": {
+      "params": {
+        "op": "text",
+        "a": "i64",
+        "b": "i64"
+      },
+      "returns": "i64",
+      "body": [
+        {
+          "op": "activate",
+          "mode": "once",
+          "cond": {
+            "op": "prim",
+            "name": "eq",
+            "args": [
+              {
+                "op": "ref",
+                "id": "op"
+              },
+              {
+                "op": "const",
+                "value": "div"
+              }
+            ]
+          },
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "op": "prim",
+                "name": "div",
+                "args": [
+                  {
+                    "op": "ref",
+                    "id": "a"
+                  },
+                  {
+                    "op": "ref",
+                    "id": "b"
+                  }
+                ]
+              }
+            }
+          ],
+          "else": [
+            {
+              "op": "end",
+              "value": {
+                "op": "prim",
+                "name": "add",
+                "args": [
+                  {
+                    "op": "ref",
+                    "id": "a"
+                  },
+                  {
+                    "op": "ref",
+                    "id": "b"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
