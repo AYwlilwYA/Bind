@@ -1,0 +1,216 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="bind-session" content="__BIND_TOKEN__"><title>Bind · 对象积木编辑器</title>
+<style>
+:root{--ink:#16304c;--muted:#66768a;--line:#d3ddeb;--blue:#2865ac;--bg:#eaf1f9;--panel:#fff}
+*{box-sizing:border-box}body{font:15px system-ui,sans-serif;margin:0;color:var(--ink);background:var(--bg)}button,input,select,textarea{font:inherit;color:inherit}button{background:#fff;border:1px solid #aabbd2;border-radius:7px;padding:6px 10px;cursor:pointer}button:hover{background:#e7f1ff}button.primary{background:#2865ac;color:white;border-color:#2865ac}button:disabled{opacity:.45;cursor:not-allowed}input,select,textarea{border:1px solid #b9c8dc;border-radius:6px;padding:6px;background:white;max-width:100%}textarea{width:100%;min-height:58px}header{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:white;padding:12px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}header strong{font-size:19px}header .spacer{flex:1}small{color:var(--muted)}.pill{display:inline-block;padding:3px 8px;border-radius:99px;background:#dce9ff;color:#174a86;font-size:12px}.grid{display:grid;grid-template-columns:230px minmax(400px,1fr) 340px;gap:12px;padding:12px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px;min-width:0}.panel h2{font-size:17px;margin:0 0 12px}.tree details{margin:7px 0}summary{cursor:pointer}.tree button{width:100%;text-align:left;margin:3px 0}.tree button.active{border-color:#2865ac;background:#dceaff}.tree .module{font-weight:600}.meta{font-size:13px;color:var(--muted);margin:8px 0}.toolbar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.ports{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#f4f8ff;border:1px solid #ccd9ed;padding:10px;border-radius:10px;margin-bottom:12px}.port{border-radius:20px;background:#ddeafb;color:#234e80;border-color:#9fbce0;font-size:13px}.port.output{background:#d8f4da;color:#185b2d;border-color:#9dd7a3}.flow{display:flex;flex-direction:column;gap:7px}.block{position:relative;border-radius:9px;border:1px solid #558ed5;background:#d7e8fb;padding:10px;border-left:7px solid #4685c7;cursor:pointer;overflow-wrap:anywhere}.block::before{content:'';position:absolute;top:-5px;left:20px;width:21px;height:7px;border-radius:3px 3px 0 0;background:#4685c7}.block.control{background:#ffefc2;border-color:#dac064;border-left-color:#d4a638}.block.control::before{background:#d4a638}.block.call{background:#e9e0fb;border-color:#ad95d9;border-left-color:#8f70c4}.block.call::before{background:#8f70c4}.block.end{background:#d9f1df;border-color:#90cda4;border-left-color:#58a46e}.block.end::before{background:#58a46e}.block.selected{outline:3px solid #224e83}.block.dragover{outline:3px dashed #fa9730}.block .line{font-weight:650;margin-bottom:5px}.branch{margin:8px 0 2px 15px;border-left:3px solid #b99237;padding:7px 0 7px 12px;display:flex;flex-direction:column;gap:7px}.branch small{font-weight:600}.chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}.chips button{font-size:12px;padding:3px 7px}.smalllink{font-size:12px;color:#285c9c}.hint{background:#fff4cc;padding:9px;border-radius:8px;font-size:13px}.note{background:#fff2b2;border:1px solid #e1c764;border-radius:10px;padding:9px;white-space:pre-wrap;overflow-wrap:anywhere;margin:7px 0}.note small{font-size:10px}.note .bar{display:flex;gap:4px;margin-top:6px}.separator{height:1px;background:var(--line);margin:12px 0}.status{padding:8px 10px;border-radius:8px;background:#eef4ff;border:1px solid #c7d7ef;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:10px}.status.good{background:#dff4e7;border-color:#9bd0ae}.status.bad{background:#ffe6e3;border-color:#e4a19a}.row{display:flex;gap:6px;align-items:center;margin:6px 0;flex-wrap:wrap}.row label{min-width:75px;font-size:13px}.row input{flex:1}.row select{flex:1}.callbox{border:1px solid #b7a5dc;border-radius:8px;padding:9px;background:#f3edff;margin:8px 0}.connector{background:#fff;border-radius:7px;padding:6px;margin:5px 0;border:1px solid #d3c5f1}.connector .arrow{color:#7550b7;font-weight:bold}.unmatched{color:#a33;font-weight:bold}.form{border:1px solid var(--line);padding:10px;background:#f8fbff;border-radius:10px;margin:8px 0}.form h3{font-size:14px;margin:0 0 8px}.run{margin-top:12px}.run pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef3fa;padding:8px;border-radius:7px}.impact{font-size:12px;max-height:220px;overflow:auto}.flow-note{font-size:12px;color:#496078}.hidden{display:none}dialog{max-width:90vw;width:1000px;border:1px solid #b8c8dc;border-radius:12px}dialog textarea{height:65vh;font:13px monospace}.mobile{display:none}@media(max-width:1050px){.grid{grid-template-columns:185px 1fr}.right{grid-column:1/-1}}@media(max-width:650px){.grid{display:block;padding:7px}.panel{margin-bottom:8px}.tree{max-height:220px;overflow:auto}.mobile{display:block}header{padding:8px}.block{padding:8px}.branch{margin-left:6px;padding-left:8px}}
+</style></head><body>
+<header><strong>Bind · 对象积木编辑器</strong><span class="pill">本地真实事务</span><select id="project"></select><span id="revision" class="pill">加载中</span><span class="spacer"></span><button id="source-btn">权威源图</button><button id="reload-btn">刷新</button></header>
+<div class="grid">
+ <aside class="panel tree"><h2>项目 / 模块 / 定义</h2><div id="tree"></div><button id="new-def" class="primary">＋ 新建函数</button><p class="meta">调用只连接同一个目标定义；展开不会复制实现。</p></aside>
+ <main class="panel"><h2 id="def-title">程序积木</h2><div id="def-desc" class="meta"></div><div id="ports" class="ports"></div><div class="toolbar" id="edit-toolbar"><button id="insert-btn" class="primary">＋ 插入积木</button><button id="signature-btn">编辑输入/输出端口</button><button id="up-btn">↑ 上移</button><button id="down-btn">↓ 下移</button><button id="delete-btn">移除积木</button></div><div id="inline-form"></div><p class="mobile hint">手机可点选积木后用上移 / 下移；桌面也可拖动排序。</p><div id="flow" class="flow"></div>
+ <section class="run"><h2>实际运行</h2><div class="row"><label>入口</label><input id="run-entry"></div><label>输入（JSON 稳定端口）</label><textarea id="run-args">{"source":5}</textarea><button id="run-btn" class="primary">执行当前版本</button><pre id="run-result">等待运行</pre></section></main>
+ <aside class="panel right"><h2>当前对象 / 便签</h2><div id="selection" class="meta">点击积木、端口或定义</div><div id="object-properties"></div><div id="notes"></div><textarea id="note-text" placeholder="在这个真实对象贴一张独立便签"></textarea><button id="add-note" class="primary">＋ 贴便签</button><div class="separator"></div><h2>事务检查</h2><div id="status" class="status">提交后重新检查语言类型和独立业务合同。未通过时旧版本不变。</div><div id="impact" class="impact"></div></aside>
+</div><dialog id="source-dialog"><h2>当前唯一权威源图（只读投影）</h2><textarea id="source-text" readonly></textarea><button id="close-source">关闭</button></dialog>
+<script>
+"use strict";
+const token=document.querySelector('meta[name="bind-session"]').content;
+const $=id=>document.getElementById(id);
+const S={projects:[],project:"demo",tree:null,def:null,view:null,objects:new Map(),selected:null,drag:null,editable:false,head:0,catalog:null,selectionSeq:0,viewSeq:0,treeSeq:0};
+function el(tag,text=null,cls=null){const n=document.createElement(tag);if(text!==null)n.textContent=text;if(cls)n.className=cls;return n}
+function add(parent,...children){for(const x of children)if(x)parent.append(x);return parent}
+function clear(n){n.replaceChildren()}
+function button(text,f,cls=null){const b=el("button",text,cls);b.type="button";b.addEventListener("click",e=>{e.stopPropagation();f(e)});return b}
+function readJSON(text){try{return JSON.parse(text)}catch(e){throw Error("请输入合法 JSON 值（字符串带引号）")}}
+function j(x){return JSON.stringify(x)}
+function projectInfo(){return S.projects.find(p=>p.id===S.project)}
+async function api(path,body=null){
+ const options={headers:{"X-Bind-Session":token}};if(body){options.method="POST";options.headers["Content-Type"]="application/json";options.body=JSON.stringify({project:S.project,...body})}
+ const url=path+(body?"":(path.includes("?")?"&":"?")+"project="+encodeURIComponent(S.project));
+ const response=await fetch(url,options);return await response.json()
+}
+function resultStatus(ok,message,details={}){
+ $("status").className="status "+(ok?"good":"bad");$("status").textContent=message;
+ const area=$("impact");clear(area);const impact=details.impact||details;
+ if(impact.changed_definitions?.length)add(area,el("p","实际改变定义："+impact.changed_definitions.join("、")));
+ if(impact.affected_calls?.length){add(area,el("strong","受影响调用（真实稳定ID）"));for(const row of impact.affected_calls.slice(0,12))add(area,el("div",row.phase+" "+row.caller+" → "+row.target))}
+ if(impact.unaligned_ports?.length){add(area,el("strong","未对齐端口"));for(const row of impact.unaligned_ports)add(area,el("div",row.caller+" → "+row.target+" 缺："+row.missing.join("、")+" 多："+row.extra.join("、"),"unmatched"))}
+ if(details.results){for(const r of details.results)add(area,el("div",(r.passed?"✓ ":"✗ ")+r.id+" 期望 "+j(r.expected)+"；实际 "+j(r.actual)))}
+}
+async function submit(action){
+ const project=S.project;
+ if(!S.editable){resultStatus(false,"编译器示例只读语义；可继续贴便签。");return false}
+ const r=await api("/api/edit",{expect:S.head,action});
+ if(project!==S.project)return r.ok;
+ if(!r.ok){resultStatus(false,r.code+"：候选未发布，项目修订 "+S.head+" 保持原样。\n"+r.message,r.details||{});if(r.code==="E_STALE")await reload();return false}
+ resultStatus(true,"已提交真实源对象事务，修订 "+r.result.head+"。"+(r.result.business?" 独立业务检查 "+r.result.business.passed+" 项通过。":"") ,r.result);
+ await reload(S.def);return true
+}
+async function noteAction(path,body){
+ const project=S.project,aid=body.anchor||S.selected?.id;
+ const r=await api(path,{expect:S.head,...body});
+ if(project!==S.project)return;
+ if(!r.ok){resultStatus(false,r.code+"："+r.message);return}
+ resultStatus(true,"便签已保存。执行语义源未改变，项目修订 "+r.result.head);
+ await reload(S.def);if(aid&&project===S.project)await selectAnchor(aid)
+}
+async function reload(preferred=null){
+ const project=S.project,ticket=++S.treeSeq;
+ const r=await api("/api/tree");if(project!==S.project||ticket!==S.treeSeq)return;
+ if(!r.ok){resultStatus(false,r.message);return}
+ S.tree=r.result;S.head=S.tree.head.head;S.editable=projectInfo().editable;$("revision").textContent="项目 "+S.head+" / 源 "+S.tree.head.program_rev;
+ renderTree();const defs=S.tree.modules.flatMap(m=>m.definitions);const def=preferred&&defs.some(d=>d.id===preferred)?preferred:S.def&&defs.some(d=>d.id===S.def)?S.def:S.tree.entry;
+ await openDef(def,false)
+}
+function renderTree(){
+ clear($("tree"));
+ add($("tree"),button("📁 "+projectInfo().title,()=>selectAnchor(S.tree.application_anchor)));
+ for(const m of S.tree.modules){const box=el("details");box.open=true;add(box,el("summary",m.id+" · "+m.definitions.length+" 定义","module"));if(m.anchor)add(box,button("模块便签",()=>selectAnchor(m.anchor)));
+  for(const d of m.definitions){const b=button("ƒ "+d.id+(d.notes?" · "+d.notes+"✎":""),()=>openDef(d.id));if(d.id===S.def)b.className="active";add(box,b)}
+  add($("tree"),box)
+ }
+ $("new-def").disabled=!S.editable
+}
+async function openDef(did,refreshTree=true){
+ const project=S.project,ticket=++S.viewSeq;++S.selectionSeq;S.selected=null;
+ const r=await api("/api/definition?def="+encodeURIComponent(did));if(project!==S.project||ticket!==S.viewSeq)return;
+ if(!r.ok){resultStatus(false,r.message);return}
+ S.def=did;S.view=r.result;S.head=r.result.head.head;S.objects=new Map(r.result.objects.map(o=>[o.id,o]));S.selected=null;
+ $("def-title").textContent="ƒ "+did;$("run-entry").value=did;
+ const actual=S.view.definition.params;
+ const args={};for(const [k,v] of Object.entries(actual)){args[k]=v==="i64"?5:v==="text"?"":v==="bool"?false:null}
+ $("run-args").value=JSON.stringify(args);
+ const da=S.view.objects.find(o=>o.kind==="definition");$("def-desc").textContent=da?.notes?.[0]?.text||"真实源定义";
+ clear($("inline-form"));clear($("ports"));
+ for(const [k,type] of Object.entries(actual)){
+  const port=S.view.objects.find(o=>o.kind==="port"&&o.selector.port===k);
+  add($("ports"),button("入 ◉ "+k+":"+j(type),()=>selectAnchor(port.id),"port"))
+ }
+ add($("ports"),el("span","→"));
+ const ret=S.view.objects.find(o=>o.kind==="return");add($("ports"),button("出 ◉ "+j(S.view.definition.returns),()=>selectAnchor(ret.id),"port output"));
+ clear($("flow"));renderSteps(S.view.flow.steps,$("flow"));
+ if(refreshTree)renderTree();await selectAnchor(da.id);
+ for(const id of ["insert-btn","signature-btn","new-def"])$(id).disabled=!S.editable;
+}
+function samePath(a,b){return JSON.stringify(a)===JSON.stringify(b)}
+function pref(path,prefix){return path&&prefix.every((x,i)=>path[i]===x)}
+function related(path){
+ return [...S.objects.values()].filter(o=>["call","value","condition","data_edge"].includes(o.kind)&&pref(o.selector.path,path)&&!["body","else"].includes(o.selector.path[path.length])&&o.selector.path.length<=path.length+3&&(o.kind==="call"||o.kind==="condition"||o.kind==="data_edge"||o.label==="literal payload"))
+}
+function renderSteps(steps,parent){
+ for(const step of steps){const obj=S.objects.get(step.anchor);if(!obj)continue;const op=obj.sample?.op;
+  const block=el("div",null,"block "+(step.body?"control":op==="end"?"end":related(step.path).some(o=>o.kind==="call")?"call":""));
+  block.dataset.anchor=obj.id;block.dataset.path=j(step.path);block.setAttribute("role","button");block.tabIndex=0;block.draggable=S.editable;
+  block.addEventListener("click",e=>{e.stopPropagation();selectAnchor(obj.id)});
+  block.addEventListener("keydown",e=>{if(e.key==="Enter"){e.stopPropagation();selectAnchor(obj.id)}});
+  block.addEventListener("dragstart",e=>{e.stopPropagation();S.drag={anchor:obj.id,path:step.path};e.dataTransfer.setData("text/plain",obj.id);e.dataTransfer.effectAllowed="move"});
+  block.addEventListener("dragover",e=>{if(!S.drag)return;e.preventDefault();e.stopPropagation();block.classList.add("dragover")});
+  block.addEventListener("dragleave",()=>block.classList.remove("dragover"));
+  block.addEventListener("drop",e=>{e.preventDefault();e.stopPropagation();block.classList.remove("dragover");const drag=S.drag;S.drag=null;if(!drag||drag.anchor===obj.id)return;
+   if(!samePath(drag.path.slice(0,-1),step.path.slice(0,-1))){resultStatus(false,"当前编辑器仅在同一个语句块内拖动排序（不会猜测跨块对象身份）。");return}
+   submit({op:"move",anchor:drag.anchor,to_index:step.path.at(-1)})
+  });
+  add(block,el("div",step.line,"line"));
+  if(step.notes)add(block,el("span",step.notes+" 便签","pill"));
+  const chips=el("div",null,"chips");
+  for(const o of related(step.path)){
+   if(o.kind==="call"){add(chips,button("调用 "+o.sample.target,()=>selectAnchor(o.id)),button("展开 "+o.sample.target+" ↗",()=>openDef(o.sample.target)))}
+   else if(o.kind==="condition")add(chips,button("条件对象",()=>selectAnchor(o.id)));
+   else if(o.kind==="data_edge"&&o.sample?.port)add(chips,button("连线 "+o.sample.port,()=>selectAnchor(o.id)));
+   else if(o.label==="literal payload")add(chips,button("常量 "+j(o.sample),()=>selectAnchor(o.id)))
+  }
+  if(chips.childElementCount)add(block,chips);
+  if(step.body){const b=el("div",null,"branch");add(b,el("small",step.control.includes("重复")?"重复主体":"条件成立时"));renderSteps(step.body,b);add(block,b)}
+  if(step.alternative?.length){const b=el("div",null,"branch");add(b,el("small",step.alternative_label));renderSteps(step.alternative,b);add(block,b)}
+  add(parent,block)
+ }
+}
+async function selectAnchor(aid){
+ const project=S.project,ticket=++S.selectionSeq;
+ const r=await api("/api/notes?anchor="+encodeURIComponent(aid));if(project!==S.project||ticket!==S.selectionSeq||!r.ok)return;
+ S.selected=r.result.anchor;document.querySelectorAll(".block").forEach(n=>n.classList.toggle("selected",n.dataset.anchor===aid));
+ $("selection").textContent=S.selected.kind+" · "+S.selected.label+" · 稳定锚 "+aid.slice(0,8)+"…";
+ clear($("notes"));for(const n of r.result.notes){const card=el("div",null,"note");add(card,el("small","便签 "+n.id.slice(0,8)+" · v"+n.version),el("div",n.text));
+  const bar=el("div",null,"bar");add(bar,button("修改",()=>{clear(card);let inp=el("textarea");inp.value=n.text;add(card,inp,button("保存",()=>noteAction("/api/note/edit",{note_id:n.id,text:inp.value}),"primary"))}),button("删除",()=>noteAction("/api/note/delete",{note_id:n.id})));add(card,bar);add($("notes"),card)
+ }
+ renderProperties();const movable=S.editable&&S.selected.kind==="operation";$("up-btn").disabled=!movable;$("down-btn").disabled=!movable;$("delete-btn").disabled=!movable;
+}
+function inputExpr(defaultValue=null){
+ const row=el("div",null,"row"),kind=el("select"),value=el("input");
+ for(const [v,name] of [["const","常量(JSON)"],["ref","变量槽"]]){const o=el("option",name);o.value=v;add(kind,o)}
+ if(defaultValue?.op==="ref"){kind.value="ref";value.value=defaultValue.id}
+ else {kind.value="const";value.value=defaultValue?.op==="const"?j(defaultValue.value):"0"}
+ add(row,kind,value);return {row,get:()=>kind.value==="ref"?{op:"ref",id:value.value}:{op:"const",value:readJSON(value.value)}}
+}
+function expressionText(x){if(!x)return "未连接";if(x.op==="ref")return x.id;if(x.op==="const")return j(x.value);if(x.op==="call")return "调用 "+x.target;return x.op}
+function renderProperties(){
+ const p=$("object-properties");clear(p);const o=S.objects.get(S.selected?.id);if(!o)return;
+ add(p,el("small","源路径： "+j(o.selector.path||o.selector.port||o.selector.slot||o.selector.def)));
+ if(o.label==="literal payload"){const input=el("textarea");input.value=j(o.sample);add(p,el("p","实际常量值"),input,button("提交常量修改",()=>{try{submit({op:"constant",anchor:o.id,value:readJSON(input.value)})}catch(e){resultStatus(false,e.message)}}, "primary"))}
+ if(o.kind==="call"){
+  const dest=S.tree.modules.flatMap(m=>m.definitions).find(d=>d.id===o.sample.target);
+  if(dest){const box=el("div",null,"callbox");add(box,button("打开同一个定义 "+dest.id+" ↗",()=>openDef(dest.id)));
+   for(const [port,type] of Object.entries(dest.ports)){
+    const e=o.sample.args?.find(e=>e.port===port),conn=el("div",null,"connector");add(conn,el("strong",port+" : "+j(type)),el("div",(e?expressionText(e.value):"未连接")+" → "+port,e?"arrow":"unmatched"));
+    const input=inputExpr(e?.value);add(conn,input.row,button("连接 / 替换",()=>{try{submit({op:"connect",anchor:o.id,port,value:input.get()})}catch(e){resultStatus(false,e.message)}}, "primary"));
+    if(e)add(conn,button("断开",()=>submit({op:"disconnect",anchor:o.id,port})));
+    add(box,conn)
+   }add(p,box)
+  }
+ }
+ Array.from(p.querySelectorAll("input,select,textarea,button")).forEach(x=>{if(!S.editable&&x.textContent!=="") {if(x.tagName!=="BUTTON"||!x.textContent.includes("打开同一个定义"))x.disabled=true}})
+}
+function selectedOperation(){return S.objects.get(S.selected?.id)}
+function moveOffset(offset){
+ const o=selectedOperation();if(o?.kind!=="operation")return;const path=o.selector.path,p=path.slice(0,-1),i=path.at(-1);
+ let list=S.view.definition;for(const x of p)list=list[x];const j=i+offset;if(j<0||j>=list.length)return;
+ submit({op:"move",anchor:o.id,to_index:j})
+}
+function insertForm(){
+ const host=$("inline-form");clear(host);const form=el("div",null,"form");add(form,el("h3","插入真实源积木"));const kind=el("select");
+ for(const [v,t] of [["bind","绑定常量/变量"],["call","调用函数并绑定结果"],["prim","计算加法/减法"],["if","条件选择"],["loop","条件重复"],["end","返回值"]]){let o=el("option",t);o.value=v;add(kind,o)}
+ const slot=el("input");slot.value="new_value";const fields=el("div");const targetMode=el("select");
+ for(const [v,t] of [["before","选中语句前（或主块返回前）"],["body","选中控制块主体末尾"],["else","选中控制块否则分支末尾"]]){const o=el("option",t);o.value=v;add(targetMode,o)}
+ add(form,kind,el("p","目标局部槽"),slot,el("p","插入位置"),targetMode,fields);
+ let read;
+ function draw(){clear(fields);
+  if(["bind","end"].includes(kind.value)){const x=inputExpr();add(fields,x.row);read=()=>kind.value==="end"?{op:"end",value:x.get()}:{op:"bind",target:slot.value,value:x.get()}}
+  else if(kind.value==="call"){const target=el("select");for(const d of S.tree.modules.flatMap(m=>m.definitions)){const o=el("option",d.id);o.value=d.id;add(target,o)}const ports=el("div");add(fields,target,ports);let readers={};
+   function drawPorts(){clear(ports);readers={};const d=S.tree.modules.flatMap(m=>m.definitions).find(x=>x.id===target.value);for(const [id,t] of Object.entries(d.ports)){const x=inputExpr();readers[id]=x.get;add(ports,el("small",id+" : "+j(t)),x.row)}}
+   target.onchange=drawPorts;drawPorts();read=()=>({op:"bind",target:slot.value,value:{op:"call",target:target.value,args:Object.entries(readers).map(([port,fn])=>({port,value:fn()}))}})
+  }else {const prim=el("select");const ids=kind.value==="prim"?["add","sub"]:["lt","le","eq","gt","ge"];
+    for(const id of ids){const o=el("option",S.catalog.canonical[id].display.zh.label);o.value=id;add(prim,o)}
+    const a=inputExpr(),b=inputExpr();add(fields,prim,a.row,b.row);read=()=>{const expr={op:"prim",name:prim.value,args:[a.get(),b.get()]};return kind.value==="prim"?{op:"bind",target:slot.value,value:expr}:{op:"activate",mode:kind.value==="if"?"once":"keep",cond:expr,body:[],else:[]}}
+  }
+ }
+ kind.onchange=draw;draw();
+ add(form,button("插入并提交",()=>{try{const o=selectedOperation();let block=["body"],index=Math.max(0,S.view.definition.body.length-1);
+   if(o?.kind==="operation"){const p=o.selector.path;if(targetMode.value==="before"){block=p.slice(0,-1);index=p.at(-1)}else{const list=o.sample[targetMode.value];if(!Array.isArray(list))throw Error("所选不是对应控制块");block=[...p,targetMode.value];index=list.length}}
+   submit({op:"insert",def:S.def,block,index,statement:read()})
+ }catch(e){resultStatus(false,e.message)}},"primary"),button("关闭",()=>clear(host)));add(host,form)
+}
+function signatureForm(isNew=false){
+ const host=$("inline-form");clear(host);const form=el("div",null,"form");add(form,el("h3",isNew?"新建稳定 DefID":"实际函数签名编辑"));
+ const id=el("input");id.value=isNew?"new_function":S.def;id.disabled=!isNew;add(form,id);
+ const rows=el("div");add(form,el("small","输入稳定 PortID 和声明类型"),rows);
+ function row(name="",type="i64"){
+  const r=el("div",null,"row");const n=el("input");n.value=name;n.placeholder="PortID";const t=el("input");t.value=typeof type==="string"?type:j(type);t.placeholder="i64 / bool / text / any";add(r,n,t,button("移除端口",()=>r.remove()));r.dataset.portrow="1";add(rows,r)
+ }
+ if(!isNew)for(const [k,v] of Object.entries(S.view.definition.params))row(k,v)
+ add(form,button("＋ 输入端口",()=>row()));
+ const ret=el("input");ret.value=isNew?"i64":typeof S.view.definition.returns==="string"?S.view.definition.returns:j(S.view.definition.returns);add(form,el("p","返回类型"),ret);
+ const sync=el("input");sync.type="checkbox";const lab=el("label","同步断开已删除端口的所有静态调用边（明确批准）");lab.prepend(sync);if(!isNew)add(form,lab);
+ const initial=el("input");initial.value="0";if(isNew)add(form,el("p","初始返回常量（JSON）"),initial);
+ const type=x=>x.startsWith("{")?readJSON(x):x;
+ add(form,button("提交签名",()=>{try{const params={};for(const r of rows.children){const [n,t]=r.querySelectorAll("input");if(!n.value||Object.hasOwn(params,n.value))throw Error("端口必须非空、唯一");params[n.value]=type(t.value)}
+  if(isNew)submit({op:"new_definition",id:id.value,definition:{params,returns:type(ret.value),body:[{op:"end",value:{op:"const",value:readJSON(initial.value)}}]}})
+  else submit({op:"signature",def:S.def,params,returns:type(ret.value),propagate_remove:sync.checked})
+ }catch(e){resultStatus(false,e.message)}},"primary"),button("关闭",()=>clear(host)));add(host,form)
+}
+$("up-btn").onclick=()=>moveOffset(-1);$("down-btn").onclick=()=>moveOffset(1);
+$("delete-btn").onclick=()=>{const o=selectedOperation();if(o?.kind==="operation")submit({op:"delete",anchor:o.id})};
+$("insert-btn").onclick=insertForm;$("signature-btn").onclick=()=>signatureForm(false);$("new-def").onclick=()=>signatureForm(true);
+$("add-note").onclick=()=>{if(!S.selected){resultStatus(false,"先选择一个对象");return}const text=$("note-text").value;if(!text.trim())return;noteAction("/api/note/add",{anchor:S.selected.id,text});$("note-text").value=""};
+$("run-btn").onclick=async()=>{try{const r=await api("/api/run",{entry:$("run-entry").value,args:readJSON($("run-args").value)});$("run-result").textContent=r.ok?JSON.stringify(r.result.execution,null,2):r.code+" "+r.message}catch(e){$("run-result").textContent=e.message}};
+$("source-btn").onclick=async()=>{const r=await api("/api/source");if(r.ok){$("source-text").value=r.result.source;$("source-dialog").showModal()}};$("close-source").onclick=()=>$("source-dialog").close();
+$("reload-btn").onclick=()=>reload();$("project").onchange=()=>{S.project=$("project").value;S.def=null;reload()};
+(async()=>{const [pr,cat]=await Promise.all([api("/api/projects"),api("/api/catalog")]);if(!pr.ok||!cat.ok){resultStatus(false,"启动失败");return};S.projects=pr.result;S.catalog=cat.result;for(const p of S.projects){const o=el("option",p.title);o.value=p.id;add($("project"),o)}await reload();})();
+</script></body></html>

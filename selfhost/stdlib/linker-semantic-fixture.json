@@ -1,0 +1,180 @@
+{
+  "schema": "bind-bundle-v1",
+  "entry": {
+    "package": "app",
+    "version": "1",
+    "def": "main"
+  },
+  "packages": [
+    {
+      "id": "app",
+      "version": "1",
+      "exports": [],
+      "defs": {
+        "main": {
+          "params": {},
+          "returns": "i64",
+          "body": [
+            {
+              "op": "bind",
+              "target": "f",
+              "value": {
+                "op": "call",
+                "target": "make",
+                "args": []
+              }
+            },
+            {
+              "op": "end",
+              "value": {
+                "op": "invoke",
+                "value": {
+                  "op": "ref",
+                  "id": "f"
+                },
+                "args": [
+                  {
+                    "port": "x",
+                    "value": {
+                      "op": "const",
+                      "value": 9
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "make": {
+          "params": {},
+          "returns": {
+            "closure": {
+              "target": {
+                "package": "lib",
+                "version": "1",
+                "def": "id"
+              },
+              "params": {
+                "x": "i64"
+              },
+              "returns": "i64"
+            }
+          },
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "op": "closure",
+                "target": {
+                  "package": "lib",
+                  "version": "1",
+                  "def": "id"
+                },
+                "captures": []
+              }
+            }
+          ]
+        },
+        "spawn_main": {
+          "params": {},
+          "returns": "any",
+          "body": [
+            {
+              "op": "bind",
+              "target": "group",
+              "value": {
+                "op": "prim",
+                "name": "group_new",
+                "args": [
+                  {
+                    "op": "const",
+                    "value": 1
+                  },
+                  {
+                    "op": "const",
+                    "value": 10
+                  }
+                ]
+              }
+            },
+            {
+              "op": "spawn",
+              "target": {
+                "package": "lib",
+                "version": "1",
+                "def": "id"
+              },
+              "args": [
+                {
+                  "port": "x",
+                  "value": {
+                    "op": "const",
+                    "value": 9
+                  }
+                }
+              ],
+              "bind": "ticket",
+              "group": {
+                "op": "ref",
+                "id": "group"
+              }
+            },
+            {
+              "op": "bind",
+              "target": "closed",
+              "value": {
+                "op": "prim",
+                "name": "group_close",
+                "args": [
+                  {
+                    "op": "ref",
+                    "id": "group"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "join",
+              "group": {
+                "op": "ref",
+                "id": "group"
+              },
+              "target": "done"
+            },
+            {
+              "op": "end",
+              "value": {
+                "op": "ref",
+                "id": "done"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "lib",
+      "version": "1",
+      "exports": [
+        "id"
+      ],
+      "defs": {
+        "id": {
+          "params": {
+            "x": "i64"
+          },
+          "returns": "i64",
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "op": "ref",
+                "id": "x"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

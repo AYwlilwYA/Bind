@@ -1,0 +1,25 @@
+{
+  "calls": {
+    "bind_add": {
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "ports": [
+        "a",
+        "b"
+      ],
+      "source_parameters": [
+        "a",
+        "b"
+      ],
+      "target": {
+        "def": "c.add",
+        "package": "Bind.Native",
+        "version": "1"
+      }
+    }
+  },
+  "schema": "bind-foreign-call-v1",
+  "streams": {}
+}

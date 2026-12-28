@@ -1,0 +1,489 @@
+--- a/include/versions.hpp
++++ b/include/versions.hpp
+@@ -13,6 +13,7 @@
+     std::uint64_t revision = 0;
+     std::shared_ptr<const Program> program;
+     std::shared_ptr<const Json> graph;
++    std::string store_id; // host-pinned source authority for edit preview identities
+ };
+ 
+ struct VersionSweep {
+@@ -35,6 +36,11 @@
+     std::uint64_t bind(const Json::Array& path,const Json& value,
+                        std::optional<std::uint64_t> expected={},
+                        bool allow_incompatible=false,std::stop_token stop={});
++    // Disjoint non-null structural edits form ONE compile/validate/CAS
++    // transaction, with the original expected revision required.
++    std::uint64_t bind_batch(const std::vector<std::pair<Json::Array,Json>>& edits,
++                             std::uint64_t expected,bool allow_incompatible=false,
++                             std::stop_token stop={});
+     std::uint64_t rollback(std::uint64_t target,
+                            std::optional<std::uint64_t> expected={},
+                            bool allow_incompatible=false,std::stop_token stop={});
+--- a/src/versions.cpp
++++ b/src/versions.cpp
+@@ -122,7 +122,7 @@
+     std::lock_guard guard(lock_);
+     auto version=rev.value_or(head_);
+     const auto& snapshot=require(version);
+-    return VersionPin{version,snapshot.program,snapshot.graph};
++    return VersionPin{version,snapshot.program,snapshot.graph,store_id_};
+ }
+ VersionStore::Path VersionStore::path_of(const Json::Array& input) {
+     if(input.empty() || input.size()>192)bad_version("invalid bind path length");
+@@ -313,6 +313,34 @@
+     auto graph=set_at(old_value,path,0,replacement);
+     overlays.emplace(path,std::move(replacement));
+     return publish(std::move(graph),std::move(overlays),parent,rev,std::move(old_program),allow_incompatible,stop);
++}
++std::uint64_t VersionStore::bind_batch(const std::vector<std::pair<Json::Array,Json>>& edits,
++        std::uint64_t expected,bool allow_incompatible,std::stop_token stop){
++    reject_reentry();check_stop(stop);
++    if(edits.empty()||edits.size()>4096)bad_version("invalid structural batch size");
++    std::vector<std::pair<Path,Value>> normalized;
++    normalized.reserve(edits.size());
++    for(const auto& [input,value]:edits){
++        if(value.is_null())bad_version("batch requires explicit non-null replacements");
++        auto path=path_of(input);
++        for(const auto& [other,_]:normalized)
++            if(within(path,other)||within(other,path))bad_version("overlapping structural batch paths");
++        normalized.emplace_back(std::move(path),from_json(value));
++    }
++    uint64_t parent,rev;Value candidate;Overlays overlays;std::shared_ptr<const Program> old_program;
++    {
++        std::lock_guard guard(lock_);expect(expected);parent=head_;rev=next_;
++        const auto& snapshot=require(parent);candidate=snapshot.value;overlays=snapshot.overlays;old_program=snapshot.program;
++    }
++    for(auto& [path,replacement]:normalized){
++        for(auto it=overlays.begin();it!=overlays.end();){
++            if(within(path,it->first))it=overlays.erase(it);else ++it;
++        }
++        candidate=set_at(candidate,path,0,replacement);
++        overlays.emplace(path,std::move(replacement));
++    }
++    // No intermediate invalid signatures or caller states are published.
++    return publish(std::move(candidate),std::move(overlays),parent,rev,std::move(old_program),allow_incompatible,stop);
+ }
+ std::uint64_t VersionStore::rollback(std::uint64_t target,
+                                      std::optional<std::uint64_t> expected,bool allow_incompatible,std::stop_token stop){
+--- /dev/null
++++ b/include/port_editor.hpp
+@@ -0,0 +1,43 @@
++#pragma once
++#include "versions.hpp"
++namespace bind {
++
++enum class PortOperation { Add, Remove, RenameId, Retype };
++struct PortEdit {
++    std::string definition_id;
++    PortOperation operation=PortOperation::Add;
++    std::string port_id;          // existing or newly added stable semantic ID
++    std::optional<std::string> new_id; // only explicit RenameId
++    std::optional<Json> type;    // Add/Retype
++    std::optional<std::string> type_from; // explicit existing PortID, Add/Retype
++    std::optional<Json> default_literal; // Add only, const data not source code
++    std::map<std::string,Json,std::less<>> site_values; // explicit expression per queried site
++    bool capture_added_in_closures=false; // explicit policy, keeps remaining interface stable
++    bool permit_drop_evaluation=false;    // Remove only; argument may have effects/traps
++    std::optional<Json::Array> replacement_body; // authoritative target-body edit if needed
++};
++// Host/UI request adapter; no ambient compiler, validator or authority in JSON.
++PortEdit parse_port_edit(const Json& request);
++Json encode_port_edit(const PortEdit&);
++
++struct PortPreview {
++    Json report;
++    std::vector<std::pair<Json::Array,Json>> definition_edits;
++};
++
++// Native object-graph editing, never text matching. Each site ID is scoped to
++// exact protected store + base revision + source route + node fingerprint; stable PortIDs
++// remain authoritative independently of source/display order.
++class StablePortEditor {
++    CompilerPolicy compiler_;
++public:
++    explicit StablePortEditor(CompilerPolicy compiler);
++    Json references(const VersionPin&,std::string_view definition) const;
++    PortPreview preview(const VersionPin&,const PortEdit&,std::stop_token={}) const;
++    // Rebuild exact preview under the same base, verify preview token, then
++    // submit one original checked VersionStore transaction. Validation and
++    // final CAS happen again, not trusted from the preview.
++    uint64_t commit(VersionStore&,uint64_t expected,std::string_view preview_token,
++                    const PortEdit&,std::stop_token={}) const;
++};
++}
+--- /dev/null
++++ b/src/port_editor.cpp
+@@ -0,0 +1,372 @@
++#include "port_editor.hpp"
++#include "checked_compiler.hpp"
++#include "digest.hpp"
++#include "value_ops.hpp"
++#include <algorithm>
++#include <set>
++#include <functional>
++
++namespace bind {
++namespace {
++using J=Json;using A=J::Array;using O=J::Object;using Path=A;
++void need(bool c,std::string m){if(!c)throw Error("E_PORT_EDIT",std::move(m));}
++const J& req(const J& x,std::string_view k){need(x.is_object()&&x.contains(k),"missing source field "+std::string(k));return x.at(k);}
++std::string id(const J& x){need(x.is_text()&&!x.as_text().empty()&&x.as_text().size()<=512,"invalid source identity");return x.as_text();}
++std::string hash(const J& x){return sha256_bytes(dump(x));}
++Path child(Path p,J key){p.push_back(std::move(key));return p;}
++J& at(J& graph,const Path& path){auto* p=&graph;for(auto& x:path)p=x.is_int()?&p->as_array().at(size_t(x.as_int())):&p->at(x.as_text());return *p;}
++struct Node {std::string owner,kind;Path path;bool immediate=false;};
++using Visit=std::function<void(const J&,const Node&)>;
++struct Walker {
++    Visit visit;size_t nodes=0;
++    void enter(const J& x,const Path& p,std::string_view owner,bool immediate=false){
++        need(++nodes<=300'000&&p.size()<=192,"source edit traversal resource limit");
++        visit(x,{std::string(owner),id(req(x,"op")),p,immediate});
++    }
++    void edges(const J& list,const Path& p,std::string_view owner){
++        need(list.is_array(),"edge list must be ordered array");size_t i=0;
++        for(auto& e:list.as_array()){(void)id(req(e,"port"));expr(req(e,"value"),child(child(p,int64_t(i++)),"value"),owner);}
++    }
++    void expr(const J& x,const Path& p,std::string_view owner,bool immediate=false){
++        enter(x,p,owner,immediate);auto op=id(req(x,"op"));
++        if(op=="const"||op=="ref")return; // never descend into arbitrary literal data
++        if(op=="call"||op=="closure"){(void)id(req(x,"target"));const std::string k=op=="closure"?"captures":"args";edges(req(x,k),child(p,k),owner);return;}
++        if(op=="invoke"){expr(req(x,"value"),child(p,"value"),owner,true);edges(req(x,"args"),child(p,"args"),owner);return;}
++        if(op=="prim"||op=="list"){
++            const std::string k=op=="prim"?"args":"items";auto& a=req(x,k);need(a.is_array(),"expression array shape");
++            size_t i=0;for(auto& y:a.as_array())expr(y,child(child(p,k),int64_t(i++)),owner);return;
++        }
++        if(op=="record"){
++            auto& o=req(x,"fields");need(o.is_object(),"record field map shape");
++            for(auto& [k,v]:o.as_object())expr(v,child(child(p,"fields"),k),owner);
++            return;
++        }
++        throw Error("E_PORT_EDIT","unknown expression form in editor: "+op);
++    }
++    void block(const J& b,const Path& p,std::string_view owner){
++        need(b.is_array(),"activation block must be array");size_t i=0;
++        for(auto& x:b.as_array()){
++            auto route=child(p,int64_t(i++));enter(x,route,owner);auto op=id(req(x,"op"));
++            if(op=="bind"){auto& v=req(x,"value");if(!v.is_null())expr(v,child(route,"value"),owner);}
++            else if(op=="end")expr(req(x,"value"),child(route,"value"),owner);
++            else if(op=="activate"){
++                expr(req(x,"cond"),child(route,"cond"),owner);
++                block(req(x,"body"),child(route,"body"),owner);
++                if(x.contains("else"))block(x.at("else"),child(route,"else"),owner);
++            }else if(op=="atomic")block(req(x,"body"),child(route,"body"),owner);
++            else if(op=="emit"){expr(req(x,"value"),child(route,"value"),owner);if(x.contains("target"))expr(x.at("target"),child(route,"target"),owner);}
++            else if(op=="wait"){if(x.contains("timeout"))expr(x.at("timeout"),child(route,"timeout"),owner);}
++            else if(op=="spawn"){expr(req(x,"group"),child(route,"group"),owner);(void)id(req(x,"target"));edges(req(x,"args"),child(route,"args"),owner);}
++            else if(op=="join")expr(req(x,"group"),child(route,"group"),owner);
++            else throw Error("E_PORT_EDIT","unknown activation form in editor: "+op);
++        }
++    }
++    void graph(const J& g){
++        auto& defs=req(g,"defs");need(defs.is_object(),"resolved source graph definitions map expected");
++        for(auto& [owner,d]:defs.as_object())block(req(d,"body"),A{"defs",owner,"body"},owner);
++    }
++};
++struct Site {
++    Node node;std::string target,site_id,node_hash,edge_key;J original;
++};
++std::string op_name(PortOperation op){
++    switch(op){case PortOperation::Add:return "add";case PortOperation::Remove:return "remove";
++      case PortOperation::RenameId:return "rename_id";case PortOperation::Retype:return "retype";}
++    throw Error("E_PORT_EDIT","unknown edit operation");
++}
++struct Sites {std::vector<Site> direct;std::vector<Site> dynamic;};
++Sites collect(const J& g,uint64_t revision,std::string_view store_id,std::string_view target){
++    Sites result;size_t site_bytes=0;
++    Walker w{[&](const J& x,const Node& n){
++        bool known=false,unknown=false;std::string t,key;
++        if(n.kind=="call"||n.kind=="closure"||n.kind=="spawn"){t=id(req(x,"target"));known=t==target;key=n.kind=="closure"?"captures":"args";}
++        else if(n.kind=="invoke"){
++            const auto& v=req(x,"value");key="args";
++            if(v.is_object()&&v.contains("op")&&v.at("op")==J("closure")){t=id(req(v,"target"));known=t==target;}
++            else unknown=true;
++        }
++        if(!known&&!unknown)return;
++        need(result.direct.size()+result.dynamic.size()<20'000,"reference list exceeds editor site limit");
++        auto encoded=dump(x);
++        need(encoded.size()<=16*1024*1024-site_bytes,"reference preview aggregate byte bound");
++        site_bytes+=encoded.size();
++        auto fingerprint=sha256_bytes(encoded);
++        auto site_id=hash(O{{"store_id",std::string(store_id)},{"revision",int64_t(revision)},{"owner",n.owner},{"path",n.path},{"node_hash",fingerprint}});
++        Site s{n,t,site_id,fingerprint,key,x};
++        (known?result.direct:result.dynamic).push_back(std::move(s));
++    }};
++    w.graph(g);return result;
++}
++A order(const J& n,std::string_view k){A a;for(auto& e:req(n,k).as_array())a.push_back(req(e,"port"));return a;}
++A site_bindings(const J& n,std::string_view key,const J& params){
++    A bindings;
++    for(auto& e:req(n,key).as_array()){
++        auto port=id(req(e,"port"));
++        bindings.emplace_back(O{{"port",port},{"declared_type",params.is_object()&&params.contains(port)?params.at(port):J()},
++          {"expression",req(e,"value")},{"expression_hash",hash(req(e,"value"))}});
++    }
++    return bindings;
++}
++J site_row(const Site& s,const J& params){
++    return O{{"site_id",s.site_id},{"owner_def",s.node.owner},{"kind",s.node.kind},{"target",s.target.empty()?J():J(s.target)},
++        {"path",s.node.path},{"node_hash",s.node_hash},{"eval_order",order(s.original,s.edge_key)},
++        {"port_bindings",site_bindings(s.original,s.edge_key,params)},{"immediate_closure",s.node.kind=="closure"&&s.node.immediate}};
++}
++// Closure-type mentions are not executable expressions; separate traversal
++// of declared types, never literal values. This editor deliberately blocks
++// unresolved changed explicit closure contracts rather than silently retype
++// an externally visible callable signature.
++void type_mentions(const J& t,const Path& p,std::string_view target,std::string_view affected,A& out,size_t depth=0){
++    need(depth<=160,"type mention depth limit");
++    if(!t.is_object())return;
++    if(t.contains("closure")){
++        auto& sig=t.at("closure");
++        if(sig.is_object()&&sig.contains("target")&&sig.at("target")==J(std::string(target))&&sig.contains("params")&&sig.at("params").is_object()&&sig.at("params").contains(affected))
++            out.emplace_back(O{{"path",p},{"port",std::string(affected)},{"reason","explicit_closure_type_contract_requires_edit"}});
++        if(sig.contains("params"))for(auto& [k,v]:sig.at("params").as_object())type_mentions(v,child(child(child(p,"closure"),"params"),k),target,affected,out,depth+1);
++        if(sig.contains("returns"))type_mentions(sig.at("returns"),child(child(p,"closure"),"returns"),target,affected,out,depth+1);
++    }else if(t.contains("list"))type_mentions(t.at("list"),child(p,"list"),target,affected,out,depth+1);
++    else if(t.contains("cell"))type_mentions(t.at("cell"),child(p,"cell"),target,affected,out,depth+1);
++    else if(t.contains("record"))for(auto& [k,v]:t.at("record").as_object())type_mentions(v,child(child(p,"record"),k),target,affected,out,depth+1);
++}
++A closure_contracts(const J& graph,std::string_view target,std::string_view port){
++    A out;for(const auto& [owner,f]:req(graph,"defs").as_object()){
++        for(const auto& [k,v]:req(f,"params").as_object())type_mentions(v,A{"defs",owner,"params",k},target,port,out);
++        type_mentions(req(f,"returns"),A{"defs",owner,"returns"},target,port,out);
++    }return out;
++}
++const char* local_field(const Node& n){
++    if(n.kind=="ref")return "id";
++    if(n.kind=="bind"||n.kind=="wait"||n.kind=="join")return "target";
++    if(n.kind=="spawn")return "bind";
++    return nullptr;
++}
++std::vector<std::pair<Path,std::string>> locals(const J& graph,std::string_view owner){
++    std::vector<std::pair<Path,std::string>> hits;
++    Walker w{[&](const J& x,const Node& n){
++        if(auto key=local_field(n);key&&x.contains(key))
++            hits.emplace_back(child(n.path,key),id(x.at(key)));
++    }};
++    w.block(req(req(req(graph,"defs"),owner),"body"),A{"defs",std::string(owner),"body"},owner);
++    return hits;
++}
++J request_json(const PortEdit& r){
++    O sites;for(auto& [k,v]:r.site_values)sites.emplace(k,v);
++    return O{{"definition_id",r.definition_id},{"operation",op_name(r.operation)},{"port_id",r.port_id},
++        {"new_id",r.new_id?J(*r.new_id):J()},{"type",r.type?*r.type:J()},{"type_from",r.type_from?J(*r.type_from):J()},
++        {"has_default",bool(r.default_literal)},{"default_literal",r.default_literal?*r.default_literal:J()},
++        {"site_values",std::move(sites)},{"capture_added_in_closures",r.capture_added_in_closures},
++        {"permit_drop_evaluation",r.permit_drop_evaluation},{"replacement_body",r.replacement_body?J(*r.replacement_body):J()}};
++}
++}
++J encode_port_edit(const PortEdit& request){return request_json(request);}
++PortEdit parse_port_edit(const J& input){
++    (void)from_json(input);
++    need(input.is_object(),"port edit request must be object");
++    const std::set<std::string,std::less<>> allowed={"definition_id","operation","port_id","new_id","type","type_from",
++       "has_default","default_literal","site_values","capture_added_in_closures","permit_drop_evaluation","replacement_body"};
++    for(const auto& [key,_]:input.as_object())need(allowed.contains(key),"unknown port edit request field "+key);
++    PortEdit r;r.definition_id=id(req(input,"definition_id"));r.port_id=id(req(input,"port_id"));
++    auto op=id(req(input,"operation"));
++    if(op=="add")r.operation=PortOperation::Add;
++    else if(op=="remove")r.operation=PortOperation::Remove;
++    else if(op=="rename_id")r.operation=PortOperation::RenameId;
++    else if(op=="retype")r.operation=PortOperation::Retype;
++    else throw Error("E_PORT_EDIT","unsupported semantic port operation");
++    if(input.contains("new_id")&&!input.at("new_id").is_null())r.new_id=id(input.at("new_id"));
++    if(input.contains("type")&&!input.at("type").is_null())r.type=input.at("type");
++    if(input.contains("type_from")&&!input.at("type_from").is_null())r.type_from=id(input.at("type_from"));
++    auto flag=[&](std::string_view key,bool fallback){
++        if(!input.contains(key))return fallback;
++        need(input.at(key).is_bool(),"expected boolean port edit flag "+std::string(key));return input.at(key).as_bool();
++    };
++    bool has_default=flag("has_default",input.contains("default_literal"));
++    if(has_default){need(input.contains("default_literal"),"missing explicitly declared default literal");r.default_literal=input.at("default_literal");}
++    else if(input.contains("default_literal"))need(input.at("default_literal").is_null(),"default literal contradicts has_default=false");
++    r.capture_added_in_closures=flag("capture_added_in_closures",false);
++    r.permit_drop_evaluation=flag("permit_drop_evaluation",false);
++    if(input.contains("site_values")){
++        need(input.at("site_values").is_object(),"site mappings must be map of site ID to expression");
++        for(auto& [key,value]:input.at("site_values").as_object()){(void)id(J(key));r.site_values.emplace(key,value);}
++    }
++    if(input.contains("replacement_body")&&!input.at("replacement_body").is_null()){
++        need(input.at("replacement_body").is_array(),"replacement body must be ordered activation block");
++        r.replacement_body=input.at("replacement_body").as_array();
++    }
++    return r;
++}
++StablePortEditor::StablePortEditor(CompilerPolicy compiler):compiler_(std::move(compiler)){
++    check_compiler_policy(compiler_);need(bool(compiler_.callback),"editor requires trusted Bind compiler");
++}
++J StablePortEditor::references(const VersionPin& pin,std::string_view target)const{
++    need(pin.graph&&pin.program&&pin.revision>0&&!pin.store_id.empty(),"missing exact protected store/program revision");
++    const auto& params=req(req(req(*pin.graph,"defs"),target),"params");
++    auto sites=collect(*pin.graph,pin.revision,pin.store_id,target);A direct,dynamic;
++    for(auto& s:sites.direct)direct.push_back(site_row(s,params));
++    for(auto& s:sites.dynamic){auto row=site_row(s,J());row.as_object().emplace("status","target_not_provable");dynamic.push_back(std::move(row));}
++    return O{{"store_id",pin.store_id},{"base_revision",int64_t(pin.revision)},{"base_content_hash",hash(*pin.graph)},{"definition_id",std::string(target)},
++      {"ports",params},{"affected_sites",std::move(direct)},{"potential_dynamic_invokes",std::move(dynamic)},
++      {"scope","resolved local executable graph; dynamic target and external callers are not proven"},
++      {"site_identity","protected store + exact revision + owner DefID + source path + node fingerprint; not stable across revisions"},
++      {"external_entry",req(*pin.graph,"entry")==J(std::string(target))}};
++}
++PortPreview StablePortEditor::preview(const VersionPin& pin,const PortEdit& r,std::stop_token stop)const{
++    need(pin.graph&&pin.program&&pin.revision>0&&!pin.store_id.empty(),"missing exact protected store/program revision");
++    (void)id(J(r.definition_id));(void)id(J(r.port_id));
++    (void)from_json(request_json(r)); // bounded exact request transport before traversing explicit expressions
++    if(stop.stop_requested())throw Error("E_COMPILER_CANCELLED","edit cancelled");
++    const auto& base=*pin.graph;need(req(base,"defs").contains(r.definition_id),"unknown local definition");J candidate=base;
++    auto& definition=at(candidate,A{"defs",r.definition_id});
++    auto old_params=req(definition,"params");
++    need(old_params.is_object(),"parameter slots must be object");
++    auto new_params=old_params;
++    const bool add=r.operation==PortOperation::Add,remove=r.operation==PortOperation::Remove,
++               rename=r.operation==PortOperation::RenameId,retype=r.operation==PortOperation::Retype;
++    need(add?!old_params.contains(r.port_id):old_params.contains(r.port_id),"target port already exists or missing");
++    need((add||retype)?(bool(r.type)!=bool(r.type_from)):(!r.type&&!r.type_from),"supply exactly one type/type_from only for add/retype");
++    need(rename==bool(r.new_id),"new stable ID required only for RenameId");
++    need(!r.default_literal||add,"global default literal valid only for Add");
++    need(!r.capture_added_in_closures||add,"capture policy valid only for Add");
++    need(!r.permit_drop_evaluation||remove,"drop-evaluation authorization valid only for Remove");
++    need(!remove||r.site_values.empty(),"Remove cannot accept replacement edge values");
++    J new_type;
++    if(add||retype){
++        if(r.type)new_type=*r.type;
++        else{need(old_params.contains(*r.type_from),"type_from does not identify old stable port");new_type=old_params.at(*r.type_from);}
++    }
++    if(add)new_params.as_object().emplace(r.port_id,new_type);
++    else if(remove)new_params.as_object().erase(r.port_id);
++    else if(rename){
++        (void)id(J(*r.new_id));need(!old_params.contains(*r.new_id),"new stable ID collides with existing param");
++        auto t=new_params.at(r.port_id);new_params.as_object().erase(r.port_id);new_params.as_object().emplace(*r.new_id,std::move(t));
++    }else new_params.at(r.port_id)=new_type;
++    if(r.replacement_body)definition.at("body")=*r.replacement_body;
++    (void)from_json(candidate);
++    // The explicit replacement body, if supplied, is authoritative new source;
++    // query it as a candidate. Base call-table identities remain in report.
++    auto hits=collect(candidate,pin.revision,pin.store_id,r.definition_id);
++    A affected,dynamic,unresolved;std::set<std::string,std::less<>> used;
++    if(req(base,"entry")==J(r.definition_id))
++        unresolved.emplace_back(O{{"reason","entry_port_contract_has_unenumerated_external_callers"}});
++    if(!add)for(auto& x:closure_contracts(candidate,r.definition_id,r.port_id))unresolved.push_back(x);
++    for(auto& s:hits.dynamic){auto row=site_row(s,J());row.as_object().emplace("status","target_not_provable");dynamic.push_back(std::move(row));}
++    // All paths are computed from the immutable preview candidate BEFORE
++    // inserting/deleting edge positions. Deepest-first keeps nested routes valid.
++    auto sites=hits.direct;
++    std::stable_sort(sites.begin(),sites.end(),[](const Site& a,const Site& b){return a.node.path.size()>b.node.path.size();});
++    for(auto& site:sites){
++        auto row=site_row(site,old_params);auto& node=at(candidate,site.node.path);
++        auto& edges=node.at(site.edge_key).as_array();
++        auto find_port=[&](std::string_view key){return std::find_if(edges.begin(),edges.end(),[&](const J& edge){return req(edge,"port")==J(std::string(key));});};
++        auto edge=find_port(r.port_id);
++        auto explicit_value=r.site_values.find(site.site_id);
++        const bool has_explicit=explicit_value!=r.site_values.end();
++        auto issue=[&](std::string reason){
++            unresolved.emplace_back(O{{"site_id",site.site_id},{"owner_def",site.node.owner},{"path",site.node.path},{"port",r.port_id},{"reason",reason}});
++            row.as_object()["status"]="unresolved";
++        };
++        row.as_object()["status"]="unchanged";
++        if(add){
++            if(site.node.kind=="invoke"){
++                // Direct literal closure itself gets the approved added
++                // capture; old remaining interface and invoke args stay put.
++                if(edge!=edges.end())issue("direct_invoke_new_port_conflicts_with_capture_policy");
++                // If explicit user mapping is supplied here it is not silently used.
++            }else if(edge!=edges.end())row.as_object()["status"]="already_bound";
++            else{
++                const bool closure=site.node.kind=="closure";
++                std::optional<J> value;
++                if(has_explicit){value=explicit_value->second;used.insert(site.site_id);}
++                else if(r.default_literal&&(!closure||r.capture_added_in_closures))
++                    value=O{{"op","const"},{"value",*r.default_literal}};
++                if(!value)issue(closure?"closure_missing_explicit_new_capture":"missing_required_port_value");
++                else{
++                    edges.emplace_back(O{{"port",r.port_id},{"value",*value}});
++                    row.as_object()["status"]="append_binding";
++                }
++            }
++        }else if(edge!=edges.end()){
++            if(remove){
++                if(!r.permit_drop_evaluation)issue("removed_argument_may_have_effect_or_trap_requires_drop_authorization");
++                else {edges.erase(edge);row.as_object()["status"]="drop_binding_explicitly";}
++            }else{
++                if(rename){edge->at("port")=*r.new_id;row.as_object()["status"]="rename_binding";}
++                if(has_explicit){edge->at("value")=explicit_value->second;used.insert(site.site_id);row.as_object()["status"]=rename?"rename_and_replace_value":"replace_value";}
++                else if(retype)row.as_object()["status"]="check_old_expression_against_new_type";
++            }
++        }else if(site.node.kind=="closure"&&!site.node.immediate){
++            // An escaping partial closure whose *unbound* port changes has
++            // unknowable consumers, even if local invoke count is zero.
++            issue("escaping_open_closure_interface_requires_explicit_migration");
++        }else if(site.node.kind=="invoke"||site.node.kind=="closure"){
++            // Literal closure may bind affected port, or direct invoke may own
++            // it. Both are structurally traversed and checked below.
++            row.as_object()["status"]="remaining_interface_checked";
++        }else{
++            // Candidate replacement body may already have updated rename.
++            if(rename&&find_port(*r.new_id)!=edges.end())row.as_object()["status"]="already_renamed";
++            else issue("missing_existing_port_binding");
++        }
++        row.as_object()["new_eval_order"]=order(node,site.edge_key);
++        row.as_object()["new_port_bindings"]=site_bindings(node,site.edge_key,new_params);
++        affected.push_back(std::move(row));
++    }
++    // Rename param references/rebinding only in the exact target definition.
++    // No const payload, definition ID, event, record-key, or unrelated local
++    // is modified. Explicit replacement body means caller supplies its refs.
++    if(rename&&!r.replacement_body){
++        auto bindings=locals(candidate,r.definition_id);
++        bool collision=std::any_of(bindings.begin(),bindings.end(),[&](const auto& pair){return pair.second==*r.new_id;});
++        if(collision)unresolved.emplace_back(O{{"port",*r.new_id},{"reason","renamed_parameter_collides_with_existing_local"}});
++        else for(auto& [path,name]:bindings)if(name==r.port_id)at(candidate,path)=*r.new_id;
++    }
++    if(remove&&!r.replacement_body){
++        auto bindings=locals(candidate,r.definition_id);
++        if(std::any_of(bindings.begin(),bindings.end(),[&](const auto& p){return p.second==r.port_id;}))
++            unresolved.emplace_back(O{{"port",r.port_id},{"reason","target_body_still_uses_removed_port_supply_replacement_body"}});
++    }
++    for(auto& [site,_]:r.site_values)if(!used.contains(site))
++        unresolved.emplace_back(O{{"site_id",site},{"reason","unmatched_or_inapplicable_site_mapping"}});
++    definition.at("params")=new_params;
++    // The reference to definition above remains valid: modifications are to
++    // existing map entries; no defs map insert/erase occurs.
++    std::vector<std::pair<A,J>> edits;A encoded;
++    for(auto& [owner,changed]:req(candidate,"defs").as_object()){
++        if(changed!=req(req(base,"defs"),owner)){
++            A path{"defs",owner};
++            edits.emplace_back(path,changed);
++            encoded.emplace_back(O{{"path",path},{"value",changed}});
++        }
++    }
++    J static_check=O{{"status","not_run_unresolved"}};
++    bool ready=false;
++    if(unresolved.empty()&&!edits.empty()){
++        try{
++            auto compiled=compile_checked(compiler_,candidate,stop);
++            static_check=O{{"status","passed"},{"source_hash",compiled.evidence.at("source_hash")},
++                {"ir_hash",compiled.evidence.at("ir_hash")},{"compiler_id",compiler_.id},{"compiler_hash",compiler_.compiler_hash}};
++            ready=true;
++        }catch(const Error& e){
++            static_check=O{{"status","rejected"},{"code",e.code},{"message",e.what()},{"path",e.path}};
++        }
++    }
++    auto report=O{{"store_id",pin.store_id},{"base_revision",int64_t(pin.revision)},{"base_content_hash",hash(base)},{"definition_id",r.definition_id},
++      {"operation",op_name(r.operation)},{"request",request_json(r)},{"old_ports",old_params},{"new_ports",new_params},
++      {"affected_sites",std::move(affected)},{"potential_dynamic_invokes",std::move(dynamic)},{"unresolved",std::move(unresolved)},
++      {"candidate_definition_edits",std::move(encoded)},{"static_check",std::move(static_check)},
++      {"validator_status","not_run_preview_commit_requires_independent_validator"},{"ready_for_commit",ready},
++      {"scope","resolved local executable graph; external callers and dynamic targets not proven; display names/order excluded"}};
++    J result(std::move(report));(void)from_json(result);result.as_object().emplace("preview_token",hash(result));
++    return {std::move(result),std::move(edits)};
++}
++uint64_t StablePortEditor::commit(VersionStore& store,uint64_t expected,std::string_view token,const PortEdit& request,std::stop_token stop)const{
++    if(store.current()!=expected)throw Error("E_VERSION","stale port edit base revision");
++    auto snapshot=store.export_snapshot(expected);
++    need(snapshot.contains("compilation")&&snapshot.at("compilation").at("id")==J(compiler_.id)&&
++         snapshot.at("compilation").at("compiler_hash")==J(compiler_.compiler_hash),"editor/store checked compiler authority differs");
++    auto plan=preview(store.pin(expected),request,stop);
++    need(plan.report.at("preview_token")==J(std::string(token)),"preview token differs");
++    if(plan.report.at("ready_for_commit")!=J(true))throw Error("E_PORT_UNRESOLVED","port edit unresolved or static checker rejected candidate");
++    return store.bind_batch(plan.definition_edits,expected,true,stop);
++}
++}

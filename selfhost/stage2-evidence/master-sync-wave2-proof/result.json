@@ -1,0 +1,155 @@
+{
+  "complete": true,
+  "wave2_master_source_sha256": "9a5691319e8792a1e08c53da8d743c7e0ca12ec1505471b09913c3951997a501",
+  "definition_count": 67,
+  "previous_actual_wave1_stage2_elf_sha256": "fde52d7aa6d26fa3b68dd905d0301dddd2a2a11793eecb84ad5060d8f3dc387b",
+  "scope": "direct rank1 + multi-exit + resource-gated sync pure; not closure/heap/async/import",
+  "initial_wave2_build": {
+    "artifact_bytes": 11528128,
+    "artifact_sha256": "4087ba007991b525f47e32531ea5025f685058751348b5862352726cc0b02dfb",
+    "generated_compile_seconds": 42.20907237500069,
+    "generated_source_sha256": "b4cd93ca4124d66fac6e9451a05099f0772797fe8dc3c538cdc2cb5a2e691214",
+    "kind": "ELF",
+    "linked_stage0_lower": false,
+    "linked_vm_dispatch": false,
+    "ok": true,
+    "runtime_link_seconds": 10.156099751999136,
+    "runtime_sha256": {
+      "heap.cpp": "c0d4cc818446eda05521fdb38d56267c15f31d5a5730f72509a0bebaea6c453b",
+      "json.cpp": "d1a533a8711245a3c0ca613c0cbe92748cb9de511e62076e49541ddf358ba4c0",
+      "selfhost_codegen_support.hpp": "cb7ade6188ca2267e2ddde1b5737028ff2b9925a3aa3497305f01939bab2dcb6",
+      "value_ops.cpp": "63229f95818e641712256c871c88cf5051870d2a3f8a6fc51560f725118e99a8"
+    }
+  },
+  "wave1_generated_wave2_cpp_sha": "b4cd93ca4124d66fac6e9451a05099f0772797fe8dc3c538cdc2cb5a2e691214",
+  "wave2_stage1_self_compile": {
+    "wall_seconds": 65.50809051400574,
+    "actual_dispatches": 22449993,
+    "PATH": "nonexistent"
+  },
+  "new_own_cpp_sha256": "76bf427a9d8ee1b9449014793147b1b7670ad492246359c7b1e97c5b995be067",
+  "wave2_stage2_build": {
+    "receipt": {
+      "artifact_bytes": 11536320,
+      "artifact_sha256": "d0001be478261a1f43edaa4382c1d57733753feef44f8fd24a24c7485901e457",
+      "generated_compile_seconds": 39.61409531100071,
+      "generated_source_sha256": "76bf427a9d8ee1b9449014793147b1b7670ad492246359c7b1e97c5b995be067",
+      "kind": "ELF",
+      "linked_stage0_lower": false,
+      "linked_vm_dispatch": false,
+      "ok": true,
+      "runtime_link_seconds": 13.534317147001275,
+      "runtime_sha256": {
+        "heap.cpp": "c0d4cc818446eda05521fdb38d56267c15f31d5a5730f72509a0bebaea6c453b",
+        "json.cpp": "d1a533a8711245a3c0ca613c0cbe92748cb9de511e62076e49541ddf358ba4c0",
+        "selfhost_codegen_support.hpp": "cb7ade6188ca2267e2ddde1b5737028ff2b9925a3aa3497305f01939bab2dcb6",
+        "value_ops.cpp": "63229f95818e641712256c871c88cf5051870d2a3f8a6fc51560f725118e99a8"
+      }
+    },
+    "timing": {
+      "returncode": 0,
+      "wall_seconds": 53.28561190300388
+    }
+  },
+  "wave2_stage2_self_compile": {
+    "wall_seconds": 61.02466817399545,
+    "actual_dispatches": 22449993,
+    "PATH": "nonexistent"
+  },
+  "fixedpoint": {
+    "new_compiler_descriptors_equal": true,
+    "own_generated_cpp_sha256": "76bf427a9d8ee1b9449014793147b1b7670ad492246359c7b1e97c5b995be067",
+    "previous_emitter_product_sha256": "b4cd93ca4124d66fac6e9451a05099f0772797fe8dc3c538cdc2cb5a2e691214",
+    "previous_vs_new_cpp_equal": false,
+    "stage1_elf_sha256": "4087ba007991b525f47e32531ea5025f685058751348b5862352726cc0b02dfb",
+    "stage2_elf_sha256": "d0001be478261a1f43edaa4382c1d57733753feef44f8fd24a24c7485901e457",
+    "stage1_vs_stage2_elf_equal": false
+  },
+  "generic_exits": {
+    "compile": {
+      "wall_seconds": 0.21729964199766982,
+      "actual_dispatches": 44291,
+      "PATH": "nonexistent"
+    },
+    "build": {
+      "receipt": {
+        "artifact_bytes": 1110320,
+        "artifact_sha256": "fccf3624a34150ed44ef048cded2fa77d93a7ec0bb959b90447934a610ccd3db",
+        "generated_compile_seconds": 15.340876538000884,
+        "generated_source_sha256": "a11e758943c786bc35135e6dfed47faf04ac8ca0578ef4362f3650eea7da0f04",
+        "kind": "ELF",
+        "linked_stage0_lower": false,
+        "linked_vm_dispatch": false,
+        "ok": true,
+        "runtime_link_seconds": 19.857699895001133,
+        "runtime_sha256": {
+          "heap.cpp": "c0d4cc818446eda05521fdb38d56267c15f31d5a5730f72509a0bebaea6c453b",
+          "json.cpp": "d1a533a8711245a3c0ca613c0cbe92748cb9de511e62076e49541ddf358ba4c0",
+          "selfhost_codegen_support.hpp": "cb7ade6188ca2267e2ddde1b5737028ff2b9925a3aa3497305f01939bab2dcb6",
+          "value_ops.cpp": "63229f95818e641712256c871c88cf5051870d2a3f8a6fc51560f725118e99a8"
+        }
+      },
+      "timing": {
+        "returncode": 0,
+        "wall_seconds": 35.33039339000243
+      }
+    },
+    "generated_cpp_sha256": "a11e758943c786bc35135e6dfed47faf04ac8ca0578ef4362f3650eea7da0f04",
+    "actual_cases": 2
+  },
+  "frozen_scan": {
+    "compile": {
+      "wall_seconds": 1.251485489992774,
+      "actual_dispatches": 203114,
+      "PATH": "nonexistent"
+    },
+    "build": {
+      "receipt": {
+        "artifact_bytes": 1111184,
+        "artifact_sha256": "ee17682b150e58827bfe35b207db4378c854cfa4f4f4568e1337f33278b26462",
+        "generated_compile_seconds": 13.471501541993348,
+        "generated_source_sha256": "3f389373c83cfe9a1cb058dbc6399ae25996feb55b9c60615f8ec02bd7671831",
+        "kind": "ELF",
+        "linked_stage0_lower": false,
+        "linked_vm_dispatch": false,
+        "ok": true,
+        "runtime_link_seconds": 13.281511980007053,
+        "runtime_sha256": {
+          "heap.cpp": "c0d4cc818446eda05521fdb38d56267c15f31d5a5730f72509a0bebaea6c453b",
+          "json.cpp": "d1a533a8711245a3c0ca613c0cbe92748cb9de511e62076e49541ddf358ba4c0",
+          "selfhost_codegen_support.hpp": "cb7ade6188ca2267e2ddde1b5737028ff2b9925a3aa3497305f01939bab2dcb6",
+          "value_ops.cpp": "63229f95818e641712256c871c88cf5051870d2a3f8a6fc51560f725118e99a8"
+        }
+      },
+      "timing": {
+        "returncode": 0,
+        "wall_seconds": 26.842089268000564
+      }
+    },
+    "generated_cpp_sha256": "3f389373c83cfe9a1cb058dbc6399ae25996feb55b9c60615f8ec02bd7671831",
+    "actual_cases": 4,
+    "original_source_sha256": "fbb3779d756bc497d95ab82fcd118d18b83200a4acf7a69cc306ec4a76278063"
+  },
+  "resource": {
+    "actual_error": {
+      "code": "E_RESOURCE",
+      "error": "logical type resource limit exceeded",
+      "ok": false,
+      "path": "$/defs/main"
+    },
+    "wall_seconds": 0.32098995000706054,
+    "actual_dispatches": 1270,
+    "PATH": "nonexistent"
+  },
+  "bad-generic": {
+    "actual_error": {
+      "code": "E_TYPE",
+      "error": "generic parameter inferred inconsistently",
+      "ok": false,
+      "path": "$/defs/main/body/0/value/args/1"
+    },
+    "wall_seconds": 0.033007100006216206,
+    "actual_dispatches": 4967,
+    "PATH": "nonexistent"
+  }
+}

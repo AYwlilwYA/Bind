@@ -1,0 +1,97 @@
+[
+  {
+    "target": {
+      "kind": "application",
+      "id": "sum-demo"
+    },
+    "text": "原 bootstrap_sample：求 1 到输入上限的整数和。"
+  },
+  {
+    "target": {
+      "kind": "definition",
+      "def": "main"
+    },
+    "text": "负数直接返回0；否则从1累加到输入上限（含上限）。"
+  },
+  {
+    "target": {
+      "kind": "port",
+      "def": "main",
+      "port": "source"
+    },
+    "text": "输入上限。原声明 any，实际比较和加法要求整数。"
+  },
+  {
+    "target": {
+      "kind": "variable",
+      "def": "main",
+      "slot": "sum"
+    },
+    "text": "sum：已经累加的总和。"
+  },
+  {
+    "target": {
+      "kind": "variable",
+      "def": "main",
+      "slot": "i"
+    },
+    "text": "i：当前要加的整数，从1开始。"
+  },
+  {
+    "target": {
+      "kind": "condition",
+      "def": "main",
+      "path": [
+        "body",
+        2,
+        "cond"
+      ]
+    },
+    "text": "输入小于0，就直接返回0。只判断一次。"
+  },
+  {
+    "target": {
+      "kind": "condition",
+      "def": "main",
+      "path": [
+        "body",
+        3,
+        "cond"
+      ]
+    },
+    "text": "只要 i 还没超过输入上限，就继续下一轮。"
+  },
+  {
+    "target": {
+      "kind": "operation",
+      "def": "main",
+      "path": [
+        "body",
+        3,
+        "body",
+        0
+      ]
+    },
+    "text": "将当前整数 i 加到 sum，再把结果写回 sum。"
+  },
+  {
+    "target": {
+      "kind": "operation",
+      "def": "main",
+      "path": [
+        "body",
+        3,
+        "body",
+        1
+      ]
+    },
+    "text": "i 每轮加1，向下一整数推进。"
+  },
+  {
+    "target": {
+      "kind": "return",
+      "def": "main"
+    },
+    "text": "循环结束后的累加和。输入5，实际应返回15。"
+  }
+]

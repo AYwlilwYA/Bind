@@ -1,0 +1,543 @@
+--- a/include/versions.hpp
++++ b/include/versions.hpp
+@@ -2,6 +2,7 @@
+ #include "ir.hpp"
+ #include "value.hpp"
+ #include "validators.hpp"
++#include "checked_compiler.hpp"
+ #include <map>
+ #include <mutex>
+ #include <optional>
+@@ -26,7 +27,7 @@
+ // This is not a disk/distributed transaction service.
+ class VersionStore {
+ public:
+-    explicit VersionStore(const Json& graph,ValidatorPolicy validator={},std::stop_token stop={});
++    explicit VersionStore(const Json& graph,ValidatorPolicy validator={},std::stop_token stop={},CompilerPolicy compiler={});
+     VersionStore(const VersionStore&) = delete;
+     VersionStore& operator=(const VersionStore&) = delete;
+     std::uint64_t current() const;
+@@ -41,7 +42,7 @@
+     std::size_t live() const;
+     Json export_snapshot(std::optional<std::uint64_t> revision={}) const;
+     static std::unique_ptr<VersionStore> restore_snapshot(const Json&,ValidatorPolicy validator={},
+-        std::stop_token stop={},std::optional<std::string> expected_store_id={});
++        std::stop_token stop={},std::optional<std::string> expected_store_id={},CompilerPolicy compiler={});
+     Json validation_receipt(std::optional<std::uint64_t> revision={}) const;
+     // Diagnostic witness: unchanged immutable subtree identity.
+     bool shares(std::uint64_t first,std::uint64_t second,const Json::Array& path) const;
+@@ -57,8 +58,12 @@
+         std::shared_ptr<const Json> graph;
+         std::shared_ptr<const Program> program;
+         Json receipt;
++        Json compilation;
+     };
+ 
++    struct RestoreTag {};
++    VersionStore(RestoreTag, const Json& base, ValidatorPolicy validator, CompilerPolicy compiler);
++    CheckedCompile compile_graph(const Json&,std::stop_token) const;
+     const Snapshot& require(std::uint64_t) const;
+     void expect(std::optional<std::uint64_t>) const;
+     static Path path_of(const Json::Array&);
+@@ -77,6 +82,7 @@
+     Value base_;
+     std::string store_id_;
+     ValidatorPolicy validator_;
++    CompilerPolicy compiler_;
+     std::map<std::uint64_t,Snapshot> versions_;
+     std::uint64_t head_=1,next_=2;
+ };
+--- a/src/versions.cpp
++++ b/src/versions.cpp
+@@ -63,15 +63,40 @@
+         }
+     }
+ }
+-VersionStore::VersionStore(const Json& graph,ValidatorPolicy validator,std::stop_token stop):
+-    validator_(std::move(validator)) {
+-    check_policy(validator_);check_stop(stop);
+-    // Validate/lower before converting/caching the accepted graph.
+-    auto program=std::make_shared<const Program>(lower(graph));
++CheckedCompile VersionStore::compile_graph(const Json& graph,std::stop_token stop) const {
++    check_stop(stop);
++    if(compiler_.callback){
++        // No untrusted graph/transport can replace the host-provided compiler.
++        // Use the same reentry guard as independent validation.
++        ValidationFrame frame(this);
++        auto compiled=compile_checked(compiler_,graph,stop);
++        if(frame.reentered)throw Error("E_COMPILER_REENTRY","compiler attempted nested store mutation");
++        return compiled;
++    }
++#ifdef BIND_CHECKED_IR_ONLY
++    throw Error("E_COMPILER","legacy source compiler unavailable in checked-only build");
++#else
++    return {std::make_shared<const Program>(lower(graph)),Json()};
++#endif
++}
++VersionStore::VersionStore(RestoreTag,const Json& base,ValidatorPolicy validator,CompilerPolicy compiler)
++    :base_(from_json(base)),validator_(std::move(validator)),compiler_(std::move(compiler)){
++    check_policy(validator_);check_compiler_policy(compiler_);
++    if(compiler_.callback&&!validator_.callback)
++        throw Error("E_VALIDATOR","checked compiler versions require a trusted independent validator");
++}
++VersionStore::VersionStore(const Json& graph,ValidatorPolicy validator,std::stop_token stop,CompilerPolicy compiler)
++    :validator_(std::move(validator)),compiler_(std::move(compiler)) {
++    check_policy(validator_);check_compiler_policy(compiler_);check_stop(stop);
++    if(compiler_.callback&&!validator_.callback)
++        throw Error("E_VALIDATOR","checked compiler versions require a trusted independent validator");
++    // Compile before converting/caching the accepted graph, as before.
++    // Validator sees actual independent-loaded IR, not a declared receipt.
++    auto compiled=compile_graph(graph,stop);
+     base_=from_json(graph);
+     store_id_=store_identity();
+     if(validator_.callback)store_id_=protect_identity(store_id_,validator_);
+-    Snapshot initial{0,base_,{},std::make_shared<const Json>(graph),std::move(program),{}};
++    Snapshot initial{0,base_,{},std::make_shared<const Json>(graph),std::move(compiled.program),{},std::move(compiled.evidence)};
+     const auto control=control_for(validator_,stop);
+     initial.receipt=validate(1,initial,control);
+     control.checkpoint();
+@@ -222,10 +247,19 @@
+     control.checkpoint();
+     if(frame.reentered)throw Error("E_VALIDATOR_REENTRY","validator attempted a nested store mutation");
+     if(!accepted)throw Error("E_VALIDATOR_REJECT","independent validator rejected candidate: "+validator_.id);
+-    return Json::Object{{"id",validator_.id},{"status","accepted"},{"store_id",store_id_},
++    Json receipt=Json::Object{{"id",validator_.id},{"status","accepted"},{"store_id",store_id_},
+         {"parent",candidate.parent?Json(static_cast<int64_t>(candidate.parent)):Json()},
+         {"revision",static_cast<int64_t>(rev)},{"content_hash",view.content_hash},
+         {"snapshot_hash",view.snapshot_hash}};
++    if(!candidate.compilation.is_null()){
++        // Never admit a checked snapshot which the same bounded transport
++        // cannot later restore once its receipt and digest are included.
++        envelope.as_object().emplace("validator",receipt);
++        envelope.as_object().emplace("transport_hash",std::string(64,'0'));
++        (void)from_json(envelope);
++    }
++    control.checkpoint();
++    return receipt;
+ }
+ std::uint64_t VersionStore::publish(Value value,Overlays overlays,std::uint64_t parent,std::uint64_t rev,
+                                     std::shared_ptr<const Program> old,bool allow_incompatible,std::stop_token stop){
+@@ -233,12 +267,12 @@
+     // Whole-candidate check/validation outside the publication lock. Nothing
+     // is observable as a revision until the exact parent+next CAS succeeds.
+     auto graph=std::make_shared<const Json>(to_json(value));
+-    auto program=std::make_shared<const Program>(lower(*graph));
+-    auto issues=incompatibilities(*old,*program);
++    auto compiled=compile_graph(*graph,stop);
++    auto issues=incompatibilities(*old,*compiled.program);
+     if(!issues.empty()&&!allow_incompatible)
+         throw Error("E_VERSION","incompatible structure: "+issues.front());
+     if(rev>static_cast<uint64_t>(std::numeric_limits<int64_t>::max()))bad_version("revision transport identity exhausted");
+-    Snapshot candidate{parent,std::move(value),std::move(overlays),std::move(graph),std::move(program),{}};
++    Snapshot candidate{parent,std::move(value),std::move(overlays),std::move(graph),std::move(compiled.program),{},std::move(compiled.evidence)};
+     const auto control=control_for(validator_,stop);
+     candidate.receipt=validate(rev,candidate,control);
+     std::lock_guard guard(lock_);
+@@ -330,10 +364,11 @@
+         }
+         overlays.emplace_back(Json::Object{{"path",std::move(encoded)},{"value",to_json(value)}});
+     }
+-    Json envelope=Json::Object{{"schema",1},{"store_id",store_id_},{"revision",static_cast<int64_t>(id)},
++    Json envelope=Json::Object{{"schema",snapshot.compilation.is_null()?1:2},{"store_id",store_id_},{"revision",static_cast<int64_t>(id)},
+         {"parent",snapshot.parent?Json(static_cast<int64_t>(snapshot.parent)):Json()},
+         {"base",to_json(base_)},{"graph",*snapshot.graph},{"overlays",std::move(overlays)},
+         {"content_hash",sha256_bytes(dump(*snapshot.graph))}};
++    if(!snapshot.compilation.is_null())envelope.as_object().emplace("compilation",snapshot.compilation);
+     return envelope;
+ }
+ Json VersionStore::validation_receipt(std::optional<uint64_t> revision) const {
+@@ -350,17 +385,23 @@
+     return envelope;
+ }
+ std::unique_ptr<VersionStore> VersionStore::restore_snapshot(const Json& envelope,ValidatorPolicy validator,
+-        std::stop_token stop,std::optional<std::string> expected_store_id) {
+-    check_policy(validator);check_stop(stop);
++        std::stop_token stop,std::optional<std::string> expected_store_id,CompilerPolicy compiler) {
++    check_policy(validator);check_compiler_policy(compiler);check_stop(stop);
+     // Round-trip through checked value transport first to bound host-supplied
+     // arbitrary Json before any recursive serialization.
+     auto checked=to_json(from_json(envelope));
+-    if(!checked.is_object()||checked.as_object().size()!=(checked.contains("validator")?10:9)||
++    const bool checked_ir=checked.is_object()&&checked.contains("schema")&&checked.at("schema")==Json(2);
++    if(checked_ir!=bool(compiler.callback))
++        throw Error("E_COMPILER","legacy/checked snapshot compiler authority mismatch");
++    if(checked_ir&&(!validator.callback||!expected_store_id))
++        throw Error("E_VALIDATOR","checked snapshot requires host-pinned store and independent validator");
++    if(!checked.is_object()||checked.as_object().size()!=size_t(9+(checked.contains("validator")?1:0)+(checked_ir?1:0))||
++       (checked_ir&&!checked.contains("compilation"))||
+        !checked.contains("schema")||!checked.contains("store_id")||!checked.contains("revision")||
+        !checked.contains("parent")||!checked.contains("base")||!checked.contains("graph")||
+        !checked.contains("overlays")||!checked.contains("content_hash")||!checked.contains("transport_hash"))
+         bad_version("malformed immutable snapshot envelope");
+-    if(!checked.at("schema").is_int()||checked.at("schema").as_int()!=1||
++    if(!checked.at("schema").is_int()||checked.at("schema").as_int()!=(checked_ir?2:1)||
+        !checked.at("store_id").is_text()||!valid_identity(checked.at("store_id").as_text())||
+        !checked.at("revision").is_int()||checked.at("revision").as_int()<1||
+        !checked.at("content_hash").is_text()||!checked.at("transport_hash").is_text()||
+@@ -381,6 +422,7 @@
+     const bool protected_snapshot=protected_identity(input_id);
+     if(expected_store_id&&input_id!=*expected_store_id)
+         bad_version("snapshot does not match host-pinned store identity");
++    if(checked_ir&&!protected_snapshot)throw Error("E_VALIDATOR","checked snapshot cannot remove protected validation authority");
+     if(protected_snapshot!=checked.contains("validator"))
+         throw Error("E_VALIDATOR","validator receipt missing or inconsistent with protected store identity");
+     Json historical_receipt;
+@@ -392,7 +434,10 @@
+     }
+     if(!protected_snapshot&&validator.callback&&expected_store_id)
+         throw Error("E_VALIDATOR","adopting a legacy snapshot requires a new protected store identity");
+-    auto store=std::make_unique<VersionStore>(checked.at("base"));
++    // Do not call the old source-lowering constructor even for base/overlays.
++    // The compiler is trusted host configuration, never the snapshot's claim.
++    auto store=std::unique_ptr<VersionStore>(new VersionStore(RestoreTag{},checked.at("base"),std::move(validator),std::move(compiler)));
++    if(checked.at("base")!=checked.at("graph"))(void)store->compile_graph(checked.at("base"),stop);
+     Overlays overlays;
+     for(const auto& item:checked.at("overlays").as_array()){
+         if(!item.is_object()||item.as_object().size()!=2||!item.contains("path")||!item.contains("value")||
+@@ -404,10 +449,11 @@
+     auto materialized=store->resolved(overlays);
+     auto graph=std::make_shared<const Json>(to_json(materialized));
+     if(!(*graph==checked.at("graph")))bad_version("snapshot base/overlay do not reconstruct graph");
+-    auto program=std::make_shared<const Program>(lower(*graph));
+-    store->store_id_=!protected_snapshot&&validator.callback?protect_identity(store_identity(),validator):input_id;
+-    store->validator_=std::move(validator);
+-    Snapshot candidate{parent,std::move(materialized),std::move(overlays),std::move(graph),std::move(program),{}};
++    auto compilation=store->compile_graph(*graph,stop);
++    if(checked_ir&&compilation.evidence!=checked.at("compilation"))
++        throw Error("E_COMPILER","recompiled source/IR or trusted compiler identity differs from snapshot");
++    store->store_id_=!protected_snapshot&&store->validator_.callback?protect_identity(store_identity(),store->validator_):input_id;
++    Snapshot candidate{parent,std::move(materialized),std::move(overlays),std::move(graph),std::move(compilation.program),{},std::move(compilation.evidence)};
+     const auto control=control_for(store->validator_,stop);
+     candidate.receipt=store->validate(id,candidate,control); // not historical authority
+     if(protected_snapshot&&candidate.receipt!=historical_receipt)
+--- a/include/durability.hpp
++++ b/include/durability.hpp
+@@ -1,5 +1,7 @@
+ #pragma once
+ #include "ir.hpp"
++#include "checked_compiler.hpp"
++#include "validators.hpp"
+ #include <functional>
+ #include <memory>
+ #include <optional>
+@@ -21,11 +23,19 @@
+     virtual Json lease_ack(std::string_view intent,int64_t now)=0;
+ };
+ using Fault=std::function<void(std::string_view)>;
++// Host config pins a protected store and the exact trusted compiler. In
++// checked mode raw source publication or legacy snapshot downgrade is denied.
++struct CheckedDurablePolicy {
++    CompilerPolicy compiler;
++    ValidatorPolicy validator;
++    std::string expected_store_id;
++};
+ class DurableRuntime {
+     struct Impl;
+     std::unique_ptr<Impl> p_;
+ public:
+-    explicit DurableRuntime(std::string path,std::shared_ptr<Service>,Fault fault={},uint64_t budget=100000);
++    explicit DurableRuntime(std::string path,std::shared_ptr<Service>,Fault fault={},uint64_t budget=100000,
++                            CheckedDurablePolicy policy={});
+     ~DurableRuntime();
+     DurableRuntime(const DurableRuntime&)=delete;
+     DurableRuntime& operator=(const DurableRuntime&)=delete;
+--- a/src/durability.cpp
++++ b/src/durability.cpp
+@@ -72,11 +72,73 @@
+     std::shared_ptr<Service> service;
+     Fault fault;
+     uint64_t budget;
++    CheckedDurablePolicy checked_policy;
+     // Content-addressed immutable program cache is an optimization only. Each
+     // activation revalidates persisted graph bytes and pinned identity before
+     // using the cache; no process memory is required for restart.
+     std::map<std::string,std::shared_ptr<const Program>,std::less<>> programs;
+-    Impl(std::string path,std::shared_ptr<Service> svc,Fault f,uint64_t b):lock(path),db(path),service(std::move(svc)),fault(std::move(f)),budget(b){need(bool(service)&&budget>0,"invalid durable configuration");db.script(schema);}
++    bool checked_mode()const{return bool(checked_policy.compiler.callback);}
++    J policy_identity()const{return O{{"compiler_id",checked_policy.compiler.id},
++         {"compiler_hash",checked_policy.compiler.compiler_hash},{"validator_id",checked_policy.validator.id},
++         {"store_id",checked_policy.expected_store_id}};}
++    Impl(std::string path,std::shared_ptr<Service> svc,Fault f,uint64_t b,CheckedDurablePolicy policy)
++        :lock(path),db(path),service(std::move(svc)),fault(std::move(f)),budget(b),checked_policy(std::move(policy)){
++        need(bool(service)&&budget>0,"invalid durable configuration");check_compiler_policy(checked_policy.compiler);
++        db.script(schema);
++        auto marker=db.scalar("SELECT v FROM metadata WHERE k='checked_policy'");
++        if(!checked_mode()){
++            need(marker.is_null(),"checked journal requires matching explicit trusted compiler/store/validator");
++            need(!checked_policy.validator.callback&&checked_policy.validator.id.empty()&&checked_policy.expected_store_id.empty(),"incomplete checked durable policy");
++            // Even if a policy marker was removed, schema2/protected stored
++            // snapshots cannot enter the legacy path and dispatch pending IO.
++            for(auto& row:db.rows("SELECT snapshot FROM versions WHERE snapshot IS NOT NULL")){
++                auto snapshot=decode(row.at("snapshot"));
++                need(req(snapshot,"schema")==J(1)&&!req(snapshot,"store_id").as_text().starts_with("p:"),
++                     "protected checked snapshot cannot open without trusted policy");
++            }
++#ifdef BIND_CHECKED_IR_ONLY
++            throw Error("E_COMPILER","legacy durable source compiler unavailable in checked-only build");
++#endif
++        }else{
++            need(bool(checked_policy.validator.callback)&&!checked_policy.validator.id.empty()&&
++                 checked_policy.validator.id.size()<=128&&checked_policy.validator.timeout.count()>0&&
++                 checked_policy.validator.timeout<=std::chrono::hours(1)&&
++                 checked_policy.expected_store_id.starts_with("p:"),
++                 "checked journal requires explicit protected store/validator");
++            auto encoded=enc(policy_identity());
++            if(marker.is_null()){
++                // Do not repurpose an old journal, or let a preloaded outbox
++                // cross into new authority. Migration is an explicit new
++                // store/journal with fresh initial event and validated graph.
++                for(auto table:{"versions","roots","inbox","intents","operations","contexts","outputs","receipts","leases"}){
++                    std::string query="SELECT count(*) AS n FROM "+std::string(table);
++                    need(integer(db.scalar(query))==0,"cannot adopt nonempty legacy journal as checked");
++                }
++                Tx tx(db);db.exec("INSERT INTO metadata(k,v) VALUES('checked_policy',?)",A{encoded});tx.commit();
++            }else need(marker==encoded,"checked journal authority mismatch");
++            need(integer(db.scalar("SELECT count(*) AS n FROM versions"))<=256,"checked journal version revalidation bound");
++            need(integer(db.scalar("SELECT coalesce(sum(length(CAST(graph AS BLOB))+length(CAST(snapshot AS BLOB))),0) FROM versions"))<=128*1024*1024,
++                 "checked journal aggregate snapshot byte bound");
++            // On process restart, recompile and revalidate every stored
++            // version BEFORE dispatching any pending outbox or provider action.
++            for(auto& v:db.rows("SELECT * FROM versions ORDER BY id")){
++                need(!v.at("snapshot").is_null(),"checked journal contains legacy raw graph");
++                auto snapshot=decode(v.at("snapshot")),graph=decode(v.at("graph"));auto id=str(v.at("id"));
++                need(hash_json(snapshot)==id&&hash_json(graph)==str(v.at("content_hash"))&&
++                    req(snapshot,"graph")==graph,"stored checked version content/identity mismatch");
++                auto pin=verify_snapshot(snapshot);programs.emplace(id,std::move(pin.program));
++            }
++            if(auto h=head())need(programs.contains(*h),"checked journal head version missing");
++            // Old historical closed roots may intentionally outlive collected
++            // versions. Nonterminal roots/outbox/unknown operations may not.
++            auto missing=db.scalar(R"SQL(SELECT count(*) AS n FROM roots r
++LEFT JOIN versions v ON v.id=r.version WHERE v.id IS NULL AND
++(EXISTS(SELECT 1 FROM contexts c WHERE c.root=r.id AND c.phase!='Closed')
++OR EXISTS(SELECT 1 FROM intents i WHERE i.root=r.id AND i.local_live=1)
++OR EXISTS(SELECT 1 FROM operations o WHERE o.root=r.id AND o.status IN ('unknown','conflict'))))SQL");
++            need(integer(missing)==0,"checked journal active work lost its pinned version");
++        }
++    }
+     void crash(std::string_view point){if(fault)fault(point);}
+     int64_t now()const{auto v=db.scalar("SELECT v FROM metadata WHERE k='now'");need(v.is_text(),"missing journal clock");auto text=v.as_text();size_t parsed=0;auto t=std::stoll(text,&parsed);need(parsed==text.size()&&t>=0,"invalid journal clock");return t;}
+     void set_now(int64_t t){db.exec("UPDATE metadata SET v=? WHERE k='now'",A{std::to_string(t)});}
+@@ -95,10 +157,38 @@
+         need(ident(id)&&ident(kind),"invalid event identity");need(due>=0,"invalid event due");context(r,ctx);
+         db.exec("INSERT INTO inbox(id,root,ctx,due,priority,kind,payload,source) VALUES(?,?,?,?,?,?,?,?)",A{id,r,token(ctx),due,rank,kind,enc(payload),source});
+     }
+-    std::string publish(const J& graph,const J& snapshot=J()){
+-        auto program=std::make_shared<const Program>(lower(graph));auto content=hash_json(graph);auto vid=snapshot.is_null()?content:hash_json(snapshot);
+-        auto encoded=enc(graph), saved=snapshot.is_null()?J():enc(snapshot);
+-        Tx tx(db);db.exec("INSERT OR IGNORE INTO versions VALUES(?,?,?,?)",A{vid,encoded,saved,content});
++    std::string publish(const J& graph,const J& snapshot=J(),std::shared_ptr<const Program> program={}){
++        if(checked_mode()){
++            need(!snapshot.is_null()&&bool(program)&&req(snapshot,"schema")==J(2),"checked journal accepts only revalidated checked snapshots");
++        }else if(!program){
++#ifdef BIND_CHECKED_IR_ONLY
++            throw Error("E_COMPILER","legacy durable source compiler unavailable in checked-only build");
++#else
++            program=std::make_shared<const Program>(lower(graph));
++#endif
++        }
++        auto content=hash_json(graph);auto vid=snapshot.is_null()?content:hash_json(snapshot);
++        auto encoded=enc(graph),saved=snapshot.is_null()?J():enc(snapshot);
++        Tx tx(db);
++        if(checked_mode()){
++            auto h=head();
++            if(h&&*h!=vid){
++                auto previous=row(db,"SELECT * FROM versions WHERE id=?",A{*h},"checked head missing");
++                auto prior=decode(previous.at("snapshot"));auto old_rev=integer(req(prior,"revision"));
++                need(old_rev<INT64_MAX&&req(snapshot,"revision")==J(old_rev+1)&&req(snapshot,"parent")==J(old_rev),
++                     "stale checked durable snapshot parent/revision");
++            }else if(!h)need(req(snapshot,"revision")==J(1)&&req(snapshot,"parent").is_null(),
++                            "checked durable journal must begin with revision1");
++            auto size=integer(db.scalar("SELECT count(*) AS n FROM versions"));
++            auto already=bool(db.one("SELECT 1 FROM versions WHERE id=?",A{vid}));
++            need(size<256||already,"checked journal version bound");
++            constexpr size_t max_bytes=128*1024*1024;
++            auto bytes=integer(db.scalar("SELECT coalesce(sum(length(CAST(graph AS BLOB))+length(CAST(snapshot AS BLOB))),0) FROM versions"));
++            need(bytes>=0&&uint64_t(bytes)<=max_bytes,"checked journal aggregate snapshot byte bound");
++            need(already||(encoded.as_text().size()<=max_bytes-size_t(bytes)&&
++                 saved.as_text().size()<=max_bytes-size_t(bytes)-encoded.as_text().size()),"checked journal aggregate snapshot byte bound");
++        }
++        db.exec("INSERT OR IGNORE INTO versions VALUES(?,?,?,?)",A{vid,encoded,saved,content});
+         auto v=row(db,"SELECT * FROM versions WHERE id=?",A{vid},"version unavailable");
+         need(v.at("graph")==encoded&&v.at("snapshot")==saved&&v.at("content_hash")==J(content),"version identity collision");
+         db.exec("INSERT INTO metadata(k,v) VALUES('head',?) ON CONFLICT(k) DO UPDATE SET v=excluded.v",A{vid});tx.commit();
+@@ -153,20 +243,39 @@
+     J activate(const J& r,const J& event){
+         auto vid=str(r.at("version"));auto v=row(db,"SELECT * FROM versions WHERE id=?",A{vid},"pinned graph missing");
+         auto graph=decode(v.at("graph"));need(hash_json(graph)==str(v.at("content_hash")),"pinned graph hash mismatch");uint64_t revision=1;
++        auto& program=programs[vid];
+         if(!v.at("snapshot").is_null()){
+             auto snapshot=decode(v.at("snapshot"));need(hash_json(snapshot)==vid,"version transport hash mismatch");
+             need(snapshot.contains("graph")&&snapshot.at("graph")==graph,"snapshot graph mismatch");
+-            // The VersionStore envelope verification is integrated by the
+-            // exact native snapshot API (see publish_snapshot below).
+-            verify_snapshot(snapshot);revision=uint64_t(integer(snapshot.at("revision")));
+-        }else need(hash_json(graph)==vid,"version content identity mismatch");
+-        auto& program=programs[vid];if(!program)program=std::make_shared<const Program>(lower(graph));
++            if(checked_mode()){
++                need(req(snapshot,"schema")==J(2)&&req(snapshot,"store_id")==J(checked_policy.expected_store_id),
++                    "checked snapshot authority mismatch");
++                // Cached program is tied to full content-addressed snapshot,
++                // already recompiled/validated at publish/restore. A new
++                // descriptor cannot acquire an old cache identity.
++                if(!program)program=verify_snapshot(snapshot).program;
++            }else{
++                auto pin=verify_snapshot(snapshot);
++                if(!program)program=std::move(pin.program);
++            }
++            revision=uint64_t(integer(req(snapshot,"revision")));
++        }else{
++            need(!checked_mode(),"checked durable activation cannot use legacy raw graph");
++            need(hash_json(graph)==vid,"version content identity mismatch");
++            if(!program){
++#ifdef BIND_CHECKED_IR_ONLY
++                throw Error("E_COMPILER","legacy durable source compiler unavailable in checked-only build");
++#else
++                program=std::make_shared<const Program>(lower(graph));
++#endif
++            }
++        }
+         auto phase=context(r.at("id"),root_token).at("phase");auto state=decode(r.at(phase==J(std::string(CLOSED))?"reconcile":"state"));
+-        VM machine(program,Limits{budget,65536},{},revision);auto result=to_json(machine.call(str(graph.at("entry")),{{"state",from_json(state)},{"event",from_json(event)}}));
++        VM machine(program,Limits{budget,65536},{},revision);auto result=to_json(machine.call(program->functions.at(program->entry).id,{{"state",from_json(state)},{"event",from_json(event)}}));
+         need(result.is_object()&&result.contains("state")&&result.contains("commands")&&result.at("commands").is_array()&&(result.as_object().size()==2||(result.as_object().size()==3&&result.contains("reconcile"))),"invalid durable activation result");
+         return result;
+     }
+-    static void verify_snapshot(const J& snapshot);
++    VersionPin verify_snapshot(const J& snapshot) const;
+     void command_fields(const J& cmd,const std::string& op){
+         using S=std::set<std::string,std::less<>>;using P=std::pair<S,S>;
+         static const std::map<std::string,P,std::less<>> schema={
+@@ -274,16 +383,20 @@
+         }
+     }
+ };
+-void DurableRuntime::Impl::verify_snapshot(const J& snapshot){
+-    auto restored=VersionStore::restore_snapshot(snapshot);need(bool(restored),"snapshot restore failed");
++VersionPin DurableRuntime::Impl::verify_snapshot(const J& snapshot) const{
++    auto restored=checked_mode()?VersionStore::restore_snapshot(snapshot,checked_policy.validator,{},checked_policy.expected_store_id,checked_policy.compiler):
++                                 VersionStore::restore_snapshot(snapshot);
++    need(bool(restored),"snapshot restore failed");
+     auto v=restored->pin();need(v.graph&&*v.graph==req(snapshot,"graph")&&v.revision==uint64_t(integer(req(snapshot,"revision"))),"restored immutable version mismatch");
+-}
+-DurableRuntime::DurableRuntime(std::string path,std::shared_ptr<Service> svc,Fault f,uint64_t b):p_(std::make_unique<Impl>(std::move(path),std::move(svc),std::move(f),b)){}
++    return v;
++}
++DurableRuntime::DurableRuntime(std::string path,std::shared_ptr<Service> svc,Fault f,uint64_t b,CheckedDurablePolicy policy)
++    :p_(std::make_unique<Impl>(std::move(path),std::move(svc),std::move(f),b,std::move(policy))){}
+ DurableRuntime::~DurableRuntime()=default;
+ int64_t DurableRuntime::now()const{return p_->now();}
+ std::optional<std::string> DurableRuntime::head()const{return p_->head();}
+ std::string DurableRuntime::publish(const J& graph){return p_->publish(graph);}
+-std::string DurableRuntime::publish_snapshot(const J& envelope){Impl::verify_snapshot(envelope);return p_->publish(req(envelope,"graph"),envelope);}
++std::string DurableRuntime::publish_snapshot(const J& envelope){auto pin=p_->verify_snapshot(envelope);return p_->publish(req(envelope,"graph"),envelope,std::move(pin.program));}
+ A DurableRuntime::versions()const{return p_->db.rows("SELECT id,content_hash FROM versions ORDER BY id");}
+ A DurableRuntime::collect_versions(){
+     auto& db=p_->db;Tx tx(db);std::set<J,decltype([](const J& a,const J& b){return dump(a)<dump(b);})> keep;
+--- /dev/null
++++ b/include/checked_compiler.hpp
+@@ -0,0 +1,34 @@
++#pragma once
++#include "ir.hpp"
++#include <chrono>
++#include <functional>
++#include <memory>
++#include <stop_token>
++namespace bind {
++
++struct CompileControl {
++    std::chrono::steady_clock::time_point deadline;
++    std::stop_token stop;
++    void checkpoint() const;
++};
++
++// Host-supplied fixed compiler authority. Graph/snapshot bytes cannot install
++// a compiler or name an executable. The callback receives immutable *source*
++// and returns IR, never a Program with pre-asserted validity.
++struct CompilerPolicy {
++    std::string id,compiler_hash;
++    std::function<Json(const Json&,const CompileControl&)> callback;
++    std::chrono::milliseconds timeout{20'000};
++};
++struct CheckedCompile {
++    std::shared_ptr<const Program> program;
++    Json evidence;
++};
++void check_compiler_policy(const CompilerPolicy&);
++CheckedCompile compile_checked(const CompilerPolicy&,const Json&,std::stop_token={});
++// Trusted host pins the canonical descriptor SHA-256 before loading the
++// bootstrap Bind compiler. No target-source C++ lower is used here.
++CompilerPolicy make_bind_compiler(const Json& verified_compiler_ir,std::string id,
++                                 std::string expected_canonical_sha256,uint64_t budget=20'000'000,
++                                 std::chrono::milliseconds timeout=std::chrono::milliseconds(20'000));
++} // namespace bind
+--- /dev/null
++++ b/src/checked_compiler.cpp
+@@ -0,0 +1,67 @@
++#include "checked_compiler.hpp"
++#include "selfhost_ir.hpp"
++#include "digest.hpp"
++#include "vm.hpp"
++#include <algorithm>
++
++namespace bind {
++namespace {
++bool hex64(std::string_view s){return s.size()==64&&std::all_of(s.begin(),s.end(),[](char c){return (c>='0'&&c<='9')||(c>='a'&&c<='f');});}
++void require(bool pred,std::string msg){if(!pred)throw Error("E_COMPILER",std::move(msg));}
++}
++void CompileControl::checkpoint()const{
++    if(stop.stop_requested())throw Error("E_COMPILER_CANCELLED","compiler cancelled");
++    if(std::chrono::steady_clock::now()>=deadline)throw Error("E_COMPILER_TIMEOUT","compiler deadline elapsed");
++}
++void check_compiler_policy(const CompilerPolicy& policy){
++    if(!policy.callback){
++        require(policy.id.empty()&&policy.compiler_hash.empty(),"incomplete trusted compiler policy");
++        return;
++    }
++    require(!policy.id.empty()&&policy.id.size()<=128&&hex64(policy.compiler_hash)&&policy.timeout.count()>0&&
++            policy.timeout<=std::chrono::minutes(5),"invalid trusted compiler policy");
++}
++CheckedCompile compile_checked(const CompilerPolicy& policy,const Json& graph,std::stop_token stop){
++    check_compiler_policy(policy);require(bool(policy.callback),"no trusted checked compiler configured");
++    CompileControl control{std::chrono::steady_clock::now()+policy.timeout,stop};control.checkpoint();
++    // Keep source logical transport limits and UTF-8 before compiler call.
++    auto source=to_json(from_json(graph));require(source==graph,"source changed during canonical transport");
++    const auto source_hash=sha256_bytes(dump(source));
++    auto ir=policy.callback(source,control);control.checkpoint();
++    // The callback cannot assert valid executable metadata: verify full IR
++    // independently before computing/storing evidence or allowing execution.
++    auto p=std::make_shared<const Program>(load_selfhost_ir(ir));control.checkpoint();
++    const auto ir_hash=sha256_bytes(dump(ir));control.checkpoint();
++    return {std::move(p),Json::Object{{"id",policy.id},{"compiler_hash",policy.compiler_hash},
++                {"source_hash",source_hash},{"ir_hash",ir_hash},{"ir",std::move(ir)}}};
++}
++CompilerPolicy make_bind_compiler(const Json& ir,std::string id,std::string expected,uint64_t budget,
++                                 std::chrono::milliseconds timeout){
++    require(hex64(expected)&&budget>0,"invalid compiler identity/budget");
++    // Check structural limits before transport serialization, then compare
++    // exact host-provisioned trusted canonical hash. A valid unrelated
++    // compiler IR is not interchangeable with this authority.
++    auto program=std::make_shared<const Program>(load_selfhost_ir(ir));
++    const auto actual=sha256_bytes(dump(ir));
++    require(actual==expected,"trusted compiler descriptor hash mismatch");
++    require(program->imports.empty(),"bootstrap compiler must have no external host imports");
++    for(const auto& f:program->functions)
++        require(f.effect_mask==0&&!f.requires_atomic,"bootstrap compiler must be pure");
++    const auto& entry=program->functions.at(program->entry);
++    require(entry.ports==std::vector<std::string>{"source"},"compiler must expose one stable source port");
++    CompilerPolicy policy{std::move(id),std::move(expected),
++        [program=std::move(program),budget](const Json& graph,const CompileControl& c)->Json{
++            c.checkpoint();VM vm(program,Limits{budget,65'536});vm.start("",{{"source",from_json(graph)}});
++            for(;;){
++                c.checkpoint();
++                auto state=vm.run_slice(4096);
++                c.checkpoint();
++                if(state==VMState::Ready)continue;
++                if(state==VMState::Returned)return to_json(vm.result());
++                if(vm.trap())throw *vm.trap();
++                throw Error("E_COMPILER","pure Bind compiler did not return a descriptor");
++            }
++        },timeout};
++    check_compiler_policy(policy);return policy;
++}
++}

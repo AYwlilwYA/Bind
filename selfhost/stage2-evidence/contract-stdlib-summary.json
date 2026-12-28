@@ -1,0 +1,258 @@
+{
+  "kind": "actual Stage2 CLI runtime library boundary, not compiler selfhost",
+  "binary_sha256": "dddd87c38f3f383f637800794562436ad923ec74a0a9b17c1f1121352693816a",
+  "checks": {
+    "numeric_results_random": {
+      "passed": true,
+      "reachable_defs": 12,
+      "result_fields": 14,
+      "value": {
+        "abs": {
+          "error": "",
+          "ok": true,
+          "value": 17
+        },
+        "abs_overflow": {
+          "error": "i64 overflow",
+          "ok": false,
+          "value": null
+        },
+        "clamp": {
+          "error": "",
+          "ok": true,
+          "value": 4
+        },
+        "decoded_number": -123,
+        "div_zero": {
+          "error": "division by zero",
+          "ok": false,
+          "value": null
+        },
+        "divmod": {
+          "error": "",
+          "ok": true,
+          "value": {
+            "quotient": -4,
+            "remainder": -5
+          }
+        },
+        "gcd": {
+          "error": "",
+          "ok": true,
+          "value": 21
+        },
+        "gcd_negative": {
+          "error": "nonnegative inputs required",
+          "ok": false,
+          "value": null
+        },
+        "inverted": {
+          "error": "invalid bounds",
+          "ok": false,
+          "value": null
+        },
+        "max": 19,
+        "min": -3,
+        "numbers": "-123",
+        "random": {
+          "error": "",
+          "ok": true,
+          "value": {
+            "seed": 4392661,
+            "value": 4392661
+          }
+        },
+        "random_invalid": {
+          "error": "seed must be 1..2147483646",
+          "ok": false,
+          "value": null
+        }
+      }
+    },
+    "unicode_bytes_json": {
+      "passed": true,
+      "reachable_defs": 13,
+      "result_fields": 14,
+      "value": {
+        "byte_slice": [
+          255,
+          16
+        ],
+        "bytes": [
+          65,
+          228,
+          184,
+          173,
+          240,
+          159,
+          167,
+          170,
+          0,
+          90
+        ],
+        "concat": "中🧪",
+        "join": "浦/港/口",
+        "length": 5,
+        "no_prefix": false,
+        "prefix": true,
+        "range_invalid": false,
+        "reverse": [
+          16,
+          255,
+          0
+        ],
+        "roundtrip": "A中🧪\u0000Z",
+        "roundtrip_json": {
+          "a": "中🧪",
+          "nil": null,
+          "z": [
+            0,
+            2
+          ]
+        },
+        "slice": "中🧪",
+        "type_invalid": false,
+        "valid": true
+      }
+    },
+    "collections_options_records_buffer": {
+      "passed": true,
+      "reachable_defs": 22,
+      "result_fields": 18,
+      "value": {
+        "absent": {
+          "present": false,
+          "value": null
+        },
+        "appended": [
+          1,
+          2,
+          3
+        ],
+        "changed": {
+          "a": 4,
+          "b": null
+        },
+        "check": {
+          "error": "",
+          "ok": true,
+          "value": true
+        },
+        "chunk": {
+          "error": "",
+          "ok": true,
+          "value": {
+            "chunk": [
+              0,
+              255
+            ],
+            "rest": [
+              7
+            ]
+          }
+        },
+        "chunk_invalid": {
+          "error": "negative chunk size",
+          "ok": false,
+          "value": null
+        },
+        "contains": true,
+        "defined": null,
+        "fallback": "fallback",
+        "has": true,
+        "keys": [
+          "a",
+          "b",
+          "z"
+        ],
+        "log": {
+          "data": {
+            "a": 4,
+            "b": null,
+            "z": "x"
+          },
+          "level": "info",
+          "message": "stock accepted"
+        },
+        "missing": {
+          "present": false,
+          "value": null
+        },
+        "present": {
+          "present": true,
+          "value": null
+        },
+        "present_null": {
+          "present": true,
+          "value": null
+        },
+        "reject": {
+          "error": "values differ",
+          "ok": false,
+          "value": null
+        },
+        "reversed": [
+          3,
+          null,
+          "z"
+        ],
+        "summed": 11
+      }
+    },
+    "cell_and_clock": {
+      "passed": true,
+      "reachable_defs": 5,
+      "result_fields": 5,
+      "value": {
+        "after": 41,
+        "before": 17,
+        "time0": 0,
+        "time1": 3,
+        "wait": {
+          "status": "timeout",
+          "value": null
+        }
+      }
+    },
+    "compat_native_wrapper_actual": {
+      "passed": true,
+      "reachable_defs": 7,
+      "result_fields": 4,
+      "value": {
+        "counter": 43,
+        "pair": {
+          "enabled": true,
+          "x": 7,
+          "y": 2
+        },
+        "reverse": [
+          9,
+          255,
+          0
+        ],
+        "sum": 15
+      }
+    },
+    "invalid_utf8": {
+      "passed": true,
+      "code": "E_TYPE"
+    },
+    "duplicate_json_key": {
+      "passed": true,
+      "code": "E_SCHEMA"
+    },
+    "overflow_text_i64": {
+      "passed": true,
+      "code": "E_OVERFLOW"
+    },
+    "raw_pointer_not_resource": {
+      "passed": true,
+      "code": "E_TYPE"
+    },
+    "native_bytes_outside_range": {
+      "passed": true,
+      "code": "E_FFI_BOUNDS"
+    }
+  },
+  "passed": true
+}

@@ -1,0 +1,109 @@
+{
+  "defs": {
+    "cpp.format_i64": {
+      "body": [
+        {
+          "op": "end",
+          "value": {
+            "args": [
+              {
+                "port": "value",
+                "value": {
+                  "id": "value",
+                  "op": "ref"
+                }
+              }
+            ],
+            "op": "call",
+            "target": "native.format_i64"
+          }
+        }
+      ],
+      "params": {
+        "value": "i64"
+      },
+      "returns": {
+        "list": "i64"
+      }
+    },
+    "cpp.join_bytes": {
+      "body": [
+        {
+          "op": "end",
+          "value": {
+            "args": [
+              {
+                "port": "left",
+                "value": {
+                  "id": "left",
+                  "op": "ref"
+                }
+              },
+              {
+                "port": "right",
+                "value": {
+                  "id": "right",
+                  "op": "ref"
+                }
+              }
+            ],
+            "op": "call",
+            "target": "native.join_bytes"
+          }
+        }
+      ],
+      "params": {
+        "left": {
+          "list": "i64"
+        },
+        "right": {
+          "list": "i64"
+        }
+      },
+      "returns": {
+        "list": "i64"
+      }
+    }
+  },
+  "exports": [
+    "cpp.format_i64",
+    "cpp.join_bytes"
+  ],
+  "id": "Bind.Cpp",
+  "modules": {
+    "capability_imports": {
+      "imports": {
+        "native.format_i64": {
+          "abi": "bind-c-v1",
+          "operation": "format_i64",
+          "package": "BindCpp",
+          "params": {
+            "value": "i64"
+          },
+          "returns": {
+            "list": "i64"
+          },
+          "version": "1"
+        },
+        "native.join_bytes": {
+          "abi": "bind-c-v1",
+          "operation": "join_bytes",
+          "package": "BindCpp",
+          "params": {
+            "left": {
+              "list": "i64"
+            },
+            "right": {
+              "list": "i64"
+            }
+          },
+          "returns": {
+            "list": "i64"
+          },
+          "version": "1"
+        }
+      }
+    }
+  },
+  "version": "1"
+}

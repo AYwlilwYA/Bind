@@ -1,0 +1,27 @@
+digraph BindHello {
+  graph [rankdir=LR,bgcolor="#F7FAFC",pad=0.22,splines=ortho,nodesep=0.34,ranksep=0.45,fontname="DejaVu Sans",label="Bind: hello-bind program graph  |  2 definitions, 7 checked IR instructions",labelloc=t,fontsize=16];
+  node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=11,color="#8AA5BB",fillcolor="#FFFFFF",margin="0.13,0.10"];
+  edge [color="#4A6D87",arrowsize=0.75,fontname="DejaVu Sans",fontsize=10];
+  subgraph cluster_app {
+    label="User program · hello-bind@1::main";color="#5B9BD5";style="rounded,filled";fillcolor="#EAF4FF";
+    literal [label="Const\n\"hello bind\"",fillcolor="#FFFFFF"];
+    call [label="Call\nBind.Console@1::println\n(text: text → unit)",fillcolor="#D5E8FF"];
+    done [label="End\nunit"];
+    literal -> call [xlabel="text port"];
+    call -> done [xlabel="return"];
+  }
+  subgraph cluster_lib {
+    label="Reusable library · Bind.Console@1::println";color="#8CC7B4";style="rounded,filled";fillcolor="#E9F9F3";
+    param [label="Load text"];
+    encode [label="text_bytes\nUTF-8 encoding"];
+    foreign [label="ForeignCall\nBind.Console@1 / println_utf8\n(bytes → unit)",fillcolor="#D7F0E2"];
+    libreturn [label="End\nunit"];
+    param -> encode -> foreign;
+    foreign -> libreturn;
+  }
+  grant [label="Explicit host grant\n--allow-host console",shape=diamond,color="#D5A54A",fillcolor="#FFF0C7"];
+  stdout [label="Fixed stdout\nhello bind\\n",color="#23A36F",fillcolor="#CDF3DF",penwidth=2];
+  call -> param [style=dashed,xlabel="expand definition"];
+  grant -> foreign [style=dotted,color="#C88F21",xlabel="authorize"];
+  foreign -> stdout [color="#23A36F",penwidth=2,xlabel="actual C11 write"];
+}

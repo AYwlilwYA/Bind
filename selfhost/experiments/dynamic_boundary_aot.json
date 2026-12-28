@@ -1,0 +1,181 @@
+{
+  "graph": {
+    "schema": 1,
+    "entry": "main",
+    "defs": {
+      "good": {
+        "params": {
+          "x": "i64"
+        },
+        "returns": "i64",
+        "body": [
+          {
+            "op": "end",
+            "value": {
+              "op": "ref",
+              "id": "x"
+            }
+          }
+        ]
+      },
+      "bad": {
+        "params": {
+          "x": "text"
+        },
+        "returns": "text",
+        "body": [
+          {
+            "op": "end",
+            "value": {
+              "op": "ref",
+              "id": "x"
+            }
+          }
+        ]
+      },
+      "consume": {
+        "params": {
+          "f": {
+            "closure": {
+              "params": {
+                "x": "i64"
+              },
+              "returns": "i64"
+            }
+          }
+        },
+        "returns": "bool",
+        "body": [
+          {
+            "op": "end",
+            "value": {
+              "op": "const",
+              "value": true
+            }
+          }
+        ]
+      },
+      "main": {
+        "params": {
+          "accept": "bool"
+        },
+        "returns": "bool",
+        "body": [
+          {
+            "op": "end",
+            "value": {
+              "op": "call",
+              "target": "consume",
+              "args": [
+                {
+                  "port": "f",
+                  "value": {
+                    "op": "prim",
+                    "name": "select",
+                    "args": [
+                      {
+                        "op": "ref",
+                        "id": "accept"
+                      },
+                      {
+                        "op": "closure",
+                        "target": "good",
+                        "captures": []
+                      },
+                      {
+                        "op": "closure",
+                        "target": "bad",
+                        "captures": []
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "compile": {
+    "exit": 0,
+    "receipt": {
+      "bytes": 276184,
+      "entry": "main",
+      "format": "ELF",
+      "mode": "native_aot",
+      "ok": true,
+      "output": "/tmp/bind-dynamic-aot-0xm8447g/native",
+      "status": "compiled",
+      "timing_ns": {
+        "build_native": 19426066551,
+        "load_source": 122502,
+        "lower": 114237
+      }
+    },
+    "stderr": ""
+  },
+  "file": "/tmp/bind-dynamic-aot-0xm8447g/native: ELF 64-bit LSB pie executable, x86-64, version 1 (GNU/Linux), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=b738e6c65ce4e22b800665fd315a2c56c347c236, for GNU/Linux 3.2.0, not stripped\n",
+  "True": {
+    "vm": {
+      "exit": 0,
+      "receipt": {
+        "mode": "lowered_vm",
+        "ok": true,
+        "peak_frames": 2,
+        "reason": "value",
+        "steps": 8,
+        "timing_ns": {
+          "execute": 35570,
+          "load_args": 6702,
+          "load_source": 156784,
+          "lower": 209559,
+          "prepare_vm": 151013
+        },
+        "value": true
+      },
+      "stderr": ""
+    },
+    "aot": {
+      "exit": 0,
+      "receipt": {
+        "max_frames": 256,
+        "mode": "native_aot",
+        "ok": true,
+        "peak_frames": 2,
+        "reason": "value",
+        "steps": 8,
+        "timing_ns": {
+          "execute": 20759,
+          "load_args": 71613
+        },
+        "value": true
+      },
+      "stderr": ""
+    }
+  },
+  "False": {
+    "vm": {
+      "exit": 1,
+      "receipt": {
+        "code": "E_TYPE",
+        "message": "argument f does not match parameter type",
+        "ok": false,
+        "path": "$/defs/main/body/0/value",
+        "steps": 5
+      },
+      "stderr": ""
+    },
+    "aot": {
+      "exit": 1,
+      "receipt": {
+        "code": "E_TYPE",
+        "message": "argument f does not match parameter type",
+        "ok": false,
+        "path": "$/defs/main/body/0/value",
+        "steps": 5
+      },
+      "stderr": ""
+    }
+  }
+}

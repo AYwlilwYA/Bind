@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "entry": "main",
+  "defs": {
+    "main": {
+      "params": {
+        "source": "any"
+      },
+      "returns": "any",
+      "body": [
+        {
+          "op": "bind",
+          "target": "sum",
+          "value": {
+            "op": "const",
+            "value": 0
+          }
+        },
+        {
+          "op": "bind",
+          "target": "i",
+          "value": {
+            "op": "const",
+            "value": 1
+          }
+        },
+        {
+          "op": "activate",
+          "mode": "once",
+          "cond": {
+            "op": "prim",
+            "name": "lt",
+            "args": [
+              {
+                "op": "ref",
+                "id": "source"
+              },
+              {
+                "op": "const",
+                "value": 0
+              }
+            ]
+          },
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "op": "const",
+                "value": 0
+              }
+            }
+          ],
+          "else": []
+        },
+        {
+          "op": "activate",
+          "mode": "keep",
+          "cond": {
+            "op": "prim",
+            "name": "le",
+            "args": [
+              {
+                "op": "ref",
+                "id": "i"
+              },
+              {
+                "op": "ref",
+                "id": "source"
+              }
+            ]
+          },
+          "body": [
+            {
+              "op": "bind",
+              "target": "sum",
+              "value": {
+                "op": "prim",
+                "name": "add",
+                "args": [
+                  {
+                    "op": "ref",
+                    "id": "sum"
+                  },
+                  {
+                    "op": "ref",
+                    "id": "i"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "bind",
+              "target": "i",
+              "value": {
+                "op": "prim",
+                "name": "add",
+                "args": [
+                  {
+                    "op": "ref",
+                    "id": "i"
+                  },
+                  {
+                    "op": "const",
+                    "value": 1
+                  }
+                ]
+              }
+            }
+          ],
+          "else": []
+        },
+        {
+          "op": "end",
+          "value": {
+            "op": "ref",
+            "id": "sum"
+          }
+        }
+      ]
+    }
+  }
+}

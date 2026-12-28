@@ -1,0 +1,1 @@
+{"defs":{"main":{"body":[{"op":"end","value":{"args":[{"port":"text","value":{"op":"const","value":"hello bind"}}],"op":"call","target":{"def":"println","package":"Bind.Console","version":"1"}}}],"params":{},"returns":"unit"}},"exports":["main"],"id":"hello-bind","version":"1"}

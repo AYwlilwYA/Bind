@@ -1,0 +1,2647 @@
+{
+  "schema": 1,
+  "entry": "main",
+  "defs": {
+    "main": {
+      "params": {
+        "source": "any"
+      },
+      "returns": "any",
+      "body": [
+        {
+          "op": "activate",
+          "mode": "once",
+          "cond": {
+            "op": "prim",
+            "name": "ne",
+            "args": [
+              {
+                "op": "prim",
+                "name": "get",
+                "args": [
+                  {
+                    "op": "ref",
+                    "id": "source"
+                  },
+                  {
+                    "op": "const",
+                    "value": "entry"
+                  }
+                ]
+              },
+              {
+                "op": "const",
+                "value": "main"
+              }
+            ]
+          },
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "op": "list",
+                "items": [
+                  {
+                    "op": "const",
+                    "value": "error"
+                  },
+                  {
+                    "op": "const",
+                    "value": "entry must be main"
+                  }
+                ]
+              }
+            }
+          ],
+          "else": []
+        },
+        {
+          "op": "bind",
+          "target": "defs",
+          "value": {
+            "op": "prim",
+            "name": "get",
+            "args": [
+              {
+                "op": "ref",
+                "id": "source"
+              },
+              {
+                "op": "const",
+                "value": "defs"
+              }
+            ]
+          }
+        },
+        {
+          "op": "activate",
+          "mode": "once",
+          "cond": {
+            "op": "prim",
+            "name": "ne",
+            "args": [
+              {
+                "op": "prim",
+                "name": "len",
+                "args": [
+                  {
+                    "op": "ref",
+                    "id": "defs"
+                  }
+                ]
+              },
+              {
+                "op": "const",
+                "value": 1
+              }
+            ]
+          },
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "op": "list",
+                "items": [
+                  {
+                    "op": "const",
+                    "value": "error"
+                  },
+                  {
+                    "op": "const",
+                    "value": "one definition required"
+                  }
+                ]
+              }
+            }
+          ],
+          "else": []
+        },
+        {
+          "op": "bind",
+          "target": "definition",
+          "value": {
+            "op": "prim",
+            "name": "get",
+            "args": [
+              {
+                "op": "ref",
+                "id": "defs"
+              },
+              {
+                "op": "const",
+                "value": "main"
+              }
+            ]
+          }
+        },
+        {
+          "op": "bind",
+          "target": "parameters",
+          "value": {
+            "op": "prim",
+            "name": "get",
+            "args": [
+              {
+                "op": "ref",
+                "id": "definition"
+              },
+              {
+                "op": "const",
+                "value": "params"
+              }
+            ]
+          }
+        },
+        {
+          "op": "activate",
+          "mode": "once",
+          "cond": {
+            "op": "prim",
+            "name": "ne",
+            "args": [
+              {
+                "op": "prim",
+                "name": "len",
+                "args": [
+                  {
+                    "op": "ref",
+                    "id": "parameters"
+                  }
+                ]
+              },
+              {
+                "op": "const",
+                "value": 1
+              }
+            ]
+          },
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "op": "list",
+                "items": [
+                  {
+                    "op": "const",
+                    "value": "error"
+                  },
+                  {
+                    "op": "const",
+                    "value": "one source port required"
+                  }
+                ]
+              }
+            }
+          ],
+          "else": []
+        },
+        {
+          "op": "bind",
+          "target": "parameter_type",
+          "value": {
+            "op": "prim",
+            "name": "get",
+            "args": [
+              {
+                "op": "ref",
+                "id": "parameters"
+              },
+              {
+                "op": "const",
+                "value": "source"
+              }
+            ]
+          }
+        },
+        {
+          "op": "activate",
+          "mode": "once",
+          "cond": {
+            "op": "prim",
+            "name": "ne",
+            "args": [
+              {
+                "op": "ref",
+                "id": "parameter_type"
+              },
+              {
+                "op": "const",
+                "value": "any"
+              }
+            ]
+          },
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "op": "list",
+                "items": [
+                  {
+                    "op": "const",
+                    "value": "error"
+                  },
+                  {
+                    "op": "const",
+                    "value": "source port must be any"
+                  }
+                ]
+              }
+            }
+          ],
+          "else": []
+        },
+        {
+          "op": "bind",
+          "target": "symbols",
+          "value": {
+            "op": "list",
+            "items": [
+              {
+                "op": "const",
+                "value": "source"
+              }
+            ]
+          }
+        },
+        {
+          "op": "bind",
+          "target": "code",
+          "value": {
+            "op": "list",
+            "items": []
+          }
+        },
+        {
+          "op": "bind",
+          "target": "primitives",
+          "value": {
+            "op": "const",
+            "value": [
+              "add",
+              "sub",
+              "mul",
+              "div",
+              "mod",
+              "eq",
+              "ne",
+              "lt",
+              "le",
+              "gt",
+              "ge",
+              "and",
+              "or",
+              "not",
+              "len",
+              "get",
+              "append",
+              "remove",
+              "concat",
+              "is_list",
+              "is_record",
+              "select"
+            ]
+          }
+        },
+        {
+          "op": "bind",
+          "target": "label_counter",
+          "value": {
+            "op": "const",
+            "value": 0
+          }
+        },
+        {
+          "op": "bind",
+          "target": "work",
+          "value": {
+            "op": "list",
+            "items": [
+              {
+                "op": "list",
+                "items": [
+                  {
+                    "op": "const",
+                    "value": "stmts"
+                  },
+                  {
+                    "op": "prim",
+                    "name": "get",
+                    "args": [
+                      {
+                        "op": "ref",
+                        "id": "definition"
+                      },
+                      {
+                        "op": "const",
+                        "value": "body"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "activate",
+          "mode": "keep",
+          "cond": {
+            "op": "prim",
+            "name": "gt",
+            "args": [
+              {
+                "op": "prim",
+                "name": "len",
+                "args": [
+                  {
+                    "op": "ref",
+                    "id": "work"
+                  }
+                ]
+              },
+              {
+                "op": "const",
+                "value": 0
+              }
+            ]
+          },
+          "body": [
+            {
+              "op": "bind",
+              "target": "last",
+              "value": {
+                "op": "prim",
+                "name": "sub",
+                "args": [
+                  {
+                    "op": "prim",
+                    "name": "len",
+                    "args": [
+                      {
+                        "op": "ref",
+                        "id": "work"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "const",
+                    "value": 1
+                  }
+                ]
+              }
+            },
+            {
+              "op": "bind",
+              "target": "task",
+              "value": {
+                "op": "prim",
+                "name": "get",
+                "args": [
+                  {
+                    "op": "ref",
+                    "id": "work"
+                  },
+                  {
+                    "op": "ref",
+                    "id": "last"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "bind",
+              "target": "work",
+              "value": {
+                "op": "prim",
+                "name": "remove",
+                "args": [
+                  {
+                    "op": "ref",
+                    "id": "work"
+                  },
+                  {
+                    "op": "ref",
+                    "id": "last"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "bind",
+              "target": "kind",
+              "value": {
+                "op": "prim",
+                "name": "get",
+                "args": [
+                  {
+                    "op": "ref",
+                    "id": "task"
+                  },
+                  {
+                    "op": "const",
+                    "value": 0
+                  }
+                ]
+              }
+            },
+            {
+              "op": "bind",
+              "target": "item",
+              "value": {
+                "op": "prim",
+                "name": "get",
+                "args": [
+                  {
+                    "op": "ref",
+                    "id": "task"
+                  },
+                  {
+                    "op": "const",
+                    "value": 1
+                  }
+                ]
+              }
+            },
+            {
+              "op": "activate",
+              "mode": "once",
+              "cond": {
+                "op": "prim",
+                "name": "eq",
+                "args": [
+                  {
+                    "op": "ref",
+                    "id": "kind"
+                  },
+                  {
+                    "op": "const",
+                    "value": "stmts"
+                  }
+                ]
+              },
+              "body": [
+                {
+                  "op": "bind",
+                  "target": "batch",
+                  "value": {
+                    "op": "ref",
+                    "id": "item"
+                  }
+                },
+                {
+                  "op": "bind",
+                  "target": "cursor",
+                  "value": {
+                    "op": "prim",
+                    "name": "len",
+                    "args": [
+                      {
+                        "op": "ref",
+                        "id": "batch"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "op": "activate",
+                  "mode": "keep",
+                  "cond": {
+                    "op": "prim",
+                    "name": "gt",
+                    "args": [
+                      {
+                        "op": "ref",
+                        "id": "cursor"
+                      },
+                      {
+                        "op": "const",
+                        "value": 0
+                      }
+                    ]
+                  },
+                  "body": [
+                    {
+                      "op": "bind",
+                      "target": "cursor",
+                      "value": {
+                        "op": "prim",
+                        "name": "sub",
+                        "args": [
+                          {
+                            "op": "ref",
+                            "id": "cursor"
+                          },
+                          {
+                            "op": "const",
+                            "value": 1
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "op": "bind",
+                      "target": "work",
+                      "value": {
+                        "op": "prim",
+                        "name": "append",
+                        "args": [
+                          {
+                            "op": "ref",
+                            "id": "work"
+                          },
+                          {
+                            "op": "list",
+                            "items": [
+                              {
+                                "op": "const",
+                                "value": "stmt"
+                              },
+                              {
+                                "op": "prim",
+                                "name": "get",
+                                "args": [
+                                  {
+                                    "op": "ref",
+                                    "id": "batch"
+                                  },
+                                  {
+                                    "op": "ref",
+                                    "id": "cursor"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "else": []
+                }
+              ],
+              "else": [
+                {
+                  "op": "activate",
+                  "mode": "once",
+                  "cond": {
+                    "op": "prim",
+                    "name": "eq",
+                    "args": [
+                      {
+                        "op": "ref",
+                        "id": "kind"
+                      },
+                      {
+                        "op": "const",
+                        "value": "expr"
+                      }
+                    ]
+                  },
+                  "body": [
+                    {
+                      "op": "bind",
+                      "target": "expr_op",
+                      "value": {
+                        "op": "prim",
+                        "name": "get",
+                        "args": [
+                          {
+                            "op": "ref",
+                            "id": "item"
+                          },
+                          {
+                            "op": "const",
+                            "value": "op"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "op": "activate",
+                      "mode": "once",
+                      "cond": {
+                        "op": "prim",
+                        "name": "eq",
+                        "args": [
+                          {
+                            "op": "ref",
+                            "id": "expr_op"
+                          },
+                          {
+                            "op": "const",
+                            "value": "const"
+                          }
+                        ]
+                      },
+                      "body": [
+                        {
+                          "op": "bind",
+                          "target": "code",
+                          "value": {
+                            "op": "prim",
+                            "name": "append",
+                            "args": [
+                              {
+                                "op": "ref",
+                                "id": "code"
+                              },
+                              {
+                                "op": "list",
+                                "items": [
+                                  {
+                                    "op": "const",
+                                    "value": 0
+                                  },
+                                  {
+                                    "op": "prim",
+                                    "name": "get",
+                                    "args": [
+                                      {
+                                        "op": "ref",
+                                        "id": "item"
+                                      },
+                                      {
+                                        "op": "const",
+                                        "value": "value"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "else": [
+                        {
+                          "op": "activate",
+                          "mode": "once",
+                          "cond": {
+                            "op": "prim",
+                            "name": "eq",
+                            "args": [
+                              {
+                                "op": "ref",
+                                "id": "expr_op"
+                              },
+                              {
+                                "op": "const",
+                                "value": "ref"
+                              }
+                            ]
+                          },
+                          "body": [
+                            {
+                              "op": "bind",
+                              "target": "wanted",
+                              "value": {
+                                "op": "prim",
+                                "name": "get",
+                                "args": [
+                                  {
+                                    "op": "ref",
+                                    "id": "item"
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": "id"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "op": "bind",
+                              "target": "slot",
+                              "value": {
+                                "op": "const",
+                                "value": -1
+                              }
+                            },
+                            {
+                              "op": "bind",
+                              "target": "scan",
+                              "value": {
+                                "op": "const",
+                                "value": 0
+                              }
+                            },
+                            {
+                              "op": "activate",
+                              "mode": "keep",
+                              "cond": {
+                                "op": "prim",
+                                "name": "lt",
+                                "args": [
+                                  {
+                                    "op": "ref",
+                                    "id": "scan"
+                                  },
+                                  {
+                                    "op": "prim",
+                                    "name": "len",
+                                    "args": [
+                                      {
+                                        "op": "ref",
+                                        "id": "symbols"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              "body": [
+                                {
+                                  "op": "activate",
+                                  "mode": "once",
+                                  "cond": {
+                                    "op": "prim",
+                                    "name": "eq",
+                                    "args": [
+                                      {
+                                        "op": "prim",
+                                        "name": "get",
+                                        "args": [
+                                          {
+                                            "op": "ref",
+                                            "id": "symbols"
+                                          },
+                                          {
+                                            "op": "ref",
+                                            "id": "scan"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "op": "ref",
+                                        "id": "wanted"
+                                      }
+                                    ]
+                                  },
+                                  "body": [
+                                    {
+                                      "op": "bind",
+                                      "target": "slot",
+                                      "value": {
+                                        "op": "ref",
+                                        "id": "scan"
+                                      }
+                                    }
+                                  ],
+                                  "else": []
+                                },
+                                {
+                                  "op": "bind",
+                                  "target": "scan",
+                                  "value": {
+                                    "op": "prim",
+                                    "name": "add",
+                                    "args": [
+                                      {
+                                        "op": "ref",
+                                        "id": "scan"
+                                      },
+                                      {
+                                        "op": "const",
+                                        "value": 1
+                                      }
+                                    ]
+                                  }
+                                }
+                              ],
+                              "else": []
+                            },
+                            {
+                              "op": "activate",
+                              "mode": "once",
+                              "cond": {
+                                "op": "prim",
+                                "name": "lt",
+                                "args": [
+                                  {
+                                    "op": "ref",
+                                    "id": "slot"
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": 0
+                                  }
+                                ]
+                              },
+                              "body": [
+                                {
+                                  "op": "bind",
+                                  "target": "slot",
+                                  "value": {
+                                    "op": "prim",
+                                    "name": "len",
+                                    "args": [
+                                      {
+                                        "op": "ref",
+                                        "id": "symbols"
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "op": "bind",
+                                  "target": "symbols",
+                                  "value": {
+                                    "op": "prim",
+                                    "name": "append",
+                                    "args": [
+                                      {
+                                        "op": "ref",
+                                        "id": "symbols"
+                                      },
+                                      {
+                                        "op": "ref",
+                                        "id": "wanted"
+                                      }
+                                    ]
+                                  }
+                                }
+                              ],
+                              "else": []
+                            },
+                            {
+                              "op": "bind",
+                              "target": "code",
+                              "value": {
+                                "op": "prim",
+                                "name": "append",
+                                "args": [
+                                  {
+                                    "op": "ref",
+                                    "id": "code"
+                                  },
+                                  {
+                                    "op": "list",
+                                    "items": [
+                                      {
+                                        "op": "const",
+                                        "value": 1
+                                      },
+                                      {
+                                        "op": "ref",
+                                        "id": "slot"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          ],
+                          "else": [
+                            {
+                              "op": "activate",
+                              "mode": "once",
+                              "cond": {
+                                "op": "prim",
+                                "name": "eq",
+                                "args": [
+                                  {
+                                    "op": "ref",
+                                    "id": "expr_op"
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": "list"
+                                  }
+                                ]
+                              },
+                              "body": [
+                                {
+                                  "op": "bind",
+                                  "target": "items",
+                                  "value": {
+                                    "op": "prim",
+                                    "name": "get",
+                                    "args": [
+                                      {
+                                        "op": "ref",
+                                        "id": "item"
+                                      },
+                                      {
+                                        "op": "const",
+                                        "value": "items"
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "op": "bind",
+                                  "target": "work",
+                                  "value": {
+                                    "op": "prim",
+                                    "name": "append",
+                                    "args": [
+                                      {
+                                        "op": "ref",
+                                        "id": "work"
+                                      },
+                                      {
+                                        "op": "list",
+                                        "items": [
+                                          {
+                                            "op": "const",
+                                            "value": "emit"
+                                          },
+                                          {
+                                            "op": "list",
+                                            "items": [
+                                              {
+                                                "op": "const",
+                                                "value": 4
+                                              },
+                                              {
+                                                "op": "prim",
+                                                "name": "len",
+                                                "args": [
+                                                  {
+                                                    "op": "ref",
+                                                    "id": "items"
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "op": "bind",
+                                  "target": "batch",
+                                  "value": {
+                                    "op": "ref",
+                                    "id": "items"
+                                  }
+                                },
+                                {
+                                  "op": "bind",
+                                  "target": "cursor",
+                                  "value": {
+                                    "op": "prim",
+                                    "name": "len",
+                                    "args": [
+                                      {
+                                        "op": "ref",
+                                        "id": "batch"
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "op": "activate",
+                                  "mode": "keep",
+                                  "cond": {
+                                    "op": "prim",
+                                    "name": "gt",
+                                    "args": [
+                                      {
+                                        "op": "ref",
+                                        "id": "cursor"
+                                      },
+                                      {
+                                        "op": "const",
+                                        "value": 0
+                                      }
+                                    ]
+                                  },
+                                  "body": [
+                                    {
+                                      "op": "bind",
+                                      "target": "cursor",
+                                      "value": {
+                                        "op": "prim",
+                                        "name": "sub",
+                                        "args": [
+                                          {
+                                            "op": "ref",
+                                            "id": "cursor"
+                                          },
+                                          {
+                                            "op": "const",
+                                            "value": 1
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "op": "bind",
+                                      "target": "work",
+                                      "value": {
+                                        "op": "prim",
+                                        "name": "append",
+                                        "args": [
+                                          {
+                                            "op": "ref",
+                                            "id": "work"
+                                          },
+                                          {
+                                            "op": "list",
+                                            "items": [
+                                              {
+                                                "op": "const",
+                                                "value": "expr"
+                                              },
+                                              {
+                                                "op": "prim",
+                                                "name": "get",
+                                                "args": [
+                                                  {
+                                                    "op": "ref",
+                                                    "id": "batch"
+                                                  },
+                                                  {
+                                                    "op": "ref",
+                                                    "id": "cursor"
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ],
+                                  "else": []
+                                }
+                              ],
+                              "else": [
+                                {
+                                  "op": "activate",
+                                  "mode": "once",
+                                  "cond": {
+                                    "op": "prim",
+                                    "name": "eq",
+                                    "args": [
+                                      {
+                                        "op": "ref",
+                                        "id": "expr_op"
+                                      },
+                                      {
+                                        "op": "const",
+                                        "value": "prim"
+                                      }
+                                    ]
+                                  },
+                                  "body": [
+                                    {
+                                      "op": "bind",
+                                      "target": "wanted",
+                                      "value": {
+                                        "op": "prim",
+                                        "name": "get",
+                                        "args": [
+                                          {
+                                            "op": "ref",
+                                            "id": "item"
+                                          },
+                                          {
+                                            "op": "const",
+                                            "value": "name"
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "op": "bind",
+                                      "target": "opcode",
+                                      "value": {
+                                        "op": "const",
+                                        "value": -1
+                                      }
+                                    },
+                                    {
+                                      "op": "bind",
+                                      "target": "scan",
+                                      "value": {
+                                        "op": "const",
+                                        "value": 0
+                                      }
+                                    },
+                                    {
+                                      "op": "activate",
+                                      "mode": "keep",
+                                      "cond": {
+                                        "op": "prim",
+                                        "name": "lt",
+                                        "args": [
+                                          {
+                                            "op": "ref",
+                                            "id": "scan"
+                                          },
+                                          {
+                                            "op": "prim",
+                                            "name": "len",
+                                            "args": [
+                                              {
+                                                "op": "ref",
+                                                "id": "primitives"
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      "body": [
+                                        {
+                                          "op": "activate",
+                                          "mode": "once",
+                                          "cond": {
+                                            "op": "prim",
+                                            "name": "eq",
+                                            "args": [
+                                              {
+                                                "op": "prim",
+                                                "name": "get",
+                                                "args": [
+                                                  {
+                                                    "op": "ref",
+                                                    "id": "primitives"
+                                                  },
+                                                  {
+                                                    "op": "ref",
+                                                    "id": "scan"
+                                                  }
+                                                ]
+                                              },
+                                              {
+                                                "op": "ref",
+                                                "id": "wanted"
+                                              }
+                                            ]
+                                          },
+                                          "body": [
+                                            {
+                                              "op": "bind",
+                                              "target": "opcode",
+                                              "value": {
+                                                "op": "ref",
+                                                "id": "scan"
+                                              }
+                                            }
+                                          ],
+                                          "else": []
+                                        },
+                                        {
+                                          "op": "bind",
+                                          "target": "scan",
+                                          "value": {
+                                            "op": "prim",
+                                            "name": "add",
+                                            "args": [
+                                              {
+                                                "op": "ref",
+                                                "id": "scan"
+                                              },
+                                              {
+                                                "op": "const",
+                                                "value": 1
+                                              }
+                                            ]
+                                          }
+                                        }
+                                      ],
+                                      "else": []
+                                    },
+                                    {
+                                      "op": "activate",
+                                      "mode": "once",
+                                      "cond": {
+                                        "op": "prim",
+                                        "name": "lt",
+                                        "args": [
+                                          {
+                                            "op": "ref",
+                                            "id": "opcode"
+                                          },
+                                          {
+                                            "op": "const",
+                                            "value": 0
+                                          }
+                                        ]
+                                      },
+                                      "body": [
+                                        {
+                                          "op": "end",
+                                          "value": {
+                                            "op": "list",
+                                            "items": [
+                                              {
+                                                "op": "const",
+                                                "value": "error"
+                                              },
+                                              {
+                                                "op": "const",
+                                                "value": "unsupported primitive"
+                                              }
+                                            ]
+                                          }
+                                        }
+                                      ],
+                                      "else": []
+                                    },
+                                    {
+                                      "op": "bind",
+                                      "target": "items",
+                                      "value": {
+                                        "op": "prim",
+                                        "name": "get",
+                                        "args": [
+                                          {
+                                            "op": "ref",
+                                            "id": "item"
+                                          },
+                                          {
+                                            "op": "const",
+                                            "value": "args"
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "op": "bind",
+                                      "target": "work",
+                                      "value": {
+                                        "op": "prim",
+                                        "name": "append",
+                                        "args": [
+                                          {
+                                            "op": "ref",
+                                            "id": "work"
+                                          },
+                                          {
+                                            "op": "list",
+                                            "items": [
+                                              {
+                                                "op": "const",
+                                                "value": "emit"
+                                              },
+                                              {
+                                                "op": "list",
+                                                "items": [
+                                                  {
+                                                    "op": "const",
+                                                    "value": 3
+                                                  },
+                                                  {
+                                                    "op": "ref",
+                                                    "id": "opcode"
+                                                  },
+                                                  {
+                                                    "op": "prim",
+                                                    "name": "len",
+                                                    "args": [
+                                                      {
+                                                        "op": "ref",
+                                                        "id": "items"
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "op": "bind",
+                                      "target": "batch",
+                                      "value": {
+                                        "op": "ref",
+                                        "id": "items"
+                                      }
+                                    },
+                                    {
+                                      "op": "bind",
+                                      "target": "cursor",
+                                      "value": {
+                                        "op": "prim",
+                                        "name": "len",
+                                        "args": [
+                                          {
+                                            "op": "ref",
+                                            "id": "batch"
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "op": "activate",
+                                      "mode": "keep",
+                                      "cond": {
+                                        "op": "prim",
+                                        "name": "gt",
+                                        "args": [
+                                          {
+                                            "op": "ref",
+                                            "id": "cursor"
+                                          },
+                                          {
+                                            "op": "const",
+                                            "value": 0
+                                          }
+                                        ]
+                                      },
+                                      "body": [
+                                        {
+                                          "op": "bind",
+                                          "target": "cursor",
+                                          "value": {
+                                            "op": "prim",
+                                            "name": "sub",
+                                            "args": [
+                                              {
+                                                "op": "ref",
+                                                "id": "cursor"
+                                              },
+                                              {
+                                                "op": "const",
+                                                "value": 1
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        {
+                                          "op": "bind",
+                                          "target": "work",
+                                          "value": {
+                                            "op": "prim",
+                                            "name": "append",
+                                            "args": [
+                                              {
+                                                "op": "ref",
+                                                "id": "work"
+                                              },
+                                              {
+                                                "op": "list",
+                                                "items": [
+                                                  {
+                                                    "op": "const",
+                                                    "value": "expr"
+                                                  },
+                                                  {
+                                                    "op": "prim",
+                                                    "name": "get",
+                                                    "args": [
+                                                      {
+                                                        "op": "ref",
+                                                        "id": "batch"
+                                                      },
+                                                      {
+                                                        "op": "ref",
+                                                        "id": "cursor"
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        }
+                                      ],
+                                      "else": []
+                                    }
+                                  ],
+                                  "else": [
+                                    {
+                                      "op": "end",
+                                      "value": {
+                                        "op": "list",
+                                        "items": [
+                                          {
+                                            "op": "const",
+                                            "value": "error"
+                                          },
+                                          {
+                                            "op": "const",
+                                            "value": "unsupported expression"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "else": [
+                    {
+                      "op": "activate",
+                      "mode": "once",
+                      "cond": {
+                        "op": "prim",
+                        "name": "eq",
+                        "args": [
+                          {
+                            "op": "ref",
+                            "id": "kind"
+                          },
+                          {
+                            "op": "const",
+                            "value": "stmt"
+                          }
+                        ]
+                      },
+                      "body": [
+                        {
+                          "op": "bind",
+                          "target": "stmt_op",
+                          "value": {
+                            "op": "prim",
+                            "name": "get",
+                            "args": [
+                              {
+                                "op": "ref",
+                                "id": "item"
+                              },
+                              {
+                                "op": "const",
+                                "value": "op"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "op": "activate",
+                          "mode": "once",
+                          "cond": {
+                            "op": "prim",
+                            "name": "eq",
+                            "args": [
+                              {
+                                "op": "ref",
+                                "id": "stmt_op"
+                              },
+                              {
+                                "op": "const",
+                                "value": "bind"
+                              }
+                            ]
+                          },
+                          "body": [
+                            {
+                              "op": "bind",
+                              "target": "wanted",
+                              "value": {
+                                "op": "prim",
+                                "name": "get",
+                                "args": [
+                                  {
+                                    "op": "ref",
+                                    "id": "item"
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": "target"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "op": "bind",
+                              "target": "slot",
+                              "value": {
+                                "op": "const",
+                                "value": -1
+                              }
+                            },
+                            {
+                              "op": "bind",
+                              "target": "scan",
+                              "value": {
+                                "op": "const",
+                                "value": 0
+                              }
+                            },
+                            {
+                              "op": "activate",
+                              "mode": "keep",
+                              "cond": {
+                                "op": "prim",
+                                "name": "lt",
+                                "args": [
+                                  {
+                                    "op": "ref",
+                                    "id": "scan"
+                                  },
+                                  {
+                                    "op": "prim",
+                                    "name": "len",
+                                    "args": [
+                                      {
+                                        "op": "ref",
+                                        "id": "symbols"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              "body": [
+                                {
+                                  "op": "activate",
+                                  "mode": "once",
+                                  "cond": {
+                                    "op": "prim",
+                                    "name": "eq",
+                                    "args": [
+                                      {
+                                        "op": "prim",
+                                        "name": "get",
+                                        "args": [
+                                          {
+                                            "op": "ref",
+                                            "id": "symbols"
+                                          },
+                                          {
+                                            "op": "ref",
+                                            "id": "scan"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "op": "ref",
+                                        "id": "wanted"
+                                      }
+                                    ]
+                                  },
+                                  "body": [
+                                    {
+                                      "op": "bind",
+                                      "target": "slot",
+                                      "value": {
+                                        "op": "ref",
+                                        "id": "scan"
+                                      }
+                                    }
+                                  ],
+                                  "else": []
+                                },
+                                {
+                                  "op": "bind",
+                                  "target": "scan",
+                                  "value": {
+                                    "op": "prim",
+                                    "name": "add",
+                                    "args": [
+                                      {
+                                        "op": "ref",
+                                        "id": "scan"
+                                      },
+                                      {
+                                        "op": "const",
+                                        "value": 1
+                                      }
+                                    ]
+                                  }
+                                }
+                              ],
+                              "else": []
+                            },
+                            {
+                              "op": "activate",
+                              "mode": "once",
+                              "cond": {
+                                "op": "prim",
+                                "name": "lt",
+                                "args": [
+                                  {
+                                    "op": "ref",
+                                    "id": "slot"
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": 0
+                                  }
+                                ]
+                              },
+                              "body": [
+                                {
+                                  "op": "bind",
+                                  "target": "slot",
+                                  "value": {
+                                    "op": "prim",
+                                    "name": "len",
+                                    "args": [
+                                      {
+                                        "op": "ref",
+                                        "id": "symbols"
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "op": "bind",
+                                  "target": "symbols",
+                                  "value": {
+                                    "op": "prim",
+                                    "name": "append",
+                                    "args": [
+                                      {
+                                        "op": "ref",
+                                        "id": "symbols"
+                                      },
+                                      {
+                                        "op": "ref",
+                                        "id": "wanted"
+                                      }
+                                    ]
+                                  }
+                                }
+                              ],
+                              "else": []
+                            },
+                            {
+                              "op": "activate",
+                              "mode": "once",
+                              "cond": {
+                                "op": "prim",
+                                "name": "eq",
+                                "args": [
+                                  {
+                                    "op": "prim",
+                                    "name": "get",
+                                    "args": [
+                                      {
+                                        "op": "ref",
+                                        "id": "item"
+                                      },
+                                      {
+                                        "op": "const",
+                                        "value": "value"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": null
+                                  }
+                                ]
+                              },
+                              "body": [
+                                {
+                                  "op": "bind",
+                                  "target": "code",
+                                  "value": {
+                                    "op": "prim",
+                                    "name": "append",
+                                    "args": [
+                                      {
+                                        "op": "ref",
+                                        "id": "code"
+                                      },
+                                      {
+                                        "op": "list",
+                                        "items": [
+                                          {
+                                            "op": "const",
+                                            "value": 9
+                                          },
+                                          {
+                                            "op": "ref",
+                                            "id": "slot"
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                }
+                              ],
+                              "else": [
+                                {
+                                  "op": "bind",
+                                  "target": "work",
+                                  "value": {
+                                    "op": "prim",
+                                    "name": "append",
+                                    "args": [
+                                      {
+                                        "op": "ref",
+                                        "id": "work"
+                                      },
+                                      {
+                                        "op": "list",
+                                        "items": [
+                                          {
+                                            "op": "const",
+                                            "value": "emit"
+                                          },
+                                          {
+                                            "op": "list",
+                                            "items": [
+                                              {
+                                                "op": "const",
+                                                "value": 2
+                                              },
+                                              {
+                                                "op": "ref",
+                                                "id": "slot"
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "op": "bind",
+                                  "target": "work",
+                                  "value": {
+                                    "op": "prim",
+                                    "name": "append",
+                                    "args": [
+                                      {
+                                        "op": "ref",
+                                        "id": "work"
+                                      },
+                                      {
+                                        "op": "list",
+                                        "items": [
+                                          {
+                                            "op": "const",
+                                            "value": "expr"
+                                          },
+                                          {
+                                            "op": "prim",
+                                            "name": "get",
+                                            "args": [
+                                              {
+                                                "op": "ref",
+                                                "id": "item"
+                                              },
+                                              {
+                                                "op": "const",
+                                                "value": "value"
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                }
+                              ]
+                            }
+                          ],
+                          "else": [
+                            {
+                              "op": "activate",
+                              "mode": "once",
+                              "cond": {
+                                "op": "prim",
+                                "name": "eq",
+                                "args": [
+                                  {
+                                    "op": "ref",
+                                    "id": "stmt_op"
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": "end"
+                                  }
+                                ]
+                              },
+                              "body": [
+                                {
+                                  "op": "bind",
+                                  "target": "work",
+                                  "value": {
+                                    "op": "prim",
+                                    "name": "append",
+                                    "args": [
+                                      {
+                                        "op": "ref",
+                                        "id": "work"
+                                      },
+                                      {
+                                        "op": "list",
+                                        "items": [
+                                          {
+                                            "op": "const",
+                                            "value": "emit"
+                                          },
+                                          {
+                                            "op": "list",
+                                            "items": [
+                                              {
+                                                "op": "const",
+                                                "value": 8
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "op": "bind",
+                                  "target": "work",
+                                  "value": {
+                                    "op": "prim",
+                                    "name": "append",
+                                    "args": [
+                                      {
+                                        "op": "ref",
+                                        "id": "work"
+                                      },
+                                      {
+                                        "op": "list",
+                                        "items": [
+                                          {
+                                            "op": "const",
+                                            "value": "expr"
+                                          },
+                                          {
+                                            "op": "prim",
+                                            "name": "get",
+                                            "args": [
+                                              {
+                                                "op": "ref",
+                                                "id": "item"
+                                              },
+                                              {
+                                                "op": "const",
+                                                "value": "value"
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                }
+                              ],
+                              "else": [
+                                {
+                                  "op": "activate",
+                                  "mode": "once",
+                                  "cond": {
+                                    "op": "prim",
+                                    "name": "eq",
+                                    "args": [
+                                      {
+                                        "op": "ref",
+                                        "id": "stmt_op"
+                                      },
+                                      {
+                                        "op": "const",
+                                        "value": "activate"
+                                      }
+                                    ]
+                                  },
+                                  "body": [
+                                    {
+                                      "op": "bind",
+                                      "target": "lab_a",
+                                      "value": {
+                                        "op": "ref",
+                                        "id": "label_counter"
+                                      }
+                                    },
+                                    {
+                                      "op": "bind",
+                                      "target": "lab_b",
+                                      "value": {
+                                        "op": "prim",
+                                        "name": "add",
+                                        "args": [
+                                          {
+                                            "op": "ref",
+                                            "id": "label_counter"
+                                          },
+                                          {
+                                            "op": "const",
+                                            "value": 1
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "op": "bind",
+                                      "target": "label_counter",
+                                      "value": {
+                                        "op": "prim",
+                                        "name": "add",
+                                        "args": [
+                                          {
+                                            "op": "ref",
+                                            "id": "label_counter"
+                                          },
+                                          {
+                                            "op": "const",
+                                            "value": 2
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "op": "bind",
+                                      "target": "mode",
+                                      "value": {
+                                        "op": "prim",
+                                        "name": "get",
+                                        "args": [
+                                          {
+                                            "op": "ref",
+                                            "id": "item"
+                                          },
+                                          {
+                                            "op": "const",
+                                            "value": "mode"
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "op": "activate",
+                                      "mode": "once",
+                                      "cond": {
+                                        "op": "prim",
+                                        "name": "eq",
+                                        "args": [
+                                          {
+                                            "op": "ref",
+                                            "id": "mode"
+                                          },
+                                          {
+                                            "op": "const",
+                                            "value": "once"
+                                          }
+                                        ]
+                                      },
+                                      "body": [
+                                        {
+                                          "op": "bind",
+                                          "target": "work",
+                                          "value": {
+                                            "op": "prim",
+                                            "name": "append",
+                                            "args": [
+                                              {
+                                                "op": "ref",
+                                                "id": "work"
+                                              },
+                                              {
+                                                "op": "list",
+                                                "items": [
+                                                  {
+                                                    "op": "const",
+                                                    "value": "emit"
+                                                  },
+                                                  {
+                                                    "op": "list",
+                                                    "items": [
+                                                      {
+                                                        "op": "const",
+                                                        "value": 7
+                                                      },
+                                                      {
+                                                        "op": "ref",
+                                                        "id": "lab_b"
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        {
+                                          "op": "bind",
+                                          "target": "work",
+                                          "value": {
+                                            "op": "prim",
+                                            "name": "append",
+                                            "args": [
+                                              {
+                                                "op": "ref",
+                                                "id": "work"
+                                              },
+                                              {
+                                                "op": "list",
+                                                "items": [
+                                                  {
+                                                    "op": "const",
+                                                    "value": "stmts"
+                                                  },
+                                                  {
+                                                    "op": "prim",
+                                                    "name": "get",
+                                                    "args": [
+                                                      {
+                                                        "op": "ref",
+                                                        "id": "item"
+                                                      },
+                                                      {
+                                                        "op": "const",
+                                                        "value": "else"
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        {
+                                          "op": "bind",
+                                          "target": "work",
+                                          "value": {
+                                            "op": "prim",
+                                            "name": "append",
+                                            "args": [
+                                              {
+                                                "op": "ref",
+                                                "id": "work"
+                                              },
+                                              {
+                                                "op": "list",
+                                                "items": [
+                                                  {
+                                                    "op": "const",
+                                                    "value": "emit"
+                                                  },
+                                                  {
+                                                    "op": "list",
+                                                    "items": [
+                                                      {
+                                                        "op": "const",
+                                                        "value": 7
+                                                      },
+                                                      {
+                                                        "op": "ref",
+                                                        "id": "lab_a"
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        {
+                                          "op": "bind",
+                                          "target": "work",
+                                          "value": {
+                                            "op": "prim",
+                                            "name": "append",
+                                            "args": [
+                                              {
+                                                "op": "ref",
+                                                "id": "work"
+                                              },
+                                              {
+                                                "op": "list",
+                                                "items": [
+                                                  {
+                                                    "op": "const",
+                                                    "value": "emit"
+                                                  },
+                                                  {
+                                                    "op": "list",
+                                                    "items": [
+                                                      {
+                                                        "op": "const",
+                                                        "value": 6
+                                                      },
+                                                      {
+                                                        "op": "ref",
+                                                        "id": "lab_b"
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        {
+                                          "op": "bind",
+                                          "target": "work",
+                                          "value": {
+                                            "op": "prim",
+                                            "name": "append",
+                                            "args": [
+                                              {
+                                                "op": "ref",
+                                                "id": "work"
+                                              },
+                                              {
+                                                "op": "list",
+                                                "items": [
+                                                  {
+                                                    "op": "const",
+                                                    "value": "stmts"
+                                                  },
+                                                  {
+                                                    "op": "prim",
+                                                    "name": "get",
+                                                    "args": [
+                                                      {
+                                                        "op": "ref",
+                                                        "id": "item"
+                                                      },
+                                                      {
+                                                        "op": "const",
+                                                        "value": "body"
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        {
+                                          "op": "bind",
+                                          "target": "work",
+                                          "value": {
+                                            "op": "prim",
+                                            "name": "append",
+                                            "args": [
+                                              {
+                                                "op": "ref",
+                                                "id": "work"
+                                              },
+                                              {
+                                                "op": "list",
+                                                "items": [
+                                                  {
+                                                    "op": "const",
+                                                    "value": "emit"
+                                                  },
+                                                  {
+                                                    "op": "list",
+                                                    "items": [
+                                                      {
+                                                        "op": "const",
+                                                        "value": 5
+                                                      },
+                                                      {
+                                                        "op": "ref",
+                                                        "id": "lab_a"
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        {
+                                          "op": "bind",
+                                          "target": "work",
+                                          "value": {
+                                            "op": "prim",
+                                            "name": "append",
+                                            "args": [
+                                              {
+                                                "op": "ref",
+                                                "id": "work"
+                                              },
+                                              {
+                                                "op": "list",
+                                                "items": [
+                                                  {
+                                                    "op": "const",
+                                                    "value": "expr"
+                                                  },
+                                                  {
+                                                    "op": "prim",
+                                                    "name": "get",
+                                                    "args": [
+                                                      {
+                                                        "op": "ref",
+                                                        "id": "item"
+                                                      },
+                                                      {
+                                                        "op": "const",
+                                                        "value": "cond"
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        }
+                                      ],
+                                      "else": [
+                                        {
+                                          "op": "activate",
+                                          "mode": "once",
+                                          "cond": {
+                                            "op": "prim",
+                                            "name": "eq",
+                                            "args": [
+                                              {
+                                                "op": "ref",
+                                                "id": "mode"
+                                              },
+                                              {
+                                                "op": "const",
+                                                "value": "keep"
+                                              }
+                                            ]
+                                          },
+                                          "body": [
+                                            {
+                                              "op": "bind",
+                                              "target": "work",
+                                              "value": {
+                                                "op": "prim",
+                                                "name": "append",
+                                                "args": [
+                                                  {
+                                                    "op": "ref",
+                                                    "id": "work"
+                                                  },
+                                                  {
+                                                    "op": "list",
+                                                    "items": [
+                                                      {
+                                                        "op": "const",
+                                                        "value": "stmts"
+                                                      },
+                                                      {
+                                                        "op": "prim",
+                                                        "name": "get",
+                                                        "args": [
+                                                          {
+                                                            "op": "ref",
+                                                            "id": "item"
+                                                          },
+                                                          {
+                                                            "op": "const",
+                                                            "value": "else"
+                                                          }
+                                                        ]
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            },
+                                            {
+                                              "op": "bind",
+                                              "target": "work",
+                                              "value": {
+                                                "op": "prim",
+                                                "name": "append",
+                                                "args": [
+                                                  {
+                                                    "op": "ref",
+                                                    "id": "work"
+                                                  },
+                                                  {
+                                                    "op": "list",
+                                                    "items": [
+                                                      {
+                                                        "op": "const",
+                                                        "value": "emit"
+                                                      },
+                                                      {
+                                                        "op": "list",
+                                                        "items": [
+                                                          {
+                                                            "op": "const",
+                                                            "value": 7
+                                                          },
+                                                          {
+                                                            "op": "ref",
+                                                            "id": "lab_b"
+                                                          }
+                                                        ]
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            },
+                                            {
+                                              "op": "bind",
+                                              "target": "work",
+                                              "value": {
+                                                "op": "prim",
+                                                "name": "append",
+                                                "args": [
+                                                  {
+                                                    "op": "ref",
+                                                    "id": "work"
+                                                  },
+                                                  {
+                                                    "op": "list",
+                                                    "items": [
+                                                      {
+                                                        "op": "const",
+                                                        "value": "emit"
+                                                      },
+                                                      {
+                                                        "op": "list",
+                                                        "items": [
+                                                          {
+                                                            "op": "const",
+                                                            "value": 6
+                                                          },
+                                                          {
+                                                            "op": "ref",
+                                                            "id": "lab_a"
+                                                          }
+                                                        ]
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            },
+                                            {
+                                              "op": "bind",
+                                              "target": "work",
+                                              "value": {
+                                                "op": "prim",
+                                                "name": "append",
+                                                "args": [
+                                                  {
+                                                    "op": "ref",
+                                                    "id": "work"
+                                                  },
+                                                  {
+                                                    "op": "list",
+                                                    "items": [
+                                                      {
+                                                        "op": "const",
+                                                        "value": "stmts"
+                                                      },
+                                                      {
+                                                        "op": "prim",
+                                                        "name": "get",
+                                                        "args": [
+                                                          {
+                                                            "op": "ref",
+                                                            "id": "item"
+                                                          },
+                                                          {
+                                                            "op": "const",
+                                                            "value": "body"
+                                                          }
+                                                        ]
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            },
+                                            {
+                                              "op": "bind",
+                                              "target": "work",
+                                              "value": {
+                                                "op": "prim",
+                                                "name": "append",
+                                                "args": [
+                                                  {
+                                                    "op": "ref",
+                                                    "id": "work"
+                                                  },
+                                                  {
+                                                    "op": "list",
+                                                    "items": [
+                                                      {
+                                                        "op": "const",
+                                                        "value": "emit"
+                                                      },
+                                                      {
+                                                        "op": "list",
+                                                        "items": [
+                                                          {
+                                                            "op": "const",
+                                                            "value": 5
+                                                          },
+                                                          {
+                                                            "op": "ref",
+                                                            "id": "lab_b"
+                                                          }
+                                                        ]
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            },
+                                            {
+                                              "op": "bind",
+                                              "target": "work",
+                                              "value": {
+                                                "op": "prim",
+                                                "name": "append",
+                                                "args": [
+                                                  {
+                                                    "op": "ref",
+                                                    "id": "work"
+                                                  },
+                                                  {
+                                                    "op": "list",
+                                                    "items": [
+                                                      {
+                                                        "op": "const",
+                                                        "value": "expr"
+                                                      },
+                                                      {
+                                                        "op": "prim",
+                                                        "name": "get",
+                                                        "args": [
+                                                          {
+                                                            "op": "ref",
+                                                            "id": "item"
+                                                          },
+                                                          {
+                                                            "op": "const",
+                                                            "value": "cond"
+                                                          }
+                                                        ]
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            },
+                                            {
+                                              "op": "bind",
+                                              "target": "work",
+                                              "value": {
+                                                "op": "prim",
+                                                "name": "append",
+                                                "args": [
+                                                  {
+                                                    "op": "ref",
+                                                    "id": "work"
+                                                  },
+                                                  {
+                                                    "op": "list",
+                                                    "items": [
+                                                      {
+                                                        "op": "const",
+                                                        "value": "emit"
+                                                      },
+                                                      {
+                                                        "op": "list",
+                                                        "items": [
+                                                          {
+                                                            "op": "const",
+                                                            "value": 7
+                                                          },
+                                                          {
+                                                            "op": "ref",
+                                                            "id": "lab_a"
+                                                          }
+                                                        ]
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            }
+                                          ],
+                                          "else": [
+                                            {
+                                              "op": "end",
+                                              "value": {
+                                                "op": "list",
+                                                "items": [
+                                                  {
+                                                    "op": "const",
+                                                    "value": "error"
+                                                  },
+                                                  {
+                                                    "op": "const",
+                                                    "value": "unsupported activation mode"
+                                                  }
+                                                ]
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  "else": [
+                                    {
+                                      "op": "end",
+                                      "value": {
+                                        "op": "list",
+                                        "items": [
+                                          {
+                                            "op": "const",
+                                            "value": "error"
+                                          },
+                                          {
+                                            "op": "const",
+                                            "value": "unsupported statement"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "else": [
+                        {
+                          "op": "activate",
+                          "mode": "once",
+                          "cond": {
+                            "op": "prim",
+                            "name": "eq",
+                            "args": [
+                              {
+                                "op": "ref",
+                                "id": "kind"
+                              },
+                              {
+                                "op": "const",
+                                "value": "emit"
+                              }
+                            ]
+                          },
+                          "body": [
+                            {
+                              "op": "bind",
+                              "target": "code",
+                              "value": {
+                                "op": "prim",
+                                "name": "append",
+                                "args": [
+                                  {
+                                    "op": "ref",
+                                    "id": "code"
+                                  },
+                                  {
+                                    "op": "ref",
+                                    "id": "item"
+                                  }
+                                ]
+                              }
+                            }
+                          ],
+                          "else": [
+                            {
+                              "op": "end",
+                              "value": {
+                                "op": "list",
+                                "items": [
+                                  {
+                                    "op": "const",
+                                    "value": "error"
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": "invalid compiler task"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "else": []
+        },
+        {
+          "op": "end",
+          "value": {
+            "op": "list",
+            "items": [
+              {
+                "op": "const",
+                "value": "BIND-MINI-1"
+              },
+              {
+                "op": "ref",
+                "id": "symbols"
+              },
+              {
+                "op": "ref",
+                "id": "code"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

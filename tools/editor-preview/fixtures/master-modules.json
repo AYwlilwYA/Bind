@@ -1,0 +1,59 @@
+{
+  "总入口": [
+    "compile"
+  ],
+  "静态检查": [
+    "check",
+    "check.block",
+    "check.call_expr",
+    "check.compatible",
+    "check.contains",
+    "check.empty",
+    "check.env_bind",
+    "check.expr",
+    "check.field_path",
+    "check.fields",
+    "check.header",
+    "check.identity",
+    "check.join_env",
+    "check.kind",
+    "check.literal",
+    "check.merge",
+    "check.prim",
+    "check.segment",
+    "check.type"
+  ],
+  "IR 降低": [
+    "lower",
+    "lower.block",
+    "lower.emit",
+    "lower.emit_call",
+    "lower.emit_literal",
+    "lower.emit_prim",
+    "lower.error",
+    "lower.expr",
+    "lower.fail",
+    "lower.fields",
+    "lower.index",
+    "lower.member",
+    "lower.patch",
+    "lower.segment",
+    "lower.short_path",
+    "lower.slot",
+    "lower.stmt",
+    "lower.type"
+  ],
+  "本地代码生成": [
+    "codegen",
+    "cpp_json",
+    "edge_cpp",
+    "error",
+    "flow",
+    "function",
+    "instruction",
+    "shape",
+    "valid_edges",
+    "valid_names",
+    "valid_type"
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "kind": "artifact-only Stage1/Stage2 independent gate",
+  "passed": false,
+  "source_sha256": "fdcab78eac2bc1ef257b2d2923d2ede83e357df7747ad2190e0ae5d73423255d",
+  "compilers": [
+    {
+      "sha256": "fde52d7aa6d26fa3b68dd905d0301dddd2a2a11793eecb84ad5060d8f3dc387b",
+      "bytes": 8854712,
+      "banned_symbols": [],
+      "process_launch_imports": []
+    },
+    {
+      "sha256": "fde52d7aa6d26fa3b68dd905d0301dddd2a2a11793eecb84ad5060d8f3dc387b",
+      "bytes": 8854712,
+      "banned_symbols": [],
+      "process_launch_imports": []
+    }
+  ],
+  "isolation": {
+    "fresh_cwd": true,
+    "PATH_empty": true,
+    "no_old_lower_call_symbols": true,
+    "ptrace_available": false,
+    "note": "sandbox denies ptrace; static ELF audit and empty working directories are not malicious-native-code confinement"
+  },
+  "self_product_sha256": "61df659e95129e967352b90729ff1183193fd8578863d1b86b665b9dcb8ee179",
+  "fixed_point_product_equal": true,
+  "heldout_product_sha256": "70701e306d8190a0d6a4517c4aab4af02787668b0df8ebb4b1c8299f20ce190c",
+  "heldout": {
+    "cases_per_compiler": 32,
+    "targets": [
+      {
+        "sha256": "5f2b80de27534eae9cbcfdce097f155180718c4e72121bd376945195cf23aaac",
+        "bytes": 1232632,
+        "banned_symbols": [],
+        "process_launch_imports": []
+      },
+      {
+        "sha256": "5f2b80de27534eae9cbcfdce097f155180718c4e72121bd376945195cf23aaac",
+        "bytes": 1232632,
+        "banned_symbols": [],
+        "process_launch_imports": []
+      }
+    ]
+  },
+  "recursive_multi_exit": {
+    "status": "declared_unsupported",
+    "diagnostic": {
+      "code": "E_UNSUPPORTED",
+      "error": "multiple or non-value exits outside stage2 wave1",
+      "ok": false,
+      "path": "$/defs/rec.classify"
+    }
+  },
+  "missing_stable_port_rejected": true,
+  "trap_cases_per_compiler": 4,
+  "compiler_rule_mutation": {
+    "old_diagnostic": {
+      "code": "E_REF",
+      "error": "unknown primitive: unknown_contract_probe",
+      "ok": false,
+      "path": "$/defs/probe/body/0/value"
+    },
+    "new_diagnostic": {
+      "code": "E_INDEPENDENT_RULE_MUTATION",
+      "error": "unknown primitive: unknown_contract_probe",
+      "ok": false,
+      "path": "$/defs/probe/body/0/value"
+    },
+    "artifact": {
+      "artifact_bytes": 8854712,
+      "artifact_sha256": "21d41c84fe3a9c0be0a841017b9a5a01c6eb30450ed34eb8920d8af796206fe4",
+      "generated_compile_seconds": 44.91558013600297,
+      "generated_source_sha256": "c1165a2ca56a992faa12d62bdcb183fce8e20fd80c8909c83d98885f57d309dd",
+      "kind": "ELF",
+      "linked_stage0_lower": false,
+      "linked_vm_dispatch": false,
+      "ok": true,
+      "runtime_link_seconds": 12.765370023000287,
+      "runtime_sha256": {
+        "heap.cpp": "c0d4cc818446eda05521fdb38d56267c15f31d5a5730f72509a0bebaea6c453b",
+        "json.cpp": "d1a533a8711245a3c0ca613c0cbe92748cb9de511e62076e49541ddf358ba4c0",
+        "selfhost_codegen_support.hpp": "cb7ade6188ca2267e2ddde1b5737028ff2b9925a3aa3497305f01939bab2dcb6",
+        "value_ops.cpp": "63229f95818e641712256c871c88cf5051870d2a3f8a6fc51560f725118e99a8"
+      }
+    },
+    "new_fixed_point": true,
+    "original_product_sha256": "61df659e95129e967352b90729ff1183193fd8578863d1b86b665b9dcb8ee179",
+    "mutated_product_sha256": "b6fed1e97a450dc936235441150d5099b2155db98ecd61018d3822ded5077baa",
+    "recovery_note": "First linking attempt failed because local /tmp tmpfs exhausted. Resumed the exact descriptor already emitted by actual Stage2; no retranslation."
+  },
+  "passed_wave1": true,
+  "passed_full_gate": false
+}

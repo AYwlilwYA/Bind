@@ -1,0 +1,3108 @@
+{
+  "scope": "Actual Bind source linker/front end and real native compiler-generated explicit units, same exact trusted provider objects as independent reference CLI. Local synthetic I/O only; OS clock and entropy validated by bounds/shape rather than false equality. Java AOT explicitly out of scope.",
+  "source_sha256": "7d08bcb0a9aa90e7bd241e61ab4a91967e3b1b36ebd6ad9fc251f0ad33491f9b",
+  "actual_bind_ir_sha256": "5df2f79bb07f74a5b920f2834a17ba13e27bc8a50b3f647b0c712e9c7fc21fc0",
+  "compiler_graph_sha256": "1ec36746660244a83a3c113e08e4360752e8b2a10dc65a96087843f24f6d3bb2",
+  "compiler_elf_sha256": "f784beba4a4118efe088232d85e6df661dcdf583cbca2ca2872badee0d19ae70",
+  "provider_lock": {
+    "providers": {
+      "c_provider.o": {
+        "abi": "bind-c-v1",
+        "operations": [
+          "i64_add",
+          "pair_adjust",
+          "bytes_reverse",
+          "counter_new",
+          "counter_add",
+          "counter_close"
+        ],
+        "package": "BindC",
+        "sha256": "f7e9531db584c0f67135babff166078770df807c164312c59c92da2aa469293c",
+        "version": "1"
+      },
+      "event_provider.o": {
+        "abi": "bind-c-v1",
+        "operations": [
+          "request_i64"
+        ],
+        "package": "BindEvent",
+        "sha256": "caf2278db42e9b61c4d1956b8ab4ea7e1c704d342241acf8cc8bd840e248d785",
+        "version": "1"
+      },
+      "stdlib_cpp_provider.o": {
+        "abi": "bind-c-v1",
+        "operations": [
+          "format_i64",
+          "join_bytes"
+        ],
+        "package": "BindCpp",
+        "sha256": "ab4331ba5b6a61d53f8a5eb5bdfb44f80c8e3e612d930c9f591b075b8c928724",
+        "version": "1"
+      },
+      "stdlib_host.o": {
+        "abi": "bind-c-v1",
+        "operations": [
+          "input",
+          "output",
+          "read",
+          "write",
+          "close",
+          "monotonic_ms",
+          "wall_ms",
+          "os_bytes"
+        ],
+        "package": "Bind.StdHost",
+        "sha256": "8c118782afc774f8f0e9aea104a1e753f8b9786e9d887be22421b7d4d63807c8",
+        "version": "1"
+      }
+    },
+    "reference": {
+      "aot_object_sha256": "02cbf7e34e659d5b81f78296912b5a6192efb10ab4e330c9133368c578dfc51d",
+      "cli_sha256": "62d4cdac3bf842c527e2799587edb994d28701cfe01f8a648d234c07707a766b",
+      "receipt_sha256": "bdde7008a9e4317e7fd11ac7a59c918c6d8f9629a67f089c5d84c368f5b68e87"
+    },
+    "schema": "bind-stdlib-provider-lock-v1"
+  },
+  "native_builds": [
+    {
+      "artifact_bytes": 1798992,
+      "artifact_sha256": "19f28a8e1cfd9e9f58740e8c7bb23a0c64b32f2f1713e4a9440d125eda0e12bf",
+      "generated_compile_seconds": 80.64361523999833,
+      "generated_source_sha256": "7e6b651dd836e7a4f8548a59e7606756614d3ef30fcc5f6b40805c8e1d7068dc",
+      "kind": "ELF",
+      "linked_stage0_lower": false,
+      "linked_vm_dispatch": false,
+      "native_only_scheduler": true,
+      "ok": true,
+      "parallel_small_unit_batches": 0,
+      "provider_lock_sha256": "44fed008e13e804a82396f6672ab8fb83c0797a2ea11f0f7c1863488bc3ea103",
+      "provider_manifest": {
+        "c_provider.o": {
+          "abi": "bind-c-v1",
+          "operations": [
+            "i64_add",
+            "pair_adjust",
+            "bytes_reverse",
+            "counter_new",
+            "counter_add",
+            "counter_close"
+          ],
+          "package": "BindC",
+          "sha256": "f7e9531db584c0f67135babff166078770df807c164312c59c92da2aa469293c",
+          "version": "1"
+        },
+        "event_provider.o": {
+          "abi": "bind-c-v1",
+          "operations": [
+            "request_i64"
+          ],
+          "package": "BindEvent",
+          "sha256": "caf2278db42e9b61c4d1956b8ab4ea7e1c704d342241acf8cc8bd840e248d785",
+          "version": "1"
+        },
+        "stdlib_cpp_provider.o": {
+          "abi": "bind-c-v1",
+          "operations": [
+            "format_i64",
+            "join_bytes"
+          ],
+          "package": "BindCpp",
+          "sha256": "ab4331ba5b6a61d53f8a5eb5bdfb44f80c8e3e612d930c9f591b075b8c928724",
+          "version": "1"
+        },
+        "stdlib_host.o": {
+          "abi": "bind-c-v1",
+          "operations": [
+            "input",
+            "output",
+            "read",
+            "write",
+            "close",
+            "monotonic_ms",
+            "wall_ms",
+            "os_bytes"
+          ],
+          "package": "Bind.StdHost",
+          "sha256": "8c118782afc774f8f0e9aea104a1e753f8b9786e9d887be22421b7d4d63807c8",
+          "version": "1"
+        }
+      },
+      "provider_object_sha256": {
+        "c_provider.o": "f7e9531db584c0f67135babff166078770df807c164312c59c92da2aa469293c",
+        "event_provider.o": "caf2278db42e9b61c4d1956b8ab4ea7e1c704d342241acf8cc8bd840e248d785",
+        "stdlib_cpp_provider.o": "ab4331ba5b6a61d53f8a5eb5bdfb44f80c8e3e612d930c9f591b075b8c928724",
+        "stdlib_host.o": "8c118782afc774f8f0e9aea104a1e753f8b9786e9d887be22421b7d4d63807c8"
+      },
+      "provider_reference": {
+        "aot_object_sha256": "02cbf7e34e659d5b81f78296912b5a6192efb10ab4e330c9133368c578dfc51d",
+        "cli_sha256": "62d4cdac3bf842c527e2799587edb994d28701cfe01f8a648d234c07707a766b",
+        "receipt_sha256": "bdde7008a9e4317e7fd11ac7a59c918c6d8f9629a67f089c5d84c368f5b68e87"
+      },
+      "runtime_link_seconds": 50.36705258100119,
+      "runtime_sha256": {
+        "aot_async_stdlib_support.hpp": "f04be82206f8ea8b62cc9308a7d290893cf58e22b7d3eaf5698a2ee30e192b1a",
+        "digest.cpp": "b46c3fe28f206255a3b46681b838105ee15a11c014613f7719ad2206b543ff7c",
+        "event_bridge.cpp": "777b4ec64596452483406c1993f2d633bdc50202613f6d963bdbbfbeaade9aec",
+        "ffi.cpp": "b8bd6a1bfc5f38cf4103b9453b782dcc766571c976903f7625c99eb0eaa97361",
+        "heap.cpp": "c0d4cc818446eda05521fdb38d56267c15f31d5a5730f72509a0bebaea6c453b",
+        "json.cpp": "d1a533a8711245a3c0ca613c0cbe92748cb9de511e62076e49541ddf358ba4c0",
+        "scheduler.cpp": "744bd9b620fa0637475982a84020bde16e881176b46dec7173674760ea1d820d",
+        "selfhost_codegen_support.hpp": "cb7ade6188ca2267e2ddde1b5737028ff2b9925a3aa3497305f01939bab2dcb6",
+        "stdlib_cli_host.hpp": "cb8813f1e23af51c551d1d487dd6bf95d1de63c9ed16e4d8fc31bb8cb0648ff7",
+        "value_ops.cpp": "63229f95818e641712256c871c88cf5051870d2a3f8a6fc51560f725118e99a8",
+        "vm.cpp": "b1d3a0198df6089b2decea81a9606160ea0510d6e71aa08429637efa10910f6d"
+      },
+      "unit_count": 18,
+      "unit_source_sha256": {
+        "entry.cpp": "f21a5893c632e85def9920e4c68fde853ee818d557ef632c96789f1c67b30e95",
+        "fn_0.cpp": "dd09be93a86fc75fac01f6d378dd436cf62cbf6c79c98bba13d62273626348ac",
+        "fn_1.cpp": "56a59984c4ea45757c982496f572c47cf1f66e4082b113a3a308a6b13aa510ad",
+        "fn_10.cpp": "157e15eb5315de74fd2b92401f5056656698dd7dcc7c29525ece14fbf8716418",
+        "fn_11.cpp": "65d19507cbe08f415f208b14a86d5455a7154dbe9bc8eb5d96b67b083325a0e9",
+        "fn_12.cpp": "919a92500619e2274c92eac477074d9d62f2290bfb40073f5341d9dd150256b7",
+        "fn_13.cpp": "c9cfb4f8ad729d09115f3b43f47ca58b58ead16116f9ba80f69c5a636bf11cef",
+        "fn_14.cpp": "db5dcfcd0c662088e9201af95c68bc603b9bf5aae2c56c76c7a4f63e177f0b33",
+        "fn_15.cpp": "14f988c122e2e303d761e1cfce5fdc8c35d2368e166f2c16979da72f5b4cedea",
+        "fn_16.cpp": "b5b9e5fe2f13f207c1203e037af85e19616a8417ae4845a3046b633cd2861db1",
+        "fn_2.cpp": "cffee287ac2b1e09bd2f06cad814d0569eddd9adf1aee43853b05a1248178633",
+        "fn_3.cpp": "47974e108085f6865f2ca54d7598a4e7d52362f33dc4ecc276a7466becc33a1d",
+        "fn_4.cpp": "ea10a0fc835d677580092e83aa3fab51b9ded1ed153097c55bd1e9f9d965f806",
+        "fn_5.cpp": "bcbaa4599ec624c5d41a61ecb4ca0f20fbb5e81eedef2d4b26fe5d4bfb2f76e7",
+        "fn_6.cpp": "57c2ffb9cfac28bd98abc15393f9840e7076d373b7cd99b44b5172cf5894ce87",
+        "fn_7.cpp": "437d0f923d5937d0b718394afc4560a80c741fb9267b76446c44973259511e1c",
+        "fn_8.cpp": "fe21d3e17306ceb492be7b40f880adecfbc23a213fd60a23e5e5bbf0ab511d80",
+        "fn_9.cpp": "922f93b01677500f2b79c42b9615e77bb7f8dffeec2b57bab1b288fb4cc5741b"
+      }
+    },
+    {
+      "artifact_bytes": 1518232,
+      "artifact_sha256": "c208cd1aa15b78a4845945abe934d6028e3f705030760b4cf0a3fe0995573559",
+      "generated_compile_seconds": 10.105925954994746,
+      "generated_source_sha256": "8bf9dcebb42cf413cd4a99e39b3ff782274026fb1bed96ab65b4332c00d7bcf9",
+      "kind": "ELF",
+      "linked_stage0_lower": false,
+      "linked_vm_dispatch": false,
+      "native_only_scheduler": true,
+      "ok": true,
+      "parallel_small_unit_batches": 0,
+      "provider_lock_sha256": "44fed008e13e804a82396f6672ab8fb83c0797a2ea11f0f7c1863488bc3ea103",
+      "provider_manifest": {
+        "c_provider.o": {
+          "abi": "bind-c-v1",
+          "operations": [
+            "i64_add",
+            "pair_adjust",
+            "bytes_reverse",
+            "counter_new",
+            "counter_add",
+            "counter_close"
+          ],
+          "package": "BindC",
+          "sha256": "f7e9531db584c0f67135babff166078770df807c164312c59c92da2aa469293c",
+          "version": "1"
+        },
+        "event_provider.o": {
+          "abi": "bind-c-v1",
+          "operations": [
+            "request_i64"
+          ],
+          "package": "BindEvent",
+          "sha256": "caf2278db42e9b61c4d1956b8ab4ea7e1c704d342241acf8cc8bd840e248d785",
+          "version": "1"
+        },
+        "stdlib_cpp_provider.o": {
+          "abi": "bind-c-v1",
+          "operations": [
+            "format_i64",
+            "join_bytes"
+          ],
+          "package": "BindCpp",
+          "sha256": "ab4331ba5b6a61d53f8a5eb5bdfb44f80c8e3e612d930c9f591b075b8c928724",
+          "version": "1"
+        },
+        "stdlib_host.o": {
+          "abi": "bind-c-v1",
+          "operations": [
+            "input",
+            "output",
+            "read",
+            "write",
+            "close",
+            "monotonic_ms",
+            "wall_ms",
+            "os_bytes"
+          ],
+          "package": "Bind.StdHost",
+          "sha256": "8c118782afc774f8f0e9aea104a1e753f8b9786e9d887be22421b7d4d63807c8",
+          "version": "1"
+        }
+      },
+      "provider_object_sha256": {
+        "c_provider.o": "f7e9531db584c0f67135babff166078770df807c164312c59c92da2aa469293c",
+        "event_provider.o": "caf2278db42e9b61c4d1956b8ab4ea7e1c704d342241acf8cc8bd840e248d785",
+        "stdlib_cpp_provider.o": "ab4331ba5b6a61d53f8a5eb5bdfb44f80c8e3e612d930c9f591b075b8c928724",
+        "stdlib_host.o": "8c118782afc774f8f0e9aea104a1e753f8b9786e9d887be22421b7d4d63807c8"
+      },
+      "provider_reference": {
+        "aot_object_sha256": "02cbf7e34e659d5b81f78296912b5a6192efb10ab4e330c9133368c578dfc51d",
+        "cli_sha256": "62d4cdac3bf842c527e2799587edb994d28701cfe01f8a648d234c07707a766b",
+        "receipt_sha256": "bdde7008a9e4317e7fd11ac7a59c918c6d8f9629a67f089c5d84c368f5b68e87"
+      },
+      "runtime_link_seconds": 45.996763480012305,
+      "runtime_sha256": {
+        "aot_async_stdlib_support.hpp": "f04be82206f8ea8b62cc9308a7d290893cf58e22b7d3eaf5698a2ee30e192b1a",
+        "digest.cpp": "b46c3fe28f206255a3b46681b838105ee15a11c014613f7719ad2206b543ff7c",
+        "event_bridge.cpp": "777b4ec64596452483406c1993f2d633bdc50202613f6d963bdbbfbeaade9aec",
+        "ffi.cpp": "b8bd6a1bfc5f38cf4103b9453b782dcc766571c976903f7625c99eb0eaa97361",
+        "heap.cpp": "c0d4cc818446eda05521fdb38d56267c15f31d5a5730f72509a0bebaea6c453b",
+        "json.cpp": "d1a533a8711245a3c0ca613c0cbe92748cb9de511e62076e49541ddf358ba4c0",
+        "scheduler.cpp": "744bd9b620fa0637475982a84020bde16e881176b46dec7173674760ea1d820d",
+        "selfhost_codegen_support.hpp": "cb7ade6188ca2267e2ddde1b5737028ff2b9925a3aa3497305f01939bab2dcb6",
+        "stdlib_cli_host.hpp": "cb8813f1e23af51c551d1d487dd6bf95d1de63c9ed16e4d8fc31bb8cb0648ff7",
+        "value_ops.cpp": "63229f95818e641712256c871c88cf5051870d2a3f8a6fc51560f725118e99a8",
+        "vm.cpp": "b1d3a0198df6089b2decea81a9606160ea0510d6e71aa08429637efa10910f6d"
+      },
+      "unit_count": 2,
+      "unit_source_sha256": {
+        "entry.cpp": "317643765f3aa29c088ba9b97faa3d93152845bf428458e19ae9285df2aaf64b",
+        "fn_0.cpp": "bb1ea28970ef36a33a7a46e044fe7b2d35c3bcddb7e8941f30a233b24735b6ae"
+      }
+    }
+  ],
+  "machine_code": {
+    "add_adapter": {
+      "symbol": "add_adapter",
+      "object": "c_provider.o",
+      "object_sha256": "f7e9531db584c0f67135babff166078770df807c164312c59c92da2aa469293c",
+      "bytes": 49,
+      "object_code_sha256": "9740cb5a151eabb1ef5cc373c830a7e878847a29d49c0cb96146c5f8d174578d",
+      "reference_code_sha256": "9740cb5a151eabb1ef5cc373c830a7e878847a29d49c0cb96146c5f8d174578d",
+      "target_code_sha256": "9740cb5a151eabb1ef5cc373c830a7e878847a29d49c0cb96146c5f8d174578d",
+      "all_machine_bytes_equal": true,
+      "reference_vs_target_changed_byte_offsets": []
+    },
+    "publish_work": {
+      "symbol": "publish_work",
+      "object": "event_provider.o",
+      "object_sha256": "caf2278db42e9b61c4d1956b8ab4ea7e1c704d342241acf8cc8bd840e248d785",
+      "bytes": 31,
+      "object_code_sha256": "a3b9c30095ec6747f4674844a6b8d61d0c289b0a6c0091f0e23e1a069f9c2f8e",
+      "reference_code_sha256": "a3b9c30095ec6747f4674844a6b8d61d0c289b0a6c0091f0e23e1a069f9c2f8e",
+      "target_code_sha256": "a3b9c30095ec6747f4674844a6b8d61d0c289b0a6c0091f0e23e1a069f9c2f8e",
+      "all_machine_bytes_equal": true,
+      "reference_vs_target_changed_byte_offsets": []
+    },
+    "read_stream": {
+      "symbol": "read_stream",
+      "object": "stdlib_host.o",
+      "object_sha256": "8c118782afc774f8f0e9aea104a1e753f8b9786e9d887be22421b7d4d63807c8",
+      "bytes": 181,
+      "object_code_sha256": "fca087323b325528481331fb784d92731e0e849b893d00c6e9a11abbed942d9c",
+      "reference_code_sha256": "d4e2358366415ab6f2299e7305b06ca7039048edd23c00e05eb999a1166bbcc8",
+      "target_code_sha256": "74a521bb974bdfb2a0b0b094f4b2492c8ba36eb04c54df2dc8c009ca815fe55e",
+      "all_machine_bytes_equal": false,
+      "reference_vs_target_changed_byte_offsets": [
+        116,
+        117,
+        118,
+        126,
+        127,
+        128
+      ]
+    },
+    "bind_cpp_format_adapter": {
+      "symbol": "bind_cpp_format_adapter",
+      "object": "stdlib_cpp_provider.o",
+      "object_sha256": "ab4331ba5b6a61d53f8a5eb5bdfb44f80c8e3e612d930c9f591b075b8c928724",
+      "bytes": 1223,
+      "object_code_sha256": "44ed88ebc8d6447ef24df44d9ecdead8d5232fb9b75b19f80f1c1b5c308e76b7",
+      "reference_code_sha256": "9dff9a44d7e392de3a1e868e6bdfb40c2d0b2f476f59b0fc64fbba272228ec83",
+      "target_code_sha256": "f64790de09da54aea2f14ce8a566ffb880d6354b8ca15d14613cfc5d873346c7",
+      "all_machine_bytes_equal": false,
+      "reference_vs_target_changed_byte_offsets": [
+        909,
+        910,
+        911,
+        918,
+        919,
+        920,
+        925,
+        926,
+        927,
+        933,
+        934,
+        935,
+        951,
+        952,
+        953,
+        956,
+        957,
+        958,
+        961,
+        962,
+        963,
+        985,
+        986,
+        987,
+        1093,
+        1094,
+        1095,
+        1112,
+        1113,
+        1114,
+        1129,
+        1130,
+        1131,
+        1134,
+        1135,
+        1136,
+        1155,
+        1156,
+        1157,
+        1170,
+        1171,
+        1172,
+        1175,
+        1176,
+        1177,
+        1196,
+        1197,
+        1198,
+        1206,
+        1207,
+        1208,
+        1214,
+        1215,
+        1216
+      ]
+    },
+    "bind_cpp_join_adapter": {
+      "symbol": "bind_cpp_join_adapter",
+      "object": "stdlib_cpp_provider.o",
+      "object_sha256": "ab4331ba5b6a61d53f8a5eb5bdfb44f80c8e3e612d930c9f591b075b8c928724",
+      "bytes": 938,
+      "object_code_sha256": "dfd42f1f57ac35ac50556c5b6304720ff888220540320b3a961af17081fc46ac",
+      "reference_code_sha256": "b391fcfa7d940dbb08127b948c9cfe19c752b1c72b24d83e943fc827172ae9f2",
+      "target_code_sha256": "38d628ca5c722b4ec586e765f21c97c673f058bd51328ce9a4d963ed056dc456",
+      "all_machine_bytes_equal": false,
+      "reference_vs_target_changed_byte_offsets": [
+        237,
+        238,
+        239,
+        360,
+        361,
+        362,
+        370,
+        371,
+        372,
+        378,
+        379,
+        380,
+        385,
+        386,
+        387,
+        392,
+        393,
+        394,
+        400,
+        401,
+        402,
+        444,
+        445,
+        446,
+        476,
+        477,
+        478,
+        511,
+        512,
+        513,
+        554,
+        555,
+        556,
+        669,
+        670,
+        671,
+        685,
+        686,
+        687,
+        697,
+        698,
+        699,
+        702,
+        703,
+        704,
+        737,
+        738,
+        739,
+        818,
+        819,
+        820,
+        834,
+        835,
+        836,
+        851,
+        852,
+        853,
+        856,
+        857,
+        858,
+        876,
+        877,
+        878,
+        896,
+        897,
+        898,
+        901,
+        902,
+        903
+      ]
+    }
+  },
+  "rows": [
+    {
+      "case": "C++ actual formatting and binary join",
+      "expected_code": null,
+      "expected_value": {
+        "formatted": [
+          45,
+          49,
+          50,
+          51
+        ],
+        "joined": [
+          45,
+          49,
+          50,
+          51,
+          0,
+          255
+        ]
+      },
+      "vm": {
+        "cells": {},
+        "commits": [],
+        "context": 1,
+        "events": [],
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 0,
+          "native_regions": 0,
+          "peak_contexts": 3,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 27,
+          "time": 0,
+          "turns": 27
+        },
+        "late_events": [],
+        "mode": "native_scheduler",
+        "ok": true,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": null,
+          "exits": [
+            "value"
+          ],
+          "reason": "value",
+          "status": "returned",
+          "time": 0,
+          "value": {
+            "formatted": [
+              45,
+              49,
+              50,
+              51
+            ],
+            "joined": [
+              45,
+              49,
+              50,
+              51,
+              0,
+              255
+            ]
+          },
+          "version": 1
+        },
+        "quantum": 1,
+        "timing_ns": {
+          "execute": 310052,
+          "load_args": 109066,
+          "load_source": 903847,
+          "lower": 866078,
+          "prepare_scheduler": 677686
+        },
+        "value": {
+          "formatted": [
+            45,
+            49,
+            50,
+            51
+          ],
+          "joined": [
+            45,
+            49,
+            50,
+            51,
+            0,
+            255
+          ]
+        }
+      },
+      "native": {
+        "ok": true,
+        "mode": "native_async_aot",
+        "context": 1,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": null,
+          "exits": [
+            "value"
+          ],
+          "reason": "value",
+          "status": "returned",
+          "time": 0,
+          "value": {
+            "formatted": [
+              45,
+              49,
+              50,
+              51
+            ],
+            "joined": [
+              45,
+              49,
+              50,
+              51,
+              0,
+              255
+            ]
+          },
+          "version": 1
+        },
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 1,
+          "native_regions": 27,
+          "peak_contexts": 3,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 27,
+          "time": 0,
+          "turns": 27
+        },
+        "events": [],
+        "late_events": [],
+        "commits": [],
+        "cells": {},
+        "quantum": 1,
+        "revision": 1,
+        "provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "f7e9531db584c0f67135babff166078770df807c164312c59c92da2aa469293c",
+          "package": "BindC",
+          "version": "1"
+        },
+        "callback_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "caf2278db42e9b61c4d1956b8ab4ea7e1c704d342241acf8cc8bd840e248d785",
+          "package": "BindEvent",
+          "version": "1"
+        },
+        "stdlib_host_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "8c118782afc774f8f0e9aea104a1e753f8b9786e9d887be22421b7d4d63807c8",
+          "package": "Bind.StdHost",
+          "version": "1"
+        },
+        "stdlib_cpp_provider": {
+          "abi": "bind-c-v1",
+          "granted": true,
+          "object_sha256": "ab4331ba5b6a61d53f8a5eb5bdfb44f80c8e3e612d930c9f591b075b8c928724",
+          "package": "BindCpp",
+          "version": "1"
+        },
+        "compiled_evidence": {
+          "entries": 27,
+          "max_region_steps": 1,
+          "ticks": 27
+        },
+        "timing_ns": {
+          "execute": 538521,
+          "load_args": 799624
+        },
+        "value": {
+          "formatted": [
+            45,
+            49,
+            50,
+            51
+          ],
+          "joined": [
+            45,
+            49,
+            50,
+            51,
+            0,
+            255
+          ]
+        }
+      }
+    },
+    {
+      "case": "same C provider arithmetic",
+      "expected_code": null,
+      "expected_value": 17,
+      "vm": {
+        "cells": {},
+        "commits": [],
+        "context": 1,
+        "events": [],
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 0,
+          "native_regions": 0,
+          "peak_contexts": 2,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 48,
+          "time": 0,
+          "turns": 48
+        },
+        "late_events": [],
+        "mode": "native_scheduler",
+        "ok": true,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": null,
+          "exits": [
+            "value"
+          ],
+          "reason": "value",
+          "status": "returned",
+          "time": 0,
+          "value": 17,
+          "version": 1
+        },
+        "quantum": 1,
+        "timing_ns": {
+          "execute": 63521,
+          "load_args": 16255,
+          "load_source": 888769,
+          "lower": 887734,
+          "prepare_scheduler": 83464
+        },
+        "value": 17
+      },
+      "native": {
+        "ok": true,
+        "mode": "native_async_aot",
+        "context": 1,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": null,
+          "exits": [
+            "value"
+          ],
+          "reason": "value",
+          "status": "returned",
+          "time": 0,
+          "value": 17,
+          "version": 1
+        },
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 1,
+          "native_regions": 48,
+          "peak_contexts": 2,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 48,
+          "time": 0,
+          "turns": 48
+        },
+        "events": [],
+        "late_events": [],
+        "commits": [],
+        "cells": {},
+        "quantum": 1,
+        "revision": 1,
+        "provider": {
+          "abi": "bind-c-v1",
+          "granted": true,
+          "object_sha256": "f7e9531db584c0f67135babff166078770df807c164312c59c92da2aa469293c",
+          "package": "BindC",
+          "version": "1"
+        },
+        "callback_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "caf2278db42e9b61c4d1956b8ab4ea7e1c704d342241acf8cc8bd840e248d785",
+          "package": "BindEvent",
+          "version": "1"
+        },
+        "stdlib_host_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "8c118782afc774f8f0e9aea104a1e753f8b9786e9d887be22421b7d4d63807c8",
+          "package": "Bind.StdHost",
+          "version": "1"
+        },
+        "stdlib_cpp_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "ab4331ba5b6a61d53f8a5eb5bdfb44f80c8e3e612d930c9f591b075b8c928724",
+          "package": "BindCpp",
+          "version": "1"
+        },
+        "compiled_evidence": {
+          "entries": 48,
+          "max_region_steps": 1,
+          "ticks": 48
+        },
+        "timing_ns": {
+          "execute": 396815,
+          "load_args": 849016
+        },
+        "value": 17
+      }
+    },
+    {
+      "case": "explicit combined independent grants",
+      "expected_code": null,
+      "expected_value": {
+        "formatted": [
+          45,
+          49,
+          50,
+          51
+        ],
+        "joined": [
+          45,
+          49,
+          50,
+          51,
+          0,
+          255
+        ]
+      },
+      "vm": {
+        "cells": {},
+        "commits": [],
+        "context": 1,
+        "events": [],
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 0,
+          "native_regions": 0,
+          "peak_contexts": 3,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 27,
+          "time": 0,
+          "turns": 27
+        },
+        "late_events": [],
+        "mode": "native_scheduler",
+        "ok": true,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": null,
+          "exits": [
+            "value"
+          ],
+          "reason": "value",
+          "status": "returned",
+          "time": 0,
+          "value": {
+            "formatted": [
+              45,
+              49,
+              50,
+              51
+            ],
+            "joined": [
+              45,
+              49,
+              50,
+              51,
+              0,
+              255
+            ]
+          },
+          "version": 1
+        },
+        "quantum": 1,
+        "timing_ns": {
+          "execute": 94041,
+          "load_args": 32539,
+          "load_source": 2637739,
+          "lower": 634583,
+          "prepare_scheduler": 168598
+        },
+        "value": {
+          "formatted": [
+            45,
+            49,
+            50,
+            51
+          ],
+          "joined": [
+            45,
+            49,
+            50,
+            51,
+            0,
+            255
+          ]
+        }
+      },
+      "native": {
+        "ok": true,
+        "mode": "native_async_aot",
+        "context": 1,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": null,
+          "exits": [
+            "value"
+          ],
+          "reason": "value",
+          "status": "returned",
+          "time": 0,
+          "value": {
+            "formatted": [
+              45,
+              49,
+              50,
+              51
+            ],
+            "joined": [
+              45,
+              49,
+              50,
+              51,
+              0,
+              255
+            ]
+          },
+          "version": 1
+        },
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 1,
+          "native_regions": 27,
+          "peak_contexts": 3,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 27,
+          "time": 0,
+          "turns": 27
+        },
+        "events": [],
+        "late_events": [],
+        "commits": [],
+        "cells": {},
+        "quantum": 1,
+        "revision": 1,
+        "provider": {
+          "abi": "bind-c-v1",
+          "granted": true,
+          "object_sha256": "f7e9531db584c0f67135babff166078770df807c164312c59c92da2aa469293c",
+          "package": "BindC",
+          "version": "1"
+        },
+        "callback_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "caf2278db42e9b61c4d1956b8ab4ea7e1c704d342241acf8cc8bd840e248d785",
+          "package": "BindEvent",
+          "version": "1"
+        },
+        "stdlib_host_provider": {
+          "abi": "bind-c-v1",
+          "granted": true,
+          "object_sha256": "8c118782afc774f8f0e9aea104a1e753f8b9786e9d887be22421b7d4d63807c8",
+          "package": "Bind.StdHost",
+          "version": "1"
+        },
+        "stdlib_cpp_provider": {
+          "abi": "bind-c-v1",
+          "granted": true,
+          "object_sha256": "ab4331ba5b6a61d53f8a5eb5bdfb44f80c8e3e612d930c9f591b075b8c928724",
+          "package": "BindCpp",
+          "version": "1"
+        },
+        "compiled_evidence": {
+          "entries": 27,
+          "max_region_steps": 1,
+          "ticks": 27
+        },
+        "timing_ns": {
+          "execute": 329821,
+          "load_args": 805433
+        },
+        "value": {
+          "formatted": [
+            45,
+            49,
+            50,
+            51
+          ],
+          "joined": [
+            45,
+            49,
+            50,
+            51,
+            0,
+            255
+          ]
+        }
+      }
+    },
+    {
+      "case": "denied C++",
+      "expected_code": "E_FFI_DENIED",
+      "expected_value": null,
+      "vm": {
+        "cells": {},
+        "code": "E_FFI_DENIED",
+        "commits": [],
+        "context": 1,
+        "events": [],
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 0,
+          "native_regions": 0,
+          "peak_contexts": 3,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 14,
+          "time": 0,
+          "turns": 14
+        },
+        "late_events": [],
+        "mode": "native_scheduler",
+        "ok": false,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": {
+            "code": "E_FFI_DENIED",
+            "message": "foreign capability is not authorized"
+          },
+          "exits": [
+            "value"
+          ],
+          "reason": null,
+          "status": "error",
+          "time": 0,
+          "value": null,
+          "version": 1
+        },
+        "quantum": 1,
+        "timing_ns": {
+          "execute": 157801,
+          "load_args": 20721,
+          "load_source": 1388298,
+          "lower": 1000492,
+          "prepare_scheduler": 65379
+        }
+      },
+      "native": {
+        "ok": false,
+        "mode": "native_async_aot",
+        "context": 1,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": {
+            "code": "E_FFI_DENIED",
+            "message": "foreign capability is not authorized"
+          },
+          "exits": [
+            "value"
+          ],
+          "reason": null,
+          "status": "error",
+          "time": 0,
+          "value": null,
+          "version": 1
+        },
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 1,
+          "native_regions": 14,
+          "peak_contexts": 3,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 14,
+          "time": 0,
+          "turns": 14
+        },
+        "events": [],
+        "late_events": [],
+        "commits": [],
+        "cells": {},
+        "quantum": 1,
+        "revision": 1,
+        "provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "f7e9531db584c0f67135babff166078770df807c164312c59c92da2aa469293c",
+          "package": "BindC",
+          "version": "1"
+        },
+        "callback_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "caf2278db42e9b61c4d1956b8ab4ea7e1c704d342241acf8cc8bd840e248d785",
+          "package": "BindEvent",
+          "version": "1"
+        },
+        "stdlib_host_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "8c118782afc774f8f0e9aea104a1e753f8b9786e9d887be22421b7d4d63807c8",
+          "package": "Bind.StdHost",
+          "version": "1"
+        },
+        "stdlib_cpp_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "ab4331ba5b6a61d53f8a5eb5bdfb44f80c8e3e612d930c9f591b075b8c928724",
+          "package": "BindCpp",
+          "version": "1"
+        },
+        "compiled_evidence": {
+          "entries": 14,
+          "max_region_steps": 1,
+          "ticks": 14
+        },
+        "timing_ns": {
+          "execute": 266154,
+          "load_args": 3092909
+        },
+        "code": "E_FFI_DENIED"
+      }
+    },
+    {
+      "case": "wrong provider grant",
+      "expected_code": "E_FFI_DENIED",
+      "expected_value": null,
+      "vm": {
+        "cells": {},
+        "code": "E_FFI_DENIED",
+        "commits": [],
+        "context": 1,
+        "events": [],
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 0,
+          "native_regions": 0,
+          "peak_contexts": 3,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 14,
+          "time": 0,
+          "turns": 14
+        },
+        "late_events": [],
+        "mode": "native_scheduler",
+        "ok": false,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": {
+            "code": "E_FFI_DENIED",
+            "message": "foreign package/version not granted"
+          },
+          "exits": [
+            "value"
+          ],
+          "reason": null,
+          "status": "error",
+          "time": 0,
+          "value": null,
+          "version": 1
+        },
+        "quantum": 1,
+        "timing_ns": {
+          "execute": 162531,
+          "load_args": 18422,
+          "load_source": 1554977,
+          "lower": 3949468,
+          "prepare_scheduler": 90271
+        }
+      },
+      "native": {
+        "ok": false,
+        "mode": "native_async_aot",
+        "context": 1,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": {
+            "code": "E_FFI_DENIED",
+            "message": "foreign package/version not granted"
+          },
+          "exits": [
+            "value"
+          ],
+          "reason": null,
+          "status": "error",
+          "time": 0,
+          "value": null,
+          "version": 1
+        },
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 1,
+          "native_regions": 14,
+          "peak_contexts": 3,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 14,
+          "time": 0,
+          "turns": 14
+        },
+        "events": [],
+        "late_events": [],
+        "commits": [],
+        "cells": {},
+        "quantum": 1,
+        "revision": 1,
+        "provider": {
+          "abi": "bind-c-v1",
+          "granted": true,
+          "object_sha256": "f7e9531db584c0f67135babff166078770df807c164312c59c92da2aa469293c",
+          "package": "BindC",
+          "version": "1"
+        },
+        "callback_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "caf2278db42e9b61c4d1956b8ab4ea7e1c704d342241acf8cc8bd840e248d785",
+          "package": "BindEvent",
+          "version": "1"
+        },
+        "stdlib_host_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "8c118782afc774f8f0e9aea104a1e753f8b9786e9d887be22421b7d4d63807c8",
+          "package": "Bind.StdHost",
+          "version": "1"
+        },
+        "stdlib_cpp_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "ab4331ba5b6a61d53f8a5eb5bdfb44f80c8e3e612d930c9f591b075b8c928724",
+          "package": "BindCpp",
+          "version": "1"
+        },
+        "compiled_evidence": {
+          "entries": 14,
+          "max_region_steps": 1,
+          "ticks": 14
+        },
+        "timing_ns": {
+          "execute": 426032,
+          "load_args": 1758377
+        },
+        "code": "E_FFI_DENIED"
+      }
+    },
+    {
+      "case": "denied C",
+      "expected_code": "E_FFI_DENIED",
+      "expected_value": null,
+      "vm": {
+        "cells": {},
+        "code": "E_FFI_DENIED",
+        "commits": [],
+        "context": 1,
+        "events": [],
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 0,
+          "native_regions": 0,
+          "peak_contexts": 2,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 46,
+          "time": 0,
+          "turns": 46
+        },
+        "late_events": [],
+        "mode": "native_scheduler",
+        "ok": false,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": {
+            "code": "E_FFI_DENIED",
+            "message": "foreign package/version not granted"
+          },
+          "exits": [
+            "value"
+          ],
+          "reason": null,
+          "status": "error",
+          "time": 0,
+          "value": null,
+          "version": 1
+        },
+        "quantum": 1,
+        "timing_ns": {
+          "execute": 273994,
+          "load_args": 630724,
+          "load_source": 1852850,
+          "lower": 1373881,
+          "prepare_scheduler": 87536
+        }
+      },
+      "native": {
+        "ok": false,
+        "mode": "native_async_aot",
+        "context": 1,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": {
+            "code": "E_FFI_DENIED",
+            "message": "foreign package/version not granted"
+          },
+          "exits": [
+            "value"
+          ],
+          "reason": null,
+          "status": "error",
+          "time": 0,
+          "value": null,
+          "version": 1
+        },
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 1,
+          "native_regions": 46,
+          "peak_contexts": 2,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 46,
+          "time": 0,
+          "turns": 46
+        },
+        "events": [],
+        "late_events": [],
+        "commits": [],
+        "cells": {},
+        "quantum": 1,
+        "revision": 1,
+        "provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "f7e9531db584c0f67135babff166078770df807c164312c59c92da2aa469293c",
+          "package": "BindC",
+          "version": "1"
+        },
+        "callback_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "caf2278db42e9b61c4d1956b8ab4ea7e1c704d342241acf8cc8bd840e248d785",
+          "package": "BindEvent",
+          "version": "1"
+        },
+        "stdlib_host_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "8c118782afc774f8f0e9aea104a1e753f8b9786e9d887be22421b7d4d63807c8",
+          "package": "Bind.StdHost",
+          "version": "1"
+        },
+        "stdlib_cpp_provider": {
+          "abi": "bind-c-v1",
+          "granted": true,
+          "object_sha256": "ab4331ba5b6a61d53f8a5eb5bdfb44f80c8e3e612d930c9f591b075b8c928724",
+          "package": "BindCpp",
+          "version": "1"
+        },
+        "compiled_evidence": {
+          "entries": 46,
+          "max_region_steps": 1,
+          "ticks": 46
+        },
+        "timing_ns": {
+          "execute": 402914,
+          "load_args": 1849396
+        },
+        "code": "E_FFI_DENIED"
+      }
+    },
+    {
+      "case": "denied IO",
+      "expected_code": "E_FFI_DENIED",
+      "expected_value": null,
+      "vm": {
+        "cells": {},
+        "code": "E_FFI_DENIED",
+        "commits": [],
+        "context": 1,
+        "events": [],
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 0,
+          "native_regions": 0,
+          "peak_contexts": 3,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 7,
+          "time": 0,
+          "turns": 7
+        },
+        "late_events": [],
+        "mode": "native_scheduler",
+        "ok": false,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": {
+            "code": "E_FFI_DENIED",
+            "message": "foreign package/version not granted"
+          },
+          "exits": [
+            "value"
+          ],
+          "reason": null,
+          "status": "error",
+          "time": 0,
+          "value": null,
+          "version": 1
+        },
+        "quantum": 1,
+        "timing_ns": {
+          "execute": 116359,
+          "load_args": 20626,
+          "load_source": 3581761,
+          "lower": 587189,
+          "prepare_scheduler": 221044
+        }
+      },
+      "native": {
+        "ok": false,
+        "mode": "native_async_aot",
+        "context": 1,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": {
+            "code": "E_FFI_DENIED",
+            "message": "foreign package/version not granted"
+          },
+          "exits": [
+            "value"
+          ],
+          "reason": null,
+          "status": "error",
+          "time": 0,
+          "value": null,
+          "version": 1
+        },
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 1,
+          "native_regions": 7,
+          "peak_contexts": 3,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 7,
+          "time": 0,
+          "turns": 7
+        },
+        "events": [],
+        "late_events": [],
+        "commits": [],
+        "cells": {},
+        "quantum": 1,
+        "revision": 1,
+        "provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "f7e9531db584c0f67135babff166078770df807c164312c59c92da2aa469293c",
+          "package": "BindC",
+          "version": "1"
+        },
+        "callback_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "caf2278db42e9b61c4d1956b8ab4ea7e1c704d342241acf8cc8bd840e248d785",
+          "package": "BindEvent",
+          "version": "1"
+        },
+        "stdlib_host_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "8c118782afc774f8f0e9aea104a1e753f8b9786e9d887be22421b7d4d63807c8",
+          "package": "Bind.StdHost",
+          "version": "1"
+        },
+        "stdlib_cpp_provider": {
+          "abi": "bind-c-v1",
+          "granted": true,
+          "object_sha256": "ab4331ba5b6a61d53f8a5eb5bdfb44f80c8e3e612d930c9f591b075b8c928724",
+          "package": "BindCpp",
+          "version": "1"
+        },
+        "compiled_evidence": {
+          "entries": 7,
+          "max_region_steps": 1,
+          "ticks": 7
+        },
+        "timing_ns": {
+          "execute": 181226,
+          "load_args": 1048728
+        },
+        "code": "E_FFI_DENIED"
+      }
+    },
+    {
+      "case": "negative random size",
+      "expected_code": "E_FFI_CALL",
+      "expected_value": null,
+      "vm": {
+        "cells": {},
+        "code": "E_FFI_CALL",
+        "commits": [],
+        "context": 1,
+        "events": [],
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 0,
+          "native_regions": 0,
+          "peak_contexts": 2,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 28,
+          "time": 0,
+          "turns": 28
+        },
+        "late_events": [],
+        "mode": "native_scheduler",
+        "ok": false,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": {
+            "code": "E_FFI_CALL",
+            "message": "C adapter returned failure status 1"
+          },
+          "exits": [
+            "value"
+          ],
+          "reason": null,
+          "status": "error",
+          "time": 0,
+          "value": null,
+          "version": 1
+        },
+        "quantum": 1,
+        "timing_ns": {
+          "execute": 959540,
+          "load_args": 24548,
+          "load_source": 1440546,
+          "lower": 644908,
+          "prepare_scheduler": 83863
+        }
+      },
+      "native": {
+        "ok": false,
+        "mode": "native_async_aot",
+        "context": 1,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": {
+            "code": "E_FFI_CALL",
+            "message": "C adapter returned failure status 1"
+          },
+          "exits": [
+            "value"
+          ],
+          "reason": null,
+          "status": "error",
+          "time": 0,
+          "value": null,
+          "version": 1
+        },
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 1,
+          "native_regions": 28,
+          "peak_contexts": 2,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 28,
+          "time": 0,
+          "turns": 28
+        },
+        "events": [],
+        "late_events": [],
+        "commits": [],
+        "cells": {},
+        "quantum": 1,
+        "revision": 1,
+        "provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "f7e9531db584c0f67135babff166078770df807c164312c59c92da2aa469293c",
+          "package": "BindC",
+          "version": "1"
+        },
+        "callback_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "caf2278db42e9b61c4d1956b8ab4ea7e1c704d342241acf8cc8bd840e248d785",
+          "package": "BindEvent",
+          "version": "1"
+        },
+        "stdlib_host_provider": {
+          "abi": "bind-c-v1",
+          "granted": true,
+          "object_sha256": "8c118782afc774f8f0e9aea104a1e753f8b9786e9d887be22421b7d4d63807c8",
+          "package": "Bind.StdHost",
+          "version": "1"
+        },
+        "stdlib_cpp_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "ab4331ba5b6a61d53f8a5eb5bdfb44f80c8e3e612d930c9f591b075b8c928724",
+          "package": "BindCpp",
+          "version": "1"
+        },
+        "compiled_evidence": {
+          "entries": 28,
+          "max_region_steps": 1,
+          "ticks": 28
+        },
+        "timing_ns": {
+          "execute": 1231389,
+          "load_args": 1086449
+        },
+        "code": "E_FFI_CALL"
+      }
+    },
+    {
+      "case": "over-limit random",
+      "expected_code": "E_FFI_CALL",
+      "expected_value": null,
+      "vm": {
+        "cells": {},
+        "code": "E_FFI_CALL",
+        "commits": [],
+        "context": 1,
+        "events": [],
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 0,
+          "native_regions": 0,
+          "peak_contexts": 2,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 28,
+          "time": 0,
+          "turns": 28
+        },
+        "late_events": [],
+        "mode": "native_scheduler",
+        "ok": false,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": {
+            "code": "E_FFI_CALL",
+            "message": "C adapter returned failure status 1"
+          },
+          "exits": [
+            "value"
+          ],
+          "reason": null,
+          "status": "error",
+          "time": 0,
+          "value": null,
+          "version": 1
+        },
+        "quantum": 1,
+        "timing_ns": {
+          "execute": 144241,
+          "load_args": 27042,
+          "load_source": 897869,
+          "lower": 824751,
+          "prepare_scheduler": 80635
+        }
+      },
+      "native": {
+        "ok": false,
+        "mode": "native_async_aot",
+        "context": 1,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": {
+            "code": "E_FFI_CALL",
+            "message": "C adapter returned failure status 1"
+          },
+          "exits": [
+            "value"
+          ],
+          "reason": null,
+          "status": "error",
+          "time": 0,
+          "value": null,
+          "version": 1
+        },
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 1,
+          "native_regions": 28,
+          "peak_contexts": 2,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 28,
+          "time": 0,
+          "turns": 28
+        },
+        "events": [],
+        "late_events": [],
+        "commits": [],
+        "cells": {},
+        "quantum": 1,
+        "revision": 1,
+        "provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "f7e9531db584c0f67135babff166078770df807c164312c59c92da2aa469293c",
+          "package": "BindC",
+          "version": "1"
+        },
+        "callback_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "caf2278db42e9b61c4d1956b8ab4ea7e1c704d342241acf8cc8bd840e248d785",
+          "package": "BindEvent",
+          "version": "1"
+        },
+        "stdlib_host_provider": {
+          "abi": "bind-c-v1",
+          "granted": true,
+          "object_sha256": "8c118782afc774f8f0e9aea104a1e753f8b9786e9d887be22421b7d4d63807c8",
+          "package": "Bind.StdHost",
+          "version": "1"
+        },
+        "stdlib_cpp_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "ab4331ba5b6a61d53f8a5eb5bdfb44f80c8e3e612d930c9f591b075b8c928724",
+          "package": "BindCpp",
+          "version": "1"
+        },
+        "compiled_evidence": {
+          "entries": 28,
+          "max_region_steps": 1,
+          "ticks": 28
+        },
+        "timing_ns": {
+          "execute": 565736,
+          "load_args": 1067061
+        },
+        "code": "E_FFI_CALL"
+      }
+    },
+    {
+      "case": "over-limit C++ join",
+      "expected_code": "E_FFI_CALL",
+      "expected_value": null,
+      "vm": {
+        "cells": {},
+        "code": "E_FFI_CALL",
+        "commits": [],
+        "context": 1,
+        "events": [],
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 0,
+          "native_regions": 0,
+          "peak_contexts": 2,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 34,
+          "time": 0,
+          "turns": 34
+        },
+        "late_events": [],
+        "mode": "native_scheduler",
+        "ok": false,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": {
+            "code": "E_FFI_CALL",
+            "message": "C adapter returned failure status 4"
+          },
+          "exits": [
+            "value"
+          ],
+          "reason": null,
+          "status": "error",
+          "time": 0,
+          "value": null,
+          "version": 1
+        },
+        "quantum": 1,
+        "timing_ns": {
+          "execute": 3374237,
+          "load_args": 34692698,
+          "load_source": 866888,
+          "lower": 659110,
+          "prepare_scheduler": 2759310
+        }
+      },
+      "native": {
+        "ok": false,
+        "mode": "native_async_aot",
+        "context": 1,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": {
+            "code": "E_FFI_CALL",
+            "message": "C adapter returned failure status 4"
+          },
+          "exits": [
+            "value"
+          ],
+          "reason": null,
+          "status": "error",
+          "time": 0,
+          "value": null,
+          "version": 1
+        },
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 1,
+          "native_regions": 34,
+          "peak_contexts": 2,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 34,
+          "time": 0,
+          "turns": 34
+        },
+        "events": [],
+        "late_events": [],
+        "commits": [],
+        "cells": {},
+        "quantum": 1,
+        "revision": 1,
+        "provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "f7e9531db584c0f67135babff166078770df807c164312c59c92da2aa469293c",
+          "package": "BindC",
+          "version": "1"
+        },
+        "callback_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "caf2278db42e9b61c4d1956b8ab4ea7e1c704d342241acf8cc8bd840e248d785",
+          "package": "BindEvent",
+          "version": "1"
+        },
+        "stdlib_host_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "8c118782afc774f8f0e9aea104a1e753f8b9786e9d887be22421b7d4d63807c8",
+          "package": "Bind.StdHost",
+          "version": "1"
+        },
+        "stdlib_cpp_provider": {
+          "abi": "bind-c-v1",
+          "granted": true,
+          "object_sha256": "ab4331ba5b6a61d53f8a5eb5bdfb44f80c8e3e612d930c9f591b075b8c928724",
+          "package": "BindCpp",
+          "version": "1"
+        },
+        "compiled_evidence": {
+          "entries": 34,
+          "max_region_steps": 1,
+          "ticks": 34
+        },
+        "timing_ns": {
+          "execute": 11910558,
+          "load_args": 208893474
+        },
+        "code": "E_FFI_CALL"
+      }
+    },
+    {
+      "case": "forged resource",
+      "expected_code": "E_TYPE",
+      "expected_value": null,
+      "vm": {
+        "cells": {},
+        "code": "E_TYPE",
+        "commits": [],
+        "context": 1,
+        "events": [],
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 0,
+          "native_regions": 0,
+          "peak_contexts": 1,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 35,
+          "time": 0,
+          "turns": 35
+        },
+        "late_events": [],
+        "mode": "native_scheduler",
+        "ok": false,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": {
+            "code": "E_TYPE",
+            "message": "argument handle does not match parameter type"
+          },
+          "exits": [
+            "value"
+          ],
+          "reason": null,
+          "status": "error",
+          "time": 0,
+          "value": null,
+          "version": 1
+        },
+        "quantum": 1,
+        "timing_ns": {
+          "execute": 107264,
+          "load_args": 32020,
+          "load_source": 1159625,
+          "lower": 779826,
+          "prepare_scheduler": 70494
+        }
+      },
+      "native": {
+        "ok": false,
+        "mode": "native_async_aot",
+        "context": 1,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": {
+            "code": "E_TYPE",
+            "message": "argument handle does not match parameter type"
+          },
+          "exits": [
+            "value"
+          ],
+          "reason": null,
+          "status": "error",
+          "time": 0,
+          "value": null,
+          "version": 1
+        },
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 1,
+          "native_regions": 35,
+          "peak_contexts": 1,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 35,
+          "time": 0,
+          "turns": 35
+        },
+        "events": [],
+        "late_events": [],
+        "commits": [],
+        "cells": {},
+        "quantum": 1,
+        "revision": 1,
+        "provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "f7e9531db584c0f67135babff166078770df807c164312c59c92da2aa469293c",
+          "package": "BindC",
+          "version": "1"
+        },
+        "callback_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "caf2278db42e9b61c4d1956b8ab4ea7e1c704d342241acf8cc8bd840e248d785",
+          "package": "BindEvent",
+          "version": "1"
+        },
+        "stdlib_host_provider": {
+          "abi": "bind-c-v1",
+          "granted": true,
+          "object_sha256": "8c118782afc774f8f0e9aea104a1e753f8b9786e9d887be22421b7d4d63807c8",
+          "package": "Bind.StdHost",
+          "version": "1"
+        },
+        "stdlib_cpp_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "ab4331ba5b6a61d53f8a5eb5bdfb44f80c8e3e612d930c9f591b075b8c928724",
+          "package": "BindCpp",
+          "version": "1"
+        },
+        "compiled_evidence": {
+          "entries": 35,
+          "max_region_steps": 1,
+          "ticks": 35
+        },
+        "timing_ns": {
+          "execute": 378796,
+          "load_args": 1122802
+        },
+        "code": "E_TYPE"
+      }
+    },
+    {
+      "case": "output not configured",
+      "expected_code": "E_FFI_CALL",
+      "expected_value": null,
+      "vm": {
+        "cells": {},
+        "code": "E_FFI_CALL",
+        "commits": [],
+        "context": 1,
+        "events": [],
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 0,
+          "native_regions": 0,
+          "peak_contexts": 2,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 38,
+          "time": 0,
+          "turns": 38
+        },
+        "late_events": [],
+        "mode": "native_scheduler",
+        "ok": false,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": {
+            "code": "E_FFI_CALL",
+            "message": "C adapter returned failure status 4"
+          },
+          "exits": [
+            "value"
+          ],
+          "reason": null,
+          "status": "error",
+          "time": 0,
+          "value": null,
+          "version": 1
+        },
+        "quantum": 1,
+        "timing_ns": {
+          "execute": 123625,
+          "load_args": 19623,
+          "load_source": 1412351,
+          "lower": 629995,
+          "prepare_scheduler": 81631
+        }
+      },
+      "native": {
+        "ok": false,
+        "mode": "native_async_aot",
+        "context": 1,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": {
+            "code": "E_FFI_CALL",
+            "message": "C adapter returned failure status 4"
+          },
+          "exits": [
+            "value"
+          ],
+          "reason": null,
+          "status": "error",
+          "time": 0,
+          "value": null,
+          "version": 1
+        },
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 1,
+          "native_regions": 38,
+          "peak_contexts": 2,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 38,
+          "time": 0,
+          "turns": 38
+        },
+        "events": [],
+        "late_events": [],
+        "commits": [],
+        "cells": {},
+        "quantum": 1,
+        "revision": 1,
+        "provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "f7e9531db584c0f67135babff166078770df807c164312c59c92da2aa469293c",
+          "package": "BindC",
+          "version": "1"
+        },
+        "callback_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "caf2278db42e9b61c4d1956b8ab4ea7e1c704d342241acf8cc8bd840e248d785",
+          "package": "BindEvent",
+          "version": "1"
+        },
+        "stdlib_host_provider": {
+          "abi": "bind-c-v1",
+          "granted": true,
+          "object_sha256": "8c118782afc774f8f0e9aea104a1e753f8b9786e9d887be22421b7d4d63807c8",
+          "package": "Bind.StdHost",
+          "version": "1"
+        },
+        "stdlib_cpp_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "ab4331ba5b6a61d53f8a5eb5bdfb44f80c8e3e612d930c9f591b075b8c928724",
+          "package": "BindCpp",
+          "version": "1"
+        },
+        "compiled_evidence": {
+          "entries": 38,
+          "max_region_steps": 1,
+          "ticks": 38
+        },
+        "timing_ns": {
+          "execute": 346531,
+          "load_args": 1048784
+        },
+        "code": "E_FFI_CALL"
+      }
+    },
+    {
+      "case": "double close",
+      "expected_code": "E_FFI_HANDLE",
+      "expected_value": null,
+      "vm": {
+        "cells": {},
+        "code": "E_FFI_HANDLE",
+        "commits": [],
+        "context": 1,
+        "events": [],
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 0,
+          "native_regions": 0,
+          "peak_contexts": 3,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 35,
+          "time": 0,
+          "turns": 35
+        },
+        "late_events": [],
+        "mode": "native_scheduler",
+        "ok": false,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": {
+            "code": "E_FFI_HANDLE",
+            "message": "unknown opaque resource handle"
+          },
+          "exits": [
+            "value"
+          ],
+          "reason": null,
+          "status": "error",
+          "time": 0,
+          "value": null,
+          "version": 1
+        },
+        "quantum": 1,
+        "timing_ns": {
+          "execute": 406779,
+          "load_args": 16876,
+          "load_source": 991541,
+          "lower": 712655,
+          "prepare_scheduler": 91488
+        }
+      },
+      "native": {
+        "ok": false,
+        "mode": "native_async_aot",
+        "context": 1,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": {
+            "code": "E_FFI_HANDLE",
+            "message": "unknown opaque resource handle"
+          },
+          "exits": [
+            "value"
+          ],
+          "reason": null,
+          "status": "error",
+          "time": 0,
+          "value": null,
+          "version": 1
+        },
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 1,
+          "native_regions": 35,
+          "peak_contexts": 3,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 35,
+          "time": 0,
+          "turns": 35
+        },
+        "events": [],
+        "late_events": [],
+        "commits": [],
+        "cells": {},
+        "quantum": 1,
+        "revision": 1,
+        "provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "f7e9531db584c0f67135babff166078770df807c164312c59c92da2aa469293c",
+          "package": "BindC",
+          "version": "1"
+        },
+        "callback_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "caf2278db42e9b61c4d1956b8ab4ea7e1c704d342241acf8cc8bd840e248d785",
+          "package": "BindEvent",
+          "version": "1"
+        },
+        "stdlib_host_provider": {
+          "abi": "bind-c-v1",
+          "granted": true,
+          "object_sha256": "8c118782afc774f8f0e9aea104a1e753f8b9786e9d887be22421b7d4d63807c8",
+          "package": "Bind.StdHost",
+          "version": "1"
+        },
+        "stdlib_cpp_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "ab4331ba5b6a61d53f8a5eb5bdfb44f80c8e3e612d930c9f591b075b8c928724",
+          "package": "BindCpp",
+          "version": "1"
+        },
+        "compiled_evidence": {
+          "entries": 35,
+          "max_region_steps": 1,
+          "ticks": 35
+        },
+        "timing_ns": {
+          "execute": 363018,
+          "load_args": 777151
+        },
+        "code": "E_FFI_HANDLE"
+      }
+    },
+    {
+      "case": "vm wrong-stream mode",
+      "result": {
+        "cells": {},
+        "code": "E_FFI_CALL",
+        "commits": [],
+        "context": 1,
+        "events": [],
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 0,
+          "native_regions": 0,
+          "peak_contexts": 3,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 27,
+          "time": 0,
+          "turns": 27
+        },
+        "late_events": [],
+        "mode": "native_scheduler",
+        "ok": false,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": {
+            "code": "E_FFI_CALL",
+            "message": "C adapter returned failure status 1"
+          },
+          "exits": [
+            "value"
+          ],
+          "reason": null,
+          "status": "error",
+          "time": 0,
+          "value": null,
+          "version": 1
+        },
+        "quantum": 1,
+        "timing_ns": {
+          "execute": 174871,
+          "load_args": 20314,
+          "load_source": 3585559,
+          "lower": 1689931,
+          "prepare_scheduler": 194205
+        }
+      },
+      "output_empty": true
+    },
+    {
+      "case": "vm actual binary file/EOF/clock/entropy",
+      "result": {
+        "cells": {},
+        "commits": [],
+        "context": 1,
+        "events": [],
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 0,
+          "native_regions": 0,
+          "peak_contexts": 3,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 93,
+          "time": 0,
+          "turns": 93
+        },
+        "late_events": [],
+        "mode": "native_scheduler",
+        "ok": true,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": null,
+          "exits": [
+            "value"
+          ],
+          "reason": "value",
+          "status": "returned",
+          "time": 0,
+          "value": {
+            "eof": [],
+            "first": [
+              0,
+              255,
+              17
+            ],
+            "mono": 91645166,
+            "random": [
+              175,
+              42,
+              162,
+              133,
+              213,
+              30,
+              157,
+              216,
+              192,
+              193,
+              180,
+              236,
+              221,
+              70,
+              180,
+              154
+            ],
+            "rest": [
+              128,
+              1
+            ],
+            "wall": 1798448364610,
+            "written": 5
+          },
+          "version": 1
+        },
+        "quantum": 1,
+        "timing_ns": {
+          "execute": 211306,
+          "load_args": 13499,
+          "load_source": 772330,
+          "lower": 607816,
+          "prepare_scheduler": 129481
+        },
+        "value": {
+          "eof": [],
+          "first": [
+            0,
+            255,
+            17
+          ],
+          "mono": 91645166,
+          "random": [
+            175,
+            42,
+            162,
+            133,
+            213,
+            30,
+            157,
+            216,
+            192,
+            193,
+            180,
+            236,
+            221,
+            70,
+            180,
+            154
+          ],
+          "rest": [
+            128,
+            1
+          ],
+          "wall": 1798448364610,
+          "written": 5
+        }
+      },
+      "output_sha256": "9f957fd77b67ea65750239692c7c1c9e18d441a6681985fc5650bd1e79fa3e56",
+      "wall_bounds": [
+        1798448364606,
+        1798448364611
+      ],
+      "mono_bounds": [
+        91645162,
+        91645167
+      ]
+    },
+    {
+      "case": "vm explicit endpoint no overwrite/FIFO/symlink/no grant",
+      "ok": true
+    },
+    {
+      "case": "vm cancellation before IO",
+      "result": {
+        "cells": {},
+        "code": "E_CANCELLED",
+        "commits": [],
+        "context": 1,
+        "events": [],
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 0,
+          "native_regions": 0,
+          "peak_contexts": 2,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 15,
+          "time": 10,
+          "turns": 17
+        },
+        "late_events": [],
+        "mode": "native_scheduler",
+        "ok": false,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": {
+            "code": "E_CANCELLED",
+            "message": "cancelled"
+          },
+          "exits": [
+            "value"
+          ],
+          "reason": null,
+          "status": "cancelled",
+          "time": 1,
+          "value": null,
+          "version": 1
+        },
+        "quantum": 1,
+        "timing_ns": {
+          "execute": 54402,
+          "load_args": 15822,
+          "load_source": 768314,
+          "lower": 572308,
+          "prepare_scheduler": 165939
+        }
+      },
+      "output_empty": true
+    },
+    {
+      "case": "native wrong-stream mode",
+      "result": {
+        "ok": false,
+        "mode": "native_async_aot",
+        "context": 1,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": {
+            "code": "E_FFI_CALL",
+            "message": "C adapter returned failure status 1"
+          },
+          "exits": [
+            "value"
+          ],
+          "reason": null,
+          "status": "error",
+          "time": 0,
+          "value": null,
+          "version": 1
+        },
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 1,
+          "native_regions": 27,
+          "peak_contexts": 3,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 27,
+          "time": 0,
+          "turns": 27
+        },
+        "events": [],
+        "late_events": [],
+        "commits": [],
+        "cells": {},
+        "quantum": 1,
+        "revision": 1,
+        "provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "f7e9531db584c0f67135babff166078770df807c164312c59c92da2aa469293c",
+          "package": "BindC",
+          "version": "1"
+        },
+        "callback_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "caf2278db42e9b61c4d1956b8ab4ea7e1c704d342241acf8cc8bd840e248d785",
+          "package": "BindEvent",
+          "version": "1"
+        },
+        "stdlib_host_provider": {
+          "abi": "bind-c-v1",
+          "granted": true,
+          "object_sha256": "8c118782afc774f8f0e9aea104a1e753f8b9786e9d887be22421b7d4d63807c8",
+          "package": "Bind.StdHost",
+          "version": "1"
+        },
+        "stdlib_cpp_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "ab4331ba5b6a61d53f8a5eb5bdfb44f80c8e3e612d930c9f591b075b8c928724",
+          "package": "BindCpp",
+          "version": "1"
+        },
+        "compiled_evidence": {
+          "entries": 27,
+          "max_region_steps": 1,
+          "ticks": 27
+        },
+        "timing_ns": {
+          "execute": 1423303,
+          "load_args": 1068679
+        },
+        "code": "E_FFI_CALL"
+      },
+      "output_empty": true
+    },
+    {
+      "case": "native actual binary file/EOF/clock/entropy",
+      "result": {
+        "ok": true,
+        "mode": "native_async_aot",
+        "context": 1,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": null,
+          "exits": [
+            "value"
+          ],
+          "reason": "value",
+          "status": "returned",
+          "time": 0,
+          "value": {
+            "eof": [],
+            "first": [
+              0,
+              255,
+              17
+            ],
+            "mono": 91645199,
+            "random": [
+              111,
+              168,
+              68,
+              125,
+              17,
+              128,
+              105,
+              226,
+              215,
+              10,
+              239,
+              72,
+              222,
+              124,
+              247,
+              156
+            ],
+            "rest": [
+              128,
+              1
+            ],
+            "wall": 1798448364643,
+            "written": 5
+          },
+          "version": 1
+        },
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 1,
+          "native_regions": 93,
+          "peak_contexts": 3,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 93,
+          "time": 0,
+          "turns": 93
+        },
+        "events": [],
+        "late_events": [],
+        "commits": [],
+        "cells": {},
+        "quantum": 1,
+        "revision": 1,
+        "provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "f7e9531db584c0f67135babff166078770df807c164312c59c92da2aa469293c",
+          "package": "BindC",
+          "version": "1"
+        },
+        "callback_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "caf2278db42e9b61c4d1956b8ab4ea7e1c704d342241acf8cc8bd840e248d785",
+          "package": "BindEvent",
+          "version": "1"
+        },
+        "stdlib_host_provider": {
+          "abi": "bind-c-v1",
+          "granted": true,
+          "object_sha256": "8c118782afc774f8f0e9aea104a1e753f8b9786e9d887be22421b7d4d63807c8",
+          "package": "Bind.StdHost",
+          "version": "1"
+        },
+        "stdlib_cpp_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "ab4331ba5b6a61d53f8a5eb5bdfb44f80c8e3e612d930c9f591b075b8c928724",
+          "package": "BindCpp",
+          "version": "1"
+        },
+        "compiled_evidence": {
+          "entries": 93,
+          "max_region_steps": 1,
+          "ticks": 93
+        },
+        "timing_ns": {
+          "execute": 905060,
+          "load_args": 677791
+        },
+        "value": {
+          "eof": [],
+          "first": [
+            0,
+            255,
+            17
+          ],
+          "mono": 91645199,
+          "random": [
+            111,
+            168,
+            68,
+            125,
+            17,
+            128,
+            105,
+            226,
+            215,
+            10,
+            239,
+            72,
+            222,
+            124,
+            247,
+            156
+          ],
+          "rest": [
+            128,
+            1
+          ],
+          "wall": 1798448364643,
+          "written": 5
+        }
+      },
+      "output_sha256": "9f957fd77b67ea65750239692c7c1c9e18d441a6681985fc5650bd1e79fa3e56",
+      "wall_bounds": [
+        1798448364640,
+        1798448364644
+      ],
+      "mono_bounds": [
+        91645196,
+        91645200
+      ]
+    },
+    {
+      "case": "native explicit endpoint no overwrite/FIFO/symlink/no grant",
+      "ok": true
+    },
+    {
+      "case": "native cancellation before IO",
+      "result": {
+        "ok": false,
+        "mode": "native_async_aot",
+        "context": 1,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": {
+            "code": "E_CANCELLED",
+            "message": "cancelled"
+          },
+          "exits": [
+            "value"
+          ],
+          "reason": null,
+          "status": "cancelled",
+          "time": 1,
+          "value": null,
+          "version": 1
+        },
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 1,
+          "native_regions": 15,
+          "peak_contexts": 2,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 15,
+          "time": 10,
+          "turns": 17
+        },
+        "events": [],
+        "late_events": [],
+        "commits": [],
+        "cells": {},
+        "quantum": 1,
+        "revision": 1,
+        "provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "f7e9531db584c0f67135babff166078770df807c164312c59c92da2aa469293c",
+          "package": "BindC",
+          "version": "1"
+        },
+        "callback_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "caf2278db42e9b61c4d1956b8ab4ea7e1c704d342241acf8cc8bd840e248d785",
+          "package": "BindEvent",
+          "version": "1"
+        },
+        "stdlib_host_provider": {
+          "abi": "bind-c-v1",
+          "granted": true,
+          "object_sha256": "8c118782afc774f8f0e9aea104a1e753f8b9786e9d887be22421b7d4d63807c8",
+          "package": "Bind.StdHost",
+          "version": "1"
+        },
+        "stdlib_cpp_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "ab4331ba5b6a61d53f8a5eb5bdfb44f80c8e3e612d930c9f591b075b8c928724",
+          "package": "BindCpp",
+          "version": "1"
+        },
+        "compiled_evidence": {
+          "entries": 15,
+          "max_region_steps": 1,
+          "ticks": 15
+        },
+        "timing_ns": {
+          "execute": 159338,
+          "load_args": 738576
+        },
+        "code": "E_CANCELLED"
+      },
+      "output_empty": true
+    },
+    {
+      "case": "actual forged stable manifest signature",
+      "vm": {
+        "cells": {},
+        "code": "E_FFI_SIGNATURE",
+        "commits": [],
+        "context": 1,
+        "events": [],
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 0,
+          "native_regions": 0,
+          "peak_contexts": 1,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 2,
+          "time": 0,
+          "turns": 2
+        },
+        "late_events": [],
+        "mode": "native_scheduler",
+        "ok": false,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": {
+            "code": "E_FFI_SIGNATURE",
+            "message": "foreign typed signature mismatch"
+          },
+          "exits": [
+            "value"
+          ],
+          "reason": null,
+          "status": "error",
+          "time": 0,
+          "value": null,
+          "version": 1
+        },
+        "quantum": 1,
+        "timing_ns": {
+          "execute": 90145,
+          "load_args": 599,
+          "load_source": 133282,
+          "lower": 54219,
+          "prepare_scheduler": 52955
+        }
+      },
+      "native": {
+        "ok": false,
+        "mode": "native_async_aot",
+        "context": 1,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": {
+            "code": "E_FFI_SIGNATURE",
+            "message": "foreign typed signature mismatch"
+          },
+          "exits": [
+            "value"
+          ],
+          "reason": null,
+          "status": "error",
+          "time": 0,
+          "value": null,
+          "version": 1
+        },
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 1,
+          "native_regions": 2,
+          "peak_contexts": 1,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 2,
+          "time": 0,
+          "turns": 2
+        },
+        "events": [],
+        "late_events": [],
+        "commits": [],
+        "cells": {},
+        "quantum": 1,
+        "revision": 1,
+        "provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "f7e9531db584c0f67135babff166078770df807c164312c59c92da2aa469293c",
+          "package": "BindC",
+          "version": "1"
+        },
+        "callback_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "caf2278db42e9b61c4d1956b8ab4ea7e1c704d342241acf8cc8bd840e248d785",
+          "package": "BindEvent",
+          "version": "1"
+        },
+        "stdlib_host_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "8c118782afc774f8f0e9aea104a1e753f8b9786e9d887be22421b7d4d63807c8",
+          "package": "Bind.StdHost",
+          "version": "1"
+        },
+        "stdlib_cpp_provider": {
+          "abi": "bind-c-v1",
+          "granted": true,
+          "object_sha256": "ab4331ba5b6a61d53f8a5eb5bdfb44f80c8e3e612d930c9f591b075b8c928724",
+          "package": "BindCpp",
+          "version": "1"
+        },
+        "compiled_evidence": {
+          "entries": 2,
+          "max_region_steps": 1,
+          "ticks": 2
+        },
+        "timing_ns": {
+          "execute": 123281,
+          "load_args": 121056
+        },
+        "code": "E_FFI_SIGNATURE"
+      }
+    },
+    {
+      "case": "java native codegen refused",
+      "result": {
+        "code": "E_UNSUPPORTED",
+        "error": "provider outside explicit native stdlib adapter subset",
+        "ok": false,
+        "path": "$/ir/imports/0"
+      }
+    },
+    {
+      "case": "future_version native codegen refused",
+      "result": {
+        "code": "E_UNSUPPORTED",
+        "error": "provider outside explicit native stdlib adapter subset",
+        "ok": false,
+        "path": "$/ir/imports/0"
+      }
+    },
+    {
+      "case": "foreign call in atomic source checker refused",
+      "result": {
+        "code": "E_ATOMIC",
+        "error": "operation not replay-safe inside atomic region",
+        "ok": false,
+        "path": "$/defs/main/body/0/body/0/value"
+      }
+    },
+    {
+      "case": "modified stdlib C object",
+      "error_contains": "trusted provider object differs",
+      "no_artifact": true
+    },
+    {
+      "case": "missing exact C++ provider object",
+      "error_contains": "trusted provider object missing",
+      "no_artifact": true
+    },
+    {
+      "case": "untrusted provider manifest",
+      "error_contains": "invalid pinned provider manifest",
+      "no_artifact": true
+    },
+    {
+      "case": "unsafe target compiler unit name",
+      "error_contains": "unsafe or duplicate",
+      "no_artifact": true
+    }
+  ],
+  "case_count": 29
+}

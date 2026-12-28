@@ -1,0 +1,8 @@
+{
+  "kind": "real C++ library adapter through C ABI, not arbitrary C++ translation",
+  "join_exceeds_capacity": "E_FFI_CALL",
+  "converted_explicit_call": true,
+  "rejected_ambiguous_source": 3,
+  "no_grant": "E_FFI_DENIED",
+  "passed": true
+}

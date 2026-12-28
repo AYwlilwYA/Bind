@@ -1,0 +1,1404 @@
+{
+  "exports": [
+    "copy",
+    "cpp",
+    "cpp_overflow",
+    "file_bad_mode",
+    "main",
+    "native",
+    "open_without_close",
+    "random_bad",
+    "virtual"
+  ],
+  "id": "stdlib-demo",
+  "modules": {
+    "cpp": {
+      "defs": {
+        "cpp": {
+          "body": [
+            {
+              "op": "bind",
+              "target": "formatted",
+              "value": {
+                "args": [
+                  {
+                    "port": "value",
+                    "value": {
+                      "id": "x",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "cpp.format_i64",
+                  "package": "Bind.Cpp",
+                  "version": "1"
+                }
+              }
+            },
+            {
+              "op": "end",
+              "value": {
+                "fields": {
+                  "formatted": {
+                    "args": [
+                      {
+                        "port": "value",
+                        "value": {
+                          "id": "formatted",
+                          "op": "ref"
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": {
+                      "def": "bytes.to_text",
+                      "package": "Bind.Std",
+                      "version": "1"
+                    }
+                  },
+                  "joined": {
+                    "args": [
+                      {
+                        "port": "left",
+                        "value": {
+                          "id": "formatted",
+                          "op": "ref"
+                        }
+                      },
+                      {
+                        "port": "right",
+                        "value": {
+                          "op": "const",
+                          "value": [
+                            0,
+                            255
+                          ]
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": {
+                      "def": "cpp.join_bytes",
+                      "package": "Bind.Cpp",
+                      "version": "1"
+                    }
+                  }
+                },
+                "op": "record"
+              }
+            }
+          ],
+          "params": {
+            "x": "i64"
+          },
+          "returns": "any"
+        },
+        "cpp_overflow": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "port": "left",
+                    "value": {
+                      "id": "left",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "right",
+                    "value": {
+                      "id": "right",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "cpp.join_bytes",
+                  "package": "Bind.Cpp",
+                  "version": "1"
+                }
+              }
+            }
+          ],
+          "params": {
+            "left": {
+              "list": "i64"
+            },
+            "right": {
+              "list": "i64"
+            }
+          },
+          "returns": {
+            "list": "i64"
+          }
+        }
+      }
+    },
+    "io": {
+      "defs": {
+        "copy": {
+          "body": [
+            {
+              "op": "bind",
+              "target": "src",
+              "value": {
+                "args": [],
+                "op": "call",
+                "target": {
+                  "def": "file.input",
+                  "package": "Bind.IO",
+                  "version": "1"
+                }
+              }
+            },
+            {
+              "op": "bind",
+              "target": "dst",
+              "value": {
+                "args": [],
+                "op": "call",
+                "target": {
+                  "def": "file.output",
+                  "package": "Bind.IO",
+                  "version": "1"
+                }
+              }
+            },
+            {
+              "op": "bind",
+              "target": "first",
+              "value": {
+                "args": [
+                  {
+                    "port": "handle",
+                    "value": {
+                      "id": "src",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "max",
+                    "value": {
+                      "op": "const",
+                      "value": 3
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "file.read",
+                  "package": "Bind.IO",
+                  "version": "1"
+                }
+              }
+            },
+            {
+              "op": "bind",
+              "target": "rest",
+              "value": {
+                "args": [
+                  {
+                    "port": "handle",
+                    "value": {
+                      "id": "src",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "max",
+                    "value": {
+                      "op": "const",
+                      "value": 65536
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "file.read",
+                  "package": "Bind.IO",
+                  "version": "1"
+                }
+              }
+            },
+            {
+              "op": "bind",
+              "target": "eof",
+              "value": {
+                "args": [
+                  {
+                    "port": "handle",
+                    "value": {
+                      "id": "src",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "max",
+                    "value": {
+                      "op": "const",
+                      "value": 1
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "file.read",
+                  "package": "Bind.IO",
+                  "version": "1"
+                }
+              }
+            },
+            {
+              "op": "bind",
+              "target": "w1",
+              "value": {
+                "args": [
+                  {
+                    "port": "handle",
+                    "value": {
+                      "id": "dst",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "bytes",
+                    "value": {
+                      "id": "first",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "file.write",
+                  "package": "Bind.IO",
+                  "version": "1"
+                }
+              }
+            },
+            {
+              "op": "bind",
+              "target": "w2",
+              "value": {
+                "args": [
+                  {
+                    "port": "handle",
+                    "value": {
+                      "id": "dst",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "bytes",
+                    "value": {
+                      "id": "rest",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "file.write",
+                  "package": "Bind.IO",
+                  "version": "1"
+                }
+              }
+            },
+            {
+              "op": "bind",
+              "target": "closed_in",
+              "value": {
+                "args": [
+                  {
+                    "port": "handle",
+                    "value": {
+                      "id": "src",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "file.close",
+                  "package": "Bind.IO",
+                  "version": "1"
+                }
+              }
+            },
+            {
+              "op": "bind",
+              "target": "closed_out",
+              "value": {
+                "args": [
+                  {
+                    "port": "handle",
+                    "value": {
+                      "id": "dst",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "file.close",
+                  "package": "Bind.IO",
+                  "version": "1"
+                }
+              }
+            },
+            {
+              "op": "end",
+              "value": {
+                "fields": {
+                  "eof": {
+                    "id": "eof",
+                    "op": "ref"
+                  },
+                  "monotonic": {
+                    "args": [],
+                    "op": "call",
+                    "target": {
+                      "def": "time.monotonic_ms",
+                      "package": "Bind.IO",
+                      "version": "1"
+                    }
+                  },
+                  "random": {
+                    "args": [
+                      {
+                        "port": "count",
+                        "value": {
+                          "op": "const",
+                          "value": 16
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": {
+                      "def": "random.os_bytes",
+                      "package": "Bind.IO",
+                      "version": "1"
+                    }
+                  },
+                  "read_first": {
+                    "id": "first",
+                    "op": "ref"
+                  },
+                  "read_rest": {
+                    "id": "rest",
+                    "op": "ref"
+                  },
+                  "wall": {
+                    "args": [],
+                    "op": "call",
+                    "target": {
+                      "def": "time.wall_ms",
+                      "package": "Bind.IO",
+                      "version": "1"
+                    }
+                  },
+                  "written": {
+                    "args": [
+                      {
+                        "id": "w1",
+                        "op": "ref"
+                      },
+                      {
+                        "id": "w2",
+                        "op": "ref"
+                      }
+                    ],
+                    "name": "add",
+                    "op": "prim"
+                  }
+                },
+                "op": "record"
+              }
+            }
+          ],
+          "params": {},
+          "returns": "any"
+        },
+        "file_bad_mode": {
+          "body": [
+            {
+              "op": "bind",
+              "target": "h",
+              "value": {
+                "args": [],
+                "op": "call",
+                "target": {
+                  "def": "file.output",
+                  "package": "Bind.IO",
+                  "version": "1"
+                }
+              }
+            },
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "port": "handle",
+                    "value": {
+                      "id": "h",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "max",
+                    "value": {
+                      "op": "const",
+                      "value": 1
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "file.read",
+                  "package": "Bind.IO",
+                  "version": "1"
+                }
+              }
+            }
+          ],
+          "params": {},
+          "returns": "any"
+        },
+        "open_without_close": {
+          "body": [
+            {
+              "op": "bind",
+              "target": "h",
+              "value": {
+                "args": [],
+                "op": "call",
+                "target": {
+                  "def": "file.input",
+                  "package": "Bind.IO",
+                  "version": "1"
+                }
+              }
+            },
+            {
+              "op": "end",
+              "value": {
+                "op": "const",
+                "value": true
+              }
+            }
+          ],
+          "params": {},
+          "returns": "any"
+        },
+        "random_bad": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "port": "count",
+                    "value": {
+                      "op": "const",
+                      "value": 65537
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "random.os_bytes",
+                  "package": "Bind.IO",
+                  "version": "1"
+                }
+              }
+            }
+          ],
+          "params": {},
+          "returns": {
+            "list": "i64"
+          }
+        },
+        "virtual": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [],
+                "op": "call",
+                "target": {
+                  "def": "time.now_virtual",
+                  "package": "Bind.Std",
+                  "version": "1"
+                }
+              }
+            }
+          ],
+          "params": {},
+          "returns": "i64"
+        }
+      }
+    },
+    "main": {
+      "defs": {
+        "main": {
+          "body": [
+            {
+              "op": "bind",
+              "target": "box",
+              "value": {
+                "args": [
+                  {
+                    "port": "value",
+                    "value": {
+                      "id": "x",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "cell.new",
+                  "package": "Bind.Std",
+                  "version": "1"
+                }
+              }
+            },
+            {
+              "op": "bind",
+              "target": "changed",
+              "value": {
+                "args": [
+                  {
+                    "port": "cell",
+                    "value": {
+                      "id": "box",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "value",
+                    "value": {
+                      "args": [
+                        {
+                          "id": "x",
+                          "op": "ref"
+                        },
+                        {
+                          "op": "const",
+                          "value": 1
+                        }
+                      ],
+                      "name": "add",
+                      "op": "prim"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "cell.write",
+                  "package": "Bind.Std",
+                  "version": "1"
+                }
+              }
+            },
+            {
+              "op": "bind",
+              "target": "opt",
+              "value": {
+                "args": [
+                  {
+                    "port": "value",
+                    "value": {
+                      "op": "const",
+                      "value": {
+                        "a": 4,
+                        "z": 9
+                      }
+                    }
+                  },
+                  {
+                    "port": "key",
+                    "value": {
+                      "op": "const",
+                      "value": "a"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "record.try_get",
+                  "package": "Bind.Std",
+                  "version": "1"
+                }
+              }
+            },
+            {
+              "op": "bind",
+              "target": "encoded",
+              "value": {
+                "args": [
+                  {
+                    "port": "value",
+                    "value": {
+                      "fields": {
+                        "message": {
+                          "id": "message",
+                          "op": "ref"
+                        },
+                        "x": {
+                          "id": "x",
+                          "op": "ref"
+                        }
+                      },
+                      "op": "record"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "json.encode",
+                  "package": "Bind.Std",
+                  "version": "1"
+                }
+              }
+            },
+            {
+              "op": "end",
+              "value": {
+                "fields": {
+                  "appended": {
+                    "args": [
+                      {
+                        "port": "values",
+                        "value": {
+                          "op": "const",
+                          "value": [
+                            1,
+                            2
+                          ]
+                        }
+                      },
+                      {
+                        "port": "value",
+                        "value": {
+                          "id": "x",
+                          "op": "ref"
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": {
+                      "def": "list.append",
+                      "package": "Bind.Std",
+                      "version": "1"
+                    }
+                  },
+                  "buffer": {
+                    "args": [
+                      {
+                        "port": "buffer",
+                        "value": {
+                          "args": [
+                            {
+                              "port": "buffer",
+                              "value": {
+                                "op": "const",
+                                "value": [
+                                  1,
+                                  2
+                                ]
+                              }
+                            },
+                            {
+                              "port": "chunk",
+                              "value": {
+                                "op": "const",
+                                "value": [
+                                  3,
+                                  4
+                                ]
+                              }
+                            }
+                          ],
+                          "op": "call",
+                          "target": {
+                            "def": "buffer.append",
+                            "package": "Bind.Std",
+                            "version": "1"
+                          }
+                        }
+                      },
+                      {
+                        "port": "max",
+                        "value": {
+                          "op": "const",
+                          "value": 3
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": {
+                      "def": "buffer.take",
+                      "package": "Bind.Std",
+                      "version": "1"
+                    }
+                  },
+                  "cell": {
+                    "args": [
+                      {
+                        "port": "cell",
+                        "value": {
+                          "id": "box",
+                          "op": "ref"
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": {
+                      "def": "cell.read",
+                      "package": "Bind.Std",
+                      "version": "1"
+                    }
+                  },
+                  "clamp": {
+                    "args": [
+                      {
+                        "port": "value",
+                        "value": {
+                          "id": "x",
+                          "op": "ref"
+                        }
+                      },
+                      {
+                        "port": "low",
+                        "value": {
+                          "op": "const",
+                          "value": 0
+                        }
+                      },
+                      {
+                        "port": "high",
+                        "value": {
+                          "op": "const",
+                          "value": 20
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": {
+                      "def": "num.clamp",
+                      "package": "Bind.Std",
+                      "version": "1"
+                    }
+                  },
+                  "decoded": {
+                    "args": [
+                      {
+                        "port": "value",
+                        "value": {
+                          "id": "encoded",
+                          "op": "ref"
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": {
+                      "def": "json.decode",
+                      "package": "Bind.Std",
+                      "version": "1"
+                    }
+                  },
+                  "division": {
+                    "args": [
+                      {
+                        "port": "a",
+                        "value": {
+                          "op": "const",
+                          "value": -7
+                        }
+                      },
+                      {
+                        "port": "b",
+                        "value": {
+                          "op": "const",
+                          "value": 3
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": {
+                      "def": "num.divmod",
+                      "package": "Bind.Std",
+                      "version": "1"
+                    }
+                  },
+                  "gcd": {
+                    "args": [
+                      {
+                        "port": "a",
+                        "value": {
+                          "id": "x",
+                          "op": "ref"
+                        }
+                      },
+                      {
+                        "port": "b",
+                        "value": {
+                          "op": "const",
+                          "value": 18
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": {
+                      "def": "num.gcd",
+                      "package": "Bind.Std",
+                      "version": "1"
+                    }
+                  },
+                  "invalid_bytes": {
+                    "args": [
+                      {
+                        "port": "value",
+                        "value": {
+                          "op": "const",
+                          "value": [
+                            0,
+                            256
+                          ]
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": {
+                      "def": "bytes.valid",
+                      "package": "Bind.Std",
+                      "version": "1"
+                    }
+                  },
+                  "joined": {
+                    "args": [
+                      {
+                        "port": "values",
+                        "value": {
+                          "op": "const",
+                          "value": [
+                            "甲",
+                            "乙",
+                            "丙"
+                          ]
+                        }
+                      },
+                      {
+                        "port": "separator",
+                        "value": {
+                          "op": "const",
+                          "value": "/"
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": {
+                      "def": "text.join",
+                      "package": "Bind.Std",
+                      "version": "1"
+                    }
+                  },
+                  "keys": {
+                    "args": [
+                      {
+                        "port": "value",
+                        "value": {
+                          "op": "const",
+                          "value": {
+                            "a": 4,
+                            "z": 9
+                          }
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": {
+                      "def": "record.keys",
+                      "package": "Bind.Std",
+                      "version": "1"
+                    }
+                  },
+                  "length": {
+                    "args": [
+                      {
+                        "port": "value",
+                        "value": {
+                          "id": "message",
+                          "op": "ref"
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": {
+                      "def": "text.length",
+                      "package": "Bind.Std",
+                      "version": "1"
+                    }
+                  },
+                  "log": {
+                    "args": [
+                      {
+                        "port": "level",
+                        "value": {
+                          "op": "const",
+                          "value": "info"
+                        }
+                      },
+                      {
+                        "port": "message",
+                        "value": {
+                          "id": "message",
+                          "op": "ref"
+                        }
+                      },
+                      {
+                        "port": "data",
+                        "value": {
+                          "id": "x",
+                          "op": "ref"
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": {
+                      "def": "log.entry",
+                      "package": "Bind.Std",
+                      "version": "1"
+                    }
+                  },
+                  "missing": {
+                    "args": [
+                      {
+                        "port": "values",
+                        "value": {
+                          "op": "const",
+                          "value": [
+                            1,
+                            2
+                          ]
+                        }
+                      },
+                      {
+                        "port": "index",
+                        "value": {
+                          "op": "const",
+                          "value": -1
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": {
+                      "def": "list.try_get",
+                      "package": "Bind.Std",
+                      "version": "1"
+                    }
+                  },
+                  "option": {
+                    "args": [
+                      {
+                        "port": "value",
+                        "value": {
+                          "id": "opt",
+                          "op": "ref"
+                        }
+                      },
+                      {
+                        "port": "fallback",
+                        "value": {
+                          "op": "const",
+                          "value": 0
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": {
+                      "def": "option.or",
+                      "package": "Bind.Std",
+                      "version": "1"
+                    }
+                  },
+                  "overflow": {
+                    "args": [
+                      {
+                        "port": "value",
+                        "value": {
+                          "op": "const",
+                          "value": -9223372036854775808
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": {
+                      "def": "num.abs",
+                      "package": "Bind.Std",
+                      "version": "1"
+                    }
+                  },
+                  "part": {
+                    "args": [
+                      {
+                        "port": "value",
+                        "value": {
+                          "id": "message",
+                          "op": "ref"
+                        }
+                      },
+                      {
+                        "port": "start",
+                        "value": {
+                          "op": "const",
+                          "value": 1
+                        }
+                      },
+                      {
+                        "port": "end",
+                        "value": {
+                          "op": "const",
+                          "value": 3
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": {
+                      "def": "text.slice",
+                      "package": "Bind.Std",
+                      "version": "1"
+                    }
+                  },
+                  "prefix": {
+                    "args": [
+                      {
+                        "port": "value",
+                        "value": {
+                          "id": "message",
+                          "op": "ref"
+                        }
+                      },
+                      {
+                        "port": "prefix",
+                        "value": {
+                          "op": "const",
+                          "value": "你"
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": {
+                      "def": "text.starts_with",
+                      "package": "Bind.Std",
+                      "version": "1"
+                    }
+                  },
+                  "random": {
+                    "args": [
+                      {
+                        "port": "seed",
+                        "value": {
+                          "op": "const",
+                          "value": 1
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": {
+                      "def": "random.next",
+                      "package": "Bind.Std",
+                      "version": "1"
+                    }
+                  },
+                  "reverse": {
+                    "args": [
+                      {
+                        "port": "value",
+                        "value": {
+                          "op": "const",
+                          "value": [
+                            0,
+                            255,
+                            2
+                          ]
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": {
+                      "def": "bytes.reverse",
+                      "package": "Bind.Std",
+                      "version": "1"
+                    }
+                  },
+                  "roundtrip": {
+                    "args": [
+                      {
+                        "port": "value",
+                        "value": {
+                          "args": [
+                            {
+                              "port": "value",
+                              "value": {
+                                "id": "message",
+                                "op": "ref"
+                              }
+                            }
+                          ],
+                          "op": "call",
+                          "target": {
+                            "def": "bytes.from_text",
+                            "package": "Bind.Std",
+                            "version": "1"
+                          }
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": {
+                      "def": "bytes.to_text",
+                      "package": "Bind.Std",
+                      "version": "1"
+                    }
+                  },
+                  "sum": {
+                    "args": [
+                      {
+                        "port": "values",
+                        "value": {
+                          "op": "const",
+                          "value": [
+                            1,
+                            2,
+                            3
+                          ]
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": {
+                      "def": "list.sum",
+                      "package": "Bind.Std",
+                      "version": "1"
+                    }
+                  },
+                  "test": {
+                    "args": [
+                      {
+                        "port": "actual",
+                        "value": {
+                          "op": "const",
+                          "value": 4
+                        }
+                      },
+                      {
+                        "port": "expected",
+                        "value": {
+                          "op": "const",
+                          "value": 4
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": {
+                      "def": "test.equal",
+                      "package": "Bind.Std",
+                      "version": "1"
+                    }
+                  },
+                  "updated": {
+                    "args": [
+                      {
+                        "port": "value",
+                        "value": {
+                          "op": "const",
+                          "value": {
+                            "a": 1
+                          }
+                        }
+                      },
+                      {
+                        "port": "key",
+                        "value": {
+                          "op": "const",
+                          "value": "b"
+                        }
+                      },
+                      {
+                        "port": "item",
+                        "value": {
+                          "id": "x",
+                          "op": "ref"
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": {
+                      "def": "record.put",
+                      "package": "Bind.Std",
+                      "version": "1"
+                    }
+                  }
+                },
+                "op": "record"
+              }
+            }
+          ],
+          "params": {
+            "message": "text",
+            "x": "i64"
+          },
+          "returns": "any"
+        }
+      }
+    },
+    "native": {
+      "defs": {
+        "native": {
+          "body": [
+            {
+              "op": "bind",
+              "target": "h",
+              "value": {
+                "args": [
+                  {
+                    "port": "initial",
+                    "value": {
+                      "id": "x",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "c.counter_new",
+                  "package": "Bind.Native",
+                  "version": "1"
+                }
+              }
+            },
+            {
+              "op": "bind",
+              "target": "counter",
+              "value": {
+                "args": [
+                  {
+                    "port": "handle",
+                    "value": {
+                      "id": "h",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "delta",
+                    "value": {
+                      "op": "const",
+                      "value": 3
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "c.counter_add",
+                  "package": "Bind.Native",
+                  "version": "1"
+                }
+              }
+            },
+            {
+              "op": "bind",
+              "target": "closed",
+              "value": {
+                "args": [
+                  {
+                    "port": "handle",
+                    "value": {
+                      "id": "h",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "c.counter_close",
+                  "package": "Bind.Native",
+                  "version": "1"
+                }
+              }
+            },
+            {
+              "op": "end",
+              "value": {
+                "fields": {
+                  "counter": {
+                    "id": "counter",
+                    "op": "ref"
+                  },
+                  "reverse": {
+                    "args": [
+                      {
+                        "port": "bytes",
+                        "value": {
+                          "op": "const",
+                          "value": [
+                            0,
+                            255,
+                            2
+                          ]
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": {
+                      "def": "c.reverse",
+                      "package": "Bind.Native",
+                      "version": "1"
+                    }
+                  },
+                  "sum": {
+                    "args": [
+                      {
+                        "port": "a",
+                        "value": {
+                          "id": "x",
+                          "op": "ref"
+                        }
+                      },
+                      {
+                        "port": "b",
+                        "value": {
+                          "op": "const",
+                          "value": 5
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": {
+                      "def": "c.add",
+                      "package": "Bind.Native",
+                      "version": "1"
+                    }
+                  }
+                },
+                "op": "record"
+              }
+            }
+          ],
+          "params": {
+            "x": "i64"
+          },
+          "returns": "any"
+        }
+      }
+    }
+  },
+  "version": "1"
+}

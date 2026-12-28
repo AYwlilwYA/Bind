@@ -1,0 +1,159 @@
+{
+  "actual_graph_sha256": "1ec36746660244a83a3c113e08e4360752e8b2a10dc65a96087843f24f6d3bb2",
+  "generator_ir_sha256": "46f83cdb483994aff8e39bdb19a1862dee9d252ecd54dd1f07eb19a72540a7a6",
+  "generator_build": {
+    "artifact_bytes": 5290888,
+    "artifact_sha256": "f784beba4a4118efe088232d85e6df661dcdf583cbca2ca2872badee0d19ae70",
+    "generated_compile_seconds": 104.96488955899258,
+    "generated_source_sha256": "d33f3107b9a39bae4a768f7548366e47d32ef929acb635d649bb2db4095e4e83",
+    "kind": "ELF",
+    "linked_stage0_lower": false,
+    "linked_vm_dispatch": false,
+    "ok": true,
+    "parallel_small_unit_batches": 0,
+    "runtime_link_seconds": 10.724019072004012,
+    "runtime_sha256": {
+      "heap.cpp": "c0d4cc818446eda05521fdb38d56267c15f31d5a5730f72509a0bebaea6c453b",
+      "json.cpp": "d1a533a8711245a3c0ca613c0cbe92748cb9de511e62076e49541ddf358ba4c0",
+      "selfhost_codegen_support.hpp": "cb7ade6188ca2267e2ddde1b5737028ff2b9925a3aa3497305f01939bab2dcb6",
+      "value_ops.cpp": "63229f95818e641712256c871c88cf5051870d2a3f8a6fc51560f725118e99a8"
+    },
+    "unit_count": 16,
+    "unit_source_sha256": {
+      "entry.cpp": "e85008cd8d28785de2b246e2ea685508dfdc095d72fa3e3585958520757bf441",
+      "fn_0.cpp": "555b3a0645e028d47a33f606bfadba3a785aad64737e12ec1f1c7495bf2de727",
+      "fn_1.cpp": "e1c76634d437f4b9045bd255f3ebfd6a09f4a56219941905f910ab138891a704",
+      "fn_10.cpp": "114e41ea59b93aa6e71b4a840a1ca4f4dba24bc0f3f0b8e065b52af80c59ecf3",
+      "fn_11.cpp": "6092c7dc494e05dcd3116521f7e4310f8399c6ac9acd1bd45ba7c70de2daf193",
+      "fn_12.cpp": "75238445d00dd66da7d2430fc3ee2e5fa89bf9118360a561a539b14d0c8f490c",
+      "fn_13.cpp": "4e37bf3f3a533d46bf3d222b8eb8fb998240d4fae10fff8e2233a3ac9f1c8fbb",
+      "fn_14.cpp": "d440edb005cf08a8dcce12eed79db0e208976cbbee9234d56cabe6dad5278166",
+      "fn_2.cpp": "fba4981336ea56f2341b08cc3933f602d23b6560502cd0eec25011ab09bcf4b0",
+      "fn_3.cpp": "32a6dd0d5fee76e992b7709edde9453440de458192b179f4ac280fe92ab63b19",
+      "fn_4.cpp": "1aa19dfa3493d1a14bc011c891c765f4fa0613f95489b731dd1987ff6857a75c",
+      "fn_5.cpp": "6277ebc0bb532b379c10507edd11ab7502c9176706ca6dd3ba1a2a4533050fb9",
+      "fn_6.cpp": "dec027526a668bdb31f01fb7ce1a2ff37905dbbec7160b7eb7be659b2aeea0bb",
+      "fn_7.cpp": "c52d299cf3f2ea292856e92e112b4cf47a8521890c40668966272c69d29026ea",
+      "fn_8.cpp": "1a990ec45d408d4abee8231eb81ac07710b8d7992245762d69d39d984bbc8fdd",
+      "fn_9.cpp": "cab397a742781312d174ffa61aac264bd5a9df302b7cc22de7b0b4b14375983a"
+    }
+  },
+  "provider_lock": {
+    "providers": {
+      "c_provider.o": {
+        "abi": "bind-c-v1",
+        "operations": [
+          "i64_add",
+          "pair_adjust",
+          "bytes_reverse",
+          "counter_new",
+          "counter_add",
+          "counter_close"
+        ],
+        "package": "BindC",
+        "sha256": "f7e9531db584c0f67135babff166078770df807c164312c59c92da2aa469293c",
+        "version": "1"
+      },
+      "event_provider.o": {
+        "abi": "bind-c-v1",
+        "operations": [
+          "request_i64"
+        ],
+        "package": "BindEvent",
+        "sha256": "caf2278db42e9b61c4d1956b8ab4ea7e1c704d342241acf8cc8bd840e248d785",
+        "version": "1"
+      },
+      "stdlib_cpp_provider.o": {
+        "abi": "bind-c-v1",
+        "operations": [
+          "format_i64",
+          "join_bytes"
+        ],
+        "package": "BindCpp",
+        "sha256": "ab4331ba5b6a61d53f8a5eb5bdfb44f80c8e3e612d930c9f591b075b8c928724",
+        "version": "1"
+      },
+      "stdlib_host.o": {
+        "abi": "bind-c-v1",
+        "operations": [
+          "input",
+          "output",
+          "read",
+          "write",
+          "close",
+          "monotonic_ms",
+          "wall_ms",
+          "os_bytes"
+        ],
+        "package": "Bind.StdHost",
+        "sha256": "8c118782afc774f8f0e9aea104a1e753f8b9786e9d887be22421b7d4d63807c8",
+        "version": "1"
+      }
+    },
+    "reference": {
+      "aot_object_sha256": "02cbf7e34e659d5b81f78296912b5a6192efb10ab4e330c9133368c578dfc51d",
+      "cli_sha256": "62d4cdac3bf842c527e2799587edb994d28701cfe01f8a648d234c07707a766b",
+      "receipt_sha256": "bdde7008a9e4317e7fd11ac7a59c918c6d8f9629a67f089c5d84c368f5b68e87"
+    },
+    "schema": "bind-stdlib-provider-lock-v1"
+  },
+  "actual_native_linker_ticks": 96838,
+  "targets": {
+    "linked": {
+      "actual_bind_lower_mode": "lowered_vm",
+      "actual_bind_lower_ticks": 559327,
+      "ir_sha256": "5df2f79bb07f74a5b920f2834a17ba13e27bc8a50b3f647b0c712e9c7fc21fc0",
+      "actual_native_codegen_ticks": 105277,
+      "native_descriptor_matches_verified_loaded_ir_vm": true,
+      "source_sha256": "7e6b651dd836e7a4f8548a59e7606756614d3ef30fcc5f6b40805c8e1d7068dc",
+      "units": 18,
+      "refusal": null
+    },
+    "bad_signature": {
+      "actual_bind_lower_mode": "lowered_vm",
+      "actual_bind_lower_ticks": 16616,
+      "ir_sha256": "dd2ac77162ae26d3d21765c9d8d3ab5bc7dd30f6ed9361157d5acad90dbcf044",
+      "actual_native_codegen_ticks": 2690,
+      "native_descriptor_matches_verified_loaded_ir_vm": true,
+      "source_sha256": "8bf9dcebb42cf413cd4a99e39b3ff782274026fb1bed96ab65b4332c00d7bcf9",
+      "units": 2,
+      "refusal": null
+    },
+    "future_version": {
+      "actual_bind_lower_mode": "lowered_vm",
+      "actual_bind_lower_ticks": 16619,
+      "ir_sha256": "1acfa76f1fc1d813a4675d5cc3a9a37d1ca3a5fd45cffaaa88d8978831363e02",
+      "actual_native_codegen_ticks": 356,
+      "native_descriptor_matches_verified_loaded_ir_vm": true,
+      "source_sha256": null,
+      "units": null,
+      "refusal": {
+        "code": "E_UNSUPPORTED",
+        "error": "provider outside explicit native stdlib adapter subset",
+        "ok": false,
+        "path": "$/ir/imports/0"
+      }
+    },
+    "java": {
+      "actual_bind_lower_mode": "lowered_vm",
+      "actual_bind_lower_ticks": 14392,
+      "ir_sha256": "583fef6cf42f67d3a21a895ef2ead6c3056b2292e959b5dfeba28e8b34423ce4",
+      "actual_native_codegen_ticks": 347,
+      "native_descriptor_matches_verified_loaded_ir_vm": true,
+      "source_sha256": null,
+      "units": null,
+      "refusal": {
+        "code": "E_UNSUPPORTED",
+        "error": "provider outside explicit native stdlib adapter subset",
+        "ok": false,
+        "path": "$/ir/imports/0"
+      }
+    }
+  },
+  "atomic_source_refusal": {
+    "code": "E_ATOMIC",
+    "error": "operation not replay-safe inside atomic region",
+    "ok": false,
+    "path": "$/defs/main/body/0/body/0/value"
+  }
+}

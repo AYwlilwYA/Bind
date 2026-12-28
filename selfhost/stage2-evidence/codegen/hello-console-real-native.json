@@ -1,0 +1,806 @@
+{
+  "scope": "Actual independent native generated ELF writes stdout using fixed C11 provider, no returned-text substitution. Console grant routes receipts to stderr; missing grant has structured error on stdout but no printing.",
+  "app_bytes": 279,
+  "library_bytes": 469,
+  "bundle_bytes": 849,
+  "linked_graph_bytes": 700,
+  "app_expression_control_nodes": 3,
+  "library_expression_control_nodes": 4,
+  "actual_ir_instructions": 7,
+  "actual_bind_ir_sha256": "f92b871d8e839c68f86ed689db710febfeac58ab0b20b1ab0055afacfa0b985e",
+  "codegen_execution_mode": "loaded_ir_vm",
+  "build_receipt": {
+    "artifact_bytes": 2093408,
+    "artifact_sha256": "ce687e78eb24d39941d6a8d8702e92fc11a66302bbc86bb69ed87561b5c6345a",
+    "console_provider_lock": {
+      "abi": "bind-c-v1",
+      "abi_header_sha256": "27166496c4e894fa9acd13a2fc02a0b45c3b3d324f48b082b6db2d5e73cb0704",
+      "compile_flags": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Iinclude",
+        "-c",
+        "src/console_provider.c"
+      ],
+      "operations": [
+        "println_utf8"
+      ],
+      "package": "Bind.Console",
+      "provider_object_sha256": "64244174a89e68dd0785e1b7dc11f5d580642ea21ac36b9618e3f341f1372244",
+      "provider_reference_sha256": "1dadc4f451d150d6ff9b87e714358a3ac0d62e93fc23d6e7f6ad1f502b56eedc",
+      "provider_source_sha256": "c3b401fa374d74afddc8ff0ac5eaff4b25de5de343b4382d5931529f3cac9bb2",
+      "schema": "bind-console-provider-lock-v1",
+      "version": "1"
+    },
+    "fixed_runtime_objects": {
+      "digest.o": "bcbf30b8394c1dd5ab468381a3a924407adaf32f6a9e896ddbae2a54c4080f09",
+      "event_bridge.o": "d05e7ae233efbc6304985e849c1e8608a51da83ba2b18f6726f88515390da1dc",
+      "ffi.o": "c7c9a430162ec8df5e3410a47c6b7f08bf1fc75a6f8e55956013a0db129cfdf4",
+      "heap.o": "41e336910e4d4449515f24d1756f0e825a08238ec7fc8c71500619c7452bfdac",
+      "json.o": "61d068cbc68201bc24838aae1354c4cbd3fb8ddcedaee4debd6b2aee076914c9",
+      "native-only-vm.o": "f93d1f22610f72c2537f8b1f9ab7683125c512dfeac1c9da80b0189cca329a35",
+      "scheduler.o": "341f0979e6e55be00ab6122a41da39c6802b7783e37cde0dd3adde5c25ae33fe",
+      "value_ops.o": "a9478dd67b07cf6c8acf1c87c7618604167146d83b03fea42e80cc4f419319b0"
+    },
+    "generated_source_sha256": "bdf3f1e3dff0b221d791872d718068500dda08d0b51c79992a604b61a96dc9f1",
+    "no_old_lower_or_VM_step": true,
+    "ok": true,
+    "provider_object_sha256": {
+      "c_provider.o": "f7e9531db584c0f67135babff166078770df807c164312c59c92da2aa469293c",
+      "console_provider.o": "64244174a89e68dd0785e1b7dc11f5d580642ea21ac36b9618e3f341f1372244",
+      "event_provider.o": "caf2278db42e9b61c4d1956b8ab4ea7e1c704d342241acf8cc8bd840e248d785",
+      "stdlib_cpp_provider.o": "ab4331ba5b6a61d53f8a5eb5bdfb44f80c8e3e612d930c9f591b075b8c928724",
+      "stdlib_host.o": "8c118782afc774f8f0e9aea104a1e753f8b9786e9d887be22421b7d4d63807c8"
+    },
+    "unit_sha256": {
+      "entry.cpp": "1b33b1764bf11d5789505457d802f0d270521574cc5a4c714fb2ad48493b638a",
+      "fn_0.cpp": "f3792b24467cad12c02cb0262f4ee3e37df0588d287e9a97b48f7c90a1b17c30",
+      "fn_1.cpp": "b0f381a8bd3cb7ab5a18dc9dbf6b7e639a006b7d31b5c9f173385ed3370eb2b5"
+    }
+  },
+  "cases": [
+    {
+      "label": "actual hello stdout",
+      "exit": 0,
+      "stdout_utf8": "hello bind\n",
+      "stderr_receipt": {
+        "ok": true,
+        "mode": "native_async_aot",
+        "context": 1,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": null,
+          "exits": [
+            "value"
+          ],
+          "reason": "value",
+          "status": "returned",
+          "time": 0,
+          "value": null,
+          "version": 1
+        },
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 1,
+          "native_regions": 7,
+          "peak_contexts": 2,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 7,
+          "time": 0,
+          "turns": 7
+        },
+        "events": [],
+        "late_events": [],
+        "commits": [],
+        "cells": {},
+        "quantum": 1,
+        "revision": 1,
+        "provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "f7e9531db584c0f67135babff166078770df807c164312c59c92da2aa469293c",
+          "package": "BindC",
+          "version": "1"
+        },
+        "callback_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "caf2278db42e9b61c4d1956b8ab4ea7e1c704d342241acf8cc8bd840e248d785",
+          "package": "BindEvent",
+          "version": "1"
+        },
+        "stdlib_host_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "8c118782afc774f8f0e9aea104a1e753f8b9786e9d887be22421b7d4d63807c8",
+          "package": "Bind.StdHost",
+          "version": "1"
+        },
+        "stdlib_cpp_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "ab4331ba5b6a61d53f8a5eb5bdfb44f80c8e3e612d930c9f591b075b8c928724",
+          "package": "BindCpp",
+          "version": "1"
+        },
+        "console_provider": {
+          "abi": "bind-c-v1",
+          "granted": true,
+          "object_sha256": "64244174a89e68dd0785e1b7dc11f5d580642ea21ac36b9618e3f341f1372244",
+          "package": "Bind.Console",
+          "version": "1"
+        },
+        "compiled_evidence": {
+          "entries": 7,
+          "max_region_steps": 1,
+          "ticks": 7
+        },
+        "timing_ns": {
+          "execute": 155907,
+          "load_args": 157568
+        },
+        "value": null
+      },
+      "ungranted_receipt": null
+    },
+    {
+      "label": "no authority",
+      "exit": 1,
+      "stdout_utf8": "{\"ok\":false,\"mode\":\"native_async_aot\",\"context\":1,\"outcome\":{\"commits\":[],\"context\":1,\"error\":{\"code\":\"E_FFI_DENIED\",\"message\":\"foreign capability is not authorized\"},\"exits\":[\"value\"],\"reason\":null,\"status\":\"error\",\"time\":0,\"value\":null,\"version\":1},\"execution\":{\"active\":0,\"max_native_region_ticks\":1,\"native_regions\":5,\"peak_contexts\":2,\"peak_group_active\":0,\"peak_group_pending\":0,\"quantum\":1,\"quiescent\":true,\"ready\":0,\"scheduled\":0,\"spawns\":0,\"steps\":5,\"time\":0,\"turns\":5},\"events\":[],\"late_events\":[],\"commits\":[],\"cells\":{},\"quantum\":1,\"revision\":1,\"provider\":{\"abi\":\"bind-c-v1\",\"granted\":false,\"object_sha256\":\"f7e9531db584c0f67135babff166078770df807c164312c59c92da2aa469293c\",\"package\":\"BindC\",\"version\":\"1\"},\"callback_provider\":{\"abi\":\"bind-c-v1\",\"granted\":false,\"object_sha256\":\"caf2278db42e9b61c4d1956b8ab4ea7e1c704d342241acf8cc8bd840e248d785\",\"package\":\"BindEvent\",\"version\":\"1\"},\"stdlib_host_provider\":{\"abi\":\"bind-c-v1\",\"granted\":false,\"object_sha256\":\"8c118782afc774f8f0e9aea104a1e753f8b9786e9d887be22421b7d4d63807c8\",\"package\":\"Bind.StdHost\",\"version\":\"1\"},\"stdlib_cpp_provider\":{\"abi\":\"bind-c-v1\",\"granted\":false,\"object_sha256\":\"ab4331ba5b6a61d53f8a5eb5bdfb44f80c8e3e612d930c9f591b075b8c928724\",\"package\":\"BindCpp\",\"version\":\"1\"},\"console_provider\":{\"abi\":\"bind-c-v1\",\"granted\":false,\"object_sha256\":\"64244174a89e68dd0785e1b7dc11f5d580642ea21ac36b9618e3f341f1372244\",\"package\":\"Bind.Console\",\"version\":\"1\"},\"compiled_evidence\":{\"entries\":5,\"max_region_steps\":1,\"ticks\":5},\"timing_ns\":{\"execute\":158003,\"load_args\":124476},\"code\":\"E_FFI_DENIED\"}\n",
+      "stderr_receipt": null,
+      "ungranted_receipt": {
+        "ok": false,
+        "mode": "native_async_aot",
+        "context": 1,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": {
+            "code": "E_FFI_DENIED",
+            "message": "foreign capability is not authorized"
+          },
+          "exits": [
+            "value"
+          ],
+          "reason": null,
+          "status": "error",
+          "time": 0,
+          "value": null,
+          "version": 1
+        },
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 1,
+          "native_regions": 5,
+          "peak_contexts": 2,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 5,
+          "time": 0,
+          "turns": 5
+        },
+        "events": [],
+        "late_events": [],
+        "commits": [],
+        "cells": {},
+        "quantum": 1,
+        "revision": 1,
+        "provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "f7e9531db584c0f67135babff166078770df807c164312c59c92da2aa469293c",
+          "package": "BindC",
+          "version": "1"
+        },
+        "callback_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "caf2278db42e9b61c4d1956b8ab4ea7e1c704d342241acf8cc8bd840e248d785",
+          "package": "BindEvent",
+          "version": "1"
+        },
+        "stdlib_host_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "8c118782afc774f8f0e9aea104a1e753f8b9786e9d887be22421b7d4d63807c8",
+          "package": "Bind.StdHost",
+          "version": "1"
+        },
+        "stdlib_cpp_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "ab4331ba5b6a61d53f8a5eb5bdfb44f80c8e3e612d930c9f591b075b8c928724",
+          "package": "BindCpp",
+          "version": "1"
+        },
+        "console_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "64244174a89e68dd0785e1b7dc11f5d580642ea21ac36b9618e3f341f1372244",
+          "package": "Bind.Console",
+          "version": "1"
+        },
+        "compiled_evidence": {
+          "entries": 5,
+          "max_region_steps": 1,
+          "ticks": 5
+        },
+        "timing_ns": {
+          "execute": 158003,
+          "load_args": 124476
+        },
+        "code": "E_FFI_DENIED"
+      }
+    },
+    {
+      "label": "wrong authority",
+      "exit": 1,
+      "stdout_utf8": "{\"ok\":false,\"mode\":\"native_async_aot\",\"context\":1,\"outcome\":{\"commits\":[],\"context\":1,\"error\":{\"code\":\"E_FFI_DENIED\",\"message\":\"foreign package/version not granted\"},\"exits\":[\"value\"],\"reason\":null,\"status\":\"error\",\"time\":0,\"value\":null,\"version\":1},\"execution\":{\"active\":0,\"max_native_region_ticks\":1,\"native_regions\":5,\"peak_contexts\":2,\"peak_group_active\":0,\"peak_group_pending\":0,\"quantum\":1,\"quiescent\":true,\"ready\":0,\"scheduled\":0,\"spawns\":0,\"steps\":5,\"time\":0,\"turns\":5},\"events\":[],\"late_events\":[],\"commits\":[],\"cells\":{},\"quantum\":1,\"revision\":1,\"provider\":{\"abi\":\"bind-c-v1\",\"granted\":false,\"object_sha256\":\"f7e9531db584c0f67135babff166078770df807c164312c59c92da2aa469293c\",\"package\":\"BindC\",\"version\":\"1\"},\"callback_provider\":{\"abi\":\"bind-c-v1\",\"granted\":false,\"object_sha256\":\"caf2278db42e9b61c4d1956b8ab4ea7e1c704d342241acf8cc8bd840e248d785\",\"package\":\"BindEvent\",\"version\":\"1\"},\"stdlib_host_provider\":{\"abi\":\"bind-c-v1\",\"granted\":false,\"object_sha256\":\"8c118782afc774f8f0e9aea104a1e753f8b9786e9d887be22421b7d4d63807c8\",\"package\":\"Bind.StdHost\",\"version\":\"1\"},\"stdlib_cpp_provider\":{\"abi\":\"bind-c-v1\",\"granted\":true,\"object_sha256\":\"ab4331ba5b6a61d53f8a5eb5bdfb44f80c8e3e612d930c9f591b075b8c928724\",\"package\":\"BindCpp\",\"version\":\"1\"},\"console_provider\":{\"abi\":\"bind-c-v1\",\"granted\":false,\"object_sha256\":\"64244174a89e68dd0785e1b7dc11f5d580642ea21ac36b9618e3f341f1372244\",\"package\":\"Bind.Console\",\"version\":\"1\"},\"compiled_evidence\":{\"entries\":5,\"max_region_steps\":1,\"ticks\":5},\"timing_ns\":{\"execute\":150462,\"load_args\":122694},\"code\":\"E_FFI_DENIED\"}\n",
+      "stderr_receipt": null,
+      "ungranted_receipt": {
+        "ok": false,
+        "mode": "native_async_aot",
+        "context": 1,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": {
+            "code": "E_FFI_DENIED",
+            "message": "foreign package/version not granted"
+          },
+          "exits": [
+            "value"
+          ],
+          "reason": null,
+          "status": "error",
+          "time": 0,
+          "value": null,
+          "version": 1
+        },
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 1,
+          "native_regions": 5,
+          "peak_contexts": 2,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 5,
+          "time": 0,
+          "turns": 5
+        },
+        "events": [],
+        "late_events": [],
+        "commits": [],
+        "cells": {},
+        "quantum": 1,
+        "revision": 1,
+        "provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "f7e9531db584c0f67135babff166078770df807c164312c59c92da2aa469293c",
+          "package": "BindC",
+          "version": "1"
+        },
+        "callback_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "caf2278db42e9b61c4d1956b8ab4ea7e1c704d342241acf8cc8bd840e248d785",
+          "package": "BindEvent",
+          "version": "1"
+        },
+        "stdlib_host_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "8c118782afc774f8f0e9aea104a1e753f8b9786e9d887be22421b7d4d63807c8",
+          "package": "Bind.StdHost",
+          "version": "1"
+        },
+        "stdlib_cpp_provider": {
+          "abi": "bind-c-v1",
+          "granted": true,
+          "object_sha256": "ab4331ba5b6a61d53f8a5eb5bdfb44f80c8e3e612d930c9f591b075b8c928724",
+          "package": "BindCpp",
+          "version": "1"
+        },
+        "console_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "64244174a89e68dd0785e1b7dc11f5d580642ea21ac36b9618e3f341f1372244",
+          "package": "Bind.Console",
+          "version": "1"
+        },
+        "compiled_evidence": {
+          "entries": 5,
+          "max_region_steps": 1,
+          "ticks": 5
+        },
+        "timing_ns": {
+          "execute": 150462,
+          "load_args": 122694
+        },
+        "code": "E_FFI_DENIED"
+      }
+    },
+    {
+      "label": "actual UTF8 and literal percent",
+      "exit": 0,
+      "stdout_utf8": "你好，Bind — %s 100%\n",
+      "stderr_receipt": {
+        "ok": true,
+        "mode": "native_async_aot",
+        "context": 1,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": null,
+          "exits": [
+            "value"
+          ],
+          "reason": "value",
+          "status": "returned",
+          "time": 0,
+          "value": null,
+          "version": 1
+        },
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 1,
+          "native_regions": 4,
+          "peak_contexts": 1,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 4,
+          "time": 0,
+          "turns": 4
+        },
+        "events": [],
+        "late_events": [],
+        "commits": [],
+        "cells": {},
+        "quantum": 1,
+        "revision": 1,
+        "provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "f7e9531db584c0f67135babff166078770df807c164312c59c92da2aa469293c",
+          "package": "BindC",
+          "version": "1"
+        },
+        "callback_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "caf2278db42e9b61c4d1956b8ab4ea7e1c704d342241acf8cc8bd840e248d785",
+          "package": "BindEvent",
+          "version": "1"
+        },
+        "stdlib_host_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "8c118782afc774f8f0e9aea104a1e753f8b9786e9d887be22421b7d4d63807c8",
+          "package": "Bind.StdHost",
+          "version": "1"
+        },
+        "stdlib_cpp_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "ab4331ba5b6a61d53f8a5eb5bdfb44f80c8e3e612d930c9f591b075b8c928724",
+          "package": "BindCpp",
+          "version": "1"
+        },
+        "console_provider": {
+          "abi": "bind-c-v1",
+          "granted": true,
+          "object_sha256": "64244174a89e68dd0785e1b7dc11f5d580642ea21ac36b9618e3f341f1372244",
+          "package": "Bind.Console",
+          "version": "1"
+        },
+        "compiled_evidence": {
+          "entries": 4,
+          "max_region_steps": 1,
+          "ticks": 4
+        },
+        "timing_ns": {
+          "execute": 102237,
+          "load_args": 135102
+        },
+        "value": null
+      },
+      "ungranted_receipt": null
+    },
+    {
+      "label": "empty line",
+      "exit": 0,
+      "stdout_utf8": "\n",
+      "stderr_receipt": {
+        "ok": true,
+        "mode": "native_async_aot",
+        "context": 1,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": null,
+          "exits": [
+            "value"
+          ],
+          "reason": "value",
+          "status": "returned",
+          "time": 0,
+          "value": null,
+          "version": 1
+        },
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 1,
+          "native_regions": 4,
+          "peak_contexts": 1,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 4,
+          "time": 0,
+          "turns": 4
+        },
+        "events": [],
+        "late_events": [],
+        "commits": [],
+        "cells": {},
+        "quantum": 1,
+        "revision": 1,
+        "provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "f7e9531db584c0f67135babff166078770df807c164312c59c92da2aa469293c",
+          "package": "BindC",
+          "version": "1"
+        },
+        "callback_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "caf2278db42e9b61c4d1956b8ab4ea7e1c704d342241acf8cc8bd840e248d785",
+          "package": "BindEvent",
+          "version": "1"
+        },
+        "stdlib_host_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "8c118782afc774f8f0e9aea104a1e753f8b9786e9d887be22421b7d4d63807c8",
+          "package": "Bind.StdHost",
+          "version": "1"
+        },
+        "stdlib_cpp_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "ab4331ba5b6a61d53f8a5eb5bdfb44f80c8e3e612d930c9f591b075b8c928724",
+          "package": "BindCpp",
+          "version": "1"
+        },
+        "console_provider": {
+          "abi": "bind-c-v1",
+          "granted": true,
+          "object_sha256": "64244174a89e68dd0785e1b7dc11f5d580642ea21ac36b9618e3f341f1372244",
+          "package": "Bind.Console",
+          "version": "1"
+        },
+        "compiled_evidence": {
+          "entries": 4,
+          "max_region_steps": 1,
+          "ticks": 4
+        },
+        "timing_ns": {
+          "execute": 1506275,
+          "load_args": 133628
+        },
+        "value": null
+      },
+      "ungranted_receipt": null
+    },
+    {
+      "label": "no arbitrary printf or callback authority",
+      "exit": 0,
+      "stdout_utf8": "%n %s %p\n",
+      "stderr_receipt": {
+        "ok": true,
+        "mode": "native_async_aot",
+        "context": 1,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": null,
+          "exits": [
+            "value"
+          ],
+          "reason": "value",
+          "status": "returned",
+          "time": 0,
+          "value": null,
+          "version": 1
+        },
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 1,
+          "native_regions": 4,
+          "peak_contexts": 1,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 4,
+          "time": 0,
+          "turns": 4
+        },
+        "events": [],
+        "late_events": [],
+        "commits": [],
+        "cells": {},
+        "quantum": 1,
+        "revision": 1,
+        "provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "f7e9531db584c0f67135babff166078770df807c164312c59c92da2aa469293c",
+          "package": "BindC",
+          "version": "1"
+        },
+        "callback_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "caf2278db42e9b61c4d1956b8ab4ea7e1c704d342241acf8cc8bd840e248d785",
+          "package": "BindEvent",
+          "version": "1"
+        },
+        "stdlib_host_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "8c118782afc774f8f0e9aea104a1e753f8b9786e9d887be22421b7d4d63807c8",
+          "package": "Bind.StdHost",
+          "version": "1"
+        },
+        "stdlib_cpp_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "ab4331ba5b6a61d53f8a5eb5bdfb44f80c8e3e612d930c9f591b075b8c928724",
+          "package": "BindCpp",
+          "version": "1"
+        },
+        "console_provider": {
+          "abi": "bind-c-v1",
+          "granted": true,
+          "object_sha256": "64244174a89e68dd0785e1b7dc11f5d580642ea21ac36b9618e3f341f1372244",
+          "package": "Bind.Console",
+          "version": "1"
+        },
+        "compiled_evidence": {
+          "entries": 4,
+          "max_region_steps": 1,
+          "ticks": 4
+        },
+        "timing_ns": {
+          "execute": 128267,
+          "load_args": 198099
+        },
+        "value": null
+      },
+      "ungranted_receipt": null
+    },
+    {
+      "label": "over-limit console bytes",
+      "exit": 1,
+      "stdout_utf8": "",
+      "stderr_receipt": {
+        "ok": false,
+        "mode": "native_async_aot",
+        "context": 1,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": {
+            "code": "E_FFI_BOUNDS",
+            "message": "bytes input exceeds declared maximum"
+          },
+          "exits": [
+            "value"
+          ],
+          "reason": null,
+          "status": "error",
+          "time": 0,
+          "value": null,
+          "version": 1
+        },
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 1,
+          "native_regions": 3,
+          "peak_contexts": 1,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 3,
+          "time": 0,
+          "turns": 3
+        },
+        "events": [],
+        "late_events": [],
+        "commits": [],
+        "cells": {},
+        "quantum": 1,
+        "revision": 1,
+        "provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "f7e9531db584c0f67135babff166078770df807c164312c59c92da2aa469293c",
+          "package": "BindC",
+          "version": "1"
+        },
+        "callback_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "caf2278db42e9b61c4d1956b8ab4ea7e1c704d342241acf8cc8bd840e248d785",
+          "package": "BindEvent",
+          "version": "1"
+        },
+        "stdlib_host_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "8c118782afc774f8f0e9aea104a1e753f8b9786e9d887be22421b7d4d63807c8",
+          "package": "Bind.StdHost",
+          "version": "1"
+        },
+        "stdlib_cpp_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "ab4331ba5b6a61d53f8a5eb5bdfb44f80c8e3e612d930c9f591b075b8c928724",
+          "package": "BindCpp",
+          "version": "1"
+        },
+        "console_provider": {
+          "abi": "bind-c-v1",
+          "granted": true,
+          "object_sha256": "64244174a89e68dd0785e1b7dc11f5d580642ea21ac36b9618e3f341f1372244",
+          "package": "Bind.Console",
+          "version": "1"
+        },
+        "compiled_evidence": {
+          "entries": 3,
+          "max_region_steps": 1,
+          "ticks": 3
+        },
+        "timing_ns": {
+          "execute": 29105691,
+          "load_args": 5624777
+        },
+        "code": "E_FFI_BOUNDS"
+      },
+      "ungranted_receipt": null
+    },
+    {
+      "label": "closed stdout pipe",
+      "exit": 1,
+      "receipt": {
+        "ok": false,
+        "mode": "native_async_aot",
+        "context": 1,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": {
+            "code": "E_FFI_CALL",
+            "message": "C adapter returned failure status 4"
+          },
+          "exits": [
+            "value"
+          ],
+          "reason": null,
+          "status": "error",
+          "time": 0,
+          "value": null,
+          "version": 1
+        },
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 1,
+          "native_regions": 5,
+          "peak_contexts": 2,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 5,
+          "time": 0,
+          "turns": 5
+        },
+        "events": [],
+        "late_events": [],
+        "commits": [],
+        "cells": {},
+        "quantum": 1,
+        "revision": 1,
+        "provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "f7e9531db584c0f67135babff166078770df807c164312c59c92da2aa469293c",
+          "package": "BindC",
+          "version": "1"
+        },
+        "callback_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "caf2278db42e9b61c4d1956b8ab4ea7e1c704d342241acf8cc8bd840e248d785",
+          "package": "BindEvent",
+          "version": "1"
+        },
+        "stdlib_host_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "8c118782afc774f8f0e9aea104a1e753f8b9786e9d887be22421b7d4d63807c8",
+          "package": "Bind.StdHost",
+          "version": "1"
+        },
+        "stdlib_cpp_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "ab4331ba5b6a61d53f8a5eb5bdfb44f80c8e3e612d930c9f591b075b8c928724",
+          "package": "BindCpp",
+          "version": "1"
+        },
+        "console_provider": {
+          "abi": "bind-c-v1",
+          "granted": true,
+          "object_sha256": "64244174a89e68dd0785e1b7dc11f5d580642ea21ac36b9618e3f341f1372244",
+          "package": "Bind.Console",
+          "version": "1"
+        },
+        "compiled_evidence": {
+          "entries": 5,
+          "max_region_steps": 1,
+          "ticks": 5
+        },
+        "timing_ns": {
+          "execute": 176755,
+          "load_args": 144753
+        },
+        "code": "E_FFI_CALL"
+      }
+    }
+  ],
+  "graph_png_sha256": "7df914e8c09eb943dd078b3ab9063e4bce4d9ec34561c05401da540d81a8fc0a"
+}

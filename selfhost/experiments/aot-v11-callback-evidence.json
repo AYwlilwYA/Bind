@@ -1,0 +1,1417 @@
+{
+  "same_source_sha256": "5254bea5e4172e07c3b45c1d8a9b9b47b76f247acc0f2d54c93aea64ab39447e",
+  "actual_final_test_elf_sha256": "405b96d53f9e2a6a28fb9fbfdb977e8e8f287a25c2bd50b648b94ceab6892e54",
+  "elf_bytes": 691824,
+  "provider_object_sha256": "f152a442cbec890b5047b26cba03ee4cb88d18a3aec744864ded7e3f62ed4fb4",
+  "callback_provider_object_sha256": "e3ea2cd9bc992262b067792f643109ce7d85125ec9daabc758ac1a060f91d58a",
+  "machine_code_exact_three_inputs": {
+    "publish_work": {
+      "length": 28,
+      "sha256": "955e5ac72fd0da05fb17140e26f12203f7b42e3cb1e616ec5a6efa810cfdcfab"
+    },
+    "add_adapter": {
+      "length": 59,
+      "sha256": "f5e5d1262d591268b1ef00fd029277ce52863790b29cac4d59f6b48ee275d5fb"
+    }
+  },
+  "native_symbols_present": true,
+  "interpreter_dispatch_present": false,
+  "scenarios": [
+    {
+      "scenario": "success",
+      "vm_returncode": 0,
+      "aot_returncode": 0,
+      "vm": {
+        "callback": {
+          "accepted": 1,
+          "delivered": 1,
+          "dropped": 0,
+          "duplicate": 0,
+          "expired": 0,
+          "issued": 1,
+          "live": 0,
+          "pending": 0,
+          "revocations": 0,
+          "revoked": 0,
+          "unknown": 0,
+          "wrong_identity": 0,
+          "wrong_type": 0
+        },
+        "callback_provider": {
+          "abi": "bind-c-v1",
+          "granted": true,
+          "object_sha256": "e3ea2cd9bc992262b067792f643109ce7d85125ec9daabc758ac1a060f91d58a",
+          "package": "BindEvent",
+          "version": "1"
+        },
+        "cells": {},
+        "commits": [],
+        "context": 1,
+        "events": [],
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 0,
+          "native_regions": 0,
+          "peak_contexts": 1,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 7,
+          "time": 8,
+          "turns": 9
+        },
+        "late_events": [],
+        "mode": "native_scheduler",
+        "ok": true,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": null,
+          "exits": [
+            "value"
+          ],
+          "reason": "value",
+          "status": "returned",
+          "time": 4,
+          "value": {
+            "status": "event",
+            "value": 21
+          },
+          "version": 73
+        },
+        "quantum": 1,
+        "timing_ns": {
+          "execute": 249609,
+          "load_args": 11563,
+          "load_source": 136864,
+          "lower": 2318490,
+          "prepare_scheduler": 72908
+        },
+        "value": {
+          "status": "event",
+          "value": 21
+        }
+      },
+      "aot": {
+        "ok": true,
+        "mode": "native_async_aot",
+        "context": 1,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": null,
+          "exits": [
+            "value"
+          ],
+          "reason": "value",
+          "status": "returned",
+          "time": 4,
+          "value": {
+            "status": "event",
+            "value": 21
+          },
+          "version": 73
+        },
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 1,
+          "native_regions": 7,
+          "peak_contexts": 1,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 7,
+          "time": 8,
+          "turns": 9
+        },
+        "events": [],
+        "late_events": [],
+        "commits": [],
+        "cells": {},
+        "quantum": 1,
+        "revision": 73,
+        "provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "f152a442cbec890b5047b26cba03ee4cb88d18a3aec744864ded7e3f62ed4fb4",
+          "package": "BindC",
+          "version": "1"
+        },
+        "callback_provider": {
+          "abi": "bind-c-v1",
+          "granted": true,
+          "object_sha256": "e3ea2cd9bc992262b067792f643109ce7d85125ec9daabc758ac1a060f91d58a",
+          "package": "BindEvent",
+          "version": "1"
+        },
+        "callback": {
+          "accepted": 1,
+          "delivered": 1,
+          "dropped": 0,
+          "duplicate": 0,
+          "expired": 0,
+          "issued": 1,
+          "live": 0,
+          "pending": 0,
+          "revocations": 0,
+          "revoked": 0,
+          "unknown": 0,
+          "wrong_identity": 0,
+          "wrong_type": 0
+        },
+        "compiled_evidence": {
+          "entries": 7,
+          "max_region_steps": 1,
+          "ticks": 7
+        },
+        "timing_ns": {
+          "execute": 1164265,
+          "load_args": 167231
+        },
+        "value": {
+          "status": "event",
+          "value": 21
+        }
+      }
+    },
+    {
+      "scenario": "negative",
+      "vm_returncode": 0,
+      "aot_returncode": 0,
+      "vm": {
+        "callback": {
+          "accepted": 1,
+          "delivered": 1,
+          "dropped": 0,
+          "duplicate": 0,
+          "expired": 0,
+          "issued": 1,
+          "live": 0,
+          "pending": 0,
+          "revocations": 0,
+          "revoked": 0,
+          "unknown": 0,
+          "wrong_identity": 0,
+          "wrong_type": 0
+        },
+        "callback_provider": {
+          "abi": "bind-c-v1",
+          "granted": true,
+          "object_sha256": "e3ea2cd9bc992262b067792f643109ce7d85125ec9daabc758ac1a060f91d58a",
+          "package": "BindEvent",
+          "version": "1"
+        },
+        "cells": {},
+        "commits": [],
+        "context": 1,
+        "events": [],
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 0,
+          "native_regions": 0,
+          "peak_contexts": 1,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 7,
+          "time": 8,
+          "turns": 9
+        },
+        "late_events": [],
+        "mode": "native_scheduler",
+        "ok": true,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": null,
+          "exits": [
+            "value"
+          ],
+          "reason": "value",
+          "status": "returned",
+          "time": 4,
+          "value": {
+            "status": "event",
+            "value": -39
+          },
+          "version": 73
+        },
+        "quantum": 1,
+        "timing_ns": {
+          "execute": 248383,
+          "load_args": 6862,
+          "load_source": 131824,
+          "lower": 86758,
+          "prepare_scheduler": 57583
+        },
+        "value": {
+          "status": "event",
+          "value": -39
+        }
+      },
+      "aot": {
+        "ok": true,
+        "mode": "native_async_aot",
+        "context": 1,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": null,
+          "exits": [
+            "value"
+          ],
+          "reason": "value",
+          "status": "returned",
+          "time": 4,
+          "value": {
+            "status": "event",
+            "value": -39
+          },
+          "version": 73
+        },
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 1,
+          "native_regions": 7,
+          "peak_contexts": 1,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 7,
+          "time": 8,
+          "turns": 9
+        },
+        "events": [],
+        "late_events": [],
+        "commits": [],
+        "cells": {},
+        "quantum": 1,
+        "revision": 73,
+        "provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "f152a442cbec890b5047b26cba03ee4cb88d18a3aec744864ded7e3f62ed4fb4",
+          "package": "BindC",
+          "version": "1"
+        },
+        "callback_provider": {
+          "abi": "bind-c-v1",
+          "granted": true,
+          "object_sha256": "e3ea2cd9bc992262b067792f643109ce7d85125ec9daabc758ac1a060f91d58a",
+          "package": "BindEvent",
+          "version": "1"
+        },
+        "callback": {
+          "accepted": 1,
+          "delivered": 1,
+          "dropped": 0,
+          "duplicate": 0,
+          "expired": 0,
+          "issued": 1,
+          "live": 0,
+          "pending": 0,
+          "revocations": 0,
+          "revoked": 0,
+          "unknown": 0,
+          "wrong_identity": 0,
+          "wrong_type": 0
+        },
+        "compiled_evidence": {
+          "entries": 7,
+          "max_region_steps": 1,
+          "ticks": 7
+        },
+        "timing_ns": {
+          "execute": 382426,
+          "load_args": 1413581
+        },
+        "value": {
+          "status": "event",
+          "value": -39
+        }
+      }
+    },
+    {
+      "scenario": "cross",
+      "vm_returncode": 0,
+      "aot_returncode": 0,
+      "vm": {
+        "callback": {
+          "accepted": 1,
+          "delivered": 1,
+          "dropped": 0,
+          "duplicate": 0,
+          "expired": 0,
+          "issued": 1,
+          "live": 0,
+          "pending": 0,
+          "revocations": 0,
+          "revoked": 0,
+          "unknown": 0,
+          "wrong_identity": 0,
+          "wrong_type": 0
+        },
+        "callback_provider": {
+          "abi": "bind-c-v1",
+          "granted": true,
+          "object_sha256": "e3ea2cd9bc992262b067792f643109ce7d85125ec9daabc758ac1a060f91d58a",
+          "package": "BindEvent",
+          "version": "1"
+        },
+        "cells": {},
+        "commits": [],
+        "context": 1,
+        "events": [],
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 0,
+          "native_regions": 0,
+          "peak_contexts": 2,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 17,
+          "time": 8,
+          "turns": 20
+        },
+        "late_events": [],
+        "mode": "native_scheduler",
+        "ok": true,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": null,
+          "exits": [
+            "value"
+          ],
+          "reason": "value",
+          "status": "returned",
+          "time": 5,
+          "value": {
+            "inner": {
+              "status": "event",
+              "value": 21
+            },
+            "outer": {
+              "status": "timeout",
+              "value": null
+            }
+          },
+          "version": 73
+        },
+        "quantum": 1,
+        "timing_ns": {
+          "execute": 268242,
+          "load_args": 7423,
+          "load_source": 233147,
+          "lower": 93988,
+          "prepare_scheduler": 129792
+        },
+        "value": {
+          "inner": {
+            "status": "event",
+            "value": 21
+          },
+          "outer": {
+            "status": "timeout",
+            "value": null
+          }
+        }
+      },
+      "aot": {
+        "ok": true,
+        "mode": "native_async_aot",
+        "context": 1,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": null,
+          "exits": [
+            "value"
+          ],
+          "reason": "value",
+          "status": "returned",
+          "time": 5,
+          "value": {
+            "inner": {
+              "status": "event",
+              "value": 21
+            },
+            "outer": {
+              "status": "timeout",
+              "value": null
+            }
+          },
+          "version": 73
+        },
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 1,
+          "native_regions": 17,
+          "peak_contexts": 2,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 17,
+          "time": 8,
+          "turns": 20
+        },
+        "events": [],
+        "late_events": [],
+        "commits": [],
+        "cells": {},
+        "quantum": 1,
+        "revision": 73,
+        "provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "f152a442cbec890b5047b26cba03ee4cb88d18a3aec744864ded7e3f62ed4fb4",
+          "package": "BindC",
+          "version": "1"
+        },
+        "callback_provider": {
+          "abi": "bind-c-v1",
+          "granted": true,
+          "object_sha256": "e3ea2cd9bc992262b067792f643109ce7d85125ec9daabc758ac1a060f91d58a",
+          "package": "BindEvent",
+          "version": "1"
+        },
+        "callback": {
+          "accepted": 1,
+          "delivered": 1,
+          "dropped": 0,
+          "duplicate": 0,
+          "expired": 0,
+          "issued": 1,
+          "live": 0,
+          "pending": 0,
+          "revocations": 0,
+          "revoked": 0,
+          "unknown": 0,
+          "wrong_identity": 0,
+          "wrong_type": 0
+        },
+        "compiled_evidence": {
+          "entries": 17,
+          "max_region_steps": 1,
+          "ticks": 17
+        },
+        "timing_ns": {
+          "execute": 359921,
+          "load_args": 140159
+        },
+        "value": {
+          "inner": {
+            "status": "event",
+            "value": 21
+          },
+          "outer": {
+            "status": "timeout",
+            "value": null
+          }
+        }
+      }
+    },
+    {
+      "scenario": "timeout",
+      "vm_returncode": 0,
+      "aot_returncode": 0,
+      "vm": {
+        "callback": {
+          "accepted": 1,
+          "delivered": 0,
+          "dropped": 1,
+          "duplicate": 0,
+          "expired": 0,
+          "issued": 1,
+          "live": 0,
+          "pending": 0,
+          "revocations": 1,
+          "revoked": 0,
+          "unknown": 0,
+          "wrong_identity": 0,
+          "wrong_type": 0
+        },
+        "callback_provider": {
+          "abi": "bind-c-v1",
+          "granted": true,
+          "object_sha256": "e3ea2cd9bc992262b067792f643109ce7d85125ec9daabc758ac1a060f91d58a",
+          "package": "BindEvent",
+          "version": "1"
+        },
+        "cells": {},
+        "commits": [],
+        "context": 1,
+        "events": [],
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 0,
+          "native_regions": 0,
+          "peak_contexts": 1,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 7,
+          "time": 4,
+          "turns": 9
+        },
+        "late_events": [],
+        "mode": "native_scheduler",
+        "ok": true,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": null,
+          "exits": [
+            "value"
+          ],
+          "reason": "value",
+          "status": "returned",
+          "time": 1,
+          "value": {
+            "status": "timeout",
+            "value": null
+          },
+          "version": 73
+        },
+        "quantum": 1,
+        "timing_ns": {
+          "execute": 296249,
+          "load_args": 7321,
+          "load_source": 143056,
+          "lower": 92804,
+          "prepare_scheduler": 56695
+        },
+        "value": {
+          "status": "timeout",
+          "value": null
+        }
+      },
+      "aot": {
+        "ok": true,
+        "mode": "native_async_aot",
+        "context": 1,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": null,
+          "exits": [
+            "value"
+          ],
+          "reason": "value",
+          "status": "returned",
+          "time": 1,
+          "value": {
+            "status": "timeout",
+            "value": null
+          },
+          "version": 73
+        },
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 1,
+          "native_regions": 7,
+          "peak_contexts": 1,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 7,
+          "time": 4,
+          "turns": 9
+        },
+        "events": [],
+        "late_events": [],
+        "commits": [],
+        "cells": {},
+        "quantum": 1,
+        "revision": 73,
+        "provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "f152a442cbec890b5047b26cba03ee4cb88d18a3aec744864ded7e3f62ed4fb4",
+          "package": "BindC",
+          "version": "1"
+        },
+        "callback_provider": {
+          "abi": "bind-c-v1",
+          "granted": true,
+          "object_sha256": "e3ea2cd9bc992262b067792f643109ce7d85125ec9daabc758ac1a060f91d58a",
+          "package": "BindEvent",
+          "version": "1"
+        },
+        "callback": {
+          "accepted": 1,
+          "delivered": 0,
+          "dropped": 1,
+          "duplicate": 0,
+          "expired": 0,
+          "issued": 1,
+          "live": 0,
+          "pending": 0,
+          "revocations": 1,
+          "revoked": 0,
+          "unknown": 0,
+          "wrong_identity": 0,
+          "wrong_type": 0
+        },
+        "compiled_evidence": {
+          "entries": 7,
+          "max_region_steps": 1,
+          "ticks": 7
+        },
+        "timing_ns": {
+          "execute": 4047394,
+          "load_args": 96001
+        },
+        "value": {
+          "status": "timeout",
+          "value": null
+        }
+      }
+    },
+    {
+      "scenario": "cancel",
+      "vm_returncode": 1,
+      "aot_returncode": 1,
+      "vm": {
+        "callback": {
+          "accepted": 1,
+          "delivered": 0,
+          "dropped": 1,
+          "duplicate": 0,
+          "expired": 0,
+          "issued": 1,
+          "live": 0,
+          "pending": 0,
+          "revocations": 1,
+          "revoked": 0,
+          "unknown": 0,
+          "wrong_identity": 0,
+          "wrong_type": 0
+        },
+        "callback_provider": {
+          "abi": "bind-c-v1",
+          "granted": true,
+          "object_sha256": "e3ea2cd9bc992262b067792f643109ce7d85125ec9daabc758ac1a060f91d58a",
+          "package": "BindEvent",
+          "version": "1"
+        },
+        "cells": {},
+        "code": "E_CANCELLED",
+        "commits": [],
+        "context": 1,
+        "events": [],
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 0,
+          "native_regions": 0,
+          "peak_contexts": 1,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 5,
+          "time": 8,
+          "turns": 8
+        },
+        "late_events": [],
+        "mode": "native_scheduler",
+        "ok": false,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": {
+            "code": "E_CANCELLED",
+            "message": "cancelled"
+          },
+          "exits": [
+            "value"
+          ],
+          "reason": null,
+          "status": "cancelled",
+          "time": 2,
+          "value": null,
+          "version": 73
+        },
+        "quantum": 1,
+        "timing_ns": {
+          "execute": 381296,
+          "load_args": 6423,
+          "load_source": 127502,
+          "lower": 87927,
+          "prepare_scheduler": 112554
+        }
+      },
+      "aot": {
+        "ok": false,
+        "mode": "native_async_aot",
+        "context": 1,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": {
+            "code": "E_CANCELLED",
+            "message": "cancelled"
+          },
+          "exits": [
+            "value"
+          ],
+          "reason": null,
+          "status": "cancelled",
+          "time": 2,
+          "value": null,
+          "version": 73
+        },
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 1,
+          "native_regions": 5,
+          "peak_contexts": 1,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 5,
+          "time": 8,
+          "turns": 8
+        },
+        "events": [],
+        "late_events": [],
+        "commits": [],
+        "cells": {},
+        "quantum": 1,
+        "revision": 73,
+        "provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "f152a442cbec890b5047b26cba03ee4cb88d18a3aec744864ded7e3f62ed4fb4",
+          "package": "BindC",
+          "version": "1"
+        },
+        "callback_provider": {
+          "abi": "bind-c-v1",
+          "granted": true,
+          "object_sha256": "e3ea2cd9bc992262b067792f643109ce7d85125ec9daabc758ac1a060f91d58a",
+          "package": "BindEvent",
+          "version": "1"
+        },
+        "callback": {
+          "accepted": 1,
+          "delivered": 0,
+          "dropped": 1,
+          "duplicate": 0,
+          "expired": 0,
+          "issued": 1,
+          "live": 0,
+          "pending": 0,
+          "revocations": 1,
+          "revoked": 0,
+          "unknown": 0,
+          "wrong_identity": 0,
+          "wrong_type": 0
+        },
+        "compiled_evidence": {
+          "entries": 5,
+          "max_region_steps": 1,
+          "ticks": 5
+        },
+        "timing_ns": {
+          "execute": 3916787,
+          "load_args": 401419
+        },
+        "code": "E_CANCELLED"
+      }
+    },
+    {
+      "scenario": "denied",
+      "vm_returncode": 1,
+      "aot_returncode": 1,
+      "vm": {
+        "callback": {
+          "accepted": 0,
+          "delivered": 0,
+          "dropped": 0,
+          "duplicate": 0,
+          "expired": 0,
+          "issued": 0,
+          "last_failure": {
+            "code": "E_FFI_DENIED",
+            "context": 1,
+            "import": "event.request",
+            "path": "$/defs/main/body/0/value",
+            "revision": 73,
+            "steps": 2
+          },
+          "live": 0,
+          "pending": 0,
+          "revocations": 0,
+          "revoked": 0,
+          "unknown": 0,
+          "wrong_identity": 0,
+          "wrong_type": 0
+        },
+        "cells": {},
+        "code": "E_FFI_DENIED",
+        "commits": [],
+        "context": 1,
+        "events": [],
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 0,
+          "native_regions": 0,
+          "peak_contexts": 1,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 2,
+          "time": 0,
+          "turns": 2
+        },
+        "late_events": [],
+        "mode": "native_scheduler",
+        "ok": false,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": {
+            "code": "E_FFI_DENIED",
+            "message": "callback capability not authorized"
+          },
+          "exits": [
+            "value"
+          ],
+          "reason": null,
+          "status": "error",
+          "time": 0,
+          "value": null,
+          "version": 73
+        },
+        "quantum": 1,
+        "timing_ns": {
+          "execute": 122282,
+          "load_args": 9694,
+          "load_source": 230402,
+          "lower": 122632,
+          "prepare_scheduler": 43680
+        }
+      },
+      "aot": {
+        "ok": false,
+        "mode": "native_async_aot",
+        "context": 1,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": {
+            "code": "E_FFI_DENIED",
+            "message": "callback capability not authorized"
+          },
+          "exits": [
+            "value"
+          ],
+          "reason": null,
+          "status": "error",
+          "time": 0,
+          "value": null,
+          "version": 73
+        },
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 1,
+          "native_regions": 2,
+          "peak_contexts": 1,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 2,
+          "time": 0,
+          "turns": 2
+        },
+        "events": [],
+        "late_events": [],
+        "commits": [],
+        "cells": {},
+        "quantum": 1,
+        "revision": 73,
+        "provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "f152a442cbec890b5047b26cba03ee4cb88d18a3aec744864ded7e3f62ed4fb4",
+          "package": "BindC",
+          "version": "1"
+        },
+        "callback_provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "e3ea2cd9bc992262b067792f643109ce7d85125ec9daabc758ac1a060f91d58a",
+          "package": "BindEvent",
+          "version": "1"
+        },
+        "callback": {
+          "accepted": 0,
+          "delivered": 0,
+          "dropped": 0,
+          "duplicate": 0,
+          "expired": 0,
+          "issued": 0,
+          "last_failure": {
+            "code": "E_FFI_DENIED",
+            "context": 1,
+            "import": "event.request",
+            "path": "$/defs/main/body/0/value",
+            "revision": 73,
+            "steps": 2
+          },
+          "live": 0,
+          "pending": 0,
+          "revocations": 0,
+          "revoked": 0,
+          "unknown": 0,
+          "wrong_identity": 0,
+          "wrong_type": 0
+        },
+        "compiled_evidence": {
+          "entries": 2,
+          "max_region_steps": 1,
+          "ticks": 2
+        },
+        "timing_ns": {
+          "execute": 124404,
+          "load_args": 73639
+        },
+        "code": "E_FFI_DENIED"
+      }
+    },
+    {
+      "scenario": "overflow",
+      "vm_returncode": 1,
+      "aot_returncode": 1,
+      "vm": {
+        "callback": {
+          "accepted": 0,
+          "delivered": 0,
+          "dropped": 0,
+          "duplicate": 0,
+          "expired": 0,
+          "issued": 1,
+          "last_failure": {
+            "code": "E_OVERFLOW",
+            "context": 1,
+            "import": "event.request",
+            "path": "$/defs/main/body/0/value",
+            "revision": 73,
+            "steps": 2
+          },
+          "live": 0,
+          "pending": 0,
+          "revocations": 1,
+          "revoked": 0,
+          "unknown": 0,
+          "wrong_identity": 0,
+          "wrong_type": 0
+        },
+        "callback_provider": {
+          "abi": "bind-c-v1",
+          "granted": true,
+          "object_sha256": "e3ea2cd9bc992262b067792f643109ce7d85125ec9daabc758ac1a060f91d58a",
+          "package": "BindEvent",
+          "version": "1"
+        },
+        "cells": {},
+        "code": "E_OVERFLOW",
+        "commits": [],
+        "context": 1,
+        "events": [],
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 0,
+          "native_regions": 0,
+          "peak_contexts": 1,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 2,
+          "time": 0,
+          "turns": 2
+        },
+        "late_events": [],
+        "mode": "native_scheduler",
+        "ok": false,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": {
+            "code": "E_OVERFLOW",
+            "message": "C callback arithmetic overflow"
+          },
+          "exits": [
+            "value"
+          ],
+          "reason": null,
+          "status": "error",
+          "time": 0,
+          "value": null,
+          "version": 73
+        },
+        "quantum": 1,
+        "timing_ns": {
+          "execute": 86895,
+          "load_args": 7896,
+          "load_source": 126456,
+          "lower": 304243,
+          "prepare_scheduler": 60272
+        }
+      },
+      "aot": {
+        "ok": false,
+        "mode": "native_async_aot",
+        "context": 1,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": {
+            "code": "E_OVERFLOW",
+            "message": "C callback arithmetic overflow"
+          },
+          "exits": [
+            "value"
+          ],
+          "reason": null,
+          "status": "error",
+          "time": 0,
+          "value": null,
+          "version": 73
+        },
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 1,
+          "native_regions": 2,
+          "peak_contexts": 1,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 1,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 2,
+          "time": 0,
+          "turns": 2
+        },
+        "events": [],
+        "late_events": [],
+        "commits": [],
+        "cells": {},
+        "quantum": 1,
+        "revision": 73,
+        "provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "f152a442cbec890b5047b26cba03ee4cb88d18a3aec744864ded7e3f62ed4fb4",
+          "package": "BindC",
+          "version": "1"
+        },
+        "callback_provider": {
+          "abi": "bind-c-v1",
+          "granted": true,
+          "object_sha256": "e3ea2cd9bc992262b067792f643109ce7d85125ec9daabc758ac1a060f91d58a",
+          "package": "BindEvent",
+          "version": "1"
+        },
+        "callback": {
+          "accepted": 0,
+          "delivered": 0,
+          "dropped": 0,
+          "duplicate": 0,
+          "expired": 0,
+          "issued": 1,
+          "last_failure": {
+            "code": "E_OVERFLOW",
+            "context": 1,
+            "import": "event.request",
+            "path": "$/defs/main/body/0/value",
+            "revision": 73,
+            "steps": 2
+          },
+          "live": 0,
+          "pending": 0,
+          "revocations": 1,
+          "revoked": 0,
+          "unknown": 0,
+          "wrong_identity": 0,
+          "wrong_type": 0
+        },
+        "compiled_evidence": {
+          "entries": 2,
+          "max_region_steps": 1,
+          "ticks": 2
+        },
+        "timing_ns": {
+          "execute": 89185,
+          "load_args": 102155
+        },
+        "code": "E_OVERFLOW"
+      }
+    },
+    {
+      "scenario": "forged-post",
+      "vm_returncode": 1,
+      "aot_returncode": 1,
+      "vm": {
+        "code": "E_CAPABILITY",
+        "message": "reserved callback event requires host authority",
+        "ok": false,
+        "path": "$",
+        "steps": 0
+      },
+      "aot": {
+        "code": "E_CAPABILITY",
+        "message": "reserved callback event requires host authority",
+        "mode": "native_async_aot",
+        "ok": false,
+        "path": "$",
+        "steps": 0
+      }
+    },
+    {
+      "scenario": "wide-cross",
+      "vm_returncode": 0,
+      "aot_returncode": 0,
+      "vm": {
+        "callback": {
+          "accepted": 1,
+          "delivered": 1,
+          "dropped": 0,
+          "duplicate": 0,
+          "expired": 0,
+          "issued": 1,
+          "live": 0,
+          "pending": 0,
+          "revocations": 0,
+          "revoked": 0,
+          "unknown": 0,
+          "wrong_identity": 0,
+          "wrong_type": 0
+        },
+        "callback_provider": {
+          "abi": "bind-c-v1",
+          "granted": true,
+          "object_sha256": "e3ea2cd9bc992262b067792f643109ce7d85125ec9daabc758ac1a060f91d58a",
+          "package": "BindEvent",
+          "version": "1"
+        },
+        "cells": {},
+        "commits": [],
+        "context": 1,
+        "events": [],
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 0,
+          "native_regions": 0,
+          "peak_contexts": 2,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 128,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 17,
+          "time": 8,
+          "turns": 7
+        },
+        "late_events": [],
+        "mode": "native_scheduler",
+        "ok": true,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": null,
+          "exits": [
+            "value"
+          ],
+          "reason": "value",
+          "status": "returned",
+          "time": 5,
+          "value": {
+            "inner": {
+              "status": "event",
+              "value": 21
+            },
+            "outer": {
+              "status": "timeout",
+              "value": null
+            }
+          },
+          "version": 73
+        },
+        "quantum": 128,
+        "timing_ns": {
+          "execute": 511430,
+          "load_args": 6426,
+          "load_source": 133120,
+          "lower": 89940,
+          "prepare_scheduler": 58763
+        },
+        "value": {
+          "inner": {
+            "status": "event",
+            "value": 21
+          },
+          "outer": {
+            "status": "timeout",
+            "value": null
+          }
+        }
+      },
+      "aot": {
+        "ok": true,
+        "mode": "native_async_aot",
+        "context": 1,
+        "outcome": {
+          "commits": [],
+          "context": 1,
+          "error": null,
+          "exits": [
+            "value"
+          ],
+          "reason": "value",
+          "status": "returned",
+          "time": 5,
+          "value": {
+            "inner": {
+              "status": "event",
+              "value": 21
+            },
+            "outer": {
+              "status": "timeout",
+              "value": null
+            }
+          },
+          "version": 73
+        },
+        "execution": {
+          "active": 0,
+          "max_native_region_ticks": 4,
+          "native_regions": 6,
+          "peak_contexts": 2,
+          "peak_group_active": 0,
+          "peak_group_pending": 0,
+          "quantum": 128,
+          "quiescent": true,
+          "ready": 0,
+          "scheduled": 0,
+          "spawns": 0,
+          "steps": 17,
+          "time": 8,
+          "turns": 7
+        },
+        "events": [],
+        "late_events": [],
+        "commits": [],
+        "cells": {},
+        "quantum": 128,
+        "revision": 73,
+        "provider": {
+          "abi": "bind-c-v1",
+          "granted": false,
+          "object_sha256": "f152a442cbec890b5047b26cba03ee4cb88d18a3aec744864ded7e3f62ed4fb4",
+          "package": "BindC",
+          "version": "1"
+        },
+        "callback_provider": {
+          "abi": "bind-c-v1",
+          "granted": true,
+          "object_sha256": "e3ea2cd9bc992262b067792f643109ce7d85125ec9daabc758ac1a060f91d58a",
+          "package": "BindEvent",
+          "version": "1"
+        },
+        "callback": {
+          "accepted": 1,
+          "delivered": 1,
+          "dropped": 0,
+          "duplicate": 0,
+          "expired": 0,
+          "issued": 1,
+          "live": 0,
+          "pending": 0,
+          "revocations": 0,
+          "revoked": 0,
+          "unknown": 0,
+          "wrong_identity": 0,
+          "wrong_type": 0
+        },
+        "compiled_evidence": {
+          "entries": 6,
+          "max_region_steps": 4,
+          "ticks": 17
+        },
+        "timing_ns": {
+          "execute": 219241,
+          "load_args": 102114
+        },
+        "value": {
+          "inner": {
+            "status": "event",
+            "value": 21
+          },
+          "outer": {
+            "status": "timeout",
+            "value": null
+          }
+        }
+      }
+    }
+  ],
+  "elf_header": "ELF Header:\n  Magic:   7f 45 4c 46 02 01 01 03 00 00 00 00 00 00 00 00 \n  Class:                             ELF64\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - GNU\n  ABI Version:                       0\n  Type:                              DYN (Position-Independent Executable file)\n  Machine:                           Advanced Micro Devices X86-64\n  Version:                           0x1\n  Entry point address:               0xd520\n  Start of program headers:          64 (bytes into file)\n  Start of section headers:          689648 (bytes into file)\n  Flags:                             0x0\n  Size of this header:               64 (bytes)\n  Size of program headers:           56 (bytes)\n  Number of program headers:         15\n  Size of section headers:           64 (bytes)\n  Number of section headers:         34\n  Section header string table index: 33\n"
+}

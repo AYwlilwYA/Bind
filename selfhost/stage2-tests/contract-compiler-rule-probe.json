@@ -1,0 +1,1 @@
+{"defs":{"probe":{"body":[{"op":"end","value":{"args":[],"name":"unknown_contract_probe","op":"prim"}}],"params":{},"returns":"i64"}},"entry":"probe","schema":1}

@@ -1,0 +1,220 @@
+{
+  "complete": true,
+  "master_source_sha256": "fdcab78eac2bc1ef257b2d2923d2ede83e357df7747ad2190e0ae5d73423255d",
+  "definition_count": 49,
+  "stage0_seed_sha256": "dddd87c38f3f383f637800794562436ad923ec74a0a9b17c1f1121352693816a",
+  "stage1_build": {
+    "receipt": {
+      "artifact_bytes": 8854712,
+      "artifact_sha256": "fde52d7aa6d26fa3b68dd905d0301dddd2a2a11793eecb84ad5060d8f3dc387b",
+      "generated_compile_seconds": 37.724008432007395,
+      "generated_source_sha256": "9fe24bcfe71b94decb2a9a5b109aae1a14b8d082e1ad57fe2075920b1805b2fc",
+      "kind": "ELF",
+      "linked_stage0_lower": false,
+      "linked_vm_dispatch": false,
+      "ok": true,
+      "runtime_link_seconds": 10.406292656000005,
+      "runtime_sha256": {
+        "heap.cpp": "c0d4cc818446eda05521fdb38d56267c15f31d5a5730f72509a0bebaea6c453b",
+        "json.cpp": "d1a533a8711245a3c0ca613c0cbe92748cb9de511e62076e49541ddf358ba4c0",
+        "selfhost_codegen_support.hpp": "cb7ade6188ca2267e2ddde1b5737028ff2b9925a3aa3497305f01939bab2dcb6",
+        "value_ops.cpp": "63229f95818e641712256c871c88cf5051870d2a3f8a6fc51560f725118e99a8"
+      }
+    },
+    "resume": true
+  },
+  "seed_product_source_sha256": "9fe24bcfe71b94decb2a9a5b109aae1a14b8d082e1ad57fe2075920b1805b2fc",
+  "stage1_execution": {
+    "source_sha256": "9fe24bcfe71b94decb2a9a5b109aae1a14b8d082e1ad57fe2075920b1805b2fc",
+    "artifact_bytes": 1684462,
+    "returncode": 0,
+    "wall_seconds": 46.53237762801291
+  },
+  "stage2_build": {
+    "receipt": {
+      "artifact_bytes": 8854712,
+      "artifact_sha256": "fde52d7aa6d26fa3b68dd905d0301dddd2a2a11793eecb84ad5060d8f3dc387b",
+      "generated_compile_seconds": 31.2566000049992,
+      "generated_source_sha256": "9fe24bcfe71b94decb2a9a5b109aae1a14b8d082e1ad57fe2075920b1805b2fc",
+      "kind": "ELF",
+      "linked_stage0_lower": false,
+      "linked_vm_dispatch": false,
+      "ok": true,
+      "runtime_link_seconds": 8.31604789099947,
+      "runtime_sha256": {
+        "heap.cpp": "c0d4cc818446eda05521fdb38d56267c15f31d5a5730f72509a0bebaea6c453b",
+        "json.cpp": "d1a533a8711245a3c0ca613c0cbe92748cb9de511e62076e49541ddf358ba4c0",
+        "selfhost_codegen_support.hpp": "cb7ade6188ca2267e2ddde1b5737028ff2b9925a3aa3497305f01939bab2dcb6",
+        "value_ops.cpp": "63229f95818e641712256c871c88cf5051870d2a3f8a6fc51560f725118e99a8"
+      }
+    },
+    "timing": {
+      "returncode": 0,
+      "wall_seconds": 39.68927120699664
+    }
+  },
+  "stage2_execution": {
+    "source_sha256": "9fe24bcfe71b94decb2a9a5b109aae1a14b8d082e1ad57fe2075920b1805b2fc",
+    "artifact_bytes": 1684462,
+    "returncode": 0,
+    "wall_seconds": 47.806996483006515
+  },
+  "fixedpoint": {
+    "descriptors_identical": true,
+    "generated_cpp_sha256": "9fe24bcfe71b94decb2a9a5b109aae1a14b8d082e1ad57fe2075920b1805b2fc",
+    "elf_bytes_identical": true,
+    "stage1_elf_sha256": "fde52d7aa6d26fa3b68dd905d0301dddd2a2a11793eecb84ad5060d8f3dc387b",
+    "stage2_elf_sha256": "fde52d7aa6d26fa3b68dd905d0301dddd2a2a11793eecb84ad5060d8f3dc387b",
+    "source_graph_sha256": "fdcab78eac2bc1ef257b2d2923d2ede83e357df7747ad2190e0ae5d73423255d",
+    "new_directories": true
+  },
+  "heldout_base_compile": {
+    "source_sha256": "6d205c50a657628e5b45802f5af364fe0cd2ada14355fd4996edf2e76a49896e",
+    "artifact_bytes": 1922,
+    "returncode": 0,
+    "wall_seconds": 0.06729192100465298
+  },
+  "heldout_base_build": {
+    "receipt": {
+      "artifact_bytes": 1045368,
+      "artifact_sha256": "982599132502235a4ff9d6495dc8b517bcad63914c135198d7d6f2f1892b1844",
+      "generated_compile_seconds": 8.478340146000846,
+      "generated_source_sha256": "6d205c50a657628e5b45802f5af364fe0cd2ada14355fd4996edf2e76a49896e",
+      "kind": "ELF",
+      "linked_stage0_lower": false,
+      "linked_vm_dispatch": false,
+      "ok": true,
+      "runtime_link_seconds": 13.510971002993756,
+      "runtime_sha256": {
+        "heap.cpp": "c0d4cc818446eda05521fdb38d56267c15f31d5a5730f72509a0bebaea6c453b",
+        "json.cpp": "d1a533a8711245a3c0ca613c0cbe92748cb9de511e62076e49541ddf358ba4c0",
+        "selfhost_codegen_support.hpp": "cb7ade6188ca2267e2ddde1b5737028ff2b9925a3aa3497305f01939bab2dcb6",
+        "value_ops.cpp": "63229f95818e641712256c871c88cf5051870d2a3f8a6fc51560f725118e99a8"
+      }
+    },
+    "timing": {
+      "returncode": 0,
+      "wall_seconds": 22.169786073995056
+    }
+  },
+  "mutant_stage1_execution": {
+    "source_sha256": "1a265c95dd5820a898556e74b6917c7588ebd8ce6cbe51260b3359b0e32ec069",
+    "artifact_bytes": 1684462,
+    "returncode": 0,
+    "wall_seconds": 67.3005555790005
+  },
+  "mutant_stage1_build": {
+    "receipt": {
+      "artifact_bytes": 8854712,
+      "artifact_sha256": "a2b6895b2deb61866a70271dd071395b5f154465c0a0c432f91f1ab276d77914",
+      "generated_compile_seconds": 36.34830511499604,
+      "generated_source_sha256": "1a265c95dd5820a898556e74b6917c7588ebd8ce6cbe51260b3359b0e32ec069",
+      "kind": "ELF",
+      "linked_stage0_lower": false,
+      "linked_vm_dispatch": false,
+      "ok": true,
+      "runtime_link_seconds": 9.586638221007888,
+      "runtime_sha256": {
+        "heap.cpp": "c0d4cc818446eda05521fdb38d56267c15f31d5a5730f72509a0bebaea6c453b",
+        "json.cpp": "d1a533a8711245a3c0ca613c0cbe92748cb9de511e62076e49541ddf358ba4c0",
+        "selfhost_codegen_support.hpp": "cb7ade6188ca2267e2ddde1b5737028ff2b9925a3aa3497305f01939bab2dcb6",
+        "value_ops.cpp": "63229f95818e641712256c871c88cf5051870d2a3f8a6fc51560f725118e99a8"
+      }
+    },
+    "timing": {
+      "returncode": 0,
+      "wall_seconds": 46.15249550600129
+    }
+  },
+  "mutant_self_execution": {
+    "source_sha256": "1a265c95dd5820a898556e74b6917c7588ebd8ce6cbe51260b3359b0e32ec069",
+    "artifact_bytes": 1684462,
+    "returncode": 0,
+    "wall_seconds": 35.95507459099463
+  },
+  "mutant_stage2_build": {
+    "receipt": {
+      "artifact_bytes": 8854712,
+      "artifact_sha256": "a2b6895b2deb61866a70271dd071395b5f154465c0a0c432f91f1ab276d77914",
+      "generated_compile_seconds": 49.90097756800242,
+      "generated_source_sha256": "1a265c95dd5820a898556e74b6917c7588ebd8ce6cbe51260b3359b0e32ec069",
+      "kind": "ELF",
+      "linked_stage0_lower": false,
+      "linked_vm_dispatch": false,
+      "ok": true,
+      "runtime_link_seconds": 20.39582311399863,
+      "runtime_sha256": {
+        "heap.cpp": "c0d4cc818446eda05521fdb38d56267c15f31d5a5730f72509a0bebaea6c453b",
+        "json.cpp": "d1a533a8711245a3c0ca613c0cbe92748cb9de511e62076e49541ddf358ba4c0",
+        "selfhost_codegen_support.hpp": "cb7ade6188ca2267e2ddde1b5737028ff2b9925a3aa3497305f01939bab2dcb6",
+        "value_ops.cpp": "63229f95818e641712256c871c88cf5051870d2a3f8a6fc51560f725118e99a8"
+      }
+    },
+    "timing": {
+      "returncode": 0,
+      "wall_seconds": 70.42969657400681
+    }
+  },
+  "mutant_stage2_execution": {
+    "source_sha256": "1a265c95dd5820a898556e74b6917c7588ebd8ce6cbe51260b3359b0e32ec069",
+    "artifact_bytes": 1684462,
+    "returncode": 0,
+    "wall_seconds": 37.54990234300203
+  },
+  "mutant_heldout_compile": {
+    "source_sha256": "45c26167d3aa017baac5056b77087bc6b6671a47c6e1eddae236261da34689e7",
+    "artifact_bytes": 1922,
+    "returncode": 0,
+    "wall_seconds": 0.06551771800150163
+  },
+  "mutant_heldout_build": {
+    "receipt": {
+      "artifact_bytes": 1045368,
+      "artifact_sha256": "c38521d1bb2ceebc108d9ce1a9312866faae11ab8d1dcfc7b55cd37455371fb9",
+      "generated_compile_seconds": 7.41813829500461,
+      "generated_source_sha256": "45c26167d3aa017baac5056b77087bc6b6671a47c6e1eddae236261da34689e7",
+      "kind": "ELF",
+      "linked_stage0_lower": false,
+      "linked_vm_dispatch": false,
+      "ok": true,
+      "runtime_link_seconds": 16.23484569900029,
+      "runtime_sha256": {
+        "heap.cpp": "c0d4cc818446eda05521fdb38d56267c15f31d5a5730f72509a0bebaea6c453b",
+        "json.cpp": "d1a533a8711245a3c0ca613c0cbe92748cb9de511e62076e49541ddf358ba4c0",
+        "selfhost_codegen_support.hpp": "cb7ade6188ca2267e2ddde1b5737028ff2b9925a3aa3497305f01939bab2dcb6",
+        "value_ops.cpp": "63229f95818e641712256c871c88cf5051870d2a3f8a6fc51560f725118e99a8"
+      }
+    },
+    "timing": {
+      "returncode": 0,
+      "wall_seconds": 23.766918056004215
+    }
+  },
+  "rule_mutation": {
+    "old_mapping": {
+      "arity": 2,
+      "index": 0,
+      "name": "add"
+    },
+    "new_mapping": {
+      "arity": 2,
+      "index": 1,
+      "name": "sub"
+    },
+    "actual_alias_uses_in_compiler_source": 0,
+    "mutated_master_sha256": "34e82ec92cde4e2c87b0b233d058c8b0b829166e62b70e36b98eed30e970b2ba",
+    "new_fixedpoint_cpp_sha256": "1a265c95dd5820a898556e74b6917c7588ebd8ce6cbe51260b3359b0e32ec069",
+    "old_fixedpoint_cpp_sha256": "9fe24bcfe71b94decb2a9a5b109aae1a14b8d082e1ad57fe2075920b1805b2fc",
+    "mutant_stages_equal": true,
+    "heldout_same_input": {
+      "a": 19,
+      "b": 7
+    },
+    "heldout_outputs": [
+      26,
+      12
+    ],
+    "heldout_old_cpp_sha256": "6d205c50a657628e5b45802f5af364fe0cd2ada14355fd4996edf2e76a49896e",
+    "heldout_mutant_cpp_sha256": "45c26167d3aa017baac5056b77087bc6b6671a47c6e1eddae236261da34689e7"
+  }
+}

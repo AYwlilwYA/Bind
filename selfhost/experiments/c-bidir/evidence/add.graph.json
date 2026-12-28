@@ -1,0 +1,1 @@
+{"defs":{"add":{"body":[{"op":"end","value":{"args":[{"id":"left","op":"ref"},{"id":"right","op":"ref"}],"name":"add","op":"prim"}}],"params":{"left":"i64","right":"i64"},"returns":"i64"}},"entry":"add","schema":1}

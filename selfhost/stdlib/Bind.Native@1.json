@@ -1,0 +1,286 @@
+{
+  "defs": {
+    "c.add": {
+      "body": [
+        {
+          "op": "end",
+          "value": {
+            "args": [
+              {
+                "port": "a",
+                "value": {
+                  "id": "a",
+                  "op": "ref"
+                }
+              },
+              {
+                "port": "b",
+                "value": {
+                  "id": "b",
+                  "op": "ref"
+                }
+              }
+            ],
+            "op": "call",
+            "target": "native.i64_add"
+          }
+        }
+      ],
+      "params": {
+        "a": "i64",
+        "b": "i64"
+      },
+      "returns": "i64"
+    },
+    "c.counter_add": {
+      "body": [
+        {
+          "op": "end",
+          "value": {
+            "args": [
+              {
+                "port": "handle",
+                "value": {
+                  "id": "handle",
+                  "op": "ref"
+                }
+              },
+              {
+                "port": "delta",
+                "value": {
+                  "id": "delta",
+                  "op": "ref"
+                }
+              }
+            ],
+            "op": "call",
+            "target": "native.counter_add"
+          }
+        }
+      ],
+      "params": {
+        "delta": "i64",
+        "handle": {
+          "resource": "BindC.Counter"
+        }
+      },
+      "returns": "i64"
+    },
+    "c.counter_close": {
+      "body": [
+        {
+          "op": "end",
+          "value": {
+            "args": [
+              {
+                "port": "handle",
+                "value": {
+                  "id": "handle",
+                  "op": "ref"
+                }
+              }
+            ],
+            "op": "call",
+            "target": "native.counter_close"
+          }
+        }
+      ],
+      "params": {
+        "handle": {
+          "resource": "BindC.Counter"
+        }
+      },
+      "returns": "unit"
+    },
+    "c.counter_new": {
+      "body": [
+        {
+          "op": "end",
+          "value": {
+            "args": [
+              {
+                "port": "initial",
+                "value": {
+                  "id": "initial",
+                  "op": "ref"
+                }
+              }
+            ],
+            "op": "call",
+            "target": "native.counter_new"
+          }
+        }
+      ],
+      "params": {
+        "initial": "i64"
+      },
+      "returns": {
+        "resource": "BindC.Counter"
+      }
+    },
+    "c.pair_adjust": {
+      "body": [
+        {
+          "op": "end",
+          "value": {
+            "args": [
+              {
+                "port": "value",
+                "value": {
+                  "id": "value",
+                  "op": "ref"
+                }
+              }
+            ],
+            "op": "call",
+            "target": "native.pair_adjust"
+          }
+        }
+      ],
+      "params": {
+        "value": {
+          "record": {
+            "enabled": "bool",
+            "x": "i64",
+            "y": "i64"
+          }
+        }
+      },
+      "returns": {
+        "record": {
+          "enabled": "bool",
+          "x": "i64",
+          "y": "i64"
+        }
+      }
+    },
+    "c.reverse": {
+      "body": [
+        {
+          "op": "end",
+          "value": {
+            "args": [
+              {
+                "port": "bytes",
+                "value": {
+                  "id": "bytes",
+                  "op": "ref"
+                }
+              }
+            ],
+            "op": "call",
+            "target": "native.bytes_reverse"
+          }
+        }
+      ],
+      "params": {
+        "bytes": {
+          "list": "i64"
+        }
+      },
+      "returns": {
+        "list": "i64"
+      }
+    }
+  },
+  "exports": [
+    "c.add",
+    "c.counter_add",
+    "c.counter_close",
+    "c.counter_new",
+    "c.pair_adjust",
+    "c.reverse"
+  ],
+  "id": "Bind.Native",
+  "modules": {
+    "capability_imports": {
+      "imports": {
+        "native.bytes_reverse": {
+          "abi": "bind-c-v1",
+          "operation": "bytes_reverse",
+          "package": "BindC",
+          "params": {
+            "bytes": {
+              "list": "i64"
+            }
+          },
+          "returns": {
+            "list": "i64"
+          },
+          "version": "1"
+        },
+        "native.counter_add": {
+          "abi": "bind-c-v1",
+          "operation": "counter_add",
+          "package": "BindC",
+          "params": {
+            "delta": "i64",
+            "handle": {
+              "resource": "BindC.Counter"
+            }
+          },
+          "returns": "i64",
+          "version": "1"
+        },
+        "native.counter_close": {
+          "abi": "bind-c-v1",
+          "operation": "counter_close",
+          "package": "BindC",
+          "params": {
+            "handle": {
+              "resource": "BindC.Counter"
+            }
+          },
+          "returns": "unit",
+          "version": "1"
+        },
+        "native.counter_new": {
+          "abi": "bind-c-v1",
+          "operation": "counter_new",
+          "package": "BindC",
+          "params": {
+            "initial": "i64"
+          },
+          "returns": {
+            "resource": "BindC.Counter"
+          },
+          "version": "1"
+        },
+        "native.i64_add": {
+          "abi": "bind-c-v1",
+          "operation": "i64_add",
+          "package": "BindC",
+          "params": {
+            "a": "i64",
+            "b": "i64"
+          },
+          "returns": "i64",
+          "version": "1"
+        },
+        "native.pair_adjust": {
+          "abi": "bind-c-v1",
+          "operation": "pair_adjust",
+          "package": "BindC",
+          "params": {
+            "value": {
+              "record": {
+                "enabled": "bool",
+                "x": "i64",
+                "y": "i64"
+              }
+            }
+          },
+          "returns": {
+            "record": {
+              "enabled": "bool",
+              "x": "i64",
+              "y": "i64"
+            }
+          },
+          "version": "1"
+        }
+      }
+    }
+  },
+  "version": "1"
+}

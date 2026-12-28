@@ -1,0 +1,82 @@
+[
+  {
+    "source": "../bind-vr-frozen-1241/examples/legacy_closures.json",
+    "input_sha256": "8c5bdc90906ffc574603ef762358826fec495de299fc914b80aaa49cedd5312d",
+    "seed_sha256": "5201472e5e8c73ac094a9b100808aad2c9a1b9bc23bf51758db18d65789d3f09",
+    "defs": 12,
+    "passes": true,
+    "steps": 193453
+  },
+  {
+    "source": "../bind-vr-frozen-1241/examples/legacy_combined.json",
+    "input_sha256": "69b440474fd490693139b414f96bbe6d703b366e47d115a09087f71c7fc8ec94",
+    "seed_sha256": "5201472e5e8c73ac094a9b100808aad2c9a1b9bc23bf51758db18d65789d3f09",
+    "defs": 13,
+    "passes": true,
+    "steps": 354599
+  },
+  {
+    "source": "../bind-vr-frozen-1241/examples/legacy_scan.json",
+    "input_sha256": "fbb3779d756bc497d95ab82fcd118d18b83200a4acf7a69cc306ec4a76278063",
+    "seed_sha256": "5201472e5e8c73ac094a9b100808aad2c9a1b9bc23bf51758db18d65789d3f09",
+    "defs": 1,
+    "passes": true,
+    "steps": 161641
+  },
+  {
+    "source": "../bind-vr-frozen-1241/examples/composite_tasks.json",
+    "input_sha256": "723d11f0c50c51774afab4d7d8f7fc3845195788a2f3e9da11d3050794b57891",
+    "seed_sha256": "5201472e5e8c73ac094a9b100808aad2c9a1b9bc23bf51758db18d65789d3f09",
+    "defs": 18,
+    "passes": true,
+    "steps": 634739
+  },
+  {
+    "source": "../bind-vr-frozen-1241/examples/integrated_vr.json",
+    "input_sha256": "1e63e3b9285d506f5cad785dc94eed8846313f3e0f8d8d168a6cabdde64ce613",
+    "seed_sha256": "5201472e5e8c73ac094a9b100808aad2c9a1b9bc23bf51758db18d65789d3f09",
+    "defs": 27,
+    "passes": true,
+    "steps": 1191625
+  },
+  {
+    "source": "../bind-vr-frozen-1241/examples/payment_vr.json",
+    "input_sha256": "57692f0801b243739e30d1e0aa974ad63517b4f0082acc34df5a6da67351ec88",
+    "seed_sha256": "5201472e5e8c73ac094a9b100808aad2c9a1b9bc23bf51758db18d65789d3f09",
+    "defs": 8,
+    "passes": true,
+    "steps": 527918
+  },
+  {
+    "source": "examples/native_integrated.json",
+    "input_sha256": "ab3b5cdabcbf920d6a5b62bf067b1df2305bf166ab5f246cb97c2c16c065b815",
+    "seed_sha256": "5201472e5e8c73ac094a9b100808aad2c9a1b9bc23bf51758db18d65789d3f09",
+    "defs": 30,
+    "passes": true,
+    "steps": 1213177
+  },
+  {
+    "source": "examples/bindc_demo.json",
+    "input_sha256": "23c1447631fb877fd8bf0cde3f3543d027876a02d2bd6bb4e186951f7d89e33e",
+    "seed_sha256": "5201472e5e8c73ac094a9b100808aad2c9a1b9bc23bf51758db18d65789d3f09",
+    "defs": 1,
+    "passes": true,
+    "steps": 96435
+  },
+  {
+    "source": "examples/native_callback.json",
+    "input_sha256": "5254bea5e4172e07c3b45c1d8a9b9b47b76f247acc0f2d54c93aea64ab39447e",
+    "seed_sha256": "5201472e5e8c73ac094a9b100808aad2c9a1b9bc23bf51758db18d65789d3f09",
+    "defs": 2,
+    "passes": true,
+    "steps": 41121
+  },
+  {
+    "source": "compiler/wave2-drafts/checker_async.json",
+    "input_sha256": "5201472e5e8c73ac094a9b100808aad2c9a1b9bc23bf51758db18d65789d3f09",
+    "seed_sha256": "5201472e5e8c73ac094a9b100808aad2c9a1b9bc23bf51758db18d65789d3f09",
+    "defs": 49,
+    "passes": true,
+    "steps": 11371649
+  }
+]

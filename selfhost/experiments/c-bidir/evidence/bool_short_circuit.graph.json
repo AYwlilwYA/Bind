@@ -1,0 +1,1 @@
+{"defs":{"f":{"body":[{"op":"end","value":{"args":[{"args":[{"id":"n","op":"ref"},{"op":"const","value":0}],"name":"lt","op":"prim"},{"args":[{"args":[{"op":"const","value":1},{"id":"n","op":"ref"}],"name":"div","op":"prim"},{"op":"const","value":0}],"name":"gt","op":"prim"}],"name":"and","op":"prim"}}],"params":{"n":"i64"},"returns":"bool"}},"entry":"f","schema":1}

@@ -43,3 +43,7 @@ See [native result report](native/RESULT.md), [native tools](native/docs/TOOLS-V
 ## License
 
 Bind is distributed under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE). This is a source-available license with MIT-style permissions for non-excluded parties and explicit exclusions for parties defined in the license. It is not OSI-approved open source. See the [original frozen license text](https://github.com/the-shop/mitnc/blob/v1.1/versions/MITNC-1.0/LICENSE).
+
+## Self-hosting preview branch
+
+This branch additionally contains the verified second-stage compiler checkpoints in [selfhost/](selfhost/README.md), a separate [local graph editor prototype](tools/editor-preview/README.md), and the [C11 bidirectional bridge](selfhost/experiments/c-bidir/README.md). The original Native V1.1 source remains intact. These are explicitly scoped development previews, not a claim that every planned language/platform library is complete.

@@ -1,0 +1,22 @@
+{
+  "calls": {
+    "cpp_format_i64": {
+      "languages": [
+        "cpp"
+      ],
+      "ports": [
+        "value"
+      ],
+      "source_parameters": [
+        "n"
+      ],
+      "target": {
+        "def": "cpp.format_i64",
+        "package": "Bind.Cpp",
+        "version": "1"
+      }
+    }
+  },
+  "schema": "bind-foreign-call-v1",
+  "streams": {}
+}

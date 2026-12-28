@@ -1,0 +1,19 @@
+digraph G {
+ graph [bgcolor="#f7fafc", pad=.30, rankdir=TB, nodesep=.45, ranksep=.42, fontname="Noto Sans CJK SC", fontsize=17, label="Hello Bind · 真实程序对象图", labelloc=t];
+ node [fontname="Noto Sans CJK SC", fontsize=15, shape=box, style="rounded,filled", color="#95adc0", penwidth=1.2, fillcolor="#ffffff", margin=".18,.11"];
+ edge [fontname="Noto Sans CJK SC", fontsize=11, color="#496b87", arrowsize=.7];
+ subgraph cluster_main {
+ label="用户程序：main（279 字节）"; color="#70a9d4"; style="rounded,filled"; fillcolor="#eaf3ff";
+ constant [label="字符串常量\nhello bind"];
+ print [label="打印一行\nBind.Console@1 · println", fillcolor="#d5e8ff"];
+ end [label="结束（无返回值）"];
+ constant -> print [label="文本输入"]; print -> end [label="打印完成"];
+ }
+ subgraph cluster_lib {
+ label="展开打印积木：可复用标准库"; color="#6fbda5"; style="rounded,filled"; fillcolor="#e7f7f1";
+ input [label="读取文本端口"]; utf [label="转换为 UTF-8 字节"]; host [label="受控 C 原生输出", fillcolor="#cdf0df"]; stdout [label="终端实际输出\nhello bind", fillcolor="#b4e7ce", color="#2a9a65"];
+ input -> utf -> host -> stdout;
+ }
+ print -> input [style=dashed,label="展开定义"];
+ grant [label="宿主允许终端打印", shape=box, fillcolor="#fff2d4", color="#d5a23b"]; grant -> host [style=dotted,color="#bf891d", label="授权"];
+ }

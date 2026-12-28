@@ -1,0 +1,298 @@
+{
+  "exports": [
+    "file.close",
+    "file.input",
+    "file.output",
+    "file.read",
+    "file.write",
+    "random.os_bytes",
+    "time.monotonic_ms",
+    "time.wall_ms"
+  ],
+  "id": "Bind.IO",
+  "modules": {
+    "capability_imports": {
+      "imports": {
+        "native.close": {
+          "abi": "bind-c-v1",
+          "operation": "close",
+          "package": "Bind.StdHost",
+          "params": {
+            "handle": {
+              "resource": "Bind.StdHost.Stream"
+            }
+          },
+          "returns": "unit",
+          "version": "1"
+        },
+        "native.input": {
+          "abi": "bind-c-v1",
+          "operation": "input",
+          "package": "Bind.StdHost",
+          "params": {},
+          "returns": {
+            "resource": "Bind.StdHost.Stream"
+          },
+          "version": "1"
+        },
+        "native.monotonic_ms": {
+          "abi": "bind-c-v1",
+          "operation": "monotonic_ms",
+          "package": "Bind.StdHost",
+          "params": {},
+          "returns": "i64",
+          "version": "1"
+        },
+        "native.os_bytes": {
+          "abi": "bind-c-v1",
+          "operation": "os_bytes",
+          "package": "Bind.StdHost",
+          "params": {
+            "count": "i64"
+          },
+          "returns": {
+            "list": "i64"
+          },
+          "version": "1"
+        },
+        "native.output": {
+          "abi": "bind-c-v1",
+          "operation": "output",
+          "package": "Bind.StdHost",
+          "params": {},
+          "returns": {
+            "resource": "Bind.StdHost.Stream"
+          },
+          "version": "1"
+        },
+        "native.read": {
+          "abi": "bind-c-v1",
+          "operation": "read",
+          "package": "Bind.StdHost",
+          "params": {
+            "handle": {
+              "resource": "Bind.StdHost.Stream"
+            },
+            "max": "i64"
+          },
+          "returns": {
+            "list": "i64"
+          },
+          "version": "1"
+        },
+        "native.wall_ms": {
+          "abi": "bind-c-v1",
+          "operation": "wall_ms",
+          "package": "Bind.StdHost",
+          "params": {},
+          "returns": "i64",
+          "version": "1"
+        },
+        "native.write": {
+          "abi": "bind-c-v1",
+          "operation": "write",
+          "package": "Bind.StdHost",
+          "params": {
+            "bytes": {
+              "list": "i64"
+            },
+            "handle": {
+              "resource": "Bind.StdHost.Stream"
+            }
+          },
+          "returns": "i64",
+          "version": "1"
+        }
+      }
+    },
+    "io": {
+      "defs": {
+        "file.close": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "port": "handle",
+                    "value": {
+                      "id": "handle",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": "native.close"
+              }
+            }
+          ],
+          "params": {
+            "handle": {
+              "resource": "Bind.StdHost.Stream"
+            }
+          },
+          "returns": "unit"
+        },
+        "file.input": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [],
+                "op": "call",
+                "target": "native.input"
+              }
+            }
+          ],
+          "params": {},
+          "returns": {
+            "resource": "Bind.StdHost.Stream"
+          }
+        },
+        "file.output": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [],
+                "op": "call",
+                "target": "native.output"
+              }
+            }
+          ],
+          "params": {},
+          "returns": {
+            "resource": "Bind.StdHost.Stream"
+          }
+        },
+        "file.read": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "port": "handle",
+                    "value": {
+                      "id": "handle",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "max",
+                    "value": {
+                      "id": "max",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": "native.read"
+              }
+            }
+          ],
+          "params": {
+            "handle": {
+              "resource": "Bind.StdHost.Stream"
+            },
+            "max": "i64"
+          },
+          "returns": {
+            "list": "i64"
+          }
+        },
+        "file.write": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "port": "handle",
+                    "value": {
+                      "id": "handle",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "bytes",
+                    "value": {
+                      "id": "bytes",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": "native.write"
+              }
+            }
+          ],
+          "params": {
+            "bytes": {
+              "list": "i64"
+            },
+            "handle": {
+              "resource": "Bind.StdHost.Stream"
+            }
+          },
+          "returns": "i64"
+        },
+        "random.os_bytes": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "port": "count",
+                    "value": {
+                      "id": "count",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": "native.os_bytes"
+              }
+            }
+          ],
+          "params": {
+            "count": "i64"
+          },
+          "returns": {
+            "list": "i64"
+          }
+        },
+        "time.monotonic_ms": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [],
+                "op": "call",
+                "target": "native.monotonic_ms"
+              }
+            }
+          ],
+          "params": {},
+          "returns": "i64"
+        },
+        "time.wall_ms": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [],
+                "op": "call",
+                "target": "native.wall_ms"
+              }
+            }
+          ],
+          "params": {},
+          "returns": "i64"
+        }
+      }
+    }
+  },
+  "version": "1"
+}

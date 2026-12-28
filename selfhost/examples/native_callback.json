@@ -1,0 +1,17 @@
+{
+  "schema":1,
+  "entry":"main",
+  "imports":{"event.request":{"package":"BindEvent","version":"1","operation":"request_i64","abi":"bind-c-v1","params":{"input":"i64"},"returns":"bool"}},
+  "defs":{
+    "main":{"params":{"input":"i64","timeout":"i64"},"returns":"any","body":[
+      {"op":"bind","target":"request","value":{"op":"call","target":"event.request","args":[{"port":"input","value":{"op":"ref","id":"input"}}]}},
+      {"op":"wait","event":"@callback/builtin-c.i64","target":"answer","timeout":{"op":"ref","id":"timeout"}},
+      {"op":"end","value":{"op":"ref","id":"answer"}}
+    ]},
+    "cross":{"params":{"input":"i64","timeout":"i64"},"returns":"any","body":[
+      {"op":"bind","target":"inner","value":{"op":"call","target":"main","args":[{"port":"input","value":{"op":"ref","id":"input"}},{"port":"timeout","value":{"op":"ref","id":"timeout"}}]}},
+      {"op":"wait","event":"@callback/builtin-c.i64","target":"outer","timeout":{"op":"const","value":1}},
+      {"op":"end","value":{"op":"record","fields":{"inner":{"op":"ref","id":"inner"},"outer":{"op":"ref","id":"outer"}}}}
+    ]}
+  }
+}

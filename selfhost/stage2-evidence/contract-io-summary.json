@@ -1,0 +1,20 @@
+{
+  "kind": "real public CLI local IO capability; NOT compiler selfhost",
+  "cli_sha256": "dddd87c38f3f383f637800794562436ad923ec74a0a9b17c1f1121352693816a",
+  "file_copy": {
+    "bytes": 777,
+    "sha256": "129dc68ececa0cb737e9482864eacd2fae604d3a871edc431733878b9887651f",
+    "read_chunks": 111,
+    "observed": 777,
+    "same_output_sha": "129dc68ececa0cb737e9482864eacd2fae604d3a871edc431733878b9887651f",
+    "clock_valid": true,
+    "random_shape_valid": true
+  },
+  "invalid_read_size": "E_FFI_CALL",
+  "after_close": "E_FFI_HANDLE",
+  "unbound_output": "E_FFI_CALL",
+  "graph_path_not_capability": "E_PORT",
+  "io_inside_atomic": "E_ATOMIC",
+  "no_grant": "E_FFI_DENIED",
+  "passed": true
+}

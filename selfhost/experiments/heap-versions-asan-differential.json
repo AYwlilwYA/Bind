@@ -1,0 +1,31 @@
+{
+  "shared_native_literal_sha256": {
+    "add_graph": "4d2b6f947ba4b0b09a0552f0eb6b706455e5d2fc0837747f3e2f1455e46cf997",
+    "closure_graph": "b1c5e7298f1a4b7d77a6e5482316e857dc05ad2d0c0ea6b061fcea2ac8d58ca3"
+  },
+  "native_executable_sha256": "7f0353522909b7b4d11470bb63853d08f41b61ab6029482d820cf3e7047e9c60",
+  "native_process_wall_s": 3.395531656991807,
+  "native_process_maxrss_KiB": 160132,
+  "native_stdout": "value COW + 100000 nested component destruction passed\nexplicit GC 20000/20000 cycle objects, rooted negative, resource cleanup passed\nnative 5000 old + 5000 new roots, total=15000, elapsed=2.18127 s, heap live=0\nnative VM self-callback capture, old/new program pin, explicit sweep passed\n",
+  "python_reference": {
+    "version_batch": {
+      "old_roots": 5000,
+      "new_roots": 5000,
+      "sum": 15000,
+      "each_old_value": 1,
+      "each_new_value": 2,
+      "final_heap_live": 0,
+      "old_version_reclaimed": true,
+      "elapsed_s": 1.8683824350009672
+    },
+    "callback": {
+      "old_returns_self": true,
+      "fresh_value": "new",
+      "final_heap_live": 0,
+      "old_version_reclaimed": true,
+      "elapsed_s": 0.020758464001119137
+    }
+  },
+  "semantic_match": true,
+  "timing_scope": "same exact source JSON/input and root version semantics. Native independent process wall includes component GC/deep destruction, VM version batch and closure. Python reference root elapsed includes scheduler operations; native printed batch elapsed includes VM preparation, hot publication and execution. Not a controlled isolated instruction benchmark."
+}

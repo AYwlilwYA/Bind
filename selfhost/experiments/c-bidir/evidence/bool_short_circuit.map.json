@@ -1,0 +1,1 @@
+{"annotations":[],"entry":"f","functions":{"f":{"id":"f","locals":{"n":{"id":"n","type":"i64"}},"optional":{},"ports":[{"id":"n","name":"n","type":"i64"}],"returns":"bool"}},"notes":[],"schema":"bind-c-projection-v1","source_sha256":"f9d97f13c0ddada216b5528689e7d259f0588cc034f4f6de641f3a50e9ce5b8d"}

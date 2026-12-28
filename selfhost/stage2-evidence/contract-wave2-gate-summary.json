@@ -1,0 +1,162 @@
+{
+  "kind": "actual native Wave2 compiler independent gate",
+  "mode": "actual Stage1/2 descriptors plus actual target ELF",
+  "passed": true,
+  "compilers": [
+    {
+      "sha256": "4087ba007991b525f47e32531ea5025f685058751348b5862352726cc0b02dfb",
+      "bytes": 11528128,
+      "generated_native_functions": true,
+      "old_lower_or_VM_symbols": false
+    },
+    {
+      "sha256": "d0001be478261a1f43edaa4382c1d57733753feef44f8fd24a24c7485901e457",
+      "bytes": 11536320,
+      "generated_native_functions": true,
+      "old_lower_or_VM_symbols": false
+    }
+  ],
+  "original_scan_sha256": "fbb3779d756bc497d95ab82fcd118d18b83200a4acf7a69cc306ec4a76278063",
+  "positive": {
+    "generic-parametric": {
+      "passed": true,
+      "descriptor_sha256": "6e4b6237a1ea4383c29bb54449705f87aa13ee021f082e24868c622e1516d1d9",
+      "generated_source_sha256": "89161d52d462d97f12e12d032549336080253227968c7557152a22127e9de4c6",
+      "pair_identical": true
+    },
+    "generic-dynamic": {
+      "passed": true,
+      "descriptor_sha256": "0da00fe5d77f20459bf3e67ea9a4a0356b6f4e5ab807b7e57d1722b07d4a520f",
+      "generated_source_sha256": "75faacfc2176496920eb948d7473bcf711ff912175a94b997eb04ba5e821fcbf",
+      "pair_identical": true
+    },
+    "scan-original": {
+      "passed": true,
+      "descriptor_sha256": "b58645c98bd08c17bd895c8c92711baf4a6e38ac63ea09abf28797ef297ab0a7",
+      "generated_source_sha256": "3f389373c83cfe9a1cb058dbc6399ae25996feb55b9c60615f8ec02bd7671831",
+      "pair_identical": true
+    },
+    "scan-handler-edited": {
+      "passed": true,
+      "descriptor_sha256": "7b4c8f0c9bfff5000fe4cb2a2abd2290cff2c860e340460c2069803d86a4938e",
+      "generated_source_sha256": "6fa511dacdfcb6dd44551ba147f0caf88e4a5225592c300e18181a45276889a9",
+      "pair_identical": true
+    },
+    "generic-projection-small": {
+      "passed": true,
+      "descriptor_sha256": "e93218d3e129b6ce7bf4c5287d2154cc2ac56fcc3627aa97a4f0d5956d2b4690",
+      "generated_source_sha256": "0083eb26393b50a813d0ba4c24b566325b25539599b15a3d58f1d5e1bb24823a",
+      "pair_identical": true
+    }
+  },
+  "negative": {
+    "generic-conflict": {
+      "passed": true,
+      "expected": "E_TYPE",
+      "actual": {
+        "code": "E_TYPE",
+        "error": "generic parameter inferred inconsistently",
+        "ok": false,
+        "path": "$/defs/main/body/0/value/args/2"
+      }
+    },
+    "large-type": {
+      "passed": true,
+      "expected": "E_RESOURCE",
+      "actual": {
+        "code": "E_RESOURCE",
+        "error": "logical type resource limit exceeded",
+        "ok": false,
+        "path": "$/defs/m"
+      }
+    },
+    "generic-expansion": {
+      "passed": true,
+      "expected": "E_RESOURCE",
+      "actual": {
+        "code": "E_RESOURCE",
+        "error": "logical type resource limit exceeded",
+        "ok": false,
+        "path": "$/defs/m/body/0/value"
+      }
+    },
+    "unsupported-closure": {
+      "passed": true,
+      "expected": "E_UNSUPPORTED",
+      "actual": {
+        "code": "E_UNSUPPORTED",
+        "error": "closure or invoke outside stage2 wave1",
+        "ok": false,
+        "path": "$/defs/factory/body/0/value"
+      }
+    },
+    "unsupported-async": {
+      "passed": true,
+      "expected": "E_UNSUPPORTED",
+      "actual": {
+        "code": "E_UNSUPPORTED",
+        "error": "activation effect outside stage2 wave1",
+        "ok": false,
+        "path": "$/defs/m/body/0"
+      }
+    }
+  },
+  "compiler_budget": [
+    {
+      "code": "E_BUDGET",
+      "steps": 10
+    },
+    {
+      "code": "E_BUDGET",
+      "steps": 10
+    }
+  ],
+  "descriptor_gate_passed": true,
+  "target_execution": {
+    "generic-parametric": {
+      "cases": 32,
+      "artifact": {
+        "sha256": "bb563c94ece25ca31cf45cccc362ebb16532e2ae19060549ef94370c947d6286",
+        "bytes": 1141728,
+        "generated_native_functions": true,
+        "old_lower_or_VM_symbols": false
+      }
+    },
+    "generic-dynamic": {
+      "cases": 4,
+      "artifact": {
+        "sha256": "252b106794dbedc86f2034cb8e6ccef4db5f77a62c8a38766a8234723f6636e0",
+        "bytes": 1075024,
+        "generated_native_functions": true,
+        "old_lower_or_VM_symbols": false
+      }
+    },
+    "scan-original": {
+      "cases": 12,
+      "artifact": {
+        "sha256": "ee17682b150e58827bfe35b207db4378c854cfa4f4f4568e1337f33278b26462",
+        "bytes": 1111184,
+        "generated_native_functions": true,
+        "old_lower_or_VM_symbols": false
+      }
+    },
+    "scan-handler-edited": {
+      "cases": 2,
+      "artifact": {
+        "sha256": "4efbf5cc320fd1773f8d8edce8636b1c6a6337abda0790b6013f698c489676f5",
+        "bytes": 1111488,
+        "generated_native_functions": true,
+        "old_lower_or_VM_symbols": false
+      }
+    },
+    "generic-projection-small": {
+      "cases": 1,
+      "artifact": {
+        "sha256": "10bdece4ab0a7148bae88407513b89df0265b954004eece2c305953f36a0c256",
+        "bytes": 1098288,
+        "generated_native_functions": true,
+        "old_lower_or_VM_symbols": false
+      }
+    }
+  }
+}
