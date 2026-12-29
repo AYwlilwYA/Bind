@@ -17,7 +17,7 @@ def literal(u,v):
     return {'op':'const','value':v}
 
 def invoke(w,p,b):
-    s,u=w.s,w.u;a=b['action']
+    s,u=w.s,w.u;a=b['action'];graph=s.workspace_edit_profile=='standard-0.1-workbench-direct-graph-move'
     if a=='definition-identity':
         w.exact(b,('definition_id',));return w.q(p,'standard-definition-identity',definition_id=b['definition_id'])
     cfg=u.read_json(s.args.workspace,16384)
@@ -44,9 +44,14 @@ def invoke(w,p,b):
             u.need(isinstance(c,dict)and set(c)=={'node_id','old_node_sha','values'}and c['node_id'] not in seen,'明确唯一原稳定叶','E_INPUT')
             y=w.q(p,'node',node_id=c['node_id'])['node'];u.need(y['node_sha']==c['old_node_sha']and y['kind']=='expr'and isinstance(y['value'],dict)and y['value'].get('op')in ('const','ref'),'真实原叶内容已改变','E_STALE')
             seen.add(c['node_id']);vs=c['values'];u.need(isinstance(vs,list),'明确新端口值','E_PENDING');ids=set();bindings=[]
+            if graph:
+                from standard_graph_variable_studio import leaf_choices,value as graph_value
+                choices=leaf_choices(w,p,y)
             for v in vs:
-                u.need(isinstance(v,dict)and set(v)=={'port_id','kind','text'}and v['port_id']in d['ports']and v['port_id']not in ids,'准确新PortID且不重复','E_BIND')
-                ids.add(v['port_id']);bindings.append({'port_id':v['port_id'],'value':literal(u,{'kind':v['kind'],'text':v['text']})})
+                u.need(isinstance(v,dict)and v.get('port_id')in d['ports']and v['port_id']not in ids,'准确新PortID且不重复','E_BIND')
+                ids.add(v['port_id']);payload={k:x for k,x in v.items()if k!='port_id'}
+                binding=graph_value(w,p,y['definition_id'],payload,choices)if graph else literal(u,payload)
+                bindings.append({'port_id':v['port_id'],'value':binding})
             u.need(ids==set(d['ports']),'所有新端口都须明确连接，不默认猜值','E_PENDING')
             rows.append({'node_id':c['node_id'],'old_node_sha':c['old_node_sha'],'bindings':bindings})
         req={'op':'standard_definition_add_v1','design':b['design'],'draft_sha256':x['draft_sha256'],'body':[{'op':'end','value':value}],'connections':rows}
@@ -70,4 +75,4 @@ def invoke(w,p,b):
         if k in c:
             v=c[k];c[k]=v[:32] if k in ('connected_calls','replaced_calls')else v[:64];c[k+'_count']=len(v);c[k+'_omitted']=len(v)-len(c[k]);c[k+'_sha256']=hashlib.sha256(u.canonical(v)).hexdigest()
     result={'ok':True,'program':p,'status':out['status'],'candidate_source_sha256':out['candidate_source_sha256'],'candidate_revision':out['candidate_revision'],'change':c,'runtime_cases':'not_run_in_preview','publication':'NOT_PUBLISHED','commit_available':False}
-    u.need(len(u.canonical(result))+1<=65536,'有界静态候选回执超限','E_BUDGET');return result
+    u.need(len(u.canonical(result))+1<=65536,'有界静态候选回执超限','E_BUDGET');return s.graph_commit.offer(p,req,out,result) if graph else result

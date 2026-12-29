@@ -1,14 +1,14 @@
 # Bind
 
-**最新原创源码预览：V64 / 冻结语言标准 Bind 0.1。** [零基础图形练习、源码构建、当前能力与限制](v24/docs/V64-SOURCE-PREVIEW.zh-CN.md)。此版可从公开源码构建精确历史核心并安装纯值入门子集；不含完整安装包或原生 kit。
+**最新原创源码预览：V65 / 冻结语言标准 Bind 0.1。** [零基础图形练习、源码构建、当前能力与限制](v24/docs/V65-SOURCE-PREVIEW.zh-CN.md)。此版可从公开源码构建精确历史核心并安装纯值入门子集；不含完整安装包或原生 kit。
 
 **第一次使用请先运行一个真正的程序。** 实测 Debian Linux x86-64（WSL 尚未独立验证），先按 [工具链准备](v24/docs/SOURCE-TOOLCHAIN.zh-CN.md)核对确切 GCC/G++ 与 zlib。
 
 ```sh
-python3 v24/install-pure-starter-v64.py "$HOME/bind-learn" --pure-libraries
+python3 v24/install-pure-starter-v65.py "$HOME/bind-learn" --pure-libraries
 ```
 
-[零基础安装与 Hello/Add/Graph](v24/docs/PURE-SOURCE-STARTER-V64.zh-CN.md) · [实际标准库四个练习](v24/docs/PURE-LIBRARY-STARTER-V64.zh-CN.md) · [标准库目录](v24/bind-v82-library-catalog/标准库目录.zh-CN.md)。可另加 `--native-scalars` 或 `--cpp-projects`，分别学习[真正限定原生 ELF](v24/docs/NATIVE-SOURCE-STARTER-V64.zh-CN.md)及[C++20 多文件往返](v24/docs/CPP-SOURCE-STARTER-V64.zh-CN.md)。默认不是完整 native kit，普通库不授予宿主权限。**V64 保留原Studio身份门禁，新增真实图形变量编辑与精确小提交Pin；实际范围见下方说明。**
+[零基础安装与 Hello/Add/Graph](v24/docs/PURE-SOURCE-STARTER-V65.zh-CN.md) · [实际标准库四个练习](v24/docs/PURE-LIBRARY-STARTER-V64.zh-CN.md) · [标准库目录](v24/bind-v82-library-catalog/标准库目录.zh-CN.md)。可另加 `--native-scalars` 或 `--cpp-projects`，分别学习[真正限定原生 ELF](v24/docs/NATIVE-SOURCE-STARTER-V65.zh-CN.md)及[C++20 多文件往返](v24/docs/CPP-SOURCE-STARTER-V65.zh-CN.md)。默认不是完整 native kit，普通库不授予宿主权限。**V65 新增图形私有函数和独立目标工作台，同时实际完整/精简工具链可使用普通文件工程；源码入门范围仍是纯值。详见 [文件工程入门](v24/docs/V65-FILE-WORKFLOW.zh-CN.md)。**
 
 ## 中文新手入口（第一次使用 Bind）
 
@@ -36,7 +36,7 @@ python3 v24/install-pure-starter-v64.py "$HOME/bind-learn" --pure-libraries
 
 ## Start here
 
-The [Chinese beginner guide](v24/docs/START-HERE.zh-CN.md) explains installation and the first runnable program. The current V64 source preview is [documented here](v24/docs/V64-SOURCE-PREVIEW.zh-CN.md); it is not a complete installed runtime kit.
+The [Chinese beginner guide](v24/docs/START-HERE.zh-CN.md) explains installation and the first runnable program. The current V65 source preview is [documented here](v24/docs/V65-SOURCE-PREVIEW.zh-CN.md); it is not a complete installed runtime kit.
 
 **An AI-native object-graph programming language for semantic constraints and native compilation.**
 

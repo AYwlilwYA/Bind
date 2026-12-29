@@ -32,6 +32,9 @@ def register(subs):
  standard_entry.register_project(q)
  import standard_scope_view
  standard_scope_view.register(q)
+ if digest(Path(__file__).resolve().parent/'project_file_recipe.py')!='d428db609c818fd898e5d278aec7ebda7e45fe3bd44e4eef35edb41188fe2faa':raise ValueError('exact file recipe adapter differs')
+ import project_file_recipe
+ project_file_recipe.register(q)
  doc=q.add_parser('doctor',help='Identify newest complete install, entry and core; no writes by default')
  doc.add_argument('--workspace',type=Path,help='Exact accepted workspace for read-only capability discovery')
  doc.add_argument('--pin',type=Path,help='Exact accepted ProgramPin; no implicit head')

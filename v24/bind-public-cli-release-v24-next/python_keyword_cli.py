@@ -3,10 +3,10 @@ from pathlib import Path
 import hashlib,os,sys,tempfile
 import direct_translation_candidate as direct
 from normalize_translation_candidate import NORMATIVE_SHA
-PINS={'py_result_import.py': '02ccbf2df4d3eab0dacd49b83210e2fb572679437072454bc229621353db6c1d', 'py_result_emit.py': '7bf7df07e389d0fe36d279a9ee1ddb9fdad89e1630fd173c8478b52ad030354a'}
+PINS={'py_result_import.py': 'd8a429a08a87c4c31af75dd09a25e0ddc6ef7e87d5e2e2af5a5e0a9326bb6904', 'py_result_emit.py': '22ad95cee558997f601cce42d269aa77f4d284f4ea00203e2932e76d83cc9542'}
 def h(b):return hashlib.sha256(b).hexdigest()
 def invoke(a,*,root,bounded,need,canon,parse,preflight,publish_files):
- comp=root/'bind-python-keyword-project-v83';sdk=root/'bind-selfhost-v2/experiments/python-bidir-range/bind_checked_py.py'
+ comp=root/'bind-python-keyword-project-v84';sdk=root/'bind-selfhost-v2/experiments/python-bidir-range/bind_checked_py.py'
  for n,s in PINS.items():need((comp/n).is_file()and h((comp/n).read_bytes())==s,'E_ENGINE','exact CPython finite-result adapter differs')
  need(sdk.is_file()and h(sdk.read_bytes())=='474758e2ca7b8927ae4b80857da00a4b860ee5e64949a99f946f7007e49c1d2b','E_ENGINE','exact existing checked scalar SDK')
  need(not any(n.removesuffix('.py')in sys.modules for n in PINS),'E_ENGINE','fresh isolated Python finite result adapter')

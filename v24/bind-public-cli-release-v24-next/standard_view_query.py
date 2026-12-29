@@ -36,6 +36,9 @@ def query(s,req):
         from pathlib import Path
         from flat_profile import file_sha
         need(s['engine_pins'].get('graph_relocation_editor')==file_sha(Path(move.__file__).resolve()),'E_PIN','exact accepted graph relocation editor differs')
+        import standard_definition_project as definition
+        import standard_existing_definition_project as existing_definition
+        need(s['engine_pins'].get('definition_lifecycle_editor')==file_sha(Path(definition.__file__).resolve()) and s['engine_pins'].get('existing_definition_migration_editor')==file_sha(Path(existing_definition.__file__).resolve()),'E_PIN','exact inherited definition lifecycle and retirement editor differ')
         direct_query=move.query
     elif implementation=='standard-0.1-workbench-direct-signature-lifecycle':
         import standard_signature_lifecycle as signature
@@ -122,12 +125,12 @@ def query(s,req):
     if rel=='standard-workbench-navigation':
         need(set(req)<={'relation','max_bytes','offset','limit'}and type(req.get('offset',0))is int and type(req.get('limit',48))is int,'E_QUERY','exact navigation page')
         rows=[{'kind':'definition','id':f,'package':orig[f]['package'],'version':orig[f]['version'],'module':orig[f]['module'],'role_scoped':f in src['role_scope'],'locked_dependency':is_locked(f)}for f in sorted(defs)]
-        if implementation=='standard-0.1-workbench-direct-definition':
+        if implementation in ('standard-0.1-workbench-direct-definition','standard-0.1-workbench-direct-graph-move'):
             m=definition.metadata(s)
             for r in rows:r['display_name']=definition.display(s,r['id'],m)
         off=req.get('offset',0);limit=req.get('limit',48);need(0<=off<=len(rows)and 1<=limit<=128,'E_QUERY','bounded navigation page')
-        if implementation=='standard-0.1-workbench-direct-definition':
-            ids=sorted(m['retired']);out['retired_definitions']={'count':len(ids),'ids':ids[:64],'omitted':max(0,len(ids)-64),'sha256':sha(ids)}
+        if implementation in ('standard-0.1-workbench-direct-definition','standard-0.1-workbench-direct-graph-move'):
+            ids=sorted(set(m['retired'])|(set(existing_definition.history(s)['retired'])if implementation=='standard-0.1-workbench-direct-graph-move'else set()));out['retired_definitions']={'count':len(ids),'ids':ids[:64],'omitted':max(0,len(ids)-64),'sha256':sha(ids)}
         out.update(total=len(rows),offset=off,rows=[],next_offset=off if off<len(rows)else None,
                    entry=src['entry']['package']+'@'+src['entry']['version']+'::'+src['entry']['def'])
         for i,r in enumerate(rows[off:off+limit],off):
@@ -141,7 +144,7 @@ def query(s,req):
         out.update(definition_id=f,definition_sha256=sha(v),ports=p['ports'],returns=v.get('returns'),exits=v.get('exits'),
                    type_params=v.get('type_params',[]),role_scoped=f in src['role_scope'],locked_dependency=is_locked(f),node_registry_sha256=meta['identity_registry_sha256'],
                    port_registry_sha256=meta['port_registry_sha256'])
-        if implementation=='standard-0.1-workbench-direct-definition':
+        if implementation in ('standard-0.1-workbench-direct-definition','standard-0.1-workbench-direct-graph-move'):
             m=definition.metadata(s);out.update(display_name=definition.display(s,f,m),created_revision=m['created'].get(f,{}).get('created_revision',1),placement={k:orig[f][k]for k in ('package','version','module')})
     elif rel=='standard-workbench-roles':
         need(set(req)<={'relation','max_bytes'},'E_QUERY','exact role navigation')

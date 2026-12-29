@@ -1509,6 +1509,10 @@ def composed_source_query(ws,program,source,req,auth,gate,context_options=None):
 
 def main():
     main_parser=parser();args=main_parser.parse_args()
+    if args.command=='project' and args.project_action=='file':
+        need(rawsha(HERE/'project_file_recipe.py')=='d428db609c818fd898e5d278aec7ebda7e45fe3bd44e4eef35edb41188fe2faa','E_ENGINE','exact project file recipe adapter differs')
+        import project_file_recipe
+        return project_file_recipe.invoke(args,root=ROOT,cli=HERE/'bind')
     import standard_capabilities
     capability_discovery=standard_capabilities.is_discovery(args)
     if capability_discovery:

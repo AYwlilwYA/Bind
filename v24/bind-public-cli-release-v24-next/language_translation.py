@@ -215,7 +215,7 @@ def invoke_multitu(a,*,core_identity,core_call,file_pin,pin_validate,read_json,p
     except mod.Error as e:return {**e.data(),'published':False,'profile_selection':a.profile},1
 def invoke(a,*,core_identity,core_call,file_pin,pin_validate,read_json,parse,publish_files):
     if getattr(a,'standard',None) is not None:
-        need(rawsha(H/'standard_language_translation.py')=='b8db5a7fe53948ae6998c4cba0c32498c0d1a5735cadaae9e35b10dc533620f4' and rawsha(H/'normalize_translation_candidate.py')=='b3f3f75e4a2f5e8dbadacc9f0335735098c647c2abf20fc6efaa1ed014c28dd9','E_ENGINE','pinned standard translation bridge differs; no fallback')
+        need(rawsha(H/'standard_language_translation.py')=='84850e70f0eb60d7797e81acef81b0f347bf3b0ec2a36f3c57dcc3b5ae17e73a' and rawsha(H/'normalize_translation_candidate.py')=='b3f3f75e4a2f5e8dbadacc9f0335735098c647c2abf20fc6efaa1ed014c28dd9','E_ENGINE','pinned standard translation bridge differs; no fallback')
         import standard_language_translation as st
         return st.invoke(a,root=R,bounded=bounded,need=need,canon=canon,parse=parse,legacy=invoke,core_identity=core_identity,file_pin=file_pin,pin_validate=pin_validate,read_json=read_json,core_call=core_call,publish_files=publish_files)
     need(a.profile not in ('python-closed-result-project-v1','python-keyword-result-project-v1'),'E_PROFILE','Python finite-result project translation requires explicit --standard bind-0.1; no legacy fallback')

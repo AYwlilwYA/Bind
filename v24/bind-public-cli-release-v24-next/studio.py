@@ -11,7 +11,7 @@ from studio_node_signature import expression_label,edge_view
 H=Path(__file__).resolve().parent;R=H.parent;B=H/'bind'
 MAX_BODY=128*1024;MAX_QUERY=8192;ASSETS=H/'static'
 STATIC_FILES={'/standard-goal-workbench.js':('standard-goal-workbench.js','text/javascript; charset=utf-8'),'/standard-scope-view.js':('standard-scope-view.js','text/javascript; charset=utf-8'),'/standard-workbench.js':('standard-workbench.js','text/javascript; charset=utf-8'),'/repair-workbench.js':('repair-workbench.js','text/javascript; charset=utf-8'),'/shared-role-view.js':('shared-role-view.js','text/javascript; charset=utf-8'),'/':('index.html','text/html; charset=utf-8'),'/app.js':('app.js','text/javascript; charset=utf-8'),'/text-view.js':('text-view.js','text/javascript; charset=utf-8'),'/node-view.js':('node-view.js','text/javascript; charset=utf-8'),'/typed-control-view.js':('typed-control-view.js','text/javascript; charset=utf-8'),'/typed-symbolic-view.js':('typed-symbolic-view.js','text/javascript; charset=utf-8'),'/approved-catalog-view.js':('approved-catalog-view.js','text/javascript; charset=utf-8'),'/approved-input-view.js':('approved-input-view.js','text/javascript; charset=utf-8'),'/typed-pattern-view.js':('typed-pattern-view.js','text/javascript; charset=utf-8'),'/record-field-view.js':('record-field-view.js','text/javascript; charset=utf-8'),'/port-order-view.js':('port-order-view.js','text/javascript; charset=utf-8'),'/typed-signature-delete-view.js':('typed-signature-delete-view.js','text/javascript; charset=utf-8'),'/typed-signature-view.js':('typed-signature-view.js','text/javascript; charset=utf-8'),'/typed-node-view.js':('typed-node-view.js','text/javascript; charset=utf-8'),'/node-signature-view.js':('node-signature-view.js','text/javascript; charset=utf-8'),'/node-builder.js':('node-builder.js','text/javascript; charset=utf-8'),'/branch-witness-view.js':('branch-witness-view.js','text/javascript; charset=utf-8'),'/style.css':('style.css','text/css; charset=utf-8')}
-CORE_CLI_SHA='c3bce709307d6f5dc6707df79457b4bdc2d8c7d22ec702134295e5219485df78'
+CORE_CLI_SHA='77e95cd0e5cab3766efe6ab1ef0319f2046ae4ef0099db41705cb85b86523840'
 PIN_KEYS={'store_id','revision','snapshot_sha256','source_sha256','source_schema'}
 class LanguageError(ValueError):
     def __init__(self,code,message,data=None):super().__init__(message);self.code=code;self.data=data
@@ -127,6 +127,8 @@ class Studio:
         if self.standard_scope_mode:
             _require(not any((args.allow_run,args.allow_commit,self.allow_goal_edit,self.allow_note_edit,getattr(args,'standard_flow_report',None))),'此scope只查看原已验收证据；运行、修改或外部权限请使用明确独立CLI入口','E_READONLY')
             self.standard_workbench=ScopeWorkbench(self,SimpleNamespace(need=_require,error=LanguageError,pin_exact=pin_exact,canonical=canonical,parse_json=parse_json,rawsha=rawsha,read_json=read_json,cli=B,cli_sha=CORE_CLI_SHA))
+        from standard_graph_goal_studio import Workbench as GraphGoalWorkbench
+        self.graph_goal_ui=GraphGoalWorkbench(self,args,SimpleNamespace(need=_require,error=LanguageError,pin_exact=pin_exact,canonical=canonical,digest=digest,parse_json=parse_json,rawsha=rawsha,read_json=read_json,cli=B,cli_sha=CORE_CLI_SHA))
         from standard_goal_studio import Workbench as StandardGoalWorkbench
         self.standard_goal_ui=StandardGoalWorkbench(self,args,SimpleNamespace(need=_require,error=LanguageError,pin_exact=pin_exact,canonical=canonical,digest=digest,parse_json=parse_json,rawsha=rawsha,read_json=read_json,cli=B,cli_sha=CORE_CLI_SHA))
         from standard_connection_goal_studio import Workbench as ConnectionGoalWorkbench
@@ -1282,6 +1284,7 @@ def parser():
     p.add_argument('--standard-history-pin',type=Path,action='append',help='两个以上原已接受ProgramPin文件，可重复指定')
     p.add_argument('--standard-lock-design',type=Path,help='显式本机完整锁设计，仅静态查看/检查');p.add_argument('--standard-lock-design-sha256',help='精确原设计文件SHA256')
     p.add_argument('--allow-standard-goal-workflow',action='store_true',help='Explicit local actual independently approved finite goal workflow; no commit')
+    p.add_argument('--graph-goal-manifest',type=Path);p.add_argument('--graph-goal-manifest-sha256');p.add_argument('--allow-graph-goal-repair-preview',action='store_true')
     p.add_argument('--standard-goal-ui-catalog',type=Path);p.add_argument('--standard-goal-ui-catalog-sha256')
     p.add_argument('--standard-goal-ui-repair-catalog',type=Path);p.add_argument('--standard-goal-ui-repair-sha256')
     p.add_argument('--standard-goal-ui-evidence',type=Path)
