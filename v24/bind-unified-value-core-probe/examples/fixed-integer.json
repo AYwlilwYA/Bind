@@ -1,0 +1,28 @@
+{
+  "schema": 2,
+  "entry": "increment_wrap",
+  "defs": {
+    "increment_wrap": {
+      "params": {"x": {"kind": "int", "bits": 32, "signed": false}},
+      "returns": {"kind": "int", "bits": 32, "signed": false},
+      "body": [{"op": "end", "value": {
+        "op": "int_binary", "operator": "add", "overflow": "wrap",
+        "args": [
+          {"op": "ref", "id": "x"},
+          {"op": "const_int", "type": {"kind": "int", "bits": 32, "signed": false}, "bits_hex": "00000001"}
+        ]
+      }}]
+    },
+    "increment_checked": {
+      "params": {"x": {"kind": "int", "bits": 32, "signed": false}},
+      "returns": {"kind": "int", "bits": 32, "signed": false},
+      "body": [{"op": "end", "value": {
+        "op": "int_binary", "operator": "add", "overflow": "checked",
+        "args": [
+          {"op": "ref", "id": "x"},
+          {"op": "const_int", "type": {"kind": "int", "bits": 32, "signed": false}, "bits_hex": "00000001"}
+        ]
+      }}]
+    }
+  }
+}

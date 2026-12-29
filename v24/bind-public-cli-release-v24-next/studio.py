@@ -1,0 +1,670 @@
+"""Loopback Bind Studio adapter over the frozen public CLI. No new authority.
+Security/response helpers ported from native-language-v05/native/web_editor.py.
+"""
+from __future__ import annotations
+import argparse,hashlib,ipaddress,json,secrets,subprocess,sys,tempfile,threading,copy,importlib.util
+from pathlib import Path
+from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
+from urllib.parse import urlsplit
+from projection import body_projection,name,typ
+H=Path(__file__).resolve().parent;R=H.parent;B=H/'bind'
+MAX_BODY=128*1024;MAX_QUERY=8192;ASSETS=H/'static'
+STATIC_FILES={'/':('index.html','text/html; charset=utf-8'),'/app.js':('app.js','text/javascript; charset=utf-8'),'/style.css':('style.css','text/css; charset=utf-8')}
+CORE_CLI_SHA='0a2c5285dae535a947a146534156c0aa2ea8fd83270184d969c39f32729cbdf7'
+PIN_KEYS={'store_id','revision','snapshot_sha256','source_sha256','source_schema'}
+class LanguageError(ValueError):
+    def __init__(self,code,message,data=None):super().__init__(message);self.code=code;self.data=data
+
+def _require(ok,msg,code='E_INPUT'):
+    if not ok:raise LanguageError(code,msg)
+def canonical(x):return json.dumps(x,ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False).encode()
+def digest(x):return hashlib.sha256(canonical(x)).hexdigest()
+def rawsha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def parse_json(raw):
+    def unique(pairs):
+        d={}
+        for k,v in pairs:_require(k not in d,'重复 JSON 字段');d[k]=v
+        return d
+    def invalid(v):raise LanguageError('E_INPUT','不接受非有限数值')
+    return json.loads(raw,object_pairs_hook=unique,parse_constant=invalid)
+def read_json(p,maxbytes=4*1024*1024):
+    _require(p.is_file() and p.stat().st_size<=maxbytes,'需要有界本地 JSON 文件','E_RESOURCE')
+    return parse_json(p.read_bytes())
+def pin_exact(pin):_require(isinstance(pin,dict) and set(pin)==PIN_KEYS,'需要完整 ProgramPin','E_PIN')
+def safe_text(v):return json.dumps(v,ensure_ascii=False,sort_keys=True,indent=2,allow_nan=False)
+EDIT_PRIMITIVES={'add','sub','mul','div','mod','eq','ne','lt','le','gt','ge','and','or'}
+def semantic_nodes(obj):
+    # Same exact semantic-position walker used by the real replace_expr
+    # authority. No arbitrary JSON traversal into constants or a second AST.
+    name='_bind_studio_semantic_positions';p=R/'bind-bundle-authority-probe/bundle_store.py'
+    _require(rawsha(p)=='33dc621075072ce95f303c625e7dc28be4ba76b3ccfc31bda3e1f94a97736f6e','语义定位组件已变化','E_ENGINE')
+    if name not in sys.modules:
+        sp=importlib.util.spec_from_file_location(name,p);m=importlib.util.module_from_spec(sp);sys.modules[name]=m;sp.loader.exec_module(m)
+    yield from sys.modules[name].semantic_nodes(obj)
+def editable_expressions(obj):
+    out=[]
+    for path,kind,n in semantic_nodes(obj):
+        if kind=='expr' and n.get('op')=='prim' and n.get('name')in EDIT_PRIMITIVES and len(n.get('args',[]))==2:
+            out.append({'relative_path':list(path),'old_node_sha':digest(n),'primitive':n['name'],'operand_json':[safe_text(x)for x in n['args']]})
+    return {'rows':out[:96],'omitted':max(0,len(out)-96),'scope':'revision-relative actual semantic expressions; explicit edit preview required'}
+
+class Studio:
+    def __init__(self,args):
+        self.args=args;self.lock=threading.BoundedSemaphore(1);self.workspace=args.workspace is not None
+        self.loc=['--workspace',str(args.workspace.resolve())] if self.workspace else ['--source',str(args.source.resolve())]
+        cfg=read_json(args.workspace)if self.workspace else {}
+        self.workspace_kind=cfg.get('kind');self.workspace_edit_profile='composed-semantic-edit-v1' if cfg.get('source_profile')=='composed-v1' else cfg.get('edit_profile')
+        self.allow_note_edit=bool(getattr(args,'allow_note_edit',False))
+        self.notes_enabled=bool(getattr(args,'notes',False)or self.allow_note_edit)
+        _require(not self.notes_enabled or self.workspace,'便签需要真实工作区；普通文件没有持久便签权威','E_READONLY')
+        _require(not self.allow_note_edit or cfg.get('writable') is True and not cfg.get('frozen_head_sha256'),'便签编辑需要明确可写工作区','E_READONLY')
+        # Immutable historical selection is a trusted local CLI option, not
+        # an unchecked browser-selected revision or separate database.
+        hp=getattr(args,'historical_pin',None);self.historical_pin=read_json(hp,4096)if hp else None
+        self.navigation_only=bool(getattr(args,'navigation_only',False))
+        cp=getattr(args,'compare_pins',None);self.compare_pins=read_json(cp,16384)if cp else []
+        if cp:
+            _require(self.workspace and isinstance(self.compare_pins,list) and 1<=len(self.compare_pins)<=7,'版本比较需要同一工作区的本机精确历史Pin列表','E_PIN')
+            for p in self.compare_pins:pin_exact(p)
+        if hp:
+            _require(self.workspace and not args.allow_commit and not args.allow_goal_edit and not self.allow_note_edit,'历史视图必须是只读工作区','E_READONLY');pin_exact(self.historical_pin)
+        if self.navigation_only:
+            _require(not args.allow_commit,'纯源导航模式不发布程序','E_READONLY')
+            _require(not any((args.checked_evidence,args.branch_evidence,args.trace_evidence,args.target_report,args.allow_goal_edit)),'纯源导航模式不读取检查流/执行/批准证据','E_INPUT')
+        self.goal_store=args.goal_store.resolve() if args.goal_store else None
+        self.allow_goal_edit=args.allow_goal_edit
+        from types import SimpleNamespace
+        from studio_goal_edit import Editor
+        self.goal_editor=Editor(self,SimpleNamespace(need=_require,error=LanguageError,canonical=canonical,digest=digest,safe_text=safe_text),getattr(args,'goal_edit_profile','existing'))
+        # Exact host-selected evidence directories, manifest SHA and expected
+        # immutable ProgramPin. Browser cannot select evidence paths or keys.
+        self.frame_specs=[];self.frame_last=None
+        observations=getattr(args,'frame_observation',None)or []
+        _require(len(observations)<=4,'最多四份有界帧观测')
+        if observations:_require(self.goal_store is not None,'帧观测必须关联同一独立目标库','E_PIN')
+        for directory,h,pinpath in observations:
+            _require(isinstance(h,str)and len(h)==64 and all(c in '0123456789abcdef'for c in h),'帧证据须有精确manifest SHA','E_PIN')
+            pp=read_json(Path(pinpath),4096);pin_exact(pp)
+            d=Path(directory).resolve();_require(d.is_dir(),'帧观测需本机可用目录','E_INPUT')
+            self.frame_specs.append((d,h,pp))
+        _require(not self.allow_goal_edit or self.goal_store is not None,'目标草案编辑需要明确本机目标库','E_INPUT')
+        self.allow_commit=False
+        if args.allow_commit:
+            _require(self.workspace,'普通文件只读；工作区才能发布','E_READONLY')
+            cfg=read_json(args.workspace);_require(cfg.get('writable') is True and not cfg.get('frozen_head_sha256'),'配置不是可写权威','E_READONLY')
+            _require(args.checked_evidence is None,'可写工作区须读取新验收证据，不使用固定旧IR','E_PIN')
+            self.allow_commit=True
+        _require(B.is_file() and rawsha(B)==CORE_CLI_SHA,'冻结公开 CLI 不匹配','E_ENGINE')
+        self.overlays=[]
+        for label,path,sha in [('branch',args.branch_evidence,args.branch_sha256),('trace',args.trace_evidence,args.trace_sha256)]:
+            _require(bool(path)==bool(sha),'证据需提供相应 SHA','E_PIN')
+            if path:
+                _require(rawsha(path)==sha,'证据 SHA 不匹配','E_PIN');self.overlays += [f'--{label}-evidence',str(path.resolve()),f'--{label}-evidence-sha256',sha]
+        _require(bool(args.target_report)==bool(args.target_sha256),'目标报告需精确 SHA','E_PIN')
+        if args.target_report:_require(rawsha(args.target_report)==args.target_sha256,'目标报告 SHA 不匹配','E_PIN')
+        # Independent evidence workbench is opt-in; existing session shape
+        # remains unchanged when no host-selected guided/evidence scope exists.
+        self.evidence_workbench=None
+        if any(getattr(args,k,None) for k in ('guided_domain','guided_domain_sha256','guided_pin','guided_use_approved_goal','exploration_observation','repair_evidence','frame_repair_preview')):
+            from types import SimpleNamespace
+            from studio_evidence import Workbench
+            util=SimpleNamespace(need=_require,error=LanguageError,canonical=canonical,digest=digest,rawsha=rawsha,parse_json=parse_json,read_json=read_json,pin_exact=pin_exact,safe_text=safe_text,semantic_nodes=semantic_nodes,cli=B,cli_sha=CORE_CLI_SHA,home=H)
+            self.evidence_workbench=Workbench(self,args,util)
+    def cli(self,command,pin=None,request=None,extra=(),fail=True):
+        # Browser never provides file paths or executable/host grants. Only
+        # these fixed host-selected paths, exact JSON pins, typed requests.
+        _require(rawsha(B)==CORE_CLI_SHA,'冻结公开 CLI 已变化','E_ENGINE')
+        from os import fspath
+        with tempfile.TemporaryDirectory(prefix='studio-request-',dir=H) as d:
+            work=Path(d);cmd=[str(B),command,*self.loc]
+            if self.historical_pin is not None:
+                _require(command in ('query','read','check','run'),'历史修订不可编辑','E_READONLY')
+                _require(pin is None or canonical(pin)==canonical(self.historical_pin),'历史视图必须使用本机固定ProgramPin','E_PIN')
+                pin=self.historical_pin;cmd+=['--historical']
+            if pin is not None:
+                pin_exact(pin);p=work/'pin.json';p.write_bytes(canonical(pin));cmd+=['--pin',str(p)]
+            if request is not None:
+                p=work/'request.json';p.write_bytes(canonical(request));cmd+=['--request-file',str(p)]
+            cmd+=list(map(str,extra))
+            try:r=subprocess.run(cmd,capture_output=True,timeout=180)
+            except subprocess.TimeoutExpired as e:raise LanguageError('E_TIMEOUT','实际 CLI 操作超时')from e
+            _require(rawsha(B)==CORE_CLI_SHA and len(r.stdout)<=2*1024*1024,'实际 CLI 输出或身份不符','E_ENGINE')
+            x=parse_json(r.stdout);_require(isinstance(x,dict) and type(x.get('ok')) is bool,'CLI 回应不符','E_ENGINE')
+            if r.returncode!=0 or not x['ok']:
+                if fail:raise LanguageError(x.get('code','E_CLI'),x.get('error',x.get('message','实际 CLI 拒绝操作')),x)
+                return x
+            if pin is not None and command!='commit':_require(canonical(x.get('program'))==canonical(pin),'CLI ProgramPin 不一致','E_PIN')
+            return x
+    def query(self,pin,req,fail=True):return self.cli('query',pin,req,fail=fail)
+    def notes(self,pin,action,body):
+        _require(self.notes_enabled and self.workspace,'本机会话未启用持久便签','E_READONLY')
+        pin_exact(pin)
+        _require(action in ('list','history','mutate'),'无效便签操作')
+        if self.historical_pin is not None:
+            _require(canonical(pin)==canonical(self.historical_pin),'历史便签视图须使用本机固定ProgramPin','E_PIN')
+            _require(action!='mutate','历史便签视图不能写入','E_READONLY')
+        if action=='mutate':
+            _require(self.allow_note_edit,'本机会话未授权便签编辑','E_READONLY')
+            _require(set(body)=={'pin','notes_pin','request'},'便签编辑字段无效')
+        elif action=='list':
+            _require(set(body)=={'pin','definition','offset','notes_pin','include_deleted'} and type(body['offset'])is int and body['offset']>=0 and type(body['include_deleted'])is bool and (body['definition']is None or isinstance(body['definition'],str)and 0<len(body['definition'])<=512),'便签读取字段无效')
+        else:
+            _require(set(body)=={'pin','note_id','offset','notes_pin'}and isinstance(body['note_id'],str)and len(body['note_id'])==32 and type(body['offset'])is int and body['offset']>=0,'便签历史字段无效')
+        _require(rawsha(B)==CORE_CLI_SHA,'冻结公开 CLI 已变化','E_ENGINE')
+        with tempfile.TemporaryDirectory(prefix='studio-note-',dir=H)as d:
+            work=Path(d);p=work/'program-pin.json';p.write_bytes(canonical(pin))
+            cmd=[str(B),'notes',action,*self.loc,'--pin',str(p)]
+            if self.historical_pin is not None:cmd+=['--historical']
+            if body['notes_pin']is not None:
+                q=work/'note-pin.json';q.write_bytes(canonical(body['notes_pin']));cmd+=['--notes-pin',str(q)]
+            if action=='mutate':
+                q=work/'request.json';q.write_bytes(canonical(body['request']));cmd+=['--request-file',str(q)]
+            else:
+                cmd+=['--offset',str(body['offset'])]
+                if action=='list':
+                    if body['definition']is not None:cmd+=['--definition',body['definition']]
+                    if body['include_deleted']:cmd+=['--include-deleted']
+                else:cmd+=['--note-id',body['note_id']]
+            try:r=subprocess.run(cmd,capture_output=True,timeout=180)
+            except subprocess.TimeoutExpired as e:raise LanguageError('E_TIMEOUT','实际便签操作超时')from e
+            _require(rawsha(B)==CORE_CLI_SHA and len(r.stdout)<=2*1024*1024,'实际便签 CLI 回执不符','E_ENGINE')
+            x=parse_json(r.stdout)
+            if r.returncode!=0 or not x.get('ok'):raise LanguageError(x.get('code','E_CLI'),x.get('error','实际便签操作拒绝'),x)
+            _require(canonical(x['program'])==canonical(pin) and x.get('not_business_approval') is True,'便签回执不能改变程序身份或批准','E_PIN');return x
+    def signature_enabled(self):
+        return self.workspace and self.workspace_kind=='flat' and self.workspace_edit_profile=='semantic-edit-v1' and not self.navigation_only and self.historical_pin is None
+    def signature(self,pin,action,body):
+        # Same pinned V29 command; no server-held candidate or alternate planner.
+        _require(self.signature_enabled(),'此会话未启用普通语义工作区签名草案','E_READONLY')
+        _require(action in ('draft','preview','commit'),'无效签名操作')
+        if action=='commit':_require(self.allow_commit,'本地会话未授权小提交','E_READONLY')
+        pin_exact(pin)
+        def decode(raw,limit=65536):
+            _require(isinstance(raw,str) and 0<len(raw.encode())<=limit,'需要明确有界原始JSON','E_RESOURCE')
+            return parse_json(raw)
+        if action=='draft':
+            _require(set(body)=={'pin','request'} and isinstance(body['request'],dict),'无效签名草案请求')
+            r=copy.deepcopy(body['request'])
+            _require(set(r)=={'definition_id','expected_definition_sha','port_id','type_json','display_order','body_edit'},'签名草案字段无效')
+            r['type']=decode(r.pop('type_json'),4096)
+            if r['body_edit'] is not None:
+                e=r['body_edit'];_require(isinstance(e,dict) and set(e)=={'relative_path','old_node_sha','value_json'},'精确本体表达式字段无效');e['value']=decode(e.pop('value_json'))
+        else:
+            fields={'pin','draft_json','draft_sha256','bindings'}|({'preview_token','candidate_sha256'} if action=='commit' else set())
+            _require(set(body)==fields and isinstance(body['bindings'],list) and len(body['bindings'])<=256,'无效签名绑定请求')
+            d=decode(body['draft_json'],MAX_BODY)
+            _require(isinstance(d,dict) and d.get('program')==pin and digest(d)==body['draft_sha256'],'签名草案身份不符','E_PIN')
+            rows=[]
+            for row in body['bindings']:
+                _require(isinstance(row,dict) and set(row)=={'site_id','owner','relative_path','old_node_sha','value_json'},'精确调用绑定字段无效')
+                q=dict(row);q['value']=decode(q.pop('value_json'));rows.append(q)
+            bindings={'schema':'bind.signature-bindings-v1','draft_sha256':body['draft_sha256'],'bindings':rows}
+        _require(rawsha(B)==CORE_CLI_SHA,'冻结公开 CLI 已变化','E_ENGINE')
+        with tempfile.TemporaryDirectory(prefix='studio-signature-',dir=H) as tmp:
+            w=Path(tmp)
+            def file(name,x):
+                p=w/name;p.write_bytes(canonical(x));return str(p)
+            cmd=[str(B),'signature',action,*self.loc,'--pin',file('pin.json',pin)]
+            if action=='draft':cmd+=['--request-file',file('request.json',r)]
+            else:
+                cmd+=['--draft',file('draft.json',d),'--expect-draft-sha256',body['draft_sha256'],'--bindings',file('bindings.json',bindings)]
+                if action=='commit':
+                    for k in ('preview_token','candidate_sha256'):
+                        v=body[k];_require(isinstance(v,str)and len(v)==64 and all(c in '0123456789abcdef'for c in v),'需要完整已检查候选身份','E_PIN')
+                    cmd+=['--preview-token',body['preview_token'],'--candidate-sha256',body['candidate_sha256']]
+            try:proc=subprocess.run(cmd,capture_output=True,timeout=180)
+            except subprocess.TimeoutExpired as e:raise LanguageError('E_TIMEOUT','真实签名 CLI 操作超时；请重新读取当前权威')from e
+            _require(rawsha(B)==CORE_CLI_SHA and len(proc.stdout)<=2*1024*1024,'实际签名 CLI 输出或身份不符','E_ENGINE')
+            x=parse_json(proc.stdout)
+            if proc.returncode!=0 or not x.get('ok'):raise LanguageError(x.get('code','E_CLI'),x.get('error','实际签名操作拒绝'),x)
+            if action=='commit':
+                new=x['program'];pin_exact(new)
+                _require(x['previous_program']==pin and new['store_id']==pin['store_id'] and new['revision']==pin['revision']+1 and new['source_sha256']==body['candidate_sha256'] and x['gate']['status']=='tested','实际发布回执身份不符；请重新读取权威','E_GATE')
+            else:_require(x['program']==pin,'实际签名 ProgramPin 不符','E_PIN')
+            if action=='draft':
+                _require(digest(x['draft'])==x['draft_sha256'],'实际草案身份不符','E_PIN')
+                # Opaque exact JSON avoids loss of i64 precision in browser.
+                x['draft_json']=canonical(x['draft']).decode()
+                x['site_edge_json']={v['site_id']:safe_text(v['old_edges']) for v in x['draft']['sites']}
+            elif action=='commit':x['publication_json']=safe_text({'program':x['program'],'signature_change':x['signature_change'],'gate':x['gate']})
+            elif action=='preview':
+                _require(x['draft_sha256']==body['draft_sha256'],'实际草案身份不符','E_PIN')
+                x['preview_json']=safe_text(x['preview']) if x.get('preview') is not None else None
+            return x
+    def definition_notes(self,pin,fid):
+        return self.notes(pin,'list',{'pin':pin,'definition':fid,'offset':0,'notes_pin':None,'include_deleted':False}) if self.notes_enabled else None
+    def flow(self,pin,select=None):
+        if self.navigation_only:
+            # Explicitly do not materialize/link/compile the checked program.
+            # Source-only navigation is not a verified execution-flow view.
+            return {'ok':False,'program':pin,'code':'E_PENDING','flow_status':'source_navigation_only','message':'仅源关系导航：未请求生成检查流或轨迹；原源查询所需的校验照常。'}
+        req={'relation':'flow','max_bytes':65536}
+        if select is not None:req['select']=select
+        ext=[]
+        if self.args.checked_evidence:ext+=['--checked-evidence',str(self.args.checked_evidence.resolve())]
+        x=self.cli('query',pin,req,[*ext,*self.overlays],False)
+        if not x['ok'] and self.overlays:
+            # Preserve independent evidence mismatch explicitly. Never attach
+            # an old trace to live head; source and checked flow can still be read.
+            why={'code':x.get('code'),'error':x.get('error')};x=self.cli('query',pin,req,ext,False);x['overlay_warning']=why
+        return x
+    def target(self,pin,flow):
+        if not self.args.target_report:return {'status':'not_supplied','message':'未选择独立目标报告；实现图不替代业务目标。'}
+        p=self.args.target_report;_require(rawsha(p)==self.args.target_sha256,'目标报告字节变化','E_PIN');x=read_json(p)
+        _require(rawsha(p)==self.args.target_sha256,'目标报告字节变化','E_PIN')
+        _require(x.get('schema')=='bind.target-flow-report-v1','独立目标报告格式不支持','E_SCHEMA')
+        if self.goal_store:
+            gh=self.goal_head()['head']
+            if x.get('target',{}).get('sha256')!=gh.get('approved_sha256'):
+                return {'status':'different_or_unknown_goal','message':'对齐报告属于不同独立目标修订；当前目标对应未知。','report_sha256':self.args.target_sha256}
+        if not flow.get('ok') or x.get('program')!=pin or x.get('checked_ir_sha256')!=flow['query']['checked']['checked_ir_sha256']:
+            return {'status':'different_or_unknown_program','message':'目标报告对应另一程序/未知 checked IR；不作为当前版本验证。','report_sha256':self.args.target_sha256}
+        return {'status':'pinned_external_target_report_not_rerun','target':x['target'],'overall_alignment_status':x['overall_alignment_status'],'observation_counts':x['observation_counts'],'structure_status':x['structure_status'],
+            'roles':x['roles'][:64],'edges':x['target_role_edges'][:128],'roles_omitted':max(0,len(x['roles'])-64),'edges_omitted':max(0,len(x['target_role_edges'])-128),'trace_mapping':x['actual_trace_mapping'],'report_sha256':self.args.target_sha256,'scope':x['scope'],'observation_scope':x.get('observation_scope')}
+    def navigation(self,pin=None,offset=0):
+        req={'relation':'contains','max_bytes':65536,'limit':100,'offset':offset}
+        if offset: _require(pin is not None,'分页必须固定版本','E_PIN');req['expected_source_sha256']=pin['source_sha256']
+        x=self.query(pin,req);return {'ok':True,'program':x['program'],'rows':x['query']['rows'],'next_offset':x['query']['next_offset'],'total':x['query']['total']}
+    def session(self):
+        nav=self.navigation(self.historical_pin);pin=nav['program'];flow=self.flow(pin)
+        entry=flow.get('query',{}).get('checked',{}).get('scope_root_def_id')
+        if entry is None and not self.navigation_only and (not self.workspace or self.workspace_kind=='flat'):
+            cr=self.cli('check',pin,fail=False)
+            if cr.get('ok'):entry=cr['core'].get('entry')
+        goal=self.goal_head()if self.goal_store else None
+        self.frame_last=self.frame_state(pin,goal)
+        result={'ok':True,'program':pin,'navigation':nav,'flow':flow,'entry':entry,'target':self.target(pin,flow),'workspace':self.workspace,'workspace_kind':self.workspace_kind,'workspace_edit_profile':self.workspace_edit_profile,'allow_commit':self.allow_commit,'goal':goal,'allow_goal_edit':self.allow_goal_edit,'navigation_only':self.navigation_only,'historical':self.historical_pin is not None,'compare_pins':self.compare_pins,'frame_condition_view':self.frame_last,'notes_enabled':self.notes_enabled,'allow_note_edit':self.allow_note_edit,'signature_draft_enabled':self.signature_enabled()}
+        if self.evidence_workbench is not None and self.evidence_workbench.active():result['evidence_workbench']=self.evidence_workbench.session(pin,goal,self.frame_last)
+        return result
+    def definition(self,pin,fid):
+        _require(isinstance(fid,str) and 0<len(fid)<=512,'稳定定义 ID 无效')
+        x=self.cli('read',pin,extra=['--id',fid,'--max-bytes','65536'],fail=False)
+        if not x['ok']:
+            if x.get('code')!='E_RESOURCE':raise LanguageError(x.get('code','E_SCOPE'),x.get('error','实际定义读取拒绝'),x)
+            # A large definition remains navigable by compact semantic nodes,
+            # not by reconstituting the entire hidden body from a summary.
+            x=self.query(pin,{'relation':'self','select':fid,'max_bytes':8192})
+        rows=x['query']['rows'];_require(len(rows)==1 and rows[0]['id']==fid,'源定义无法展开','E_SCOPE');row=rows[0];flow=self.flow(pin,fid)
+        outgoing=self.query(pin,{'relation':'outgoing','select':fid,'limit':100,'max_bytes':65536},False);references=outgoing.get('query',{}).get('rows',[])
+        if row.get('kind')!='definition':
+            return {'ok':True,'program':pin,'definition':{k:v for k,v in row.items() if k!='source_object'},'display':None,'flow':flow,'outgoing':outgoing,'message':'此对象是导入；不虚构执行体。','constraints':None,'notes':self.definition_notes(pin,fid)}
+        if 'source_object'in row:
+            display=body_projection(row,references,flow.get('query') if flow['ok'] else None)
+            if self.workspace_kind=='flat' and self.workspace_edit_profile not in ('semantic-edit-v1','composed-semantic-edit-v1'):display['editable_expressions']=editable_expressions(row['source_object'])
+        else:
+            display={'blocks':[],'ports':[{'id':p['id'],'display':name(p['id']),'type':typ(p['type'])}for p in row.get('ports',[])],'returns':typ(row.get('returns')),'source_json':'完整定义显示超过上限，使用逐位置准确展开。','coverage':{'display_omitted':True,'unknown_display_operations':None,'display_only':True}}
+        display['semantic_positions']=self.position_index(pin,fid,row['origin']['path'],0)
+        if not self.navigation_only:
+            incoming=self.query(pin,{'relation':'incoming','select':fid,'limit':100,'max_bytes':65536},False);display['incoming_calls']=incoming.get('query',{})
+        else:display['incoming_calls']={'status':'lazy_paged_source_relation'}
+        constraints=x['query'].get('constraint_relations')
+        return {'ok':True,'program':pin,'definition':{k:v for k,v in row.items() if k!='source_object'},'display':display,'flow':flow,'outgoing':{'next_offset':outgoing.get('query',{}).get('next_offset'),'total':outgoing.get('query',{}).get('total'),'ok':outgoing.get('ok')},'constraints':constraints,'constraint_grade':'flat_checked_approval_scope' if self.workspace_kind=='flat' else 'source_relations_from_checked_read' if constraints is not None else 'workspace_policy_separate' if self.workspace else 'no_declared_constraints_or_unsupported','notes':self.definition_notes(pin,fid)}
+    def changes(self,pin,body):
+        _require(bool(self.compare_pins),'本机会话尚未选择历史比较范围','E_READONLY')
+        _require(set(body)=={'pin','section','offset','select'},'版本比较字段无效')
+        req={'relation':'changes','base':self.compare_pins[0],'via':self.compare_pins[1:],'section':body['section'],'offset':body['offset'],'limit':12,'max_bytes':65536,'expected_source_sha256':pin['source_sha256']}
+        if body['select'] is not None:req['select']=body['select']
+        x=self.query(pin,req);q=x['query']
+        _require(q['relation']=='changes' and canonical(q['base'])==canonical(self.compare_pins[0]) and canonical(q['via'])==canonical(self.compare_pins[1:]) and canonical(q['target'])==canonical(pin),'版本比较回执身份不符','E_PIN')
+        return x
+    def references(self,pin,body):
+        _require(set(body)=={'pin','select','relation','offset'},'引用分页字段无效')
+        fid=body['select'];relation=body['relation'];offset=body['offset']
+        _require(isinstance(fid,str) and 0<len(fid)<=512 and relation in ('incoming','outgoing') and type(offset)is int and offset>=0,'引用分页无效')
+        # No traversal here: the existing single-source public relation
+        # query gives precise ownership, ordered ports, digests and coverage.
+        x=self.query(pin,{'relation':relation,'select':fid,'offset':offset,'limit':12,'max_bytes':32768,'expected_source_sha256':pin['source_sha256']})
+        q=x['query']
+        _require(q['select']==fid and q['relation']==relation and q['source_sha256']==pin['source_sha256'] and q['offset']==offset,'引用回执不匹配','E_PIN')
+        return {'ok':True,'program':pin,'references':{k:q[k]for k in ('select','relation','coverage','rows','offset','total','next_offset')}}
+    def delta(self,pin,b,commit=False):
+        _require(not self.navigation_only and self.historical_pin is None,'当前会话仅源导航或历史只读','E_READONLY')
+        if 'semantic_delta_json'in b:return self.general_delta(pin,b,commit)
+        if self.workspace_kind=='flat':return self.expression_delta(pin,b,commit)
+        _require(self.workspace,'普通文件只读；仅已有批准工作区支持受控预览','E_READONLY')
+        fields={'pin','definition_id','fingerprint','port_id','type_from','default_json'}|({'preview_token'}if commit else set())
+        _require(set(b)==fields,'修改请求字段不正确')
+        if commit:_require(self.allow_commit,'本地会话未授权提交','E_READONLY')
+        fid=b['definition_id'];_require(all(isinstance(b[k],str) and 0<len(b[k])<=512 for k in ['definition_id','fingerprint','port_id','type_from']),'端口/定义身份无效')
+        _require(isinstance(b['default_json'],str) and 0<len(b['default_json'].encode())<=32768,'需要明确有界的缺省 JSON 值')
+        # Re-read current exact authoritative object. Use exact supplied
+        # fingerprint, not the rendered body or Chinese text.
+        x=self.cli('read',pin,extra=['--id',fid,'--max-bytes','65536']);row=x['query']['rows'][0]
+        _require(row['fingerprint']==b['fingerprint'],'共享定义已变化，重新读取','E_STALE')
+        _require(b['type_from'] in [p['id']for p in row['ports']],'类型来源端口不存在','E_NOT_FOUND')
+        req={'schema':'bind-compact-delta-v1','base':{k:pin[k]for k in ('store_id','revision','snapshot_sha256','source_sha256')},'target_fingerprint':b['fingerprint'],'scope':'all_direct_calls','edit':{'operation':'add','definition_id':fid,'port_id':b['port_id'],'type_from':b['type_from'],'default_literal':parse_json(b['default_json'])}}
+        result=self.cli('commit' if commit else 'preview',pin,req,extra=['--preview-token',b['preview_token']] if commit else [])
+        # Browser Number cannot preserve every i64. Retain the exact JSON
+        # lexemes for the human preview; the delta uses original raw input.
+        if 'preview' in result:result['preview_json']=safe_text(result['preview'])
+        return result
+
+    def position_index(self,pin,fid,prefix,offset):
+        # Existing exact public query API serves both AI and Studio. Only
+        # compact identities here; exact selected node is separately expanded.
+        x=self.query(pin,{'relation':'contains','select':fid,'offset':offset,'limit':48,'max_bytes':65536,'expected_source_sha256':pin['source_sha256']},False)
+        if not x.get('ok'):return {'rows':[],'offset':offset,'total':None,'next_offset':None,'status':'unsupported_semantic_positions','reason':x.get('error'),'scope':'actual public query rejected; no guessed traversal'}
+        q=x['query'];rows=[]
+        for r in q['rows']:
+            loc=r['locator'];_require(loc[:len(prefix)]==prefix and r['owner']==fid,'实际语义位置/定义身份不符','E_PIN')
+            rows.append({'relative_path':loc[len(prefix):],'locator':loc,'kind':r['kind'],'op':r.get('op')or r['kind'],'port':r.get('port'),'node_sha':r['node_fingerprint'],'target':r.get('target'),'scope':'exact_source_compact_query'})
+        return {'rows':rows,'offset':offset,'total':q['total'],'next_offset':q['next_offset'],'status':'exact_revision_semantic_positions','scope':'existing relation contains; DefID+revision path+node digest, not persistent OpID'}
+    def positions(self,pin,fid,offset):
+        _require(isinstance(fid,str)and type(offset)is int and offset>=0,'语义节点分页无效')
+        x=self.query(pin,{'relation':'self','select':fid,'max_bytes':8192});row=x['query']['rows'][0]
+        _require(row.get('kind')=='definition','无法展开定义','E_SCOPE')
+        return {'ok':True,'program':pin,'definition_id':fid,'definition_fingerprint':row['fingerprint'],'positions':self.position_index(pin,fid,row['origin']['path'],offset)}
+    def position(self,pin,body):
+        _require(set(body)=={'pin','definition_id','locator','node_sha'},'精确语义位置请求字段不正确')
+        fid=body['definition_id'];loc=body['locator'];fp=body['node_sha'];_require(isinstance(fid,str)and isinstance(loc,list)and isinstance(fp,str),'语义位置身份无效')
+        own=self.query(pin,{'relation':'self','select':fid,'max_bytes':8192})['query']['rows'][0];prefix=own['origin']['path']
+        req={'relation':'self','select':fid,'anchor':{'locator':loc,'node_fingerprint':fp},'expand':True,'expected_source_sha256':pin['source_sha256'],'max_bytes':65536}
+        x=self.query(pin,req,False);omitted=False
+        if not x['ok'] and x.get('code')=='E_RESOURCE':req['expand']=False;x=self.query(pin,req);omitted=True
+        elif not x['ok']:raise LanguageError(x.get('code','E_SCOPE'),x.get('error','精确语义位置拒绝'),x)
+        r=x['query']['rows'][0];_require(r['locator']==loc and r['node_fingerprint']==fp and loc[:len(prefix)]==prefix,'实际定位回执不符','E_PIN')
+        n=r.get('source_object');out={'relative_path':loc[len(prefix):],'locator':loc,'kind':r['kind'],'node_sha':fp,'op':n.get('op')if isinstance(n,dict)else None,'node_json':safe_text(n)if 'source_object'in r else None,'node_json_omitted':omitted}
+        if isinstance(n,dict)and n.get('op')=='bind' and isinstance(n.get('target'),str) and n.get('value') is not None:out['local_reference']=n['target']
+        if isinstance(n,dict)and n.get('op')=='call':
+            target=n['target']
+            if self.workspace_edit_profile=='bundle-semantic-v1':
+                # Own source origin is verified by the existing exact query;
+                # route by stable package coordinate, never by short name.
+                o=own['origin'];target=(o['package']+'@'+o['version']+'::'+target)if isinstance(target,str)else target['package']+'@'+target['version']+'::'+target['def']
+            if self.workspace_edit_profile=='bundle-semantic-v1':out['raw_target']=n['target']
+            out.update(target=target,call_ports=[{'id':a['port'],'value_json':safe_text(a['value'])}for a in n['args']])
+        return {'ok':True,'program':pin,'definition_id':fid,'position':out}
+    def general_delta(self,pin,b,commit=False):
+        fields={'pin','semantic_delta_json'}|({'preview_token'}if commit else set())
+        _require(set(b)==fields,'普通语义编辑字段不正确')
+        _require(self.workspace,'普通文件只读；仅已有工作区可预览','E_READONLY')
+        if commit:_require(self.allow_commit,'本地会话未授权提交','E_READONLY')
+        raw=b['semantic_delta_json'];_require(isinstance(raw,str)and 0<len(raw.encode('utf8'))<=MAX_BODY//2,'语义编辑请求超出本机会话上限')
+        req=parse_json(raw);_require(isinstance(req,dict),'普通语义编辑需要对象')
+        if self.workspace_edit_profile in ('semantic-edit-v1','composed-semantic-edit-v1','bundle-semantic-v1'):
+            allowed={'replace_expr','add_definition','remove_definition','add_port','remove_port','retype_port','bind_call_port','redirect_call','semantic_batch'}
+        elif self.workspace_kind=='relationship':
+            allowed={'add_port','remove_port','retype_port','remove_definition','replace_primitive','extract_comparison'}
+            if self.workspace_edit_profile=='bundle-expr-v1':allowed.add('replace_expr')
+        else:allowed=set()
+        _require(req.get('op')in allowed,'当前权威没有此编辑语义；不猜测或绕过gate','E_PENDING')
+        # Whole request user supplied through ordinary public preview/commit,
+        # exact revision pin and old node/definition guards checked by Project.
+        result=self.cli('commit'if commit else'preview',pin,req,extra=['--preview-token',b['preview_token']]if commit else[])
+        if 'preview'in result:result['preview_json']=safe_text(result['preview'])
+        return result
+    def expression_delta(self,pin,b,commit=False):
+        fields={'pin','definition_id','relative_path','old_node_sha','edit'}|({'preview_token'}if commit else set())
+        _require(set(b)==fields,'表达式编辑字段不正确')
+        if commit:_require(self.allow_commit,'本地会话未授权提交','E_READONLY')
+        fid=b['definition_id'];path=b['relative_path'];_require(isinstance(fid,str) and isinstance(path,list) and len(path)<=64,'定义/表达式定位无效')
+        x=self.cli('read',pin,extra=['--id',fid,'--max-bytes','65536']);row=x['query']['rows'][0]
+        actual=next((n for p,k,n in semantic_nodes(row['source_object'])if k=='expr' and list(p)==path),None)
+        _require(actual is not None and digest(actual)==b['old_node_sha'],'当前表达式已变化或不属于可编辑源','E_STALE')
+        _require(actual.get('op')=='prim' and actual.get('name') in EDIT_PRIMITIVES and len(actual.get('args',[]))==2,'不支持此图形表达式编辑','E_PENDING')
+        edit=b['edit'];_require(isinstance(edit,dict),'编辑动作需要对象');v=copy.deepcopy(actual)
+        if edit=={'action':'swap_operands'}:v['args'].reverse()
+        else:
+            _require(set(edit)=={'action','name'}and edit['action']=='set_primitive'and edit['name']in EDIT_PRIMITIVES,'未知图形编辑动作')
+            v['name']=edit['name']
+        _require(digest(v)!=digest(actual),'未修改表达式','E_EDIT')
+        req={'op':'replace_expr','definition_id':fid,'relative_path':path,'old_node_sha':digest(actual),'value':v}
+        result=self.cli('commit'if commit else'preview',pin,req,extra=['--preview-token',b['preview_token']]if commit else[])
+        if 'preview'in result:result['preview_json']=safe_text(result['preview'])
+        return result
+    def goal_call(self,op,extra=(),payloads=(),fail=True):
+        _require(self.goal_store is not None,'本机未选择独立目标库','E_PENDING')
+        _require(op in ('view','frame-check','draft','bind'),'Studio只允许目标阅读、存档观测核验和草案编辑，不能批准','E_READONLY')
+        if op not in ('view','frame-check'):_require(self.allow_goal_edit,'此本机会话未授权编辑目标草案','E_READONLY')
+        _require(rawsha(B)==CORE_CLI_SHA,'冻结公开 CLI 已变化','E_ENGINE')
+        # Host-selected store only; key paths, approval receipts and approve
+        # operations are never accepted from the browser.
+        with tempfile.TemporaryDirectory(prefix='goal-studio-',dir=H)as td:
+            cmd=[str(B),'goal',op,'--store',str(self.goal_store),*map(str,extra)]
+            for flag,v in payloads:
+                f=Path(td)/(flag.lstrip('-')+'.json');f.write_bytes(canonical(v));cmd += [flag,str(f)]
+            try:r=subprocess.run(cmd,capture_output=True,timeout=30)
+            except subprocess.TimeoutExpired as e:raise LanguageError('E_TIMEOUT','实际独立目标权威操作超时')from e
+        _require(rawsha(B)==CORE_CLI_SHA and len(r.stdout)<=4*1024*1024,'目标CLI身份或响应大小不符','E_ENGINE')
+        x=parse_json(r.stdout)
+        if r.returncode or not x.get('ok'):
+            if fail:raise LanguageError(x.get('code','E_GOAL'),x.get('error','实际目标权威拒绝'),x)
+        return x
+    def goal_head(self):
+        head=self.goal_call('view',['--head'])['value'];approved=None
+        if head['approved_revision']>0:approved=self.goal_call('view',['--approved','--revision',head['approved_revision']])['value']
+        return {'head':head,'approved':approved,'approval_is_independent':True,'studio_can_approve':False}
+    def frame_state(self,pin,goal):
+        if not goal or not goal.get('approved'):
+            return {'status':'unknown_no_approved_goal','program':pin,'message':'尚无独立批准目标；不推断允许修改范围。'} if self.frame_specs else None
+        a=goal['approved'];gp=a['pin'];obj=a['object'];root=obj.get('root_def_id')
+        channels={c['id']:c for c in a['payload'].get('channels',[])if isinstance(c,dict)and 'frame_condition'in c};rules={k:c['frame_condition']for k,c in channels.items()}
+        if not rules:return {'status':'unknown_no_frame_condition','program':pin,'goal_pin':gp,'message':'目标没有已批准的帧条件；不从代码猜测。'} if self.frame_specs else None
+        answer={'schema':'bind.studio-frame-observation-view-v1','status':'independent_rule_and_recorded_observations','program':pin,
+            'goal_pin':gp,'root_def_id':root,'authority':obj.get('authority'),'rules':[{'id':k,'role':channels[k].get('role'),'definition':v}for k,v in sorted(rules.items())],
+            'observations':[],'scope':'read_only_existing_goal_frame_check; no program replay or new Project gate'}
+        for path,h,pp in self.frame_specs:
+            # Real frame checker checks exact observed manifest, goal and program
+            # pins and computes relation. Conflict/unknown may intentionally be
+            # a nonzero CLI exit with a validated observation value.
+            try:
+                x=self.goal_call('frame-check',['--approved','--revision',gp['approved_revision'],'--observed-evidence',str(path),'--observed-manifest-sha256',h],payloads=[('--program-pin',pp)],fail=False)
+                r=x.get('value') if isinstance(x,dict)else None
+                if not isinstance(r,dict):raise LanguageError(x.get('code','E_EVIDENCE')if isinstance(x,dict)else'E_EVIDENCE',str(x.get('error')or '真实目标核验未产生观测回执')if isinstance(x,dict)else'真实目标核验未产生观测回执')
+                _require(x.get('goal_operation')=='frame-check'and r.get('schema')=='bind.frame-observation-v1' and r.get('status')in ('observed_match','conflict','unknown'),'目标观测未产生可核验结果 '+str(x.get('code','')if isinstance(x,dict)else''),'E_EVIDENCE')
+                _require((r['status']=='observed_match'and x.get('ok')is True)or(r['status']=='conflict'and x.get('ok')is False and x.get('code')=='E_FLOW_CONFLICT')or(r['status']=='unknown'and x.get('ok')is False and x.get('code')=='E_FRAME_UNKNOWN'),'目标观测退出状态与回执不符','E_EVIDENCE')
+                _require(canonical(r.get('program'))==canonical(pp)and canonical(r.get('approved_goal_pin'))==canonical(gp)and r.get('approved_target_sha256')==gp.get('approved_sha256')and r.get('entry')==root and r.get('source_manifest_sha256')==h,'观测ProgramPin/批准目标Pin/证据manifest/边界不一致','E_PIN')
+                _require(len(canonical(r))<=256*1024,'帧观测过大，无法有界展示','E_RESOURCE')
+                rows=r.get('conditions',[]);_require(isinstance(rows,list)and all(isinstance(c,dict)for c in rows)and len({c.get('id')for c in rows})==len(rows)and all(c.get('id')in rules and canonical(c.get('definition'))==canonical(rules[c['id']])for c in rows),'观测帧条件与批准规则不同','E_PIN')
+                if r['status']!='unknown':_require({c['id']for c in rows}==set(rules),'观测缺少批准条件','E_PIN')
+                answer['observations'].append({'program_scope':'current_exact_pin'if canonical(pp)==canonical(pin)else 'other_exact_revision_or_authority',
+                    'manifest_sha256':h,'receipt':r,'receipt_sha256':digest(r)})
+            except LanguageError as e:
+                # Never attach a failed/foreign observation as matching status.
+                answer['observations'].append({'program_scope':'unavailable','expected_program':pp,'manifest_sha256':h,'status':'unknown','code':e.code,'message':str(e)})
+        return answer
+    def frame_preview(self,pin,preview):
+        prior=self.frame_last
+        if not prior:return None
+        if not isinstance(prior,dict)or prior.get('schema')!='bind.studio-frame-observation-view-v1':
+            return {'status':'unknown','message':'当前无可核验的独立帧规则。候选未执行。'}
+        gp=prior['goal_pin'];head=self.goal_call('view',['--head'],fail=False)
+        h=head.get('value',{})
+        if not head.get('ok')or not isinstance(h,dict)or h.get('approved_revision')!=gp.get('approved_revision')or h.get('approved_sha256')!=gp.get('approved_sha256')or canonical(prior['program'])!=canonical(pin):
+            return {'status':'unknown','message':'程序或独立批准目标已变化；需重新读取规则，不能复用旧观测。'}
+        impact=preview.get('impact')or preview.get('change')or preview
+        closure=impact.get('reverse_dependency_closure');changed=impact.get('changed_definitions',[])
+        root=prior['root_def_id'];candidate=preview.get('candidate_source_sha256')or impact.get('candidate_bundle_sha')
+        found=isinstance(closure,list)and root in closure or isinstance(changed,list)and root in changed
+        related=[]
+        for o in prior['observations']:
+            r=o.get('receipt')
+            if isinstance(r,dict)and candidate and r['program']['source_sha256']==candidate:
+                violations=[{'condition_id':c['id'],'path':v['path'],'kind':v['kind']}for c in r.get('conditions',[])for v in c.get('violations',[])]
+                related.append({'recorded_program':r['program'],'recorded_status':r['status'],'receipt_sha256':o['receipt_sha256'],'prior_observed_violations':violations[:12],'omitted_prior_violations':max(0,len(violations)-12)+sum(c.get('omitted_violations',0)for c in r.get('conditions',[])),
+                    'scope':'same_source_content_observation_not_candidate_run_or_approval'})
+        return {'schema':'bind.studio-frame-preview-v1','status':'candidate_unknown_not_executed','program':pin,'candidate_source_sha256':candidate,
+            'goal_pin':gp,'root_def_id':root,'rule_ids':[r['id']for r in prior['rules']],'rules':prior['rules'],
+            'impact_status':'root_in_actual_reported_explicit_impact'if found else 'unknown_from_reported_impact_not_proof_of_no_effect',
+            'known_changed_definitions':changed if isinstance(changed,list) else [],
+            'source_matched_recorded_observations':related,'scope':'informational_preview_not_new_Project_gate_no_automatic_approval'}
+    def goal_view(self,request):
+        if set(request)=={'revision'}:
+            n=request['revision'];_require(type(n)is int and n>0,'已批准目标修订必须是正整数')
+            return self.goal_call('view',['--approved','--revision',n])
+        if set(request)=={'draft_id'}:
+            _require(isinstance(request['draft_id'],str),'草案ID无效');return self.goal_editor.view_draft(request['draft_id'])
+        raise LanguageError('E_INPUT','请选择目标历史或草案')
+    def goal_new_draft(self,b):
+        _require(b=={},'草案从目标权威当前已批准内容创建')
+        return self.goal_editor.new_draft()
+    def goal_edit_role(self,b):
+        _require(set(b)=={'draft_pin','node_id','role','obligation'},'目标草案编辑字段不正确')
+        dp=b['draft_pin'];nid=b['node_id'];_require(isinstance(dp,dict) and isinstance(nid,str)and isinstance(b['role'],str),'无效目标草案身份')
+        current=self.goal_editor.current(dp)
+        node=next((n for n in current['payload']['nodes']if n['id']==nid),None);_require(node is not None,'目标角色已不存在','E_REF')
+        value={**node,'role':b['role']}
+        if node['kind']=='obligation':
+            _require(isinstance(b['obligation'],dict),'普通约束引用需明确');value['obligation']=b['obligation']
+        else:_require(b['obligation']is None,'只有义务角色能连接普通约束')
+        return self.goal_editor.bind_delta(dp,current['payload'],[{'section':'nodes','id':nid,'value':value}])
+
+class _EditorServer(ThreadingHTTPServer):
+    daemon_threads=True
+    def __init__(self,studio,port):
+        self.studio=studio;self.token=secrets.token_urlsafe(32)
+        super().__init__(('127.0.0.1',port),_Handler)
+        self.origin=f'http://127.0.0.1:{self.server_port}';self.host=f'127.0.0.1:{self.server_port}'
+
+def make_server(args):
+    _require(type(args.port) is int and 0<=args.port<=65535,'无效端口')
+    return _EditorServer(Studio(args),args.port)
+
+class _Handler(BaseHTTPRequestHandler):
+    protocol_version = "HTTP/1.0"
+    server_version = "BindStudio"
+    sys_version = ""
+
+    def setup(self):
+        super().setup()
+        self.connection.settimeout(15)
+
+    def log_message(self, format, *args):
+        # Avoid logging request paths, tokens or program data.
+        pass
+
+    def _reply(self, status, data, mime="application/json; charset=utf-8"):
+        content = canonical(data) if not isinstance(data, bytes) else data
+        self.send_response(status)
+        self.send_header("Content-Type", mime)
+        self.send_header("Content-Length", str(len(content)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("X-Frame-Options", "DENY")
+        self.send_header("Cross-Origin-Resource-Policy", "same-origin")
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("Content-Security-Policy",
+                         "default-src 'none'; script-src 'self'; style-src 'self'; "
+                         "connect-src 'self'; img-src 'self'; frame-ancestors 'none'; "
+                         "base-uri 'none'; form-action 'none'")
+        self.end_headers()
+        try:
+            self.wfile.write(content)
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+
+    def _error(self, status, code, message):
+        self._reply(status, {"ok": False, "code": code, "message": message})
+
+    def _authorized(self, write=False):
+        # The listener is bound solely to IPv4 loopback. Host protects against DNS rebinding.
+        hosts = self.headers.get_all("Host", [])
+        origins = self.headers.get_all("Origin", [])
+        sites = self.headers.get_all("Sec-Fetch-Site", [])
+        if (not ipaddress.ip_address(self.client_address[0]).is_loopback
+                or hosts != [self.server.host]
+                or (origins and origins != [self.server.origin])
+                or (sites and (len(sites) != 1 or sites[0] not in ("same-origin", "none")))):
+            self._error(403, "E_ORIGIN", "local same-origin requests only")
+            return False
+        if write:
+            tokens = self.headers.get_all("X-Editor-Token", [])
+            if (origins != [self.server.origin] or len(tokens) != 1 or not tokens[0].isascii()
+                    or not secrets.compare_digest(tokens[0], self.server.token)):
+                self._error(403, "E_ORIGIN", "mutations require same-origin and the editor session token")
+                return False
+        return True
+
+    def _target(self):
+        _require(len(self.path) <= MAX_QUERY, "request target too long")
+        try:
+            url = urlsplit(self.path)
+        except ValueError as exc:
+            raise LanguageError("E_INPUT", "invalid request target") from exc
+        _require(not url.scheme and not url.netloc and not url.fragment and url.path.startswith("/"),
+                 "absolute request target not allowed")
+        return url
+
+    def _language_error(self,e):
+        status=409 if e.code in ('E_STALE','E_PIN','E_CONFLICT')else 403 if e.code=='E_READONLY'else 422
+        self._reply(status,{'ok':False,'code':e.code,'message':str(e),'detail':e.data})
+    def do_GET(self):
+        if not self._authorized():return
+        try:
+            url=self._target();_require(not url.query,'不接受动态路径')
+            if url.path in STATIC_FILES:
+                p,m=STATIC_FILES[url.path];self._reply(200,(ASSETS/p).read_bytes(),m);return
+            if url.path=='/api/session':
+                with self.server.studio.lock:x=self.server.studio.session()
+                self._reply(200,{**x,'token':self.server.token});return
+            self._error(404,'E_ROUTE','unknown route')
+        except LanguageError as e:self._language_error(e)
+        except (ValueError,OSError,KeyError,RecursionError) as e:self._error(400,'E_INPUT','无效本地数据')
+    def do_POST(self):
+        if not self._authorized(write=True):return
+        try:
+            url=self._target();_require(not url.query,'不接受动态路径')
+            if url.path not in ('/api/navigation','/api/definition','/api/positions','/api/position','/api/references','/api/changes','/api/preview','/api/commit','/api/goal-view','/api/goal-draft','/api/goal-role','/api/goal-edit','/api/explore-guided','/api/evidence-locate','/api/repair-diagnose','/api/notes-list','/api/notes-history','/api/notes-mutate','/api/signature-draft','/api/signature-preview','/api/signature-commit'):
+                self._error(404,'E_ROUTE','unknown route');return
+            types=self.headers.get_all('Content-Type',[]);lengths=self.headers.get_all('Content-Length',[])
+            _require(types==['application/json'] and not self.headers.get_all('Transfer-Encoding',[]) and not self.headers.get_all('Content-Encoding',[]),'仅application/json，无编码传输')
+            _require(len(lengths)==1 and lengths[0].isascii() and lengths[0].isdigit() and len(lengths[0])<=10,'无效内容长度')
+            n=int(lengths[0]);_require(0<n<=MAX_BODY,'请求体超出上限','E_RESOURCE')
+            raw=self.rfile.read(n);_require(len(raw)==n,'不完整请求体');body=parse_json(raw)
+            _require(isinstance(body,dict),'请求体必须对象');s=self.server.studio
+            if url.path.startswith('/api/goal-'):
+                with s.lock:
+                    x=s.goal_view(body)if url.path=='/api/goal-view'else s.goal_new_draft(body)if url.path=='/api/goal-draft'else s.goal_editor.edit(body)if url.path=='/api/goal-edit'else s.goal_edit_role(body)
+                self._reply(200,x);return
+            pin=body.get('pin');pin_exact(pin)
+            with s.lock:
+                if url.path=='/api/navigation':
+                    _require(set(body)=={'pin','offset'} and type(body['offset'])is int and body['offset']>=0,'无效分页')
+                    x=s.navigation(pin,body['offset'])
+                elif url.path=='/api/definition':
+                    _require(set(body)=={'pin','select'},'无效定义选择');x=s.definition(pin,body['select'])
+                elif url.path=='/api/positions':
+                    _require(set(body)=={'pin','definition_id','offset'},'无效语义节点分页');x=s.positions(pin,body['definition_id'],body['offset'])
+                elif url.path=='/api/position':x=s.position(pin,body)
+                elif url.path in ('/api/notes-list','/api/notes-history','/api/notes-mutate'):
+                    x=s.notes(pin,url.path.split('-')[-1],body)
+                elif url.path in ('/api/signature-draft','/api/signature-preview','/api/signature-commit'):
+                    x=s.signature(pin,url.path.split('-')[-1],body)
+                elif url.path=='/api/references':x=s.references(pin,body)
+                elif url.path=='/api/changes':x=s.changes(pin,body)
+                elif url.path=='/api/explore-guided':
+                    _require(s.evidence_workbench is not None,'本机未授权证据工作台','E_READONLY');x=s.evidence_workbench.explore(pin,body)
+                elif url.path=='/api/evidence-locate':
+                    _require(s.evidence_workbench is not None,'本机未授权证据工作台','E_READONLY');x=s.evidence_workbench.locate(pin,body)
+                elif url.path=='/api/repair-diagnose':
+                    _require(s.evidence_workbench is not None,'本机未授权证据工作台','E_READONLY');x=s.evidence_workbench.diagnose(pin,body)
+                else:
+                    x=s.delta(pin,body,url.path=='/api/commit')
+                    if url.path=='/api/preview' and isinstance(x.get('preview'),dict):
+                        frame=s.frame_preview(pin,x['preview'])
+                        if frame is not None:x['frame_preview']=frame
+            self._reply(200,x)
+        except LanguageError as e:self._language_error(e)
+        except (ValueError,OSError,KeyError,RecursionError)as e:self._error(400,'E_INPUT','无效请求或本地数据')
+    def do_OPTIONS(self):self._error(403,'E_ORIGIN','cross-origin API unavailable')
+
+def parser():
+    p=argparse.ArgumentParser(description=__doc__);m=p.add_mutually_exclusive_group(required=True);m.add_argument('--source',type=Path);m.add_argument('--workspace',type=Path)
+    p.add_argument('--compare-pins',type=Path,help='local JSON list of exact earlier ProgramPins to compare with selected snapshot');p.add_argument('--navigation-only',action='store_true',help='read only source hierarchy and reference relations, no flow materialization');p.add_argument('--historical-pin',type=Path,help='local exact read-only ProgramPin file');p.add_argument('--port',type=int,default=0);p.add_argument('--checked-evidence',type=Path);p.add_argument('--allow-commit',action='store_true')
+    p.add_argument('--branch-evidence',type=Path);p.add_argument('--branch-sha256');p.add_argument('--trace-evidence',type=Path);p.add_argument('--trace-sha256');p.add_argument('--target-report',type=Path);p.add_argument('--target-sha256');p.add_argument('--goal-store',type=Path);p.add_argument('--frame-observation',nargs=3,action='append',metavar=('DIR','MANIFEST_SHA','PROGRAM_PIN_FILE'),help='local pinned recorded frame evidence (up to four)');p.add_argument('--allow-goal-edit',action='store_true');p.add_argument('--goal-edit-profile',choices=('existing','ordinary','runtime-leaf','frame'),default='existing',help='explicit local goal draft profile; existing selects exact current document, no approval')
+    p.add_argument('--notes',action='store_true',help='read actual workspace metadata annotations; no program mutation');p.add_argument('--allow-note-edit',action='store_true',help='explicit local permission for independent annotation changes, not program commit or approval')
+    p.add_argument('--guided-domain',type=Path);p.add_argument('--guided-domain-sha256');p.add_argument('--guided-pin',type=Path)
+    p.add_argument('--guided-max-executions',type=int,default=3);p.add_argument('--guided-max-total-budget',type=int,default=150000);p.add_argument('--guided-max-runs',type=int,default=1)
+    p.add_argument('--guided-use-approved-goal',action='store_true')
+    p.add_argument('--exploration-observation',nargs=2,action='append',metavar=('DIR','MANIFEST_SHA'))
+    p.add_argument('--repair-evidence',nargs=2,metavar=('FILE','SHA'));p.add_argument('--frame-repair-preview',action='store_true')
+    return p
+
+def main():
+    a=parser().parse_args()
+    try:
+        with make_server(a)as s:
+            print(s.origin,flush=True);s.serve_forever()
+    except KeyboardInterrupt:return 0
+    except LanguageError as e:print(canonical({'ok':False,'code':e.code,'error':str(e)}).decode(),file=sys.stderr);return 1
+if __name__=='__main__':raise SystemExit(main())

@@ -1,0 +1,2467 @@
+{
+  "defs": {
+    "byte_problem_text": {
+      "body": [
+        {
+          "cases": {
+            "ByteOutOfRange": {
+              "bind": "bad",
+              "body": [
+                {
+                  "op": "end",
+                  "value": {
+                    "args": [
+                      {
+                        "op": "const",
+                        "value": "byte outside 0..255 at "
+                      },
+                      {
+                        "args": [
+                          {
+                            "args": [
+                              {
+                                "id": "bad",
+                                "op": "ref"
+                              },
+                              {
+                                "op": "const",
+                                "value": "offset"
+                              }
+                            ],
+                            "name": "get",
+                            "op": "prim"
+                          }
+                        ],
+                        "name": "i64_text",
+                        "op": "prim"
+                      }
+                    ],
+                    "name": "concat",
+                    "op": "prim"
+                  }
+                }
+              ]
+            },
+            "InvalidUtf8": {
+              "bind": "invalid",
+              "body": [
+                {
+                  "op": "end",
+                  "value": {
+                    "args": [
+                      {
+                        "op": "const",
+                        "value": "invalid UTF-8 at byte "
+                      },
+                      {
+                        "args": [
+                          {
+                            "args": [
+                              {
+                                "id": "invalid",
+                                "op": "ref"
+                              },
+                              {
+                                "op": "const",
+                                "value": "offset"
+                              }
+                            ],
+                            "name": "get",
+                            "op": "prim"
+                          }
+                        ],
+                        "name": "i64_text",
+                        "op": "prim"
+                      }
+                    ],
+                    "name": "concat",
+                    "op": "prim"
+                  }
+                }
+              ]
+            }
+          },
+          "op": "match",
+          "value": {
+            "id": "problem",
+            "op": "ref"
+          }
+        }
+      ],
+      "params": {
+        "problem": {
+          "sum": {
+            "ByteOutOfRange": {
+              "record": {
+                "offset": "i64",
+                "value": "i64"
+              }
+            },
+            "InvalidUtf8": {
+              "record": {
+                "offset": "i64"
+              }
+            }
+          }
+        }
+      },
+      "returns": "text"
+    },
+    "import_batch": {
+      "body": [
+        {
+          "cases": {
+            "Error": {
+              "bind": "problem",
+              "body": [
+                {
+                  "op": "end",
+                  "value": {
+                    "case": "Error",
+                    "op": "variant",
+                    "type": {
+                      "sum": {
+                        "Error": {
+                          "sum": {
+                            "DecodeBytes": {
+                              "sum": {
+                                "ByteOutOfRange": {
+                                  "record": {
+                                    "offset": "i64",
+                                    "value": "i64"
+                                  }
+                                },
+                                "InvalidUtf8": {
+                                  "record": {
+                                    "offset": "i64"
+                                  }
+                                }
+                              }
+                            },
+                            "DelimiterEmpty": "unit"
+                          }
+                        },
+                        "Ok": {
+                          "record": {
+                            "accepted": {
+                              "list": {
+                                "record": {
+                                  "line": "i64",
+                                  "quantity": "i64",
+                                  "sku": "text"
+                                }
+                              }
+                            },
+                            "accepted_count": "i64",
+                            "errors": {
+                              "list": {
+                                "record": {
+                                  "line": "i64",
+                                  "problem": {
+                                    "sum": {
+                                      "BadQuantity": {
+                                        "sum": {
+                                          "InvalidDigit": {
+                                            "record": {
+                                              "byte": "i64",
+                                              "offset": "i64"
+                                            }
+                                          },
+                                          "MissingDigits": "unit",
+                                          "Overflow": {
+                                            "record": {
+                                              "offset": "i64"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "DelimiterEmpty": "unit",
+                                      "EmptySku": "unit",
+                                      "QuantityOutOfRange": "i64",
+                                      "WrongFields": "i64"
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "rejected_count": "i64",
+                            "total": "i64"
+                          }
+                        }
+                      }
+                    },
+                    "value": {
+                      "case": "DecodeBytes",
+                      "op": "variant",
+                      "type": {
+                        "sum": {
+                          "DecodeBytes": {
+                            "sum": {
+                              "ByteOutOfRange": {
+                                "record": {
+                                  "offset": "i64",
+                                  "value": "i64"
+                                }
+                              },
+                              "InvalidUtf8": {
+                                "record": {
+                                  "offset": "i64"
+                                }
+                              }
+                            }
+                          },
+                          "DelimiterEmpty": "unit"
+                        }
+                      },
+                      "value": {
+                        "id": "problem",
+                        "op": "ref"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "Ok": {
+              "bind": "text",
+              "body": [
+                {
+                  "op": "end",
+                  "value": {
+                    "args": [
+                      {
+                        "port": "value",
+                        "value": {
+                          "id": "text",
+                          "op": "ref"
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": "process_text"
+                  }
+                }
+              ]
+            }
+          },
+          "op": "match",
+          "value": {
+            "args": [
+              {
+                "port": "bytes",
+                "value": {
+                  "id": "bytes",
+                  "op": "ref"
+                }
+              }
+            ],
+            "op": "call",
+            "target": {
+              "def": "bytes.decode_utf8",
+              "package": "Bind.Std",
+              "version": "5"
+            }
+          }
+        }
+      ],
+      "params": {
+        "bytes": {
+          "list": "i64"
+        }
+      },
+      "returns": {
+        "sum": {
+          "Error": {
+            "sum": {
+              "DecodeBytes": {
+                "sum": {
+                  "ByteOutOfRange": {
+                    "record": {
+                      "offset": "i64",
+                      "value": "i64"
+                    }
+                  },
+                  "InvalidUtf8": {
+                    "record": {
+                      "offset": "i64"
+                    }
+                  }
+                }
+              },
+              "DelimiterEmpty": "unit"
+            }
+          },
+          "Ok": {
+            "record": {
+              "accepted": {
+                "list": {
+                  "record": {
+                    "line": "i64",
+                    "quantity": "i64",
+                    "sku": "text"
+                  }
+                }
+              },
+              "accepted_count": "i64",
+              "errors": {
+                "list": {
+                  "record": {
+                    "line": "i64",
+                    "problem": {
+                      "sum": {
+                        "BadQuantity": {
+                          "sum": {
+                            "InvalidDigit": {
+                              "record": {
+                                "byte": "i64",
+                                "offset": "i64"
+                              }
+                            },
+                            "MissingDigits": "unit",
+                            "Overflow": {
+                              "record": {
+                                "offset": "i64"
+                              }
+                            }
+                          }
+                        },
+                        "DelimiterEmpty": "unit",
+                        "EmptySku": "unit",
+                        "QuantityOutOfRange": "i64",
+                        "WrongFields": "i64"
+                      }
+                    }
+                  }
+                }
+              },
+              "rejected_count": "i64",
+              "total": "i64"
+            }
+          }
+        }
+      }
+    },
+    "import_json": {
+      "body": [
+        {
+          "op": "end",
+          "value": {
+            "args": [
+              {
+                "port": "batch",
+                "value": {
+                  "args": [
+                    {
+                      "port": "bytes",
+                      "value": {
+                        "id": "bytes",
+                        "op": "ref"
+                      }
+                    }
+                  ],
+                  "op": "call",
+                  "target": "import_batch"
+                }
+              }
+            ],
+            "op": "call",
+            "target": "report_json"
+          }
+        }
+      ],
+      "params": {
+        "bytes": {
+          "list": "i64"
+        }
+      },
+      "returns": "text"
+    },
+    "not_blank": {
+      "body": [
+        {
+          "op": "end",
+          "value": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "port": "value",
+                    "value": {
+                      "args": [
+                        {
+                          "id": "item",
+                          "op": "ref"
+                        },
+                        {
+                          "op": "const",
+                          "value": "item"
+                        }
+                      ],
+                      "name": "get",
+                      "op": "prim"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "text.trim_ascii",
+                  "package": "Bind.Std",
+                  "version": "5"
+                }
+              },
+              {
+                "op": "const",
+                "value": ""
+              }
+            ],
+            "name": "ne",
+            "op": "prim"
+          }
+        }
+      ],
+      "params": {
+        "item": {
+          "record": {
+            "index": "i64",
+            "item": "text"
+          }
+        }
+      },
+      "returns": "bool"
+    },
+    "parse_problem_text": {
+      "body": [
+        {
+          "cases": {
+            "InvalidDigit": {
+              "bind": "bad",
+              "body": [
+                {
+                  "op": "end",
+                  "value": {
+                    "args": [
+                      {
+                        "op": "const",
+                        "value": "invalid digit at byte "
+                      },
+                      {
+                        "args": [
+                          {
+                            "args": [
+                              {
+                                "id": "bad",
+                                "op": "ref"
+                              },
+                              {
+                                "op": "const",
+                                "value": "offset"
+                              }
+                            ],
+                            "name": "get",
+                            "op": "prim"
+                          }
+                        ],
+                        "name": "i64_text",
+                        "op": "prim"
+                      }
+                    ],
+                    "name": "concat",
+                    "op": "prim"
+                  }
+                }
+              ]
+            },
+            "MissingDigits": {
+              "body": [
+                {
+                  "op": "end",
+                  "value": {
+                    "op": "const",
+                    "value": "missing digits"
+                  }
+                }
+              ]
+            },
+            "Overflow": {
+              "bind": "bad_overflow",
+              "body": [
+                {
+                  "op": "end",
+                  "value": {
+                    "args": [
+                      {
+                        "op": "const",
+                        "value": "overflow at byte "
+                      },
+                      {
+                        "args": [
+                          {
+                            "args": [
+                              {
+                                "id": "bad_overflow",
+                                "op": "ref"
+                              },
+                              {
+                                "op": "const",
+                                "value": "offset"
+                              }
+                            ],
+                            "name": "get",
+                            "op": "prim"
+                          }
+                        ],
+                        "name": "i64_text",
+                        "op": "prim"
+                      }
+                    ],
+                    "name": "concat",
+                    "op": "prim"
+                  }
+                }
+              ]
+            }
+          },
+          "op": "match",
+          "value": {
+            "id": "problem",
+            "op": "ref"
+          }
+        }
+      ],
+      "params": {
+        "problem": {
+          "sum": {
+            "InvalidDigit": {
+              "record": {
+                "byte": "i64",
+                "offset": "i64"
+              }
+            },
+            "MissingDigits": "unit",
+            "Overflow": {
+              "record": {
+                "offset": "i64"
+              }
+            }
+          }
+        }
+      },
+      "returns": "text"
+    },
+    "parse_row": {
+      "body": [
+        {
+          "op": "bind",
+          "target": "line",
+          "value": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "id": "item",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": "index"
+                  }
+                ],
+                "name": "get",
+                "op": "prim"
+              },
+              {
+                "op": "const",
+                "value": 1
+              }
+            ],
+            "name": "add",
+            "op": "prim"
+          }
+        },
+        {
+          "cases": {
+            "Error": {
+              "body": [
+                {
+                  "op": "end",
+                  "value": {
+                    "case": "Error",
+                    "op": "variant",
+                    "type": {
+                      "sum": {
+                        "Error": {
+                          "record": {
+                            "line": "i64",
+                            "problem": {
+                              "sum": {
+                                "BadQuantity": {
+                                  "sum": {
+                                    "InvalidDigit": {
+                                      "record": {
+                                        "byte": "i64",
+                                        "offset": "i64"
+                                      }
+                                    },
+                                    "MissingDigits": "unit",
+                                    "Overflow": {
+                                      "record": {
+                                        "offset": "i64"
+                                      }
+                                    }
+                                  }
+                                },
+                                "DelimiterEmpty": "unit",
+                                "EmptySku": "unit",
+                                "QuantityOutOfRange": "i64",
+                                "WrongFields": "i64"
+                              }
+                            }
+                          }
+                        },
+                        "Ok": {
+                          "record": {
+                            "line": "i64",
+                            "quantity": "i64",
+                            "sku": "text"
+                          }
+                        }
+                      }
+                    },
+                    "value": {
+                      "fields": {
+                        "line": {
+                          "id": "line",
+                          "op": "ref"
+                        },
+                        "problem": {
+                          "case": "DelimiterEmpty",
+                          "op": "variant",
+                          "type": {
+                            "sum": {
+                              "BadQuantity": {
+                                "sum": {
+                                  "InvalidDigit": {
+                                    "record": {
+                                      "byte": "i64",
+                                      "offset": "i64"
+                                    }
+                                  },
+                                  "MissingDigits": "unit",
+                                  "Overflow": {
+                                    "record": {
+                                      "offset": "i64"
+                                    }
+                                  }
+                                }
+                              },
+                              "DelimiterEmpty": "unit",
+                              "EmptySku": "unit",
+                              "QuantityOutOfRange": "i64",
+                              "WrongFields": "i64"
+                            }
+                          },
+                          "value": {
+                            "op": "const",
+                            "value": null
+                          }
+                        }
+                      },
+                      "op": "record"
+                    }
+                  }
+                }
+              ]
+            },
+            "Ok": {
+              "bind": "fields",
+              "body": [
+                {
+                  "body": [
+                    {
+                      "op": "end",
+                      "value": {
+                        "case": "Error",
+                        "op": "variant",
+                        "type": {
+                          "sum": {
+                            "Error": {
+                              "record": {
+                                "line": "i64",
+                                "problem": {
+                                  "sum": {
+                                    "BadQuantity": {
+                                      "sum": {
+                                        "InvalidDigit": {
+                                          "record": {
+                                            "byte": "i64",
+                                            "offset": "i64"
+                                          }
+                                        },
+                                        "MissingDigits": "unit",
+                                        "Overflow": {
+                                          "record": {
+                                            "offset": "i64"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "DelimiterEmpty": "unit",
+                                    "EmptySku": "unit",
+                                    "QuantityOutOfRange": "i64",
+                                    "WrongFields": "i64"
+                                  }
+                                }
+                              }
+                            },
+                            "Ok": {
+                              "record": {
+                                "line": "i64",
+                                "quantity": "i64",
+                                "sku": "text"
+                              }
+                            }
+                          }
+                        },
+                        "value": {
+                          "fields": {
+                            "line": {
+                              "id": "line",
+                              "op": "ref"
+                            },
+                            "problem": {
+                              "case": "WrongFields",
+                              "op": "variant",
+                              "type": {
+                                "sum": {
+                                  "BadQuantity": {
+                                    "sum": {
+                                      "InvalidDigit": {
+                                        "record": {
+                                          "byte": "i64",
+                                          "offset": "i64"
+                                        }
+                                      },
+                                      "MissingDigits": "unit",
+                                      "Overflow": {
+                                        "record": {
+                                          "offset": "i64"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "DelimiterEmpty": "unit",
+                                  "EmptySku": "unit",
+                                  "QuantityOutOfRange": "i64",
+                                  "WrongFields": "i64"
+                                }
+                              },
+                              "value": {
+                                "args": [
+                                  {
+                                    "id": "fields",
+                                    "op": "ref"
+                                  }
+                                ],
+                                "name": "len",
+                                "op": "prim"
+                              }
+                            }
+                          },
+                          "op": "record"
+                        }
+                      }
+                    }
+                  ],
+                  "cond": {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "id": "fields",
+                            "op": "ref"
+                          }
+                        ],
+                        "name": "len",
+                        "op": "prim"
+                      },
+                      {
+                        "op": "const",
+                        "value": 2
+                      }
+                    ],
+                    "name": "ne",
+                    "op": "prim"
+                  },
+                  "else": [],
+                  "mode": "once",
+                  "op": "activate"
+                },
+                {
+                  "op": "bind",
+                  "target": "sku",
+                  "value": {
+                    "args": [
+                      {
+                        "port": "value",
+                        "value": {
+                          "args": [
+                            {
+                              "id": "fields",
+                              "op": "ref"
+                            },
+                            {
+                              "op": "const",
+                              "value": 0
+                            }
+                          ],
+                          "name": "get",
+                          "op": "prim"
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": {
+                      "def": "text.trim_ascii",
+                      "package": "Bind.Std",
+                      "version": "5"
+                    }
+                  }
+                },
+                {
+                  "body": [
+                    {
+                      "op": "end",
+                      "value": {
+                        "case": "Error",
+                        "op": "variant",
+                        "type": {
+                          "sum": {
+                            "Error": {
+                              "record": {
+                                "line": "i64",
+                                "problem": {
+                                  "sum": {
+                                    "BadQuantity": {
+                                      "sum": {
+                                        "InvalidDigit": {
+                                          "record": {
+                                            "byte": "i64",
+                                            "offset": "i64"
+                                          }
+                                        },
+                                        "MissingDigits": "unit",
+                                        "Overflow": {
+                                          "record": {
+                                            "offset": "i64"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "DelimiterEmpty": "unit",
+                                    "EmptySku": "unit",
+                                    "QuantityOutOfRange": "i64",
+                                    "WrongFields": "i64"
+                                  }
+                                }
+                              }
+                            },
+                            "Ok": {
+                              "record": {
+                                "line": "i64",
+                                "quantity": "i64",
+                                "sku": "text"
+                              }
+                            }
+                          }
+                        },
+                        "value": {
+                          "fields": {
+                            "line": {
+                              "id": "line",
+                              "op": "ref"
+                            },
+                            "problem": {
+                              "case": "EmptySku",
+                              "op": "variant",
+                              "type": {
+                                "sum": {
+                                  "BadQuantity": {
+                                    "sum": {
+                                      "InvalidDigit": {
+                                        "record": {
+                                          "byte": "i64",
+                                          "offset": "i64"
+                                        }
+                                      },
+                                      "MissingDigits": "unit",
+                                      "Overflow": {
+                                        "record": {
+                                          "offset": "i64"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "DelimiterEmpty": "unit",
+                                  "EmptySku": "unit",
+                                  "QuantityOutOfRange": "i64",
+                                  "WrongFields": "i64"
+                                }
+                              },
+                              "value": {
+                                "op": "const",
+                                "value": null
+                              }
+                            }
+                          },
+                          "op": "record"
+                        }
+                      }
+                    }
+                  ],
+                  "cond": {
+                    "args": [
+                      {
+                        "id": "sku",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": ""
+                      }
+                    ],
+                    "name": "eq",
+                    "op": "prim"
+                  },
+                  "else": [],
+                  "mode": "once",
+                  "op": "activate"
+                },
+                {
+                  "op": "bind",
+                  "target": "qty_text",
+                  "value": {
+                    "args": [
+                      {
+                        "port": "value",
+                        "value": {
+                          "args": [
+                            {
+                              "id": "fields",
+                              "op": "ref"
+                            },
+                            {
+                              "op": "const",
+                              "value": 1
+                            }
+                          ],
+                          "name": "get",
+                          "op": "prim"
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": {
+                      "def": "text.trim_ascii",
+                      "package": "Bind.Std",
+                      "version": "5"
+                    }
+                  }
+                },
+                {
+                  "cases": {
+                    "Error": {
+                      "bind": "parse_error",
+                      "body": [
+                        {
+                          "op": "end",
+                          "value": {
+                            "case": "Error",
+                            "op": "variant",
+                            "type": {
+                              "sum": {
+                                "Error": {
+                                  "record": {
+                                    "line": "i64",
+                                    "problem": {
+                                      "sum": {
+                                        "BadQuantity": {
+                                          "sum": {
+                                            "InvalidDigit": {
+                                              "record": {
+                                                "byte": "i64",
+                                                "offset": "i64"
+                                              }
+                                            },
+                                            "MissingDigits": "unit",
+                                            "Overflow": {
+                                              "record": {
+                                                "offset": "i64"
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "DelimiterEmpty": "unit",
+                                        "EmptySku": "unit",
+                                        "QuantityOutOfRange": "i64",
+                                        "WrongFields": "i64"
+                                      }
+                                    }
+                                  }
+                                },
+                                "Ok": {
+                                  "record": {
+                                    "line": "i64",
+                                    "quantity": "i64",
+                                    "sku": "text"
+                                  }
+                                }
+                              }
+                            },
+                            "value": {
+                              "fields": {
+                                "line": {
+                                  "id": "line",
+                                  "op": "ref"
+                                },
+                                "problem": {
+                                  "case": "BadQuantity",
+                                  "op": "variant",
+                                  "type": {
+                                    "sum": {
+                                      "BadQuantity": {
+                                        "sum": {
+                                          "InvalidDigit": {
+                                            "record": {
+                                              "byte": "i64",
+                                              "offset": "i64"
+                                            }
+                                          },
+                                          "MissingDigits": "unit",
+                                          "Overflow": {
+                                            "record": {
+                                              "offset": "i64"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "DelimiterEmpty": "unit",
+                                      "EmptySku": "unit",
+                                      "QuantityOutOfRange": "i64",
+                                      "WrongFields": "i64"
+                                    }
+                                  },
+                                  "value": {
+                                    "id": "parse_error",
+                                    "op": "ref"
+                                  }
+                                }
+                              },
+                              "op": "record"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "Ok": {
+                      "bind": "qty",
+                      "body": [
+                        {
+                          "body": [
+                            {
+                              "op": "end",
+                              "value": {
+                                "case": "Error",
+                                "op": "variant",
+                                "type": {
+                                  "sum": {
+                                    "Error": {
+                                      "record": {
+                                        "line": "i64",
+                                        "problem": {
+                                          "sum": {
+                                            "BadQuantity": {
+                                              "sum": {
+                                                "InvalidDigit": {
+                                                  "record": {
+                                                    "byte": "i64",
+                                                    "offset": "i64"
+                                                  }
+                                                },
+                                                "MissingDigits": "unit",
+                                                "Overflow": {
+                                                  "record": {
+                                                    "offset": "i64"
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "DelimiterEmpty": "unit",
+                                            "EmptySku": "unit",
+                                            "QuantityOutOfRange": "i64",
+                                            "WrongFields": "i64"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "Ok": {
+                                      "record": {
+                                        "line": "i64",
+                                        "quantity": "i64",
+                                        "sku": "text"
+                                      }
+                                    }
+                                  }
+                                },
+                                "value": {
+                                  "fields": {
+                                    "line": {
+                                      "id": "line",
+                                      "op": "ref"
+                                    },
+                                    "problem": {
+                                      "case": "QuantityOutOfRange",
+                                      "op": "variant",
+                                      "type": {
+                                        "sum": {
+                                          "BadQuantity": {
+                                            "sum": {
+                                              "InvalidDigit": {
+                                                "record": {
+                                                  "byte": "i64",
+                                                  "offset": "i64"
+                                                }
+                                              },
+                                              "MissingDigits": "unit",
+                                              "Overflow": {
+                                                "record": {
+                                                  "offset": "i64"
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "DelimiterEmpty": "unit",
+                                          "EmptySku": "unit",
+                                          "QuantityOutOfRange": "i64",
+                                          "WrongFields": "i64"
+                                        }
+                                      },
+                                      "value": {
+                                        "id": "qty",
+                                        "op": "ref"
+                                      }
+                                    }
+                                  },
+                                  "op": "record"
+                                }
+                              }
+                            }
+                          ],
+                          "cond": {
+                            "args": [
+                              {
+                                "args": [
+                                  {
+                                    "id": "qty",
+                                    "op": "ref"
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": 0
+                                  }
+                                ],
+                                "name": "le",
+                                "op": "prim"
+                              },
+                              {
+                                "args": [
+                                  {
+                                    "id": "qty",
+                                    "op": "ref"
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": 1000000
+                                  }
+                                ],
+                                "name": "gt",
+                                "op": "prim"
+                              }
+                            ],
+                            "name": "or",
+                            "op": "prim"
+                          },
+                          "else": [],
+                          "mode": "once",
+                          "op": "activate"
+                        },
+                        {
+                          "op": "end",
+                          "value": {
+                            "case": "Ok",
+                            "op": "variant",
+                            "type": {
+                              "sum": {
+                                "Error": {
+                                  "record": {
+                                    "line": "i64",
+                                    "problem": {
+                                      "sum": {
+                                        "BadQuantity": {
+                                          "sum": {
+                                            "InvalidDigit": {
+                                              "record": {
+                                                "byte": "i64",
+                                                "offset": "i64"
+                                              }
+                                            },
+                                            "MissingDigits": "unit",
+                                            "Overflow": {
+                                              "record": {
+                                                "offset": "i64"
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "DelimiterEmpty": "unit",
+                                        "EmptySku": "unit",
+                                        "QuantityOutOfRange": "i64",
+                                        "WrongFields": "i64"
+                                      }
+                                    }
+                                  }
+                                },
+                                "Ok": {
+                                  "record": {
+                                    "line": "i64",
+                                    "quantity": "i64",
+                                    "sku": "text"
+                                  }
+                                }
+                              }
+                            },
+                            "value": {
+                              "fields": {
+                                "line": {
+                                  "id": "line",
+                                  "op": "ref"
+                                },
+                                "quantity": {
+                                  "id": "qty",
+                                  "op": "ref"
+                                },
+                                "sku": {
+                                  "id": "sku",
+                                  "op": "ref"
+                                }
+                              },
+                              "op": "record"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "op": "match",
+                  "value": {
+                    "args": [
+                      {
+                        "port": "value",
+                        "value": {
+                          "id": "qty_text",
+                          "op": "ref"
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": {
+                      "def": "text.parse_i64",
+                      "package": "Bind.Std",
+                      "version": "5"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "op": "match",
+          "value": {
+            "args": [
+              {
+                "port": "value",
+                "value": {
+                  "args": [
+                    {
+                      "id": "item",
+                      "op": "ref"
+                    },
+                    {
+                      "op": "const",
+                      "value": "item"
+                    }
+                  ],
+                  "name": "get",
+                  "op": "prim"
+                }
+              },
+              {
+                "port": "delimiter",
+                "value": {
+                  "op": "const",
+                  "value": "\t"
+                }
+              }
+            ],
+            "op": "call",
+            "target": {
+              "def": "text.split",
+              "package": "Bind.Std",
+              "version": "5"
+            }
+          }
+        }
+      ],
+      "params": {
+        "item": {
+          "record": {
+            "index": "i64",
+            "item": "text"
+          }
+        }
+      },
+      "returns": {
+        "sum": {
+          "Error": {
+            "record": {
+              "line": "i64",
+              "problem": {
+                "sum": {
+                  "BadQuantity": {
+                    "sum": {
+                      "InvalidDigit": {
+                        "record": {
+                          "byte": "i64",
+                          "offset": "i64"
+                        }
+                      },
+                      "MissingDigits": "unit",
+                      "Overflow": {
+                        "record": {
+                          "offset": "i64"
+                        }
+                      }
+                    }
+                  },
+                  "DelimiterEmpty": "unit",
+                  "EmptySku": "unit",
+                  "QuantityOutOfRange": "i64",
+                  "WrongFields": "i64"
+                }
+              }
+            }
+          },
+          "Ok": {
+            "record": {
+              "line": "i64",
+              "quantity": "i64",
+              "sku": "text"
+            }
+          }
+        }
+      }
+    },
+    "process_text": {
+      "body": [
+        {
+          "cases": {
+            "Error": {
+              "body": [
+                {
+                  "op": "end",
+                  "value": {
+                    "case": "Error",
+                    "op": "variant",
+                    "type": {
+                      "sum": {
+                        "Error": {
+                          "sum": {
+                            "DecodeBytes": {
+                              "sum": {
+                                "ByteOutOfRange": {
+                                  "record": {
+                                    "offset": "i64",
+                                    "value": "i64"
+                                  }
+                                },
+                                "InvalidUtf8": {
+                                  "record": {
+                                    "offset": "i64"
+                                  }
+                                }
+                              }
+                            },
+                            "DelimiterEmpty": "unit"
+                          }
+                        },
+                        "Ok": {
+                          "record": {
+                            "accepted": {
+                              "list": {
+                                "record": {
+                                  "line": "i64",
+                                  "quantity": "i64",
+                                  "sku": "text"
+                                }
+                              }
+                            },
+                            "accepted_count": "i64",
+                            "errors": {
+                              "list": {
+                                "record": {
+                                  "line": "i64",
+                                  "problem": {
+                                    "sum": {
+                                      "BadQuantity": {
+                                        "sum": {
+                                          "InvalidDigit": {
+                                            "record": {
+                                              "byte": "i64",
+                                              "offset": "i64"
+                                            }
+                                          },
+                                          "MissingDigits": "unit",
+                                          "Overflow": {
+                                            "record": {
+                                              "offset": "i64"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "DelimiterEmpty": "unit",
+                                      "EmptySku": "unit",
+                                      "QuantityOutOfRange": "i64",
+                                      "WrongFields": "i64"
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "rejected_count": "i64",
+                            "total": "i64"
+                          }
+                        }
+                      }
+                    },
+                    "value": {
+                      "case": "DelimiterEmpty",
+                      "op": "variant",
+                      "type": {
+                        "sum": {
+                          "DecodeBytes": {
+                            "sum": {
+                              "ByteOutOfRange": {
+                                "record": {
+                                  "offset": "i64",
+                                  "value": "i64"
+                                }
+                              },
+                              "InvalidUtf8": {
+                                "record": {
+                                  "offset": "i64"
+                                }
+                              }
+                            }
+                          },
+                          "DelimiterEmpty": "unit"
+                        }
+                      },
+                      "value": {
+                        "op": "const",
+                        "value": null
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "Ok": {
+              "bind": "lines",
+              "body": [
+                {
+                  "op": "bind",
+                  "target": "numbered",
+                  "value": {
+                    "args": [
+                      {
+                        "port": "values",
+                        "value": {
+                          "id": "lines",
+                          "op": "ref"
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": {
+                      "def": "list.enumerate",
+                      "package": "Bind.Std",
+                      "version": "5"
+                    }
+                  }
+                },
+                {
+                  "op": "bind",
+                  "target": "nonblank",
+                  "value": {
+                    "args": [
+                      {
+                        "port": "values",
+                        "value": {
+                          "id": "numbered",
+                          "op": "ref"
+                        }
+                      },
+                      {
+                        "port": "predicate",
+                        "value": {
+                          "captures": [],
+                          "op": "closure",
+                          "target": "not_blank"
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": {
+                      "def": "list.filter",
+                      "package": "Bind.Std",
+                      "version": "5"
+                    }
+                  }
+                },
+                {
+                  "op": "bind",
+                  "target": "parsed",
+                  "value": {
+                    "args": [
+                      {
+                        "port": "values",
+                        "value": {
+                          "id": "nonblank",
+                          "op": "ref"
+                        }
+                      },
+                      {
+                        "port": "mapper",
+                        "value": {
+                          "captures": [],
+                          "op": "closure",
+                          "target": "parse_row"
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": {
+                      "def": "list.map",
+                      "package": "Bind.Std",
+                      "version": "5"
+                    }
+                  }
+                },
+                {
+                  "op": "bind",
+                  "target": "partition",
+                  "value": {
+                    "args": [
+                      {
+                        "port": "values",
+                        "value": {
+                          "id": "parsed",
+                          "op": "ref"
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": {
+                      "def": "list.partition_results",
+                      "package": "Bind.Std",
+                      "version": "5"
+                    }
+                  }
+                },
+                {
+                  "op": "bind",
+                  "target": "accepted",
+                  "value": {
+                    "args": [
+                      {
+                        "id": "partition",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "ok"
+                      }
+                    ],
+                    "name": "get",
+                    "op": "prim"
+                  }
+                },
+                {
+                  "op": "bind",
+                  "target": "errors",
+                  "value": {
+                    "args": [
+                      {
+                        "id": "partition",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "errors"
+                      }
+                    ],
+                    "name": "get",
+                    "op": "prim"
+                  }
+                },
+                {
+                  "op": "bind",
+                  "target": "quantities",
+                  "value": {
+                    "args": [
+                      {
+                        "port": "values",
+                        "value": {
+                          "id": "accepted",
+                          "op": "ref"
+                        }
+                      },
+                      {
+                        "port": "mapper",
+                        "value": {
+                          "captures": [],
+                          "op": "closure",
+                          "target": "quantity"
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": {
+                      "def": "list.map",
+                      "package": "Bind.Std",
+                      "version": "5"
+                    }
+                  }
+                },
+                {
+                  "op": "end",
+                  "value": {
+                    "case": "Ok",
+                    "op": "variant",
+                    "type": {
+                      "sum": {
+                        "Error": {
+                          "sum": {
+                            "DecodeBytes": {
+                              "sum": {
+                                "ByteOutOfRange": {
+                                  "record": {
+                                    "offset": "i64",
+                                    "value": "i64"
+                                  }
+                                },
+                                "InvalidUtf8": {
+                                  "record": {
+                                    "offset": "i64"
+                                  }
+                                }
+                              }
+                            },
+                            "DelimiterEmpty": "unit"
+                          }
+                        },
+                        "Ok": {
+                          "record": {
+                            "accepted": {
+                              "list": {
+                                "record": {
+                                  "line": "i64",
+                                  "quantity": "i64",
+                                  "sku": "text"
+                                }
+                              }
+                            },
+                            "accepted_count": "i64",
+                            "errors": {
+                              "list": {
+                                "record": {
+                                  "line": "i64",
+                                  "problem": {
+                                    "sum": {
+                                      "BadQuantity": {
+                                        "sum": {
+                                          "InvalidDigit": {
+                                            "record": {
+                                              "byte": "i64",
+                                              "offset": "i64"
+                                            }
+                                          },
+                                          "MissingDigits": "unit",
+                                          "Overflow": {
+                                            "record": {
+                                              "offset": "i64"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "DelimiterEmpty": "unit",
+                                      "EmptySku": "unit",
+                                      "QuantityOutOfRange": "i64",
+                                      "WrongFields": "i64"
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "rejected_count": "i64",
+                            "total": "i64"
+                          }
+                        }
+                      }
+                    },
+                    "value": {
+                      "fields": {
+                        "accepted": {
+                          "id": "accepted",
+                          "op": "ref"
+                        },
+                        "accepted_count": {
+                          "args": [
+                            {
+                              "id": "accepted",
+                              "op": "ref"
+                            }
+                          ],
+                          "name": "len",
+                          "op": "prim"
+                        },
+                        "errors": {
+                          "id": "errors",
+                          "op": "ref"
+                        },
+                        "rejected_count": {
+                          "args": [
+                            {
+                              "id": "errors",
+                              "op": "ref"
+                            }
+                          ],
+                          "name": "len",
+                          "op": "prim"
+                        },
+                        "total": {
+                          "args": [
+                            {
+                              "port": "values",
+                              "value": {
+                                "id": "quantities",
+                                "op": "ref"
+                              }
+                            }
+                          ],
+                          "op": "call",
+                          "target": {
+                            "def": "list.sum",
+                            "package": "Bind.Std",
+                            "version": "5"
+                          }
+                        }
+                      },
+                      "op": "record"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "op": "match",
+          "value": {
+            "args": [
+              {
+                "port": "value",
+                "value": {
+                  "id": "value",
+                  "op": "ref"
+                }
+              },
+              {
+                "port": "delimiter",
+                "value": {
+                  "op": "const",
+                  "value": "\n"
+                }
+              }
+            ],
+            "op": "call",
+            "target": {
+              "def": "text.split",
+              "package": "Bind.Std",
+              "version": "5"
+            }
+          }
+        }
+      ],
+      "params": {
+        "value": "text"
+      },
+      "returns": {
+        "sum": {
+          "Error": {
+            "sum": {
+              "DecodeBytes": {
+                "sum": {
+                  "ByteOutOfRange": {
+                    "record": {
+                      "offset": "i64",
+                      "value": "i64"
+                    }
+                  },
+                  "InvalidUtf8": {
+                    "record": {
+                      "offset": "i64"
+                    }
+                  }
+                }
+              },
+              "DelimiterEmpty": "unit"
+            }
+          },
+          "Ok": {
+            "record": {
+              "accepted": {
+                "list": {
+                  "record": {
+                    "line": "i64",
+                    "quantity": "i64",
+                    "sku": "text"
+                  }
+                }
+              },
+              "accepted_count": "i64",
+              "errors": {
+                "list": {
+                  "record": {
+                    "line": "i64",
+                    "problem": {
+                      "sum": {
+                        "BadQuantity": {
+                          "sum": {
+                            "InvalidDigit": {
+                              "record": {
+                                "byte": "i64",
+                                "offset": "i64"
+                              }
+                            },
+                            "MissingDigits": "unit",
+                            "Overflow": {
+                              "record": {
+                                "offset": "i64"
+                              }
+                            }
+                          }
+                        },
+                        "DelimiterEmpty": "unit",
+                        "EmptySku": "unit",
+                        "QuantityOutOfRange": "i64",
+                        "WrongFields": "i64"
+                      }
+                    }
+                  }
+                }
+              },
+              "rejected_count": "i64",
+              "total": "i64"
+            }
+          }
+        }
+      }
+    },
+    "quantity": {
+      "body": [
+        {
+          "op": "end",
+          "value": {
+            "args": [
+              {
+                "id": "item",
+                "op": "ref"
+              },
+              {
+                "op": "const",
+                "value": "quantity"
+              }
+            ],
+            "name": "get",
+            "op": "prim"
+          }
+        }
+      ],
+      "params": {
+        "item": {
+          "record": {
+            "line": "i64",
+            "quantity": "i64",
+            "sku": "text"
+          }
+        }
+      },
+      "returns": "i64"
+    },
+    "render_file_error": {
+      "body": [
+        {
+          "cases": {
+            "DecodeBytes": {
+              "bind": "bytes_problem",
+              "body": [
+                {
+                  "op": "end",
+                  "value": {
+                    "args": [
+                      {
+                        "port": "problem",
+                        "value": {
+                          "id": "bytes_problem",
+                          "op": "ref"
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": "byte_problem_text"
+                  }
+                }
+              ]
+            },
+            "DelimiterEmpty": {
+              "body": [
+                {
+                  "op": "end",
+                  "value": {
+                    "op": "const",
+                    "value": "empty delimiter"
+                  }
+                }
+              ]
+            }
+          },
+          "op": "match",
+          "value": {
+            "id": "problem",
+            "op": "ref"
+          }
+        }
+      ],
+      "params": {
+        "problem": {
+          "sum": {
+            "DecodeBytes": {
+              "sum": {
+                "ByteOutOfRange": {
+                  "record": {
+                    "offset": "i64",
+                    "value": "i64"
+                  }
+                },
+                "InvalidUtf8": {
+                  "record": {
+                    "offset": "i64"
+                  }
+                }
+              }
+            },
+            "DelimiterEmpty": "unit"
+          }
+        }
+      },
+      "returns": "text"
+    },
+    "render_row_error": {
+      "body": [
+        {
+          "op": "bind",
+          "target": "line",
+          "value": {
+            "args": [
+              {
+                "id": "item",
+                "op": "ref"
+              },
+              {
+                "op": "const",
+                "value": "line"
+              }
+            ],
+            "name": "get",
+            "op": "prim"
+          }
+        },
+        {
+          "cases": {
+            "BadQuantity": {
+              "bind": "problem",
+              "body": [
+                {
+                  "op": "end",
+                  "value": {
+                    "fields": {
+                      "code": {
+                        "op": "const",
+                        "value": "bad_quantity"
+                      },
+                      "detail": {
+                        "args": [
+                          {
+                            "port": "problem",
+                            "value": {
+                              "id": "problem",
+                              "op": "ref"
+                            }
+                          }
+                        ],
+                        "op": "call",
+                        "target": "parse_problem_text"
+                      },
+                      "line": {
+                        "id": "line",
+                        "op": "ref"
+                      }
+                    },
+                    "op": "record"
+                  }
+                }
+              ]
+            },
+            "DelimiterEmpty": {
+              "body": [
+                {
+                  "op": "end",
+                  "value": {
+                    "fields": {
+                      "code": {
+                        "op": "const",
+                        "value": "delimiter_empty"
+                      },
+                      "detail": {
+                        "op": "const",
+                        "value": ""
+                      },
+                      "line": {
+                        "id": "line",
+                        "op": "ref"
+                      }
+                    },
+                    "op": "record"
+                  }
+                }
+              ]
+            },
+            "EmptySku": {
+              "body": [
+                {
+                  "op": "end",
+                  "value": {
+                    "fields": {
+                      "code": {
+                        "op": "const",
+                        "value": "empty_sku"
+                      },
+                      "detail": {
+                        "op": "const",
+                        "value": ""
+                      },
+                      "line": {
+                        "id": "line",
+                        "op": "ref"
+                      }
+                    },
+                    "op": "record"
+                  }
+                }
+              ]
+            },
+            "QuantityOutOfRange": {
+              "bind": "qty",
+              "body": [
+                {
+                  "op": "end",
+                  "value": {
+                    "fields": {
+                      "code": {
+                        "op": "const",
+                        "value": "quantity_out_of_range"
+                      },
+                      "detail": {
+                        "args": [
+                          {
+                            "id": "qty",
+                            "op": "ref"
+                          }
+                        ],
+                        "name": "i64_text",
+                        "op": "prim"
+                      },
+                      "line": {
+                        "id": "line",
+                        "op": "ref"
+                      }
+                    },
+                    "op": "record"
+                  }
+                }
+              ]
+            },
+            "WrongFields": {
+              "bind": "count",
+              "body": [
+                {
+                  "op": "end",
+                  "value": {
+                    "fields": {
+                      "code": {
+                        "op": "const",
+                        "value": "wrong_fields"
+                      },
+                      "detail": {
+                        "args": [
+                          {
+                            "id": "count",
+                            "op": "ref"
+                          }
+                        ],
+                        "name": "i64_text",
+                        "op": "prim"
+                      },
+                      "line": {
+                        "id": "line",
+                        "op": "ref"
+                      }
+                    },
+                    "op": "record"
+                  }
+                }
+              ]
+            }
+          },
+          "op": "match",
+          "value": {
+            "args": [
+              {
+                "id": "item",
+                "op": "ref"
+              },
+              {
+                "op": "const",
+                "value": "problem"
+              }
+            ],
+            "name": "get",
+            "op": "prim"
+          }
+        }
+      ],
+      "params": {
+        "item": {
+          "record": {
+            "line": "i64",
+            "problem": {
+              "sum": {
+                "BadQuantity": {
+                  "sum": {
+                    "InvalidDigit": {
+                      "record": {
+                        "byte": "i64",
+                        "offset": "i64"
+                      }
+                    },
+                    "MissingDigits": "unit",
+                    "Overflow": {
+                      "record": {
+                        "offset": "i64"
+                      }
+                    }
+                  }
+                },
+                "DelimiterEmpty": "unit",
+                "EmptySku": "unit",
+                "QuantityOutOfRange": "i64",
+                "WrongFields": "i64"
+              }
+            }
+          }
+        }
+      },
+      "returns": {
+        "record": {
+          "code": "text",
+          "detail": "text",
+          "line": "i64"
+        }
+      }
+    },
+    "report_json": {
+      "body": [
+        {
+          "cases": {
+            "Error": {
+              "bind": "problem",
+              "body": [
+                {
+                  "op": "end",
+                  "value": {
+                    "args": [
+                      {
+                        "port": "value",
+                        "value": {
+                          "fields": {
+                            "error": {
+                              "args": [
+                                {
+                                  "port": "problem",
+                                  "value": {
+                                    "id": "problem",
+                                    "op": "ref"
+                                  }
+                                }
+                              ],
+                              "op": "call",
+                              "target": "render_file_error"
+                            },
+                            "ok": {
+                              "op": "const",
+                              "value": false
+                            }
+                          },
+                          "op": "record"
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": {
+                      "def": "json.encode",
+                      "package": "Bind.Std",
+                      "version": "5"
+                    }
+                  }
+                }
+              ]
+            },
+            "Ok": {
+              "bind": "report",
+              "body": [
+                {
+                  "op": "end",
+                  "value": {
+                    "args": [
+                      {
+                        "port": "value",
+                        "value": {
+                          "fields": {
+                            "accepted": {
+                              "args": [
+                                {
+                                  "id": "report",
+                                  "op": "ref"
+                                },
+                                {
+                                  "op": "const",
+                                  "value": "accepted"
+                                }
+                              ],
+                              "name": "get",
+                              "op": "prim"
+                            },
+                            "accepted_count": {
+                              "args": [
+                                {
+                                  "id": "report",
+                                  "op": "ref"
+                                },
+                                {
+                                  "op": "const",
+                                  "value": "accepted_count"
+                                }
+                              ],
+                              "name": "get",
+                              "op": "prim"
+                            },
+                            "errors": {
+                              "args": [
+                                {
+                                  "port": "values",
+                                  "value": {
+                                    "args": [
+                                      {
+                                        "id": "report",
+                                        "op": "ref"
+                                      },
+                                      {
+                                        "op": "const",
+                                        "value": "errors"
+                                      }
+                                    ],
+                                    "name": "get",
+                                    "op": "prim"
+                                  }
+                                },
+                                {
+                                  "port": "mapper",
+                                  "value": {
+                                    "captures": [],
+                                    "op": "closure",
+                                    "target": "render_row_error"
+                                  }
+                                }
+                              ],
+                              "op": "call",
+                              "target": {
+                                "def": "list.map",
+                                "package": "Bind.Std",
+                                "version": "5"
+                              }
+                            },
+                            "ok": {
+                              "op": "const",
+                              "value": true
+                            },
+                            "rejected_count": {
+                              "args": [
+                                {
+                                  "id": "report",
+                                  "op": "ref"
+                                },
+                                {
+                                  "op": "const",
+                                  "value": "rejected_count"
+                                }
+                              ],
+                              "name": "get",
+                              "op": "prim"
+                            },
+                            "total": {
+                              "args": [
+                                {
+                                  "id": "report",
+                                  "op": "ref"
+                                },
+                                {
+                                  "op": "const",
+                                  "value": "total"
+                                }
+                              ],
+                              "name": "get",
+                              "op": "prim"
+                            }
+                          },
+                          "op": "record"
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": {
+                      "def": "json.encode",
+                      "package": "Bind.Std",
+                      "version": "5"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "op": "match",
+          "value": {
+            "id": "batch",
+            "op": "ref"
+          }
+        }
+      ],
+      "params": {
+        "batch": {
+          "sum": {
+            "Error": {
+              "sum": {
+                "DecodeBytes": {
+                  "sum": {
+                    "ByteOutOfRange": {
+                      "record": {
+                        "offset": "i64",
+                        "value": "i64"
+                      }
+                    },
+                    "InvalidUtf8": {
+                      "record": {
+                        "offset": "i64"
+                      }
+                    }
+                  }
+                },
+                "DelimiterEmpty": "unit"
+              }
+            },
+            "Ok": {
+              "record": {
+                "accepted": {
+                  "list": {
+                    "record": {
+                      "line": "i64",
+                      "quantity": "i64",
+                      "sku": "text"
+                    }
+                  }
+                },
+                "accepted_count": "i64",
+                "errors": {
+                  "list": {
+                    "record": {
+                      "line": "i64",
+                      "problem": {
+                        "sum": {
+                          "BadQuantity": {
+                            "sum": {
+                              "InvalidDigit": {
+                                "record": {
+                                  "byte": "i64",
+                                  "offset": "i64"
+                                }
+                              },
+                              "MissingDigits": "unit",
+                              "Overflow": {
+                                "record": {
+                                  "offset": "i64"
+                                }
+                              }
+                            }
+                          },
+                          "DelimiterEmpty": "unit",
+                          "EmptySku": "unit",
+                          "QuantityOutOfRange": "i64",
+                          "WrongFields": "i64"
+                        }
+                      }
+                    }
+                  }
+                },
+                "rejected_count": "i64",
+                "total": "i64"
+              }
+            }
+          }
+        }
+      },
+      "returns": "text"
+    }
+  },
+  "exports": [
+    "import_batch",
+    "import_json"
+  ],
+  "id": "StockBatchImport",
+  "version": "1"
+}

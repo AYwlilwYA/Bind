@@ -1,0 +1,1276 @@
+#!/usr/bin/env python3
+"""Bind public CLI: one locator, one ProgramPin, real existing components.
+
+File inputs are immutable read/check/run views. Workspace writes are delegated
+to the configured existing authority. No graph-authored grants, no second
+database, no interpreter fallback, no source reconstruction from query cards.
+"""
+from __future__ import annotations
+import argparse,hashlib,importlib.util,json,os,re,shutil,sqlite3,stat,struct,subprocess,sys,tempfile
+from pathlib import Path
+HERE=Path(__file__).resolve().parent
+ROOT=HERE.parent
+OBJECT=ROOT/'bind-object-model-unify'
+sys.path.insert(0,str(OBJECT))
+from experiments.object_view import Error,need,canon,sha,locate,at,query as source_query
+from experiments.connection_gate import ConnectionGate
+import constraint_view
+import constraint_view_v5
+import library_lock
+import language_translation
+import goal_operations
+import flow_view
+import flow_analysis
+import flow_trace
+import flow_evidence
+import repair_operations
+import finite_exploration
+import durable_claim
+import durable_worker
+import observed_workbench
+import change_view
+import context_view
+from flow_diagram import diagram_bytes
+CORE_DEFAULT=ROOT/'bind-native-v19-gc-resource-runtime-kit/shared/bind-core'
+CORE_DEFAULT_SHA256='5ffbc42681f17ae388f77fc2bb8d9aca3fd918025828eff6c68b79e58c4fae73'
+FLOAT_CORE=ROOT/'bind-float-interpreted-runtime-kit/shared/bind-core'
+FLOAT_CORE_SHA256='a0b35098d663d88e1c872d4cccd1ab5214c3b6f08bb4588c4386f9cba5f4be4f'
+SQLITE_MEMORY_CORE=ROOT/'bind-sqlite-memory-runtime-kit/shared/bind-core'
+SQLITE_MEMORY_CORE_SHA256='665d6ecb7c70e0f0441e3557288d5349322076b96899c53fbd38938771aabe33'
+JVM_OBJECT_CORE=ROOT/'bind-jvm-objects-runtime-kit/shared/bind-core'
+JVM_OBJECT_CORE_SHA256='7ee2075cc5e33b5a4034870ad2a61752ea0b6679f5becc1168416a063958296d'
+JVM_OBJECT_PROFILES=frozenset(('jvm-objects-bitset-bytes', 'jvm-objects-bitset-close', 'jvm-objects-bitset-count', 'jvm-objects-bitset-flip', 'jvm-objects-bitset-get', 'jvm-objects-bitset-open', 'jvm-objects-bitset-set-range', 'jvm-objects-crc-close', 'jvm-objects-crc-open', 'jvm-objects-crc-reset', 'jvm-objects-crc-update', 'jvm-objects-crc-value'))
+CPP_OBJECT_CORE=ROOT/'bind-cpp-objects-runtime-kit/shared/bind-core'
+CPP_OBJECT_CORE_SHA256='13b72ba959568bf030c5326ee8fcf4bf116b6e06956867f276ebf6f890813da8'
+CPP_OBJECT_PROFILES=frozenset(('cpp-objects-string-append', 'cpp-objects-string-bytes', 'cpp-objects-string-clear', 'cpp-objects-string-close', 'cpp-objects-string-find', 'cpp-objects-string-open', 'cpp-objects-string-size', 'cpp-objects-vector-at', 'cpp-objects-vector-bytes', 'cpp-objects-vector-clear', 'cpp-objects-vector-close', 'cpp-objects-vector-open', 'cpp-objects-vector-push', 'cpp-objects-vector-size'))
+class _ExplicitCore(argparse.Action):
+    def __call__(self,parser,namespace,values,option_string=None):
+        setattr(namespace,self.dest,values)
+        namespace.core_explicit=True
+MAX_BYTES=64*1024*1024
+PIN_KEYS={'store_id','revision','snapshot_sha256','source_sha256','source_schema'}
+
+def rawsha(p):
+    h=hashlib.sha256()
+    with Path(p).open('rb') as f:
+        for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
+    return h.hexdigest()
+
+def parse(text):
+    def unique(pairs):
+        d={}
+        for k,v in pairs:
+            need(k not in d,'E_INPUT','duplicate JSON key '+k)
+            d[k]=v
+        return d
+    def badconst(v):raise Error('E_INPUT','invalid non-finite JSON constant '+v)
+    return json.loads(text,object_pairs_hook=unique,parse_constant=badconst)
+
+def read_json(path):
+    p=Path(path)
+    fd=os.open(p,os.O_RDONLY|os.O_CLOEXEC|os.O_NONBLOCK)
+    try:
+        st=os.fstat(fd)
+        need(stat.S_ISREG(st.st_mode) and st.st_size<=MAX_BYTES,'E_RESOURCE','expected bounded regular JSON file')
+        with os.fdopen(fd,'rb',closefd=False) as f:b=f.read(MAX_BYTES+1)
+        need(len(b)<=MAX_BYTES,'E_RESOURCE','JSON file exceeds 64 MiB')
+        return parse(b)
+    finally:os.close(fd)
+
+def request_value(args,required=True):
+    p=getattr(args,'request_file',None);t=getattr(args,'request',None)
+    need(not(p and t),'E_INPUT','choose request or request-file')
+    if p:return read_json(p)
+    if t:return parse(t)
+    need(not required,'E_INPUT','request or request-file required')
+    return None
+
+def pin_validate(pin,actual):
+    need(isinstance(pin,dict) and set(pin)==PIN_KEYS,'E_PIN','exact ProgramPin fields required')
+    # bool == int in Python; canonical equality also preserves type identity.
+    need(canon(pin)==canon(actual),'E_STALE','ProgramPin differs from selected program')
+    return actual
+
+def file_pin(source):
+    h=sha(source)
+    return {'store_id':None,'revision':'sha256:'+h,'snapshot_sha256':None,
+            'source_sha256':h,'source_schema':source.get('schema')}
+
+def workspace_pin(s):
+    return {'store_id':s['store_id'],'revision':s['revision'],'snapshot_sha256':sha(s),
+            'source_sha256':sha(s['bundle']),'source_schema':s['bundle']['schema']}
+
+def source_entry(source):
+    e=source.get('entry')
+    if isinstance(e,str):return e
+    if isinstance(e,dict) and set(e)=={'package','version','def'} and all(isinstance(v,str) for v in e.values()):
+        return e['package']+'@'+e['version']+'::'+e['def']
+    raise Error('E_SCHEMA','invalid source entry')
+
+def exact_config(path):
+    c=read_json(path)
+    need(isinstance(c,dict) and c.get('schema')=='bind-public-workspace-v1','E_INPUT','trusted local workspace config required')
+    common={'schema','kind','database','store_id','writable','frozen_head_sha256'}
+    k=c.get('kind')
+    if k=='relationship':allowed=common|{'policy','approved_spec_sha256','edit_profile','editor_sha256'};required=allowed-{'frozen_head_sha256','edit_profile','editor_sha256'}
+    elif k=='flat':allowed=common|{'policy','approved_spec_sha256','core','core_sha256','edit_profile','source_profile'};required=allowed-{'frozen_head_sha256','edit_profile','source_profile'}
+    elif k=='compact':allowed=common|{'cases','cases_sha256','runner','compiler_ir','origin_linker_ir'};required=allowed-{'frozen_head_sha256'}
+    else:raise Error('E_SCOPE','unsupported existing authority profile')
+    need(required<=set(c)<=allowed and type(c['writable']) is bool and isinstance(c['store_id'],str) and bool(c['store_id']),'E_INPUT','invalid workspace host config')
+    if 'edit_profile'in c:need(c['edit_profile'] in (('bundle-expr-v1','bundle-semantic-v1') if k=='relationship' else ('semantic-edit-v1',)),'E_INPUT','unknown exact editor profile')
+    if k=='relationship':
+        need(('editor_sha256'in c)==(c.get('edit_profile') in ('bundle-expr-v1','bundle-semantic-v1')),'E_PIN','explicit bundle editor/profile pin required together')
+        if 'editor_sha256'in c:need(isinstance(c['editor_sha256'],str)and re.fullmatch(r'[0-9a-f]{64}',c['editor_sha256']),'E_PIN','invalid editor SHA')
+    if 'source_profile'in c:need(c['source_profile'] in ('typed32-v1','composed-v1') and 'edit_profile' not in c,'E_PENDING','unadmitted source/editor profile combination')
+    need(not(c['writable'] and c.get('frozen_head_sha256')),'E_READONLY','frozen authority cannot be writable')
+    for field in ('frozen_head_sha256','approved_spec_sha256','cases_sha256','core_sha256'):
+        if field in c:need(isinstance(c[field],str) and re.fullmatch(r'[0-9a-f]{64}',c[field]),'E_PIN','invalid '+field)
+    base=Path(path).resolve().parent
+    for field in ('database','policy','cases','runner','compiler_ir','origin_linker_ir','core'):
+        if field in c:
+            need(isinstance(c[field],str) and bool(c[field]),'E_INPUT','invalid host path '+field)
+            c[field]=(base/c[field]).resolve()
+    need(c['database'].is_file(),'E_STORE','existing authority database required; init is not implicit')
+    return c
+
+# Keep the existing Project bridge imports using their original bundle_store,
+# and load the independent proven compact adapter by its explicit module path.
+def get_project():
+    # Preload the generalized exact legacy/flat Project once. The legacy
+    # ProgramAuthority continues to resolve its immutable read adapter,
+    # but its Project write delegation uses this same class.
+    common=ROOT/'bind-flat-authority-next/src'
+    if str(common) not in sys.path:sys.path.insert(0,str(common))
+    from relations import Policies,edit_plan
+    pkg=ROOT/'bind-program-authority-bridge/src'
+    if str(pkg) not in sys.path:sys.path.insert(0,str(pkg))
+    from authority import ProgramAuthority
+    return ProgramAuthority,Policies,edit_plan
+
+def get_compact():
+    name='_bind_compact_store'
+    if name not in sys.modules:
+        spec=importlib.util.spec_from_file_location(name,OBJECT/'bundle_store.py')
+        m=importlib.util.module_from_spec(spec);sys.modules[name]=m;spec.loader.exec_module(m)
+    return sys.modules[name]
+
+def get_flat_project(edit_profile=None,source_profile=None,policy_doc=None):
+    # Same generalized Project used by all flat and legacy paths. Prior
+    # protected profile adapter bytes remain exactly pinned for reopen.
+    pkg=ROOT/'bind-flat-authority-next/src'
+    if str(pkg) not in sys.path:sys.path.insert(0,str(pkg))
+    if source_profile=='composed-v1':
+        need(edit_profile is None,'E_PENDING','composed source already uses the shared semantic editor; do not stack profiles')
+        area=ROOT/'bind-composed-authority-next'
+        cv=ROOT/'bind-role-authority-next/constraint_view.py'
+        exact={area/'source_profile.py':'fc5de4abb8be57f85baa98d12cada9a6056f500af1350e2a96ebfa66f304f7f8',area/'source_projection.py':'318e3abe355fa5c8b158ebf80d202c8170821636392820fc6114f0a5cdc6c48d',area/'semantic_edit.py':'8ec5a092223bbc49adcd868994d158fbd300b52bf8cf2598cc33f369dd2f474e',cv:'397436428ba55cca90dc0377e4a85bb70ffdcf59f0d7eb746aad5061eb18f781'}
+        need(all(q.is_file() and rawsha(q)==v for q,v in exact.items()),'E_ENGINE','composed source admission component changed')
+        # CLI processes exactly one profile/workspace. Select the explicit
+        # constraint projection before importing the old shared engine, rather
+        # than overwriting any frozen old authority or disguising old pins.
+        if 'source_profile' not in sys.modules:
+            need(not any(k in sys.modules for k in ('flat_profile','constraint_approval','semantic_edit')),'E_ENGINE','cannot mix composed and historical profile loaders in one invocation')
+            spec=importlib.util.spec_from_file_location('constraint_view',cv)
+            module=importlib.util.module_from_spec(spec);sys.modules['constraint_view']=module;spec.loader.exec_module(module)
+            sys.path.insert(0,str(area))
+            import source_profile as composed
+        else:composed=sys.modules['source_profile']
+        from relations import Project
+        need(composed.Project is Project and Path(composed.__file__).resolve()==(area/'source_profile.py').resolve(),'E_ENGINE','composed profile must reuse shared unchanged Project')
+        if isinstance(policy_doc,dict)and 'execution'in policy_doc:
+            state=ROOT/'bind-isolated-state-authority-next/local_state_profile.py'
+            need(rawsha(state)=='06d9b171892b2a51b983676cfda456a3a958ad668eb884b18a2979c630827e5e','E_ENGINE','explicit isolated execution policy adapter differs')
+            spec=importlib.util.spec_from_file_location('local_state_profile',state);local=importlib.util.module_from_spec(spec);sys.modules[spec.name]=local;spec.loader.exec_module(local)
+            need(local.Project is Project,'E_ENGINE','isolated execution must reuse same unchanged Project')
+            return local.Policy,local.Profile,Project,composed.pin,composed.new_project
+        return composed.ComposedPolicy,composed.ComposedProfile,Project,composed.pin,composed.new_project
+    from flat_profile import FlatPolicy,FlatProfile,Project,pin,new_project
+    if source_profile=='typed32-v1':
+        need(edit_profile is None,'E_PENDING','semantic editor with typed32 not yet independently admitted')
+        target=ROOT/'bind-c-multitu-next/schema2/flat_profile.py'
+        need(rawsha(target)=='a91ac662ca9528ec2e06543e995d10a21f7c6b5576780eaa762854ea41a2e865','E_ENGINE','typed32 source-profile component changed')
+        spec=importlib.util.spec_from_file_location('_bind_typed32_flat_profile',target)
+        mod=importlib.util.module_from_spec(spec);sys.modules[spec.name]=mod;spec.loader.exec_module(mod)
+        need(mod.Project is Project,'E_ENGINE','typed32 profile did not use shared Project')
+        return mod.FlatPolicy,mod.FlatProfile,Project,mod.pin,mod.new_project
+    need(source_profile is None,'E_INPUT','unknown source profile')
+    if edit_profile=='semantic-edit-v1':
+        from flat_edit_profile import SemanticFlatProfile
+        FlatProfile=SemanticFlatProfile
+    else:need(edit_profile is None,'E_INPUT','unknown flat edit profile')
+    return FlatPolicy,FlatProfile,Project,pin,new_project
+
+def delta_base(pin):
+    return {k:pin[k] for k in ('store_id','revision','snapshot_sha256','source_sha256')}
+
+class Workspace:
+    """One existing source authority. No initialization, no DB copy."""
+    def __init__(self,config,*,write=False):
+        self.c=config;self.kind=config['kind'];self.writable=config['writable']
+        need(not write or self.writable,'E_READONLY','trusted workspace config does not allow writes')
+        self.frozen=config.get('frozen_head_sha256')
+        if self.kind=='relationship':
+            A,P,self.edit_plan=get_project()
+            self.bundle_expr=None;self.bundle_semantic=config.get('edit_profile')=='bundle-semantic-v1'
+            if config.get('edit_profile')=='bundle-expr-v1':
+                need(rawsha(HERE/'bundle_expr_adapter.py')==config['editor_sha256'],'E_ENGINE','bundle expression editor bytes differ before import')
+                import bundle_expr_adapter
+                bundle_expr_adapter.validate_component(config['editor_sha256'])
+                self.bundle_expr=bundle_expr_adapter
+            policy=P(read_json(config['policy']))
+            if self.bundle_semantic:
+                from bundle_semantic_profile import Authority
+                self.impl=Authority(config['database'],policy,expected_store_id=config['store_id'],expected_approved_sha256=config['approved_spec_sha256'],expected_frozen_head_sha256=self.frozen,allow_write=write,editor_sha256=config['editor_sha256'])
+            else:
+                self.impl=A(config['database'],policy,expected_store_id=config['store_id'],
+                            expected_approved_sha256=config['approved_spec_sha256'],
+                            expected_frozen_head_sha256=self.frozen,allow_write=write)
+        elif self.kind=='flat':
+            policy_doc=read_json(config['policy'])
+            Policy,Profile,Project,self.flat_pin,_=get_flat_project(config.get('edit_profile'),config.get('source_profile'),policy_doc)
+            policy=Policy(policy_doc,config['approved_spec_sha256'])
+            profile=Profile(policy,config['core'],config['core_sha256'])
+            # Verify an existing authority read-only before permitting writes.
+            self.impl=Project(config['database'],policy,profile,readonly=True,create=False)
+            try:self.impl.head(config['store_id'])
+            except BaseException:self.impl.close();raise
+            if write:
+                self.impl.close();self.impl=Project(config['database'],policy,profile,readonly=False,create=False)
+                try:self.impl.head(config['store_id'])
+                except BaseException:self.impl.close();raise
+        else:
+            C=get_compact();cases=read_json(config['cases'])
+            need(sha(cases)==config['cases_sha256'],'E_POLICY','host independent cases SHA differs')
+            gates=C.Gates(cases,runner=config['runner'],compiler=config['compiler_ir'],linker=config['origin_linker_ir'])
+            # Opening a real existing read-only authority must not run
+            # BundleStore.__init__ (that historical constructor creates tables).
+            # Use the same tested read/preview methods with a read-only connection.
+            if self.frozen:need(not any(Path(str(config['database'])+s).exists() for s in ('-wal','-shm','-journal')),'E_STORE','frozen compact DB must be checkpointed')
+            uri=config['database'].as_uri()+'?mode=ro'+('&immutable=1' if self.frozen else '')
+            self.impl=C.BundleStore.__new__(C.BundleStore)
+            self.impl.gates=gates;self.impl.db=sqlite3.connect(uri,uri=True,isolation_level=None,timeout=30)
+            self.impl.db.execute('PRAGMA query_only=ON')
+            try:self._compact_head()
+            except BaseException:self.impl.db.close();raise
+            if write:
+                # Only now, on a verified pre-existing matching authority,
+                # use the already-tested writer constructor and CAS.
+                self.impl.db.close()
+                self.impl=C.BundleStore(config['database'],gates)
+                self._compact_head()
+        if self.frozen:need(self.head_pin()['snapshot_sha256']==self.frozen,'E_STALE','frozen head pin differs')
+    def close(self):
+        if self.kind in ('relationship','flat'):self.impl.close()
+        else:self.impl.db.close()
+    def _compact_head(self):
+        s=self.impl.head(self.c['store_id'])
+        need(s.get('schema')=='bind-workspace-snapshot-v1' and s.get('status')=='unpublished_workspace','E_STORE','wrong compact authority schema')
+        return s
+    def head_pin(self):
+        if self.kind=='flat':return self.flat_pin(self.impl.head(self.c['store_id']))
+        return self.impl.head_pin() if self.kind=='relationship' else workspace_pin(self._compact_head())
+    def read(self,pin,historical=False):
+        if self.kind=='relationship':return self.impl.read(pin,require_head=not historical)
+        if self.kind=='flat':
+            s=self.impl.historical(self.c['store_id'],pin['revision'],pin['snapshot_sha256']) if historical else self.impl.head(self.c['store_id'])
+            pin_validate(pin,self.flat_pin(s));return s
+        s=self.impl._historical_base(delta_base(pin)) if historical else self._compact_head()
+        pin_validate(pin,workspace_pin(s));return s
+    def query_input(self,pin,historical=False):
+        if self.kind=='relationship':return self.impl.query_input(pin,historical=historical)
+        s=self.read(pin,historical)
+        a={**pin,'status':s['status'],'validation':'stored_gate_not_revalidated'}
+        if self.kind=='flat' and self.c.get('edit_profile')=='semantic-edit-v1':
+            registry=s['relation_report']['identity_registry'];a.update(editor_profile='semantic-edit-v1',retired_definition_count=len(registry['retired_definitions']),retired_port_count=len(registry['retired_ports']),identity_registry_sha256=sha(registry))
+        if self.kind=='flat' and self.c.get('source_profile')=='typed32-v1':a['source_profile']='typed32-v1'
+        if self.kind=='flat' and self.c.get('source_profile')=='composed-v1':
+            registry=s['relation_report']['identity_registry'];a.update(source_profile='composed-v1',editor_profile='composed-semantic-edit-v1',retired_definition_count=len(registry['retired_definitions']),retired_port_count=len(registry['retired_ports']),identity_registry_sha256=sha(registry))
+        return {'program':pin,'source':s['source'] if self.kind=='flat' else s['bundle'],'authority':a}
+    def _project_request(self,pin,request):
+        s=self.read(pin)
+        need(isinstance(request,dict),'E_INPUT','edit request must be object')
+        if request.get('schema')!='bind-compact-delta-v1':
+            return request,s
+        # Same explicit add delta semantics, via real existing Project
+        # candidate producer, not a new editor and not a card reconstruction.
+        C=get_compact();normalized=C._delta_request(request)
+        need(canon(request['base'])==canon(delta_base(pin)),'E_STALE','compact delta base differs')
+        oid=normalized['definition_id'];origins=locate(s['bundle'])
+        need(oid in origins and origins[oid]['section']=='defs','E_NOT_FOUND','target definition not found')
+        target=at(s['bundle'],origins[oid]['path'])
+        need(sha(target)==request['target_fingerprint'],'E_STALE','target card fingerprint differs')
+        p=normalized['type_from']
+        need(p in target['params'],'E_NOT_FOUND','type_from port not found')
+        return {'op':'add_port','definition_id':oid,'port':normalized['port_id'],
+            'type':target['params'][p],'default_literal':normalized['default_literal']},s
+    def preview(self,pin,request):
+        need(isinstance(request,dict),'E_INPUT','edit request must be object')
+        if self.kind=='flat':
+            self.read(pin)
+            return self.impl.preview(pin['store_id'],pin['revision'],pin['snapshot_sha256'],request)
+        if self.kind=='compact':
+            need(request.get('base')==delta_base(pin),'E_STALE','compact delta pin differs')
+            self.read(pin,historical=True)
+            return self.impl.preview_delta(request)
+        if self.bundle_semantic:
+            need(request.get('schema')!='bind-compact-delta-v1','E_EDIT','explicit shared semantic delta and exact anchors required')
+            return self.impl.preview(pin,request)
+        req,s=self._project_request(pin,request)
+        # Existing actual Project pure planner/impact, no write or false validation.
+        planner=self.edit_plan
+        if req.get('op')=='replace_expr' and self.bundle_expr:
+            self.bundle_expr.validate_component(self.c['editor_sha256']);planner=self.bundle_expr.edit_plan
+        candidate,relations,report=planner(s['bundle'],self.impl.policy,req)
+        receipt={'schema':'bind-public-project-preview-v1','program':pin,'request':request,
+                 'normalized_request':req,'candidate_source_sha256':sha(candidate),
+                 'impact':report,'status':'unvalidated_proposal','spec_sha256':self.impl.policy.hash}
+        return {**receipt,'preview_token':sha(receipt)}
+    def commit(self,pin,request,token,rebase=False):
+        need(isinstance(request,dict),'E_INPUT','edit request must be object')
+        if self.kind=='flat':
+            need(not rebase,'E_UNSUPPORTED','flat profile requires exact current base and new preview after conflict')
+            self.read(pin)
+            s=self.impl.commit(pin['store_id'],pin['revision'],pin['snapshot_sha256'],request,preview_token=token)
+            return self.flat_pin(s),s['gate']
+        if self.kind=='compact':
+            need(request.get('base')==delta_base(pin),'E_STALE','compact delta pin differs')
+            self.read(pin,historical=rebase)
+            result=self.impl.commit_delta(request,token,rebase_disjoint=rebase)
+            return workspace_pin(result),result['gate']
+        need(not rebase,'E_UNSUPPORTED','this Project authority has no proven compact disjoint rebase; re-preview current HEAD')
+        preview=self.preview(pin,request)
+        need(preview['preview_token']==token,'E_STALE','preview token differs')
+        # Actual approved gates and existing single Project CAS.
+        if self.bundle_semantic:
+            newpin=self.impl.publish(pin,request,preview_token=token);s=self.impl.read(newpin)
+            need(newpin['source_sha256']==preview['candidate_source_sha256'] and s['gate']['program_sha']==newpin['source_sha256'],'E_GATE','actual committed candidate differs from exact preflight')
+            return newpin,s['gate']
+        if preview['normalized_request'].get('op')=='replace_expr' and self.bundle_expr:
+            with self.bundle_expr.dispatch(self.c['editor_sha256'],preview['candidate_source_sha256']):
+                newpin=self.impl.publish(pin,preview['normalized_request'])
+            s=self.impl.read(newpin)
+            need(newpin['source_sha256']==preview['candidate_source_sha256'] and s['gate']['program_sha']==newpin['source_sha256'],'E_GATE','actual committed candidate differs from exact preflight')
+            return newpin,s['gate']
+        newpin=self.impl.publish(pin,preview['normalized_request'])
+        s=self.impl.read(newpin);return newpin,s['gate']
+    def checked(self,pin,out,root=None,historical=False,evidence=None):
+        need(self.kind!='flat','E_PENDING','flat guarded source has no lossless checked IR transport; use guarded source execution')
+        source=self.read(pin,historical)['bundle']
+        root=root or source_entry(source)
+        if self.kind=='relationship':
+            if evidence:
+                d=Path(evidence).resolve();env=read_json(d/'checked-program-evidence.json')
+                need(env['scope_root_def_id']==root,'E_PIN','provided checked root differs')
+                ir=self.impl.verify_checked(pin,env,d,historical=historical)
+                return ir,env
+            env=self.impl.materialize_checked(pin,root,out,historical=historical)
+            return Path(out)/'checked-ir.json',env
+        need(evidence is None,'E_UNSUPPORTED','compact authority requires actual checked rematerialization')
+        need(root==source_entry(source),'E_SCOPE','compact authority has only its accepted root projection')
+        s=self.read(pin,historical)
+        linked=self.impl._relink_verified(s)
+        r=self.impl.gates.run(self.impl.gates.compiler,{'source':linked['graph']})
+        ir=r['value']
+        need(isinstance(ir,dict) and sha(ir)==s['gate']['ir_sha'],'E_COMPILE','actual checked artifact differs from stored gate')
+        path=Path(out)/'checked-ir.json';path.write_bytes(canon(ir))
+        c={'program':pin,'scope_root_def_id':root,'resolved_graph_sha256':sha(linked['graph']),
+           'checked_ir_sha256':sha(ir),'checked_ir_raw_sha256':rawsha(path),
+           'origin_map_sha256':sha(linked['origins']),'compiler_sha256':self.impl.gates.pins['compiler_ir'],
+           'checker_sha256':self.impl.gates.pins['runner']}
+        return path,{'schema':'bind.checked-program-evidence-v1','program':pin,
+            'scope_root_def_id':root,'checked':c,'grade':'actual_link_compile_pinned_stored_gate; independent_load_in_core'}
+
+class Parser(argparse.ArgumentParser):
+    def error(self,message):raise Error('E_INPUT',message)
+
+import annotation_store
+
+import signature_draft
+
+def parser():
+    p=Parser(description=__doc__)
+    subs=p.add_subparsers(dest='command',required=True)
+    init=subs.add_parser('init',help='explicit new flat source workspace or verified bundle fork; never migrate old DB')
+    for k in ('workspace','database','policy'):
+        init.add_argument('--'+k,type=Path,required=True)
+    init.add_argument('--source',type=Path);init.add_argument('--core',type=Path)
+    init.add_argument('--from-workspace',type=Path);init.add_argument('--from-pin',type=Path)
+    init.add_argument('--approved-spec-sha256',required=True)
+    init.add_argument('--core-sha256')
+    init.add_argument('--edit-profile',choices=('expression-v1','semantic-edit-v1','bundle-semantic-v1'),default='expression-v1',help='explicit editor profile; no migration of old snapshots')
+    init.add_argument('--source-profile',choices=('ordinary-v1','typed32-v1','composed-v1'),default='ordinary-v1',help='explicit source admission; composed ordinary roles/data/constraints/semantic editor')
+    for cmd in ('query','read','preview','commit','check','run','compile'):
+        q=subs.add_parser(cmd)
+        loc=q.add_mutually_exclusive_group(required=True)
+        loc.add_argument('--source',type=Path)
+        if cmd in ('query','read','check','run','compile'):
+            loc.add_argument('--package',type=Path,help='ordinary app package resolved with exact local lock')
+            q.add_argument('--package-entry',help='stable exported/local root DefID')
+            q.add_argument('--library-lock',type=Path)
+            q.add_argument('--library-dir',type=Path)
+        loc.add_argument('--workspace',type=Path,help='trusted existing authority config JSON')
+        q.add_argument('--pin',type=Path,help='exact ProgramPin JSON; required for preview/commit')
+        q.add_argument('--historical',action='store_true',help='explicit immutable historical read')
+        if cmd in ('query','preview','commit'):
+            r=q.add_mutually_exclusive_group(required=True);r.add_argument('--request');r.add_argument('--request-file',type=Path)
+        if cmd in ('query','read'):
+            q.add_argument('--connection-gate',type=Path,help='explicit trusted semantic.connect component lock')
+        if cmd=='query':
+            repair_operations.role_flags(q)
+            q.add_argument('--context-goal-store',type=Path,help='context: explicit independent GoalStore, exact approved_goal_pin required')
+            q.add_argument('--core',type=Path,help='flow: explicit trusted actual core for exact old/new evidence')
+            q.add_argument('--core-sha256',help='flow: required exact alternate core SHA')
+            q.add_argument('--root',help='flow: accepted workspace checked root')
+            q.add_argument('--checked-evidence',type=Path,help='flow: existing exact checked evidence folder')
+            q.add_argument('--flow-output',type=Path,help='flow: new derived graph JSON file (not source)')
+            q.add_argument('--diagram-output',type=Path,help='flow: new .dot or .svg (Graphviz optional)')
+            q.add_argument('--analysis-output',type=Path,help='flow: new actual branch-analysis JSON receipt')
+            q.add_argument('--branch-evidence',type=Path,help='flow: an exact externally pinned branch-analysis receipt')
+            q.add_argument('--branch-evidence-sha256',help='trusted SHA-256 of supplied branch evidence')
+            q.add_argument('--trace-evidence',type=Path,help='pinned actual dispatch receipt (not rerun)')
+            q.add_argument('--trace-evidence-sha256',help='trusted SHA-256 of supplied trace receipt')
+        if cmd=='read':
+            q.add_argument('--id',required=True);q.add_argument('--max-bytes',type=int,default=8192)
+        if cmd=='commit':
+            q.add_argument('--preview-token',required=True);q.add_argument('--rebase-disjoint',action='store_true')
+        if cmd in ('check','run','compile'):
+            q.set_defaults(core_explicit=False)
+            q.add_argument('--core',type=Path,default=CORE_DEFAULT,action=_ExplicitCore)
+            q.add_argument('--core-sha256',help='required trusted pin for alternate core executable')
+            if cmd!='compile':q.add_argument('--entry')
+            q.add_argument('--root',help='workspace accepted checked root (entry may be an included DefID)')
+            q.add_argument('--checked-evidence',type=Path,help='existing exact checked evidence folder, relationship authority only')
+        if cmd=='compile':
+            q.add_argument('--target',choices=('i386','x86_64','amd64'),required=True)
+            q.add_argument('--output','-o',type=Path,required=True,help='new ELF object or standalone executable')
+            q.add_argument('--manifest',type=Path,help='new ABI/identity sidecar (default OUTPUT.manifest.json)')
+            q.add_argument('--emit',choices=('object','executable','shared-native-executable'),default='object',
+                           help='object/default or old executable ABI; explicit shared-native-executable is Linux AMD64 PIE, named JSON, runtime budget/grants')
+            q.add_argument('--executable-fuel',type=int,help='explicit positive u32 executable instruction fuel (default 1000000)')
+            q.add_argument('--native-max-frames',type=int,help='opt in to standalone bounded recursive ABI, explicit 1..65536 frames')
+            q.add_argument('--native-resource-report',action='store_true',help='opt-in native stderr steps/peak report (recursive executable only)')
+        if cmd=='run':
+            q.add_argument('--allow-host',action='append',default=[],help='trusted host profile; exact selected core validates authority (default deny)')
+            q.add_argument('--stdlib-input',type=Path)
+            q.add_argument('--stdlib-output',type=Path)
+            a=q.add_mutually_exclusive_group();a.add_argument('--args');a.add_argument('--args-file',type=Path)
+            q.add_argument('--mode',choices=('interpreted','direct','mixed'),default='interpreted')
+            q.add_argument('--scheduler',action='store_true')
+            for n in ('budget','heap-objects','max-frames','quantum','until','max-turns','trace-limit'):
+                q.add_argument('--'+n,type=int)
+            for n in ('cells','post','cancel'):q.add_argument('--'+n)
+        if cmd in ('run','query'):flow_evidence.register(q,cmd)
+    language_translation.register(subs,CORE_DEFAULT)
+    goal_operations.register(subs)
+    repair_operations.register(subs)
+    finite_exploration.register(subs,CORE_DEFAULT)
+    durable_claim.register(subs)
+    observed_workbench.register(subs)
+    durable_worker.register(subs)
+    annotation_store.register(subs)
+    signature_draft.register(subs)
+    return p
+
+def core_identity(args):
+    core=args.core.resolve()
+    need(core.is_file() and os.access(core,os.X_OK),'E_ENGINE','actual bind-core executable is unavailable; no fallback')
+    with core.open('rb') as f:need(f.read(4)==b'\x7fELF','E_ENGINE','expected actual native bind-core executable')
+    engine_hash=rawsha(core)
+    if core==CORE_DEFAULT.resolve():need(engine_hash==CORE_DEFAULT_SHA256,'E_ENGINE','next revision default core SHA differs')
+    else:need(args.core_sha256 is not None,'E_ENGINE','alternate core requires explicit --core-sha256')
+    need(args.core_sha256 is None or args.core_sha256==engine_hash,'E_ENGINE','actual core SHA differs from host pin')
+    if core==FLOAT_CORE.resolve():need(engine_hash==FLOAT_CORE_SHA256,'E_ENGINE','frozen Float interpreter SHA differs')
+    return core,engine_hash
+
+def write_bound(path,data):
+    need(shutil.disk_usage(path.parent).free>=len(data)+8*1024**2,'E_RESOURCE','insufficient temporary space for actual core input')
+    path.write_bytes(data)
+
+def core_call(cmd,core,engine_hash,transport=None):
+    try:r=subprocess.run(cmd,capture_output=True,timeout=180)
+    except subprocess.TimeoutExpired as e:raise Error('E_TIMEOUT','actual core command timed out') from e
+    need(rawsha(core)==engine_hash,'E_ENGINE','core executable changed during command')
+    need(len(r.stdout)<=MAX_BYTES,'E_RESOURCE','core output exceeds 64 MiB')
+    try:x=parse(r.stdout)
+    except (ValueError,Error) as e:raise Error('E_ENGINE','invalid core reply: '+r.stderr.decode(errors='replace')[-600:]) from e
+    need(isinstance(x,dict) and type(x.get('ok')) is bool,'E_ENGINE','core result missing status')
+    if transport is not None:transport.update(returncode=r.returncode,stderr=r.stderr.decode('utf-8','replace'))
+    return x,r.returncode
+
+def core_input(args,program,source,ws,work,core,operation):
+    checked=None
+    if ws:
+        origin,checked=ws.checked(program,work/'checked',args.root,args.historical,args.checked_evidence)
+        # Freeze exact artifact bytes into an ephemeral transport file;
+        # never the mutable source authority, no alt compiler.
+        raw=origin.read_bytes();expected=checked['checked']['checked_ir_raw_sha256']
+        need(hashlib.sha256(raw).hexdigest()==expected,'E_PIN','checked IR bytes changed before core call')
+        ir=work/'pinned-ir.json';write_bound(ir,raw)
+        cmd=[str(core),operation+'-ir',str(ir),'--expect-ir-sha',checked['checked']['checked_ir_sha256'],'--revision',str(program['revision'])]
+        return cmd,checked,ir
+    need(args.root is None and args.checked_evidence is None,'E_INPUT','root/checked evidence require workspace')
+    f=work/'source.json';write_bound(f,canon(source))
+    return [str(core),operation,str(f),'--expect-source-sha',program['source_sha256']],None,None
+
+def verify_core_pin(x,program,checked):
+    if not x['ok']:return
+    if checked:
+        c=checked['checked']
+        need(x.get('checked_ir_sha256')==c['checked_ir_sha256'] and x.get('checked_ir_raw_sha256')==c['checked_ir_raw_sha256'] and x.get('revision')==program['revision'],'E_PIN','core did not report exact checked program bytes/revision')
+    else:need(x.get('source_sha256')==program['source_sha256'],'E_PIN','core source identity differs')
+
+def invoke_core(args,program,source,ws,work):
+    # Explicit V21 Float profile is a separate source-only checked interpreter.
+    # Existing host authority selectors/approved workspaces/native kits must
+    # never silently use this alternate engine. The numeric kernel is not a
+    # native compiled Bind artifact or Float trace/host integration.
+    if args.core_sha256==FLOAT_CORE_SHA256 or args.core.resolve()==FLOAT_CORE.resolve():
+        need(ws is None and args.core_explicit,'E_TARGET_UNSUPPORTED','Float interpreter requires explicit source and core SHA, no workspace migration')
+        if args.command=='run':
+            need(args.mode=='interpreted' and not args.scheduler and not args.allow_host and not args.stdlib_input and not args.stdlib_output and not args.evidence_dir and not any(getattr(args,k,None) is not None for k in ('heap_objects','trace_limit','quantum','until','max_turns','cells','post','cancel')),'E_TARGET_UNSUPPORTED','Float alternate runtime is no-host synchronous interpreted source; native/trace/replay/scheduler/managed cap are not admitted')
+    if args.command=='run' and args.heap_objects is not None:
+        need(1<=args.heap_objects<=2000000,'E_INPUT','explicit managed object limit must be 1..2000000')
+        need(not ws and not args.allow_host and not args.stdlib_input and not args.stdlib_output and not args.evidence_dir,'E_TARGET_UNSUPPORTED','heap object cap is source-only no-host execution; existing replay journal has no heap cap field')
+    cpp_object_requested=args.command=='run' and any(g.startswith('cpp-objects-') for g in args.allow_host)
+    if cpp_object_requested:
+        need(ws is None,'E_TARGET_UNSUPPORTED','C++ object capabilities are an isolated source-only invocation profile')
+        need(all(g in CPP_OBJECT_PROFILES for g in args.allow_host if g.startswith('cpp-objects-')),
+             'E_FFI_DENIED','unknown registered C++ object capability profile')
+        need(all(g in CPP_OBJECT_PROFILES for g in args.allow_host),
+             'E_TARGET_UNSUPPORTED','C++ object capabilities do not permit mixed host profiles')
+    jvm_object_requested=args.command=='run' and any(g.startswith('jvm-objects-') for g in args.allow_host)
+    if jvm_object_requested:
+        need(ws is None,'E_TARGET_UNSUPPORTED','JVM object capabilities are an isolated source-only invocation profile')
+        need(all(g in JVM_OBJECT_PROFILES for g in args.allow_host if g.startswith('jvm-objects-')),
+             'E_FFI_DENIED','unknown registered JVM object capability profile')
+        need(all(g in JVM_OBJECT_PROFILES for g in args.allow_host),
+             'E_TARGET_UNSUPPORTED','JVM object capabilities do not permit mixed host profiles')
+    if args.command=='run' and 'sqlite-memory' in args.allow_host:
+        need(ws is None,'E_TARGET_UNSUPPORTED','sqlite-memory is an isolated source-only invocation profile')
+    if ws and ws.kind=='flat':
+        need(not getattr(args,'evidence_dir',None),'E_PENDING','flat guarded authority has no admitted lossless flow/causal journal integration')
+        engine=ws.impl.engine
+        need((args.core==CORE_DEFAULT and args.core_sha256 is None) or (args.core.resolve()==engine.core and args.core_sha256==engine.core_sha),'E_ENGINE','flat authority run must use host-pinned core')
+        need(args.root is None and args.checked_evidence is None,'E_PENDING','flat guarded source requires its exact source, not a separately supplied IR')
+        if args.command=='run':
+            need(args.mode=='interpreted' and not args.scheduler and not args.allow_host and args.stdlib_input is None and args.stdlib_output is None and not any(getattr(args,k,None) is not None for k in ('budget','max_frames','quantum','until','max_turns','trace_limit','cells','post','cancel')),'E_PENDING','this flat admission profile supports only pure interpreted guard execution; advanced state/trace/budget mode not admitted')
+            data=read_json(args.args_file) if args.args_file else parse(args.args) if args.args else {}
+            engine.call(source,program['revision'],'check',entry=args.entry)
+            x=engine.call(source,program['revision'],'run',entry=args.entry,args=data,require_ok=False)
+        else:x=engine.call(source,program['revision'],'check',entry=args.entry,require_ok=False)
+        if ws.c.get('source_profile')=='composed-v1':
+            projection=x['projection'];need(x['source_sha256']==program['source_sha256'] and x['actual_core']['source_sha256']==projection['projected_source_sha256'],'E_PIN','actual composed execution provenance differs')
+            x=x['actual_core']
+            result={'ok':x['ok'],'program':program,'engine':{'mode':'actual_bind_core','sha256':engine.core_sha},'core':x,'source_profile':'composed-v1','source_projection':projection}
+        else:result={'ok':x['ok'],'program':program,'engine':{'mode':'actual_bind_core','sha256':engine.core_sha},'core':x,'source_profile':'flat_guarded_source'}
+        if not x['ok']:result.update(code=x.get('code','E_ENGINE'),error=x.get('message','actual core rejected'))
+        return result,0 if x['ok'] else 1
+    # The explicit host profile is the only convenience selector. Do not
+    # swap workspace authority or an explicitly supplied incompatible engine.
+    if cpp_object_requested:
+        if not args.core_explicit:
+            need(args.core_sha256 in (None,CPP_OBJECT_CORE_SHA256),
+                 'E_ENGINE','C++ object profile requires its exact trusted interpreter core')
+            args.core=CPP_OBJECT_CORE
+            args.core_sha256=CPP_OBJECT_CORE_SHA256
+        else:
+            need(args.core_sha256==CPP_OBJECT_CORE_SHA256,
+                 'E_ENGINE','explicit C++ object interpreter requires its exact trusted core SHA')
+    elif jvm_object_requested:
+        if not args.core_explicit:
+            need(args.core_sha256 in (None,CORE_DEFAULT_SHA256),
+                 'E_ENGINE','JVM object profile requires current exact trusted interpreter core; historical core requires explicit path and SHA')
+            args.core=CORE_DEFAULT
+            args.core_sha256=CORE_DEFAULT_SHA256
+        else:
+            need(args.core_sha256 in (JVM_OBJECT_CORE_SHA256,CORE_DEFAULT_SHA256),
+                 'E_ENGINE','explicit JVM object interpreter requires its exact trusted core SHA')
+    elif args.command=='run' and 'sqlite-memory' in args.allow_host:
+        need(ws is None,'E_TARGET_UNSUPPORTED','sqlite-memory is a flat/linked source-only invocation profile')
+        if not args.core_explicit:
+            need(args.core_sha256 in (None,CORE_DEFAULT_SHA256),
+                 'E_ENGINE','sqlite-memory default requires its exact current trusted interpreter core; historical core needs explicit path and SHA')
+            args.core=CORE_DEFAULT
+            args.core_sha256=CORE_DEFAULT_SHA256
+        else:
+            need(args.core_sha256 in (CORE_DEFAULT_SHA256,'82389505f5b022a9dcfb98950114385f9d32bc0fa4daca5a301d06305468dc6e','276a8241f0626439847f8381ebebfceff41a0112054d67026573cba476813271',SQLITE_MEMORY_CORE_SHA256),
+                 'E_ENGINE','explicit sqlite-memory core requires its exact current or historical trusted SHA')
+    core,engine_hash=core_identity(args)
+    if args.command=='run' and args.heap_objects is not None:need(engine_hash==CORE_DEFAULT_SHA256,'E_TARGET_UNSUPPORTED','heap object cap requires exact verified V19 owned-heap runtime')
+    cmd,checked,irfile=core_input(args,program,source,ws,work,core,args.command)
+    if args.entry:cmd+=['--entry',args.entry]
+    if args.command=='run':
+        data=read_json(args.args_file) if args.args_file else parse(args.args) if args.args else {}
+        argpath=work/'args.json';write_bound(argpath,canon(data));cmd+=['--args-file',str(argpath)]
+        cmd+=['--mode',args.mode]
+        if args.scheduler:cmd.append('--scheduler')
+        grants=args.allow_host
+        need(len(set(grants))==len(grants),'E_INPUT','duplicate host grant profile')
+        for grant in grants:cmd+=['--allow-host',grant]
+        for flag in ('stdlib_input','stdlib_output'):
+            val=getattr(args,flag)
+            if val is not None:cmd+=['--'+flag.replace('_','-'),str(val)]
+        for name in ('budget','heap_objects','max_frames','quantum','until','max_turns','trace_limit','cells','post','cancel'):
+            val=getattr(args,name)
+            if val is not None:cmd+=['--'+name.replace('_','-'),str(val)]
+    transport={} if args.command=='run' and args.evidence_dir else None
+    x,rc=core_call(cmd,core,engine_hash,transport);verify_core_pin(x,program,checked)
+    result={'ok':rc==0 and x['ok'],'program':program,'engine':{'mode':'actual_bind_core','sha256':engine_hash},
+            'core':x}
+    if checked:result['checked']=checked
+    if args.command=='run' and args.trace_limit is not None:result['args_sha256']=sha(data)
+    if not result['ok']:
+        result['code']=x.get('code','E_ENGINE');result['error']=x.get('message',x.get('error','actual core rejected request'))
+    if args.command=='run' and args.evidence_dir:
+        try:result['evidence']=flow_evidence.actual_run(args,program,source,result,data,checked,irfile,work,core,engine_hash,transport,core_call,parse,read_json)
+        except (Error,OSError,ValueError,KeyError,TypeError,RuntimeError) as exc:
+            # A derived-evidence failure must not counterfeit a failed or
+            # successful business execution. Keep the actual core outcome.
+            result['evidence']={'status':'unknown','code':getattr(exc,'code','E_EVIDENCE'),'error':str(exc),'actual_run_preserved':True}
+            return result,1
+        result['execution_ok']=result['ok'];result['evidence_status']=result['evidence']['summary']['status']
+        if result['evidence_status']=='conflict':
+            result['ok']=False;result['code']='E_FLOW_CONFLICT';result['error']='actual flow evidence contradicts independently specified target or matching branch proof; execution outcome preserved'
+            return result,1
+    return result,0 if result['ok'] else 1
+
+def publish_files(files):
+    """Per-file complete publish using same-directory staging + hardlink.
+    No replacement even on a concurrent destination creation. On local
+    failure roll back only exact newly linked inodes owned by this call.
+    The pair is NOT a crash-atomic multi-file transaction.
+    """
+    staged=[];linked=[]
+    try:
+        for item in files:
+            dst,data,*modes=item
+            need(len(modes)<=1 and (not modes or modes[0]==0o755),'E_OUTPUT','invalid executable publish mode')
+            need(dst.parent.is_dir() and not os.path.lexists(dst),'E_OUTPUT','output exists or parent missing: '+str(dst))
+            fd,tmp=tempfile.mkstemp(prefix='.bind-object-',dir=dst.parent)
+            temp=Path(tmp);staged.append((temp,dst))
+            with os.fdopen(fd,'wb') as f:
+                f.write(data);f.flush()
+                if modes:os.fchmod(f.fileno(),modes[0])
+                os.fsync(f.fileno())
+        for temp,dst in staged:
+            os.link(temp,dst);st=temp.stat();linked.append((dst,st.st_dev,st.st_ino))
+        for _,dst in staged:
+            fd=os.open(dst.parent,os.O_RDONLY|os.O_DIRECTORY)
+            try:os.fsync(fd)
+            finally:os.close(fd)
+    except BaseException:
+        for dst,dev,ino in reversed(linked):
+            try:
+                st=dst.lstat()
+                if (st.st_dev,st.st_ino)==(dev,ino):dst.unlink()
+            except FileNotFoundError:pass
+        raise
+    finally:
+        for temp,_ in staged:
+            try:temp.unlink()
+            except FileNotFoundError:pass
+
+def compile_direct(args,program,source,ws,work):
+    out=args.output.absolute();manifest=(args.manifest or Path(str(out)+'.manifest.json')).absolute()
+    need(out.resolve()!=manifest.resolve(),'E_OUTPUT','object and manifest paths must differ')
+    need(not os.path.lexists(out) and not os.path.lexists(manifest),'E_OUTPUT','refuse existing object/manifest')
+    need(out.parent.is_dir() and manifest.parent.is_dir(),'E_OUTPUT','output directory does not exist')
+    target='x86_64' if args.target=='amd64' else args.target
+    executable=args.emit=='executable'
+    shared=args.emit=='shared-native-executable'
+    if shared:
+        need(target=='x86_64','E_TARGET_UNSUPPORTED','shared native executable requires Linux AMD64')
+        need(args.executable_fuel is None and args.native_max_frames is None and not args.native_resource_report,
+             'E_INPUT','shared native executable uses invocation --budget/--max-frames; old scalar ABI flags are incompatible')
+    recursive=args.native_max_frames is not None
+    need(not recursive or executable and 1<=args.native_max_frames<=65536,'E_INPUT','recursive native requires --emit executable and max frames 1..65536')
+    need(not args.native_resource_report or recursive,'E_INPUT','native resource report requires recursive executable profile')
+    need(executable or args.executable_fuel is None,'E_INPUT','--executable-fuel requires --emit executable')
+    if executable:
+        need(target=='x86_64','E_TARGET_UNSUPPORTED','standalone executable profile is Linux x86-64 only')
+        need(args.executable_fuel is None or 1<=args.executable_fuel<=0xffffffff,'E_INPUT','executable fuel must be positive u32')
+        constraint_view.ensure_supported_locations(source)
+        need(not source.get('constraints'),'E_TARGET_UNSUPPORTED','standalone scalar executable cannot discharge source constraint relations')
+    declared_constraints=source.get('constraints',{})
+    if shared:
+        constraint_view.ensure_supported_locations(source)
+        if declared_constraints:
+            need(ws is None and source.get('schema')==1 and isinstance(declared_constraints,dict) and
+                 all(isinstance(c,dict) and c.get('boundary') in ('enter','return','commit') for c in declared_constraints.values()),
+                 'E_TARGET_UNSUPPORTED','shared native guarded source requires flat schema1; no approved workspace fallback')
+    core,engine_hash=core_identity(args)
+    need(engine_hash!=FLOAT_CORE_SHA256,'E_TARGET_UNSUPPORTED','V21 Float interpreter has no matched native driver/emitter kit; no artifact or fallback')
+    cmd,checked,irfile=core_input(args,program,source,ws,work,core,'check' if ws else 'translate')
+    x,rc=core_call(cmd,core,engine_hash);verify_core_pin(x,program,checked)
+    if rc or not x['ok']:
+        return {'ok':False,'code':x.get('code','E_COMPILE'),'error':x.get('message','actual translation rejected'),
+                'program':program,'core':x},1
+    if not ws:
+        ir=x.get('ir')
+        need(x.get('checked_ir_serializable') is True and isinstance(ir,dict) and sha(ir)==x.get('checked_ir_sha256'),'E_TARGET_UNSUPPORTED','actual core did not emit serializable checked IR')
+        irfile=work/'translated-ir.json';write_bound(irfile,canon(ir))
+    else:ir=read_json(irfile)
+    source_guard_admission=None
+    if shared:
+        need(isinstance(ir,dict) and type(ir.get('schema')) is int and ir['schema'] in (1,5),
+             'E_TARGET_UNSUPPORTED','shared managed native accepts checked schema1 or independently verified pure, guarded or ordinary scheduler schema5; managed fixed-width pure/guarded and admitted ordinary scheduler scope; schema5 verified no-host native trace; actual synchronous schema1 fixed SQLite/C resource profile; no native JVM objects')
+        if engine_hash==CORE_DEFAULT_SHA256:
+            helper=ROOT/'bind-native-v19-gc-resource-next/shared_native_compile.py'
+            expected_helper='aca478f5bfe962a700dc7596745abe34729aa6dfccd3274620139e27c2db15f1'
+        elif engine_hash=='82389505f5b022a9dcfb98950114385f9d32bc0fa4daca5a301d06305468dc6e':
+            helper=ROOT/'bind-native-v18-trace-next/shared_native_compile.py'
+            expected_helper='6a265e538925f3b931c1e05d76668707449102ceb1a1e6aee9ce77098d1564b5'
+        elif engine_hash=='276a8241f0626439847f8381ebebfceff41a0112054d67026573cba476813271':
+            helper=ROOT/'bind-native-v17-composed-next/shared_native_compile.py'
+            expected_helper='4f39b46e8aea6a42e9d532853b9d1df8f2c2ae534fcae9a8b7d0240ed4d87e3c'
+        elif engine_hash=='f810394c64275a69d4a19619fbc983e8942276f161654bad6aa3c157469b091e':
+            helper=ROOT/'bind-native-v16-width-next/shared_native_compile.py'
+            expected_helper='b55e08693723d33607d3942a23e216a2b14812d6bf895a928eb65f4df5e68484'
+        elif engine_hash=='10e4332c73aff77583f26030df61421065981ee10de7eefd3f1383312992f737':
+            helper=ROOT/'bind-native-v15-unified-next/shared_native_compile.py'
+            expected_helper='3ee38968abbddd57da56ecb35cac731b14475d1ae7a537bb902a2b0ef71342a7'
+        else:
+            need(engine_hash=='58f467b7ac295653b1729287a9634f4b64a7f71a39602d13d8ad0d9ff2d919f4','E_ENGINE','shared native execution requires the exact current or historical matched runtime kit')
+            helper=ROOT/'bind-native-atomic-next/shared_native_compile.py'
+            expected_helper='75487b459b1ec0feed6001556dc0777db9e861a6b0876c01b1de29870e55332e'
+        need(helper.is_file() and rawsha(helper)==expected_helper,'E_ENGINE','shared native compile adapter differs from admitted release')
+        spec=importlib.util.spec_from_file_location('bind_shared_native_compile',helper)
+        native=importlib.util.module_from_spec(spec);spec.loader.exec_module(native)
+        native.require_supported_execution_scope(ir)
+        # Ordinary source guard semantics do not imply separate approved
+        # workspace/business policy authorization. Require independently
+        # verified source/check/wire coverage before linking any guard.
+        if declared_constraints or ir.get('constraints') or ir.get('atomic_regions'):
+            need(ws is None and bool(declared_constraints) and ir['schema']==5 and
+                 ir.get('imports')==[] and isinstance(ir.get('atomic_regions'),list),
+                 'E_TARGET_UNSUPPORTED','shared guard requires flat source and lossless schema5 constraints/regions')
+            atomic=bool(ir['atomic_regions'])
+            need(atomic==any(c.get('boundary')=='commit' for c in declared_constraints.values()),
+                 'E_PIN','source commit and actual serialized stable region disagree')
+            cv=ROOT/(('bind-native-v19-gc-resource-next/constraint_view_v5_atomic.py' if engine_hash==CORE_DEFAULT_SHA256 else
+                      'bind-native-v18-trace-next/constraint_view_v5_atomic.py' if engine_hash=='82389505f5b022a9dcfb98950114385f9d32bc0fa4daca5a301d06305468dc6e' else
+                      'bind-native-v17-composed-next/constraint_view_v5_atomic.py' if engine_hash=='276a8241f0626439847f8381ebebfceff41a0112054d67026573cba476813271' else
+                      'bind-native-v16-width-next/constraint_view_v5_atomic.py' if engine_hash=='f810394c64275a69d4a19619fbc983e8942276f161654bad6aa3c157469b091e' else
+                      'bind-native-v15-unified-next/constraint_view_v5_atomic.py' if engine_hash=='10e4332c73aff77583f26030df61421065981ee10de7eefd3f1383312992f737' else
+                      'bind-native-atomic-next/constraint_view_v5_atomic.py') if atomic else
+                     'bind-v5-constraint-projection-next/constraint_view_v5.py')
+            cv_sha=(('6411bc6b7a6d7fd4ceb1d53c1fb62bafcb308b1b1a3c191007e7ea9d2e07471d' if engine_hash in (CORE_DEFAULT_SHA256,'82389505f5b022a9dcfb98950114385f9d32bc0fa4daca5a301d06305468dc6e','276a8241f0626439847f8381ebebfceff41a0112054d67026573cba476813271','f810394c64275a69d4a19619fbc983e8942276f161654bad6aa3c157469b091e','10e4332c73aff77583f26030df61421065981ee10de7eefd3f1383312992f737') else
+                     '2469764b7cc8b728394b5d17e2745bc30fbcd665cb3e98ede9dd3e8b55d40ff0') if atomic else
+                    '1638820bafa5d6df6c5453428afe71617dcd0030009bf7ad34fc4540ccf671fd')
+            need(cv.is_file() and rawsha(cv)==cv_sha,'E_ENGINE','source guard/region projection differs from admitted release')
+            cv_spec=importlib.util.spec_from_file_location('bind_v5_source_guard_projection',cv)
+            cv_module=importlib.util.module_from_spec(cv_spec);cv_spec.loader.exec_module(cv_module)
+            # core_input already froze this exact source; never re-read the
+            # user's mutable path. Correlate independent actual receipts.
+            c,crc=core_call([str(core),'check',str(work/'source.json'),'--expect-source-sha',program['source_sha256']],core,engine_hash)
+            verify_core_pin(c,program,None)
+            need(crc==0 and c['ok'],'E_COMPILE','source guard/region actual check failed')
+            rows,proof=cv_module.project_file(source,c,x,program['source_sha256'],engine_hash)
+            need(rawsha(cv)==cv_sha,'E_PIN','source guard/region projection changed during compile')
+            source_guard_admission={'rows':rows,'evidence':proof,'projection_sha256':cv_sha}
+    else:
+        need(isinstance(ir,dict) and type(ir.get('schema')) is int and ir['schema'] in (1,2,4),'E_TARGET_UNSUPPORTED','direct scalar emitters accept checked IR schema1, schema2, or mixed scalar schema4')
+    raw=rawsha(irfile);canonical=sha(ir)
+    need(canonical==x.get('checked_ir_sha256'),'E_PIN','emitter input differs from actual core checked digest')
+    if shared:
+        binary,link_receipt=native.build_shared(ROOT,work,irfile,ir,raw,canonical,core,engine_hash,program,x,checked)
+        exe_sha=hashlib.sha256(binary).hexdigest()
+        need(rawsha(helper)==expected_helper and link_receipt['executable_sha256']==exe_sha,
+             'E_PIN','shared native link/helper identity differs')
+        shared_mode='native_direct_shared_scheduler' if link_receipt['native_manifest'].get('scheduler_required') else 'native_direct_shared_activation'
+        receipt={'schema':'bind-public-shared-native-executable-v1','program':program,'target':'linux-x86_64',
+                 'mode':shared_mode,'artifact_kind':'ELF64_ET_DYN_PIE',
+                 'target_file_sha256':exe_sha,'checked_ir_sha256':canonical,'checked_ir_raw_sha256':raw,
+                 'core_sha256':engine_hash,'direct_component_sha256':{str(helper.relative_to(ROOT)):expected_helper},
+                 'native_manifest':link_receipt['native_manifest'],'executable_link':link_receipt,
+                 'core_receipt':{k:v for k,v in x.items()if k!='ir'},'standalone_executable':True}
+        if checked:receipt['checked_program']=checked
+        if source_guard_admission is not None:receipt['source_constraint_admission']=source_guard_admission
+        mb=canon(receipt)+b'\n'
+        # Preserve space on the actual publication filesystem too.
+        need(min(shutil.disk_usage(out.parent).free,shutil.disk_usage(manifest.parent).free)>=15*1024**2+len(binary)+len(mb),
+             'E_RESOURCE','insufficient publication filesystem reserve')
+        publish_files([(out,binary,0o755),(manifest,mb)])
+        need(rawsha(out)==exe_sha and rawsha(manifest)==hashlib.sha256(mb).hexdigest() and stat.S_IMODE(out.stat().st_mode)==0o755,
+             'E_OUTPUT','published shared executable/manifest identity differs')
+        return {'ok':True,'program':program,'status':'compiled_executable','target':'linux-x86_64',
+                'mode':shared_mode,'artifact_kind':'ELF64_ET_DYN_PIE',
+                'executable':str(out),'executable_sha256':exe_sha,'manifest':str(manifest),
+                'manifest_sha256':hashlib.sha256(mb).hexdigest(),'checked_ir_sha256':canonical,
+                'checked_wire_schema':link_receipt['checked_wire_schema'],
+                'runtime_abi':link_receipt['runtime_abi'],'engine':{'sha256':engine_hash}},0
+    legacy=ROOT/'bind-freestanding-i386-probe/src'
+    upgraded=ROOT/'bind-native-scalar-next/src'
+    typed=upgraded/'direct_typed.py'
+    mixed=ROOT/'bind-native-mixed-next/src'
+    recsrc=ROOT/'bind-native-recursive-next/src'
+    prodsrc=ROOT/'bind-native-product-next/src'
+    iosrc=ROOT/'bind-native-product-io-next/src'
+    product_profile=ir['schema']==1 and any(
+        isinstance(f.get('returns'),dict) and 'record' in f['returns'] or
+        any(isinstance(p.get('type'),dict) and 'record' in p['type'] for p in f['ports']) or
+        any(i.get('op')=='record' or (i.get('op')=='const' and isinstance(i.get('literal'),dict)) for i in f['code'])
+        for f in ir['functions'])
+    ef=ir['functions'][ir['entry']] if product_profile else None
+    product_io=bool(ef and (isinstance(ef['returns'],dict) and 'record' in ef['returns'] or any(isinstance(p['type'],dict) and 'record' in p['type'] for p in ef['ports'])))
+    if product_profile:
+        need(executable and target=='x86_64','E_TARGET_UNSUPPORTED','fixed product native uses private AMD64 standalone only')
+        recursive=True
+        if args.native_max_frames is None:args.native_max_frames=65536
+    if recursive:need(target=='x86_64' and ir['schema'] in (1,4),'E_TARGET_UNSUPPORTED','recursive native requires AMD64 checked schema1/4; no schema2 recursion bypass')
+    if ir['schema']==4:need(target=='x86_64','E_TARGET_UNSUPPORTED','mixed scalar direct native target AMD64 only')
+    emit=iosrc/'direct_product_io.py' if product_io else prodsrc/'direct_product.py' if product_profile else recsrc/'direct_recursive.py' if recursive else mixed/'direct_mixed.py' if ir['schema']==4 else typed if ir['schema']==2 else (legacy/'i386.py' if target=='i386' else upgraded/'direct_legacy_amd64.py')
+    deps=[emit,legacy/'i386.py',legacy/'x86_64.py']
+    if ir['schema'] in (2,4):
+        deps += [upgraded/'typed_admission.py',upgraded/'abi64.py',ROOT/'bind-machine-core-probe/src/typed32.py',ROOT/'bind-machine-core-probe/src/x86_operands.py']
+        if ir['schema']==4:deps += [upgraded/'direct_typed.py',mixed/'mixed_admission.py',mixed/'mixed_numeric.py']
+    else:
+        deps += [ROOT/'bind-selfhost-v2-ir-cli-probe/build/bind']
+        if target=='x86_64':deps += [upgraded/'abi64.py',upgraded/'legacy_admission.py']
+    if recursive:deps += [recsrc/n for n in ('recursive_plan.py','legacy_recursive_admission.py','mixed_recursive_admission.py','link_recursive.py')]+[mixed/n for n in ('direct_mixed.py','mixed_admission.py','mixed_numeric.py','link_executable.py')]+[upgraded/n for n in ('direct_typed.py','typed_admission.py','abi64.py')]+[ROOT/'bind-machine-core-probe/src'/n for n in ('typed32.py','x86_operands.py')]
+    if product_profile:deps += [prodsrc/'product_plan.py',prodsrc/'link_product.py',recsrc/'direct_recursive.py',ROOT/'bind-machine-core-probe/src/layout.py']
+    if product_io:deps += [iosrc/'product_io_plan.py',iosrc/'link_product_io.py',prodsrc/'direct_product.py']
+    need(all(p.is_file() for p in deps),'E_ENGINE','existing direct emitter/verifier dependencies unavailable')
+    hashes={str(p.relative_to(ROOT)):rawsha(p) for p in deps}
+    admitted_native={'bind-freestanding-i386-probe/src/i386.py': 'ffcccc3fc779c729c2b44d8ceef1d0eb38bed7f0937ad5858883b92a2ac0fd36', 'bind-freestanding-i386-probe/src/x86_64.py': '6af03c903554228d817ad7d3786aef247036f3a6e537dc4b852b426d8283f2ec', 'bind-machine-core-probe/src/typed32.py': 'e3d8ec6bb8be68d019ad63a8c61dd63402fe4e6b70059b6bed120a97f03e078d', 'bind-machine-core-probe/src/x86_operands.py': 'cc96121bc70eb8f06240171fa992c355c42fa83c7321d79043ac7fb8e630df65', 'bind-native-mixed-next/src/direct_mixed.py': 'c59d7e6005f911de9f44c97945a7a5244ca5e2464238064887eea305fa7e9d81', 'bind-native-mixed-next/src/mixed_admission.py': '79cdfaad72f00de888b1988261c5e07437b34d3b2c6058a84f8cd70c8558c41b', 'bind-native-mixed-next/src/mixed_numeric.py': '2dcd4a0f0f0fd932dfc39a6d63100c157950aacfcf8cb25e2e28fc189007afa2', 'bind-native-scalar-next/src/abi64.py': 'fffb9c49c142ecba5aa7650dc68ea01f7fd50b3931f66d9385673527aa3a9d3a', 'bind-native-scalar-next/src/direct_legacy_amd64.py': '0bd94d3b6587a86e50d095938856283f29ca82d955ff80179eeac98b7887da16', 'bind-native-scalar-next/src/direct_typed.py': '63236e0aabc3b3eee78b541b00a8744dd4ca941be7b64b7524567a96be000581', 'bind-native-scalar-next/src/legacy_admission.py': '2d9e774eddbda0784710c0250f36cdb0a95abe6070e877f53507b535d8ef0b5f', 'bind-native-scalar-next/src/link_executable.py': 'a93d3002b51ef5f5d767a155e390f0910f56a68982cadfa17d08aae4e2768b10', 'bind-native-scalar-next/src/typed_admission.py': '3115520015d2a3645f603b60ebb25515cb535f3cf34dd1fb7e56e0cf8d8f67bb'}
+    admitted_native.update({'bind-native-recursive-next/src/legacy_recursive_admission.py': '355df177662a9d6361491b9dc8c29db40f8939cafe0bdcad736da5142b469e13', 'bind-native-recursive-next/src/recursive_plan.py': 'f7741aeb4a185362cfa2d1238355010bb1aca76381a855ed02a64c96994eda6f', 'bind-native-recursive-next/src/link_recursive.py': 'e35e109e7b067bcd15eb838f830c2f98d49ac30dcbf09b67d16b1dbf38525ae2', 'bind-native-recursive-next/src/mixed_recursive_admission.py': 'efb539343966fcb7ce75aa18ec9803e53ef01996641abd532354867f8a2a3ac3', 'bind-native-recursive-next/src/direct_recursive.py': '81dc30bd012ddc7460018728b0b20cdbdc5bd9f25b469ebbe03c8f9754b9b2d6', 'bind-native-mixed-next/src/link_executable.py': '944ee9d0428889cecb7113aaab033edd8aeb2f7043a89e9623b1ef535f71f2f1', 'bind-selfhost-v2-ir-cli-probe/build/bind': '055ceacbcc28156825a258634bc4f55dc04db3d43cc21e842d6ef5f6d0fe1830'})
+    admitted_native.update({'bind-native-product-next/src/direct_product.py':'cf52bd9258c4ac1b0a5ec63c32f35d62b821afeea9ea891098d64cb480eaf0ea','bind-native-product-next/src/link_product.py':'247ae27144a3453d1d7b21974dfd9f34a19ea699720faa9421618163e7868e66','bind-native-product-next/src/product_plan.py':'a9b9db5c8ee3bfc90b183c4cee3cecab462ad9a2861961f23b67731aa2dfe415','bind-machine-core-probe/src/layout.py':'cf3e1fb2052f5a36abcb82323643ed7819a49d139ed3378812165831125ca556'})
+    admitted_native.update({'bind-native-product-io-next/src/direct_product_io.py':'9da869892b36842b3af7c14c6049641fa5548a281fce2c19616ebcda088a95f2','bind-native-product-io-next/src/link_product_io.py':'7796c6a922aefd596fe2bb3e33a1871bddac22358c7757706464b8ca5918ccd9','bind-native-product-io-next/src/product_io_plan.py':'fb06c0b6f8b843348b9f2da9169425388540e5460427a83363ae1b792fcaa5ac'})
+    need(all(v==admitted_native[k] for k,v in hashes.items() if k in admitted_native),'E_ENGINE','new native emitter dependency differs from admitted release')
+    if ir['schema']==4 or recursive:need(all(k in admitted_native and v==admitted_native[k] for k,v in hashes.items()),'E_ENGINE','mixed/recursive native component not in exact admitted manifest')
+    obj=work/'generated.o';mfile=work/'native-manifest.json'
+    command=[sys.executable,str(emit)]+([target] if recursive or ir['schema'] in (2,4) else [])+[str(irfile),str(obj),str(mfile)]
+    try:r=subprocess.run(command,capture_output=True,timeout=90)
+    except subprocess.TimeoutExpired as e:raise Error('E_TIMEOUT','direct emitter timed out') from e
+    need(all(rawsha(ROOT/k)==v for k,v in hashes.items()) and rawsha(core)==engine_hash,'E_ENGINE','direct compiler/verifier changed during build')
+    try:report=parse(r.stdout)
+    except (ValueError,Error) as e:raise Error('E_ENGINE','direct emitter produced no receipt: '+r.stderr.decode(errors='replace')[-600:]) from e
+    need(isinstance(report,dict) and type(report.get('ok')) is bool,'E_ENGINE','invalid direct emitter receipt')
+    if r.returncode or not report['ok']:
+        return {'ok':False,'code':report.get('code','E_TARGET_UNSUPPORTED'),'error':report.get('message','direct scalar target rejected'),
+                'program':program,'target':target,'native_emitter':report},1
+    m=read_json(mfile);data=obj.read_bytes();digest=hashlib.sha256(data).hexdigest()
+    need({k:v for k,v in report.items() if k!='ok'}==m and m.get('ir_raw_sha256')==raw and m.get('object_sha256')==digest,'E_PIN','direct emitter manifest/IR/object SHA mismatch')
+    cls=1 if target=='i386' else 2;mach=3 if target=='i386' else 62
+    need(len(data)>64 and data[:6]==b'\x7fELF'+bytes([cls,1]) and struct.unpack_from('<HH',data,16)==(1,mach),'E_TARGET_UNSUPPORTED','emitter did not produce expected little-endian ELF relocatable target')
+    receipt={'schema':'bind-public-direct-object-v1','program':program,'target':target,
+        'mode':'direct_scalar_elf_object','artifact_kind':'ELF_ET_REL','target_file_sha256':digest,
+        'checked_ir_sha256':canonical,'checked_ir_raw_sha256':raw,'core_sha256':engine_hash,
+        'direct_component_sha256':hashes,'native_manifest':m,
+        'core_receipt':{k:v for k,v in x.items() if k!='ir'},'standalone_executable':False}
+    if checked:receipt['checked_program']=checked
+    if executable:
+        # Preserve exact emitted machine object; only link a generic native
+        # process ABI adapter. The user program never runs during compilation.
+        component=iosrc/'link_product_io.py' if product_io else prodsrc/'link_product.py' if product_profile else recsrc/'link_recursive.py' if recursive else ROOT/'bind-native-mixed-next/src/link_executable.py' if ir['schema']==4 else ROOT/'bind-native-scalar-next/src/link_executable.py'
+        need(component.is_file(),'E_ENGINE','standalone linker component unavailable')
+        linker_sha=rawsha(component)
+        expected_linker='7796c6a922aefd596fe2bb3e33a1871bddac22358c7757706464b8ca5918ccd9' if product_io else '247ae27144a3453d1d7b21974dfd9f34a19ea699720faa9421618163e7868e66' if product_profile else 'e35e109e7b067bcd15eb838f830c2f98d49ac30dcbf09b67d16b1dbf38525ae2' if recursive else '944ee9d0428889cecb7113aaab033edd8aeb2f7043a89e9623b1ef535f71f2f1' if ir['schema']==4 else 'a93d3002b51ef5f5d767a155e390f0910f56a68982cadfa17d08aae4e2768b10'
+        need(linker_sha==expected_linker,'E_ENGINE','standalone linker component differs from admitted release')
+        sys.path.insert(0,str(component.parent))
+        if product_io:
+            from link_product_io import link_product_io as link_recursive,LinkError,DEFAULT_FUEL
+        elif product_profile:
+            from link_product import link_product as link_recursive,LinkError,DEFAULT_FUEL
+        elif recursive:
+            from link_recursive import link_recursive,LinkError,DEFAULT_FUEL
+        else:
+            from link_executable import link_executable,LinkError,DEFAULT_FUEL
+        try:
+            if recursive:
+                binary,link_receipt=link_recursive(irfile.read_bytes(),data,m,
+                    fuel=DEFAULT_FUEL if args.executable_fuel is None else args.executable_fuel,work=work,max_frames=args.native_max_frames,resource_report=args.native_resource_report)
+            else:
+                binary,link_receipt=link_executable(irfile.read_bytes(),data,m,
+                    fuel=DEFAULT_FUEL if args.executable_fuel is None else args.executable_fuel,work=work)
+        except (LinkError,ValueError,KeyError,TypeError,struct.error) as e:
+            raise Error('E_LINK',str(e))
+        exe_sha=hashlib.sha256(binary).hexdigest()
+        need(rawsha(component)==linker_sha==link_receipt['linker_component_sha256'] and
+             link_receipt['input_object_sha256']==digest and link_receipt['checked_ir_raw_sha256']==raw and
+             link_receipt['executable_sha256']==exe_sha,'E_PIN','standalone linker object/IR/artifact mismatch')
+        receipt.update(schema='bind-public-direct-executable-v1',mode='direct_scalar_elf_executable',
+            artifact_kind='ELF_ET_EXEC',target_file_sha256=exe_sha,input_object_sha256=digest,
+            executable_link=link_receipt,standalone_executable=True)
+        if recursive:receipt['mode']='direct_fixed_product_json_elf_executable' if product_io else 'direct_fixed_product_elf_executable' if product_profile else 'direct_recursive_scalar_elf_executable'
+        mb=canon(receipt)+b'\n'
+        publish_files([(out,binary,0o755),(manifest,mb)])
+        need(rawsha(out)==exe_sha and rawsha(manifest)==hashlib.sha256(mb).hexdigest() and stat.S_IMODE(out.stat().st_mode)==0o755,
+             'E_OUTPUT','published executable/manifest identity or mode differs')
+        return {'ok':True,'program':program,'status':'compiled_executable','target':'linux-x86_64',
+                'mode':'direct_fixed_product_json_elf_executable' if product_io else 'direct_fixed_product_elf_executable' if product_profile else 'direct_recursive_scalar_elf_executable' if recursive else 'direct_scalar_elf_executable','executable':str(out),'executable_sha256':exe_sha,
+                'manifest':str(manifest),'manifest_sha256':rawsha(manifest),'checked_ir_sha256':canonical,
+                'input_object_sha256':digest,'abi':m['abi'],'entry':link_receipt['native_entry'],
+                'argv_order':link_receipt['argv_order'],'fuel_limit_u32':link_receipt['fuel_limit_u32'],
+                'standalone_executable':True,**({'native_resource':link_receipt['resource'],'native_resource_report':args.native_resource_report} if recursive else {}),**({'native_json_transport':link_receipt['record_argv'],'native_json_output':link_receipt['stdout']} if product_io else {})},0
+    mb=canon(receipt)+b'\n'
+    publish_files([(out,data),(manifest,mb)])
+    need(rawsha(out)==digest and rawsha(manifest)==hashlib.sha256(mb).hexdigest(),'E_OUTPUT','published object/manifest bytes differ')
+    return {'ok':True,'program':program,'status':'compiled_object','target':target,'mode':'direct_scalar_elf_object',
+        'object':str(out),'object_sha256':digest,'manifest':str(manifest),'manifest_sha256':rawsha(manifest),
+        'checked_ir_sha256':canonical,'abi':m['abi'],'symbols':m['symbols'],'standalone_executable':False},0
+
+def invoke_flow(args,program,source,ws,request):
+    """Same query entry; actual translation/verified checked artifact only."""
+    allowed={'relation','select','detail','section','offset','limit','kind','role','max_bytes','expected_source_sha256','expected_graph_sha256','analysis'}
+    need(set(request)<=allowed,'E_QUERY','unknown flow selector field')
+    expected=request.get('expected_source_sha256')
+    need(expected is None or expected==program['source_sha256'],'E_STALE','source revision changed')
+    need(args.connection_gate is None,'E_QUERY','connection gate is for connect relation, not structural flow')
+    constraint_view.ensure_supported_locations(source)
+    if ws and ws.kind=='flat':raise Error('E_PENDING','guard-aware lossless flow/IR profile not admitted')
+    if ws:need('constraints' not in source,'E_UNSUPPORTED','existing workspace authority has no flat source constraint projection')
+    if not ws:need(args.root is None and args.checked_evidence is None,'E_INPUT','flow root/checked evidence require workspace')
+    from types import SimpleNamespace
+    a=SimpleNamespace(core=args.core or CORE_DEFAULT,core_sha256=args.core_sha256,root=args.root,
+                      checked_evidence=args.checked_evidence,historical=args.historical)
+    core,engine_hash=core_identity(a)
+    with tempfile.TemporaryDirectory(prefix='bind-flow-query-',dir=HERE) as tmp:
+        work=Path(tmp);(work/'checked').mkdir()
+        cmd,envelope,irfile=core_input(a,program,source,ws,work,core,'check' if ws else 'translate')
+        x,rc=core_call(cmd,core,engine_hash);verify_core_pin(x,program,envelope)
+        if rc or not x['ok']:
+            return {'ok':False,'program':program,'code':x.get('code','E_FLOW_UNSUPPORTED'),
+                    'error':x.get('message','actual checked IR unavailable'),
+                    'flow_status':'no_checked_projection','core':x},1
+        if envelope:
+            ir=read_json(irfile);raw=rawsha(irfile)
+            checked={**envelope['checked'],'scope_root_def_id':envelope['scope_root_def_id']}
+            need(sha(ir)==checked['checked_ir_sha256'] and raw==checked['checked_ir_raw_sha256'],'E_PIN','flow checked bytes differ')
+        else:
+            ir=x.get('ir')
+            need(x.get('checked_ir_serializable') is True and isinstance(ir,dict) and sha(ir)==x.get('checked_ir_sha256'),'E_FLOW_UNSUPPORTED','actual core has no lossless checked IR projection')
+            raw=sha(ir) # exact canonical JSON bytes in this transport
+            checked={'program':program,'checked_ir_sha256':sha(ir),'checked_ir_raw_sha256':raw,
+                     'resolved_graph_sha256':x.get('resolved_graph_sha256'),
+                     'scope_root_def_id':ir['functions'][ir['entry']]['id'],
+                     'compiler_sha256':engine_hash,'checker_sha256':engine_hash}
+        select=request.get('select');detail=request.get('detail')
+        if select is None and detail is None:
+            # Default human view is root-local business/control path, not
+            # every operation across a large software project.
+            select=checked['scope_root_def_id'];detail='full'
+        graph=flow_view.derive(source,ir,program,checked,select,detail)
+        page=flow_view.page(graph,request)
+        analysis=request.get('analysis','declared' if args.evidence_dir and not args.branch_evidence else 'none')
+        need(analysis in ('none','declared'),'E_QUERY','branch analysis must be none or declared')
+        need(not(args.branch_evidence and analysis!='none'),'E_QUERY','choose actual declared analysis or pinned external branch receipt')
+        need(bool(args.branch_evidence)==bool(args.branch_evidence_sha256),'E_PIN','external branch receipt requires exact host pin')
+        branch_receipt=None;overlay=None
+        if analysis=='declared':
+            branch_receipt=flow_analysis.declared_analysis(ir,graph,x,engine_hash)
+            overlay=flow_analysis.overlay(graph,branch_receipt,'actual_branch_analysis_rerun')
+        elif args.branch_evidence:
+            need(rawsha(args.branch_evidence)==args.branch_evidence_sha256,'E_PIN','external branch receipt SHA differs')
+            branch_receipt=read_json(args.branch_evidence)
+            overlay=flow_analysis.overlay(graph,branch_receipt,'pinned_external_branch_receipt_not_rerun')
+            need(rawsha(args.branch_evidence)==args.branch_evidence_sha256,'E_PIN','external branch receipt bytes changed')
+        if overlay:page=flow_analysis.apply_page(page,graph,overlay,request.get('max_bytes',8192))
+        need(bool(args.trace_evidence)==bool(args.trace_evidence_sha256),'E_PIN','external trace receipt requires exact host pin')
+        actual_trace=None;tr=None
+        if args.trace_evidence:
+            need(rawsha(args.trace_evidence)==args.trace_evidence_sha256,'E_PIN','external trace receipt SHA differs')
+            tr=read_json(args.trace_evidence)
+            if isinstance(tr,dict) and tr.get('schema')=='bind.native-artifact-observation-v1':
+                need(not(args.evidence_dir or args.approved_target or args.approved_target_sha256 or args.causal_evidence or args.causal_evidence_sha256 or getattr(args,'refine_roles',False)),
+                     'E_TARGET_UNSUPPORTED','native artifact trace is a read-only flow/diagram overlay, not interpreted journal, causal or target refinement evidence')
+            actual_trace=flow_trace.overlay(graph,ir,tr)
+            need(rawsha(args.trace_evidence)==args.trace_evidence_sha256,'E_PIN','external trace receipt bytes changed')
+            page=flow_trace.apply_page(page,graph,actual_trace,request.get('max_bytes',8192),overlay)
+        files=[];receipt=[]
+        if args.analysis_output:
+            need(branch_receipt is not None,'E_QUERY','analysis output requires actual or pinned branch evidence')
+            files.append((args.analysis_output.absolute(),canon(branch_receipt)))
+        if args.flow_output:
+            data=canon(graph);need(len(data)<=MAX_BYTES,'E_RESOURCE','full derived graph export too large; select one definition')
+            files.append((args.flow_output.absolute(),data))
+        if args.diagram_output:
+            data=diagram_bytes(graph,args.diagram_output,overlay,actual_trace)
+            files.append((args.diagram_output.absolute(),data))
+        if files:
+            need(len({p.resolve() for p,_ in files})==len(files),'E_OUTPUT','flow output paths must differ')
+            need(all(not os.path.lexists(p) for p,_ in files),'E_OUTPUT','flow output exists; refuse overwrite')
+            publish_files(files)
+            receipt=[{'path':str(p),'sha256':hashlib.sha256(data).hexdigest(),'bytes':len(data),
+                      'kind':'derived_graph' if args.flow_output and p==args.flow_output.absolute() else ('derived_branch_receipt' if args.analysis_output and p==args.analysis_output.absolute() else 'derived_diagram')} for p,data in files]
+        result={'ok':True,'program':program,'query':page,
+                'flow_admission':{'core_sha256':engine_hash,'source_kind':x.get('source_kind'),'checked_ir_sha256':x.get('checked_ir_sha256'),
+                                  'independent_transport_verified':x.get('independent_transport_verified'),
+                                  'source_is_authoritative':True}}
+        if receipt:result['derived_files']=receipt
+        if args.evidence_dir:
+            result['evidence']=flow_evidence.prior_query(args,program,source,graph,ir,x,engine_hash,tr,branch_receipt,read_json,work,derive_branch=analysis!='none')
+            result['evidence_status']=result['evidence']['summary']['status']
+            if result['evidence_status']=='conflict':
+                result['ok']=False;result['code']='E_FLOW_CONFLICT';result['error']='pinned actual observation contradicts independent target or matching branch proof';return result,1
+        return result,0
+
+def file_query(source,request,*,authority=None,connection_gate=None):
+    import experiments.object_view as view
+    old=view.EXPR
+    if authority is None:view.EXPR={**old,'attempt':{'value':'expr'}}
+    try:return source_query(source,request,authority=authority,connection_gate=connection_gate)
+    finally:view.EXPR=old
+
+def composed_source_query(ws,program,source,req,auth,gate,context_options=None):
+    # Same authority/raw source locators and fingerprints. Checked constraint
+    # rows are separate evidence from the exact actual elaborated program.
+    # Never replace the caller's original source hash with the derived hash.
+    import source_profile as composed
+    import experiments.object_view as view
+    if req.get('relation')=='context':
+        need(type(ws.impl.policy) is composed.ComposedPolicy and type(ws.impl.engine) is composed.ComposedEngine,'E_PENDING','isolated state/other composed adapters have no admitted precise context yet; use existing query')
+    prepared=ws.impl.engine.prepare(source,program['revision'])
+    derived,projection,manifest=composed.project(source)
+    check=prepared['ordinary']['check']
+    need(prepared['source_sha256']==program['source_sha256'] and prepared['projection']==projection and check['source_sha256']==projection['projected_source_sha256']==sha(derived),'E_PIN','actual composed query provenance differs')
+    need(not prepared['role_impact']['pending_approval'] and not prepared['ordinary']['impact']['pending_approval'],'E_RECONFIRM','stored role or constraint dependencies require approval')
+    cv=composed.constraint_view;rows=cv.rows_from_checked(derived,check,sha(derived));proof=cv.evidence(check,ws.impl.engine.core_sha)
+    proof.update(authoritative_source_sha256=program['source_sha256'],projected_source_sha256=sha(derived),source_projection_sha256=sha(projection),role_registry_sha256=sha(manifest),approved_spec_sha256=ws.impl.policy.hash,approval_scope='separate exact role and rule pins, configured cases tested; not all inputs proved')
+    byid={r['constraint_id']:r['status'] for r in prepared['ordinary']['impact']['rows']}
+    for row in rows:row['approved_spec']='host_independent_rule_pin_matches' if byid.get(row['id'])!='local_unapproved_rule' else 'local_unapproved_rule'
+    if req.get('relation')=='context':
+        need(context_options is not None,'E_QUERY','composed context options missing')
+        need(all(r['locator']==['constraints',r['id']] and r['fingerprint']==sha(at(source,r['locator'])) for r in rows),'E_PIN','checked constraint locator is not the exact original authority source')
+        profile={'projection':projection,'manifest':manifest,'check':check,'effect_checks':[check],
+                 'role_impact':prepared['role_impact'],'ordinary_approval_impact':prepared['ordinary']['impact'],
+                 'approved_policy_sha256':ws.impl.policy.hash,'ordinary_policy_sha256':ws.impl.policy.ordinary.hash,
+                 'core_sha256':ws.impl.engine.core_sha}
+        selected=req.get('select')
+        # The actual core check above identifies only the default entry.
+        # Ask the same approved engine about the one explicitly selected
+        # DefID, without guessing from representation or executing it.
+        if isinstance(selected,str) and selected in source['defs'] and selected!=check['entry']:
+            try:
+                e=ws.impl.engine.inner.call(derived,program['revision'],'check',entry=selected)
+                need(e['entry']==selected and e['source_sha256']==projection['projected_source_sha256'] and e['revision']==program['revision'],'E_PIN','selected checked effect identity differs')
+                profile['effect_checks'].append(e)
+            except Exception as exc:
+                # Actual engine failures/pin mismatches are not a fake
+                # permissive receipt. Unsupported selected entries unknown.
+                if getattr(exc,'code',None) not in ('E_PENDING','E_TYPE','E_ADMISSION','E_UNSUPPORTED'):raise
+                profile['effect_checks'].append({'unknown':True,'definition_id':selected,'reason':str(exc)[:512]})
+        old_walk=view.semantic_nodes
+        def composed_walk(node,path=(),kind='definition',*,strict=False):
+            return composed.semantic_nodes(node,path,kind)
+        view.semantic_nodes=composed_walk
+        try:return context_view.query(ws,program,source,req,constraint_rows=rows,constraint_proof=proof,composed_profile=(composed,profile),**context_options)
+        finally:view.semantic_nodes=old_walk
+    if req.get('relation')=='constraints':
+        result=cv.relation_query(source,req,rows,proof)
+    else:
+        # Reuse existing query and bounded byte/anchor logic with the exact
+        # composable semantic traversal. Scope to this one CLI invocation.
+        old_walk=view.semantic_nodes
+        def composed_walk(node,path=(),kind='definition',*,strict=False):
+            return composed.semantic_nodes(node,path,kind)
+        view.semantic_nodes=composed_walk
+        try:result=source_query(source,req,authority=auth,connection_gate=gate)
+        finally:view.semantic_nodes=old_walk
+        result=cv.attach(result,req,rows,proof)
+    return {'ok':True,'program':program,'query':result}
+
+def main():
+    args=parser().parse_args()
+    if args.command=='signature':return signature_draft.invoke(args,Workspace,exact_config,read_json,request_value)
+    if args.command=='notes':return annotation_store.invoke(args,Workspace,exact_config,read_json,request_value)
+    if args.command=='goal':return goal_operations.invoke(args,read_json)
+    if args.command=='durable-claim':return durable_claim.invoke(args)
+    if args.command=='evidence-flow':return observed_workbench.invoke(args)
+    if args.command=='durable-worker':return durable_worker.invoke(args)
+    if args.command=='explore':return finite_exploration.invoke(args,Workspace=Workspace,exact_config=exact_config,read_json=read_json,pin_validate=pin_validate,file_pin=file_pin,core_identity=core_identity,core_input=core_input,core_call=core_call,verify_core_pin=verify_core_pin,write_bound=write_bound)
+    if args.command=='repair':return repair_operations.invoke(args,Workspace,exact_config,read_json,request_value,pin_validate,file_pin,ConnectionGate)
+    if args.command=='init':
+        # All file paths and trusted expected digests originate from explicit
+        # host invocation. Source proposes no policy. New identity only.
+        need(not os.path.lexists(args.workspace) and not os.path.lexists(args.database) and args.workspace.resolve()!=args.database.resolve() and args.workspace.parent.is_dir() and args.database.parent.is_dir(),'E_OUTPUT','distinct new workspace/config paths required; no overwrite')
+        policy_doc=read_json(args.policy)
+        if args.edit_profile=='bundle-semantic-v1':
+            need(args.from_workspace is not None and args.from_pin is not None and args.source is None and args.core is None and args.core_sha256 is None and args.source_profile=='ordinary-v1','E_INPUT','bundle editor requires verified --from-workspace + --from-pin, no source/core substitution')
+            old=Workspace(exact_config(args.from_workspace))
+            try:
+                need(old.kind=='relationship','E_SCOPE','only existing verified relationship authority can be forked')
+                from bundle_semantic_profile import fork_verified,editor_sha
+                from relations import Policies
+                policy=Policies(policy_doc);need(policy.hash==args.approved_spec_sha256==old.impl.policy.hash,'E_POLICY','same exact independent approved policy required')
+                snapshot=fork_verified(args.database,policy,old.impl,read_json(args.from_pin))
+                from authority import program_pin
+                program=program_pin(snapshot)
+                config={'schema':'bind-public-workspace-v1','kind':'relationship','database':str(args.database.resolve()),'store_id':program['store_id'],'writable':True,'policy':str(args.policy.resolve()),'approved_spec_sha256':policy.hash,'edit_profile':'bundle-semantic-v1','editor_sha256':editor_sha()}
+                with args.workspace.open('xb') as f:f.write(canon(config)+b'\n')
+                return {'ok':True,'status':'initialized_verified_fork','program':program,'workspace_config':str(args.workspace),'gate':snapshot['gate'],'fork_origin':snapshot['relation_report']['fork_origin']},0
+            finally:old.close()
+        need(args.source is not None and args.core is not None and args.core_sha256 is not None and args.from_workspace is None and args.from_pin is None,'E_INPUT','flat init requires --source, --core and --core-sha256')
+        Policy,Profile,Project,flat_pin,new_project=get_flat_project('semantic-edit-v1' if args.edit_profile=='semantic-edit-v1' else None,args.source_profile if args.source_profile!='ordinary-v1' else None,policy_doc)
+        source=read_json(args.source);need(source.get('schema')==(2 if args.source_profile=='typed32-v1' else 1),'E_SCOPE','init source schema and explicit source profile differ');policy=Policy(policy_doc,args.approved_spec_sha256)
+        profile=Profile(policy,args.core,args.core_sha256)
+        snapshot=new_project(args.database,policy,profile,source);program=flat_pin(snapshot)
+        config={'schema':'bind-public-workspace-v1','kind':'flat','database':str(args.database.resolve()),'store_id':program['store_id'],'writable':True,
+                'policy':str(args.policy.resolve()),'approved_spec_sha256':policy.hash,'core':str(profile.engine.core),'core_sha256':profile.engine.core_sha}
+        if args.edit_profile=='semantic-edit-v1':config['edit_profile']='semantic-edit-v1'
+        if args.source_profile!='ordinary-v1':config['source_profile']=args.source_profile
+        # Config is a separate host locator, not a second source authority.
+        # Config failure leaves a real initialized DB; do not overwrite or
+        # delete an unrelated path. Explicit caller can recover locator.
+        with args.workspace.open('xb') as f:f.write(canon(config)+b'\n')
+        return {'ok':True,'status':'initialized','program':program,'workspace_config':str(args.workspace),'gate':snapshot['gate']},0
+    if args.command=='translate-language':
+        return language_translation.invoke(args,core_identity=core_identity,core_call=core_call,file_pin=file_pin,pin_validate=pin_validate,read_json=read_json,parse=parse,publish_files=publish_files)
+    if args.command=='run':flow_evidence.prepare_run(args)
+    if args.command=='query':flow_evidence.requested(args)
+    need(not args.historical or args.workspace is not None,'E_INPUT','history requires workspace')
+    need(not args.historical or args.pin is not None,'E_PIN','history needs exact ProgramPin')
+    need(not(args.command=='commit' and args.historical),'E_INPUT','commit uses current head or explicit rebase, not historical write')
+    edit=args.command in ('preview','commit')
+    need(not edit or args.workspace is not None,'E_READONLY','ordinary files support read/query/check/run; edits require existing approved workspace')
+    need(not edit or args.pin is not None,'E_PIN','preview/commit require exact ProgramPin')
+    ws=None
+    library_evidence=None
+    try:
+        supplied=read_json(args.pin) if args.pin else None
+        if args.workspace:
+            need(not any(getattr(args,k,None) for k in ('package_entry','library_lock','library_dir')),'E_INPUT','library options require --package')
+            ws=Workspace(exact_config(args.workspace),write=args.command=='commit')
+            program=supplied if supplied is not None else ws.head_pin()
+            need(isinstance(program,dict) and set(program)==PIN_KEYS and type(program['revision']) is int and program['revision']>0,'E_PIN','workspace requires exact ProgramPin')
+            # Compact delta path may explicitly preview an old accepted base,
+            # or replay disjoint at latest. Others require the exact head.
+            historic=args.historical or (ws.kind=='compact' and (args.command=='preview' or (args.command=='commit' and args.rebase_disjoint)))
+            box=ws.query_input(program,historic)
+            source=box['source'];auth=box['authority']
+        else:
+            if getattr(args,'package',None):
+                need(args.package_entry and args.library_lock and args.library_dir,'E_INPUT','--package requires --package-entry, --library-lock, --library-dir')
+                source,library_evidence=library_lock.assemble(read_json(args.package),args.package_entry,read_json(args.library_lock),args.library_dir)
+            else:
+                need(not any(getattr(args,k,None) for k in ('package_entry','library_lock','library_dir')),'E_INPUT','library options require --package')
+                source=read_json(args.source);need(isinstance(source,dict),'E_SCHEMA','source not object')
+            program=file_pin(source);auth=None
+            if supplied is not None:pin_validate(supplied,program)
+        if args.command in ('query','read'):
+            req=request_value(args) if args.command=='query' else {'select':args.id,'relation':'self','expand':True,'max_bytes':args.max_bytes}
+            if args.command=='query':
+                need(not args.context_goal_store or (isinstance(req,dict) and req.get('relation')=='context'),'E_QUERY','context goal store requires relation=context')
+                if isinstance(req,dict) and req.get('relation')=='changes':
+                    need(not any((args.root,args.checked_evidence,args.flow_output,args.diagram_output,args.analysis_output,args.branch_evidence,args.branch_evidence_sha256,args.trace_evidence,args.trace_evidence_sha256,args.evidence_dir,args.approved_target,args.causal_evidence,args.core,args.core_sha256,args.connection_gate,args.repair_roles,args.repair_roles_sha256)),'E_QUERY','change comparison is read only; no unrelated evidence/engine options')
+                    return change_view.query(ws,program,source,req,historical=args.historical,compact_guard=get_compact()._delta_guard if ws and ws.kind=='compact' else None),0
+                if isinstance(req,dict) and req.get('relation')=='repair':
+                    need(not any((args.root,args.checked_evidence,args.flow_output,args.diagram_output,args.analysis_output,args.branch_evidence,args.branch_evidence_sha256,args.trace_evidence,args.trace_evidence_sha256,args.evidence_dir,args.approved_target,args.causal_evidence,args.core,args.core_sha256)),'E_QUERY','repair query uses explicit repair request, no unrelated flow export options')
+                    return repair_operations.query(args,ws,program,source,req,read_json,ConnectionGate)
+                need(not(args.repair_roles or args.repair_roles_sha256),'E_QUERY','repair role options require relation=repair')
+                if isinstance(req,dict) and req.get('relation')=='flow':
+                    need(not ws or ws.kind!='flat','E_PENDING','guard-aware lossless flow/IR projection not yet admitted')
+                    result,rc=invoke_flow(args,program,source,ws,req)
+                    if library_evidence:result['library_input']=library_evidence
+                    return result,rc
+                need(not any((args.root,args.checked_evidence,args.flow_output,args.diagram_output,args.analysis_output,args.branch_evidence,args.branch_evidence_sha256,args.trace_evidence,args.trace_evidence_sha256,args.evidence_dir,args.core,args.core_sha256)),'E_QUERY','flow export/root options require relation=flow')
+            context_req=isinstance(req,dict) and req.get('relation')=='context'
+            need(context_req or not getattr(args,'context_goal_store',None),'E_QUERY','context goal store requires relation=context')
+            if context_req:
+                need(not args.connection_gate and not any(getattr(args,k,None) is not None for k in ('approved_target','approved_target_sha256','target_case','target_occurrence','causal_evidence','causal_evidence_sha256')),'E_QUERY','context uses explicit GoalStore identity, no unrelated connection/flow inputs')
+            context_options={'historical':args.historical,'goal_store':getattr(args,'context_goal_store',None),'read_json':read_json,'library_input':library_evidence} if context_req else None
+            gate=ConnectionGate(read_json(args.connection_gate),args.connection_gate.parent) if args.connection_gate else None
+            # Source-declared constraints are NOT an approved workspace
+            # policy. The old workspace schema cannot admit/write them.
+            if ws and ws.kind=='flat' and ws.c.get('source_profile')=='composed-v1':
+                return composed_source_query(ws,program,source,req,auth,gate,context_options),0
+            constraint_view.ensure_supported_locations(source)
+            if 'constraints' in source and ws and ws.kind!='flat':
+                raise Error('E_UNSUPPORTED','existing workspace authority has no admitted flat source-constraint schema')
+            # Never silently omit source constraints. For every flat source
+            # with this field, actual common-core Check produces the checked
+            # relation/bindings/dependency evidence (or a real rejection).
+            if 'constraints' in source:
+                flat_prepared=None;translated=None
+                if ws and ws.kind=='flat':
+                    flat_prepared=ws.impl.engine.prepare(source,program['revision'])
+                    checked=flat_prepared['check'];rc=0;engine_hash=ws.impl.engine.core_sha
+                else:
+                    from types import SimpleNamespace
+                    core,engine_hash=core_identity(SimpleNamespace(core=CORE_DEFAULT,core_sha256=None))
+                    with tempfile.TemporaryDirectory(prefix='bind-constraint-query-',dir=HERE) as tmp:
+                        f=Path(tmp)/'source.json';write_bound(f,canon(source))
+                        checked,rc=core_call([str(core),'check',str(f),'--expect-source-sha',program['source_sha256']],core,engine_hash)
+                        if not rc and checked.get('ok') is True and checked.get('admission_profile')==constraint_view_v5.PROFILE:
+                            verify_core_pin(checked,program,None)
+                            pin=checked.get('checked_ir_sha256')
+                            need(constraint_view_v5._digest(pin),'E_PIN','actual schema5 check lacks canonical IR pin')
+                            translated,trc=core_call([str(core),'translate',str(f),'--expect-source-sha',program['source_sha256'],'--expect-ir-sha',pin],core,engine_hash)
+                            verify_core_pin(translated,program,None)
+                            need(not trc and translated.get('ok') is True,'E_ENGINE','actual pinned schema5 translation failed')
+                verify_core_pin(checked,program,None)
+                if rc or not checked['ok']:
+                    return {'ok':False,'program':program,'code':checked.get('code','E_COMPILE'),'error':checked.get('message','actual constraint check rejected'),'core':checked},1
+                if not ws and translated is not None:
+                    if translated.get('ir',{}).get('atomic_regions'):
+                        cv=ROOT/'bind-native-v19-gc-resource-next/constraint_view_v5_atomic.py'
+                        cv_sha='6411bc6b7a6d7fd4ceb1d53c1fb62bafcb308b1b1a3c191007e7ea9d2e07471d'
+                        need(cv.is_file() and rawsha(cv)==cv_sha,'E_ENGINE','atomic source projection differs from admitted release')
+                        cv_spec=importlib.util.spec_from_file_location('bind_atomic_source_projection',cv)
+                        cv_module=importlib.util.module_from_spec(cv_spec);cv_spec.loader.exec_module(cv_module)
+                        rows,proof=cv_module.project_file(source,checked,translated,program['source_sha256'],engine_hash)
+                        need(rawsha(cv)==cv_sha,'E_PIN','atomic source projection changed during query')
+                    else:
+                        rows,proof=constraint_view_v5.project_file(source,checked,translated,program['source_sha256'],engine_hash)
+                else:
+                    rows=constraint_view.rows_from_checked(source,checked,program['source_sha256'])
+                    proof=constraint_view.evidence(checked,engine_hash)
+                if flat_prepared:
+                    impact=flat_prepared['impact'];need(not impact['pending_approval'],'E_RECONFIRM','stored source rule pins no longer match')
+                    byid={r['constraint_id']:r['status'] for r in impact['rows']}
+                    for row in rows:row['approved_spec']='host_independent_rule_pin_matches' if byid.get(row['id'])!='local_unapproved_rule' else 'local_unapproved_rule'
+                    proof['approved_spec_sha256']=ws.impl.policy.hash
+                    proof['approval_scope']='exact approved rule pin, not proof of all inputs; stored configured cases already tested'
+                if context_req:
+                    return context_view.query(ws,program,source,req,constraint_rows=rows,constraint_proof=proof,**context_options),0
+                if isinstance(req,dict) and req.get('relation')=='constraints':
+                    result=constraint_view.relation_query(source,req,rows,proof)
+                else:
+                    result=file_query(source,req,authority=auth,connection_gate=gate)
+                    result=constraint_view.attach(result,req,rows,proof)
+            elif context_req:
+                return context_view.query(ws,program,source,req,**context_options),0
+            elif isinstance(req,dict) and req.get('relation')=='constraints':
+                # Avoid conflating the independent old workspace policy with
+                # executable source-declared constraint edges.
+                if ws and ws.kind!='flat':raise Error('E_UNSUPPORTED','source constraints are not the independently approved workspace policy')
+                need(source.get('schema')==1,'E_UNSUPPORTED','constraint relation in this revision requires flat schema1 source')
+                result=constraint_view.relation_query(source,req,[],{'grade':'no_source_constraints_field','not_static_proof':True,'not_business_approval':True})
+            else:
+                result=file_query(source,req,authority=auth,connection_gate=gate)
+            # query's bounded page, exact common program
+            # identity is an outer envelope; no duplicate source authority.
+            return {'ok':True,'program':program,'query':result,**({'library_input':library_evidence} if library_evidence else {})},0
+        if args.command=='preview':
+            v=ws.preview(program,request_value(args));return {'ok':True,'program':program,'preview':v},0
+        if args.command=='commit':
+            p,g=ws.commit(program,request_value(args),args.preview_token,args.rebase_disjoint)
+            return {'ok':True,'program':p,'previous_program':program,'status':'committed','gate':g},0
+        # Shared-link scratch uses the ordinary system temp filesystem;
+        # existing pure/compiler and workspace behavior stays unchanged.
+        temp_dir=None if args.command=='compile' and args.emit=='shared-native-executable' else HERE
+        with tempfile.TemporaryDirectory(prefix='bind-public-',dir=temp_dir) as tmp:
+            work=Path(tmp);(work/'checked').mkdir()
+            if args.command=='compile':
+                need(not ws or ws.kind!='flat','E_PENDING','native constrained IR profile not admitted')
+                result,rc=compile_direct(args,program,source,ws,work)
+            else:result,rc=invoke_core(args,program,source,ws,work)
+            if library_evidence:result['library_input']=library_evidence
+            return result,rc
+    finally:
+        if ws:ws.close()
+
+if __name__=='__main__':
+    try:
+        result,rc=main()
+        sys.stdout.buffer.write(canon(result)+b'\n')
+        raise SystemExit(rc)
+    except (Error,OSError,ValueError,KeyError,TypeError,sqlite3.Error,RuntimeError) as e:
+        # ProgramAuthority imports the original relation store's exception
+        # class separately from object_view.Error; handle below if needed.
+        code=getattr(e,'code','E_INPUT')
+        print(json.dumps({'ok':False,'code':code,'error':str(e),**({'evidence':e.evidence} if hasattr(e,'evidence') else {})},ensure_ascii=False));raise SystemExit(1)
+    except Exception as e:
+        if hasattr(e,'code'):
+            print(json.dumps({'ok':False,'code':e.code,'error':str(e),**({'evidence':e.evidence} if hasattr(e,'evidence') else {})},ensure_ascii=False));raise SystemExit(1)
+        raise

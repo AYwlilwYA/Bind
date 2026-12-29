@@ -1,0 +1,758 @@
+{
+  "exports": [
+    "diff_i64",
+    "diff_record",
+    "diff_text",
+    "lookup_i64",
+    "lookup_record",
+    "lookup_text",
+    "structural_i64",
+    "structural_record",
+    "structural_text"
+  ],
+  "id": "MapReview",
+  "modules": {
+    "main": {
+      "defs": {
+        "diff_i64": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "port": "before",
+                    "value": {
+                      "id": "before",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "after",
+                    "value": {
+                      "id": "after",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "equal",
+                    "value": {
+                      "captures": [],
+                      "op": "closure",
+                      "target": "equal_i64"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "map.diff_by",
+                  "package": "Bind.Std",
+                  "version": "8"
+                }
+              }
+            }
+          ],
+          "params": {
+            "after": {
+              "map": "i64"
+            },
+            "before": {
+              "map": "i64"
+            }
+          },
+          "returns": {
+            "record": {
+              "new_count": "i64",
+              "old_count": "i64",
+              "rows": {
+                "list": {
+                  "record": {
+                    "after": {
+                      "sum": {
+                        "None": "unit",
+                        "Some": "i64"
+                      }
+                    },
+                    "before": {
+                      "sum": {
+                        "None": "unit",
+                        "Some": "i64"
+                      }
+                    },
+                    "change": {
+                      "sum": {
+                        "Added": "unit",
+                        "Modified": "unit",
+                        "Removed": "unit"
+                      }
+                    },
+                    "key": "text"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "diff_record": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "port": "before",
+                    "value": {
+                      "id": "before",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "after",
+                    "value": {
+                      "id": "after",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "equal",
+                    "value": {
+                      "captures": [],
+                      "op": "closure",
+                      "target": "equal_record"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "map.diff_by",
+                  "package": "Bind.Std",
+                  "version": "8"
+                }
+              }
+            }
+          ],
+          "params": {
+            "after": {
+              "map": {
+                "record": {
+                  "note": "text",
+                  "revision": "i64"
+                }
+              }
+            },
+            "before": {
+              "map": {
+                "record": {
+                  "note": "text",
+                  "revision": "i64"
+                }
+              }
+            }
+          },
+          "returns": {
+            "record": {
+              "new_count": "i64",
+              "old_count": "i64",
+              "rows": {
+                "list": {
+                  "record": {
+                    "after": {
+                      "sum": {
+                        "None": "unit",
+                        "Some": {
+                          "record": {
+                            "note": "text",
+                            "revision": "i64"
+                          }
+                        }
+                      }
+                    },
+                    "before": {
+                      "sum": {
+                        "None": "unit",
+                        "Some": {
+                          "record": {
+                            "note": "text",
+                            "revision": "i64"
+                          }
+                        }
+                      }
+                    },
+                    "change": {
+                      "sum": {
+                        "Added": "unit",
+                        "Modified": "unit",
+                        "Removed": "unit"
+                      }
+                    },
+                    "key": "text"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "diff_text": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "port": "before",
+                    "value": {
+                      "id": "before",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "after",
+                    "value": {
+                      "id": "after",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "equal",
+                    "value": {
+                      "captures": [],
+                      "op": "closure",
+                      "target": "equal_text"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "map.diff_by",
+                  "package": "Bind.Std",
+                  "version": "8"
+                }
+              }
+            }
+          ],
+          "params": {
+            "after": {
+              "map": "text"
+            },
+            "before": {
+              "map": "text"
+            }
+          },
+          "returns": {
+            "record": {
+              "new_count": "i64",
+              "old_count": "i64",
+              "rows": {
+                "list": {
+                  "record": {
+                    "after": {
+                      "sum": {
+                        "None": "unit",
+                        "Some": "text"
+                      }
+                    },
+                    "before": {
+                      "sum": {
+                        "None": "unit",
+                        "Some": "text"
+                      }
+                    },
+                    "change": {
+                      "sum": {
+                        "Added": "unit",
+                        "Modified": "unit",
+                        "Removed": "unit"
+                      }
+                    },
+                    "key": "text"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "equal_i64": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "id": "left",
+                    "op": "ref"
+                  },
+                  {
+                    "id": "right",
+                    "op": "ref"
+                  }
+                ],
+                "name": "eq",
+                "op": "prim"
+              }
+            }
+          ],
+          "params": {
+            "left": "i64",
+            "right": "i64"
+          },
+          "returns": "bool"
+        },
+        "equal_record": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "id": "left",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "revision"
+                      }
+                    ],
+                    "name": "get",
+                    "op": "prim"
+                  },
+                  {
+                    "args": [
+                      {
+                        "id": "right",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "revision"
+                      }
+                    ],
+                    "name": "get",
+                    "op": "prim"
+                  }
+                ],
+                "name": "eq",
+                "op": "prim"
+              }
+            }
+          ],
+          "params": {
+            "left": {
+              "record": {
+                "note": "text",
+                "revision": "i64"
+              }
+            },
+            "right": {
+              "record": {
+                "note": "text",
+                "revision": "i64"
+              }
+            }
+          },
+          "returns": "bool"
+        },
+        "equal_text": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "id": "left",
+                    "op": "ref"
+                  },
+                  {
+                    "id": "right",
+                    "op": "ref"
+                  }
+                ],
+                "name": "eq",
+                "op": "prim"
+              }
+            }
+          ],
+          "params": {
+            "left": "text",
+            "right": "text"
+          },
+          "returns": "bool"
+        },
+        "lookup_i64": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "port": "values",
+                    "value": {
+                      "id": "values",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "key",
+                    "value": {
+                      "id": "key",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "map.lookup",
+                  "package": "Bind.Std",
+                  "version": "8"
+                }
+              }
+            }
+          ],
+          "params": {
+            "key": "text",
+            "values": {
+              "map": "i64"
+            }
+          },
+          "returns": {
+            "sum": {
+              "None": "unit",
+              "Some": "i64"
+            }
+          }
+        },
+        "lookup_record": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "port": "values",
+                    "value": {
+                      "id": "values",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "key",
+                    "value": {
+                      "id": "key",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "map.lookup",
+                  "package": "Bind.Std",
+                  "version": "8"
+                }
+              }
+            }
+          ],
+          "params": {
+            "key": "text",
+            "values": {
+              "map": {
+                "record": {
+                  "note": "text",
+                  "revision": "i64"
+                }
+              }
+            }
+          },
+          "returns": {
+            "sum": {
+              "None": "unit",
+              "Some": {
+                "record": {
+                  "note": "text",
+                  "revision": "i64"
+                }
+              }
+            }
+          }
+        },
+        "lookup_text": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "port": "values",
+                    "value": {
+                      "id": "values",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "key",
+                    "value": {
+                      "id": "key",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "map.lookup",
+                  "package": "Bind.Std",
+                  "version": "8"
+                }
+              }
+            }
+          ],
+          "params": {
+            "key": "text",
+            "values": {
+              "map": "text"
+            }
+          },
+          "returns": {
+            "sum": {
+              "None": "unit",
+              "Some": "text"
+            }
+          }
+        },
+        "structural_i64": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "port": "before",
+                    "value": {
+                      "id": "before",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "after",
+                    "value": {
+                      "id": "after",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "map.diff",
+                  "package": "Bind.Std",
+                  "version": "8"
+                }
+              }
+            }
+          ],
+          "params": {
+            "after": {
+              "map": "i64"
+            },
+            "before": {
+              "map": "i64"
+            }
+          },
+          "returns": {
+            "record": {
+              "new_count": "i64",
+              "old_count": "i64",
+              "rows": {
+                "list": {
+                  "record": {
+                    "after": {
+                      "sum": {
+                        "None": "unit",
+                        "Some": "i64"
+                      }
+                    },
+                    "before": {
+                      "sum": {
+                        "None": "unit",
+                        "Some": "i64"
+                      }
+                    },
+                    "change": {
+                      "sum": {
+                        "Added": "unit",
+                        "Modified": "unit",
+                        "Removed": "unit"
+                      }
+                    },
+                    "key": "text"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "structural_record": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "port": "before",
+                    "value": {
+                      "id": "before",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "after",
+                    "value": {
+                      "id": "after",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "map.diff",
+                  "package": "Bind.Std",
+                  "version": "8"
+                }
+              }
+            }
+          ],
+          "params": {
+            "after": {
+              "map": {
+                "record": {
+                  "note": "text",
+                  "revision": "i64"
+                }
+              }
+            },
+            "before": {
+              "map": {
+                "record": {
+                  "note": "text",
+                  "revision": "i64"
+                }
+              }
+            }
+          },
+          "returns": {
+            "record": {
+              "new_count": "i64",
+              "old_count": "i64",
+              "rows": {
+                "list": {
+                  "record": {
+                    "after": {
+                      "sum": {
+                        "None": "unit",
+                        "Some": {
+                          "record": {
+                            "note": "text",
+                            "revision": "i64"
+                          }
+                        }
+                      }
+                    },
+                    "before": {
+                      "sum": {
+                        "None": "unit",
+                        "Some": {
+                          "record": {
+                            "note": "text",
+                            "revision": "i64"
+                          }
+                        }
+                      }
+                    },
+                    "change": {
+                      "sum": {
+                        "Added": "unit",
+                        "Modified": "unit",
+                        "Removed": "unit"
+                      }
+                    },
+                    "key": "text"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "structural_text": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "port": "before",
+                    "value": {
+                      "id": "before",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "after",
+                    "value": {
+                      "id": "after",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "map.diff",
+                  "package": "Bind.Std",
+                  "version": "8"
+                }
+              }
+            }
+          ],
+          "params": {
+            "after": {
+              "map": "text"
+            },
+            "before": {
+              "map": "text"
+            }
+          },
+          "returns": {
+            "record": {
+              "new_count": "i64",
+              "old_count": "i64",
+              "rows": {
+                "list": {
+                  "record": {
+                    "after": {
+                      "sum": {
+                        "None": "unit",
+                        "Some": "text"
+                      }
+                    },
+                    "before": {
+                      "sum": {
+                        "None": "unit",
+                        "Some": "text"
+                      }
+                    },
+                    "change": {
+                      "sum": {
+                        "Added": "unit",
+                        "Modified": "unit",
+                        "Removed": "unit"
+                      }
+                    },
+                    "key": "text"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "version": "1"
+}

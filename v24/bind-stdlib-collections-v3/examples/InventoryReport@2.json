@@ -1,0 +1,664 @@
+{
+  "exports": [
+    "report"
+  ],
+  "id": "InventoryReport",
+  "modules": {
+    "main": {
+      "defs": {
+        "available": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "id": "item",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "stock"
+                      }
+                    ],
+                    "name": "get",
+                    "op": "prim"
+                  },
+                  {
+                    "op": "const",
+                    "value": 0
+                  }
+                ],
+                "name": "gt",
+                "op": "prim"
+              }
+            }
+          ],
+          "params": {
+            "item": {
+              "record": {
+                "reorder": "i64",
+                "sku": "text",
+                "stock": "i64"
+              }
+            }
+          },
+          "returns": "bool"
+        },
+        "label": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "id": "prefix",
+                    "op": "ref"
+                  },
+                  {
+                    "id": "item",
+                    "op": "ref"
+                  }
+                ],
+                "name": "concat",
+                "op": "prim"
+              }
+            }
+          ],
+          "params": {
+            "item": "text",
+            "prefix": "text"
+          },
+          "returns": "text"
+        },
+        "less_stock": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "id": "left",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "stock"
+                      }
+                    ],
+                    "name": "get",
+                    "op": "prim"
+                  },
+                  {
+                    "args": [
+                      {
+                        "id": "right",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "stock"
+                      }
+                    ],
+                    "name": "get",
+                    "op": "prim"
+                  }
+                ],
+                "name": "lt",
+                "op": "prim"
+              }
+            }
+          ],
+          "params": {
+            "left": {
+              "record": {
+                "reorder": "i64",
+                "sku": "text",
+                "stock": "i64"
+              }
+            },
+            "right": {
+              "record": {
+                "reorder": "i64",
+                "sku": "text",
+                "stock": "i64"
+              }
+            }
+          },
+          "returns": "bool"
+        },
+        "needs_reorder": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "id": "item",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "stock"
+                      }
+                    ],
+                    "name": "get",
+                    "op": "prim"
+                  },
+                  {
+                    "args": [
+                      {
+                        "id": "item",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "reorder"
+                      }
+                    ],
+                    "name": "get",
+                    "op": "prim"
+                  }
+                ],
+                "name": "lt",
+                "op": "prim"
+              }
+            }
+          ],
+          "params": {
+            "item": {
+              "record": {
+                "reorder": "i64",
+                "sku": "text",
+                "stock": "i64"
+              }
+            }
+          },
+          "returns": "bool"
+        },
+        "report": {
+          "body": [
+            {
+              "op": "bind",
+              "target": "available",
+              "value": {
+                "args": [
+                  {
+                    "port": "values",
+                    "value": {
+                      "id": "rows",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "predicate",
+                    "value": {
+                      "captures": [],
+                      "op": "closure",
+                      "target": "available"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "list.filter",
+                  "package": "Bind.Std",
+                  "version": "3"
+                }
+              }
+            },
+            {
+              "op": "bind",
+              "target": "stocks",
+              "value": {
+                "args": [
+                  {
+                    "port": "values",
+                    "value": {
+                      "id": "available",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "mapper",
+                    "value": {
+                      "captures": [],
+                      "op": "closure",
+                      "target": "stock"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "list.map",
+                  "package": "Bind.Std",
+                  "version": "3"
+                }
+              }
+            },
+            {
+              "op": "bind",
+              "target": "total",
+              "value": {
+                "args": [
+                  {
+                    "port": "values",
+                    "value": {
+                      "id": "stocks",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "initial",
+                    "value": {
+                      "op": "const",
+                      "value": 0
+                    }
+                  },
+                  {
+                    "port": "step",
+                    "value": {
+                      "captures": [],
+                      "op": "closure",
+                      "target": "sum"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "list.fold",
+                  "package": "Bind.Std",
+                  "version": "3"
+                }
+              }
+            },
+            {
+              "op": "bind",
+              "target": "first_low",
+              "value": {
+                "args": [
+                  {
+                    "port": "values",
+                    "value": {
+                      "id": "rows",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "predicate",
+                    "value": {
+                      "captures": [],
+                      "op": "closure",
+                      "target": "needs_reorder"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "list.find",
+                  "package": "Bind.Std",
+                  "version": "3"
+                }
+              }
+            },
+            {
+              "op": "bind",
+              "target": "sorted",
+              "value": {
+                "args": [
+                  {
+                    "port": "values",
+                    "value": {
+                      "id": "rows",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "less",
+                    "value": {
+                      "captures": [],
+                      "op": "closure",
+                      "target": "less_stock"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "list.sort_by",
+                  "package": "Bind.Std",
+                  "version": "3"
+                }
+              }
+            },
+            {
+              "op": "bind",
+              "target": "skus",
+              "value": {
+                "args": [
+                  {
+                    "port": "values",
+                    "value": {
+                      "id": "sorted",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "mapper",
+                    "value": {
+                      "captures": [],
+                      "op": "closure",
+                      "target": "sku"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "list.map",
+                  "package": "Bind.Std",
+                  "version": "3"
+                }
+              }
+            },
+            {
+              "op": "bind",
+              "target": "labels",
+              "value": {
+                "args": [
+                  {
+                    "port": "values",
+                    "value": {
+                      "id": "skus",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "mapper",
+                    "value": {
+                      "captures": [
+                        {
+                          "port": "prefix",
+                          "value": {
+                            "id": "prefix",
+                            "op": "ref"
+                          }
+                        }
+                      ],
+                      "op": "closure",
+                      "target": "label"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "list.map",
+                  "package": "Bind.Std",
+                  "version": "3"
+                }
+              }
+            },
+            {
+              "op": "bind",
+              "target": "prefix_sum",
+              "value": {
+                "args": [
+                  {
+                    "port": "values",
+                    "value": {
+                      "op": "const",
+                      "value": [
+                        3,
+                        7,
+                        0,
+                        99
+                      ]
+                    }
+                  },
+                  {
+                    "port": "initial",
+                    "value": {
+                      "op": "const",
+                      "value": 0
+                    }
+                  },
+                  {
+                    "port": "step",
+                    "value": {
+                      "captures": [],
+                      "op": "closure",
+                      "target": "stop_at_zero"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "list.fold_until",
+                  "package": "Bind.Std",
+                  "version": "3"
+                }
+              }
+            },
+            {
+              "op": "end",
+              "value": {
+                "fields": {
+                  "available": {
+                    "id": "available",
+                    "op": "ref"
+                  },
+                  "first_low": {
+                    "id": "first_low",
+                    "op": "ref"
+                  },
+                  "labels": {
+                    "id": "labels",
+                    "op": "ref"
+                  },
+                  "prefix_sum": {
+                    "id": "prefix_sum",
+                    "op": "ref"
+                  },
+                  "sorted_skus": {
+                    "id": "skus",
+                    "op": "ref"
+                  },
+                  "total": {
+                    "id": "total",
+                    "op": "ref"
+                  }
+                },
+                "op": "record"
+              }
+            }
+          ],
+          "params": {
+            "prefix": "text",
+            "rows": {
+              "list": {
+                "record": {
+                  "reorder": "i64",
+                  "sku": "text",
+                  "stock": "i64"
+                }
+              }
+            }
+          },
+          "returns": {
+            "record": {
+              "available": {
+                "list": {
+                  "record": {
+                    "reorder": "i64",
+                    "sku": "text",
+                    "stock": "i64"
+                  }
+                }
+              },
+              "first_low": {
+                "list": {
+                  "record": {
+                    "reorder": "i64",
+                    "sku": "text",
+                    "stock": "i64"
+                  }
+                }
+              },
+              "labels": {
+                "list": "text"
+              },
+              "prefix_sum": "i64",
+              "sorted_skus": {
+                "list": "text"
+              },
+              "total": "i64"
+            }
+          }
+        },
+        "sku": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "id": "item",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": "sku"
+                  }
+                ],
+                "name": "get",
+                "op": "prim"
+              }
+            }
+          ],
+          "params": {
+            "item": {
+              "record": {
+                "reorder": "i64",
+                "sku": "text",
+                "stock": "i64"
+              }
+            }
+          },
+          "returns": "text"
+        },
+        "stock": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "id": "item",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": "stock"
+                  }
+                ],
+                "name": "get",
+                "op": "prim"
+              }
+            }
+          ],
+          "params": {
+            "item": {
+              "record": {
+                "reorder": "i64",
+                "sku": "text",
+                "stock": "i64"
+              }
+            }
+          },
+          "returns": "i64"
+        },
+        "stop_at_zero": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "fields": {
+                  "stop": {
+                    "args": [
+                      {
+                        "id": "item",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": 0
+                      }
+                    ],
+                    "name": "eq",
+                    "op": "prim"
+                  },
+                  "value": {
+                    "args": [
+                      {
+                        "id": "acc",
+                        "op": "ref"
+                      },
+                      {
+                        "id": "item",
+                        "op": "ref"
+                      }
+                    ],
+                    "name": "add",
+                    "op": "prim"
+                  }
+                },
+                "op": "record"
+              }
+            }
+          ],
+          "params": {
+            "acc": "i64",
+            "item": "i64"
+          },
+          "returns": {
+            "record": {
+              "stop": "bool",
+              "value": "i64"
+            }
+          }
+        },
+        "sum": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "id": "acc",
+                    "op": "ref"
+                  },
+                  {
+                    "id": "item",
+                    "op": "ref"
+                  }
+                ],
+                "name": "add",
+                "op": "prim"
+              }
+            }
+          ],
+          "params": {
+            "acc": "i64",
+            "item": "i64"
+          },
+          "returns": "i64"
+        }
+      }
+    }
+  },
+  "version": "2"
+}

@@ -12,6 +12,10 @@ Bind represents a program as structured definitions, stable references, typed po
 - **Business constraints**: a separately supplied validation policy can reject a structurally valid change before publication.
 - **Host capabilities**: typed C ABI providers and callbacks are explicitly granted; library compatibility is separate from program semantics.
 
+## Latest development source preview: V24
+
+The [V24 source preview](v24/README.md) includes the current object-graph command and a buildable shared core, selected library sources and independently tested interpreter and native integer compilation. It is **not** the full historical V24 runtime kit; some exact-pinned optional profiles require additional unreleased build artifacts. The original V1.1 quickstart below is unchanged.
+
 ## Status: V1.1 (experimental)
 
 The initial native implementation targets Linux x86-64. It is implemented in C++20/C11, with a frozen Python reference implementation for differential testing. The full self-hosted compiler, broader standard library, graphical editor, and platform adapters are being developed separately. This is not yet a production-ready replacement for established languages.

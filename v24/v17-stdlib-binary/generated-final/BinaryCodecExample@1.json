@@ -1,0 +1,418 @@
+{
+  "exports": [
+    "decode",
+    "encode",
+    "encode_packet"
+  ],
+  "id": "BinaryCodecExample",
+  "modules": {
+    "main": {
+      "defs": {
+        "decode": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "port": "value",
+                    "value": {
+                      "id": "value",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "limit",
+                    "value": {
+                      "id": "limit",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "base64.decode",
+                  "package": "Bind.Std",
+                  "version": "7"
+                }
+              }
+            }
+          ],
+          "params": {
+            "limit": "i64",
+            "value": "text"
+          },
+          "returns": {
+            "sum": {
+              "Error": {
+                "sum": {
+                  "BadPadding": {
+                    "record": {
+                      "offset": "i64"
+                    }
+                  },
+                  "InvalidAlphabet": {
+                    "record": {
+                      "offset": "i64",
+                      "value": "i64"
+                    }
+                  },
+                  "InvalidByte": {
+                    "record": {
+                      "offset": "i64",
+                      "value": "i64"
+                    }
+                  },
+                  "InvalidLength": {
+                    "record": {
+                      "length": "i64"
+                    }
+                  },
+                  "InvalidLimit": {
+                    "record": {
+                      "limit": "i64"
+                    }
+                  },
+                  "NoncanonicalBits": {
+                    "record": {
+                      "offset": "i64"
+                    }
+                  },
+                  "TooLarge": {
+                    "record": {
+                      "actual": "i64",
+                      "limit": "i64"
+                    }
+                  }
+                }
+              },
+              "Ok": {
+                "list": "i64"
+              }
+            }
+          }
+        },
+        "encode": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "port": "bytes",
+                    "value": {
+                      "id": "bytes",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "limit",
+                    "value": {
+                      "id": "limit",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "base64.encode",
+                  "package": "Bind.Std",
+                  "version": "7"
+                }
+              }
+            }
+          ],
+          "params": {
+            "bytes": {
+              "list": "i64"
+            },
+            "limit": "i64"
+          },
+          "returns": {
+            "sum": {
+              "Error": {
+                "sum": {
+                  "BadPadding": {
+                    "record": {
+                      "offset": "i64"
+                    }
+                  },
+                  "InvalidAlphabet": {
+                    "record": {
+                      "offset": "i64",
+                      "value": "i64"
+                    }
+                  },
+                  "InvalidByte": {
+                    "record": {
+                      "offset": "i64",
+                      "value": "i64"
+                    }
+                  },
+                  "InvalidLength": {
+                    "record": {
+                      "length": "i64"
+                    }
+                  },
+                  "InvalidLimit": {
+                    "record": {
+                      "limit": "i64"
+                    }
+                  },
+                  "NoncanonicalBits": {
+                    "record": {
+                      "offset": "i64"
+                    }
+                  },
+                  "TooLarge": {
+                    "record": {
+                      "actual": "i64",
+                      "limit": "i64"
+                    }
+                  }
+                }
+              },
+              "Ok": "text"
+            }
+          }
+        },
+        "encode_packet": {
+          "body": [
+            {
+              "cases": {
+                "Error": {
+                  "bind": "problem",
+                  "body": [
+                    {
+                      "op": "end",
+                      "value": {
+                        "case": "Error",
+                        "op": "variant",
+                        "type": {
+                          "sum": {
+                            "Error": {
+                              "sum": {
+                                "BadPadding": {
+                                  "record": {
+                                    "offset": "i64"
+                                  }
+                                },
+                                "InvalidAlphabet": {
+                                  "record": {
+                                    "offset": "i64",
+                                    "value": "i64"
+                                  }
+                                },
+                                "InvalidByte": {
+                                  "record": {
+                                    "offset": "i64",
+                                    "value": "i64"
+                                  }
+                                },
+                                "InvalidLength": {
+                                  "record": {
+                                    "length": "i64"
+                                  }
+                                },
+                                "InvalidLimit": {
+                                  "record": {
+                                    "limit": "i64"
+                                  }
+                                },
+                                "NoncanonicalBits": {
+                                  "record": {
+                                    "offset": "i64"
+                                  }
+                                },
+                                "TooLarge": {
+                                  "record": {
+                                    "actual": "i64",
+                                    "limit": "i64"
+                                  }
+                                }
+                              }
+                            },
+                            "Ok": "text"
+                          }
+                        },
+                        "value": {
+                          "id": "problem",
+                          "op": "ref"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "Ok": {
+                  "bind": "encoded",
+                  "body": [
+                    {
+                      "op": "end",
+                      "value": {
+                        "case": "Ok",
+                        "op": "variant",
+                        "type": {
+                          "sum": {
+                            "Error": {
+                              "sum": {
+                                "BadPadding": {
+                                  "record": {
+                                    "offset": "i64"
+                                  }
+                                },
+                                "InvalidAlphabet": {
+                                  "record": {
+                                    "offset": "i64",
+                                    "value": "i64"
+                                  }
+                                },
+                                "InvalidByte": {
+                                  "record": {
+                                    "offset": "i64",
+                                    "value": "i64"
+                                  }
+                                },
+                                "InvalidLength": {
+                                  "record": {
+                                    "length": "i64"
+                                  }
+                                },
+                                "InvalidLimit": {
+                                  "record": {
+                                    "limit": "i64"
+                                  }
+                                },
+                                "NoncanonicalBits": {
+                                  "record": {
+                                    "offset": "i64"
+                                  }
+                                },
+                                "TooLarge": {
+                                  "record": {
+                                    "actual": "i64",
+                                    "limit": "i64"
+                                  }
+                                }
+                              }
+                            },
+                            "Ok": "text"
+                          }
+                        },
+                        "value": {
+                          "args": [
+                            {
+                              "port": "value",
+                              "value": {
+                                "fields": {
+                                  "name": {
+                                    "id": "name",
+                                    "op": "ref"
+                                  },
+                                  "payload_b64": {
+                                    "id": "encoded",
+                                    "op": "ref"
+                                  }
+                                },
+                                "op": "record"
+                              }
+                            }
+                          ],
+                          "op": "call",
+                          "target": {
+                            "def": "json.encode",
+                            "package": "Bind.Std",
+                            "version": "7"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "op": "match",
+              "value": {
+                "args": [
+                  {
+                    "port": "bytes",
+                    "value": {
+                      "id": "bytes",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "limit",
+                    "value": {
+                      "id": "limit",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "base64.encode",
+                  "package": "Bind.Std",
+                  "version": "7"
+                }
+              }
+            }
+          ],
+          "params": {
+            "bytes": {
+              "list": "i64"
+            },
+            "limit": "i64",
+            "name": "text"
+          },
+          "returns": {
+            "sum": {
+              "Error": {
+                "sum": {
+                  "BadPadding": {
+                    "record": {
+                      "offset": "i64"
+                    }
+                  },
+                  "InvalidAlphabet": {
+                    "record": {
+                      "offset": "i64",
+                      "value": "i64"
+                    }
+                  },
+                  "InvalidByte": {
+                    "record": {
+                      "offset": "i64",
+                      "value": "i64"
+                    }
+                  },
+                  "InvalidLength": {
+                    "record": {
+                      "length": "i64"
+                    }
+                  },
+                  "InvalidLimit": {
+                    "record": {
+                      "limit": "i64"
+                    }
+                  },
+                  "NoncanonicalBits": {
+                    "record": {
+                      "offset": "i64"
+                    }
+                  },
+                  "TooLarge": {
+                    "record": {
+                      "actual": "i64",
+                      "limit": "i64"
+                    }
+                  }
+                }
+              },
+              "Ok": "text"
+            }
+          }
+        }
+      }
+    }
+  },
+  "version": "1"
+}

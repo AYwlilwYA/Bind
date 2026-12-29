@@ -1,0 +1,20 @@
+{
+  "packages": [
+    {
+      "id": "Bind.IO",
+      "sha256": "1a9796fcb06e88dd5f7b950b02676ad79146ac9cff3f8a94edb200656fcfcb91",
+      "version": "1"
+    },
+    {
+      "id": "Bind.Std",
+      "sha256": "49023def2271665bb90731683464256a4c1a1bea2ae00c900563007492223611",
+      "version": "5"
+    },
+    {
+      "id": "StockBatchImport",
+      "sha256": "3f55e853c6a564fa6fa05bd99265ba07f0d3b29f389919e43618479869c136b8",
+      "version": "1"
+    }
+  ],
+  "schema": "bind-library-lock-v1"
+}

@@ -1,0 +1,633 @@
+{
+  "defs": {
+    "read_bounded": {
+      "body": [
+        {
+          "op": "bind",
+          "target": "input",
+          "value": {
+            "args": [],
+            "op": "call",
+            "target": {
+              "def": "file.input",
+              "package": "Bind.IO",
+              "version": "1"
+            }
+          }
+        },
+        {
+          "op": "bind",
+          "target": "all",
+          "value": {
+            "op": "const",
+            "value": []
+          }
+        },
+        {
+          "op": "bind",
+          "target": "chunk",
+          "value": {
+            "args": [
+              {
+                "port": "handle",
+                "value": {
+                  "id": "input",
+                  "op": "ref"
+                }
+              },
+              {
+                "port": "max",
+                "value": {
+                  "op": "const",
+                  "value": 4096
+                }
+              }
+            ],
+            "op": "call",
+            "target": {
+              "def": "file.read",
+              "package": "Bind.IO",
+              "version": "1"
+            }
+          }
+        },
+        {
+          "body": [
+            {
+              "body": [
+                {
+                  "op": "bind",
+                  "target": "closed",
+                  "value": {
+                    "args": [
+                      {
+                        "port": "handle",
+                        "value": {
+                          "id": "input",
+                          "op": "ref"
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": {
+                      "def": "file.close",
+                      "package": "Bind.IO",
+                      "version": "1"
+                    }
+                  }
+                },
+                {
+                  "op": "end",
+                  "value": {
+                    "case": "Error",
+                    "op": "variant",
+                    "type": {
+                      "sum": {
+                        "Error": {
+                          "record": {
+                            "limit": "i64"
+                          }
+                        },
+                        "Ok": {
+                          "list": "i64"
+                        }
+                      }
+                    },
+                    "value": {
+                      "fields": {
+                        "limit": {
+                          "op": "const",
+                          "value": 16384
+                        }
+                      },
+                      "op": "record"
+                    }
+                  }
+                }
+              ],
+              "cond": {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "id": "all",
+                            "op": "ref"
+                          }
+                        ],
+                        "name": "len",
+                        "op": "prim"
+                      },
+                      {
+                        "args": [
+                          {
+                            "id": "chunk",
+                            "op": "ref"
+                          }
+                        ],
+                        "name": "len",
+                        "op": "prim"
+                      }
+                    ],
+                    "name": "add",
+                    "op": "prim"
+                  },
+                  {
+                    "op": "const",
+                    "value": 16384
+                  }
+                ],
+                "name": "gt",
+                "op": "prim"
+              },
+              "else": [],
+              "mode": "once",
+              "op": "activate"
+            },
+            {
+              "op": "bind",
+              "target": "all",
+              "value": {
+                "args": [
+                  {
+                    "port": "buffer",
+                    "value": {
+                      "id": "all",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "chunk",
+                    "value": {
+                      "id": "chunk",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "buffer.append",
+                  "package": "Bind.Std",
+                  "version": "5"
+                }
+              }
+            },
+            {
+              "op": "bind",
+              "target": "chunk",
+              "value": {
+                "args": [
+                  {
+                    "port": "handle",
+                    "value": {
+                      "id": "input",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "max",
+                    "value": {
+                      "op": "const",
+                      "value": 4096
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "file.read",
+                  "package": "Bind.IO",
+                  "version": "1"
+                }
+              }
+            }
+          ],
+          "cond": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "id": "chunk",
+                    "op": "ref"
+                  }
+                ],
+                "name": "len",
+                "op": "prim"
+              },
+              {
+                "op": "const",
+                "value": 0
+              }
+            ],
+            "name": "gt",
+            "op": "prim"
+          },
+          "else": [],
+          "mode": "keep",
+          "op": "activate"
+        },
+        {
+          "op": "bind",
+          "target": "closed",
+          "value": {
+            "args": [
+              {
+                "port": "handle",
+                "value": {
+                  "id": "input",
+                  "op": "ref"
+                }
+              }
+            ],
+            "op": "call",
+            "target": {
+              "def": "file.close",
+              "package": "Bind.IO",
+              "version": "1"
+            }
+          }
+        },
+        {
+          "op": "end",
+          "value": {
+            "case": "Ok",
+            "op": "variant",
+            "type": {
+              "sum": {
+                "Error": {
+                  "record": {
+                    "limit": "i64"
+                  }
+                },
+                "Ok": {
+                  "list": "i64"
+                }
+              }
+            },
+            "value": {
+              "id": "all",
+              "op": "ref"
+            }
+          }
+        }
+      ],
+      "params": {},
+      "returns": {
+        "sum": {
+          "Error": {
+            "record": {
+              "limit": "i64"
+            }
+          },
+          "Ok": {
+            "list": "i64"
+          }
+        }
+      }
+    },
+    "run": {
+      "body": [
+        {
+          "cases": {
+            "Error": {
+              "bind": "problem",
+              "body": [
+                {
+                  "op": "bind",
+                  "target": "report",
+                  "value": {
+                    "args": [
+                      {
+                        "port": "value",
+                        "value": {
+                          "fields": {
+                            "error": {
+                              "op": "const",
+                              "value": "file_too_large"
+                            },
+                            "limit": {
+                              "args": [
+                                {
+                                  "id": "problem",
+                                  "op": "ref"
+                                },
+                                {
+                                  "op": "const",
+                                  "value": "limit"
+                                }
+                              ],
+                              "name": "get",
+                              "op": "prim"
+                            },
+                            "ok": {
+                              "op": "const",
+                              "value": false
+                            }
+                          },
+                          "op": "record"
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": {
+                      "def": "json.encode",
+                      "package": "Bind.Std",
+                      "version": "5"
+                    }
+                  }
+                }
+              ]
+            },
+            "Ok": {
+              "bind": "data",
+              "body": [
+                {
+                  "op": "bind",
+                  "target": "report",
+                  "value": {
+                    "args": [
+                      {
+                        "port": "bytes",
+                        "value": {
+                          "id": "data",
+                          "op": "ref"
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": {
+                      "def": "import_json",
+                      "package": "StockBatchImport",
+                      "version": "1"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "op": "match",
+          "value": {
+            "args": [],
+            "op": "call",
+            "target": "read_bounded"
+          }
+        },
+        {
+          "op": "bind",
+          "target": "output",
+          "value": {
+            "args": [],
+            "op": "call",
+            "target": {
+              "def": "file.output",
+              "package": "Bind.IO",
+              "version": "1"
+            }
+          }
+        },
+        {
+          "op": "bind",
+          "target": "data",
+          "value": {
+            "args": [
+              {
+                "id": "report",
+                "op": "ref"
+              }
+            ],
+            "name": "text_bytes",
+            "op": "prim"
+          }
+        },
+        {
+          "op": "bind",
+          "target": "n",
+          "value": {
+            "args": [
+              {
+                "id": "data",
+                "op": "ref"
+              }
+            ],
+            "name": "len",
+            "op": "prim"
+          }
+        },
+        {
+          "op": "bind",
+          "target": "start",
+          "value": {
+            "op": "const",
+            "value": 0
+          }
+        },
+        {
+          "op": "bind",
+          "target": "written",
+          "value": {
+            "op": "const",
+            "value": 0
+          }
+        },
+        {
+          "body": [
+            {
+              "op": "bind",
+              "target": "last",
+              "value": {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "id": "start",
+                            "op": "ref"
+                          },
+                          {
+                            "op": "const",
+                            "value": 65536
+                          }
+                        ],
+                        "name": "add",
+                        "op": "prim"
+                      },
+                      {
+                        "id": "n",
+                        "op": "ref"
+                      }
+                    ],
+                    "name": "lt",
+                    "op": "prim"
+                  },
+                  {
+                    "args": [
+                      {
+                        "id": "start",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": 65536
+                      }
+                    ],
+                    "name": "add",
+                    "op": "prim"
+                  },
+                  {
+                    "id": "n",
+                    "op": "ref"
+                  }
+                ],
+                "name": "select",
+                "op": "prim"
+              }
+            },
+            {
+              "op": "bind",
+              "target": "chunk",
+              "value": {
+                "args": [
+                  {
+                    "id": "data",
+                    "op": "ref"
+                  },
+                  {
+                    "id": "start",
+                    "op": "ref"
+                  },
+                  {
+                    "id": "last",
+                    "op": "ref"
+                  }
+                ],
+                "name": "slice",
+                "op": "prim"
+              }
+            },
+            {
+              "op": "bind",
+              "target": "count",
+              "value": {
+                "args": [
+                  {
+                    "port": "handle",
+                    "value": {
+                      "id": "output",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "bytes",
+                    "value": {
+                      "id": "chunk",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "file.write",
+                  "package": "Bind.IO",
+                  "version": "1"
+                }
+              }
+            },
+            {
+              "op": "bind",
+              "target": "written",
+              "value": {
+                "args": [
+                  {
+                    "id": "written",
+                    "op": "ref"
+                  },
+                  {
+                    "id": "count",
+                    "op": "ref"
+                  }
+                ],
+                "name": "add",
+                "op": "prim"
+              }
+            },
+            {
+              "op": "bind",
+              "target": "start",
+              "value": {
+                "id": "last",
+                "op": "ref"
+              }
+            }
+          ],
+          "cond": {
+            "args": [
+              {
+                "id": "start",
+                "op": "ref"
+              },
+              {
+                "id": "n",
+                "op": "ref"
+              }
+            ],
+            "name": "lt",
+            "op": "prim"
+          },
+          "else": [],
+          "mode": "keep",
+          "op": "activate"
+        },
+        {
+          "op": "bind",
+          "target": "closed",
+          "value": {
+            "args": [
+              {
+                "port": "handle",
+                "value": {
+                  "id": "output",
+                  "op": "ref"
+                }
+              }
+            ],
+            "op": "call",
+            "target": {
+              "def": "file.close",
+              "package": "Bind.IO",
+              "version": "1"
+            }
+          }
+        },
+        {
+          "op": "end",
+          "value": {
+            "fields": {
+              "report": {
+                "id": "report",
+                "op": "ref"
+              },
+              "written": {
+                "id": "written",
+                "op": "ref"
+              }
+            },
+            "op": "record"
+          }
+        }
+      ],
+      "params": {},
+      "returns": {
+        "record": {
+          "report": "text",
+          "written": "i64"
+        }
+      }
+    }
+  },
+  "exports": [
+    "run"
+  ],
+  "id": "StockBatchFile",
+  "version": "1"
+}

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "entry": "main",
+  "defs": {
+    "subtract": {
+      "params": {"left": "i64", "right": "i64"},
+      "returns": "i64",
+      "body": [
+        {"op": "end", "value": {
+          "op": "prim", "name": "sub",
+          "args": [{"op": "ref", "id": "left"}, {"op": "ref", "id": "right"}]
+        }}
+      ]
+    },
+    "main": {
+      "params": {"x": "i64", "y": "i64"},
+      "returns": "i64",
+      "body": [
+        {"op": "end", "value": {
+          "op": "call", "target": "subtract",
+          "args": [
+            {"port": "right", "value": {"op": "ref", "id": "y"}},
+            {"port": "left", "value": {"op": "ref", "id": "x"}}
+          ]
+        }}
+      ]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "packages": [
+    {
+      "id": "Bind.Std",
+      "sha256": "46b3c05009970918dd571215ac2d52057429444d6aff7088050d6c34934748d6",
+      "version": "3"
+    }
+  ],
+  "schema": "bind-library-lock-v1"
+}

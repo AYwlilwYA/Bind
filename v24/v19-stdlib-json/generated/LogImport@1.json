@@ -1,0 +1,194 @@
+{
+  "exports": [
+    "decode",
+    "decode_lines",
+    "decode_utf8"
+  ],
+  "id": "LogImport",
+  "modules": {
+    "logs": {
+      "defs": {
+        "decode": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "port": "value",
+                    "value": {
+                      "id": "value",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "json.try_decode",
+                  "package": "Bind.Std",
+                  "version": "9"
+                }
+              }
+            }
+          ],
+          "params": {
+            "value": "text"
+          },
+          "returns": {
+            "sum": {
+              "Error": {
+                "record": {
+                  "code": "text",
+                  "detail_path": "text",
+                  "kind": "text",
+                  "message": "text",
+                  "path": "text"
+                }
+              },
+              "Ok": "any"
+            }
+          }
+        },
+        "decode_lines": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "port": "value",
+                    "value": {
+                      "id": "value",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "limit",
+                    "value": {
+                      "id": "limit",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "json.decode_lines",
+                  "package": "Bind.Std",
+                  "version": "9"
+                }
+              }
+            }
+          ],
+          "params": {
+            "limit": "i64",
+            "value": "text"
+          },
+          "returns": {
+            "sum": {
+              "Error": {
+                "sum": {
+                  "InternalSplit": "unit",
+                  "InvalidLimit": {
+                    "record": {
+                      "limit": "i64"
+                    }
+                  },
+                  "TooLarge": {
+                    "record": {
+                      "actual_bytes": "i64",
+                      "limit": "i64"
+                    }
+                  }
+                }
+              },
+              "Ok": {
+                "list": {
+                  "record": {
+                    "line": "i64",
+                    "result": {
+                      "sum": {
+                        "Error": {
+                          "record": {
+                            "code": "text",
+                            "detail_path": "text",
+                            "kind": "text",
+                            "message": "text",
+                            "path": "text"
+                          }
+                        },
+                        "Ok": "any"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "decode_utf8": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "port": "bytes",
+                    "value": {
+                      "id": "bytes",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "json.try_decode_utf8",
+                  "package": "Bind.Std",
+                  "version": "9"
+                }
+              }
+            }
+          ],
+          "params": {
+            "bytes": {
+              "list": "i64"
+            }
+          },
+          "returns": {
+            "sum": {
+              "Error": {
+                "sum": {
+                  "Bytes": {
+                    "sum": {
+                      "ByteOutOfRange": {
+                        "record": {
+                          "offset": "i64",
+                          "value": "i64"
+                        }
+                      },
+                      "InvalidUtf8": {
+                        "record": {
+                          "offset": "i64"
+                        }
+                      }
+                    }
+                  },
+                  "Parse": {
+                    "record": {
+                      "code": "text",
+                      "detail_path": "text",
+                      "kind": "text",
+                      "message": "text",
+                      "path": "text"
+                    }
+                  }
+                }
+              },
+              "Ok": "any"
+            }
+          }
+        }
+      }
+    }
+  },
+  "version": "1"
+}

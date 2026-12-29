@@ -1,0 +1,17 @@
+{
+  "distribution": "pycparser",
+  "version": "3.0",
+  "license": "BSD-3-Clause",
+  "origin": "existing installed Python package, copied verbatim; no network",
+  "files": {
+    "pycparser/__init__.py": "a6156247202e52682a13890d99a0aaa66e56544048bf351215aa41bf85d7df1a",
+    "pycparser/_ast_gen.py": "1311f9626e2993b7503c422442bf512629b97deced7414304813efa6f13ee413",
+    "pycparser/_c_ast.cfg": "95de5ecc4f72cc82452150147f0edecc94a5322e275ca342cdf9aa8cec904cda",
+    "pycparser/ast_transforms.py": "5f032c6ab73968375d35680888a9b8fa33963116226fdeb2350528d3fbb6f160",
+    "pycparser/c_ast.py": "bb091c6561df5c3408c3a583bc22f5ee258cffed11f94443a843263e35cb3807",
+    "pycparser/c_generator.py": "4552893e0bafd82be8bc71d27d092a8a672452bf70194f4fa1fc421a3db9d500",
+    "pycparser/c_lexer.py": "075568a9b6213d690e2495827a6e0e638ce3d08c6b3e4b4165915ed98f3b9148",
+    "pycparser/c_parser.py": "dc504a18b8e3942deff1a7f00ff727311ebb226a18232ef76b858a411ea15fb8",
+    "pycparser-LICENSE": "0c846399369ea76ddd7b5c44fe6d16497415fcf015f5cbb508c24bf98b81c5b1"
+  }
+}
