@@ -1,0 +1,394 @@
+{
+  "schema": "bind-reference-tests-v1",
+  "tests": {
+    "add": {
+      "source": "examples/add.json",
+      "profile": "default",
+      "args": {},
+      "options": [],
+      "expected_error": null,
+      "independent_ir": true,
+      "native": false,
+      "expected_value": 5
+    },
+    "overflow": {
+      "source": "examples/overflow.json",
+      "profile": "default",
+      "args": {},
+      "options": [],
+      "expected_error": "E_OVERFLOW",
+      "independent_ir": false,
+      "native": false
+    },
+    "and_short_circuit": {
+      "source": "examples/and_short_circuit.json",
+      "profile": "default",
+      "args": {},
+      "options": [],
+      "expected_error": null,
+      "independent_ir": false,
+      "native": false,
+      "expected_value": false
+    },
+    "select_eager": {
+      "source": "examples/select_eager.json",
+      "profile": "default",
+      "args": {},
+      "options": [],
+      "expected_error": "E_DIV_ZERO",
+      "independent_ir": false,
+      "native": false
+    },
+    "stable_call": {
+      "source": "examples/stable_call.json",
+      "profile": "default",
+      "args": {},
+      "options": [],
+      "expected_error": null,
+      "independent_ir": false,
+      "native": false,
+      "expected_value": -3
+    },
+    "call_order_trap": {
+      "source": "examples/call_order_trap.json",
+      "profile": "default",
+      "args": {},
+      "options": [],
+      "expected_error": "E_BOUNDS",
+      "independent_ir": false,
+      "native": false
+    },
+    "missing_port": {
+      "source": "examples/missing_port.json",
+      "profile": "default",
+      "args": {},
+      "options": [],
+      "expected_error": "E_PORT",
+      "independent_ir": false,
+      "native": false
+    },
+    "loop": {
+      "source": "examples/loop.json",
+      "profile": "default",
+      "args": {},
+      "options": [],
+      "expected_error": null,
+      "independent_ir": false,
+      "native": false,
+      "expected_value": 3
+    },
+    "match": {
+      "source": "examples/match.json",
+      "profile": "default",
+      "args": {},
+      "options": [],
+      "expected_error": null,
+      "independent_ir": true,
+      "native": false,
+      "expected_value": 9
+    },
+    "missing_case": {
+      "source": "examples/missing_case.json",
+      "profile": "default",
+      "args": {},
+      "options": [],
+      "expected_error": "E_MATCH",
+      "independent_ir": false,
+      "native": false
+    },
+    "get_bounds": {
+      "source": "examples/get_bounds.json",
+      "profile": "default",
+      "args": {},
+      "options": [],
+      "expected_error": "E_BOUNDS",
+      "independent_ir": false,
+      "native": false
+    },
+    "text_len": {
+      "source": "examples/text_len.json",
+      "profile": "default",
+      "args": {},
+      "options": [],
+      "expected_error": null,
+      "independent_ir": false,
+      "native": false,
+      "expected_value": 4
+    },
+    "text_slice": {
+      "source": "examples/text_slice.json",
+      "profile": "default",
+      "args": {},
+      "options": [],
+      "expected_error": null,
+      "independent_ir": false,
+      "native": false,
+      "expected_value": "🙂e"
+    },
+    "map_literal": {
+      "source": "examples/map_literal.json",
+      "profile": "default",
+      "args": {},
+      "options": [],
+      "expected_error": null,
+      "independent_ir": true,
+      "native": false,
+      "expected_value": {
+        "type": {
+          "map": "i64"
+        },
+        "entries": {
+          "x": 8
+        }
+      }
+    },
+    "attempt_div": {
+      "source": "examples/attempt_div.json",
+      "profile": "default",
+      "args": {},
+      "options": [],
+      "expected_error": null,
+      "independent_ir": true,
+      "native": false,
+      "expected_value_subset": {
+        "case": "Error",
+        "value": {
+          "code": "E_DIV_ZERO"
+        }
+      }
+    },
+    "cell_basic": {
+      "source": "examples/cell_basic.json",
+      "profile": "default",
+      "args": {},
+      "options": [],
+      "expected_error": null,
+      "independent_ir": false,
+      "native": false,
+      "expected_value": 8
+    },
+    "generic": {
+      "source": "examples/generic.json",
+      "profile": "default",
+      "args": {},
+      "options": [],
+      "expected_error": null,
+      "independent_ir": false,
+      "native": false,
+      "expected_value": 42
+    },
+    "closure_basic": {
+      "source": "examples/closure_basic.json",
+      "profile": "default",
+      "args": {},
+      "options": [],
+      "expected_error": null,
+      "independent_ir": false,
+      "native": false,
+      "expected_value": 9
+    },
+    "u64_wrap": {
+      "source": "examples/u64_wrap.json",
+      "profile": "default",
+      "args": {},
+      "options": [],
+      "expected_error": null,
+      "independent_ir": true,
+      "native": false,
+      "expected_value": {
+        "type": {
+          "kind": "int",
+          "bits": 64,
+          "signed": false
+        },
+        "bits_hex": "0000000000000000"
+      }
+    },
+    "shift_bounds": {
+      "source": "examples/shift_bounds.json",
+      "profile": "default",
+      "args": {},
+      "options": [],
+      "expected_error": "E_BOUNDS",
+      "independent_ir": false,
+      "native": false
+    },
+    "wait_emit": {
+      "source": "examples/wait_emit.json",
+      "profile": "default",
+      "args": {},
+      "options": [
+        "--scheduler"
+      ],
+      "expected_error": null,
+      "independent_ir": false,
+      "native": false,
+      "expected_value": 42
+    },
+    "atomic_cell": {
+      "source": "examples/atomic_cell.json",
+      "profile": "default",
+      "args": {},
+      "options": [
+        "--scheduler",
+        "--cells",
+        "{\"count\":3}"
+      ],
+      "expected_error": null,
+      "independent_ir": false,
+      "native": false,
+      "expected_value": 4
+    },
+    "spawn_join": {
+      "source": "examples/spawn_join.json",
+      "profile": "default",
+      "args": {},
+      "options": [
+        "--scheduler"
+      ],
+      "expected_error": null,
+      "independent_ir": false,
+      "native": false,
+      "expected_value": 1
+    },
+    "unknown_op": {
+      "source": "examples/unknown_op.json",
+      "profile": "default",
+      "args": {},
+      "options": [],
+      "expected_error": "E_OP",
+      "independent_ir": false,
+      "native": false
+    },
+    "common_sum": {
+      "source": "examples/common_sum.json",
+      "profile": "invariant_alternate_v26",
+      "args": {
+        "choose": false
+      },
+      "options": [],
+      "expected_error": null,
+      "independent_ir": true,
+      "native": true,
+      "expected_value": {
+        "case": "UserID",
+        "value": {
+          "case": "UserID",
+          "value": 9
+        }
+      }
+    },
+    "wrong_role_join": {
+      "source": "examples/wrong_role_join.json",
+      "profile": "invariant_alternate_v26",
+      "args": {
+        "choose": false
+      },
+      "options": [],
+      "expected_error": "E_TYPE",
+      "independent_ir": false,
+      "native": false
+    },
+    "wrong_generic_join": {
+      "source": "examples/wrong_generic_join.json",
+      "profile": "invariant_alternate_v26",
+      "args": {
+        "choose": false
+      },
+      "options": [],
+      "expected_error": "E_TYPE",
+      "independent_ir": false,
+      "native": false
+    },
+    "known_empty": {
+      "source": "examples/known_empty.json",
+      "profile": "invariant_alternate_v26",
+      "args": {},
+      "options": [],
+      "expected_error": null,
+      "independent_ir": true,
+      "native": true,
+      "expected_value": [
+        {
+          "case": "Money",
+          "value": 9
+        }
+      ]
+    },
+    "unknown_after_overwrite": {
+      "source": "examples/unknown_after_overwrite.json",
+      "profile": "invariant_alternate_v26",
+      "args": {
+        "choose": false,
+        "xs": []
+      },
+      "options": [],
+      "expected_error": "E_TYPE",
+      "independent_ir": false,
+      "native": false
+    },
+    "product_generic_transform": {
+      "source": "examples/product_generic_transform.json",
+      "profile": "invariant_alternate_v26",
+      "args": {},
+      "options": [],
+      "expected_error": null,
+      "independent_ir": true,
+      "native": true,
+      "expected_value": {
+        "first": {
+          "item": true,
+          "tag": 1
+        },
+        "second": {
+          "item": "hello",
+          "tag": 2
+        }
+      }
+    },
+    "nested_generic": {
+      "source": "examples/nested_generic.json",
+      "profile": "invariant_alternate_v26",
+      "args": {
+        "choose": false
+      },
+      "options": [],
+      "expected_error": null,
+      "independent_ir": true,
+      "native": true,
+      "expected_value_subset": {
+        "count": 2,
+        "info": {
+          "case": "Ok",
+          "value": {
+            "entries": {
+              "key": {
+                "case": "UserID",
+                "value": {
+                  "case": "UserID",
+                  "value": 9
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "float_third": {
+      "source": "examples/float_third.json",
+      "profile": "float_alternate_v21",
+      "args": {},
+      "options": [],
+      "expected_error": null,
+      "independent_ir": true,
+      "native": false,
+      "expected_value": {
+        "type": {
+          "kind": "float",
+          "bits": 64
+        },
+        "bits_hex": "3fd5555555555555"
+      }
+    }
+  }
+}

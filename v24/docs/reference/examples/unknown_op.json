@@ -1,0 +1,1 @@
+{"defs":{"main":{"body":[{"op":"end","value":{"op":"not_registered"}}],"params":{},"returns":"i64"}},"entry":"main","schema":1}

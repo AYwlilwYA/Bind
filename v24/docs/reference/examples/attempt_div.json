@@ -1,0 +1,1 @@
+{"defs":{"main":{"body":[{"op":"end","value":{"op":"attempt","value":{"args":[{"op":"const","value":8},{"op":"const","value":0}],"name":"div","op":"prim"}}}],"params":{},"returns":{"sum":{"Error":{"record":{"code":"text","detail_path":"text","kind":"text","message":"text","path":"text"}},"Ok":"i64"}}}},"entry":"main","schema":1}

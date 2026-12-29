@@ -1,0 +1,1 @@
+{"defs":{"id":{"body":[{"op":"end","value":{"id":"x","op":"ref"}}],"params":{"x":"T"},"returns":"T","type_params":["T"]},"main":{"body":[{"op":"end","value":{"args":[{"port":"x","value":{"op":"const","value":42}}],"op":"call","target":"id"}}],"params":{},"returns":"i64"}},"entry":"main","schema":1}

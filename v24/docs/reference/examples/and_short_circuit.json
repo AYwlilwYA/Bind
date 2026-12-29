@@ -1,0 +1,1 @@
+{"defs":{"main":{"body":[{"op":"end","value":{"args":[{"op":"const","value":false},{"args":[{"args":[{"op":"const","value":1},{"op":"const","value":0}],"name":"div","op":"prim"},{"op":"const","value":0}],"name":"eq","op":"prim"}],"name":"and","op":"prim"}}],"params":{},"returns":"bool"}},"entry":"main","schema":1}

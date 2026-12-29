@@ -1,0 +1,1 @@
+{"defs":{"main":{"body":[{"event":"sample","op":"emit","value":{"op":"const","value":42}},{"event":"sample","op":"wait","target":"result","timeout":{"op":"const","value":10}},{"op":"end","value":{"args":[{"id":"result","op":"ref"},{"op":"const","value":"value"}],"name":"get","op":"prim"}}],"params":{},"returns":"i64"}},"entry":"main","schema":1}

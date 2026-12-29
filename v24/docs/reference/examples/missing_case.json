@@ -1,0 +1,1 @@
+{"defs":{"main":{"body":[{"cases":{"Ok":{"bind":"payload","body":[{"op":"end","value":{"id":"payload","op":"ref"}}]}},"op":"match","value":{"case":"Ok","op":"variant","type":{"sum":{"Error":"text","Ok":"i64"}},"value":{"op":"const","value":9}}}],"params":{},"returns":"i64"}},"entry":"main","schema":1}

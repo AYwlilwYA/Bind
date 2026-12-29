@@ -8,6 +8,7 @@
 - [语言入门：数据、函数、分支、循环、库与兼容](v24/docs/LANGUAGE-GUIDE.zh-CN.md)
 - [操作手册：按任务查找命令](v24/docs/OPERATIONS.zh-CN.md)
 - [给 AI 开发者的操作指南](v24/docs/AI-GUIDE.md)
+- [机器可查询语言能力字典（V26 语言 / V27 纯值原生 profile）](v24/docs/reference/README.zh-CN.md)
 - [配套可运行示例](v24/docs/examples)
 
 **直接使用与源码预览不同。** 推荐新手使用已验证完整 Linux/WSL 开发包；本 GitHub 仓库是源码预览，需要自行编译，且某些精确运行时、Studio 和目标编译配置仍需要完整 kit。请按教程选择，不要使用下方历史 V1.1 快速开始作为当前入门。

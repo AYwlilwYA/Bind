@@ -1,5 +1,7 @@
 # AI 开发入口：不需要先遍历编译器源码
 
+**先查实际注册语言能力：** [机器可查询语言字典（V26 语言 + V27 纯值原生 profile）](reference/README.zh-CN.md)。源预览可直接查询字典；完整运行自检需对应精确发布 kit。
+
 [新手从零开始](START-HERE.zh-CN.md) · [语言指南](LANGUAGE-GUIDE.zh-CN.md) · [操作手册](OPERATIONS.zh-CN.md) · [AI指南](AI-GUIDE.md) · [示例](examples/)
 
 ## 一、先读这些说明

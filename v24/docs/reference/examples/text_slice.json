@@ -1,0 +1,1 @@
+{"defs":{"main":{"body":[{"op":"end","value":{"args":[{"op":"const","value":"汉🙂é"},{"op":"const","value":1},{"op":"const","value":3}],"name":"slice","op":"prim"}}],"params":{},"returns":"text"}},"entry":"main","schema":1}

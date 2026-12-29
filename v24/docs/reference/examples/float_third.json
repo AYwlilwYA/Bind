@@ -1,0 +1,1 @@
+{"defs":{"main":{"body":[{"op":"end","value":{"args":[{"bits_hex":"3ff0000000000000","op":"const_float","type":{"bits":64,"kind":"float"}},{"bits_hex":"4008000000000000","op":"const_float","type":{"bits":64,"kind":"float"}}],"op":"float_binary","operator":"div"}}],"params":{},"returns":{"bits":64,"kind":"float"}}},"entry":"main","schema":1}
