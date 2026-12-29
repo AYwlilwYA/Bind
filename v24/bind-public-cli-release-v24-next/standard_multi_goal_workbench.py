@@ -15,6 +15,7 @@ def register(subs):
  p=subs.add_parser('standard-multi-goal-workbench',help='host-pinned visual per-root goal author and read-only actual observations')
  for k in ('workspace','pin','manifest','analysis-output'):p.add_argument('--'+k,type=Path,required=True)
  p.add_argument('--manifest-sha256',required=True);p.add_argument('--allow-draft-save',action='store_true')
+ p.add_argument('--allow-repair-preview',action='store_true');p.add_argument('--allow-repair-commit',action='store_true')
  p.add_argument('--port',type=int,default=0);p.add_argument('--loop-backedges',type=int,default=32);p.add_argument('--trace-limit',type=int,default=16384);p.add_argument('--max-witnesses',type=int,default=2)
 
 def encode(p,mime):
@@ -27,6 +28,8 @@ def serve(a,Workspace,exact_config,read_json,cli):
  need(0<=a.port<=65535 and 1<=a.loop_backedges<=32 and 1<=a.trace_limit<=16384 and 0<=a.max_witnesses<=8,'E_RESOURCE','bounded local workbench')
  m=read(man);role_mode=m.get('schema')=='bind.role-multi-goal-workbench-v1';base={'schema','roots','analysis_request','analysis_request_sha256'}
  need(type(m)is dict and set(m)==(base|{'analysis_archive','analysis_archive_sha256','analysis_entry','analysis_target_store_id'}if role_mode else base)and m['schema']in ('bind.multi-goal-workbench-v1','bind.role-multi-goal-workbench-v1')and type(m['roots'])is list and 2<=len(m['roots'])<=(16 if role_mode else 8),'E_INPUT','explicit host ordinary/role root target manifest')
+ need(not a.allow_repair_commit or a.allow_repair_preview,'E_SCOPE','explicit repair preview required before commit authorization')
+ need(not role_mode or not (a.allow_repair_preview or a.allow_repair_commit),'E_SCOPE','role/archive workbench remains read-only repair')
  workflow='standard-role-goal-workflow'if role_mode else 'standard-multi-goal-workflow'
  ws=Workspace(cfg,write=False)
  try:
@@ -66,7 +69,7 @@ def serve(a,Workspace,exact_config,read_json,cli):
    targets[ri,ti]=t
  ar=Path(m['analysis_request']).resolve()if m['analysis_request'] is not None else None;ah=m['analysis_request_sha256']
  need((ar is None)==(ah is None),'E_INPUT','paired optional read-only analysis request SHA')
- contexts={}
+ contexts={};req=None
  if ar is not None:
   need(raw(ar)==ah and not a.analysis_output.exists(),'E_PIN','exact analysis request and unused evidence path')
   req=read(ar)
@@ -96,6 +99,10 @@ def serve(a,Workspace,exact_config,read_json,cli):
   if role_mode:need(raw(archive)==archive_sha,'E_PIN','archived actual evidence changed')
   else:need(raw(a.analysis_output/'multi-goal-workflow.json')==analysis['report_sha']and raw(a.analysis_output/'baseline/report.json')==analysis['baseline_sha'],'E_PIN','actual analysis evidence changed')
   return True
+ need(raw(Path(__file__).with_name('standard_goal_repair_workbench.py'))=='3064923ac7a7fbcc75958bfe7d1ab2b659c1c9553a86826c0c749ff8cf984dfd','E_ENGINE','exact goal repair UI component required')
+ from standard_goal_repair_workbench import Repair
+ need(not a.allow_repair_preview or ar is not None,'E_SCOPE','exact original all-root analysis request required for repair preview')
+ repair=Repair(a,snap,contexts,w,p,run,current_analysis,list(roots))
  def rootcat(ri,ti):
   t=targets[ri,ti];f=m['roots'][ri]['entry'];h=head(t)
   with tempfile.TemporaryDirectory(prefix='bind-multi-goal-cat-')as tmp:
@@ -114,6 +121,7 @@ def serve(a,Workspace,exact_config,read_json,cli):
    if action=='preview':
     s=o/'target-draft.svg';pr=o/'preview.json';need(raw(s)==x['target_draft_svg_sha256']and read(pr)['preview_sha256']==x['preview_sha256'],'E_PIN','actual authored target SVG/receipt differs')
     x['target_svg_data']=encode(s,'image/svg+xml');x['origin_preview_data']=encode(pr,'application/json');x['origin_preview_raw_sha256']=raw(pr)
+   if action=='draft':x['approval_pin_data']='data:application/json;base64,'+base64.b64encode(canon(x['draft_pin'])).decode();x['approval_scope']='independent owner terminal approval required; never browser approval';x['author_form_data']='data:application/json;base64,'+base64.b64encode(canon(body['form'])).decode()
    return x
  def dashboard():
   exact_roots();active=current_analysis()
@@ -127,7 +135,7 @@ def serve(a,Workspace,exact_config,read_json,cli):
     z=analysis['report']['root_results'][f];st=z['goal_statuses']
     summary={'status':'CONFLICT'if 'conflict'in st else'MATCH'if st and all(v=='observed_match'for v in st)else'UNKNOWN','gate_cases':z['gate_cases'],'gate_verified':z['gate_verified'],'goal_cases':z['goal_cases'],'goal_statuses':st,'coverage':{v:sum(q['status']==v for q in z['coverage'])for v in sorted(set(q['status']for q in z['coverage']))}}
    rr.append({'root_index':ri,'entry':f,**({'display_label':r['label']}if role_mode else{}),'primary':f==rinfo['multi_entry']['primary'],'checked_ir_sha256':roots[f]['checked_ir_sha256'],'targets':tr,'summary':summary})
-  return {'ok':True,'program':read(p),'primary':rinfo['multi_entry']['primary'],'roots':rr,'analysis_enabled':ar is not None,'analysis_performed':active,'observation_mode':'ARCHIVED_NOT_RERUN'if role_mode else 'ACTUAL_RERUN','scope':'root/target identity is fixed by host; no approval, repair, source publication'}
+  return {'ok':True,'program':read(p),'primary':rinfo['multi_entry']['primary'],'roots':rr,'analysis_enabled':ar is not None,'analysis_performed':active,'observation_mode':'ARCHIVED_NOT_RERUN'if role_mode else 'ACTUAL_RERUN','repair_preview_enabled':repair.enabled(),'scope':'root/target identity is fixed by host; no approval, repair, source publication'}
  def analyze():
   nonlocal analysis
   need(ar is not None and raw(ar)==ah,'E_READONLY','host did not authorize read-only actual analysis')
@@ -177,6 +185,7 @@ def serve(a,Workspace,exact_config,read_json,cli):
   t=targets[ri,ti];f=m['roots'][ri]['entry'];head(t);exact_roots()
   s=Path(__file__).with_name('standard_goal_wizard.html').read_text()
   s=s.replace('@@TOKEN@@',token)
+  s=s.replace('model.draft_pin=x.draft_pin;','model.draft_pin=x.draft_pin;if(x.approval_pin_data){$(\'graph\').append(el(\'a\',{href:x.approval_pin_data,download:\'bind-goal-draft-pin.json\',textContent:\'下载精确草案批准材料（交独立负责人，不在浏览器输入私钥）\'}));$(\'graph\').append(el(\'a\',{href:x.author_form_data,download:\'bind-goal-author-form.json\',textContent:\'下载原输入与期望（用于后续独立目标对齐）\'}))};')
   for k in ('catalog','preview','draft'):s=s.replace("'/api/"+k+"'","'/api/root/"+str(ri)+"/"+str(ti)+"/"+k+"'")
   s=s.replace('<main>','<main><section class="card"><a href="/">返回多入口目标工作台</a> · '+html.escape((m['roots'][ri]['label']+' · ' if role_mode else '')+f)+' · '+html.escape(t['label'])+' · 仅独立未批准草案</section>',1)
   return s
@@ -198,6 +207,7 @@ def serve(a,Workspace,exact_config,read_json,cli):
      ri,ti=map(int,q.groups());need((ri,ti)in targets,'E_SCOPE','declared root target only');self.web(page(ri,ti));return
     if self.headers.get('X-Bind-Wizard')!=token:self.send({'ok':False,'code':'E_SCOPE','error':'local workbench token required'},403);return
     if self.path=='/api/roots':self.send(dashboard());return
+    if self.path=='/api/repair/sites':self.send({'ok':True,'sites':repair.sites(analysis)});return
     q=re.fullmatch(r'/api/root/(\d+)/(\d+)/catalog',self.path)
     if q:
      ri,ti=map(int,q.groups());need((ri,ti)in targets,'E_SCOPE','declared root target only');self.send(rootcat(ri,ti));return
@@ -210,6 +220,8 @@ def serve(a,Workspace,exact_config,read_json,cli):
    if not self.valid()or self.headers.get('X-Bind-Wizard')!=token:self.send({'ok':False,'code':'E_SCOPE','error':'fixed host and local token required'},403);return
    try:
     n=int(self.headers.get('Content-Length','0'));need(0<n<=MAX,'E_RESOURCE','bounded request body');body=json.loads(self.rfile.read(n))
+    if self.path=='/api/repair/preview':self.send(repair.preview(body,analysis,req));return
+    if self.path=='/api/repair/commit':self.send(repair.commit(body));return
     if self.path=='/api/analyze':
      need(body=={},'E_INPUT','host fixed actual read-only analysis only');self.send(analyze());return
     q=re.fullmatch(r'/api/root/(\d+)/(\d+)/(preview|draft)',self.path)

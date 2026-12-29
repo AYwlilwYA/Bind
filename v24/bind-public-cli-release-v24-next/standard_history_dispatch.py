@@ -37,6 +37,23 @@ LOCKED_COMPONENTS={
  'locked_direct_project':'bfb2f9a0907f3fa77e043e1e068c33dfefd40c3952e6e456a039df54d394c14d',
  'locked_ordinary_import':'c19bc2ba0e3bb6c943b57aece4a1692dc287c3545c491e390d4c88f6453cb213',
  'locked_library_loader':'79dcd6a149814b855eb46c9e5e814bd1f61d165296469449f70014a28274459b'}
+# The original lock-revision Profile also inherits the exact base-direct
+# snapshot label. Admit this one known mismatch only with both the original
+# locked components and exact current upgrade component identities. Full
+# Profile and complete Engine pins are checked again before dispatch.
+LOCK_REVISION_CONFIG='standard-0.1-workbench-direct-large-lock-revision'
+UPGRADE_COMPONENTS={
+ 'standard_upgrade_project':'6fceb10f1fb52e5023c9cadd450de2b191845f1199b6ea86375fd32532d74bb3',
+ 'standard_lock_upgrade':'e3342f162a146714df982263ac6d3d76a2c7e0066a7e08a37d343d09b17d4942',
+ 'upgrade_native_helper':'f36983f4e02ec4b98d5c2abc9d96f34f24079b221ac94b8529f89c16710502b9',
+ 'upgrade_native_kit':'006d9265e158eac10e25f53b08e40972f52958bc3a86bde40cdca0756d9e9856'}
+def lock_revision_pair(config,s):
+ return config.get('edit_profile')==LOCK_REVISION_CONFIG and s.get('relation_report',{}).get('editor_profile')==LOCKED_SNAPSHOT
+def exact_lock_revision_pair(config,s,pins,need):
+ r=s.get('relation_report',{});g=s.get('gate',{})
+ need(lock_revision_pair(config,s)and all(pins.get(k)==v for k,v in {**LOCKED_COMPONENTS,**UPGRADE_COMPONENTS}.items())and g.get('pins')==pins and isinstance(r.get('library_lock_provenance'),dict)and isinstance(r.get('lock_revisions'),list)and isinstance(r.get('lock_revision_origin_sha256'),str)and isinstance(g.get('native_upgrade_gate'),dict),'E_STORE','unrecognized original lock revision base snapshot profile/engine pairing')
+def exact_lock_revision_class(profile,need):
+ need(type(profile).__module__=='standard_upgrade_project'and type(profile).__name__=='Profile','E_HISTORY_ENGINE','exact original lock revision Project profile class required')
 def locked_pair(config,s):
  return config.get('edit_profile')==LOCKED_CONFIG and s.get('relation_report',{}).get('editor_profile')==LOCKED_SNAPSHOT
 def exact_locked_pair(config,s,pins,need):
@@ -60,7 +77,9 @@ def snapshot_head(config,canon,need):
   s=db.execute('SELECT snapshot FROM head WHERE single=1').fetchone()[0];x=json.loads(s)
   need(isinstance(x,dict)and x.get('schema')=='bind-workspace-flat-revision-v1'and x.get('status')=='unpublished_workspace'and x.get('store_id')==row[0]and x.get('revision')==row[1]and digest(canon,x)==row[2]and x.get('approved_spec_sha')==config['approved_spec_sha256'] ,'E_STORE','head digest/store/profile/policy mismatch')
   pins=x.get('engine_pins');need(isinstance(pins,dict)and bool(pins)and all(isinstance(k,str)and isinstance(v,str)and re.fullmatch('[a-f0-9]{64}',v)for k,v in pins.items()),'E_STORE','exact stored engine pins required')
-  if x.get('relation_report',{}).get('editor_profile')!=config.get('edit_profile'):exact_locked_pair(config,x,pins,need)
+  if x.get('relation_report',{}).get('editor_profile')!=config.get('edit_profile'):
+   if lock_revision_pair(config,x):exact_lock_revision_pair(config,x,pins,need)
+   else:exact_locked_pair(config,x,pins,need)
   approved=db.execute('SELECT digest,length(data) FROM approved WHERE single=1').fetchone()
   need(approved and approved[0]==config['approved_spec_sha256']and 1<=approved[1]<=32*1024*1024,'E_POLICY','exact approved policy row required')
   policy=json.loads(db.execute('SELECT data FROM approved WHERE single=1').fetchone()[0]);need(digest(canon,policy)==approved[0],'E_POLICY','stored independent policy digest differs')
@@ -90,8 +109,8 @@ def invoke(args,*,root,active_cli,argv,exact_config,canon,need,get_flat_project,
  # executable, never by source shape. Full actual historical engine pin
  # validation below is mandatory even for previously observed fingerprints.
  old_lowerers=pins.get('unified_project_profile')==OLD_BASE and pins.get('unified_role_lower')==OLD_ROLE
- special_locked=locked_pair(config,snapshot)
- if not old_lowerers and not special_locked:return None
+ special_locked=locked_pair(config,snapshot);special_revision=lock_revision_pair(config,snapshot)
+ if not old_lowerers and not special_locked and not special_revision:return None
  if fingerprint in ROUTES:need(ROUTES[fingerprint][0]==config.get('edit_profile'),'E_HISTORY_ENGINE','registered historical profile differs')
  core_sha=config['core_sha256'];need(pins.get('core_sha256')==core_sha and core_sha in CORE_MAP,'E_HISTORY_ENGINE','exact supported historical core binding')
  root=root.resolve();actual_core=config['core'];relocated=False
@@ -105,6 +124,10 @@ def invoke(args,*,root,active_cli,argv,exact_config,canon,need,get_flat_project,
  # historical whitelist and never reaches this branch.
  policy_doc=read_json(config['policy']);Policy,Profile,*_=get_flat_project(config['edit_profile'],config.get('source_profile'),policy_doc);pol=Policy(policy_doc,config['approved_spec_sha256']);current=Profile(pol,actual_core,core_sha)
  current.engine.verify_pins();current_match=current.engine.pins==pins
+ if special_revision:
+  exact_lock_revision_class(current,need)
+  need(current_match,'E_HISTORY_ENGINE','unknown full original lock revision engine pins; no fallback')
+  current.verify_snapshot(snapshot)
  if special_locked:
   exact_locked_class(current,need)
   if current_match:current.verify_snapshot(snapshot)

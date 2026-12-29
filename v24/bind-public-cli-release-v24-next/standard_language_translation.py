@@ -19,6 +19,7 @@ ROUTES={
  'c-fixed32-mutable-data-multi':('c','c11',('lp64-signed-char',)),
  'c-fixed-width':('c','gnu11',('lp64-signed-char','lp64-unsigned-char')),
  'c-fixed-width-multi':('c','c11',('lp64-signed-char','lp64-unsigned-char')),
+ 'c-lp64-structured-switch-project-v1':('c','c11',('lp64-signed-char',)),
  'c-lp64-closed-callback-project-v1':('c','c11',('lp64-signed-char',)),
  'c-lp64-closed-callback':('c','c11',('lp64-signed-char',)),
  'c-lp64-embedded-array-project':('c','c11',('lp64-signed-char',)),
@@ -101,6 +102,10 @@ def invoke(a,*,root,bounded,need,canon,parse,legacy,core_identity,file_pin,pin_v
   need(h((Path(__file__).resolve().parent/'python_result_cli.py').read_bytes())=='4604ce4bb67c6a2c22360733737e252d071eb56bfa9a736801d5523fac0e151b','E_ENGINE','exact CPython finite-result project adapter differs')
   import python_result_cli
   return python_result_cli.invoke(a,root=root,bounded=bounded,need=need,canon=canon,parse=parse,preflight=preflight,publish_files=publish_files)
+ if a.profile=='c-lp64-structured-switch-project-v1':
+  need(h((Path(__file__).resolve().parent/'c_structured_switch_cli.py').read_bytes())=='b47a80aa1221163ddf30943473c0fae73abda49c0369dc9e6254ef12d1310b06','E_ENGINE','exact C structured switch source-set adapter differs')
+  import c_structured_switch_cli
+  return c_structured_switch_cli.invoke(a,root=root,bounded=bounded,need=need,canon=canon,parse=parse,preflight=preflight,publish_files=publish_files)
  if a.profile=='c-lp64-closed-callback-project-v1':
   need(h((Path(__file__).resolve().parent/'c_closed_callback_project_cli.py').read_bytes())=='f17b3a6606053d0fb1158ed3b20bb8d7be2710065f4432cf374be08b29c6f1de','E_ENGINE','exact closed C callback source-set adapter differs')
   import c_closed_callback_project_cli

@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+"""Build exact historic pure core and install the verified V63 standard beginner scope. No external downloads."""
+from pathlib import Path
+import argparse,ctypes,errno,hashlib,json,os,platform,shutil,subprocess,tempfile,sys
+V=Path(__file__).resolve().parent
+ROOT=V.parent
+LOCK=json.loads((V/'PURE-STARTER-BUILD-LOCK-V63.json').read_bytes())
+CLI='bind-public-cli-release-v24-next'
+DIRS=(CLI,'bind-object-model-unify','bind-object-model-v30-next','bind-flat-authority-next','bind-program-authority-bridge')
+NATIVE_DIRS=('bind-freestanding-i386-probe','bind-native-scalar-next','bind-native-mixed-next','bind-machine-core-probe')
+NATIVE_POLICY_SHA='7b152a7aa61fffab370f5c641c5f51aae654cca97e81fb034919359060600d54'
+NATIVE_SAMPLE_SHA='2920a1b22517d0faa1382edffa11fb8ecce1d896b278ffed39e9ee457b27acfe'
+NATIVE_POLICY_RAW_SHA='2113967a9fd059052069262513bae870cb00d8d3801e22c3bfb8d85b049e8286'
+DEMO={'hello':('hello-exact-v1',1,'hello bind'),'add':('add-three-cases-v1',3,5),'graph':('graph-four-cases-v1',4,5)}
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def require(ok,msg):
+ if not ok:raise SystemExit(msg)
+def checked(p,s,label=None):
+ require(Path(p).is_file() and sha(p)==s,'E_ENGINE: exact '+(label or str(p))+' differs or missing')
+def call(*args,cwd=None):
+ return subprocess.check_output([str(x)for x in args],cwd=cwd,text=True,env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1'})
+def tool(name,key):
+ t=shutil.which(name);require(t is not None,'E_TOOLCHAIN: install '+name+' (exact Debian GCC 14.2.0-19 tested)')
+ checked(t,LOCK[key],name);return t
+def atomic_move(src,dst):
+ libc=ctypes.CDLL(None,use_errno=True);fn=getattr(libc,'renameat2',None)
+ require(fn is not None,'E_TARGET_UNSUPPORTED: exclusive directory publication unavailable')
+ fn.argtypes=[ctypes.c_int,ctypes.c_char_p,ctypes.c_int,ctypes.c_char_p,ctypes.c_uint];fn.restype=ctypes.c_int
+ fd=os.open(dst.parent,os.O_RDONLY|os.O_DIRECTORY|os.O_CLOEXEC|os.O_NOFOLLOW)
+ sd=os.open(src.parent,os.O_RDONLY|os.O_DIRECTORY|os.O_CLOEXEC|os.O_NOFOLLOW)
+ try:
+  if fn(sd,os.fsencode(src.name),fd,os.fsencode(dst.name),1)!=0:
+   raise OSError(ctypes.get_errno(),'E_OUTPUT: new directory could not be exclusively published')
+ finally:os.close(sd);os.close(fd)
+def main():
+ a=argparse.ArgumentParser(description=__doc__);a.add_argument('new_install_directory',type=Path);a.add_argument('--native-scalars',action='store_true',help='also install the original limited mixed-width scalar native source emitter; not the full native kit');a.add_argument('--cpp-projects',action='store_true',help='test original limited C++20 two-TU project translations; needs exact official libclang19');a.add_argument('--pure-libraries',action='store_true',help='install five exact ordinary package sources and verify three independent pure library examples');x=a.parse_args()
+ dst=x.new_install_directory.absolute()
+ require(platform.system()=='Linux' and platform.machine()=='x86_64','E_TARGET_UNSUPPORTED: Linux x86-64 (including compatible WSL) only')
+ require(dst.name not in ('','..','.') and dst.parent.is_dir() and dst.parent.resolve()==dst.parent and not os.path.lexists(dst) and not dst.is_relative_to(ROOT),'E_OUTPUT: choose an unused directory outside source checkout')
+ subprocess.run([sys.executable,str(V/'verify-v63-source.py')],check=True)
+ if x.cpp_projects:
+  import cpp_source_starter_v62 as cpp
+  cpp.check_dependencies(V)
+ gcc=tool('gcc-14','gcc14_sha256');gxx=tool('g++-14','gxx14_sha256')
+ checked(call(gcc,'-print-prog-name=cc1').strip(),LOCK['cc1_sha256'],'cc1')
+ checked(call(gxx,'-print-prog-name=cc1plus').strip(),LOCK['cc1plus_sha256'],'cc1plus')
+ z=Path(call(gcc,'-print-file-name=libz.a').strip()).resolve()
+ checked(z,LOCK['libz_sha256'],'system libz.a (exact reviewed development library)')
+ witness=V/'bind-v37-restored-large-typed-native/runtime-build-expected.json';checked(witness,LOCK['vm_build_lock_sha256'])
+ for t in ('make','patch','sha256sum'):require(shutil.which(t) is not None,'E_TOOLCHAIN: missing '+t)
+ with tempfile.TemporaryDirectory(prefix='.bind-pure-source-build-',dir=dst.parent)as td:
+  d=Path(td);b=d/'build';install=d/'install';install.mkdir()
+  subprocess.run(['sh',str(V/'build-standard-pure-v55.sh'),str(b),'--source-only'],check=True)
+  # The historical pure core was linked in the listed exact order. Recompile
+  # its five original ordinary C units with the historical -O1 non-PIC recipe.
+  subprocess.run(['make','-C',str(b),'-j2'],check=True)
+  for name in ('c_provider','event_provider','stdlib_host','provider'):
+   subprocess.run([gcc,'-std=c11','-O1','-Wall','-Wextra','-Werror','-Iinclude','-Isrc','-c','src/'+name+'.c','-o','build/'+name+'.o'],cwd=b,check=True)
+  # Preserve original translation-unit basename recorded by ELF STT_FILE.
+  shutil.copyfile(b/'providers/sqlite/manifest.c',b/'sqlite_provider_manifest.c')
+  subprocess.run([gcc,'-std=c11','-O1','-Wall','-Wextra','-Werror','-Iinclude','-Isrc','-c','sqlite_provider_manifest.c','-o','build/sqlite_manifest.o'],cwd=b,check=True)
+  objs=[b/'build/core_main.o']
+  for o in LOCK['ordered_runtime_objects']:
+   p=b/'build'/o['name'];checked(p,o['sha256']);objs.append(p)
+  jvm=b/'build/jvm_objects_provider.o';checked(jvm,LOCK['jvm_objects_provider_sha256']);objs.append(jvm)
+  core=d/'bind-core-flow-fix';subprocess.run([gxx,'-std=c++20','-pthread','-Wl,-z,noexecstack','-o',str(core),*[str(p)for p in objs],str(z),'-ldl'],check=True)
+  checked(core,LOCK['core_sha256'],'historical accepted pure core')
+  checked(b/'src/vm.cpp',LOCK['vm_source_sha256'])
+  for n in DIRS:shutil.copytree(V/n,install/n,ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
+  checked(ROOT/'LICENSE','15725ab27c839e1879e8f5d3dfe37d3b4b68998d204c4ba6460b57f128957a1a','repository LICENSE')
+  shutil.copyfile(ROOT/'LICENSE',install/'LICENSE')
+  shutil.copyfile(V/'docs/PURE-SOURCE-STARTER-V63.zh-CN.md',install/'START-HERE.zh-CN.md')
+  (install/'bind-v37-flow-fix').mkdir();shutil.copy2(core,install/'bind-v37-flow-fix/bind-core-flow-fix')
+  wm=install/'bind-v37-restored-large-typed-native';(wm/'source/src').mkdir(parents=True)
+  shutil.copyfile(b/'src/vm.cpp',wm/'source/src/vm.cpp');shutil.copyfile(witness,wm/witness.name)
+  # This tests separate synthetic example workspaces only; no user project and
+  # no production or host approval. All test projects are discarded.
+  entry=install/CLI/'bind';tests=[]
+  for t,(policy,count,value)in DEMO.items():
+   p=d/('test-'+t)
+   result=json.loads(call(entry,'new-project','--standard','bind-0.1','--template',t,'--directory',p,'--demo-policy',policy))
+   require(result.get('ok') and result.get('gate_case_count')==count and result.get('example_run',{}).get('core',{}).get('value')==value,'E_VALIDATOR: independent '+t+' sample failed')
+   tests.append({'template':t,'gate_count':count,'returned':value})
+  p=d/'test-graph'
+  base=['--workspace',str(p/'workspace.json'),'--pin',str(p/'pin.json')]
+  card=json.loads(call(entry,'project','standard','--capabilities-only',*base))
+  require(card.get('ok'),'E_VALIDATOR: exact accepted capability card failed')
+  for args in (('doctor',),('inspect','--capabilities')):
+   q=subprocess.run([str(entry),'project',*args,*base],capture_output=True,text=True,env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1'})
+   require(q.returncode!=0 and json.loads(q.stdout).get('code')=='E_INSTALL','E_VALIDATOR: full-kit verification must remain enforced')
+  native=None
+  if x.native_scalars:
+   # Preserve exact original backend module names, hashes and emitter/ABI checks.
+   for n in NATIVE_DIRS:shutil.copytree(V/n,install/n,ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
+   demo_src=V/'docs/examples/native-add';checked(demo_src/'main.bind.json',NATIVE_SAMPLE_SHA);checked(demo_src/'demo-policy.json',NATIVE_POLICY_RAW_SHA)
+   require((demo_src/'demo-policy.sha256').read_text().strip()==NATIVE_POLICY_SHA,'E_PIN: native demo policy digest differs')
+   examples=install/'examples/native-add';shutil.copytree(demo_src,examples)
+   shutil.copyfile(V/'docs/NATIVE-SOURCE-STARTER-V63.zh-CN.md',install/'NATIVE-START-HERE.zh-CN.md')
+   native_dir=d/'test-native';native_dir.mkdir()
+   # This isolated built-in sample accepts ONLY its independent synthetic six-case policy.
+   accepted=json.loads(call(entry,'init','--standard','bind-0.1','--source',examples/'main.bind.json','--workspace',native_dir/'workspace.json','--database',native_dir/'program.sqlite','--policy',examples/'demo-policy.json','--approved-spec-sha256',NATIVE_POLICY_SHA))
+   require(accepted.get('ok') and len(accepted['gate']['cases'])==6,'E_VALIDATOR: original native demo VM Gate failed')
+   pin=native_dir/'pin.json';pin.write_text(json.dumps(accepted['program']))
+   elf=native_dir/'add.elf';mf=native_dir/'add.manifest.json'
+   compiled=json.loads(call(entry,'compile-large-workspace','--workspace',native_dir/'workspace.json','--pin',pin,'--output',elf,'--manifest',mf))
+   m=json.loads(mf.read_bytes())
+   require(compiled.get('ok') and compiled['actual_wire_schema']==4 and compiled['native_case_count']==6 and m['stored_gate_sha256']==m['fresh_gate_sha256'] and m['core_sha256']==LOCK['core_sha256'] and not m['gate_cache_used'] and sha(elf)==m['artifact_sha256'],'E_VALIDATOR: original native Gate or artifact identity failed')
+   require(elf.read_bytes()[:6]==b'\x7fELF\x02\x01','E_TARGET_UNSUPPORTED: expected actual ELF64')
+   for av,expected in ((('2','3'),'5\n'),(('4294967295','4294967295'),'8589934590\n')):
+    require(call(elf,*av)==expected,'E_VALIDATOR: direct process result differs')
+   for av in (('4294967296','0'),('-1','1'),('2',),('1','foo'),('2','3','4')):
+    q=subprocess.run([str(elf),*av],capture_output=True,text=True)
+    require(q.returncode==3 and not q.stdout and q.stderr=='E_BAD_ARGUMENT\n','E_VALIDATOR: original native scalar input rejection differs')
+   native={'actual_wire_schema':4,'native_original_gate_cases':6,'fresh_gate_matches_stored':True,'artifact_sha256':sha(elf),'abi':'bind-x86_64-checked-carrier-v2','actual_values':[5,8589934590],'invalid_argument_cases':5,'scope':'only admitted fixed-entry ordinary mixed scalar checked IR; native full kit remains absent'}
+   # V63's existing capability card independently inspects the exact
+   # accepted schema4 wire and original backend assets; full kit stays absent.
+   def scalar_card(ws,pinfile):
+    c=json.loads(call(entry,'project','standard','--workspace',ws,'--pin',pinfile,'--capabilities-only'))
+    def find(x,key):
+     if isinstance(x,dict):
+      if x.get('id')==key:return x
+      for v in x.values():
+       q=find(v,key)
+       if q:return q
+     elif isinstance(x,list):
+      for v in x:
+       q=find(v,key)
+       if q:return q
+     return None
+    row=find(c,'direct_scalar_native')
+    require(c.get('ok') and row and row.get('status')=='requires_explicit_request_and_original_gate','E_VALIDATOR: exact direct scalar capability discovery differs')
+    return row['status']
+   native['direct_scalar_capability']=scalar_card(native_dir/'workspace.json',pin)
+   parcel_src=V/'docs/examples/native-parcel-fee'
+   checked(parcel_src/'main.bind.json','45f3a5944566a482c3356fc24ee733edc9b337ed556f45cd28a6b243b643a600')
+   checked(parcel_src/'demo-policy.json','5889478f4eccaa1b8050d661d747ff06cb28e7f65cecd4630ca6af48de13cb0e')
+   parcel_policy='2ebce07f92526e9a3a8ff365584e361b57bee044c940f9309130c62df5a55ce1'
+   require((parcel_src/'demo-policy.sha256').read_text().strip()==parcel_policy,'E_PIN: parcel demo independent policy pin differs')
+   parcel_example=install/'examples/native-parcel-fee';shutil.copytree(parcel_src,parcel_example)
+   shutil.copyfile(V/'docs/NATIVE-PARCEL-FEE.zh-CN.md',install/'NATIVE-PARCEL-FEE.zh-CN.md')
+   pd=d/'test-parcel';pd.mkdir()
+   accepted=json.loads(call(entry,'init','--standard','bind-0.1','--source',parcel_example/'main.bind.json','--workspace',pd/'workspace.json','--database',pd/'program.sqlite','--policy',parcel_example/'demo-policy.json','--approved-spec-sha256',parcel_policy))
+   require(accepted.get('ok') and len(accepted['gate']['cases'])==17,'E_VALIDATOR: original parcel VM Gate failed')
+   pp=pd/'pin.json';pp.write_text(json.dumps(accepted['program']))
+   pe=pd/'parcel.elf';pm=pd/'parcel.manifest.json'
+   compiled=json.loads(call(entry,'compile-large-workspace','--workspace',pd/'workspace.json','--pin',pp,'--output',pe,'--manifest',pm))
+   m=json.loads(pm.read_bytes())
+   require(compiled.get('ok') and compiled['actual_wire_schema']==4 and compiled['native_case_count']==17 and m['stored_gate_sha256']==m['fresh_gate_sha256'] and m['core_sha256']==LOCK['core_sha256'] and not m['gate_cache_used'] and sha(pe)==m['artifact_sha256'],'E_VALIDATOR: original parcel native Gate or artifact identity failed')
+   require(call(pe,'100','true','6')=='459\n' and call(pe,'1000000','true','1000')=='899973081\n','E_VALIDATOR: direct parcel process values differ')
+   native['parcel_fee']={'native_original_gate_cases':17,'fresh_gate_matches_stored':True,'artifact_sha256':sha(pe),'actual_values':[459,899973081],'direct_scalar_capability':scalar_card(pd/'workspace.json',pp)}
+  cpp_results=cpp.install_and_test(V,install,d,entry,gxx) if x.cpp_projects else None
+  libraries=None
+  if x.pure_libraries:
+   import pure_library_starter as libs
+   libraries=libs.install_and_test(V,install,d,entry)
+  (install/'SOURCE-STARTER-RECEIPT.json').write_text(json.dumps({'ok':True,'schema':'bind-v63-pure-source-starter-v1','source_release':'V63','standard':'bind-0.1','core_sha256':sha(core),'tests':tests,'standard_capability_card':True,'full_kit_doctor_inspect_refused':True,'native_kit_installed':False,'direct_scalar_native':native,'cpp_projects':cpp_results,'pure_libraries':libraries,'scope':'standard pure interpreted beginner workspaces; optional exact mixed scalar native source backend only; no full native kit, host grants, foreign toolchains or historical install'},indent=2)+'\n')
+  # Publish only by exclusive same-filesystem rename; never replace a destination.
+  atomic_move(install,dst)
+ print('Installed exact pure interpreted beginner scope. CLI:',dst/CLI/'bind')
+ print('Studio:',dst/CLI/'studio.py')
+ print('Full native kit and production approval were not installed.')
+ if x.pure_libraries:print('Verified exact ordinary library examples:',dst/'LIBRARIES-START-HERE.zh-CN.md')
+ if x.cpp_projects:print('Verified limited C++ project translation:',dst/'CPP-START-HERE.zh-CN.md')
+ if x.native_scalars:print('Verified limited direct scalar native path:',dst/'NATIVE-START-HERE.zh-CN.md')
+if __name__=='__main__':main()

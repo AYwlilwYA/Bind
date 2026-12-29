@@ -33,4 +33,4 @@ python3 v24/check-source-toolchain.py
 
 普通 Hello/Add/Graph 用默认源码入门安装器。想编译已支持的固定入口混合标量普通程序，可独立选 --native-scalars。其他原生代码可能需要完整 SDK、历史精确验证器或授权外部工具。两种功能范围都明确检查，不自动降低约束。
 
-可选 `--cpp-projects` 需另查同一 [官方 libclang19](CPP-SOURCE-STARTER-V62.zh-CN.md) 的实际字节、路径和 GCC 系统头。
+可选 `--cpp-projects` 需另查同一 [官方 libclang19](CPP-SOURCE-STARTER-V63.zh-CN.md) 的实际字节、路径和 GCC 系统头。

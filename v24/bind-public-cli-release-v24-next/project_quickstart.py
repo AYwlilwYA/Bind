@@ -3,7 +3,7 @@ The release manifest and existing new-project command remain the only
 sources of executable identity and program/workspace creation.
 """
 from __future__ import annotations
-import argparse,ctypes,errno,hashlib,json,os,platform,re,shutil,subprocess,sys,tempfile
+import argparse,ctypes,errno,hashlib,json,os,platform,re,shutil,subprocess,sys,tempfile,stat
 from pathlib import Path
 import project_inspect
 import project_context_pack
@@ -38,11 +38,36 @@ def register(subs):
  doc.add_argument('--historical',action='store_true',help='Explicit exact historical accepted pin')
  doc.add_argument('--test-native',nargs='?',const='pure-typed-exits-v37',choices=NATIVE_PROFILES,help='Explicit temporary pure-native compile and actual run test; no user project or cache writes')
  n=q.add_parser('new',help='Existing new-project, with explicit optional editable demo')
- n.add_argument('--template',choices=tuple(POLICY)+('utc',),required=True)
+ n.add_argument('--template',choices=tuple(POLICY)+('utc','graph'),required=True)
+ n.add_argument('--standard',choices=('bind-0.1',),help='Use the same frozen standard as new-project')
+ n.add_argument('--demo-policy',choices=('hello-exact-v1','add-three-cases-v1','graph-four-cases-v1'),help='Explicit standard practice policy, not production approval')
  n.add_argument('--directory',type=Path)
  n.add_argument('--describe',action='store_true')
  n.add_argument('--editable',action='store_true',help='Create a fresh node-edit-v1 demo workspace instead of an ordinary file')
  n.add_argument('--accept-example-policy',action='store_true',help='Accept only the displayed synthetic practice cases')
+ local=q.add_parser('rules',help='Review a local independent policy and its exact digest; no approval')
+ local.add_argument('--policy',type=Path,default=Path('policy.json'))
+ local=q.add_parser('start',help='Start a new standard workspace from local source + explicitly approved rules; never overwrite or migrate')
+ local.add_argument('--source',type=Path,default=Path('app.bind.json'))
+ local.add_argument('--policy',type=Path,default=Path('policy.json'))
+ local.add_argument('--approved-spec-sha256',required=True)
+ editor=local.add_mutually_exclusive_group();editor.add_argument('--edit-graph',action='store_true');editor.add_argument('--edit-multi-entry',action='store_true')
+ for cmd,help in (('run','Run the explicit accepted local pin'),('compile','Compile the explicit accepted local pin to a new artifact'),('graph','Read the accepted local graph directory and chosen definitions')):
+  local=q.add_parser(cmd,help=help);local.add_argument('--pin',type=Path,default=Path('pin.json'))
+  if cmd=='run':
+   inputs=local.add_mutually_exclusive_group();inputs.add_argument('--args-file',type=Path);inputs.add_argument('--args');local.add_argument('--entry',help='Explicit accepted entry DefID for a multi-entry project')
+  elif cmd=='compile':
+   local.add_argument('--output',type=Path,required=True);local.add_argument('--manifest',type=Path);local.add_argument('--single-image',action='store_true')
+  else:
+   local.add_argument('--definition',help='Exact DefID for one local source graph');local.add_argument('--max-bytes',type=int,default=65536);local.add_argument('--references',action='store_true',help='Show exact incoming call-site witnesses for selected definition')
+ for cmd in ('preview','commit'):
+  local=q.add_parser(cmd,help='Original exact pinned small-submit '+cmd+'; explicit request'+(' and prior preview token'if cmd=='commit'else''))
+  local.add_argument('--pin',type=Path,default=Path('pin.json'));local.add_argument('--request-file',type=Path,required=True)
+  if cmd=='commit':local.add_argument('--preview-token',required=True)
+ local=q.add_parser('current-pin',help='Explicitly save the actual currently accepted pin as a new file; never overwrite an old pin')
+ local.add_argument('--output',type=Path,required=True)
+ local=q.add_parser('snapshot-source',help='Write a new exact accepted ordinary editable source snapshot for a separately approved new project')
+ local.add_argument('--pin',type=Path,default=Path('pin.json'));local.add_argument('--output',type=Path,required=True)
 def locate(root,cli=None):
  root=Path(root).resolve()
  candidates=[]
@@ -164,10 +189,116 @@ def native_test(result,profile):
   if rc or not y.get('ok') or y.get('value')!=5:
    return {'profile':profile,'status':'failed','stage':'actual_run','code':y.get('code','E_VALIDATOR'),'error':'Actual compiled add did not return 5'},1
   return {'profile':profile,'status':'actual_compile_and_run_pass','native_value':5,'artifact_sha256':digest(elf),'manifest_sha256':digest(receipt),'source_sha256':digest(demo/'main.bind.json'),'scope':'Verified only this temporary ordinary pure file program, not existing constrained workspaces or every feature; temporary outputs removed'},0
-def invoke(a,*,root,cli=None):
+
+LOCAL_ACTIONS=('rules','start','run','compile','graph','preview','commit','current-pin','snapshot-source')
+def policy_read(path):
+ # Match canonical JSON hashing used by original approval module, but never
+ # claim these rules approved or semantically valid from parsing alone.
+ def pairs(xs):
+  d={}
+  for k,v in xs:
+   if k in d:raise ValueError('duplicate JSON key')
+   d[k]=v
+  return d
+ def invalid(x):raise ValueError('nonfinite JSON value')
+ fd=os.open(path,os.O_RDONLY|os.O_CLOEXEC|os.O_NONBLOCK)
+ with os.fdopen(fd,'rb')as f:
+  st=os.fstat(f.fileno())
+  if not stat.S_ISREG(st.st_mode)or st.st_size>8*1024*1024:raise ValueError('expected bounded regular policy JSON')
+  b=f.read(8*1024*1024+1)
+  if len(b)>8*1024*1024:raise ValueError('policy too large')
+ v=json.loads(b,object_pairs_hook=pairs,parse_constant=invalid)
+ if not isinstance(v,dict)or v.get('schema')!='bind-approved-flat-workspace-v1' or not isinstance(v.get('cases'),list):raise ValueError('expected original independent workspace policy')
+ raw=json.dumps(v,sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False).encode()
+ return v,hashlib.sha256(raw).hexdigest()
+
+def save_exact_pin(path,pin):
+ # Same-directory exclusive publish; no replace even if another writer races.
+ if not isinstance(pin,dict)or set(pin)!={'store_id','revision','snapshot_sha256','source_schema','source_sha256'} or not isinstance(pin.get('store_id'),str)or type(pin.get('revision'))is not int:raise ValueError('missing actual accepted ProgramPin')
+ for k in ('snapshot_sha256','source_sha256'):
+  if not isinstance(pin[k],str)or not re.fullmatch(r'[0-9a-f]{64}',pin[k]):raise ValueError('invalid actual ProgramPin digest')
+ return save_new_json(path,pin)
+
+def save_new_json(path,value):
+ path=Path(path).absolute()
+ if not path.parent.is_dir()or os.path.lexists(path):raise FileExistsError(str(path))
+ fd,n=tempfile.mkstemp(prefix='.bind-project-pin-',dir=path.parent);tmp=Path(n)
+ try:
+  with os.fdopen(fd,'wb')as f:
+   f.write(json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False).encode()+b'\n');f.flush();os.fsync(f.fileno())
+  exclusive_publish(tmp,path)
+ finally:
+  if tmp.exists():tmp.unlink()
+
+def local_project(a,result,Workspace=None,exact_config=None,read_json=None):
+ entry=result['current_cli'];cwd=Path.cwd()
+ if cwd.is_relative_to(Path(result['root'])):return fail('E_SCOPE','Use an ordinary project directory outside the installed kit')
+ workspace=cwd/'workspace.json';pin=cwd/'pin.json';db=cwd/'program.sqlite'
+ if a.project_action in ('rules','start'):
+  try:rules,h=policy_read(a.policy)
+  except (OSError,ValueError,TypeError)as e:return fail('E_POLICY','Cannot read exact independent policy: '+str(e))
+  if a.project_action=='rules':return {'ok':True,'policy':rules,'policy_sha256':h,'approval_granted':False,'scope':'Read-only policy review; not validation, authorization or execution'},0
+  if a.approved_spec_sha256!=h:return fail('E_PIN','Explicit policy digest differs from independently supplied rules; review again')
+  if any(os.path.lexists(x)for x in (workspace,db,pin)):return fail('E_OUTPUT','New local project requires absent workspace.json, program.sqlite and pin.json; changed rules require separate explicit new authority')
+  args=['init','--standard','bind-0.1','--source',a.source,'--workspace',workspace,'--database',db,'--policy',a.policy,'--approved-spec-sha256',h]
+  if a.edit_graph:args+=['--graph-move-editor']
+  if a.edit_multi_entry:args+=['--multi-entry-editor']
+  x,rc=delegation(entry,*args)
+  if rc or not x.get('ok'):return x,rc or 1
+  try:save_exact_pin(pin,x['program'])
+  except (KeyError,ValueError,OSError)as e:return fail('E_OUTPUT','Original init succeeded; pin file was not published, use explicit current-pin to a new file',accepted_program=x.get('program'),accepted_workspace=str(workspace))
+  return {**x,'local_pin_file':str(pin),'local_workspace':str(workspace),'local_workflow':'Original exact independent Gate; same accepted authority'},0
+ if not workspace.is_file():return fail('E_INPUT','No local workspace.json; start an explicitly approved project first')
+ if a.project_action in ('current-pin','snapshot-source'):
+  if a.output.resolve().is_relative_to(Path(result['root'])):return fail('E_OUTPUT','Choose pin output outside the installed kit')
+  if os.path.lexists(a.output):return fail('E_OUTPUT','New output file required; old file preserved')
+  if Workspace is None or exact_config is None:return fail('E_ENGINE','Use the actual Bind CLI for authenticated current accepted pin')
+  from experiments.object_view import need
+  c=exact_config(workspace)
+  need(c.get('kind')=='flat'and c.get('edit_profile')in standard_entry.INTERNALS and c.get('core_sha256')==(standard_entry.ATOMIC_CORE_SHA if c.get('edit_profile')==standard_entry.ATOMIC else standard_entry.CORE_SHA),'E_SCOPE','Exact current standard workspace required; no migration or alternate core')
+  w=Workspace(c,write=False)
+  try:
+   if a.project_action=='snapshot-source':
+    need(read_json is not None and c['edit_profile']in (standard_entry.GRAPH_MOVE,standard_entry.MULTI_EDIT),'E_SCOPE','Source snapshot supported only for exact ordinary graph/multi-entry editing authority; no locked or host scope')
+    actual=read_json(a.pin);snap=w.read(actual)
+    need('library_lock_provenance'not in snap['relation_report'],'E_SCOPE','Locked package source is not a standalone editable export')
+    source=snap['source'];raw=json.dumps(source,sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False).encode()
+    need(hashlib.sha256(raw).hexdigest()==actual['source_sha256'],'E_PIN','Exact original source snapshot digest differs')
+   else:
+    actual=w.head_pin();w.read(actual)
+  finally:w.close()
+  if a.project_action=='snapshot-source':
+   try:save_new_json(a.output,source)
+   except (KeyError,ValueError,OSError):return fail('E_OUTPUT','Exact source snapshot was not published; existing file unchanged')
+   return {'ok':True,'program':actual,'source_file':str(a.output),'source_sha256':actual['source_sha256'],'scope':'Immutable exact accepted source snapshot only; no policy, approval, new authority or identity migration'},0
+  try:save_exact_pin(a.output,actual)
+  except (KeyError,ValueError,OSError):return fail('E_OUTPUT','Exact accepted pin was not published; no existing pin overwritten')
+  return {'ok':True,'program':actual,'pin_file':str(a.output),'scope':'Explicit actual accepted pin; may become historical after a concurrent commit; original operations still verify it'},0
+ if not a.pin.is_file():return fail('E_PIN','Missing explicit accepted local pin; use project current-pin --output NEW then select --pin NEW')
+ if a.project_action=='run':
+  args=['run','--standard','bind-0.1','--workspace',workspace,'--pin',a.pin]
+  if a.entry:args+=['--entry',a.entry]
+  if a.args is not None:args+=['--args',a.args]
+  else:args+=['--args-file',a.args_file or Path('input.json')]
+ elif a.project_action in ('preview','commit'):
+  args=[a.project_action,'--standard','bind-0.1','--workspace',workspace,'--pin',a.pin,'--request-file',a.request_file]
+  if a.project_action=='commit':args+=['--preview-token',a.preview_token]
+ elif a.project_action=='compile':
+  args=['compile','--standard','bind-0.1','--workspace',workspace,'--pin',a.pin,'--output',a.output]
+  if a.manifest:args+=['--manifest',a.manifest]
+  if a.single_image:args+=['--single-image']
+ else:
+  if a.references and not a.definition:return fail('E_INPUT','Choose --definition for exact reference query')
+  request={'relation':'standard-refs'if a.references else'standard-definition'if a.definition else'standard-project','max_bytes':a.max_bytes}
+  if a.definition:request['definition_id']=a.definition
+  args=['query','--standard','bind-0.1','--workspace',workspace,'--pin',a.pin,'--request',json.dumps(request,separators=(',',':'))]
+ return delegation(entry,*args)
+
+def invoke(a,*,root,cli=None,Workspace=None,exact_config=None,read_json=None):
  result,rc=locate(root,cli)
  if rc:return result,rc
  entry=result['current_cli']
+ if a.project_action in LOCAL_ACTIONS:return local_project(a,result,Workspace,exact_config,read_json)
  from standard_capabilities import is_discovery,original_standard_argv
  from experiments.object_view import need
  if is_discovery(a):
@@ -190,6 +321,14 @@ def invoke(a,*,root,cli=None):
    check,nrc=native_test(result,a.test_native);result['native_selfcheck']=check
    if nrc:result.update(ok=False,code=check['code'],error=check['error']);return result,nrc
   return result,0
+ if a.standard=='bind-0.1':
+  if a.template=='utc' or a.editable or a.accept_example_policy:return fail('E_INPUT','Choose standard hello/add/graph and explicit --demo-policy; legacy options do not apply')
+  args=['new-project','--standard','bind-0.1','--template',a.template]
+  if a.describe:args+=['--describe']
+  if a.directory is not None:args+=['--directory',a.directory]
+  if a.demo_policy:args+=['--demo-policy',a.demo_policy]
+  return delegation(entry,*args)
+ if a.demo_policy or a.template=='graph':return fail('E_INPUT','Use --standard bind-0.1 for standard graph/demo policy')
  if a.template=='utc':return make_utc(a,result)
  if a.describe:
   if a.directory or a.accept_example_policy:return fail('E_INPUT','--describe is read-only; no directory or approval needed')

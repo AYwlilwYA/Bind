@@ -1,0 +1,185 @@
+#!/usr/bin/env python3
+"""Thin local ordinary Bind development workflow. The existing catalog, lock,
+checker, Project Gate and CAS remain authoritative. No downloads or grants."""
+import argparse,ctypes,errno,hashlib,importlib.util,json,os,subprocess,sys,tempfile
+from pathlib import Path
+def sha(b):return hashlib.sha256(b).hexdigest()
+def canonical(x):return json.dumps(x,sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False).encode()
+def fail(code,msg,detail=None):
+ e=ValueError(msg);e.code=code;e.detail=detail;raise e
+def need(x,msg,code='E_INPUT'):
+ if not x:fail(code,msg)
+def read(p):
+ p=Path(p);need(p.is_file()and not p.is_symlink()and p.stat().st_size<=64*1024*1024,'bounded regular input required')
+ raw=p.read_bytes()
+ def unique(pairs):
+  z={}
+  for k,v in pairs:
+   need(k not in z,'duplicate JSON key '+k);z[k]=v
+  return z
+ def bad(v):fail('E_INPUT','nonfinite JSON')
+ return json.loads(raw,object_pairs_hook=unique,parse_constant=bad)
+def write(p,x):
+ p=Path(p)
+ with p.open('xb')as f:f.write(canonical(x)+b'\n')
+def publish_dir(src,dst):
+ # Existing Linux toolchain: exclusive publication, never replace even an
+ # empty directory created by another process after initial validation.
+ libc=ctypes.CDLL(None,use_errno=True)
+ need(hasattr(libc,'renameat2'),'exclusive directory publication unavailable on this OS','E_OUTPUT')
+ rename=libc.renameat2;rename.argtypes=[ctypes.c_int,ctypes.c_char_p,ctypes.c_int,ctypes.c_char_p,ctypes.c_uint];rename.restype=ctypes.c_int
+ if rename(-100,os.fsencode(src),-100,os.fsencode(dst),1)!=0:
+  x=ctypes.get_errno();fail('E_OUTPUT','exclusive project/plan publication refused: '+os.strerror(x))
+def snapshot(p,expected,out):
+ raw=Path(p).read_bytes();need(json.loads(raw)==expected,'source changed between read and snapshot','E_STALE')
+ with out.open('xb')as f:f.write(raw)
+def module(path,name):
+ s=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
+class Workflow:
+ def __init__(self,root,bind=None):
+  self.root=Path(root).resolve();self.bind=Path(bind or self.root/'bind-public-cli-release-v62-next/bind').resolve()
+  need(self.root in self.bind.parents and self.bind.is_file(),'explicit installed CLI path required')
+  manifest=self.bind.parent/'PACK-MANIFEST.json';m=read(manifest);rel=str(self.bind.relative_to(self.root))
+  need(m['entry']==rel and rel in m['files'] and sha(self.bind.read_bytes())==m['files'][rel]['sha256'],'actual exact installed CLI identity','E_PIN')
+  self.cli_sha=m['files'][rel]['sha256'];self.catalog_dir=self.root/'bind-v82-library-catalog';self.catalog=read(self.catalog_dir/'catalog.json');self.rows={r['coordinate']:r for r in self.catalog['packages']}
+  # Catalog is the previously published exact V61 index carried by V62; it
+  # does not silently claim any newer package. Its own stage verifies V61 history.
+  for name in ('catalog.py','catalog.json'):
+   q=self.catalog_dir/name;key=str(q.relative_to(self.root));need(key in m['files']and sha(q.read_bytes())==m['files'][key]['sha256'],'installed catalog identity','E_PIN')
+  self.cat=module(self.catalog_dir/'catalog.py','installed_library_catalog_v82')
+  # Existing actual semantic package resolver, not a parallel dependency parser.
+  q=self.bind.parent/'package_resolution.py';key=str(q.relative_to(self.root));need(key in m['files']and sha(q.read_bytes())==m['files'][key]['sha256'],'installed package resolver identity','E_PIN')
+  sys.path.insert(0,str(self.root/'bind-object-model-unify'));sys.path.insert(0,str(self.bind.parent))
+  self.resolver=module(q,'installed_package_resolution')
+ def cli(self,*a):
+  cmd=[str(self.bind),*list(map(str,a))]
+  p=subprocess.run(cmd,capture_output=True,text=True,timeout=300)
+  try:x=json.loads(p.stdout)
+  except ValueError:fail('E_ENGINE','actual CLI returned non-JSON',p.stderr[-1000:])
+  if p.returncode or not x.get('ok'):fail(x.get('code','E_ENGINE'),x.get('error',x.get('message','actual CLI refused')),x)
+  return x
+ def call_scope(self,d,pin=None):
+  cfg=d/'workspace.json'
+  need(cfg.is_file(),'accepted standard workspace required','E_SCOPE')
+  p=Path(pin)if pin else d/'project.pin'
+  need(p.is_file(),'explicit accepted ProgramPin file required','E_PIN')
+  return ['--standard','bind-0.1','--workspace',cfg,'--pin',p]
+ def find(self,query,all=False):
+  q=query.casefold()
+  rs=[r for r in self.rows.values()if (all or r['scope']in ('pure','mixed','host'))and q in ' '.join([r['coordinate'],r['purpose_zh'],r['category'],*(e['name']for e in r['exports'])]).casefold()]
+  return {'ok':True,'catalog_release':self.catalog['release'],'matches':[{'coordinate':r['coordinate'],'purpose':r['purpose_zh'],'scope':r['scope'],'source_visibility':r['source_visibility'],'exports':[e['name']for e in r['exports']]}for r in rs]}
+ def prepare(self,a):
+  dest=Path(a.directory).absolute();need(not os.path.lexists(dest),'new project directory required; no overwrite','E_OUTPUT');need(dest.parent.is_dir(),'project parent must exist')
+  app=read(a.package);args=read(a.args_file);coords=sorted({'@'.join(k)for k,path,fn in self.resolver.sites(app)if k!=self.resolver.L.package_coordinate(app)})
+  requested=sorted(set(a.add));need(len(requested)==len(a.add),'duplicate requested package')
+  need(bool(a.policy)==bool(a.approved_spec_sha256),'new standard project requires policy and explicit approved canonical SHA')
+  need(not a.library_upgrades or a.policy,'upgrade scope only on explicitly approved new standard project')
+  policy=None
+  if a.policy:
+   policy=read(a.policy);need(sha(canonical(policy))==a.approved_spec_sha256,'approved canonical policy SHA differs','E_POLICY')
+  # New detached work staged completely before publishing directory. No
+  # automatic edits to owned source; app references exact library coordinates.
+  with tempfile.TemporaryDirectory(prefix='.bind-prepare-',dir=dest.parent)as td:
+   t=Path(td)/'project';t.mkdir();snapshot(a.package,app,t/'app.json');snapshot(a.args_file,args,t/'args.json')
+   if coords or requested:
+    import contextlib,io
+    with contextlib.redirect_stdout(io.StringIO()):
+     self.cat.stage(self.catalog,self.rows,self.root,t/'library',sorted(set(coords+requested)),False)
+   else:(t/'library').mkdir()
+   lock=self.cli('package-lock','--package',t/'app.json','--package-entry',a.entry,'--library-dir',t/'library','--output',t/'library.lock.json')
+   need(lock['checked_library_input']['grant_source']=='none_from_library_lock'and lock['business_approval']is False,'actual lock ungranted evidence','E_PIN')
+   check=self.cli('check','--package',t/'app.json','--package-entry',a.entry,'--library-dir',t/'library','--library-lock',t/'library.lock.json')
+   need(check['core']['effect_mask']==0 and not check['core'].get('may_pause') and not check['core'].get('requires_atomic'),'pure static checked entry required before run','E_SCOPE')
+   write(t/'check.receipt.json',check)
+   actual=self.cli('run','--package',t/'app.json','--package-entry',a.entry,'--library-dir',t/'library','--library-lock',t/'library.lock.json','--args-file',t/'args.json')
+   need(actual['library_input']['lock_sha256']==lock['lock_sha256']and actual['library_input']['application_sha256']==lock['application_sha256']and actual['core']['effect_mask']==0,'pure detached entry exact lock/app/effect required','E_SCOPE')
+   locked=[x['id']+'@'+x['version']for x in lock['lock']['packages']]
+   evidence={'ok':True,'schema':'bind-library-project-prepared-v1','entry':a.entry,'cli_sha256':self.cli_sha,'catalog_release':self.catalog['release'],'direct_source_coordinates':coords,'explicit_requested_staging':requested,'staged_coordinates':sorted(p.stem for p in (t/'library').glob('*.json')),'locked_coordinates':locked,'explicit_staged_not_referenced_by_lock':sorted(set(requested)-set(locked)),'lock_sha256':lock['lock_sha256'],'application_sha256':lock['application_sha256'],'detached_only':True,'grant_source':'none_from_library_lock','business_approval':False,'value':actual['core']['value'],'steps':actual['core']['steps']}
+   write(t/'package-lock.receipt.json',lock);write(t/'detached-run.receipt.json',actual);write(t/'workflow.json',evidence)
+   if policy is not None:snapshot(a.policy,policy,t/'policy.json')
+   need(not os.path.lexists(dest),'project destination appeared during preparation','E_OUTPUT')
+   publish_dir(t,dest)
+  if policy is not None:
+   # Original CLI forms actual canonical authority at final locator.
+   cmd=['init','--standard','bind-0.1','--package',dest/'app.json','--package-entry',a.entry,'--library-dir',dest/'library','--library-lock',dest/'library.lock.json','--workspace',dest/'workspace.json','--database',dest/'project.db','--policy',dest/'policy.json','--approved-spec-sha256',a.approved_spec_sha256]
+   if a.library_upgrades:cmd+=['--library-upgrades']
+   x=None
+   try:
+    x=self.cli(*cmd);write(dest/'init.receipt.json',x);write(dest/'project.pin',x['program'])
+    write(dest/'accepted-init.json',{'accepted':True,'program':x['program'],'gate_cases':len(x['gate']['cases']),'post_run_status':'not_yet_verified'})
+    y=self.cli('run',*self.call_scope(dest),'--args-file',dest/'args.json');write(dest/'accepted-run.receipt.json',y)
+    need(y['program']==x['program']and y['core']['value']==evidence['value'],'actual accepted run differs from detached entry','E_GATE')
+   except ValueError as ex:
+    report={'code':getattr(ex,'code','E_ENGINE'),'message':str(ex),'detail':getattr(ex,'detail',None),'accepted':x is not None,'program':x['program']if x else None}
+    write(dest/'acceptance-error.json',report)
+    if x is not None:fail('E_POST_RUN','Project already accepted by original Gate; post-init run refused, do not recreate or discard',report)
+    raise
+   evidence={**evidence,'detached_only':False,'business_approval':'explicit supplied policy; actual original Gate','program':x['program'],'gate_cases':len(x['gate']['cases']),'library_upgrades_enabled':bool(a.library_upgrades),'accepted_run_value':y['core']['value']}
+   write(dest/'accepted-workflow.json',evidence)
+  return evidence
+ def run(self,a):
+  d=Path(a.directory).resolve();meta=read(d/'workflow.json');args=Path(a.args_file)if a.args_file else d/'args.json'
+  if (d/'workspace.json').exists():return self.cli('run',*self.call_scope(d,a.pin),'--args-file',args)
+  need(a.pin is None,'detached project has no ProgramPin','E_PIN')
+  return self.cli('run','--package',d/'app.json','--package-entry',meta['entry'],'--library-dir',d/'library','--library-lock',d/'library.lock.json','--args-file',args)
+ def upgrade_plan(self,a):
+  d=Path(a.directory).resolve();out=Path(a.output).absolute();need(not os.path.lexists(out)and out.parent.is_dir(),'new plan directory required','E_OUTPUT')
+  scope=self.call_scope(d,a.pin);base=read(Path(a.pin)if a.pin else d/'project.pin')
+  q=self.cli('query',*scope,'--request',json.dumps({'relation':'standard-project','max_bytes':65536},separators=(',',':')))
+  proof=q.get('library_lock_provenance');need(proof is not None and 'lock_revision_count'in q,'workspace lacks explicit original library-upgrades scope','E_SCOPE')
+  before=proof['ordinary_lock'];byid={r['id']:r for r in before['packages']};need(len(byid)==len(before['packages']),'initial upgrade scope requires one exact version per identity','E_SCOPE')
+  chosen={}
+  for k in a.replace:
+   need(k in self.rows and '@'in k,'unknown exact replacement coordinate','E_LIBRARY_LOCK');row=self.rows[k];i=row['id']
+   need(i in byid,'adding/removing accepted dependency needs distinct explicit migration; no automatic update','E_LIBRARY_LOCK')
+   need(i not in chosen and byid[i]['version']!=row['version'],'explicit different version required once per identity','E_LIBRARY_LOCK');chosen[i]=row
+  need(bool(chosen),'explicit replacement coordinate required')
+  with tempfile.TemporaryDirectory(prefix='.bind-lock-plan-',dir=out.parent)as td:
+   t=Path(td)/'plan';t.mkdir()
+   import contextlib,io
+   with contextlib.redirect_stdout(io.StringIO()):self.cat.stage(self.catalog,self.rows,self.root,t/'library',[row['coordinate']for row in chosen.values()],False)
+   new={'schema':'bind-library-lock-v1','packages':sorted([{'id':i,'version':chosen[i]['version'],'sha256':chosen[i]['canonical_sha256']}if i in chosen else x for i,x in byid.items()],key=lambda x:(x['id'],x['version']))}
+   design={'schema':'bind-standard-lock-upgrade-design-v1','expected_lock_sha256':sha(canonical(before)),'new_lock':new,'replacement_packages':[read(t/'library'/(row['coordinate']+'.json'))for row in chosen.values()]}
+   write(t/'design.json',design);write(t/'candidate.lock.json',new);write(t/'base.pin',base)
+   rq={'relation':'standard-lock-upgrade-draft','design':design,'max_bytes':65536};write(t/'draft-request.json',rq)
+   draft=self.cli('query',*scope,'--request-file',t/'draft-request.json')
+   need(draft['draft']['base_program']==base and draft['draft_sha256']==sha(canonical(draft['draft'])),'exact original draft identity','E_PIN')
+   request={'op':'standard_lock_upgrade_v1','design':design,'draft_sha256':draft['draft_sha256']};write(t/'request.json',request)
+   result=self.cli('preview',*scope,'--request-file',t/'request.json');preview=result['preview']
+   need(preview['program']==base and preview['status']=='checked_candidate_execution_pending'and preview['runtime_cases']=='not_run_in_preview'and preview['candidate_source_sha256']==draft['draft']['candidate_source_sha256'],'actual original preview not matching exact draft','E_PIN')
+   write(t/'draft.json',draft);write(t/'preview.json',result)
+   summary={'ok':True,'status':'NOT_PUBLISHED','base_program':base,'draft_sha256':draft['draft_sha256'],'preview_token':preview['preview_token'],'changed_packages':draft['draft']['changed_packages'],'app_call_retargets':len(draft['draft']['app_call_retargets']),'retained_port_mapping':len(draft['draft']['retained_port_mapping']),'original_business_gate':'not_run_in_preview','grant_source':'none_from_library_lock'}
+   write(t/'plan.json',summary);need(not os.path.lexists(out),'plan destination appeared','E_OUTPUT');publish_dir(t,out)
+  return summary
+ def upgrade_commit(self,a):
+  d=Path(a.directory).resolve();plan=Path(a.plan).resolve();out=Path(a.output_pin).absolute();receipt=Path(str(out)+'.receipt.json');need(not os.path.lexists(out)and not os.path.lexists(receipt)and out.parent.is_dir(),'new distinct output pin and receipt required','E_OUTPUT')
+  meta=read(plan/'plan.json');base=read(plan/'base.pin');req=read(plan/'request.json')
+  need(meta['status']=='NOT_PUBLISHED'and meta['base_program']==base and meta['preview_token']==a.approve_preview,'explicit exact displayed preview token required','E_STALE')
+  # Actual re-preview from the same historical base, no manual source write,
+  # then existing commit runs original Gate and CAS. Old pin never overwritten.
+  scope=self.call_scope(d,plan/'base.pin')
+  p=self.cli('preview',*scope,'--request-file',plan/'request.json')['preview']
+  need(p['preview_token']==a.approve_preview and p['program']==base,'original current preview identity differs','E_STALE')
+  x=self.cli('commit',*scope,'--request-file',plan/'request.json','--preview-token',a.approve_preview)
+  try:write(out,x['program']);write(receipt,x)
+  except OSError as e:fail('E_OUTPUT','commit already published by original Gate; save returned accepted ProgramPin explicitly: '+str(e),{'published':True,'program':x['program'],'receipt':x})
+  return {'ok':True,'status':'PUBLISHED_BY_ORIGINAL_GATE_CAS','program':x['program'],'old_pin_unchanged':True,'new_pin_file':str(out),'receipt_file':str(out)+'.receipt.json'}
+def main():
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root',type=Path,required=True);p.add_argument('--bind',type=Path);subs=p.add_subparsers(dest='action',required=True)
+ q=subs.add_parser('find');q.add_argument('query');q.add_argument('--all',action='store_true')
+ q=subs.add_parser('prepare');q.add_argument('--package',type=Path,required=True);q.add_argument('--entry',required=True);q.add_argument('--directory',type=Path,required=True);q.add_argument('--args-file',type=Path,required=True);q.add_argument('--add',action='append',default=[]);q.add_argument('--policy',type=Path);q.add_argument('--approved-spec-sha256');q.add_argument('--library-upgrades',action='store_true')
+ q=subs.add_parser('run');q.add_argument('--directory',type=Path,required=True);q.add_argument('--pin',type=Path);q.add_argument('--args-file',type=Path)
+ q=subs.add_parser('upgrade-plan');q.add_argument('--directory',type=Path,required=True);q.add_argument('--pin',type=Path);q.add_argument('--replace',action='append',required=True);q.add_argument('--output',type=Path,required=True)
+ q=subs.add_parser('upgrade-commit');q.add_argument('--directory',type=Path,required=True);q.add_argument('--plan',type=Path,required=True);q.add_argument('--approve-preview',required=True);q.add_argument('--output-pin',type=Path,required=True)
+ a=p.parse_args()
+ try:
+  w=Workflow(a.root,a.bind)
+  if a.action=='find':x=w.find(a.query,a.all)
+  elif a.action=='prepare':x=w.prepare(a)
+  elif a.action=='run':x=w.run(a)
+  elif a.action=='upgrade-plan':x=w.upgrade_plan(a)
+  else:x=w.upgrade_commit(a)
+  print(json.dumps(x,ensure_ascii=False,sort_keys=True))
+ except (ValueError,OSError,KeyError)as e:
+  print(json.dumps({'ok':False,'code':getattr(e,'code','E_INPUT'),'error':str(e),'detail':getattr(e,'detail',None)},ensure_ascii=False,sort_keys=True));return 2
+if __name__=='__main__':sys.exit(main())

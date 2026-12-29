@@ -1516,7 +1516,7 @@ def main():
         import standard_multi_image
         return standard_multi_image.invoke(args,Workspace=Workspace,exact_config=exact_config,read_json=read_json,cli=HERE/'bind',publish_files=publish_files)
     if getattr(args,'workspace',None) is not None:
-        need(rawsha(HERE/'standard_history_dispatch.py')=='80114753720423d9f8b8eacd8f1781ad3266ac825ba0da6d289eedaa6a7626e9','E_ENGINE','exact historical dispatch component differs')
+        need(rawsha(HERE/'standard_history_dispatch.py')=='fde9b15aed71f273419db3e921498d721102607e9c48e6bcef935c2dd660d69c','E_ENGINE','exact historical dispatch component differs')
         import standard_history_dispatch
         history_argv=standard_capabilities.original_standard_argv(args,need) if capability_discovery else sys.argv[1:]
         historical=standard_history_dispatch.invoke(args,root=ROOT,active_cli=HERE/'bind',argv=history_argv,exact_config=exact_config,canon=canon,need=need,get_flat_project=get_flat_project,read_json=read_json)
@@ -1599,7 +1599,7 @@ def main():
     if args.command=='node-goal-repair':return node_goal_repair.invoke(args,Workspace,exact_config,read_json,request_value,HERE/'bind')
     if args.command=='project':
         if args.project_action=='standard':return standard_entry.describe(args,Workspace=Workspace,exact_config=exact_config,read_json=read_json,sha=sha,need=need)
-        return project_quickstart.invoke(args,root=ROOT,cli=HERE/'bind')
+        return project_quickstart.invoke(args,root=ROOT,cli=HERE/'bind',Workspace=Workspace,exact_config=exact_config,read_json=read_json)
     if args.command=='propose-serialized-guard':
         get_flat_project('serialized-guard-v1')  # exact historic import path, no workspace/approval creation
         from serialized_guard_profile import propose
