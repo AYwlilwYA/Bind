@@ -1,6 +1,8 @@
 # Bind
 
-**最新原创源码预览：V57 / 冻结语言标准 Bind 0.1。** [零基础图形练习、源码构建、当前能力与限制](v24/docs/V57-SOURCE-PREVIEW.zh-CN.md)。本仓库仍不含完整安装包和原生 kit；使用旧版指引时请注意其实现版本。
+**最新原创源码预览：V58 / 冻结语言标准 Bind 0.1。** [零基础图形练习、源码构建、当前能力与限制](v24/docs/V58-SOURCE-PREVIEW.zh-CN.md)。此版可从公开源码构建精确历史核心并安装纯值入门子集；不含完整安装包或原生 kit。
+
+**第一次使用请先看 [从公开源码安装并运行第一个 Bind 程序](v24/docs/PURE-SOURCE-STARTER-V58.zh-CN.md)。** 实测 Debian Linux x86-64（WSL 须相同工具链、尚未独立验证），需准确 GCC/G++ 14.2.0-19 与 zlib 开发库，构建成功后可直接运行 Hello、Add、Graph 并打开 Studio。
 
 ## 中文新手入口（第一次使用 Bind）
 
@@ -24,11 +26,11 @@
 - [V28 语言优先项进展与实测限制](v24/docs/P0-LANGUAGE-PROGRESS.zh-CN.md)
 - [配套可运行示例](v24/docs/examples)
 
-**直接使用与源码预览不同。** 推荐新手先用独立 Linux/WSL Starter（无需历史更新链）。[获取渠道与校验](v24/docs/STARTER-KIT.zh-CN.md)：本仓库当前尚无公开二进制 Release 附件，已有维护者提供的入门包可直接解压运行。本 GitHub 仓库是源码预览，需要自行编译，某些精确运行时、Studio 和目标编译配置仍需要相应 kit。请按教程选择，不要使用下方历史 V1.1 快速开始作为当前入门。
+**直接使用与源码预览不同。** 推荐新手先用上方公开源码纯值入门安装器（不需历史更新链）；需要完整 native 时使用验证过的独立 Linux/WSL Starter 或完整 kit。[获取渠道与校验](v24/docs/STARTER-KIT.zh-CN.md)：本仓库当前尚无公开二进制 Release 附件，已有维护者提供的入门包可直接解压运行。本 GitHub 仓库是源码预览；只需上方安装器即可获得限定纯值解释/Studio，其他精确运行时和目标编译配置仍需相应 kit。请按教程选择，不要使用下方历史 V1.1 快速开始作为当前入门。
 
 ## Start here
 
-The [Chinese beginner guide](v24/docs/START-HERE.zh-CN.md) explains installation and the first runnable program. The current V57 source preview is [documented here](v24/docs/V57-SOURCE-PREVIEW.zh-CN.md); it is not a complete installed runtime kit.
+The [Chinese beginner guide](v24/docs/START-HERE.zh-CN.md) explains installation and the first runnable program. The current V58 source preview is [documented here](v24/docs/V58-SOURCE-PREVIEW.zh-CN.md); it is not a complete installed runtime kit.
 
 **An AI-native object-graph programming language for semantic constraints and native compilation.**
 

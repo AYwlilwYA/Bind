@@ -160,13 +160,13 @@ def current(a,w,s,pin,q,query,sha,need):
         return index_profile in getattr(m,'PROFILES',(getattr(m,'PROFILE',None),))
     index_feature('copy_provenance_index',index_module('copy_provenance_index',bool(clipboard)),'同 Store 原接受复制履历与真实新/旧身份，不猜来源。')
     index_feature('cross_copy_index',index_module('cross_copy_provenance_index',bool(component('standard_project_clipboard'))),'明确外部 StoreID+历史 Pin+NodeID；不声称外部当前状态。')
-    index_feature('static_signature_index',index_module('static_signature_index',bool(component('standard_signature_lifecycle'))),'原签名变更履历、稳定 PortID/NodeID、真实有序边；只读。')
+    index_feature('static_signature_index',index_module('static_signature_index',bool(component('standard_signature_lifecycle')) or bool(multi_edit and ordinary)),'原签名变更履历、稳定 PortID/NodeID、真实有序边；只读。')
     # V68 static_signature_index uses inherited MOVE separately from PROFILE;
     # explicitly admit only if the actual installed adapter knows this scope.
     if index_profile==se.GRAPH_MOVE and component('standard_signature_lifecycle') and adapter and hasattr(adapter,'MOVE'):
         im=importlib.import_module('static_signature_index')
         if getattr(im,'MOVE',None)==index_profile:index_feature('static_signature_index',True,'继承原静态签名履历；需实际认证索引。')
-    index_feature('graph_edit_index',index_module('graph_move_history_index',bool(component('standard_graph_move'))),'原图移动与展示排列履历，仅精确历史，不按相同值推断移动。')
+    index_feature('graph_edit_index',index_module('graph_move_history_index',bool(component('standard_graph_move')) or bool(multi_edit)),'原图移动与展示排列履历，仅精确历史，不按相同值推断移动。V75角色工程仅展示排列；多入口比较保留全部原根证据。'if multi_edit else'原图移动与展示排列履历，仅精确历史，不按相同值推断移动。')
     studio=False
     if profile in (se.GRAPH_MOVE,se.SIGNATURE_LIFECYCLE,se.CONTROL_CLIPBOARD,se.PROJECT_CLIPBOARD,se.CLIPBOARD,se.STATEMENT,se.DEFINITION):
         import standard_studio as st

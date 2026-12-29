@@ -6,11 +6,14 @@ from equal hashes or later coordinates.
 """
 from query_object_view import need,canon,sha,at
 PROFILE='standard-0.1-workbench-direct-graph-move'
+from multi_entry_history_index import PROFILE as MULTI_EDIT, transition as root_transition
+PROFILES=(PROFILE,MULTI_EDIT)
 SCOPE='exact_original_accepted_graph_relocation_or_display_permutation_not_behavior_equivalence_or_authorization'
 RELATIONS=('graph-edit-event','graph-node-move-history','graph-port-display-history')
 RECORDS={RELATIONS[0]:'graph_edit_records',RELATIONS[1]:'graph_move_node_records',RELATIONS[2]:'graph_display_port_records'}
 
-def project(snapshot,registry,defs,info,evidence):
+def project(snapshot,registry,defs,info,evidence,profile=PROFILE):
+    need(profile in PROFILES,'E_SCOPE','exact original graph or V75 authority')
     import standard_graph_move as original
     from standard_direct_large import wire_from_direct
     h=original.history(snapshot);need(h['schema']==original.HISTORY,'E_PIN','exact original graph-edit history schema')
@@ -21,6 +24,7 @@ def project(snapshot,registry,defs,info,evidence):
         card={'revision':rev,'predecessor':z['predecessor'],'original_event_sha256':eh,'action':{k0:v for k0,v in a.items()if k0!='changed_paths'},'scope':SCOPE}
         rows=[]
         if a['operation']=='move_statement_range':
+            if profile==MULTI_EDIT:need(not snapshot['source']['role_scope'],'E_SCOPE','V75 role scope display-only graph history')
             moved=set(a['moved_node_ids']);mp={x['node_id']:x for x in a['changed_paths']}
             need(len(moved)==len(a['moved_node_ids'])and len(mp)==len(a['changed_paths'])and moved|set(mp)<=known and set(a['selected_statement_ids'])<=moved and not a['allocated_node_ids']and not a['retired_node_ids']and a['unchanged_binding_and_transfer_targets']is True,'E_PIN','exact original graph move path and identity audit')
             for x in a['changed_paths']:
@@ -46,12 +50,12 @@ def project(snapshot,registry,defs,info,evidence):
                 ports.setdefault(pid,[]).append({'revision':rev,'original_event_sha256':eh,'definition_id':f,'old_display_order':bo,'new_display_order':ao,**row})
         else:need(False,'E_SCOPE','unknown original graph-edit operation')
         events[k]={'card':card,'rows':rows}
-    proof={'profile':PROFILE,'original_history_sha256':sha(h),'event_count':len(events),'wire_sha256':wire,'transport_source_sha256':snapshot['gate']['transport_source_sha256'],'live_identity_partition_sha256':sha({i:{'definition_id':v['definition_id'],'kind':v['kind']}for i,v in sorted(live.items())}),'retired_identity_sha256':sha(registry['retired']),'next_node_id':registry['next_id'],'scope':SCOPE}
+    proof={'profile':profile,'original_history_sha256':sha(h),'event_count':len(events),'wire_sha256':wire,'transport_source_sha256':snapshot['gate']['transport_source_sha256'],'live_identity_partition_sha256':sha({i:{'definition_id':v['definition_id'],'kind':v['kind']}for i,v in sorted(live.items())}),'retired_identity_sha256':sha(registry['retired']),'next_node_id':registry['next_id'],'scope':SCOPE}
     evidence['graph_edit_history']=proof
     return {'graph_move_projection':proof,'graph_edit_records':events,'graph_move_node_records':nodes,'graph_display_port_records':ports}
 
 def proof(rd):
-    p=rd.m.get('graph_move_projection');need(rd.m.get('admission')=='exact_accepted_snapshot_original_authority_read'and (rd.m.get('node_registry')or{}).get('profile')==PROFILE and isinstance(p,dict) and p['profile']==PROFILE,'E_SCOPE','exact accepted graph move editor required');return p
+    p=rd.m.get('graph_move_projection');need(rd.m.get('admission')=='exact_accepted_snapshot_original_authority_read'and (rd.m.get('node_registry')or{}).get('profile')in PROFILES and isinstance(p,dict) and p['profile']==rd.m['node_registry']['profile'],'E_SCOPE','exact accepted graph move editor required');return p
 
 def node(rd,i):
     st=rd.node_state(i)
@@ -114,4 +118,5 @@ def compare_readers(readers,base,current,rev,cap,metrics):
             if z['relation']!='call':continue
             st=z['stable_call'];calls.append({'call_node_id':z['reference_node_id'],'owner':z['owner'],'target':z['target'],'ordered_port_ids':z['port_order'],'evaluation_edges':st['evaluation_edges']})
         result.update(display_port_witnesses=ports,explicit_static_call_witnesses=calls,explicit_incoming_reference_sha256=sha(u),stored_independent_checked_ir_sha256=a.m['standard_projection']['checked_ir_sha256'],stored_transport_sha256=ap['transport_source_sha256'],ordinary_wire_sha256=ap['wire_sha256'],scope_detail='presentation_permutation_only_actual_unchanged_checked_wire_and_explicit_source_order_not_trace')
+    if b.m['node_registry']['profile']==MULTI_EDIT:result['multi_root_gate_transition']=root_transition(b,a,display=act['operation']=='reorder_port_display',ordinary=act['operation']=='move_statement_range')
     need(len(canon(result))+1<=cap,'E_BUDGET','bounded exact graph edit receipt; use paginated original audit query');return result

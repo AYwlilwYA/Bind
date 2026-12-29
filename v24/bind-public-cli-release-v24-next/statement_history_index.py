@@ -38,7 +38,7 @@ def projection(snapshot,defs,registry,profile=PROFILE):
 
 def proof(rd):
     m=rd.m;p=m.get('statement_history_projection')
-    need(m.get('admission')=='exact_accepted_snapshot_original_authority_read' and (m.get('node_registry')or {}).get('profile')in (PROFILE,*defmeta.PROFILES) and isinstance(p,dict) and p['profile']==m['node_registry']['profile'],'E_SCOPE','exact accepted statement editor index required')
+    need(m.get('admission')=='exact_accepted_snapshot_original_authority_read' and (m.get('node_registry')or {}).get('profile')in (PROFILE,*defmeta.PROFILES,defmeta.MULTI_EDIT) and isinstance(p,dict) and p['profile']==m['node_registry']['profile'],'E_SCOPE','exact accepted statement editor index required')
     return p
 
 def node(rd,id,serial):

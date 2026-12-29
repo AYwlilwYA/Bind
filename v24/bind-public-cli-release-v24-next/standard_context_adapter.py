@@ -15,12 +15,14 @@ import copy_provenance_index as copymeta
 import cross_copy_provenance_index as crossmeta
 import static_signature_index as signaturemeta
 import graph_move_history_index as movemeta
+import multi_entry_history_index as multi_history
 import query_object_view as view
 from query_object_view import Error,need,canon,sha,at
 PROFILE='standard-0.1-workbench-direct'
 LARGE='standard-0.1-workbench-direct-large'
 MULTI='standard-0.1-workbench-direct-multi-entry'
 MULTI_EXPORTED='standard-0.1-workbench-direct-multi-entry-exported'
+MULTI_EDIT=multi_history.PROFILE
 VIRTUAL='standard-0.1-workbench-direct-virtual'
 LOCKED='standard-0.1-workbench-direct-large-locked'
 LOCK_REVISION=lockmeta.PROFILE
@@ -33,7 +35,7 @@ PROJECT=crossmeta.PROFILE
 SIGNATURE=signaturemeta.PROFILE
 MOVE=movemeta.PROFILE
 SCHEMA='bind-standard-bundle-v0.1'
-def is_standard(profile):return profile in (PROFILE,LARGE,MULTI,MULTI_EXPORTED,VIRTUAL,LOCKED,LOCK_REVISION,STATEMENT,DEFINITION,MIGRATION,CLIPBOARD,CONTROL,PROJECT,SIGNATURE,MOVE,*special.CALLABLE_PROFILES,special.ATOMIC)
+def is_standard(profile):return profile in (PROFILE,LARGE,MULTI,MULTI_EXPORTED,MULTI_EDIT,VIRTUAL,LOCKED,LOCK_REVISION,STATEMENT,DEFINITION,MIGRATION,CLIPBOARD,CONTROL,PROJECT,SIGNATURE,MOVE,*special.CALLABLE_PROFILES,special.ATOMIC)
 def profile_for(profile):
     need(is_standard(profile),'E_SCOPE','exact accepted direct standard implementation required')
     if profile==special.ATOMIC:
@@ -48,7 +50,7 @@ def profile_for(profile):
         import standard_direct_virtual as dp
     elif profile in (LOCKED,LOCK_REVISION):
         from standard_locked_project import base as dp
-    elif profile in (LARGE,MULTI,MULTI_EXPORTED,STATEMENT,DEFINITION,MIGRATION,CLIPBOARD,CONTROL,PROJECT,SIGNATURE,MOVE):
+    elif profile in (LARGE,MULTI,MULTI_EXPORTED,MULTI_EDIT,STATEMENT,DEFINITION,MIGRATION,CLIPBOARD,CONTROL,PROJECT,SIGNATURE,MOVE):
         import standard_direct_large as dp
     else:
         import direct_port_project as dp
@@ -59,6 +61,7 @@ def profile_of(snapshot):
     # relation_report label. Its actual authority is selected by the host,
     # proven by all three engine pins and the exact lock provenance guard.
     rep=snapshot['relation_report'];profile=rep['editor_profile'];pins=snapshot['engine_pins']
+    if profile==MULTI_EDIT or 'multi_entry_graph_editor' in pins:return multi_history.verify_profile(snapshot)
     keys=('locked_direct_project','locked_ordinary_import','locked_library_loader')
     if 'library_lock_provenance'in rep or any(k in pins for k in keys):
         import hashlib,standard_locked_project,standard_locked_import,library_lock
@@ -190,6 +193,7 @@ def observe(source,snapshot,expected_profile=None):
     rows.sort(key=canon)
     cov={'status':'complete_explicit_accepted_standard_direct_static_source_scan_only','unresolved_dynamic_invokes':dynamic,'unresolved_static_targets':0,'can_rule_out_indirect_callers':False,'stable_call_edge_scope':'canonical_direct_PortID_and_NodeID','dynamic_invoke_scope':'abstract_named_callable_interface_target_unknown'}
     evidence={'profile':profile,'canonical_source_sha256':sha(source),'stored_gate_sha256':sha(g),'approved_spec_sha256':snapshot['approved_spec_sha'],'checked_ir_sha256':g['checked']['checked_ir_sha256'],'canonical_port_declarations_sha256':sha({f:n['ports']for f,n in sorted(defs.items())}),'identity_registry_sha256':sha(registry),'scope':'exact_accepted_snapshot_Gate_read_not_reexecuted'}
+    if profile==MULTI_EDIT:evidence['multi_root_gate']=multi_history.project(snapshot,defs)
     if lock_metadata:evidence['library_lock']=lock_metadata
     if virtual_metadata:
         evidence['virtual_activation']=virtual_metadata
@@ -205,11 +209,11 @@ def observe(source,snapshot,expected_profile=None):
     ph=special.port_history_projection(source,dp,orig,defs,registry,inv,profile,evidence,snapshot['revision'])
     if ph:info.update(ph)
     if profile==LOCK_REVISION:info.update(lockmeta.project(source,snapshot,dp,orig,defs,registry,inv,rows,evidence))
-    if profile in (STATEMENT,DEFINITION,MIGRATION,CLIPBOARD,CONTROL,PROJECT,SIGNATURE,MOVE):info.update(statementmeta.projection(snapshot,defs,registry,profile=profile))
-    if profile in (DEFINITION,MIGRATION,CLIPBOARD,CONTROL,PROJECT,SIGNATURE,MOVE):info.update(defmeta.project(source,snapshot,orig,defs,registry,inv,rows,cards,evidence,profile=profile))
+    if profile in (STATEMENT,DEFINITION,MIGRATION,CLIPBOARD,CONTROL,PROJECT,SIGNATURE,MOVE,MULTI_EDIT):info.update(statementmeta.projection(snapshot,defs,registry,profile=profile))
+    if profile in (DEFINITION,MIGRATION,CLIPBOARD,CONTROL,PROJECT,SIGNATURE,MOVE,MULTI_EDIT):info.update(defmeta.project(source,snapshot,orig,defs,registry,inv,rows,cards,evidence,profile=profile))
     if profile in (CLIPBOARD,CONTROL,PROJECT,SIGNATURE,MOVE):info.update(copymeta.project(snapshot,registry,evidence,profile=profile))
-    if profile in (SIGNATURE,MOVE):info.update(signaturemeta.project(snapshot,registry,defs,info,evidence,profile=profile))
-    if profile==MOVE:info.update(movemeta.project(snapshot,registry,defs,info,evidence))
+    if profile in (SIGNATURE,MOVE) or profile==MULTI_EDIT and not source['role_scope']:info.update(signaturemeta.project(snapshot,registry,defs,info,evidence,profile=profile))
+    if profile in (MOVE,MULTI_EDIT):info.update(movemeta.project(snapshot,registry,defs,info,evidence,profile=profile))
     if profile==PROJECT:info.update(crossmeta.project(snapshot,registry,evidence,info['copy_target_records']))
     if profile==LARGE:
         # Same declaration envelope as the existing whole-owner re-proposal
@@ -296,6 +300,7 @@ def display_impact(receipt,profile):
     return {**{k:receipt[k]for k in ('engine','component_source_sha256','actual_steps','actual_native_regions','local_certificate_verified')},'receipt_sha256':sha(receipt)}
 def authority_query(snapshot,req,expected_profile=None):
     from flat_profile import pin as actual_pin
+    need(expected_profile!=MULTI_EDIT and snapshot['relation_report'].get('editor_profile')!=MULTI_EDIT,'E_SCOPE','V75 local context requires explicit authenticated index; use project inspect --index-cache; original Gate/history queries remain separate')
     cap,limit,off=request(req);rel=req['relation'];select=req['select'];need('expected_index_context_sha256'not in req,'E_QUERY','use correct authority context pin')
     info=observe(snapshot['source'],snapshot,expected_profile);program=actual_pin(snapshot);need(req.get('expected_source_sha256',program['source_sha256'])==program['source_sha256'],'E_STALE','exact canonical authority source differs')
     if rel in special.RELATIONS:

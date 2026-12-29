@@ -4,7 +4,7 @@ Every build, including warm hits, revalidates the original approved cases
 on actual VM and native executable and runs independent whole IR/link audit.
 """
 from __future__ import annotations
-import json,os,hashlib,subprocess,tempfile,shutil,stat
+import json,os,hashlib,subprocess,tempfile,shutil,stat,time
 from pathlib import Path
 from experiments.object_view import Error,need,canon,sha
 from workspace_native import proc_json,raw
@@ -15,6 +15,28 @@ def register(subs):
     p.add_argument('--workspace',type=Path,required=True);p.add_argument('--pin',type=Path,required=True);p.add_argument('--historical',action='store_true')
     p.add_argument('--output','-o',type=Path,required=True);p.add_argument('--manifest',type=Path)
     p.add_argument('--cache',action='store_true',help='existing authenticated machine object cache; never caches Gate results')
+def prepare_fresh_transport_once(eng,source,revision):
+    """Retain only this invocation's actual independently checked translation.
+    The exact frozen engine still performs its normal whole check/translate.
+    This observer neither supplies a receipt nor replaces the Gate, and is
+    removed before the normal fresh policy verification.
+    """
+    marker=object();prior=eng.__dict__.get('call',marker);actual=eng.call;captured=[]
+    def observe(src,rev,command,*a,**kw):
+        if command!='translate':return actual(src,rev,command,*a,**kw)
+        need(not captured and rev==revision and not a and not kw,'E_PIN','exact one fresh prepare translation')
+        raw_source=canon(src);tr=actual(src,rev,command,*a,**kw)
+        need(canon(src)==raw_source and isinstance(tr,dict)and tr.get('ok')is True and tr.get('independent_transport_verified')is True and tr.get('checked_ir_serializable')is True and tr.get('revision')==revision and tr.get('source_sha256')==hashlib.sha256(raw_source).hexdigest(),'E_PIN','actual fresh prepare translation source or receipt differs')
+        captured.append((raw_source,tr));return tr
+    eng.call=observe
+    try:p=eng.prepare(source,revision)
+    finally:
+        if prior is marker:del eng.call
+        else:eng.call=prior
+    need(len(captured)==1,'E_PIN','actual fresh prepare translation not observed')
+    raw_source,tr=captured[0];transport=json.loads(raw_source)
+    need(canon(transport)==raw_source and sha(transport)==p.get('transport_source_sha256')==p['check']['source_sha256']and sha(tr)==p['projection']['actual_translate_receipt_sha256']and sha(tr['ir'])==tr['checked_ir_sha256']==p['check']['checked_ir_sha256']and tr['resolved_graph_sha256']==p['check']['resolved_graph_sha256'],'E_PIN','fresh prepare transport/translation differs from actual checker evidence')
+    return p,transport,tr
 def invoke(args,Workspace,exact_config,read_json,cli,publish_files):
     config=exact_config(args.workspace);need(config.get('kind')=='flat'and config.get('edit_profile')in (PROFILE,'typed-bundle-node-edit-v1','typed-bundle-port-edit-v1','typed-bundle-record-edit-v1','typed-bundle-record-lifecycle-v1','nominal-role-bundle-v1','composed-role-bundle-v1','shared-role-lifecycle-v1','role-workbench-v1','standard-0.1-workbench','standard-0.1-workbench-direct','standard-0.1-workbench-direct-large','standard-0.1-workbench-direct-statement','standard-0.1-workbench-direct-definition','standard-0.1-workbench-direct-definition-migration','standard-0.1-workbench-direct-clipboard','standard-0.1-workbench-direct-control-clipboard','standard-0.1-workbench-direct-signature-lifecycle','standard-0.1-workbench-direct-graph-move','standard-0.1-workbench-direct-project-clipboard','standard-0.1-workbench-direct-callable','standard-0.1-workbench-direct-large-locked'),'E_SCOPE','explicit pure typed bundle workspace required; declared guards not admitted by large native driver')
     out=args.output.absolute();manifest=(args.manifest or Path(str(out)+'.manifest.json')).absolute()
@@ -91,16 +113,28 @@ def invoke(args,Workspace,exact_config,read_json,cli,publish_files):
         oldgate=snap['gate'];need(oldgate['status']=='tested'and oldgate['spec_sha']==ws.impl.policy.hash and oldgate['program_sha']==sha(source)and oldgate['pins']==eng.pins,'E_GATE','accepted bundle Gate differs')
         # Always fresh exact full source check+translate and old business VM
         # executions, before calling any machine cache.
-        p=eng.prepare(source,pin['revision']);gate=eng.verify(source,p);need(sha(gate)==sha(oldgate),'E_GATE','fresh original bundle Gate differs from exact stored evidence')
-        transport=eng.lower(source)if config['edit_profile']in ('nominal-role-bundle-v1','composed-role-bundle-v1','shared-role-lifecycle-v1','role-workbench-v1','standard-0.1-workbench','standard-0.1-workbench-direct','standard-0.1-workbench-direct-large','standard-0.1-workbench-direct-statement','standard-0.1-workbench-direct-definition','standard-0.1-workbench-direct-definition-migration','standard-0.1-workbench-direct-clipboard','standard-0.1-workbench-direct-control-clipboard','standard-0.1-workbench-direct-signature-lifecycle','standard-0.1-workbench-direct-graph-move','standard-0.1-workbench-direct-project-clipboard','standard-0.1-workbench-direct-callable','standard-0.1-workbench-direct-large-locked')else source;transport_sha=sha(transport)
+        reuse_transport=config['edit_profile']=='standard-0.1-workbench-direct-large'
+        prep_time=time.perf_counter()
+        if reuse_transport:
+            from standard_direct_large import Engine as DirectLargeEngine
+            need(type(eng)is DirectLargeEngine,'E_ENGINE','exact direct-large engine for same-invocation fresh receipt retention')
+            p,fresh_transport,fresh_translation=prepare_fresh_transport_once(eng,source,pin['revision'])
+        else:p=eng.prepare(source,pin['revision'])
+        source_prepare_seconds=time.perf_counter()-prep_time;gate_time=time.perf_counter()
+        gate=eng.verify(source,p);need(sha(gate)==sha(oldgate),'E_GATE','fresh original bundle Gate differs from exact stored evidence')
+        fresh_gate_seconds=time.perf_counter()-gate_time;transport_time=time.perf_counter()
+        transport=fresh_transport if reuse_transport else eng.lower(source)if config['edit_profile']in ('nominal-role-bundle-v1','composed-role-bundle-v1','shared-role-lifecycle-v1','role-workbench-v1','standard-0.1-workbench','standard-0.1-workbench-direct','standard-0.1-workbench-direct-large','standard-0.1-workbench-direct-statement','standard-0.1-workbench-direct-definition','standard-0.1-workbench-direct-definition-migration','standard-0.1-workbench-direct-clipboard','standard-0.1-workbench-direct-control-clipboard','standard-0.1-workbench-direct-signature-lifecycle','standard-0.1-workbench-direct-graph-move','standard-0.1-workbench-direct-project-clipboard','standard-0.1-workbench-direct-callable','standard-0.1-workbench-direct-large-locked')else source;transport_sha=sha(transport)
         need(gate['checked']['source_sha256']==transport_sha,'E_PIN','actual checked transport differs')
         ir=gate['checked']['checked_ir_sha256'];resolved=gate['checked']['resolved_graph_sha256']
         with tempfile.TemporaryDirectory(prefix='bind-large-workspace-')as d:
             w=Path(d);src=w/'bundle.json';src.write_bytes(canon(transport));elf=w/'native.elf';mf=w/'native.manifest.json'
             schema=5
             if config['edit_profile']in ('standard-0.1-workbench-direct-large','standard-0.1-workbench-direct-statement','standard-0.1-workbench-direct-definition','standard-0.1-workbench-direct-definition-migration','standard-0.1-workbench-direct-clipboard','standard-0.1-workbench-direct-control-clipboard','standard-0.1-workbench-direct-signature-lifecycle','standard-0.1-workbench-direct-graph-move','standard-0.1-workbench-direct-project-clipboard','standard-0.1-workbench-direct-callable','standard-0.1-workbench-direct-large-locked'):
-                tr=eng.call(transport,pin['revision'],'translate');need(sha(tr['ir'])==ir==tr['checked_ir_sha256'] and tr['resolved_graph_sha256']==resolved,'E_PIN','actual exact standard native wire schema')
+                tr=fresh_translation if reuse_transport else eng.call(transport,pin['revision'],'translate');need(sha(tr['ir'])==ir==tr['checked_ir_sha256'] and tr['resolved_graph_sha256']==resolved,'E_PIN','actual exact standard native wire schema')
                 schema=tr['ir']['schema']
+            if reuse_transport:
+                need(sha(tr)==gate['projection']['actual_translate_receipt_sha256']and sha(transport)==gate['checked']['source_sha256']==gate['projection']['transport_source_sha256']and tr['source_sha256']==transport_sha and tr['revision']==pin['revision'],'E_PIN','same-invocation fresh transport does not match entire actual Gate')
+            transport_seconds=time.perf_counter()-transport_time
             if schema in (1,4):
                 from standard_native_legacy import build
                 elf,m,cases=build(args,ws,pin,gate,transport,tr,cli,w,read_json);eh=raw(elf);cache=None;old={r['id']:r for r in gate['cases']}
@@ -125,6 +159,8 @@ def invoke(args,Workspace,exact_config,read_json,cli,publish_files):
             need(len(cases)==len(old),'E_GATE','not all independent old cases actually ran')
             latest=ws.read(pin,args.historical);eng.verify_pins();need(sha(latest)==sha(snap)and raw(cli)==clih and raw(elf)==eh,'E_STALE','exact authority/native changed before publication')
             payload=elf.read_bytes();receipt={'schema':'bind-large-workspace-native-v1','program':pin,'source_sha256':sha(source),**({'transport_source_sha256':transport_sha}if config['edit_profile']in ('nominal-role-bundle-v1','composed-role-bundle-v1','shared-role-lifecycle-v1','role-workbench-v1','standard-0.1-workbench','standard-0.1-workbench-direct','standard-0.1-workbench-direct-large','standard-0.1-workbench-direct-statement','standard-0.1-workbench-direct-definition','standard-0.1-workbench-direct-definition-migration','standard-0.1-workbench-direct-clipboard','standard-0.1-workbench-direct-control-clipboard','standard-0.1-workbench-direct-signature-lifecycle','standard-0.1-workbench-direct-graph-move','standard-0.1-workbench-direct-project-clipboard','standard-0.1-workbench-direct-callable','standard-0.1-workbench-direct-large-locked')else{}),'resolved_graph_sha256':resolved,'checked_ir_sha256':ir,'core_sha256':CORE,'approved_spec_sha256':ws.impl.policy.hash,'stored_gate_sha256':sha(oldgate),'fresh_gate_sha256':sha(gate),'artifact_sha256':eh,'native_case_receipts':cases,'native_transport_manifest':m,'actual_wire_schema':schema,'machine_cache_only':True,'gate_cache_used':False,'not_all_inputs_proved':True,'scope':'exact pure typed bundle authority with fresh actual original Gate and native old-case execution; declared guards not supported; schema4 fixed-entry scalar carrier has no step counter'}
+            if reuse_transport:
+                receipt['fresh_preparation_reuse']={'schema':'bind-native-same-invocation-transport-v1','actual_fresh_prepare_translate_receipt_sha256':sha(tr),'actual_fresh_transport_source_sha256':transport_sha,'whole_source_check_translate_retained':True,'fresh_gate_and_native_relink_retained':True,'duplicate_post_gate_translate_invoked':False,'source_prepare_seconds':source_prepare_seconds,'fresh_gate_seconds':fresh_gate_seconds,'transport_after_gate_seconds':transport_seconds}
             data=canon(receipt)+b'\n';need(min(shutil.disk_usage(out.parent).free,shutil.disk_usage(manifest.parent).free)>=15*1024**2+len(payload)+len(data),'E_RESOURCE','insufficient publication reserve')
             publish_files([(out,payload,0o755),(manifest,data)]);need(raw(out)==eh and raw(manifest)==hashlib.sha256(data).hexdigest()and stat.S_IMODE(out.stat().st_mode)==0o755,'E_OUTPUT','published exact artifact differs')
             return {'ok':True,'status':'compiled_large_workspace_native','program':pin,'artifact':str(out),'artifact_sha256':eh,'manifest':str(manifest),'manifest_sha256':raw(manifest),'checked_ir_sha256':ir,**({'transport_source_sha256':transport_sha}if config['edit_profile']in ('nominal-role-bundle-v1','composed-role-bundle-v1','shared-role-lifecycle-v1','role-workbench-v1','standard-0.1-workbench','standard-0.1-workbench-direct','standard-0.1-workbench-direct-large','standard-0.1-workbench-direct-statement','standard-0.1-workbench-direct-definition','standard-0.1-workbench-direct-definition-migration','standard-0.1-workbench-direct-clipboard','standard-0.1-workbench-direct-control-clipboard','standard-0.1-workbench-direct-signature-lifecycle','standard-0.1-workbench-direct-graph-move','standard-0.1-workbench-direct-project-clipboard','standard-0.1-workbench-direct-callable','standard-0.1-workbench-direct-large-locked')else{}),'native_case_count':len(cases),'actual_wire_schema':schema,'approved_spec_sha256':ws.impl.policy.hash,'gate_cache_used':False,**({'authenticated_cache':cache}if cache else{})},0

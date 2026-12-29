@@ -8,37 +8,44 @@ CONTROL='standard-0.1-workbench-direct-control-clipboard'
 PROJECT='standard-0.1-workbench-direct-project-clipboard'
 SIGNATURE='standard-0.1-workbench-direct-signature-lifecycle'
 MOVE='standard-0.1-workbench-direct-graph-move'
+MULTI_EDIT='standard-0.1-workbench-direct-multi-entry-edit'
 PROFILES=(PROFILE,MIGRATION,CLIPBOARD,CONTROL,PROJECT,SIGNATURE,MOVE)
 SCOPE='exact_accepted_definition_and_static_port_declarations_original_lifecycle_metadata_and_explicit_source_refs_not_runtime_dispatch'
 
 def project(source,snapshot,orig,defs,registry,inv,rows,cards,evidence,profile=PROFILE):
     # Use the actual original lifecycle verifier, not invented tombstones.
     import standard_definition_project as original
-    m=original.metadata(snapshot);original_retired={};migration_history=None
+    multi=profile==MULTI_EDIT
+    scope='exact_immutable_V75_declared_definition_and_static_port_source_records_not_definition_lifecycle_or_runtime' if multi else SCOPE
+    # V75 permits no definition lifecycle. Internal immutable definition/port
+    # cards are needed by graph/signature history, not a lifecycle authority.
+    if multi:
+        need('definition_lifecycle' not in snapshot['relation_report'] and 'original_definition_retirements' not in snapshot['relation_report'],'E_SCOPE','V75 immutable definition scope only')
+    m={'retired':{},'created':{},'display':{}} if multi else original.metadata(snapshot);original_retired={};migration_history=None
     if profile in (MIGRATION,CLIPBOARD,CONTROL,PROJECT,SIGNATURE,MOVE):
         import standard_existing_definition_project as migration
         migration_history=migration.history(snapshot);original_retired=migration_history['retired']
-    need(profile in PROFILES and not(set(original_retired)&set(m['retired'])),'E_PIN','exact disjoint original and created-definition retirement registries')
+    need((profile in PROFILES or multi) and not(set(original_retired)&set(m['retired'])),'E_PIN','exact disjoint original and created-definition retirement registries')
     all_retired={**m['retired'],**original_retired}
-    need(not source['role_scope'],'E_SCOPE','exact ordinary definition lifecycle scope only')
+    need(multi or not source['role_scope'],'E_SCOPE','exact ordinary definition lifecycle scope only')
     rec={};ports={};incoming={f:[]for f in defs};outgoing={f:[]for f in defs};live_count={f:0 for f in defs};retired_ports={}
     for i,v in registry['live'].items():live_count[v['definition_id']]+=1
     for f,n in defs.items():
         for i in n['port_display_order']:
             path=orig[f]['path']+['ports',i];z=n['ports'][i]
             need(i not in ports and at(source,path)==z,'E_PIN','exact unique static PortID source declaration')
-            ports[i]={'card':{'port_id':i,'kind':'static_port','definition_id':f,'status':'live','canonical_source_path':path,'canonical_object_sha256':sha(z),'declaration_or_tombstone':z,'display_index':n['port_display_order'].index(i),'scope':SCOPE},'rows':[]}
+            ports[i]={'card':{'port_id':i,'kind':'static_port','definition_id':f,'status':'live','canonical_source_path':path,'canonical_object_sha256':sha(z),'declaration_or_tombstone':z,'display_index':n['port_display_order'].index(i),'scope':scope},'rows':[]}
     for i,z in source['retired_ports'].items():
         f=z['definition_id'];need(i not in ports and (f in defs or f in all_retired) and type(z['retired_revision'])is int and 2<=z['retired_revision']<=snapshot['revision'],'E_PIN','exact original static PortID tombstone owner or retired DefID')
         if f in all_retired:need(z['retired_revision']<=all_retired[f]['retired_revision'],'E_PIN','port tombstone postdates retired owner')
-        ports[i]={'card':{'port_id':i,'kind':'static_port','definition_id':f,'status':'retired','owner_status':'retired'if f in all_retired else'live','canonical_source_path':['retired_ports',i],'canonical_object_sha256':sha(z),'declaration_or_tombstone':z,'scope':SCOPE},'rows':[]}
+        ports[i]={'card':{'port_id':i,'kind':'static_port','definition_id':f,'status':'retired','owner_status':'retired'if f in all_retired else'live','canonical_source_path':['retired_ports',i],'canonical_object_sha256':sha(z),'declaration_or_tombstone':z,'scope':scope},'rows':[]}
         retired_ports.setdefault(f,[]).append(i)
     for nid,v in registry['live'].items():
         if v['kind']!='expr':continue
         f=v['definition_id'];p=v['path'];n=at(defs[f],p)
         if n['op']=='ref' and n.get('id')in ports:
             pr=ports[n['id']];need(pr['card']['status']=='live'and pr['card']['definition_id']==f,'E_PIN','original explicit PortID reference owner differs')
-            pr['rows'].append({'kind':'port_reference','definition_id':f,'path':p,'node_id':nid,'node_sha256':sha(n),'scope':SCOPE})
+            pr['rows'].append({'kind':'port_reference','definition_id':f,'path':p,'node_id':nid,'node_sha256':sha(n),'scope':scope})
     for z in rows:
         f=z['owner'];outgoing[f].append(z)
         if z['target_status']!='present_source':continue
@@ -48,7 +55,7 @@ def project(source,snapshot,orig,defs,registry,inv,rows,cards,evidence,profile=P
         for edge in z[key]['evaluation_edges']:
             i=edge['port_identity'];r=ports.get(i);j=edge['evaluation_index'];a=edge['argument_node_id'];arg=actual[argkey][j]['value']
             need(r is not None and r['card']['status']=='live'and r['card']['definition_id']==target and inv.get((f,tuple(path)+(argkey,j,'value')))==a,'E_PIN','exact original explicit ordered argument and static PortID')
-            r['rows'].append({'kind':'static_call_argument'if z['relation']=='call'else'closure_capture','definition_id':f,'consumer_node_id':z['reference_node_id'],'consumer_node_sha256':z['node_fingerprint'],'argument_node_id':a,'argument_node_sha256':sha(arg),'evaluation_index':j,'argument_path':path+[argkey,j,'value'],'scope':SCOPE})
+            r['rows'].append({'kind':'static_call_argument'if z['relation']=='call'else'closure_capture','definition_id':f,'consumer_node_id':z['reference_node_id'],'consumer_node_sha256':z['node_fingerprint'],'argument_node_id':a,'argument_node_sha256':sha(arg),'evaluation_index':j,'argument_path':path+[argkey,j,'value'],'scope':scope})
     for i,r in ports.items():
         if r['card']['status']=='retired':need(not r['rows'],'E_PIN','retired port has explicit live reference')
         r['rows'].sort(key=canon)
@@ -57,19 +64,20 @@ def project(source,snapshot,orig,defs,registry,inv,rows,cards,evidence,profile=P
         return {'exact_explicit_reference_rows_sha256':sha(z),'count':len(z),'reference_node_ids':ids[:64],'omitted':max(0,len(ids)-64),'scope':'explicit_known_source_refs_only_no_runtime_or_dynamic_completeness'}
     for f,n in defs.items():
         label=original.display(snapshot,f,m);created=m['created'].get(f,{}).get('created_revision',1)
-        d={'definition_id':f,'status':'live','display_name':label,'created_revision':created,'canonical_definition_sha256':sha(n),'canonical_source_path':orig[f]['path'],'live_port_ids':n['port_display_order'],'retired_port_ids':sorted(retired_ports.get(f,[])),'live_node_count':live_count[f],'incoming_explicit':ref_meta(incoming[f]),'outgoing_explicit':ref_meta(outgoing[f]),'scope':SCOPE}
-        rec[f]=d;cards[f]['definition_display_name']=label;cards[f]['definition_lifecycle_scope']='original_snapshot_display_metadata_not_identifier_or_abi'
+        d={'definition_id':f,'status':'live','display_name':label,'created_revision':created,'canonical_definition_sha256':sha(n),'canonical_source_path':orig[f]['path'],'live_port_ids':n['port_display_order'],'retired_port_ids':sorted(retired_ports.get(f,[])),'live_node_count':live_count[f],'incoming_explicit':ref_meta(incoming[f]),'outgoing_explicit':ref_meta(outgoing[f]),'scope':scope}
+        rec[f]=d;cards[f]['definition_display_name']=label;cards[f]['definition_lifecycle_scope']='original_static_DefID_display_not_lifecycle'if multi else'original_snapshot_display_metadata_not_identifier_or_abi'
     for f,z in m['retired'].items():
         need(f not in rec,'E_PIN','retired DefID reused')
-        rec[f]={'definition_id':f,'status':'retired',**z,'live_port_ids':[],'retired_port_ids':sorted(retired_ports.get(f,[])),'live_node_count':0,'incoming_explicit':ref_meta([]),'outgoing_explicit':ref_meta([]),'scope':SCOPE}
+        rec[f]={'definition_id':f,'status':'retired',**z,'live_port_ids':[],'retired_port_ids':sorted(retired_ports.get(f,[])),'live_node_count':0,'incoming_explicit':ref_meta([]),'outgoing_explicit':ref_meta([]),'scope':scope}
     for f,z in original_retired.items():
         need(f not in rec,'E_PIN','original retired stable DefID reused')
-        rec[f]={'definition_id':f,'status':'retired','created_revision':z['first_revision'],**z,'retirement_audit':z,'live_port_ids':[],'retired_port_ids':sorted(retired_ports.get(f,[])),'live_node_count':0,'incoming_explicit':ref_meta([]),'outgoing_explicit':ref_meta([]),'scope':SCOPE}
-    proof={'profile':profile,'lifecycle_metadata_sha256':sha(m),'declared_live_count':len(defs),'explicit_retired_count':len(all_retired),'scope':SCOPE}
+        rec[f]={'definition_id':f,'status':'retired','created_revision':z['first_revision'],**z,'retirement_audit':z,'live_port_ids':[],'retired_port_ids':sorted(retired_ports.get(f,[])),'live_node_count':0,'incoming_explicit':ref_meta([]),'outgoing_explicit':ref_meta([]),'scope':scope}
+    proof={'profile':profile,'lifecycle_metadata_sha256':sha(m),'declared_live_count':len(defs),'explicit_retired_count':len(all_retired),'scope':scope}
     if migration_history is not None:proof.update(original_retirements_sha256=sha(migration_history),retired_original_definition_count=len(original_retired))
 
-    evidence['definition_lifecycle']=proof
-    evidence['port_history']={'exact_card_directory_sha256':sha({i:r['card']for i,r in ports.items()}),'live_count':sum(r['card']['status']=='live'for r in ports.values()),'retired_count':sum(r['card']['status']=='retired'for r in ports.values()),'scope':SCOPE}
+    if multi:proof={'profile':profile,'declared_live_count':len(defs),'scope':'immutable_V75_declared_definition_and_port_cards_not_definition_lifecycle'}
+    evidence['immutable_definition_cards'if multi else'definition_lifecycle']=proof
+    evidence['port_history']={'exact_card_directory_sha256':sha({i:r['card']for i,r in ports.items()}),'live_count':sum(r['card']['status']=='live'for r in ports.values()),'retired_count':sum(r['card']['status']=='retired'for r in ports.values()),'scope':scope}
     return {'definition_history_records':rec,'definition_history_projection':proof,'port_history_records':ports,'port_history_directory':sorted(ports)}
 
 def state(rd,f,allow_absent=False):
