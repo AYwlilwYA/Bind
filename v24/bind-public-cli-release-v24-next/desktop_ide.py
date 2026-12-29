@@ -4,7 +4,7 @@ All execution, source identity, independent policy and acceptance are original
 local Bind CLI operations. No persisted project model or guessed scope.
 """
 from __future__ import annotations
-import argparse,hashlib,json,os,re,stat,subprocess,sys,tempfile,uuid
+import argparse,hashlib,json,os,re,stat,subprocess,sys,tempfile,uuid,threading,queue
 from pathlib import Path
 
 STANDARD='bind-0.1'
@@ -169,8 +169,8 @@ class DesktopController:
         self._active();need(confirmed is True and self.is_pure_learning()and self.features('native_compile'),'E_SCOPE','仅明确请求编译当前普通纯值工程')
         need(not os.path.lexists(output),'E_OUTPUT','请选择新的输出文件，不覆盖已有文件或符号链接');out=self._outside(output);need(out.parent.is_dir()and not os.path.lexists(out),'E_OUTPUT','请选择新的输出文件，不覆盖已有文件');x=self._call(self.directory,'project','compile','--pin',self.pin_path,'--output',out);need(x.get('program')==self.pin,'E_PIN','原编译回执不属于此版本');return x
     def enable_edit(self,confirmed):
-        self._active();need(confirmed is True and self.is_pure_learning()and self.cap['engineering_scope']==GRAPH and self.features('leaf_edit'),'E_SCOPE','仅明确开启当前普通图工程叶值小提交');self.edit_enabled=True;self.pending=None
-    def _edit(self):self._active();need(self.edit_enabled and self.cap['engineering_scope']==GRAPH and self.features('leaf_edit'),'E_READONLY','默认只读；需明确开启此普通图工程的叶值编辑')
+        self._active();need(confirmed is True and self.is_pure_learning()and self.cap['engineering_scope']==GRAPH and self.features('leaf_edit'),'E_SCOPE','仅明确开启当前普通图工程小提交');self.edit_enabled=True;self.pending=None
+    def _edit(self):self._active();need(self.edit_enabled and self.cap['engineering_scope']==GRAPH and self.features('leaf_edit'),'E_READONLY','默认只读；需明确开启此普通图工程编辑')
     def _preview(self,req):
         with tempfile.TemporaryDirectory(prefix='bind-desktop-request-')as td:
             p=Path(td)/'request.json';p.write_bytes(canonical(req));x=self._call(self.directory,'project','preview','--pin',self.pin_path,'--request-file',p);v=x['preview']
@@ -178,6 +178,52 @@ class DesktopController:
         return v
     def preview_leaf(self,node_id,text):
         self._edit();self.pending=None;need(self.view is not None,'E_SCOPE','先选择函数和常量节点');rows=[r for r in self.view['nodes']if r['node_id']==node_id];need(len(rows)==1,'E_REFERENCE','选择当前实际节点');r=rows[0];n=self.query({'relation':'node','node_id':node_id});actual=n['node'];need(actual['node_sha']==r['node_sha']and canonical(actual['value'])==canonical(r['value'])and actual['definition_id']==self.current_definition,'E_PIN','原节点已变化');v=actual['value'];need(isinstance(v,dict)and set(v)=={'op','value'}and v['op']=='const','E_SCOPE','本桌面只改已有常量叶，不推断业务');kind=scalar_kind(v['value']);need(kind is not None,'E_TYPE','仅整数、布尔、文本常量');value=typed_value(kind,text);need(type(value)is type(v['value'])and value!=v['value'],'E_INPUT','请输入不同的同类型值');req={'op':'standard_replace_leaf_v1','node_id':node_id,'old_node_sha':actual['node_sha'],'value':{'op':'const','value':value}};preview=self._preview(req);self.pending={'request':req,'preview':preview,'old':v['value'],'new':value,'node_id':node_id};return {'node_id':node_id,'old':v['value'],'new':value,'candidate_revision':preview['candidate_revision'],'approval_unchanged':True,'original_gate_pending':True}
+    def _selected_leaf(self,node_id):
+        self._active();need(self.view is not None,'E_SCOPE','先选择实际函数和叶节点')
+        rows=[r for r in self.view['nodes'] if r['node_id']==node_id]
+        need(len(rows)==1,'E_REFERENCE','选择当前页实际节点')
+        r=rows[0];actual=self.query({'relation':'node','node_id':node_id})['node']
+        need(actual['node_sha']==r['node_sha'] and canonical(actual['value'])==canonical(r['value']) and actual['definition_id']==self.current_definition,'E_STALE','实际节点变化，重新选择')
+        need(actual['kind']=='expr' and actual['value'].get('op') in ('const','ref'),'E_SCOPE','选择已有标量字面值或引用叶')
+        return actual
+    def draft_function(self,node_id,member,name,parameter,kind):
+        """One explicit private identity function connected to one actual selected leaf."""
+        self._edit();self.pending=None
+        need(self.features('private_definition_lifecycle'),'E_SCOPE','当前原工程不支持私有函数生命周期')
+        leaf=self._selected_leaf(node_id);meta=self.view['meta']
+        need(meta.get('locked_dependency')is False and meta.get('role_scoped')is False,'E_SCOPE','仅现有普通自有函数')
+        need(kind in ('i64','bool','text'),'E_TYPE','请选择真实标量类型')
+        for n in (member,parameter):need(type(n)is str and re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]{0,127}',n) is not None,'E_INPUT','函数身份/参数名须为有效明确标识符')
+        need(type(name)is str and bool(name.strip()) and len(name.encode())<=256,'E_INPUT','明确函数显示名')
+        design={**meta['placement'],'member_id':member,'display_name':name,'returns':kind,'parameters':[{'name':parameter,'type':kind}]}
+        x=self.query({'relation':'standard-definition-add-draft','design':design});d=x['draft']
+        need(shahex(x['draft_sha256']) and d['design']==design and len(d['ports'])==1 and len(d['port_display_order'])==1,'E_PIN','原函数草案身份异常')
+        pid=d['port_display_order'][0];need(d['ports'][pid]['type']==kind and d['ports'][pid]['name']==parameter,'E_PIN','原新端口不符')
+        choices=[{'id':v['port_identity'],'name':v['name'],'type':v['type']} for v in meta['ports'] if v['type']==kind]
+        return {'program':self.pin.copy(),'node_id':node_id,'old_node_sha':leaf['node_sha'],'design':design,'draft_sha256':x['draft_sha256'],'definition_id':d['definition_id'],'new_port_id':pid,'kind':kind,'caller_ports':choices}
+    def preview_function(self,offered,binding_kind,binding_text):
+        self._edit();self.pending=None
+        need(isinstance(offered,dict) and offered.get('program')==self.pin,'E_STALE','旧函数草案，重新选择')
+        d=offered['design'];param=d['parameters'][0]
+        current=self.draft_function(offered['node_id'],d['member_id'],d['display_name'],param['name'],offered['kind'])
+        need(current==offered,'E_STALE','原叶或函数草案已变化')
+        if binding_kind=='port':
+            need(any(v['id']==binding_text for v in current['caller_ports']),'E_SCOPE','仅明确选择同函数同类型正式PortID')
+            value={'op':'ref','id':binding_text}
+        elif binding_kind=='literal':value={'op':'const','value':typed_value(current['kind'],binding_text)}
+        else:raise IDEError('E_PENDING','明确选择正式端口或填写字面值')
+        pid=current['new_port_id'];req={'op':'standard_definition_add_v1','design':d,'draft_sha256':current['draft_sha256'],'body':[{'op':'end','value':{'op':'ref','id':pid}}],'connections':[{'node_id':current['node_id'],'old_node_sha':current['old_node_sha'],'bindings':[{'port_id':pid,'value':value}]}]}
+        v=self._preview(req);c=v['change']
+        need(c['definition_id']==current['definition_id'] and len(c['connected_calls'])==1 and c['connected_calls'][0]['node_id']==current['node_id'],'E_PIN','原函数连接回执不符')
+        self.pending={'request':req,'preview':v}
+        return {'definition_id':current['definition_id'],'node_id':current['node_id'],'port_id':pid,'binding':value,'candidate_revision':v['candidate_revision'],'candidate_source_sha256':v['candidate_source_sha256'],'approval_unchanged':True,'original_gate_pending':True,'change':c}
+    def expand_call(self,node_id):
+        self._active();need(self.view is not None,'E_SCOPE','先选择真实调用')
+        rows=[r for r in self.view['nodes'] if r['node_id']==node_id];need(len(rows)==1,'E_REFERENCE','选择当前实际节点')
+        r=rows[0];a=self.query({'relation':'node','node_id':node_id})['node']
+        need(a['definition_id']==self.current_definition and a['node_sha']==r['node_sha'] and canonical(a['value'])==canonical(r['value']),'E_STALE','原调用身份已变化')
+        v=a['value'];need(isinstance(v,dict) and v.get('op')=='call' and type(v.get('target'))is str,'E_SCOPE','只展开明确静态DefID调用')
+        return self.definition(v['target'])
     def commit(self,confirmed):
         self._edit();need(confirmed is True and self.pending is not None,'E_APPROVAL','请先复核此精确预览并单独确认提交');p=self.pending;self.pending=None;v=self._preview(p['request']);old=p['preview']
         if not all(v[k]==old[k]for k in ('preview_token','candidate_source_sha256','approved_spec_sha256','candidate_revision')):
@@ -190,6 +236,33 @@ class DesktopController:
         self.stale=True;self.edit_enabled=False
         new=safe_pin(x['program']);g=x['gate'];need(x.get('previous_program')==oldpin and new['store_id']==oldpin['store_id']and new['revision']==oldpin['revision']+1 and new['source_sha256']==v['candidate_source_sha256']and g['status']=='tested'and g['spec_sha']==v['approved_spec_sha256']and g['program_sha']==new['source_sha256']and len(g['cases'])>0 and newpath.is_file()and read_json(newpath)==new,'E_GATE','原提交回执或新 Pin 与确认不符；请明确核查当前版本');self.open_project(self.directory,newpath);return x
 
+def raise_error(e):raise e
+
+class DesktopWorker:
+    """Single controller operation on a worker; result consumption only by UI owner.
+    No Tk object is ever passed to the worker. No cancellation or second job.
+    """
+    def __init__(self):
+        self.owner=threading.get_ident();self.thread=None;self.results=queue.Queue(maxsize=1)
+    @property
+    def busy(self):return self.thread is not None
+    def _owner(self):need(threading.get_ident()==self.owner,'E_SCOPE','仅界面主线程调度')
+    def submit(self,operation):
+        self._owner();need(not self.busy,'E_BUSY','原操作尚未返回；不要重复执行')
+        def work():
+            try:r=(True,operation())
+            except Exception as e:r=(False,e)
+            self.results.put(r)
+        self.thread=threading.Thread(target=work,name='bind-desktop-operation',daemon=False)
+        try:self.thread.start()
+        except Exception:self.thread=None;raise
+    def poll(self):
+        self._owner()
+        if not self.busy or self.thread.is_alive():return None
+        self.thread.join();self.thread=None
+        try:return self.results.get_nowait()
+        except queue.Empty:return (False,IDEError('E_ENGINE','原操作返回不可确认，请明确核查版本'))
+
 class DesktopWindow:
     """Native Tk widgets. This class never starts Studio or a web browser."""
     def __init__(self,root,controller):
@@ -197,25 +270,41 @@ class DesktopWindow:
         from tkinter import ttk,filedialog,messagebox,simpledialog
         self.tk,self.ttk,self.files,self.msg,self.ask=tk,ttk,filedialog,messagebox,simpledialog
         self.root,self.c=root,controller;self.selected=None
+        self.worker=DesktopWorker();root.protocol("WM_DELETE_WINDOW",self.close_window)
         root.title('Bind 0.1 · 桌面学习工作台');root.geometry('1100x740');root.minsize(800,520)
         bar=ttk.Frame(root,padding=8);bar.pack(fill='x');self.template=tk.StringVar(value='graph');ttk.Combobox(bar,textvariable=self.template,values=tuple(TEMPLATES),state='readonly',width=9).pack(side='left')
-        for name,fn in [('新建练习',self.new_demo),('检查/创建新工程',self.new_project),('打开已接受工程',self.open_folder),('读取当前版本',self.latest),('运行入口',self.run_program),('编译',self.compile_program),('开启叶值编辑',self.enable)]:ttk.Button(bar,text=name,command=lambda fn=fn:self.perform(fn)).pack(side='left',padx=2)
+        for name,fn in [('新建练习',self.new_demo),('检查/创建新工程',self.new_project),('打开已接受工程',self.open_folder),('读取当前版本',self.latest),('运行入口',self.run_program),('编译',self.compile_program),('开启图编辑',self.enable)]:ttk.Button(bar,text=name,command=lambda fn=fn:self.perform(fn)).pack(side='left',padx=2)
         self.status=tk.StringVar(value='默认只读 · 选择练习或打开已接受工程');ttk.Label(root,textvariable=self.status,wraplength=1000,padding=8).pack(fill='x')
         pane=ttk.Panedwindow(root,orient='horizontal');pane.pack(fill='both',expand=True,padx=8,pady=4)
         left=ttk.Frame(pane);pane.add(left,weight=1);ttk.Label(left,text='实际函数目录（分页）').pack(anchor='w');self.functions=tk.Listbox(left,exportselection=False,width=38);self.functions.pack(fill='both',expand=True);self.functions.bind('<<ListboxSelect>>',lambda e:self.perform(self.choose_function));ttk.Button(left,text='更多函数',command=lambda:self.perform(self.next_functions)).pack(fill='x');self.fids=[]
         mid=ttk.Frame(pane);pane.add(mid,weight=3);self.title=tk.StringVar(value='选一个函数');ttk.Label(mid,textvariable=self.title,wraplength=640).pack(fill='x');ttk.Label(mid,text='图中连线仅表示规范源结构包含，不是推测的数据流。').pack(anchor='w');cf=ttk.Frame(mid);cf.pack(fill='both',expand=True);self.canvas=tk.Canvas(cf,background='#f5f8fb',highlightthickness=0,width=580);sb=ttk.Scrollbar(cf,orient='vertical',command=self.canvas.yview);self.canvas.configure(yscrollcommand=sb.set);self.canvas.pack(side='left',fill='both',expand=True);sb.pack(side='right',fill='y');ttk.Button(mid,text='更多操作节点',command=lambda:self.perform(self.next_nodes)).pack(fill='x')
-        detail=ttk.Frame(pane);pane.add(detail,weight=2);ttk.Label(detail,text='实际节点 / 参数 / 结果').pack(anchor='w');self.details=tk.Text(detail,height=19,width=37,wrap='word',state='disabled');self.details.pack(fill='both',expand=True);ttk.Button(detail,text='预览同类型常量修改',command=lambda:self.perform(self.preview)).pack(fill='x');ttk.Button(detail,text='确认原门禁提交',command=lambda:self.perform(self.commit)).pack(fill='x')
+        detail=ttk.Frame(pane);pane.add(detail,weight=2);ttk.Label(detail,text='实际节点 / 参数 / 结果').pack(anchor='w');self.details=tk.Text(detail,height=19,width=37,wrap='word',state='disabled');self.details.pack(fill='both',expand=True);ttk.Button(detail,text='预览同类型常量修改',command=lambda:self.perform(self.preview)).pack(fill='x');ttk.Button(detail,text='新建函数并连接选中叶',command=lambda:self.perform(self.new_function)).pack(fill='x');ttk.Button(detail,text='展开真实调用函数',command=lambda:self.perform(self.expand)).pack(fill='x');ttk.Button(detail,text='确认原门禁提交',command=lambda:self.perform(self.commit)).pack(fill='x')
+    def close_window(self):
+        if self.worker.busy:
+            self.msg.showinfo('请等待原操作','正在执行原 Bind 操作，不能关闭并假定提交已取消。等待实际回执后再关闭。',parent=self.root);return
+        self.root.destroy()
+    def submit_operation(self,label,operation,finish):
+        self.worker.submit(operation);self.status.set(label+' · 原操作进行中（不可取消/重复提交）')
+        def poll():
+            r=self.worker.poll()
+            if r is None:self.root.after(40,poll);return
+            ok,value=r
+            if ok:self.perform(lambda:finish(value))
+            else:self.perform(lambda:raise_error(value))
+        self.root.after(40,poll)
     def perform(self,fn):
+        if self.worker.busy:
+            self.status.set('原操作尚未返回 · 请等待，不要重复操作');return
         try:self.status.set('正在读取或执行原 Bind CLI…');self.root.update_idletasks();fn()
         except (IDEError,OSError,ValueError,KeyError,TypeError)as e:
             code=getattr(e,'code','E_INPUT');self.status.set(code+' · '+str(e));self.msg.showerror('操作未完成',code+'\n'+str(e),parent=self.root)
         finally:
-            if self.c.stale:self.selected=None;self.status.set('E_STALE · 旧版本失效，明确读取当前版本后再操作')
+            if not self.worker.busy and self.c.stale:self.selected=None;self.status.set('E_STALE · 旧版本失效，明确读取当前版本后再操作')
     def output(self,text):
         self.details.configure(state='normal');self.details.delete('1.0','end');self.details.insert('end',text);self.details.configure(state='disabled')
     def notice(self,text):self.status.set(text)
     def project_status(self):
-        p=self.c.pin;return f"{self.c.directory.name} · 版本 {p['revision']} · {len(self.c.nav['rows'])}/{self.c.nav['total']} 函数 · {'已明确开启叶值编辑'if self.c.edit_enabled else '默认只读'}"
+        p=self.c.pin;return f"{self.c.directory.name} · 版本 {p['revision']} · {len(self.c.nav['rows'])}/{self.c.nav['total']} 函数 · {'已明确开启图编辑'if self.c.edit_enabled else '默认只读'}"
     def show_nav(self):
         self.functions.delete(0,'end');self.fids=[]; self.canvas.delete('all');self.selected=None
         for r in self.c.nav['rows']:
@@ -273,7 +362,7 @@ class DesktopWindow:
             self.canvas.create_rectangle(x,y,x+360,y+40,fill=color,outline='#7691ac',tags=(tag,));self.canvas.create_text(x+8,y+20,anchor='w',text=n['node_id']+'  '+n['label'],width=345,tags=(tag,));self.canvas.tag_bind(tag,'<Button-1>',lambda e,n=n:self.perform(lambda:self.select_node(n)))
         self.canvas.configure(scrollregion=(0,0,620,max(300,len(ordered)*54+40)));self.notice(self.project_status())
     def select_node(self,n):
-        self.selected=n;v=n['value'];text=n['node_id']+' · '+n['label']+'\n实际位置：'+' / '.join(map(str,n['path']))+'\n节点身份：'+n['node_sha'];
+        self.c.pending=None;self.selected=n;v=n['value'];text=n['node_id']+' · '+n['label']+'\n实际位置：'+' / '.join(map(str,n['path']))+'\n节点身份：'+n['node_sha'];
         if isinstance(v,dict)and v.get('op')=='call':text+='\n实际调用目标：'+str(v.get('target'))+'\n有序实参 PortID：'+', '.join(str(q.get('port_id'))for q in v.get('args',[]))
         self.output(text);self.notice(self.project_status())
     def run_program(self):
@@ -289,14 +378,21 @@ class DesktopWindow:
                 if v is None:return
                 args[p['abi_name']]=v
         if self.msg.askyesno('运行当前版本','实际执行原入口，不授予宿主能力或批准新规则。继续？',parent=self.root):
-            x=self.c.run(args,True);self.output('实际返回：'+display_scalar(x['core']['value'])+'\n步骤：'+str(x['core']['steps'])+'\n原版本：'+str(self.c.pin['revision']));self.notice(self.project_status())
+            c=self.c;values=dict(args)
+            def finish(x):
+                self.output('实际返回：'+display_scalar(x['core']['value'])+'\n步骤：'+str(x['core']['steps'])+'\n原版本：'+str(c.pin['revision']));self.notice(self.project_status())
+            self.submit_operation('运行',lambda:c.run(values,True),finish)
     def compile_program(self):
         p=self.files.asksaveasfilename(parent=self.root,title='新建原生可执行文件（不可覆盖）',initialfile='app.elf')
         if p and self.msg.askyesno('原生编译','重新执行原独立 Gate 并生成新的原生文件。继续？',parent=self.root):
-            x=self.c.compile(p,True);self.output('原生文件：'+str(x['artifact'])+'\n原门禁：'+str(x['native_case_count']));self.notice(self.project_status())
+            c=self.c
+            def finish(x):
+                self.output('原生文件：'+str(x['artifact'])+'\n原门禁：'+str(x['native_case_count']));self.notice(self.project_status())
+            self.submit_operation('原生编译',lambda:c.compile(p,True),finish)
     def enable(self):
-        if self.msg.askyesno('开启当前工程叶值编辑','仅此普通图工程，逐个预览并另确认原门禁小提交；不授予宿主能力或改规则。继续？',parent=self.root):self.c.enable_edit(True);self.notice(self.project_status())
+        if self.msg.askyesno('开启当前工程图编辑','仅此普通图工程，逐个预览并另确认原门禁小提交；不授予宿主能力或改规则。继续？',parent=self.root):self.c.enable_edit(True);self.notice(self.project_status())
     def preview(self):
+        self.c.pending=None
         need(self.selected is not None,'E_REFERENCE','选择当前实际常量节点');v=self.selected['value'];need(isinstance(v,dict)and v.get('op')=='const','E_SCOPE','只修改已有常量叶');kind=scalar_kind(v.get('value'));need(kind is not None,'E_SCOPE','目前仅整数、布尔、文本');
         if kind=='bool':
             b=self.msg.askyesnocancel('常量','新布尔值：是 true / 否 false',parent=self.root)
@@ -305,9 +401,48 @@ class DesktopWindow:
         else:s=self.ask.askstring('修改常量','输入新的同类型常量',initialvalue=display_scalar(v['value']),parent=self.root)
         if s is None:return
         x=self.c.preview_leaf(self.selected['node_id'],s);self.output('待确认实际预览\n节点：'+x['node_id']+'\n原值：'+display_scalar(x['old'])+'\n新值：'+display_scalar(x['new'])+'\n候选版本：'+str(x['candidate_revision'])+'\n原批准不改，完整独立 Gate 尚未运行。');self.notice('只读预览通过，未提交')
+    def new_function(self):
+        self.c.pending=None
+        need(self.selected is not None,'E_REFERENCE','选择现有字面值或引用叶')
+        node=self.selected['node_id'];member=self.ask.askstring('新私有函数','明确稳定函数名（英文字母/数字/下划线）',parent=self.root)
+        if member is None:return
+        label=self.ask.askstring('函数显示名','明确显示名称',parent=self.root)
+        if label is None:return
+        param=self.ask.askstring('正式参数','明确参数名（英文字母/数字/下划线）',parent=self.root)
+        if param is None:return
+        kind=self.ask.askstring('参数与返回类型','明确选择 i64 / bool / text（返回此输入）',parent=self.root)
+        if kind is None:return
+        d=self.c.draft_function(node,member,label,param,kind)
+        opts={str(i+1):v for i,v in enumerate(d['caller_ports'])}
+        text='新函数 '+d['definition_id']+'，新端口 '+d['new_port_id']+'，返回该端口。\n选择旧叶 '+node+' 的输入来源：\n0：明确字面值\n'+'\n'.join(i+'：'+v['name']+' ['+v['id']+']'for i,v in opts.items())
+        choice=self.ask.askstring('连接新函数',text,parent=self.root)
+        if choice is None:return
+        need(choice=='0' or choice in opts,'E_PENDING','明确选择一个实际来源')
+        if choice=='0':
+            value=self.ask.askstring('输入字面值','明确填写 '+kind+' 值（bool: true/false）',parent=self.root)
+            if value is None:return
+            mode='literal'
+        else:mode='port';value=opts[choice]['id']
+        x=self.c.preview_function(d,mode,value)
+        self.output('待确认实际预览\n新函数：'+x['definition_id']+'\n连接旧节点：'+x['node_id']+'（保留身份）\n新端口：'+x['port_id']+'\n输入：'+('正式端口 '+x['binding']['id'] if x['binding']['op']=='ref' else display_scalar(x['binding']['value']))+'\n原批准不改，完整 Gate 尚未运行。')
+        self.notice('只读函数连接预览，未提交')
+    def expand(self):
+        need(self.selected is not None,'E_REFERENCE','选择实际调用节点')
+        self.render(self.c.expand_call(self.selected['node_id']))
     def commit(self):
         if self.msg.askyesno('确认原门禁提交','仅提交刚才精确预览；原独立规则全部通过才更新，否则原版本不动。确认？',parent=self.root):
-            self.c.commit(True);self.show_nav();self.notice('原门禁通过，新版本已接受；保存到新 Pin。旧 Pin 保留。')
+            c=self.c
+            def operation():
+                try:return c.commit(True)
+                except BaseException as e:
+                    # Timeout/transport/unknown receipt cannot establish whether
+                    # original CAS accepted. Block retry until explicit re-open.
+                    if not isinstance(e,IDEError) or e.code in ('E_RESOURCE','E_ENGINE','E_GATE','E_PIN','E_VIEW_AFTER_CREATE'):
+                        c.stale=True;c.edit_enabled=False;c.pending=None
+                    raise
+            def finish(x):
+                self.show_nav();self.notice('原门禁通过，新版本已接受；保存到新 Pin。旧 Pin 保留。')
+            self.submit_operation('原门禁提交',operation,finish)
 
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--bind',type=Path,default=Path(__file__).resolve().with_name('bind'),help='精确已安装当前 Bind CLI（默认同目录）');a=p.parse_args(argv)

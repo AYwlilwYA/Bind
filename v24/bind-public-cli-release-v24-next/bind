@@ -1654,7 +1654,7 @@ def main():
         import project_file_recipe
         return project_file_recipe.invoke(args,root=ROOT,cli=HERE/'bind')
     if args.command=='project' and args.project_action=='library':
-        need(rawsha(HERE/'project_library_workflow.py')=='852b97e7f0263f516cf0b0a0508a945353493963a7c74789d10646273c3f2ea3','E_ENGINE','exact project library workflow adapter differs')
+        need(rawsha(HERE/'project_library_workflow.py')=='5e63c592a8a43ce2b3cda24e35b37b0d6e6f5eb447d7708593f364984ebfa42e','E_ENGINE','exact project library workflow adapter differs')
         import project_library_workflow
         return project_library_workflow.invoke(args,root=ROOT,cli=HERE/'bind')
     import standard_capabilities

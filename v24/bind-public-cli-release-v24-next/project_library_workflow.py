@@ -4,7 +4,7 @@ No network, automatic versions, arbitrary commands, approvals or host grant infe
 """
 from pathlib import Path
 import hashlib,importlib.util,json,os,shutil,subprocess,sys,tempfile
-TOOL='bind-v64-library-workflow-active/source/library_project.py';TOOL_SHA='d4bd372ef209aaf5d255a279017c4348f41f58574f03caf7f536bac8bfb05b54'
+TOOL='bind-v107-current-library-workflow/source/library_project.py';TOOL_SHA='747112f72f9104889d0b4070aed192a1edd61e5f8c49e67373f12c7f120e4850'
 def register(q):
  p=q.add_parser('library',help='Find, package, install, consume and explicitly upgrade local ordinary libraries');s=p.add_subparsers(dest='library_action',required=True)
  def archives(a):
@@ -24,7 +24,7 @@ def need(ok,code,message):
 def rawhash(p):
  with Path(p).open('rb')as f:return hashlib.file_digest(f,'sha256').hexdigest()
 def load(root,cli):
- p=root/TOOL;manifest=json.loads((cli.parent/'PACK-MANIFEST.json').read_bytes());need(p.is_file()and not p.is_symlink()and p.resolve()==p and rawhash(p)==TOOL_SHA and manifest['files'].get(TOOL,{}).get('sha256')==TOOL_SHA,'E_ENGINE','exact installed V64 library workflow helper required');s=importlib.util.spec_from_file_location('bind_existing_library_workflow_v64',p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
+ p=root/TOOL;manifest=json.loads((cli.parent/'PACK-MANIFEST.json').read_bytes());need(p.is_file()and not p.is_symlink()and p.resolve()==p and rawhash(p)==TOOL_SHA and manifest['files'].get(TOOL,{}).get('sha256')==TOOL_SHA,'E_ENGINE','exact installed current library workflow helper required');s=importlib.util.spec_from_file_location('bind_existing_library_workflow_v64',p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
 
 def output_path(p,root):need(not Path(p).resolve().is_relative_to(root),'E_OUTPUT','choose local output outside the installed kit')
 def locked_rows(receipt):
@@ -90,7 +90,7 @@ def invoke(a,root,cli):
    else:z=w.upgrade_plan(a)
    # Existing workflow writes original authority/preview before this receipt;
    # local archive identifiers are supplementary provenance, not another lock.
-   z['explicit_local_archives']=[{'archive_sha256':r['archive_sha256'],'application':r['application'],'checked_entry':r['checked_build']['entry'],'exact_members':locked_rows(r)}for r in x.receipts];z['scope']='actual selected package archive verification + original V64 library workflow; no new approval inferred'
+   z['explicit_local_archives']=[{'archive_sha256':r['archive_sha256'],'application':r['application'],'checked_entry':r['checked_build']['entry'],'exact_members':locked_rows(r)}for r in x.receipts];z['scope']='actual selected package archive verification + exact current library workflow; no new approval inferred'
    if x.receipts:
     dest=(a.directory if action=='prepare'else a.output).resolve()/'local-archives.receipt.json'
     receipt={'schema':'bind-local-archive-provenance-receipt-v1','action':action,'program':z.get('program'),'base_program':z.get('base_program'),'lock_sha256':z.get('lock_sha256'),'draft_sha256':z.get('draft_sha256'),'preview_token':z.get('preview_token'),'archive_receipts':z['explicit_local_archives'],'authority':'supplementary exact archive provenance only; original lock/Project owns program, approval and execution'}

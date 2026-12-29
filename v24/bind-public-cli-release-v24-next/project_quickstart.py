@@ -35,7 +35,7 @@ def register(subs):
  if digest(Path(__file__).resolve().parent/'project_file_recipe.py')!='d428db609c818fd898e5d278aec7ebda7e45fe3bd44e4eef35edb41188fe2faa':raise ValueError('exact file recipe adapter differs')
  import project_file_recipe
  project_file_recipe.register(q)
- if digest(Path(__file__).resolve().parent/'project_library_workflow.py')!='852b97e7f0263f516cf0b0a0508a945353493963a7c74789d10646273c3f2ea3':raise ValueError('exact library workflow adapter differs')
+ if digest(Path(__file__).resolve().parent/'project_library_workflow.py')!='5e63c592a8a43ce2b3cda24e35b37b0d6e6f5eb447d7708593f364984ebfa42e':raise ValueError('exact library workflow adapter differs')
  import project_library_workflow
  project_library_workflow.register(q)
  doc=q.add_parser('doctor',help='Identify newest complete install, entry and core; no writes by default')
