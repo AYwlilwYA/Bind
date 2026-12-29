@@ -573,6 +573,9 @@ def parser():
     stmt_submit=subs.add_parser('repropose-statement-edit',help='read-only exact historical statement insertion/deletion on enabled engineering scope')
     for k in ('workspace','base-pin','current-pin','request-file'):stmt_submit.add_argument('--'+k,type=Path,required=True)
     stmt_submit.add_argument('--preview-token',required=True);stmt_submit.add_argument('--max-bytes',type=int,default=65536)
+    graph_reproposal=subs.add_parser('repropose-graph-edit',help='explicit adjacent accepted graph history: fresh checked proposal only, no old token reuse or commit')
+    for k in ('workspace','base-pin','current-pin','request-file','cache-dir'):graph_reproposal.add_argument('--'+k,type=Path,required=True)
+    graph_reproposal.add_argument('--max-bytes',type=int,default=8192)
     init=subs.add_parser('init',help='explicit new flat source workspace or verified bundle fork; never migrate old DB')
     for k in ('workspace','database','policy'):
         init.add_argument('--'+k,type=Path,required=True)
@@ -1022,7 +1025,7 @@ def invoke_core(args,program,source,ws,work):
         for flag in ('stdlib_input','stdlib_output','loopback_port','loopback_timeout_ms','loopback_max_response','listen_port','listen_timeout_ms','listen_max_request','listen_max_response','listen_max_requests'):
             val=getattr(args,flag)
             if val is not None:cmd+=['--'+flag.replace('_','-'),str(val)]
-        if snapshot_requested:
+        if snapshot_requested or 'sqlite-snapshot-session' in args.allow_host:
             for flag in ('sqlite_input','sqlite_output'):
                 val=getattr(args,flag)
                 if val is not None:cmd+=['--'+flag.replace('_','-'),str(val.absolute())]
@@ -1161,6 +1164,9 @@ def compile_direct(args,program,source,ws,work):
         elif engine_hash=='99bb463fe1c24dbe3d0c7bfc37ffd8c2410b9bb96d5b60eb9cc3997a7087076c':
             helper=ROOT/'bind-native-v48-list-concat-next/shared_native_compile.py'
             expected_helper='5db889cab0b7cea74c0601af6b41c009997d715d287017714143d5375ac2094f'
+        elif engine_hash=='e221be26149e3f7067dcc3da11a3f2688ae14f34cf9d49b4ef2963d368ed2d9b':
+            helper=ROOT/'bind-v95-http-sqlite-snapshot/shared_native_compile.py'
+            expected_helper='47154ef68ff189cca6e6e8adaf7d4495616896205e6bfde59c2933a998bd94d8'
         elif engine_hash=='c444d1b710bc943e4244cf2ab1b6a608dbc0f6a2b2804eaff488c10544863714':
             helper=ROOT/'bind-v94-http-sqlite-session/shared_native_compile.py'
             expected_helper='45d4ae1f4ff9c719fccee23aa1a13f8358057821e55d4d57cac0ba265e349436'
@@ -1537,6 +1543,19 @@ def composed_source_query(ws,program,source,req,auth,gate,context_options=None):
 
 def main():
     main_parser=parser();args=main_parser.parse_args()
+    if args.command=='compile' and getattr(args,'core_sha256',None)=='e221be26149e3f7067dcc3da11a3f2688ae14f34cf9d49b4ef2963d368ed2d9b':
+        need(args.emit=='shared-native-executable' and args.workspace is None and not args.standard,'E_TARGET_UNSUPPORTED','SQLite snapshot session native requires explicit detached source/linked package and matched shared-native-executable kit')
+    if args.command=='run' and 'sqlite-snapshot-session' in args.allow_host:
+        http='stdlib-http-loopback-sequential' in args.allow_host
+        fields=('listen_port','listen_timeout_ms','listen_max_request','listen_max_response','listen_max_requests')
+        need(len(args.allow_host)==(2 if http else 1) and set(args.allow_host)==(set(('sqlite-snapshot-session','stdlib-http-loopback-sequential')) if http else set(('sqlite-snapshot-session',))),'E_FFI_DENIED','explicit separate snapshot session and optional exact sequential grant only')
+        need((args.sqlite_input is not None or args.sqlite_output is not None) and (all(getattr(args,k,None) is not None for k in fields) if http else not any(getattr(args,k,None) is not None for k in fields)) and not any(getattr(args,k,None) is not None for k in ('loopback_port','loopback_timeout_ms','loopback_max_response')),'E_FFI_DENIED','explicit snapshot endpoint and optional independently authorized listener required')
+        if http:need(1<=args.listen_port<=65535 and 1<=args.listen_timeout_ms<=10000 and 1<=args.listen_max_request<=4096 and 1<=args.listen_max_response<=4096 and 1<=args.listen_max_requests<=32,'E_INPUT','explicit sequential listener bounds exceeded')
+        need(args.workspace is None and not args.standard and args.mode=='interpreted' and not args.scheduler and not args.language_profile and not any(getattr(args,k,None) is not None for k in ('stdlib_input','stdlib_output','heap_objects','trace_limit','quantum','until','max_turns','cells','post','cancel','root','checked_evidence','evidence_dir','approved_target','approved_target_sha256','branch_evidence','causal_evidence','target_case','target_occurrence')) and not getattr(args,'refine_roles',False),'E_TARGET_UNSUPPORTED','explicit detached ordinary synchronous snapshot session composition only; no workspace, arbitrary files or derived trace')
+        if not args.core_explicit:
+            need(args.core_sha256 in (None,'e221be26149e3f7067dcc3da11a3f2688ae14f34cf9d49b4ef2963d368ed2d9b'),'E_ENGINE','exact snapshot session interpreter core required')
+            args.core=ROOT/'bind-v95-http-sqlite-snapshot/bind-core-snapshot-session';args.core_sha256='e221be26149e3f7067dcc3da11a3f2688ae14f34cf9d49b4ef2963d368ed2d9b'
+        else:need(args.core_sha256=='e221be26149e3f7067dcc3da11a3f2688ae14f34cf9d49b4ef2963d368ed2d9b','E_ENGINE','explicit exact snapshot session interpreter core required')
     if args.command=='compile' and getattr(args,'core_sha256',None)=='c444d1b710bc943e4244cf2ab1b6a608dbc0f6a2b2804eaff488c10544863714':
         need(args.emit=='shared-native-executable' and args.workspace is None and not args.standard,'E_TARGET_UNSUPPORTED','SQLite memory session native requires explicit detached source/linked package and matched shared-native-executable kit')
     if args.command=='run' and 'sqlite-memory-session' in args.allow_host:
@@ -1552,7 +1571,7 @@ def main():
         else:need(args.core_sha256=='c444d1b710bc943e4244cf2ab1b6a608dbc0f6a2b2804eaff488c10544863714','E_ENGINE','explicit exact memory session interpreter core required')
     if args.command=='compile' and getattr(args,'core_sha256',None)=='b91fa83216ddc754eb21e6a2e7fc1e0743fa890bbf90f59a35ae513e301711d8':
         need(args.emit=='shared-native-executable' and args.workspace is None and not args.standard,'E_TARGET_UNSUPPORTED','sequential listener native requires explicit detached source/linked package and matched shared-native-executable kit')
-    if args.command=='run' and 'sqlite-memory-session' not in args.allow_host and ('stdlib-http-loopback-sequential' in args.allow_host or getattr(args,'listen_max_requests',None) is not None):
+    if args.command=='run' and 'sqlite-snapshot-session' not in args.allow_host and 'sqlite-memory-session' not in args.allow_host and ('stdlib-http-loopback-sequential' in args.allow_host or getattr(args,'listen_max_requests',None) is not None):
         need(args.allow_host==['stdlib-http-loopback-sequential'] and all(getattr(args,k,None) is not None for k in ('listen_port','listen_timeout_ms','listen_max_request','listen_max_response','listen_max_requests')) and not any(getattr(args,k,None) is not None for k in ('loopback_port','loopback_timeout_ms','loopback_max_response')),'E_FFI_DENIED','explicit sole sequential listener grant, port, cumulative timeout, byte bounds and count required')
         need(1<=args.listen_port<=65535 and 1<=args.listen_timeout_ms<=10000 and 1<=args.listen_max_request<=4096 and 1<=args.listen_max_response<=4096 and 1<=args.listen_max_requests<=32,'E_INPUT','explicit sequential listener bounds exceeded')
         need(args.workspace is None and not args.standard and args.mode=='interpreted' and not args.scheduler and not args.language_profile and not any(getattr(args,k,None) is not None for k in ('stdlib_input','stdlib_output','sqlite_input','sqlite_output','heap_objects','trace_limit','quantum','until','max_turns','cells','post','cancel','root','checked_evidence','evidence_dir','approved_target','approved_target_sha256','branch_evidence','causal_evidence','target_case','target_occurrence')) and not getattr(args,'refine_roles',False),'E_TARGET_UNSUPPORTED','explicit detached ordinary synchronous sequential listener only; no workspace, other capability or derived trace')
@@ -1659,7 +1678,7 @@ def main():
     if args.command=='compile' and args.core_sha256==SQLITE_SNAPSHOT_CORE_SHA256:
         need(False,'E_TARGET_UNSUPPORTED','sqlite-snapshot-local is an explicit interpreted foreign-resource profile; no native fallback')
     if args.command=='run' and (args.sqlite_input is not None or args.sqlite_output is not None):
-        need('sqlite-snapshot-local' in args.allow_host,'E_FFI_DENIED','SQLite snapshot endpoints require explicit sqlite-snapshot-local grant')
+        need('sqlite-snapshot-local' in args.allow_host or 'sqlite-snapshot-session' in args.allow_host,'E_FFI_DENIED','SQLite snapshot endpoints require explicit snapshot grant')
     if args.command=='compile-large-workspace':
         import large_workspace_native
         return large_workspace_native.invoke(args,Workspace,exact_config,read_json,HERE/'bind',publish_files)
@@ -1837,6 +1856,12 @@ def main():
         try:
             import standard_mother_small_submit
             return standard_mother_small_submit.reconcile(w,read_json(args.base_pin),read_json(args.current_pin),read_json(args.request_file),args.preview_token,args.max_bytes)
+        finally:w.close()
+    if args.command=='repropose-graph-edit':
+        config=exact_config(args.workspace);w=Workspace(config,write=False)
+        try:
+            import standard_graph_reproposal
+            return standard_graph_reproposal.reconcile(w,read_json(args.base_pin),read_json(args.current_pin),read_json(args.request_file),args.cache_dir,args.max_bytes)
         finally:w.close()
     if args.command=='repropose-statement-edit':
         config=exact_config(args.workspace);w=Workspace(config,write=False)

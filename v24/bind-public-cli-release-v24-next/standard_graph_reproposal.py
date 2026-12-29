@@ -1,0 +1,92 @@
+"""Explicit checked re-proposal for a distinct, unchanged stable owner.
+
+Authenticated accepted history is a read-set witness, not permission or
+semantic equivalence. The actual current authority makes the new preview.
+No old preview token is accepted, no source or approval is ever published.
+"""
+from flat_profile import need,sha,canon,at
+import standard_graph_move as gm
+import standard_direct_large as dl
+import statement_history_index as sh
+import statement_small_submit as st
+from standard_mother_small_submit import envelope
+import graph_index_v34 as ix
+
+EXPR=('standard_replace_node_v1','standard_replace_leaf_v1')
+
+def expr_anchor(rd,req):
+    q=req['node_id']
+    need(rd.node_state(q)=='live' and rd.has('node-meta',q),'E_CONFLICT','stable expression no longer live')
+    z=rd.get('node-meta',q)['node'];f=z['definition_id']
+    need(z['kind']=='expr' and z['node_sha']==req['old_node_sha'],'E_CONFLICT','exact old expression has changed')
+    need(rd.has('statement-owner',f),'E_CACHE','exact selected owner registry absent')
+    p=sh.proof(rd)
+    return {'definition_id':f,'definition_sha256':p['definition_fingerprints'][f],
+            'owner_identity_registry_sha256':rd.get('statement-owner',f)['owner_identity_registry_sha256'],
+            'node_id':q,'path':z['path'],'node_sha256':z['node_sha']}
+
+def anchor(rd,req):
+    if req['op'] in EXPR:return expr_anchor(rd,req)
+    a,_,why=sh.anchor(rd,req)
+    need(a is not None and not why,'E_CONFLICT','explicit stable block/neighbor/statement anchors changed')
+    return a
+
+def current_anchor(s,req):
+    if req['op'] not in EXPR:return st.facts(s,req)
+    registry=s['relation_report']['identity_registry'];q=req['node_id']
+    need(q in registry['live'],'E_CONFLICT','selected expression not live')
+    z=registry['live'][q];f=z['definition_id'];d=dl.canonical_defs(s)[f]
+    need(z['kind']=='expr' and sha(at(d,z['path']))==req['old_node_sha'],'E_CONFLICT','current exact old expression differs')
+    return {'definition_id':f,'definition_sha256':sha(d),'owner_identity_registry_sha256':sha({i:v for i,v in registry['live'].items()if v['definition_id']==f}),
+            'node_id':q,'path':z['path'],'node_sha256':req['old_node_sha']}
+
+def reconcile(ws,old,new,req,cache,max_bytes):
+    need(ws.kind=='flat' and ws.c.get('edit_profile')==gm.PROFILE and type(ws.impl.profile)is gm.Profile,'E_SCOPE','exact ordinary Graph-move authority only')
+    need(type(max_bytes)is int and 4096<=max_bytes<=65536,'E_RESOURCE','bounded response')
+    old=ix.pincheck(old);new=ix.pincheck(new)
+    need(old['store_id']==new['store_id']==ws.c['store_id'] and old['source_schema']==new['source_schema'] and type(old['revision'])is int and old['revision']+1==new['revision'],'E_PIN','adjacent exact same-store accepted ProgramPins required')
+    need(isinstance(req,dict) and req.get('op') in (*EXPR,sh.INSERT,sh.DELETE),'E_SCOPE','existing stable expression/statement operations only')
+    if req['op'] in EXPR:
+        need(set(req)=={'op','node_id','old_node_sha','value'} and ix.node_serial(req['node_id'])is not None and req['node_id'][0]=='N' and ix.hexhash(req['old_node_sha']) and isinstance(req['value'],dict) and len(canon(req['value']))<=32768,'E_QUERY','explicit bounded expression replacement only')
+    else:sh.request_anchor(req,ix.node_serial)
+    root=ix.cache_root(cache,False);key=ix.keyfile(root,False)
+    metrics={k:0 for k in ('authenticated_records','authenticated_payload_bytes','source_bytes_read','semantic_full_scans','cache_files_opened','chain_depth','direct_record_reads','inherited_record_reads')}
+    readers=[]
+    try:
+        for p in (old,new):readers.append(ix.IndexReader(root,key,p,metrics))
+        b,a=readers;bp,ap=sh.proof(b),sh.proof(a)
+        need(bp['profile']==ap['profile']==gm.PROFILE and ap['accepted_parent_snapshot_sha256']==old['snapshot_sha256'],'E_PIN','exact original profile and accepted parent required')
+        need(all(bp[k]==ap[k] for k in ('approved_spec_sha256','original_engine_pins_sha256','declared_project_envelope_sha256')),'E_CONFLICT','policy, engine or non-body declaration envelope changed')
+        x,y=anchor(b,req),anchor(a,req)
+        need(canon(x)==canon(y),'E_CONFLICT','whole owner or stable identity registry changed; no automatic merge')
+        before,after=bp['definition_fingerprints'],ap['definition_fingerprints']
+        need(set(before)==set(after)==a.ids==b.ids,'E_CACHE','exact definition directory mismatch')
+        changed=sorted(f for f in before if before[f]!=after[f])
+    finally:
+        for r in readers:r.close()
+    # Read the authoritative current snapshot once, verifying policy/engine,
+    # identity and full original snapshot by the real existing Workspace.
+    s=ws.read(new)
+    need(not s["source"]["role_scope"] and not s["source"]["types"],"E_SCOPE","ordinary role-free graph re-proposal only")
+    need(s['parent']==old['snapshot_sha256'] and s['approved_spec_sha']==ap['approved_spec_sha256'] and sha(s['engine_pins'])==ap['original_engine_pins_sha256'] and envelope(s)==ap['declared_project_envelope_sha256'],'E_PIN','actual current authority and authenticated evidence differ')
+    need(canon(current_anchor(s,req))==canon(y),'E_CONFLICT','actual current owner/anchor differs from authenticated read-set')
+    candidate,_,pv=ws.impl.profile.plan(s,req)
+    need(pv['program']==new and pv['request']==req and pv['candidate_source_sha256']==sha(candidate) and pv['runtime_cases']=='not_run_in_preview','E_PIN','actual original planner receipt differs')
+    r=s['relation_report']['identity_registry'];allocated=pv['change'].get('allocated_node_ids',[])
+    need(not((set(r['live'])|set(r['retired']))&set(allocated)),'E_DIFF','fresh provisional allocation collides with accepted identity')
+    # Original actual planner computes token over the full report. Return only
+    # exact token + hashes and bounded identity changes, not the full graph.
+    # Nothing authorizes a commit; another writer can invalidate this pin.
+    brief={k:pv[k] for k in ('preview_token','candidate_source_sha256','candidate_revision','checked_receipt_sha256','approved_spec_sha256','status','runtime_cases')}
+    brief['identity_registry_sha256']=sha(pv['identity_registry'])
+    brief['allocation_count']=len(allocated);brief['allocation_sha256']=sha(allocated)
+    brief['allocation_prefix']=allocated[:64]
+    out={'ok':True,'status':'fresh_checked_proposal_execution_pending','base_program':old,'current_program':new,'request':req,'new_preview':brief,
+         'owner':y['definition_id'],'owner_sha256':y['definition_sha256'],'owner_identity_registry_sha256':y['owner_identity_registry_sha256'],
+         'changed_definitions':changed[:32],'changed_definitions_omitted':max(0,len(changed)-32),'changed_definitions_sha256':sha(changed),
+         'authenticated_history_metrics':metrics,'current_original_authority_full_read':True,
+         'scope':'explicit adjacent exact history; whole unchanged owner and stable anchors; original current planner; not equivalence or old preview authentication',
+         'freshness':'current exact pin observed before planning; normal complete Gate and CAS required for explicit publication',
+         'authorization_granted':False,'committed':False}
+    need(len(canon(out))+1<=max_bytes,'E_BUDGET','bounded exact re-proposal response')
+    return out,0
