@@ -15,7 +15,7 @@ def register(subs,default_core):
     q.add_argument('--pin',type=Path,help='optional exact immutable source ProgramPin')
     q.add_argument('--core',type=Path,default=default_core)
     q.add_argument('--core-sha256')
-    q.add_argument('--target',choices=('js','c','java','c-abi','c-abi-native','c-abi-native-product'),required=True)
+    q.add_argument('--target',choices=('js','c','java','c-abi','c-abi-native','c-abi-native-product','c-abi-native-source'),required=True)
     q.add_argument('--standard',choices=('bind-0.1',),help='Java/C ABI target canonical source preflight; not business approval')
     q.add_argument('--java-package',help='explicit Java package')
     q.add_argument('--java-class',help='explicit Java public class')
@@ -27,6 +27,11 @@ def register(subs,default_core):
     q.add_argument('--manifest',type=Path,help='new derived artifact and source identity map (default OUTPUT.manifest.json)')
 
 def invoke(args,*,read_json,canon,file_pin,pin_validate,core_identity,publish_files,need):
+    if args.target=='c-abi-native-source':
+        need(not args.java_package and not args.java_class and not args.java_export,'E_INPUT','Java target options require explicit --target java')
+        need(hashlib.sha256((Path(__file__).resolve().parent/'source_native_cabi_target_cli.py').read_bytes()).hexdigest()=='d3902538d33dd72c679cf892adf7bccedb170ff0ae30e464097824545432b74c','E_ENGINE','exact source-built verifier native target CLI differs')
+        import source_native_cabi_target_cli
+        return source_native_cabi_target_cli.invoke(args,read_json=read_json,canon=canon,file_pin=file_pin,pin_validate=pin_validate,core_identity=core_identity,publish_files=publish_files,need=need)
     if args.target=='c-abi-native-product':
         need(not args.java_package and not args.java_class and not args.java_export,'E_INPUT','Java target options require explicit --target java')
         need(hashlib.sha256((Path(__file__).resolve().parent/'product_cabi_target_cli.py').read_bytes()).hexdigest()=='672afb4ce8224dd12a98b3536cfa87b461ee856bea60ac4c285aaf4be76a5d65','E_ENGINE','exact direct fixed product C ABI target CLI differs')
@@ -37,13 +42,13 @@ def invoke(args,*,read_json,canon,file_pin,pin_validate,core_identity,publish_fi
         need(hashlib.sha256((Path(__file__).resolve().parent/'native_cabi_target_cli.py').read_bytes()).hexdigest()=='a0b1ec98e838081c99b30183c782bc81cabbd2306e2feba9841accbb06413f50','E_ENGINE','exact direct native C ABI target CLI differs')
         import native_cabi_target_cli
         return native_cabi_target_cli.invoke(args,read_json=read_json,canon=canon,file_pin=file_pin,pin_validate=pin_validate,core_identity=core_identity,publish_files=publish_files,need=need)
-    need(args.cabi_fuel is None,'E_INPUT','native C ABI fuel only applies to --target c-abi-native or c-abi-native-product')
+    need(args.cabi_fuel is None,'E_INPUT','native C ABI fuel only applies to native C ABI targets')
     if args.target=='c-abi':
         need(not args.java_package and not args.java_class and not args.java_export,'E_INPUT','Java target options require explicit --target java')
         need(hashlib.sha256((Path(__file__).resolve().parent/'cabi_target_cli.py').read_bytes()).hexdigest()=='2f810dbfd9627292db52818d4ba7be28dd9608cec0e31480b6a232931b181828','E_ENGINE','exact C ABI target CLI differs')
         import cabi_target_cli
         return cabi_target_cli.invoke(args,read_json=read_json,canon=canon,file_pin=file_pin,pin_validate=pin_validate,core_identity=core_identity,publish_files=publish_files,need=need)
-    need(not args.cabi_export,'E_INPUT','C ABI export options require explicit --target c-abi, c-abi-native or c-abi-native-product')
+    need(not args.cabi_export,'E_INPUT','C ABI export options require explicit C ABI target')
     if args.target=='java':
         need(hashlib.sha256((Path(__file__).resolve().parent/'java_target_cli.py').read_bytes()).hexdigest()=='6eda53df158ec4a9e48423a5cd7cd01b1cc9c51c11c061149cce2fd0eae50082','E_ENGINE','exact Java target CLI differs')
         import java_target_cli

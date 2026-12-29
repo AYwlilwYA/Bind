@@ -40,15 +40,45 @@ def current_anchor(s,req):
     return {'definition_id':f,'definition_sha256':sha(d),'owner_identity_registry_sha256':sha({i:v for i,v in registry['live'].items()if v['definition_id']==f}),
             'node_id':q,'path':z['path'],'node_sha256':req['old_node_sha']}
 
+def request_admit(req):
+    need(isinstance(req,dict) and req.get('op') in (*EXPR,sh.INSERT,sh.DELETE),'E_SCOPE','existing stable expression/statement operations only')
+    if req['op'] in EXPR:
+        need(set(req)=={'op','node_id','old_node_sha','value'} and ix.node_serial(req['node_id'])is not None and req['node_id'][0]=='N' and ix.hexhash(req['old_node_sha']) and isinstance(req['value'],dict) and len(canon(req['value']))<=32768,'E_QUERY','explicit bounded expression replacement only')
+    else:sh.request_anchor(req,ix.node_serial)
+    return req
+
+def compact_actual(s,req,profile,program):
+    candidate,_,pv=profile.plan(s,req)
+    need(pv['program']==program and pv['request']==req and pv['candidate_source_sha256']==sha(candidate) and pv['runtime_cases']=='not_run_in_preview','E_PIN','actual original planner receipt differs')
+    r=s['relation_report']['identity_registry'];allocated=pv['change'].get('allocated_node_ids',[])
+    need(not((set(r['live'])|set(r['retired']))&set(allocated)),'E_DIFF','fresh provisional allocation collides with accepted identity')
+    need(type(pv['approval_impact'].get('pending_approval'))is bool and pv['editor_profile']==gm.PROFILE,'E_PIN','original planner approval/profile must be explicit')
+    brief={k:pv[k] for k in ('preview_token','candidate_source_sha256','candidate_revision','checked_receipt_sha256','approved_spec_sha256','status','runtime_cases','editor_profile')}
+    brief['approval_impact']={'pending_approval':pv['approval_impact']['pending_approval']}
+    brief['identity_registry_sha256']=sha(pv['identity_registry'])
+    brief['allocation_count']=len(allocated);brief['allocation_sha256']=sha(allocated)
+    brief['allocation_prefix']=allocated[:64]
+    return brief
+
+def compact_preview(ws,program,req,max_bytes):
+    # Initial explicit request at exactly the currently accepted Pin; no historical claim.
+    need(ws.kind=='flat' and ws.c.get('edit_profile')==gm.PROFILE and type(ws.impl.profile)is gm.Profile,'E_SCOPE','exact ordinary Graph-move authority only')
+    need(type(max_bytes)is int and 4096<=max_bytes<=65536,'E_RESOURCE','bounded response')
+    program=ix.pincheck(program);request_admit(req)
+    s=ws.read(program)
+    need(not s['source']['role_scope'] and not s['source']['types'],'E_SCOPE','ordinary role-free graph proposal only')
+    a=current_anchor(s,req);brief=compact_actual(s,req,ws.impl.profile,program)
+    result={'ok':True,'status':'fresh_checked_proposal_execution_pending','program':program,'current_program':program,'base_program':program,'request':req,'new_preview':brief,'owner':a['definition_id'],'owner_sha256':a['definition_sha256'],'owner_identity_registry_sha256':a['owner_identity_registry_sha256'],'changed_definitions':[],
+            'current_original_authority_full_read':True,'scope':'exact current original authority, original planner only; actual business Gate pending','authorization_granted':False,'committed':False}
+    need(len(canon(result))+1<=max_bytes,'E_BUDGET','bounded actual preview response')
+    return result,0
+
 def reconcile(ws,old,new,req,cache,max_bytes):
     need(ws.kind=='flat' and ws.c.get('edit_profile')==gm.PROFILE and type(ws.impl.profile)is gm.Profile,'E_SCOPE','exact ordinary Graph-move authority only')
     need(type(max_bytes)is int and 4096<=max_bytes<=65536,'E_RESOURCE','bounded response')
     old=ix.pincheck(old);new=ix.pincheck(new)
     need(old['store_id']==new['store_id']==ws.c['store_id'] and old['source_schema']==new['source_schema'] and type(old['revision'])is int and old['revision']+1==new['revision'],'E_PIN','adjacent exact same-store accepted ProgramPins required')
-    need(isinstance(req,dict) and req.get('op') in (*EXPR,sh.INSERT,sh.DELETE),'E_SCOPE','existing stable expression/statement operations only')
-    if req['op'] in EXPR:
-        need(set(req)=={'op','node_id','old_node_sha','value'} and ix.node_serial(req['node_id'])is not None and req['node_id'][0]=='N' and ix.hexhash(req['old_node_sha']) and isinstance(req['value'],dict) and len(canon(req['value']))<=32768,'E_QUERY','explicit bounded expression replacement only')
-    else:sh.request_anchor(req,ix.node_serial)
+    request_admit(req)
     root=ix.cache_root(cache,False);key=ix.keyfile(root,False)
     metrics={k:0 for k in ('authenticated_records','authenticated_payload_bytes','source_bytes_read','semantic_full_scans','cache_files_opened','chain_depth','direct_record_reads','inherited_record_reads')}
     readers=[]
@@ -70,17 +100,7 @@ def reconcile(ws,old,new,req,cache,max_bytes):
     need(not s["source"]["role_scope"] and not s["source"]["types"],"E_SCOPE","ordinary role-free graph re-proposal only")
     need(s['parent']==old['snapshot_sha256'] and s['approved_spec_sha']==ap['approved_spec_sha256'] and sha(s['engine_pins'])==ap['original_engine_pins_sha256'] and envelope(s)==ap['declared_project_envelope_sha256'],'E_PIN','actual current authority and authenticated evidence differ')
     need(canon(current_anchor(s,req))==canon(y),'E_CONFLICT','actual current owner/anchor differs from authenticated read-set')
-    candidate,_,pv=ws.impl.profile.plan(s,req)
-    need(pv['program']==new and pv['request']==req and pv['candidate_source_sha256']==sha(candidate) and pv['runtime_cases']=='not_run_in_preview','E_PIN','actual original planner receipt differs')
-    r=s['relation_report']['identity_registry'];allocated=pv['change'].get('allocated_node_ids',[])
-    need(not((set(r['live'])|set(r['retired']))&set(allocated)),'E_DIFF','fresh provisional allocation collides with accepted identity')
-    # Original actual planner computes token over the full report. Return only
-    # exact token + hashes and bounded identity changes, not the full graph.
-    # Nothing authorizes a commit; another writer can invalidate this pin.
-    brief={k:pv[k] for k in ('preview_token','candidate_source_sha256','candidate_revision','checked_receipt_sha256','approved_spec_sha256','status','runtime_cases')}
-    brief['identity_registry_sha256']=sha(pv['identity_registry'])
-    brief['allocation_count']=len(allocated);brief['allocation_sha256']=sha(allocated)
-    brief['allocation_prefix']=allocated[:64]
+    brief=compact_actual(s,req,ws.impl.profile,new)
     out={'ok':True,'status':'fresh_checked_proposal_execution_pending','base_program':old,'current_program':new,'request':req,'new_preview':brief,
          'owner':y['definition_id'],'owner_sha256':y['definition_sha256'],'owner_identity_registry_sha256':y['owner_identity_registry_sha256'],
          'changed_definitions':changed[:32],'changed_definitions_omitted':max(0,len(changed)-32),'changed_definitions_sha256':sha(changed),

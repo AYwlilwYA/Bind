@@ -1,0 +1,86 @@
+# 第一次使用 Bind 0.1：从公开源码安装纯值入门版
+**V66 已有**：可选 `--java-target` 的原受检普通标量 Java JAR 实际消费者166例；本地自家库统一 `project library` 和多入口精确目标影响需经验证相应精简/完整工具链，真实旧权限不自动迁移。 [Java JAR 入门](JAVA-SOURCE-STARTER-V72.zh-CN.md) · [本地自家库](../bind-v89-project-library/README.zh-CN.md)。
+
+**V63 已修复 V62 Studio 旧CLI身份回归，原严格校验不关闭；V72 独立源码冷安装已实际启动HTTP、读取真实add定义，默认提交关闭；独立精简工具链另有真实图形常用编辑/变量/签名小提交复验。源码入门器的完整历史安装专用 doctor/inspect 仍会拒绝，请优先使用本教程原CLI命令。**
+
+本说明适用于 V72 原创源码预览，不需要下载所有历史版本或第三方归档，也不需要知道 C++ 的写法。安装会用电脑上的准确工具链构建原有 Bind 纯值解释核心，并核对它是否与已经验证的历史核心逐字节相同。不冒充老版本，不自动批准你的业务规则。
+
+## 第一步：准备工具、安装
+
+实测环境：Debian Linux x86-64。WSL（Windows 子系统）须满足相同工具链条件，尚未独立实测；未验证原生 Windows、macOS 或 ARM。需要 Python 3、GNU make、patch、GCC/G++ 14.2.0-19（Debian 构建）、相同系统 zlib 开发静态库及系统开发头，磁盘预留约 200 MB。脚本不联网、不替你安装系统包。其他工具版本可能产生不同字节；若报 E_TOOLCHAIN 或 E_ENGINE，应停下准备相同工具链，不要改哈希。
+
+在 V72 GitHub 源码仓库根目录的终端，先按 [官方软件包准备和只读预检](SOURCE-TOOLCHAIN.zh-CN.md) 检查准确工具，再执行：
+
+~~~sh
+python3 v24/install-pure-starter-v72.py "$HOME/bind-source-starter"
+~~~
+
+须指定不存在的新目录。安装核验实际原核心 SHA-256 72505742891ee17969691164a8c8d711dd17690e85184164daa7f55d9fc9f6c8，并在独立临时目录试验三个练习，成功才独占发布安装目录；临时试验不会变成你的项目，旧文件不覆盖。
+
+## 第二步：第一个程序
+
+复制到终端：
+
+~~~sh
+B="$HOME/bind-source-starter/bind-public-cli-release-v24-next/bind"
+"$B" new-project --standard bind-0.1 --template hello --describe
+"$B" new-project --standard bind-0.1 --template hello --directory "$HOME/my-hello" --demo-policy hello-exact-v1
+cd "$HOME/my-hello"
+"$B" run --workspace workspace.json --pin pin.json --args-file input.json
+~~~
+
+第一行给工具起一个暂时的短名字 B。第二行显示演示规则；第三行只接受这个例子规则并创建新练习项目。最后 JSON 中 core.value 应为 hello bind。这是真正程序返回的文字，不是未经授权的系统打印操作。
+
+## 第三步：两个数相加、学习图编辑
+
+~~~sh
+"$B" new-project --standard bind-0.1 --template add --describe
+"$B" new-project --standard bind-0.1 --template add --directory "$HOME/my-add" --demo-policy add-three-cases-v1
+cd "$HOME/my-add"
+"$B" run --workspace workspace.json --pin pin.json --args-file input.json
+~~~
+
+输出 core.value 应为 5。add 函数只定义一次；其它函数连接真实端口。
+
+~~~sh
+"$B" new-project --standard bind-0.1 --template graph --describe
+"$B" new-project --standard bind-0.1 --template graph --directory "$HOME/my-graph" --demo-policy graph-four-cases-v1
+cd "$HOME/my-graph"
+python3 "$(dirname "$B")/studio.py" --workspace workspace.json
+~~~
+
+终端出现本机 http://127.0.0.1 地址后在浏览器打开。可以查看真实节点、共享函数的三处调用、复制和移动，默认只静态预览，不写入。停止后只有明确加入 --allow-graph-commit、接着在页面复核并确认，才可运行原独立业务门禁与版本检查。旧规则未通过时更新拒绝。不要添加其他授权选项来解决错误。
+
+本安装工具的独立测试覆盖 hello/add/graph 的 1/3/4 原业务演示案例与原同一已接受版本的 standard 能力查询入口。服务实际本地 HTTP 可启动；浏览器画面未在无浏览器引擎的构建环境完成渲染验证。停止服务按 Ctrl+C。
+
+## 当前范围和限制
+
+默认安装是精确原核心的普通纯值解释运行和图形入门子集，不是 V72 全量安装 kit。历史默认核心、native SDK、可选语言适配器、外部工具及库、跨平台/宿主权限不在这里。原生编译需要另外一套经验证的准确工具链资产；compile-large-workspace 会拒绝缺失 native kit。原检查不会关闭。完整 kit 的 project doctor / inspect 会明确拒绝本子集（E_INSTALL）；已接受项目可直接查询：
+
+~~~sh
+"$B" project standard --workspace workspace.json --pin pin.json --capabilities-only
+~~~
+
+若希望编译一个真正的限定混合标量原生程序，可选择独立新安装目录加 --native-scalars；[原生入门课程](NATIVE-SOURCE-STARTER-V72.zh-CN.md)。其他原生或工程能力请使用相应维护者验证的安装版。源码与原许可证一起保留，原冻结语言标准不因安装方式改变。旧项目不自动迁移，不重新授予旧权限。
+
+## 可选 C++20 入门
+
+选择全新安装目录，明确加 `--cpp-projects` 后安装器会检查原官方 libclang19 精确路径及哈希，真实运行两个受控 C++20 多文件往返示例；详见 [C++ 源码往返](CPP-SOURCE-STARTER-V72.zh-CN.md)。可与 `--native-scalars` 一起使用。不是复杂C++或全原生kit。
+
+## 可选真正普通库
+
+安装命令明确加 `--pure-libraries`，选择新的目录。六个原普通包和四个验证过的练习见 [本地普通标准库](PURE-LIBRARY-STARTER-V64.zh-CN.md)，[原库目录](../bind-v82-library-catalog/标准库目录.zh-CN.md)。
+
+注意：V72 的独立目标观察器和普通文件工程需要原精确附加运行时及明确独立批准，不在此源码入门器。详见 [文件工程](V65-FILE-WORKFLOW.zh-CN.md)。
+
+V67 已有 C/JDK reviewed 宿主库、有限本机HTTP和受影响目标复核；V68 新增原生本机HTTP、已有封闭SQLite和多入口目标工作台均需独立精确安装及明确授权，**不在此源入门器默认或可选范围**；原规则不因源码安装改变。
+
+原语和冻结语义没有改变；纯值入口的可选原生标量不是新原生网络能力。
+
+当前源码入门器必须安装原精确 `reviewed_catalog.json`（只读元数据），保证所有普通CLI解析与 `c-library list` 正常；实际list无任何宿主grant/执行。不是安装C/SQLite运行时或任意外部授权，inspect/prepare/run需对应原精确组件。
+
+V69 已有且V72保留可选 `--c-abi-target`：实际普通标量C ABI机器库和独立C/C++消费者各170例，详见 [C ABI入门](CABI-SOURCE-STARTER-V72.zh-CN.md)。V69的明确本机服务器/暖认证多入口目标工作台需对应原精确安装组件，不在新手源安装默认或C ABI范围。
+
+V72 新的直接AMD64 `c-abi-native` 必须使用原固定独立旧检查器，当前公开源入门只验证派生C ABI，不复制旧checker binary或放宽校验；顺序本机HTTP和SQLite内存会话组合需对应准确原生kit/各自授权，不在此默认范围。
+
+V72 增加明确可选 `--c-abi-native-source`，见 [从源构建新的独立校验器后直接输出机器C ABI](CABI-NATIVE-SOURCE-STARTER-V72.zh-CN.md)。普通纯标量限定范围，历史原 `c-abi-native` 与 POD 所需旧二进制闭包仍不在此源码安装中；不要改变旧 pin。没有完整宿主运行时或目录访问批准。

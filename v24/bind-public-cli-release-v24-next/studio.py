@@ -11,7 +11,7 @@ from studio_node_signature import expression_label,edge_view
 H=Path(__file__).resolve().parent;R=H.parent;B=H/'bind'
 MAX_BODY=128*1024;MAX_QUERY=8192;ASSETS=H/'static'
 STATIC_FILES={'/standard-goal-workbench.js':('standard-goal-workbench.js','text/javascript; charset=utf-8'),'/standard-scope-view.js':('standard-scope-view.js','text/javascript; charset=utf-8'),'/standard-workbench.js':('standard-workbench.js','text/javascript; charset=utf-8'),'/repair-workbench.js':('repair-workbench.js','text/javascript; charset=utf-8'),'/shared-role-view.js':('shared-role-view.js','text/javascript; charset=utf-8'),'/':('index.html','text/html; charset=utf-8'),'/app.js':('app.js','text/javascript; charset=utf-8'),'/text-view.js':('text-view.js','text/javascript; charset=utf-8'),'/node-view.js':('node-view.js','text/javascript; charset=utf-8'),'/typed-control-view.js':('typed-control-view.js','text/javascript; charset=utf-8'),'/typed-symbolic-view.js':('typed-symbolic-view.js','text/javascript; charset=utf-8'),'/approved-catalog-view.js':('approved-catalog-view.js','text/javascript; charset=utf-8'),'/approved-input-view.js':('approved-input-view.js','text/javascript; charset=utf-8'),'/typed-pattern-view.js':('typed-pattern-view.js','text/javascript; charset=utf-8'),'/record-field-view.js':('record-field-view.js','text/javascript; charset=utf-8'),'/port-order-view.js':('port-order-view.js','text/javascript; charset=utf-8'),'/typed-signature-delete-view.js':('typed-signature-delete-view.js','text/javascript; charset=utf-8'),'/typed-signature-view.js':('typed-signature-view.js','text/javascript; charset=utf-8'),'/typed-node-view.js':('typed-node-view.js','text/javascript; charset=utf-8'),'/node-signature-view.js':('node-signature-view.js','text/javascript; charset=utf-8'),'/node-builder.js':('node-builder.js','text/javascript; charset=utf-8'),'/branch-witness-view.js':('branch-witness-view.js','text/javascript; charset=utf-8'),'/style.css':('style.css','text/css; charset=utf-8')}
-CORE_CLI_SHA='47ba5c0052200bb90b5ff26ea687910dbe8848058e81602ad67945197fee9127'
+CORE_CLI_SHA='103c712ae53dbecb6a620bd4520451f429dcd817699af6fafb01b7122f60ae3a'
 PIN_KEYS={'store_id','revision','snapshot_sha256','source_sha256','source_schema'}
 class LanguageError(ValueError):
     def __init__(self,code,message,data=None):super().__init__(message);self.code=code;self.data=data
@@ -113,6 +113,8 @@ class Studio:
             _require(not any((args.allow_run,args.allow_commit,self.allow_goal_edit,self.allow_note_edit)),'语句/定义工作台只读导航和明确静态预览，不开放执行/提交','E_READONLY')
         from standard_graph_commit_studio import Workbench as GraphCommitWorkbench
         self.graph_commit=GraphCommitWorkbench(self,args,SimpleNamespace(need=_require,error=LanguageError,pin_exact=pin_exact,canonical=canonical,read_json=read_json,rawsha=rawsha))
+        from standard_graph_reproposal_studio import Workbench as GraphReproposalWorkbench
+        self.graph_reproposal=GraphReproposalWorkbench(self,args,SimpleNamespace(need=_require,error=LanguageError,pin_exact=pin_exact,canonical=canonical,read_json=read_json,rawsha=rawsha))
         from standard_studio import Workbench as StandardWorkbench
         self.standard_workbench=StandardWorkbench(self,SimpleNamespace(need=_require,error=LanguageError,pin_exact=pin_exact,canonical=canonical,parse_json=parse_json,rawsha=rawsha,read_json=read_json))
         from standard_project_clipboard_studio import ProjectClipboardView
@@ -1287,6 +1289,8 @@ def parser():
     p.add_argument('--standard-flow-report',type=Path,help='local exact actual standard-goal-workflow read-only report');p.add_argument('--standard-flow-sha256',help='trusted raw SHA256 of standard flow report')
     p.add_argument('--connection-goal-pin',type=Path,help='固定原目标任务当前ProgramPin')
     p.add_argument('--connection-goal-task',nargs=3,action='append',metavar=('LABEL','REQUEST','SHA'),help='本机明确固定目标修复任务，最多四项')
+    p.add_argument('--graph-reproposal-request',nargs=2,action='append',metavar=('PIN','REQUEST'),help='本机固定旧Pin与明确已有图请求；浏览器不可选路径')
+    p.add_argument('--graph-reproposal-cache',type=Path,help='本机固定私有接受历史索引；不授权写入')
     p.add_argument('--allow-graph-commit',action='store_true',help='仅当前明确graph-move工程允许二次确认小提交；默认关闭，不授予运行或批准权限')
     p.add_argument('--clipboard-source',nargs=3,action='append',metavar=('LABEL','WORKSPACE','PIN'),help='明确本机允许的只读来源工作区及精确历史Pin，可重复')
     p.add_argument('--standard-history-cache',type=Path,help='本机已有认证缓存；只读，不自动创建')

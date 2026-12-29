@@ -18,21 +18,26 @@ class Workbench:
     def enabled(self):return self.optin
     def clear(self):self.pending=None
     def hash(self,x):return hashlib.sha256(self.u.canonical(x)).hexdigest()
-    def check_preview(self,p,req,v):
+    def check_preview(self,p,req,v,compact=False):
         c=self.config();u=self.u
-        u.need(req.get('op')in OPS and v.get('program')==p and v.get('editor_profile')==PROFILE and u.canonical(v.get('request'))==u.canonical(req)and v.get('status')=='checked_candidate_execution_pending' and v.get('runtime_cases')=='not_run_in_preview' and v.get('candidate_revision')==p['revision']+1 and v.get('approved_spec_sha256')==c['approved_spec_sha256'] and v.get('approval_impact',{}).get('pending_approval')is False and isinstance(v.get('preview_token'),str)and re.fullmatch('[0-9a-f]{64}',v['preview_token'])and isinstance(v.get('candidate_source_sha256'),str)and re.fullmatch('[0-9a-f]{64}',v['candidate_source_sha256']),'真实候选或原批准不符，禁止提交','E_PIN')
-    def offer(self,p,req,v,result):
+        u.need((req.get('op')in OPS or compact and req.get('op')=='standard_replace_node_v1') and v.get('program')==p and v.get('editor_profile')==PROFILE and u.canonical(v.get('request'))==u.canonical(req)and v.get('status')=='checked_candidate_execution_pending' and v.get('runtime_cases')=='not_run_in_preview' and v.get('candidate_revision')==p['revision']+1 and v.get('approved_spec_sha256')==c['approved_spec_sha256'] and v.get('approval_impact',{}).get('pending_approval')is False and isinstance(v.get('preview_token'),str)and re.fullmatch('[0-9a-f]{64}',v['preview_token'])and isinstance(v.get('candidate_source_sha256'),str)and re.fullmatch('[0-9a-f]{64}',v['candidate_source_sha256']),'真实候选或原批准不符，禁止提交','E_PIN')
+    def offer(self,p,req,v,result,compact_id=None):
         if not self.optin:return result
-        self.clear();self.check_preview(p,req,v)
+        self.clear();self.check_preview(p,req,v,compact=compact_id is not None)
         t=secrets.token_hex(32)
-        self.pending={'ticket':t,'review':None,'program':copy.deepcopy(p),'request':copy.deepcopy(req),'token':v['preview_token'],'candidate_source_sha256':v['candidate_source_sha256'],'request_sha256':self.hash(req),'approved_spec_sha256':v['approved_spec_sha256'],'candidate_revision':v['candidate_revision']}
+        self.pending={'ticket':t,'review':None,'program':copy.deepcopy(p),'request':copy.deepcopy(req),'token':v['preview_token'],'candidate_source_sha256':v['candidate_source_sha256'],'request_sha256':self.hash(req),'approved_spec_sha256':v['approved_spec_sha256'],'candidate_revision':v['candidate_revision'],'compact_id':compact_id}
         return {**result,'commit_available':True,'commit_ticket':t,'commit_request_sha256':self.pending['request_sha256']}
     def current(self,p,t,mode):
         u=self.u;self.config();x=self.pending
         u.need(isinstance(t,str)and len(t)==64 and x is not None and x['program']==p and secrets.compare_digest(t,x['ticket']if mode=='review'else x['review']or ''),'预览确认票据不存在、已用过或版本过期','E_STALE')
         return x
     def recheck(self,p,x):
-        v=self.s.cli('preview',p,x['request'],extra=['--standard','bind-0.1'])['preview'];self.check_preview(p,x['request'],v);self.u.need(v['preview_token']==x['token'] and v['candidate_source_sha256']==x['candidate_source_sha256'] and v['approved_spec_sha256']==x['approved_spec_sha256'] and self.hash(x['request'])==x['request_sha256'],'原精确请求/候选/批准已变化','E_STALE');return v
+        if x['compact_id'] is None:
+            v=self.s.cli('preview',p,x['request'],extra=['--standard','bind-0.1'])['preview']
+        else:
+            host,_,v=self.s.graph_reproposal.checked(p,x['compact_id'])
+            self.u.need(host['request']==x['request'],'本机固定请求已变化','E_STALE')
+        self.check_preview(p,x['request'],v,compact=x['compact_id'] is not None);self.u.need(v['preview_token']==x['token'] and v['candidate_source_sha256']==x['candidate_source_sha256'] and v['approved_spec_sha256']==x['approved_spec_sha256'] and self.hash(x['request'])==x['request_sha256'],'原精确请求/候选/批准已变化','E_STALE');return v
     def invoke(self,p,b):
         u=self.u;self.config();a=b['action']
         if a=='graph-review-commit':

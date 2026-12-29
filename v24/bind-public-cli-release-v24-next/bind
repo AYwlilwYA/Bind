@@ -573,6 +573,9 @@ def parser():
     stmt_submit=subs.add_parser('repropose-statement-edit',help='read-only exact historical statement insertion/deletion on enabled engineering scope')
     for k in ('workspace','base-pin','current-pin','request-file'):stmt_submit.add_argument('--'+k,type=Path,required=True)
     stmt_submit.add_argument('--preview-token',required=True);stmt_submit.add_argument('--max-bytes',type=int,default=65536)
+    graph_compact=subs.add_parser('preview-graph-edit-compact',help='explicit exact current ordinary graph checked proposal, bounded receipt, no commit')
+    for k in ('workspace','pin','request-file'):graph_compact.add_argument('--'+k,type=Path,required=True)
+    graph_compact.add_argument('--max-bytes',type=int,default=65536)
     graph_reproposal=subs.add_parser('repropose-graph-edit',help='explicit adjacent accepted graph history: fresh checked proposal only, no old token reuse or commit')
     for k in ('workspace','base-pin','current-pin','request-file','cache-dir'):graph_reproposal.add_argument('--'+k,type=Path,required=True)
     graph_reproposal.add_argument('--max-bytes',type=int,default=8192)
@@ -658,6 +661,8 @@ def parser():
             q.add_argument('--native-resource-report',action='store_true',help='opt-in native stderr steps/peak report (recursive executable only)')
         if cmd=='run':
             q.add_argument('--allow-host',action='append',default=[],help='trusted host profile; exact selected core validates authority (default deny)')
+            q.add_argument('--directory-path')
+            q.add_argument('--directory-max-entries',type=int)
             q.add_argument('--stdlib-input',type=Path)
             q.add_argument('--stdlib-output',type=Path)
             q.add_argument('--listen-max-requests',type=int,help='explicit sequential accepted connection cap (1..32)')
@@ -1022,7 +1027,7 @@ def invoke_core(args,program,source,ws,work):
         grants=args.allow_host
         need(len(set(grants))==len(grants),'E_INPUT','duplicate host grant profile')
         for grant in grants:cmd+=['--allow-host',grant]
-        for flag in ('stdlib_input','stdlib_output','loopback_port','loopback_timeout_ms','loopback_max_response','listen_port','listen_timeout_ms','listen_max_request','listen_max_response','listen_max_requests'):
+        for flag in ('directory_path','directory_max_entries','stdlib_input','stdlib_output','loopback_port','loopback_timeout_ms','loopback_max_response','listen_port','listen_timeout_ms','listen_max_request','listen_max_response','listen_max_requests'):
             val=getattr(args,flag)
             if val is not None:cmd+=['--'+flag.replace('_','-'),str(val)]
         if snapshot_requested or 'sqlite-snapshot-session' in args.allow_host:
@@ -1164,6 +1169,9 @@ def compile_direct(args,program,source,ws,work):
         elif engine_hash=='99bb463fe1c24dbe3d0c7bfc37ffd8c2410b9bb96d5b60eb9cc3997a7087076c':
             helper=ROOT/'bind-native-v48-list-concat-next/shared_native_compile.py'
             expected_helper='5db889cab0b7cea74c0601af6b41c009997d715d287017714143d5375ac2094f'
+        elif engine_hash=='4f2d8e43832647c3c39935636e4a7f2d9d8e3c4e7be914ef2445c35a37056e83':
+            helper=ROOT/'bind-v96-fs-directory/shared_native_compile.py'
+            expected_helper='aa5dc0cd9014536e5f90aa43c7566a2d749a5073e85b32c2b24bd9fe558639b5'
         elif engine_hash=='e221be26149e3f7067dcc3da11a3f2688ae14f34cf9d49b4ef2963d368ed2d9b':
             helper=ROOT/'bind-v95-http-sqlite-snapshot/shared_native_compile.py'
             expected_helper='47154ef68ff189cca6e6e8adaf7d4495616896205e6bfde59c2933a998bd94d8'
@@ -1543,6 +1551,19 @@ def composed_source_query(ws,program,source,req,auth,gate,context_options=None):
 
 def main():
     main_parser=parser();args=main_parser.parse_args()
+    if args.command=='compile' and getattr(args,'core_sha256',None)=='4f2d8e43832647c3c39935636e4a7f2d9d8e3c4e7be914ef2445c35a37056e83':
+        need(args.emit=='shared-native-executable' and args.workspace is None and not args.standard,'E_TARGET_UNSUPPORTED','directory native requires explicit detached source/linked package and matched shared-native-executable kit')
+    if args.command=='run' and ('stdlib-directory' in args.allow_host or any(getattr(args,k,None) is not None for k in ('directory_path','directory_max_entries'))):
+        for flag in ('--directory-path','--directory-max-entries'):
+            forms=[x.split('=',1)[0] for x in sys.argv[1:] if x.startswith('--') and flag.startswith(x.split('=',1)[0])]
+            need(forms==[flag],'E_INPUT','directory authority option must appear once in full: '+flag)
+        need(args.allow_host==['stdlib-directory'] and all(getattr(args,k,None) is not None for k in ('directory_path','directory_max_entries')),'E_FFI_DENIED','explicit directory grant, path and entry cap required')
+        need(1<=args.directory_max_entries<=128,'E_INPUT','explicit directory entry bound exceeded')
+        need(args.workspace is None and not args.standard and args.mode=='interpreted' and not args.scheduler and not args.language_profile and not any(getattr(args,k,None) is not None for k in ('stdlib_input','stdlib_output','sqlite_input','sqlite_output','loopback_port','loopback_timeout_ms','loopback_max_response','listen_port','listen_timeout_ms','listen_max_request','listen_max_response','listen_max_requests','heap_objects','trace_limit','quantum','until','max_turns','cells','post','cancel','root','checked_evidence','evidence_dir','approved_target','approved_target_sha256','branch_evidence','causal_evidence','target_case','target_occurrence')) and not getattr(args,'refine_roles',False),'E_TARGET_UNSUPPORTED','explicit detached ordinary synchronous directory only; no workspace, mixed capability or derived trace')
+        if not args.core_explicit:
+            need(args.core_sha256 in (None,'4f2d8e43832647c3c39935636e4a7f2d9d8e3c4e7be914ef2445c35a37056e83'),'E_ENGINE','exact directory interpreter core required')
+            args.core=ROOT/'bind-v96-fs-directory/bind-core-directory';args.core_sha256='4f2d8e43832647c3c39935636e4a7f2d9d8e3c4e7be914ef2445c35a37056e83'
+        else:need(args.core_sha256=='4f2d8e43832647c3c39935636e4a7f2d9d8e3c4e7be914ef2445c35a37056e83','E_ENGINE','explicit exact directory interpreter core required')
     if args.command=='compile' and getattr(args,'core_sha256',None)=='e221be26149e3f7067dcc3da11a3f2688ae14f34cf9d49b4ef2963d368ed2d9b':
         need(args.emit=='shared-native-executable' and args.workspace is None and not args.standard,'E_TARGET_UNSUPPORTED','SQLite snapshot session native requires explicit detached source/linked package and matched shared-native-executable kit')
     if args.command=='run' and 'sqlite-snapshot-session' in args.allow_host:
@@ -1856,6 +1877,12 @@ def main():
         try:
             import standard_mother_small_submit
             return standard_mother_small_submit.reconcile(w,read_json(args.base_pin),read_json(args.current_pin),read_json(args.request_file),args.preview_token,args.max_bytes)
+        finally:w.close()
+    if args.command=='preview-graph-edit-compact':
+        config=exact_config(args.workspace);w=Workspace(config,write=False)
+        try:
+            import standard_graph_reproposal
+            return standard_graph_reproposal.compact_preview(w,read_json(args.pin),read_json(args.request_file),args.max_bytes)
         finally:w.close()
     if args.command=='repropose-graph-edit':
         config=exact_config(args.workspace);w=Workspace(config,write=False)

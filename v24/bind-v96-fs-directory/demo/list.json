@@ -1,0 +1,1 @@
+{"exports":["run"],"id":"Example.DirectoryList","modules":{"main":{"defs":{"run":{"body":[{"op":"end","value":{"args":[],"op":"call","target":{"def":"scan","package":"Bind.FS.Directory","version":"1"}}}],"params":{},"returns":{"list":{"record":{"kind":"i64","name":{"list":"i64"},"size":"i64"}}}}}}},"version":"1"}
