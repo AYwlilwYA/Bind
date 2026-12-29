@@ -3,6 +3,7 @@ from query_object_view import need,canon,sha,at
 import definition_lifecycle_index as defmeta
 import copy_provenance_index as copymeta
 import static_signature_index as signaturemeta
+import graph_move_history_index as movemeta
 PROFILE='standard-0.1-workbench-direct-statement'
 MAX_HISTORY=16
 SCOPE='exact_accepted_registry_block_and_statement_history_not_runtime_or_edit_authorization'
@@ -58,7 +59,7 @@ def node(rd,id,serial):
         out['block']['omitted']=max(0,len(b['rows'])-64)
     return out
 
-def compare(root,key,base,current,extra,id,cap,IndexReader,pincheck,serial,request=None,definition_id=None,copy_history=False,signature_port_id=None):
+def compare(root,key,base,current,extra,id,cap,IndexReader,pincheck,serial,request=None,definition_id=None,copy_history=False,signature_port_id=None,graph_edit_revision=None):
     base=pincheck(base);current=pincheck(current)
     need(base['store_id'] is not None and base['store_id']==current['store_id'] and base['source_schema']==current['source_schema'],'E_PIN','exact same accepted StoreID/source schema required')
     need(type(base['revision'])is int and type(current['revision'])is int and 0<current['revision']-base['revision']<=MAX_HISTORY,'E_STALE','bounded strictly newer accepted revision required')
@@ -84,6 +85,7 @@ def compare(root,key,base,current,extra,id,cap,IndexReader,pincheck,serial,reque
         readers=[by_rev[r]for r in rs];pv=[proof(r)for r in readers]
         for b,a in zip(readers,readers[1:]):need(a.m['statement_history_projection']['accepted_parent_snapshot_sha256']==b.pin['snapshot_sha256'],'E_STALE','exact accepted parent snapshot differs')
         need(len({p['profile']for p in pv})==1,'E_SCOPE','no implicit profile transition in selected accepted history')
+        if graph_edit_revision is not None:return movemeta.compare_readers(readers,base,current,graph_edit_revision,cap,metrics)
         if signature_port_id is not None:return signaturemeta.compare_readers(readers,base,current,signature_port_id,cap,metrics,serial)
         if copy_history:return copymeta.compare_readers(readers,base,current,id,cap,metrics,serial)
         if definition_id is not None:return defmeta.compare_readers(readers,pv,base,current,definition_id,cap,metrics)

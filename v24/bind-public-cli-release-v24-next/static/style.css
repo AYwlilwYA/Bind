@@ -112,3 +112,12 @@ input,select{display:block;width:100%;background:#0f1b2b;color:var(--text);borde
 .tp-conflict {border-left:4px solid #c52332;background:#fff1f1;color:#7d1826;}
 .tp-unknown {border-left:4px dashed #64748b;background:#f1f5f9;color:#334155;}
 .sy-node{border-left:2px solid var(--line,#d5dde7);padding:.35rem .55rem;margin:.25rem 0}.sy-node label{display:inline-flex;align-items:center;gap:.35rem;margin:.2rem .45rem .2rem 0}.sy-node input[type=text]{max-width:13rem}.sy-item{padding:.2rem .45rem;margin:.25rem 0;border:1px solid var(--line,#d5dde7);border-radius:.35rem}.sy-children{margin-left:.5rem}
+
+/* Human structure cards are a static, bounded projection of original stable nodes. */
+#st-human-structure-cards{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.human-source-card{width:auto;text-align:left;min-width:0;overflow-wrap:anywhere}
+.human-source-block{border-left:4px solid var(--accent);font-weight:600}
+.human-source-depth-1{margin-inline-start:12px}.human-source-depth-2{margin-inline-start:24px}.human-source-depth-3,.human-source-depth-4,.human-source-depth-5,.human-source-depth-6{margin-inline-start:36px}
+#standard-panel .tn-card>span,#connection-goal-diagrams figure{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#connection-goal-diagrams img{display:block;max-width:100%;height:auto}
+@media(max-width:650px){#standard-panel .tn-card input,#standard-panel .tn-card select{max-width:100%;min-width:0}}

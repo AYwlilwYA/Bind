@@ -26,6 +26,7 @@ import definition_lifecycle_index
 import copy_provenance_index
 import cross_copy_provenance_index as crossmeta
 import static_signature_index as signaturemeta
+import graph_move_history_index as movemeta
 from query_object_view import Error,need,canon,sha,locate,at
 
 def load_cli():
@@ -56,7 +57,7 @@ INLINE_BYTES=4096
 NODE_SHARD=128
 MAX_RECORDS=200000
 DEF_RECORDS={'card','out','in','nodes','definition','definition-meta','node-list','bundle-owner'}
-RECORD_KINDS=DEF_RECORDS|{'owner-neighbors','statement-block-card','statement-owner','definition-history-card','copy-audit','copy-target-origin','copy-source-history','copy-template-origin','copy-control-facts',*crossmeta.RELATIONS,*signaturemeta.RELATIONS,'callable-interface-card','callable-interface-sites','closed-target-sites','callable-impact-family','port-history-card','lock-package-card','lock-revision-card','lock-port-history-card','atomic-constraint-card','atomic-guard-sites','standard-graph','registry-shard','node-meta','node-value','fragment','role-card','role-sites','field-card','field-sites'}
+RECORD_KINDS=DEF_RECORDS|{'owner-neighbors','statement-block-card','statement-owner','definition-history-card','copy-audit','copy-target-origin','copy-source-history','copy-template-origin','copy-control-facts',*crossmeta.RELATIONS,*signaturemeta.RELATIONS,*movemeta.RELATIONS,'callable-interface-card','callable-interface-sites','closed-target-sites','callable-impact-family','port-history-card','lock-package-card','lock-revision-card','lock-port-history-card','atomic-constraint-card','atomic-guard-sites','standard-graph','registry-shard','node-meta','node-value','fragment','role-card','role-sites','field-card','field-sites'}
 MAX_CHAIN=8
 MAX_SOURCE=32*1024*1024
 MAX_DEFS=4096
@@ -84,7 +85,7 @@ def engines():
     for name in ('nominal_role_profile','composed_role_profile'):
         p=HERE/(name+'.py')
         if p.is_file():result[name+'_sha256']=rawsha(p)
-    for name in ('standard_context_adapter','context_graph_runtime','direct_port_project','unified_project_profile','standard_direct_large','standard_large_project','standard_bundle_nodes','standard_semantic_nodes','standard_pure_transport','standard_direct_virtual','standard_virtual_project','standard_virtual_execution','standard_locked_project','standard_locked_import','library_lock','standard_special_metadata','standard_direct_callable','callable_interface_source','standard_closed_callable','closed_callable_execution','standard_atomic_direct','standard_atomic_execution','standard_direct_result','callable_result_source','standard_closed_result','closed_result_execution','callable_signature_lifecycle','standard_callable_lifecycle','standard_callable_port_lifecycle','callable_port_lifecycle_v60','standard_direct_lifecycle_wire','callable_lifecycle_source','standard_closed_lifecycle_runtime','closed_lifecycle_execution','standard_lock_metadata','standard_upgrade_project','standard_lock_upgrade','owner_impact_index','statement_history_index','standard_statement_project','definition_lifecycle_index','standard_definition_project','standard_existing_definition_project','copy_provenance_index','standard_clipboard_project','standard_control_clipboard_project','standard_project_clipboard','cross_copy_provenance_index','standard_signature_lifecycle','static_signature_index'):
+    for name in ('standard_context_adapter','context_graph_runtime','direct_port_project','unified_project_profile','standard_direct_large','standard_large_project','standard_bundle_nodes','standard_semantic_nodes','standard_pure_transport','standard_direct_virtual','standard_virtual_project','standard_virtual_execution','standard_locked_project','standard_locked_import','library_lock','standard_special_metadata','standard_direct_callable','callable_interface_source','standard_closed_callable','closed_callable_execution','standard_atomic_direct','standard_atomic_execution','standard_direct_result','callable_result_source','standard_closed_result','closed_result_execution','callable_signature_lifecycle','standard_callable_lifecycle','standard_callable_port_lifecycle','callable_port_lifecycle_v60','standard_direct_lifecycle_wire','callable_lifecycle_source','standard_closed_lifecycle_runtime','closed_lifecycle_execution','standard_lock_metadata','standard_upgrade_project','standard_lock_upgrade','owner_impact_index','statement_history_index','standard_statement_project','definition_lifecycle_index','standard_definition_project','standard_existing_definition_project','copy_provenance_index','standard_clipboard_project','standard_control_clipboard_project','standard_project_clipboard','cross_copy_provenance_index','standard_signature_lifecycle','static_signature_index','standard_graph_move','graph_move_history_index'):
         p=HERE/(name+'.py')
         if p.is_file():result[name+'_sha256']=rawsha(p)
     return result
@@ -204,6 +205,7 @@ class IndexReader:
             if kind in ('nodes','node-list'):return r is not None
             if kind=='bundle-owner':return r is not None and r['profile'].startswith('bundle-node')
             return True
+        if kind in movemeta.RELATIONS:return id in self.m.get(movemeta.RECORDS[kind]+'_directory',())
         if kind in signaturemeta.RELATIONS:return id in self.m.get(signaturemeta.RECORDS[kind]+'_directory',())
         if kind in crossmeta.RELATIONS:return id in self.m.get(crossmeta.RECORDS[kind]+'_directory',())
         if kind=='copy-audit':return id in self.m.get('copy_audit_directory',())
@@ -404,6 +406,9 @@ def build(a):
             m['standard_projection']=reginfo['evidence'];m['canonical_port_declarations_sha256']=reginfo['ports_sha256']
             for directory_key in ('callable_directory','atomic_directory','signature_impact_directory','port_history_directory','lock_metadata_directory'):
                 if directory_key in reginfo:m[directory_key]=reginfo[directory_key]
+        if standard_scope and reginfo.get('graph_move_projection'):
+            m['graph_move_projection']=reginfo['graph_move_projection']
+            for name in movemeta.RECORDS.values():m[name+'_directory']=sorted(reginfo[name])
         if standard_scope and reginfo.get('static_signature_projection'):
             m['static_signature_projection']=reginfo['static_signature_projection']
             for name in signaturemeta.RECORDS.values():m[name+'_directory']=sorted(reginfo[name])
@@ -450,6 +455,8 @@ def build(a):
             for i,val in reginfo.get('statement_block_records',{}).items():records.append(('statement-block-card',i,val))
             for i,val in reginfo.get('statement_owner_records',{}).items():records.append(('statement-owner',i,val))
             for i,val in reginfo.get('definition_history_records',{}).items():records.append(('definition-history-card',i,val))
+            for k,name in movemeta.RECORDS.items():
+                for i,val in reginfo.get(name,{}).items():records.append((k,i,val))
             for k,name in signaturemeta.RECORDS.items():
                 for i,val in reginfo.get(name,{}).items():records.append((k,i,val))
             for k,name in crossmeta.RECORDS.items():
@@ -648,13 +655,14 @@ def role_read(root,key,pin,r):
     finally:reader.close()
 
 def special_read(root,key,pin,r):
-    need(isinstance(r,dict)and set(r)<={'relation','select','limit','offset','max_bytes','expected_index_context_sha256'}and r.get('relation')in (*standard_adapter.special.RELATIONS,'statement-block','statement-node-history','definition-history','copy-target-origin','copy-source-history','copy-audit-history',*crossmeta.RELATIONS,*signaturemeta.RELATIONS) and isinstance(r.get('select'),str),'E_QUERY','exact special standard metadata selection')
-    cap,limit,off=standard_adapter.request(r,('statement-block','statement-node-history','definition-history','copy-target-origin','copy-source-history','copy-audit-history',*crossmeta.RELATIONS,*signaturemeta.RELATIONS));need(off==0 or hexhash(r.get('expected_index_context_sha256')),'E_PIN','exact special metadata continuation')
+    need(isinstance(r,dict)and set(r)<={'relation','select','limit','offset','max_bytes','expected_index_context_sha256'}and r.get('relation')in (*standard_adapter.special.RELATIONS,'statement-block','statement-node-history','definition-history','copy-target-origin','copy-source-history','copy-audit-history',*crossmeta.RELATIONS,*signaturemeta.RELATIONS,*movemeta.RELATIONS) and isinstance(r.get('select'),str),'E_QUERY','exact special standard metadata selection')
+    cap,limit,off=standard_adapter.request(r,('statement-block','statement-node-history','definition-history','copy-target-origin','copy-source-history','copy-audit-history',*crossmeta.RELATIONS,*signaturemeta.RELATIONS,*movemeta.RELATIONS));need(off==0 or hexhash(r.get('expected_index_context_sha256')),'E_PIN','exact special metadata continuation')
     reader,metrics=open_index(root,key,pin)
     try:
         rel=r['relation'];q=r['select'];m=reader.m;need(m.get('standard_projection')is not None,'E_SCOPE','exact verified standard metadata index required')
         card=None;rows=[]
-        if rel in signaturemeta.RELATIONS:card,rows=signaturemeta.read(reader,rel,q)
+        if rel in movemeta.RELATIONS:card,rows=movemeta.read(reader,rel,q,node_serial)
+        elif rel in signaturemeta.RELATIONS:card,rows=signaturemeta.read(reader,rel,q)
         elif rel in crossmeta.RELATIONS:card,rows=crossmeta.read(reader,rel,q,node_serial)
         elif rel=='copy-target-origin':
             card,rows=copy_provenance_index.target(reader,q,node_serial)
@@ -690,7 +698,7 @@ def special_read(root,key,pin,r):
 
 def query(a):
     root=cache_root(a.cache_dir,False);key=keyfile(root,False);pin=pincheck(read_small(a.pin));r=read_small(a.request_file)if a.request_file else parse_small(a.request)
-    if isinstance(r,dict)and r.get('relation') in (*standard_adapter.special.RELATIONS,'statement-block','statement-node-history','definition-history','copy-target-origin','copy-source-history','copy-audit-history',*crossmeta.RELATIONS,*signaturemeta.RELATIONS):return special_read(root,key,pin,r)
+    if isinstance(r,dict)and r.get('relation') in (*standard_adapter.special.RELATIONS,'statement-block','statement-node-history','definition-history','copy-target-origin','copy-source-history','copy-audit-history',*crossmeta.RELATIONS,*signaturemeta.RELATIONS,*movemeta.RELATIONS):return special_read(root,key,pin,r)
     if isinstance(r,dict)and r.get('relation') in ('role-record','role-field'):return role_read(root,key,pin,r)
     if isinstance(r,dict)and r.get('relation') in ('signature','definition','node','node-list','anchor','call'):return local_read(root,key,pin,r)
     need(isinstance(r,dict)and set(r)<={'relation','select','limit','offset','max_bytes','expected_index_context_sha256'}and r.get('relation')in ('self','incoming','outgoing','context')and isinstance(r.get('select'),str),'E_QUERY','derived reference query needs one exact DefID and supported relation')
@@ -781,12 +789,16 @@ def main():
     p=argparse.ArgumentParser(description=__doc__);sub=p.add_subparsers(dest='command',required=True)
     b=sub.add_parser('build');g=b.add_mutually_exclusive_group(required=True);g.add_argument('--source',type=Path);g.add_argument('--workspace',type=Path);b.add_argument('--pin',type=Path);b.add_argument('--base-pin',type=Path,help='reuse exact adjacent accepted parent cache when source domain unchanged');b.add_argument('--historical',action='store_true')
     q=sub.add_parser('query');q.add_argument('--pin',type=Path,required=True);g=q.add_mutually_exclusive_group(required=True);g.add_argument('--request');g.add_argument('--request-file',type=Path)
-    c=sub.add_parser('compare-impact');c.add_argument('--base-pin',type=Path,required=True);c.add_argument('--pin',type=Path,required=True);c.add_argument('--history-pin',type=Path,action='append',default=[]);c.add_argument('--node-id');c.add_argument('--static-signature-history',action='store_true');c.add_argument('--port-id');c.add_argument('--copy-history',action='store_true');c.add_argument('--definition-history',action='store_true');c.add_argument('--definition-id');c.add_argument('--statement-impact',action='store_true');c.add_argument('--request-file',type=Path);c.add_argument('--max-bytes',type=int,default=65536);c.add_argument('--statement-history',action='store_true')
+    c=sub.add_parser('compare-impact');c.add_argument('--base-pin',type=Path,required=True);c.add_argument('--pin',type=Path,required=True);c.add_argument('--history-pin',type=Path,action='append',default=[]);c.add_argument('--node-id');c.add_argument('--static-signature-history',action='store_true');c.add_argument('--graph-edit-history',action='store_true');c.add_argument('--graph-edit-revision');c.add_argument('--port-id');c.add_argument('--copy-history',action='store_true');c.add_argument('--definition-history',action='store_true');c.add_argument('--definition-id');c.add_argument('--statement-impact',action='store_true');c.add_argument('--request-file',type=Path);c.add_argument('--max-bytes',type=int,default=65536);c.add_argument('--statement-history',action='store_true')
     for x in (b,q,c):x.add_argument('--cache-dir',type=Path,required=True)
     a=p.parse_args()
     if a.command=='compare-impact':
         need(len(a.history_pin)<=owner_impact_index.MAX_HISTORY-1,'E_RESOURCE','bounded history pins')
         root=cache_root(a.cache_dir,False);key=keyfile(root,False)
+        if a.graph_edit_history:
+            need(a.graph_edit_revision is not None and not any((a.static_signature_history,a.port_id,a.copy_history,a.definition_history,a.statement_history,a.statement_impact,a.definition_id,a.request_file,a.node_id,a.history_pin)),'E_QUERY','exact one adjacent graph edit revision mode')
+            return statement_history_index.compare(root,key,read_small(a.base_pin),read_small(a.pin),[],None,a.max_bytes,IndexReader,pincheck,node_serial,graph_edit_revision=a.graph_edit_revision)
+        need(a.graph_edit_revision is None,'E_QUERY','--graph-edit-revision requires --graph-edit-history')
         if a.static_signature_history:
             need(a.port_id is not None and not any((a.copy_history,a.definition_history,a.statement_history,a.statement_impact,a.definition_id,a.request_file,a.node_id,a.history_pin)),'E_QUERY','exact one adjacent static PortID history mode')
             return statement_history_index.compare(root,key,read_small(a.base_pin),read_small(a.pin),[],None,a.max_bytes,IndexReader,pincheck,node_serial,signature_port_id=a.port_id)

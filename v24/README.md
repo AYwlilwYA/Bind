@@ -1,6 +1,12 @@
 # Bind source previews
 
-## Current: V55 / Bind 0.1
+## Current: V56 / Bind 0.1
+
+[新手、源码核验与当前限定功能](docs/V56-SOURCE-PREVIEW.zh-CN.md) · [图形课程](docs/GRAPH-LESSON.zh-CN.md) · [V56 选定源码身份](SOURCE-LOCK-V56.json)。
+
+V55 内容以下保留作历史记录；如需精确 V55 源码请检出提交 8f5f971ecf54bcc6e92d79d5f0c5d29697fd5982。
+
+## Historical: V55 / Bind 0.1
 
 [中文新手及源码构建说明](docs/V55-SOURCE-PREVIEW.zh-CN.md) · [核对本次原创源码](SOURCE-LOCK-V55.json)。当前目录保留历史源码预览命名；V55 前端、原权威源和选定标准库源码更新不等于完整安装 kit。旧 V31 说明以下保留作历史记录；如需复现当时精确源码请使用其 Git commit。
 

@@ -24,4 +24,4 @@ def invoke(w,p,b):
         u.need(c['operation']=='reorder_port_display'and c['new_display_order']==req['port_display_order']and all(c[k] is True for k in ('machine_wire_unchanged','checked_ir_unchanged','all_node_ids_preserved','ordered_call_edges_unchanged')),'真实显示排列不得改变机器语义','E_PIN')
     else:u.need(c==x['draft'] and c['allocated_node_ids']==c['retired_node_ids']==[] and c['unchanged_binding_and_transfer_targets']is True,'真实移动身份和原绑定证据不符','E_PIN')
     result={'ok':True,'program':p,'status':v['status'],'candidate_source_sha256':v['candidate_source_sha256'],'candidate_revision':v['candidate_revision'],'change':c,'runtime_cases':v['runtime_cases'],'publication':'NOT_PUBLISHED','commit_available':False}
-    u.need(len(u.canonical(result))+1<=65536,'实际图编辑候选超出界面预算','E_BUDGET');return result
+    u.need(len(u.canonical(result))+1<=65536,'实际图编辑候选超出界面预算','E_BUDGET');return s.graph_commit.offer(p,req,v,result)

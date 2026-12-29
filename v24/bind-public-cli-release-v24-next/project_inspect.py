@@ -9,7 +9,7 @@ def register(subs):
  p=subs.add_parser('inspect',help='Bounded current project navigation (read-only; no code bodies)')
  g=p.add_mutually_exclusive_group(required=True)
  for s in ('source','workspace','package','index-cache'):g.add_argument('--'+s,type=Path)
- p.add_argument('--index-relation',choices=('self','incoming','outgoing','context','role-record','role-field','callable-interface','closed-callable-target','atomic-constraint','atomic-guard-refs','callable-signature-impact','port-history','lock-package','lock-revision','lock-port-history','statement-block','statement-node-history','definition-history','copy-target-origin','copy-source-history','copy-audit-history','cross-copy-target-origin','cross-copy-source-history','cross-copy-audit-history','static-port-retirement','static-port-addition'),help='One exact derived local index relation, no source graph read')
+ p.add_argument('--index-relation',choices=('self','incoming','outgoing','context','role-record','role-field','callable-interface','closed-callable-target','atomic-constraint','atomic-guard-refs','callable-signature-impact','port-history','lock-package','lock-revision','lock-port-history','statement-block','statement-node-history','definition-history','copy-target-origin','copy-source-history','copy-audit-history','cross-copy-target-origin','cross-copy-source-history','cross-copy-audit-history','static-port-retirement','static-port-addition','graph-edit-event','graph-node-move-history','graph-port-display-history'),help='One exact derived local index relation, no source graph read')
  p.add_argument('--role-id',help='Exact original RoleID in existing role index')
  p.add_argument('--field-id',help='Exact original FieldID in existing role index')
  p.add_argument('--owner-port-id',help='Exact owning PortID of a declared callable interface')
@@ -19,6 +19,7 @@ def register(subs):
  p.add_argument('--port-id',help='Exact static or callable interface PortID for one accepted live/retired declaration')
  p.add_argument('--block-id',help='Exact original BlockID in statement editor profile')
  p.add_argument('--node-id',help='Exact original NodeID or BlockID for statement/copy history')
+ p.add_argument('--graph-edit-revision',help='Exact accepted original graph edit revision')
  p.add_argument('--cross-source-coordinate',help='Exact foreign StoreID:snapshot SHA:NodeID from accepted cross audit')
  p.add_argument('--copy-audit-sha',help='Exact original clipboard audit digest')
  p.add_argument('--constraint-id',help='Exact canonical atomic commit ConstraintID')
@@ -39,6 +40,8 @@ def register_compare(subs):
  p.add_argument('--pin',type=Path,required=True,help='Exact current selected accepted ProgramPin, not implicit head')
  p.add_argument('--history-pin',type=Path,action='append',default=[],help='Exact intervening accepted pins when cache lineage does not already supply them')
  p.add_argument('--node-id',help='Exact original stable literal NodeID or statement-history BlockID')
+ p.add_argument('--graph-edit-history',action='store_true',help='Exact adjacent original graph edit history')
+ p.add_argument('--graph-edit-revision',help='Exact accepted graph edit revision')
  p.add_argument('--static-signature-history',action='store_true',help='Exact adjacent original static PortID signature lifecycle')
  p.add_argument('--port-id',help='Exact stable PortID for --static-signature-history')
  p.add_argument('--copy-history',action='store_true',help='Exact original accepted copy provenance history only')
@@ -51,7 +54,10 @@ def register_compare(subs):
 
 def compare_impact(a,*,entry,release,cli_sha):
  if not 4096<=a.max_bytes<=65536 or len(a.history_pin)>15:return fail('E_INPUT','Bounded output and at most 15 exact intervening pins')
- if a.static_signature_history:
+ if a.graph_edit_history:
+  if not a.graph_edit_revision or any((a.static_signature_history,a.port_id,a.copy_history,a.definition_history,a.statement_history,a.statement_impact,a.definition_id,a.request_file,a.node_id,a.history_pin)):return fail('E_INPUT','Choose one adjacent graph edit revision history')
+ elif a.graph_edit_revision:return fail('E_INPUT','--graph-edit-revision requires --graph-edit-history')
+ elif a.static_signature_history:
   if not a.port_id or any((a.copy_history,a.definition_history,a.statement_history,a.statement_impact,a.definition_id,a.request_file,a.node_id,a.history_pin)):return fail('E_INPUT','Choose exact one adjacent static signature PortID history')
  elif a.port_id:return fail('E_INPUT','--port-id requires --static-signature-history')
  elif not ((a.copy_history and a.node_id is not None and not a.definition_history and not a.statement_history and not a.statement_impact and a.definition_id is None and a.request_file is None)or(not a.copy_history and ((a.definition_history and a.definition_id is not None and not a.statement_impact and not a.statement_history and a.node_id is None and a.request_file is None)or(not a.definition_history and a.definition_id is None and ((a.statement_impact and a.request_file is not None and a.node_id is None and not a.statement_history)or(not a.statement_impact and a.node_id is not None and a.request_file is None)))))):return fail('E_INPUT','Choose exact copy, definition, statement history or existing NodeID mode')
@@ -75,7 +81,8 @@ def compare_impact(a,*,entry,release,cli_sha):
     supplied.append(json.loads(raw));f=Path(td)/(str(i)+'.json');f.write_bytes(raw);out.append(f)
    args=[sys.executable,str(helper),'compare-impact','--cache-dir',str(a.index_cache),'--base-pin',str(out[0]),'--pin',str(out[1]),'--max-bytes',str(a.max_bytes)]
    request=None
-   if a.static_signature_history:args+=['--static-signature-history','--port-id',a.port_id]
+   if a.graph_edit_history:args+=['--graph-edit-history','--graph-edit-revision',a.graph_edit_revision]
+   elif a.static_signature_history:args+=['--static-signature-history','--port-id',a.port_id]
    elif a.statement_impact:
     fd=os.open(a.request_file,os.O_RDONLY|os.O_CLOEXEC|os.O_NONBLOCK)
     with os.fdopen(fd,'rb')as f:
@@ -94,8 +101,8 @@ def compare_impact(a,*,entry,release,cli_sha):
  if not isinstance(x,dict):return fail('E_ENGINE','Malformed exact history compare result')
  if rc or not x.get('ok'):return fail(x.get('code','E_ENGINE'),'Authenticated exact history comparison refused; no partial fallback')
  m=x.get('metrics',{})
- expected_schema='bind-authenticated-static-signature-history-v1'if a.static_signature_history else'bind-authenticated-copy-history-v1'if a.copy_history else'bind-authenticated-definition-history-v1'if a.definition_history else'bind-authenticated-statement-impact-v1'if a.statement_impact else'bind-authenticated-statement-history-v1'if a.statement_history else'bind-authenticated-owner-impact-v1'
- selected=x.get('selected_port_id')==a.port_id if a.static_signature_history else(isinstance(request,dict)and x.get('selected_block_id')==request.get('block_id') and x.get('request_sha256')==hashlib.sha256(wire(request)).hexdigest()) if a.statement_impact else x.get('selected_definition_id')==a.definition_id if a.definition_history else x.get('selected_node_id')==a.node_id
+ expected_schema='bind-authenticated-graph-edit-history-v1'if a.graph_edit_history else'bind-authenticated-static-signature-history-v1'if a.static_signature_history else'bind-authenticated-copy-history-v1'if a.copy_history else'bind-authenticated-definition-history-v1'if a.definition_history else'bind-authenticated-statement-impact-v1'if a.statement_impact else'bind-authenticated-statement-history-v1'if a.statement_history else'bind-authenticated-owner-impact-v1'
+ selected=x.get('selected_graph_edit_revision')==a.graph_edit_revision if a.graph_edit_history else x.get('selected_port_id')==a.port_id if a.static_signature_history else(isinstance(request,dict)and x.get('selected_block_id')==request.get('block_id') and x.get('request_sha256')==hashlib.sha256(wire(request)).hexdigest()) if a.statement_impact else x.get('selected_definition_id')==a.definition_id if a.definition_history else x.get('selected_node_id')==a.node_id
  if x.get('schema')!=expected_schema or x.get('base_program')!=supplied[0]or x.get('current_program')!=supplied[1]or not selected or x.get('authorization_granted') is not False or x.get('committed')is not False or m.get('source_bytes_read')!=0 or m.get('semantic_full_scans')!=0:return fail('E_ENGINE','Unexpected authenticated local history output/scope')
  x.update(release=release,cli_sha256=cli_sha)
  if len(wire(x))+1>a.max_bytes:return fail('E_BUDGET','Exact authenticated history receipt exceeds output budget')
@@ -133,20 +140,23 @@ def indexed(a,*,entry,release,cli_sha):
  role_id=getattr(a,'role_id',None);field_id=getattr(a,'field_id',None)
  role_mode=rel in ('role-record','role-field')
  owner_port=getattr(a,'owner_port_id',None);owner_return=getattr(a,'owner_return_def_id',None);port_id=getattr(a,'port_id',None);package_coord=getattr(a,'package_coordinate',None);lock_revision=getattr(a,'lock_revision',None);constraint_id=getattr(a,'constraint_id',None)
- block_id=getattr(a,'block_id',None);node_id=getattr(a,'node_id',None);copy_audit=getattr(a,'copy_audit_sha',None);cross_source=getattr(a,'cross_source_coordinate',None)
- if (block_id and rel!='statement-block')or(node_id and rel not in ('statement-node-history','copy-target-origin','copy-source-history','cross-copy-target-origin'))or(copy_audit and rel not in ('copy-audit-history','cross-copy-audit-history'))or(cross_source and rel!='cross-copy-source-history'):return fail('E_INPUT','Exact selector must match statement relation')
- special_mode=rel in ('callable-interface','closed-callable-target','atomic-constraint','atomic-guard-refs','callable-signature-impact','port-history','lock-package','lock-revision','lock-port-history','statement-block','statement-node-history','definition-history','copy-target-origin','copy-source-history','copy-audit-history','cross-copy-target-origin','cross-copy-source-history','cross-copy-audit-history','static-port-retirement','static-port-addition')
+ block_id=getattr(a,'block_id',None);node_id=getattr(a,'node_id',None);copy_audit=getattr(a,'copy_audit_sha',None);cross_source=getattr(a,'cross_source_coordinate',None);graph_rev=getattr(a,'graph_edit_revision',None)
+ if (block_id and rel!='statement-block')or(node_id and rel not in ('statement-node-history','copy-target-origin','copy-source-history','cross-copy-target-origin','graph-node-move-history'))or(copy_audit and rel not in ('copy-audit-history','cross-copy-audit-history'))or(cross_source and rel!='cross-copy-source-history')or(graph_rev and rel!='graph-edit-event'):return fail('E_INPUT','Exact selector must match statement relation')
+ special_mode=rel in ('callable-interface','closed-callable-target','atomic-constraint','atomic-guard-refs','callable-signature-impact','port-history','lock-package','lock-revision','lock-port-history','statement-block','statement-node-history','definition-history','copy-target-origin','copy-source-history','copy-audit-history','cross-copy-target-origin','cross-copy-source-history','cross-copy-audit-history','static-port-retirement','static-port-addition','graph-edit-event','graph-node-move-history','graph-port-display-history')
  if not a.pin or any((a.package_entry,a.library_lock,a.library_dir,a.references,a.nodes)):
   return fail('E_INPUT','Cached inspection requires an explicit exact --pin and one selected original identity; choose one --index-relation')
  if special_mode:
-  if role_id or field_id or (port_id and rel not in ('port-history','lock-port-history','static-port-retirement','static-port-addition'))or (package_coord and rel!='lock-package')or(lock_revision and rel!='lock-revision'):return fail('E_INPUT','Use only exact selector for chosen special standard relation')
-  if rel=='cross-copy-source-history':
+  if role_id or field_id or (port_id and rel not in ('port-history','lock-port-history','static-port-retirement','static-port-addition','graph-port-display-history'))or (package_coord and rel!='lock-package')or(lock_revision and rel!='lock-revision'):return fail('E_INPUT','Use only exact selector for chosen special standard relation')
+  if rel=='graph-edit-event':
+   if a.definition or owner_port or owner_return or constraint_id or node_id or block_id or copy_audit or not graph_rev:return fail('E_INPUT','Use exact --graph-edit-revision')
+   selected=graph_rev
+  elif rel=='cross-copy-source-history':
    if a.definition or owner_port or owner_return or constraint_id or node_id or block_id or copy_audit or not cross_source:return fail('E_INPUT','Use exact --cross-source-coordinate from accepted cross audit')
    selected=cross_source
   elif rel in ('copy-audit-history','cross-copy-audit-history'):
    if a.definition or owner_port or owner_return or constraint_id or not copy_audit or len(copy_audit)!=64 or any(c not in '0123456789abcdef'for c in copy_audit):return fail('E_INPUT','Use one exact --copy-audit-sha')
    selected=copy_audit
-  elif rel in ('statement-block','statement-node-history','copy-target-origin','copy-source-history','cross-copy-target-origin'):
+  elif rel in ('statement-block','statement-node-history','copy-target-origin','copy-source-history','cross-copy-target-origin','graph-node-move-history'):
    if a.definition or owner_port or owner_return or constraint_id or port_id or package_coord or lock_revision or (rel=='statement-block'and not block_id)or(rel!='statement-block'and not node_id):return fail('E_INPUT','Use one exact --block-id or --node-id for the selected statement relation')
    selected=block_id if rel=='statement-block'else node_id
   elif rel=='lock-package':
@@ -155,7 +165,7 @@ def indexed(a,*,entry,release,cli_sha):
   elif rel=='lock-revision':
    if a.definition or owner_port or owner_return or constraint_id or not lock_revision or not lock_revision.isascii()or not lock_revision.isdigit():return fail('E_INPUT','Use one exact --lock-revision accepted revision number')
    selected=lock_revision
-  elif rel in ('port-history','lock-port-history','static-port-retirement','static-port-addition'):
+  elif rel in ('port-history','lock-port-history','static-port-retirement','static-port-addition','graph-port-display-history'):
    if a.definition or owner_port or owner_return or constraint_id or not port_id:return fail('E_INPUT','Use one exact --port-id for live/retired declaration at selected pin')
    selected=port_id
   elif rel=='callable-signature-impact':
@@ -236,7 +246,7 @@ def invoke(a,*,entry,release,cli_sha):
  if not 2048<=a.max_bytes<=65536 or not 1<=a.limit<=8 or a.offset<0 or len(a.definition)>4 or len(set(a.definition))!=len(a.definition):
   return fail('E_INPUT','Budget 2048–65536, page limit 1–8, nonnegative offset, at most four unique exact definitions')
  if a.index_cache:return indexed(a,entry=entry,release=release,cli_sha=cli_sha)
- if a.index_relation or a.index_context_sha256 or getattr(a,'role_id',None)or getattr(a,'field_id',None)or getattr(a,'owner_port_id',None)or getattr(a,'owner_return_def_id',None)or getattr(a,'port_id',None)or getattr(a,'package_coordinate',None)or getattr(a,'lock_revision',None)or getattr(a,'constraint_id',None)or getattr(a,'block_id',None)or getattr(a,'node_id',None)or getattr(a,'copy_audit_sha',None)or getattr(a,'cross_source_coordinate',None):return fail('E_INPUT','Index context/relation requires --index-cache')
+ if a.index_relation or a.index_context_sha256 or getattr(a,'role_id',None)or getattr(a,'field_id',None)or getattr(a,'owner_port_id',None)or getattr(a,'owner_return_def_id',None)or getattr(a,'port_id',None)or getattr(a,'package_coordinate',None)or getattr(a,'lock_revision',None)or getattr(a,'constraint_id',None)or getattr(a,'block_id',None)or getattr(a,'node_id',None)or getattr(a,'copy_audit_sha',None)or getattr(a,'cross_source_coordinate',None)or getattr(a,'graph_edit_revision',None):return fail('E_INPUT','Index context/relation requires --index-cache')
  if a.pin and not a.workspace:return fail('E_INPUT','--pin is workspace-only')
  if a.package:
   if not (a.package_entry and a.library_lock and a.library_dir):return fail('E_PIN','Package inspection requires exact entry, local library directory and existing lock')

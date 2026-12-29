@@ -48,4 +48,4 @@ def invoke(w,p,b):
     a=result['audit']
     for k in ('node_mapping','allocated_node_ids','shifted_node_ids','external_bindings','local_bindings','static_targets'):
         raw=a[k];a[k]=raw[:64];a[k+'_count']=len(raw);a[k+'_omitted']=len(raw)-len(a[k]);a[k+'_sha256']=hashlib.sha256(u.canonical(raw)).hexdigest()
-    u.need(len(u.canonical(result))+1<=65536,'真实粘贴回执超出图形预算','E_BUDGET');return result
+    u.need(len(u.canonical(result))+1<=65536,'真实粘贴回执超出图形预算','E_BUDGET');return s.graph_commit.offer(p,req,v,result)

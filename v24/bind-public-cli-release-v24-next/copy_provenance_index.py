@@ -5,12 +5,13 @@ PROFILE='standard-0.1-workbench-direct-clipboard'
 CONTROL='standard-0.1-workbench-direct-control-clipboard'
 PROJECT='standard-0.1-workbench-direct-project-clipboard'
 SIGNATURE='standard-0.1-workbench-direct-signature-lifecycle'
-PROFILES=(PROFILE,CONTROL,PROJECT,SIGNATURE)
+MOVE='standard-0.1-workbench-direct-graph-move'
+PROFILES=(PROFILE,CONTROL,PROJECT,SIGNATURE,MOVE)
 CONTROL_SCOPE='derived_actual_accepted_paste_control_tree_lexical_edges_not_runtime_execution_or_historical_guess'
 SCOPE='original_accepted_clipboard_audit_recorded_source_pin_fresh_NodeID_mapping_and_explicit_bindings_not_execution_or_approval'
 
 def project(snapshot,registry,evidence,profile=PROFILE):
-    if profile in (CONTROL,PROJECT,SIGNATURE):
+    if profile in (CONTROL,PROJECT,SIGNATURE,MOVE):
         import standard_control_clipboard_project as original
     else:
         need(profile==PROFILE,'E_SCOPE','exact original clipboard profile required')
@@ -47,30 +48,30 @@ def project(snapshot,registry,evidence,profile=PROFILE):
                 m=by_source.get(z['source_node_id']);need(m is not None and m['new_node_id']==z['new_node_id']and m['new_node_sha256']==z['new_node_sha256']==e['destination_value_sha256'],'E_PIN','original external copied reference mapping/hash differs')
         for e in a['local_bindings']:
             m=by_source.get(e['source_binding_node_id']);need(m is not None and m['new_node_id']==e['new_binding_node_id'],'E_PIN','original copied local binding mapping differs')
-            if profile in (CONTROL,PROJECT,SIGNATURE):
+            if profile in (CONTROL,PROJECT,SIGNATURE,MOVE):
                 need(isinstance(e.get('assignments'),list),'E_PIN','original v2 explicit assignment mapping required')
             else:need('assignments'not in e,'E_PIN','original v1 clipboard does not declare v2 assignment edges')
             for z in e['references']+e.get('assignments',[]):
                 m=by_source.get(z['source_node_id']);need(m is not None and m['new_node_id']==z['new_node_id']and m['new_node_sha256']==z['new_node_sha256'],'E_PIN','original internal reference/assignment mapping/hash differs')
-            if profile in (CONTROL,PROJECT,SIGNATURE):
+            if profile in (CONTROL,PROJECT,SIGNATURE,MOVE):
                 for z in e['assignments']:need(by_source[z['source_node_id']]['kind']=='stmt','E_PIN','exact original v2 writable bind statement mapping required')
         for t in a['static_targets']:
             for z in t['calls']:
                 m=by_source.get(z['source_node_id']);need(m is not None and m['new_node_id']==z['new_node_id']and m['new_node_sha256']==z['new_node_sha256'],'E_PIN','original copied static target call mapping/hash differs')
-        if profile in (CONTROL,PROJECT,SIGNATURE) and a['paste_revision']==snapshot['revision']:
+        if profile in (CONTROL,PROJECT,SIGNATURE,MOVE) and a['paste_revision']==snapshot['revision']:
             control_records[k]=control_projection(snapshot,registry,a,k)
     for v in sources.values():v.sort(key=lambda r:(r['paste_revision'],r['new_node_id']))
     proof={'profile':profile,'original_clipboard_history_sha256':sha(h),'paste_count':len(audits),'allocated_copy_node_count':len(targets),'original_source_identity_count':len(sources),'scope':SCOPE}
-    if profile in (CONTROL,PROJECT,SIGNATURE):proof['clipboard_history_schema']=h['schema']
+    if profile in (CONTROL,PROJECT,SIGNATURE,MOVE):proof['clipboard_history_schema']=h['schema']
     evidence['clipboard_provenance']=proof
     result={'copy_projection':proof,'copy_audits':audits,'copy_target_records':targets,'copy_source_records':sources,'copy_template_origins':template_origins}
-    if profile in (CONTROL,PROJECT,SIGNATURE):result['copy_control_records']=control_records
+    if profile in (CONTROL,PROJECT,SIGNATURE,MOVE):result['copy_control_records']=control_records
     return result
 
 def proof(rd):
     p=rd.m.get('copy_projection')
     need(rd.m.get('admission')=='exact_accepted_snapshot_original_authority_read'and (rd.m.get('node_registry')or{}).get('profile')in PROFILES and isinstance(p,dict)and p['profile']==rd.m['node_registry']['profile'],'E_SCOPE','exact original accepted clipboard index required')
-    if p['profile'] in (CONTROL,PROJECT,SIGNATURE):need(p.get('clipboard_history_schema')=='bind-graph-control-clipboard-history-v2','E_SCOPE','exact original control clipboard v2 schema required')
+    if p['profile'] in (CONTROL,PROJECT,SIGNATURE,MOVE):need(p.get('clipboard_history_schema')=='bind-graph-control-clipboard-history-v2','E_SCOPE','exact original control clipboard v2 schema required')
     return p
 
 def audit(rd,k):
@@ -88,7 +89,7 @@ def summary(a,k,rd):
     # Do not label the template's original digest as a verified historical
     # Pin; original source_program is the actually verified predecessor.
     out={'audit_sha256':k,'paste_revision':a['paste_revision'],'template_sha256':a['template_sha256'],'verified_source_program':a['source_program'],'source_definition_id':a['source_definition_id'],'source_selection':a['source_selection'],'destination_definition_id':a['destination_definition_id'],'destination':a['destination'],'approval_copied':False,'allocated_node_count':len(a['allocated_node_ids']),'mapped_source_node_count':len(a['node_mapping']),'scope':SCOPE}
-    if rd.m['copy_projection']['profile'] in (CONTROL,PROJECT,SIGNATURE):out['clipboard_history_schema']=rd.m['copy_projection']['clipboard_history_schema']
+    if rd.m['copy_projection']['profile'] in (CONTROL,PROJECT,SIGNATURE,MOVE):out['clipboard_history_schema']=rd.m['copy_projection']['clipboard_history_schema']
     if rd.has('copy-template-origin',k):
         z=rd.get('copy-template-origin',k);need(z['template_sha256']==a['template_sha256'],'E_CACHE','recorded original template input digest differs');out['recorded_template_input']=z
     else:out['recorded_template_input']={'status':'unavailable_at_this_exact_pin_select_actual_paste_snapshot','scope':'recorded_not_independently_historical_authority_verified'}
@@ -113,7 +114,7 @@ def mapped(rd,id,serial,allow_absent=False):
     else:
         need(p['origin_kind']=='generated_expression_result_binding_no_source_counterpart'and p['expression_result_binding']==a['expression_result_binding']and id==a['expression_result_binding']['new_binding_node_id'],'E_CACHE','exact original generated result binding differs')
         card['expression_result_binding']=p['expression_result_binding']
-    if rd.m['copy_projection']['profile'] in (CONTROL,PROJECT,SIGNATURE):
+    if rd.m['copy_projection']['profile'] in (CONTROL,PROJECT,SIGNATURE,MOVE):
         c=control_record(rd,p['audit_sha256'])
         if c is None:card['historical_control_facts']={'status':'unavailable_at_this_exact_pin_select_actual_paste_snapshot','scope':CONTROL_SCOPE}
         else:
@@ -132,7 +133,7 @@ def source(rd,id,serial):
 
 def full(rd,k):
     a=audit(rd,k);card=summary(a,k,rd);card.update(external_bindings=a['external_bindings'],local_bindings=a['local_bindings'],static_targets=a['static_targets'],expression_result_binding=a['expression_result_binding'],shifted_node_ids=a['shifted_node_ids'],allocated_node_ids=a['allocated_node_ids'])
-    if rd.m['copy_projection']['profile'] in (CONTROL,PROJECT,SIGNATURE):
+    if rd.m['copy_projection']['profile'] in (CONTROL,PROJECT,SIGNATURE,MOVE):
         c=control_record(rd,k);card['historical_control_facts']=c if c is not None else{'status':'unavailable_at_this_exact_pin_select_actual_paste_snapshot','scope':CONTROL_SCOPE}
     return card,a['node_mapping']
 
@@ -153,7 +154,7 @@ def compare_readers(readers,base,current,id,cap,metrics,serial):
                 need(old['status']=='live'and old['node_sha256']==m['source_node_sha256']and old['path']==m['source_path']and old['definition_id']==a['source_definition_id']and old['kind']==m['kind'] and new['node_sha256']==m['new_node_sha256']and new['path']==m['new_path']and new['definition_id']==a['destination_definition_id']and new['kind']==m['kind'],'E_PIN','original mapped actual adjacent source/target content or identity differs')
                 event['source_node_at_verified_predecessor']=old;event['mapping']=m
             else:event['expression_result_binding']=card['expression_result_binding']
-            if rd_profile(r) in (CONTROL,PROJECT,SIGNATURE):
+            if rd_profile(r) in (CONTROL,PROJECT,SIGNATURE,MOVE):
                 c=card['historical_control_facts'];need('edges'in c,'E_PIN','exact adjacent control clipboard lexical witness absent')
                 event['historical_control_facts']=c
                 for edge in c['edges']:

@@ -7,10 +7,10 @@ from pathlib import Path
 
 def register(subs):
     p=subs.add_parser('new-project',help='新建 Bind 入门项目（默认普通文件；显式选择演示规则才建立可编辑工作区）')
-    p.add_argument('--template',choices=('hello','add'),required=True)
+    p.add_argument('--template',choices=('hello','add','graph'),required=True)
     p.add_argument('--directory',type=Path,help='必须是不存在的新目录')
     p.add_argument('--describe',action='store_true',help='查看模板、示例目标和预期结果；不写文件')
-    p.add_argument('--demo-policy',choices=('hello-exact-v1','add-three-cases-v1'),
+    p.add_argument('--demo-policy',choices=('hello-exact-v1','add-three-cases-v1','graph-four-cases-v1'),
                    help='显式接受所选有限演示规则，仅创建练习工作区；先用 --describe 查看规则')
     mode=p.add_mutually_exclusive_group()
     mode.add_argument('--standard',choices=('bind-0.1',),help='Explicit frozen standard; new direct canonical source, same original demo cases')
@@ -24,6 +24,17 @@ def spec(template):
                     'body':[{'op':'end','value':{'op':'const','value':'hello bind'}}]}}}
         return source,'hello-exact-v1','main() 返回文本 hello bind，不访问外部控制台。',[
             {'id':'hello-exact','entry':'main','args':{},'expected':'hello bind'}]
+    if template=='graph':
+        params={'a':'i64','b':'i64'}
+        def call():return {'op':'call','target':'add','args':[{'port':'a','value':{'op':'ref','id':'a'}},{'port':'b','value':{'op':'ref','id':'b'}}]}
+        source={'schema':1,'entry':'main','defs':{
+           'add':{'params':params,'returns':'i64','body':[{'op':'end','value':{'op':'prim','name':'add','args':[{'op':'ref','id':'a'},{'op':'ref','id':'b'}]}}]},
+           'main':{'params':params,'returns':'i64','body':[{'op':'bind','target':'scratch','value':call()},{'op':'activate','mode':'once','cond':{'op':'const','value':True},'body':[{'op':'bind','target':'demonstration','value':call()}],'else':[]},{'op':'end','value':call()}]}}}
+        return source,'graph-four-cases-v1','图形入门：同一个 add 被调用三次；两条练习语句供真实复制和移动，最后一次调用返回相加结果。',[
+          {'id':'positive','entry':'main','args':{'a':2,'b':3},'expected':5},
+          {'id':'negative','entry':'main','args':{'a':-2,'b':5},'expected':3},
+          {'id':'zero','entry':'main','args':{'a':0,'b':0},'expected':0},
+          {'id':'mixed','entry':'main','args':{'a':5,'b':-8},'expected':-3}]
     params={'a':'i64','b':'i64'}
     source={'schema':1,'entry':'main','defs':{
         'add':{'params':params,'returns':'i64','body':[{'op':'end','value':{'op':'prim','name':'add',
@@ -95,6 +106,7 @@ def readme(template,rule,explain,cases,workspace):
     return '\n'.join(body)
 
 def invoke(a,*,cli,core,core_sha,canon,need,publish_files):
+    need(a.template!='graph','E_SCOPE','graph图形练习必须明确 --standard bind-0.1')
     source,rule,explain,cases=spec(a.template)
     info=description(a.template,rule,explain,cases)
     node=a.edit_profile=='node-edit-v1'

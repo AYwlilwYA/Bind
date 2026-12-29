@@ -28,6 +28,21 @@ AFFECTED_PROFILES={v[0]for v in ROUTES.values()}|{
  "standard-0.1-workbench-direct-atomic",
  "standard-0.1-workbench-direct-definition"}
 CORE_MAP={OLD_CORE:CORE_REL,"61fcc6e43a2f897f531426ffac90e32e2f9356c8a7a2c0cbf01969512dcda824":"bind-v64-atomic-core/bind-core-guarded-bundle"}
+# Exact original LockedDirectProfile stores the base direct editor label
+# (its inherited verify_snapshot requires it), while its explicit host config
+# selects this pinned locked adapter. No other mismatched pair is permitted.
+LOCKED_CONFIG='standard-0.1-workbench-direct-large-locked'
+LOCKED_SNAPSHOT='standard-0.1-workbench-direct-large'
+LOCKED_COMPONENTS={
+ 'locked_direct_project':'bfb2f9a0907f3fa77e043e1e068c33dfefd40c3952e6e456a039df54d394c14d',
+ 'locked_ordinary_import':'c19bc2ba0e3bb6c943b57aece4a1692dc287c3545c491e390d4c88f6453cb213',
+ 'locked_library_loader':'79dcd6a149814b855eb46c9e5e814bd1f61d165296469449f70014a28274459b'}
+def locked_pair(config,s):
+ return config.get('edit_profile')==LOCKED_CONFIG and s.get('relation_report',{}).get('editor_profile')==LOCKED_SNAPSHOT
+def exact_locked_pair(config,s,pins,need):
+ need(locked_pair(config,s)and all(pins.get(k)==v for k,v in LOCKED_COMPONENTS.items())and s.get('gate',{}).get('pins')==pins and isinstance(s['relation_report'].get('library_lock_provenance'),dict),'E_STORE','unrecognized locked base snapshot profile/engine pairing')
+def exact_locked_class(profile,need):
+ need(type(profile).__module__=='standard_locked_project'and type(profile).__name__=='LockedDirectProfile','E_HISTORY_ENGINE','exact original locked Project profile class required')
 COMMANDS={'read','query','check','run','compile','preview','commit','project','compile-large-workspace','test','repropose-statement-edit','repropose-lock-local-edit','repropose-local-body-edit','repropose-small-submit'}
 
 def raw(p):
@@ -43,8 +58,9 @@ def snapshot_head(config,canon,need):
   row=db.execute('SELECT id,rev,digest,length(snapshot) FROM head WHERE single=1').fetchone()
   need(row is not None and row[0]==config['store_id']and type(row[1])is int and row[1]>0 and isinstance(row[2],str)and re.fullmatch('[a-f0-9]{64}',row[2])and type(row[3])is int and 1<=row[3]<=32*1024*1024,'E_STORE','exact bounded stored head required')
   s=db.execute('SELECT snapshot FROM head WHERE single=1').fetchone()[0];x=json.loads(s)
-  need(isinstance(x,dict)and x.get('schema')=='bind-workspace-flat-revision-v1'and x.get('status')=='unpublished_workspace'and x.get('store_id')==row[0]and x.get('revision')==row[1]and digest(canon,x)==row[2]and x.get('approved_spec_sha')==config['approved_spec_sha256'] and x.get('relation_report',{}).get('editor_profile')==config.get('edit_profile'),'E_STORE','head digest/store/profile/policy mismatch')
+  need(isinstance(x,dict)and x.get('schema')=='bind-workspace-flat-revision-v1'and x.get('status')=='unpublished_workspace'and x.get('store_id')==row[0]and x.get('revision')==row[1]and digest(canon,x)==row[2]and x.get('approved_spec_sha')==config['approved_spec_sha256'] ,'E_STORE','head digest/store/profile/policy mismatch')
   pins=x.get('engine_pins');need(isinstance(pins,dict)and bool(pins)and all(isinstance(k,str)and isinstance(v,str)and re.fullmatch('[a-f0-9]{64}',v)for k,v in pins.items()),'E_STORE','exact stored engine pins required')
+  if x.get('relation_report',{}).get('editor_profile')!=config.get('edit_profile'):exact_locked_pair(config,x,pins,need)
   approved=db.execute('SELECT digest,length(data) FROM approved WHERE single=1').fetchone()
   need(approved and approved[0]==config['approved_spec_sha256']and 1<=approved[1]<=32*1024*1024,'E_POLICY','exact approved policy row required')
   policy=json.loads(db.execute('SELECT data FROM approved WHERE single=1').fetchone()[0]);need(digest(canon,policy)==approved[0],'E_POLICY','stored independent policy digest differs')
@@ -73,7 +89,9 @@ def invoke(args,*,root,active_cli,argv,exact_config,canon,need,get_flat_project,
  # Known exact affected historical lowerer pair selects one fixed historical
  # executable, never by source shape. Full actual historical engine pin
  # validation below is mandatory even for previously observed fingerprints.
- if pins.get('unified_project_profile')!=OLD_BASE or pins.get('unified_role_lower')!=OLD_ROLE:return None
+ old_lowerers=pins.get('unified_project_profile')==OLD_BASE and pins.get('unified_role_lower')==OLD_ROLE
+ special_locked=locked_pair(config,snapshot)
+ if not old_lowerers and not special_locked:return None
  if fingerprint in ROUTES:need(ROUTES[fingerprint][0]==config.get('edit_profile'),'E_HISTORY_ENGINE','registered historical profile differs')
  core_sha=config['core_sha256'];need(pins.get('core_sha256')==core_sha and core_sha in CORE_MAP,'E_HISTORY_ENGINE','exact supported historical core binding')
  root=root.resolve();actual_core=config['core'];relocated=False
@@ -87,6 +105,10 @@ def invoke(args,*,root,active_cli,argv,exact_config,canon,need,get_flat_project,
  # historical whitelist and never reaches this branch.
  policy_doc=read_json(config['policy']);Policy,Profile,*_=get_flat_project(config['edit_profile'],config.get('source_profile'),policy_doc);pol=Policy(policy_doc,config['approved_spec_sha256']);current=Profile(pol,actual_core,core_sha)
  current.engine.verify_pins();current_match=current.engine.pins==pins
+ if special_locked:
+  exact_locked_class(current,need)
+  if current_match:current.verify_snapshot(snapshot)
+  else:need(old_lowerers,'E_HISTORY_ENGINE','unknown full original locked engine pins; no fallback')
  if current_match and not relocated:return None
  if current_match:
   # Same current engine, only original host core locator missing. A child
@@ -117,6 +139,9 @@ w=None
 try:
  c=m['exact_config'](Path(sys.argv[2]));w=m['Workspace'](c,write=False)
  pin=w.head_pin();s=w.impl.head(c['store_id'])
+ if c.get('edit_profile')=='standard-0.1-workbench-direct-large-locked' and s.get('relation_report',{}).get('editor_profile')=='standard-0.1-workbench-direct-large':
+  profile=w.impl.profile
+  if type(profile).__module__!='standard_locked_project' or type(profile).__name__!='LockedDirectProfile':raise ValueError('exact historical locked profile class required')
  data={'ok':True,'program':pin,'full_engine_pins_sha256':hashlib.sha256(m['canon'](s['engine_pins'])).hexdigest()}
  print(json.dumps(data,sort_keys=True,separators=(',',':')))
 except Exception as e:

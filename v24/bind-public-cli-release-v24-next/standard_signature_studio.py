@@ -33,4 +33,4 @@ def invoke(w,p,b):
     v=s.cli('preview',p,req,extra=['--standard','bind-0.1'])['preview']
     u.need(v['program']==p and v['status']=='checked_candidate_execution_pending' and v['runtime_cases']=='not_run_in_preview','真实静态检查回执不符','E_PIN')
     result={'ok':True,'program':p,'status':v['status'],'candidate_source_sha256':v['candidate_source_sha256'],'candidate_revision':v['candidate_revision'],'change':v['change'],'runtime_cases':v['runtime_cases'],'publication':'NOT_PUBLISHED','commit_available':False}
-    u.need(len(u.canonical(result))+1<=65536,'预览回执超限','E_BUDGET');return result
+    u.need(len(u.canonical(result))+1<=65536,'预览回执超限','E_BUDGET');return s.graph_commit.offer(p,req,v,result)

@@ -39,6 +39,7 @@ ROUTES={
  'java-javac21-arrays':('java','java21',('jvm21',)),
  'java-javac21-exceptions':('java','java21',('jvm21',)),
  'java-javac21-sum-exceptions':('java','java21',('jvm21',)),
+ 'typescript-discriminated-project-v1':('typescript','typescript5.9',('none',)),
  'typescript-readonly-generic-project-v1':('typescript','typescript5.9',('none',)),
  'typescript-readonly-package-v1':('typescript','typescript5.9',('none',)),
  'typescript-checked-i64-sdk':('typescript','typescript5.9',('none',)),
@@ -90,6 +91,10 @@ def invoke(a,*,root,bounded,need,canon,parse,legacy,core_identity,file_pin,pin_v
  need(a.core_sha256 is None and Path(a.core).resolve()==Path(a.standard_default_core).resolve() and a.typescript_dir is None,'E_INPUT','standard translation uses exact bundled historical adapter and standard checker; no explicit core override')
  need(a.output and not any((a.apply_to,a.pin,a.notes,a.notes_out,a.runtime_out,a.cpp_base_source,a.java_base_source,a.c_callback_base_source,a.c_struct_base_source)),'E_INPUT','standard translation outputs new candidates/derived projections only, no old authority or unrelated override')
  need(a.c_abi is None,'E_FOREIGN_ABI','use only explicit --source-abi in standard translation')
+ if a.profile=='typescript-discriminated-project-v1':
+  need(h((Path(__file__).resolve().parent/'ts_sum_project_cli.py').read_bytes())=='310aafd20583d0eda7cfcf09c5a873b2267cc5b95e58c7d50c9bff9d63bee721','E_ENGINE','exact official TS discriminated project adapter differs')
+  import ts_sum_project_cli
+  return ts_sum_project_cli.invoke(a,root=root,bounded=bounded,need=need,canon=canon,parse=parse,preflight=preflight,publish_files=publish_files)
  if a.profile=='typescript-readonly-generic-project-v1':
   need(h((Path(__file__).resolve().parent/'ts_generic_project_cli.py').read_bytes())=='4b37aca000100372ba3e078be5d2dc9dbb817ba75d38267419a699db4c815e17','E_ENGINE','exact official TS readonly generic project adapter differs')
   import ts_generic_project_cli

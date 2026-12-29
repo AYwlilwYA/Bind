@@ -4,10 +4,12 @@ Derived only; no candidate edits, bindings guessed, dynamic targets or approval.
 """
 from query_object_view import need,canon,sha,at
 PROFILE='standard-0.1-workbench-direct-signature-lifecycle'
+MOVE='standard-0.1-workbench-direct-graph-move'
 SCOPE='exact_accepted_static_PortID_lifecycle_and_ordered_source_edges_not_runtime_or_authorization'
 RELATIONS=('static-port-retirement','static-port-addition')
 RECORDS={RELATIONS[0]:'static_retirement_records',RELATIONS[1]:'static_addition_records'}
-def project(snapshot,registry,defs,info,evidence):
+def project(snapshot,registry,defs,info,evidence,profile=PROFILE):
+    need(profile in (PROFILE,MOVE),'E_SCOPE','exact signature or graph-move inherited authority only')
     import standard_signature_lifecycle as original
     h=original.history(snapshot);need(h['schema']==original.AUDIT,'E_PIN','exact original static port retirement schema')
     live=registry['live'];ret=set(registry['retired']);ports=info['port_history_records']
@@ -49,10 +51,10 @@ def project(snapshot,registry,defs,info,evidence):
             z,v=actual(d['body_leaf_id']);need(z['definition_id']==f and v=={'op':'ref','id':pid},'E_PIN','exact same accepted body leaf uses new port')
             rows.append({'kind':'added_port_body_reference','node_id':d['body_leaf_id'],'old_node_sha':d['old_body_leaf_sha'],'new_node_sha':sha(v),'accepted_path':z['path']})
         added[pid]={'card':{'port_id':pid,'definition_id':f,'added_revision':snapshot['revision'],'old_definition_sha256':d['expected_definition_sha'],'original_change_sha256':sha(ch),'original_request_sha256':sha(req),'allocated_node_ids':ch['allocated_node_ids'],'site_count':len(bindings),'body_reference_count':sum(z['kind']=='added_port_body_reference'for z in rows),'accepted_port_declaration':card,'scope':SCOPE,'availability':'exact_accepted_addition_snapshot_only'},'rows':rows}
-    proof={'profile':PROFILE,'retirement_history_sha256':sha(h),'retired_port_count':len(retire),'accepted_addition_count':len(added),'scope':SCOPE}
+    proof={'profile':profile,'retirement_history_sha256':sha(h),'retired_port_count':len(retire),'accepted_addition_count':len(added),'scope':SCOPE}
     evidence['static_signature_history']=proof;return {'static_signature_projection':proof,'static_retirement_records':retire,'static_addition_records':added}
 def proof(rd):
-    p=rd.m.get('static_signature_projection');need(rd.m.get('admission')=='exact_accepted_snapshot_original_authority_read' and (rd.m.get('node_registry')or{}).get('profile')==PROFILE and isinstance(p,dict) and p['profile']==PROFILE,'E_SCOPE','exact accepted static-signature lifecycle index required');return p
+    p=rd.m.get('static_signature_projection');need(rd.m.get('admission')=='exact_accepted_snapshot_original_authority_read' and (rd.m.get('node_registry')or{}).get('profile')in (PROFILE,MOVE) and isinstance(p,dict) and p['profile']==rd.m['node_registry']['profile'],'E_SCOPE','exact accepted static-signature lifecycle index required');return p
 def read(rd,rel,pid):
     proof(rd);need(isinstance(pid,str)and pid.startswith('port:'),'E_QUERY','exact static PortID required')
     need(rd.has(rel,pid),'E_NOT_FOUND','exact original static signature event absent at selected pin')

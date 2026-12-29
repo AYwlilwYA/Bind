@@ -14,6 +14,7 @@ import definition_lifecycle_index as defmeta
 import copy_provenance_index as copymeta
 import cross_copy_provenance_index as crossmeta
 import static_signature_index as signaturemeta
+import graph_move_history_index as movemeta
 import query_object_view as view
 from query_object_view import Error,need,canon,sha,at
 PROFILE='standard-0.1-workbench-direct'
@@ -30,8 +31,9 @@ CLIPBOARD=copymeta.PROFILE
 CONTROL=copymeta.CONTROL
 PROJECT=crossmeta.PROFILE
 SIGNATURE=signaturemeta.PROFILE
+MOVE=movemeta.PROFILE
 SCHEMA='bind-standard-bundle-v0.1'
-def is_standard(profile):return profile in (PROFILE,LARGE,MULTI,MULTI_EXPORTED,VIRTUAL,LOCKED,LOCK_REVISION,STATEMENT,DEFINITION,MIGRATION,CLIPBOARD,CONTROL,PROJECT,SIGNATURE,*special.CALLABLE_PROFILES,special.ATOMIC)
+def is_standard(profile):return profile in (PROFILE,LARGE,MULTI,MULTI_EXPORTED,VIRTUAL,LOCKED,LOCK_REVISION,STATEMENT,DEFINITION,MIGRATION,CLIPBOARD,CONTROL,PROJECT,SIGNATURE,MOVE,*special.CALLABLE_PROFILES,special.ATOMIC)
 def profile_for(profile):
     need(is_standard(profile),'E_SCOPE','exact accepted direct standard implementation required')
     if profile==special.ATOMIC:
@@ -46,7 +48,7 @@ def profile_for(profile):
         import standard_direct_virtual as dp
     elif profile in (LOCKED,LOCK_REVISION):
         from standard_locked_project import base as dp
-    elif profile in (LARGE,MULTI,MULTI_EXPORTED,STATEMENT,DEFINITION,MIGRATION,CLIPBOARD,CONTROL,PROJECT,SIGNATURE):
+    elif profile in (LARGE,MULTI,MULTI_EXPORTED,STATEMENT,DEFINITION,MIGRATION,CLIPBOARD,CONTROL,PROJECT,SIGNATURE,MOVE):
         import standard_direct_large as dp
     else:
         import direct_port_project as dp
@@ -70,24 +72,27 @@ def profile_of(snapshot):
             need('lock_revisions'in rep and 'lock_revision_origin_sha256'in rep and all(pins.get(k)==hashlib.sha256(v.read_bytes()).hexdigest()for k,v in zip(ukeys,files)),'E_PIN','exact original lock revision authority engine/lineage differs')
             return LOCK_REVISION
         return LOCKED
-    if profile in (STATEMENT,DEFINITION,MIGRATION,CLIPBOARD,CONTROL,PROJECT,SIGNATURE) or 'stable_statement_editor'in pins:
+    if profile in (STATEMENT,DEFINITION,MIGRATION,CLIPBOARD,CONTROL,PROJECT,SIGNATURE,MOVE) or 'stable_statement_editor'in pins:
         import hashlib,standard_statement_project
-        need(profile in (STATEMENT,DEFINITION,MIGRATION,CLIPBOARD,CONTROL,PROJECT,SIGNATURE) and pins.get('stable_statement_editor')==hashlib.sha256(Path(standard_statement_project.__file__).read_bytes()).hexdigest() and snapshot['gate']['pins']==pins,'E_PIN','exact original stable statement editor authority differs')
-    if profile in (DEFINITION,MIGRATION,CLIPBOARD,CONTROL,PROJECT,SIGNATURE) or 'definition_lifecycle_editor'in pins:
+        need(profile in (STATEMENT,DEFINITION,MIGRATION,CLIPBOARD,CONTROL,PROJECT,SIGNATURE,MOVE) and pins.get('stable_statement_editor')==hashlib.sha256(Path(standard_statement_project.__file__).read_bytes()).hexdigest() and snapshot['gate']['pins']==pins,'E_PIN','exact original stable statement editor authority differs')
+    if profile in (DEFINITION,MIGRATION,CLIPBOARD,CONTROL,PROJECT,SIGNATURE,MOVE) or 'definition_lifecycle_editor'in pins:
         import hashlib,standard_definition_project
-        need(profile in (DEFINITION,MIGRATION,CLIPBOARD,CONTROL,PROJECT,SIGNATURE) and pins.get('definition_lifecycle_editor')==hashlib.sha256(Path(standard_definition_project.__file__).read_bytes()).hexdigest() and snapshot['gate']['pins']==pins,'E_PIN','exact original definition lifecycle authority differs')
-    if profile in (MIGRATION,CLIPBOARD,CONTROL,PROJECT,SIGNATURE) or 'existing_definition_migration_editor'in pins:
+        need(profile in (DEFINITION,MIGRATION,CLIPBOARD,CONTROL,PROJECT,SIGNATURE,MOVE) and pins.get('definition_lifecycle_editor')==hashlib.sha256(Path(standard_definition_project.__file__).read_bytes()).hexdigest() and snapshot['gate']['pins']==pins,'E_PIN','exact original definition lifecycle authority differs')
+    if profile in (MIGRATION,CLIPBOARD,CONTROL,PROJECT,SIGNATURE,MOVE) or 'existing_definition_migration_editor'in pins:
         import hashlib,standard_existing_definition_project
-        need(profile in (MIGRATION,CLIPBOARD,CONTROL,PROJECT,SIGNATURE) and pins.get('existing_definition_migration_editor')==hashlib.sha256(Path(standard_existing_definition_project.__file__).read_bytes()).hexdigest() and snapshot['gate']['pins']==pins,'E_PIN','exact original existing-definition migration authority differs')
+        need(profile in (MIGRATION,CLIPBOARD,CONTROL,PROJECT,SIGNATURE,MOVE) and pins.get('existing_definition_migration_editor')==hashlib.sha256(Path(standard_existing_definition_project.__file__).read_bytes()).hexdigest() and snapshot['gate']['pins']==pins,'E_PIN','exact original existing-definition migration authority differs')
     if profile==CLIPBOARD or 'graph_clipboard_editor'in pins:
         import hashlib,standard_clipboard_project
         need(profile==CLIPBOARD and pins.get('graph_clipboard_editor')==hashlib.sha256(Path(standard_clipboard_project.__file__).read_bytes()).hexdigest() and snapshot['gate']['pins']==pins,'E_PIN','exact original graph clipboard authority differs')
-    if profile in (CONTROL,PROJECT,SIGNATURE) or 'graph_control_clipboard_editor'in pins:
+    if profile in (CONTROL,PROJECT,SIGNATURE,MOVE) or 'graph_control_clipboard_editor'in pins:
         import hashlib,standard_control_clipboard_project
-        need(profile in (CONTROL,PROJECT,SIGNATURE) and pins.get('graph_control_clipboard_editor')==hashlib.sha256(Path(standard_control_clipboard_project.__file__).read_bytes()).hexdigest() and snapshot['gate']['pins']==pins,'E_PIN','exact original graph control clipboard authority differs')
-    if profile==SIGNATURE or 'static_signature_lifecycle'in pins:
+        need(profile in (CONTROL,PROJECT,SIGNATURE,MOVE) and pins.get('graph_control_clipboard_editor')==hashlib.sha256(Path(standard_control_clipboard_project.__file__).read_bytes()).hexdigest() and snapshot['gate']['pins']==pins,'E_PIN','exact original graph control clipboard authority differs')
+    if profile in (SIGNATURE,MOVE) or 'static_signature_lifecycle'in pins:
         import hashlib,standard_signature_lifecycle
-        need(profile==SIGNATURE and pins.get('static_signature_lifecycle')==hashlib.sha256(Path(standard_signature_lifecycle.__file__).read_bytes()).hexdigest() and snapshot['gate']['pins']==pins,'E_PIN','exact original static signature lifecycle authority differs')
+        need(profile in (SIGNATURE,MOVE) and pins.get('static_signature_lifecycle')==hashlib.sha256(Path(standard_signature_lifecycle.__file__).read_bytes()).hexdigest() and snapshot['gate']['pins']==pins,'E_PIN','exact original static signature lifecycle authority differs')
+    if profile==MOVE or 'graph_relocation_editor'in pins:
+        import hashlib,standard_graph_move
+        need(profile==MOVE and pins.get('graph_relocation_editor')==hashlib.sha256(Path(standard_graph_move.__file__).read_bytes()).hexdigest() and snapshot['gate']['pins']==pins,'E_PIN','exact original graph relocation authority differs')
     if profile==PROJECT or 'project_clipboard_editor'in pins:
         import hashlib,standard_project_clipboard
         need(profile==PROJECT and pins.get('project_clipboard_editor')==hashlib.sha256(Path(standard_project_clipboard.__file__).read_bytes()).hexdigest() and snapshot['gate']['pins']==pins,'E_PIN','exact original project clipboard authority differs')
@@ -200,10 +205,11 @@ def observe(source,snapshot,expected_profile=None):
     ph=special.port_history_projection(source,dp,orig,defs,registry,inv,profile,evidence,snapshot['revision'])
     if ph:info.update(ph)
     if profile==LOCK_REVISION:info.update(lockmeta.project(source,snapshot,dp,orig,defs,registry,inv,rows,evidence))
-    if profile in (STATEMENT,DEFINITION,MIGRATION,CLIPBOARD,CONTROL,PROJECT,SIGNATURE):info.update(statementmeta.projection(snapshot,defs,registry,profile=profile))
-    if profile in (DEFINITION,MIGRATION,CLIPBOARD,CONTROL,PROJECT,SIGNATURE):info.update(defmeta.project(source,snapshot,orig,defs,registry,inv,rows,cards,evidence,profile=profile))
-    if profile in (CLIPBOARD,CONTROL,PROJECT,SIGNATURE):info.update(copymeta.project(snapshot,registry,evidence,profile=profile))
-    if profile==SIGNATURE:info.update(signaturemeta.project(snapshot,registry,defs,info,evidence))
+    if profile in (STATEMENT,DEFINITION,MIGRATION,CLIPBOARD,CONTROL,PROJECT,SIGNATURE,MOVE):info.update(statementmeta.projection(snapshot,defs,registry,profile=profile))
+    if profile in (DEFINITION,MIGRATION,CLIPBOARD,CONTROL,PROJECT,SIGNATURE,MOVE):info.update(defmeta.project(source,snapshot,orig,defs,registry,inv,rows,cards,evidence,profile=profile))
+    if profile in (CLIPBOARD,CONTROL,PROJECT,SIGNATURE,MOVE):info.update(copymeta.project(snapshot,registry,evidence,profile=profile))
+    if profile in (SIGNATURE,MOVE):info.update(signaturemeta.project(snapshot,registry,defs,info,evidence,profile=profile))
+    if profile==MOVE:info.update(movemeta.project(snapshot,registry,defs,info,evidence))
     if profile==PROJECT:info.update(crossmeta.project(snapshot,registry,evidence,info['copy_target_records']))
     if profile==LARGE:
         # Same declaration envelope as the existing whole-owner re-proposal

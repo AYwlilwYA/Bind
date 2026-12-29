@@ -7,14 +7,15 @@ CLIPBOARD='standard-0.1-workbench-direct-clipboard'
 CONTROL='standard-0.1-workbench-direct-control-clipboard'
 PROJECT='standard-0.1-workbench-direct-project-clipboard'
 SIGNATURE='standard-0.1-workbench-direct-signature-lifecycle'
-PROFILES=(PROFILE,MIGRATION,CLIPBOARD,CONTROL,PROJECT,SIGNATURE)
+MOVE='standard-0.1-workbench-direct-graph-move'
+PROFILES=(PROFILE,MIGRATION,CLIPBOARD,CONTROL,PROJECT,SIGNATURE,MOVE)
 SCOPE='exact_accepted_definition_and_static_port_declarations_original_lifecycle_metadata_and_explicit_source_refs_not_runtime_dispatch'
 
 def project(source,snapshot,orig,defs,registry,inv,rows,cards,evidence,profile=PROFILE):
     # Use the actual original lifecycle verifier, not invented tombstones.
     import standard_definition_project as original
     m=original.metadata(snapshot);original_retired={};migration_history=None
-    if profile in (MIGRATION,CLIPBOARD,CONTROL,PROJECT,SIGNATURE):
+    if profile in (MIGRATION,CLIPBOARD,CONTROL,PROJECT,SIGNATURE,MOVE):
         import standard_existing_definition_project as migration
         migration_history=migration.history(snapshot);original_retired=migration_history['retired']
     need(profile in PROFILES and not(set(original_retired)&set(m['retired'])),'E_PIN','exact disjoint original and created-definition retirement registries')
@@ -112,7 +113,7 @@ def compare_readers(readers,pv,base,current,f,cap,metrics):
             if canon(v.get('outgoing_explicit'))!=canon(b.get('outgoing_explicit')):why.append('explicit_outgoing_reference_posting_changed')
         h.append({'program':r.pin,'identity':v,'changes_from_previous':why,'original_policy_pin_unchanged':pv[j]['approved_spec_sha256']==pv[0]['approved_spec_sha256'],'original_engine_pins_unchanged':pv[j]['original_engine_pins_sha256']==pv[0]['original_engine_pins_sha256']})
     res={'ok':True,'schema':'bind-authenticated-definition-history-v1','base_program':base,'current_program':current,'selected_definition_id':f,'history_checks':h,'metrics':metrics,'complete_source_canonical_bytes_if_read_all_selected_revisions':sum(r.m['source_canonical_bytes']for r in readers),'freshness':'exact_explicit_cached_pins_only_current_head_not_checked','scope':SCOPE,'behavior_status':'unknown_requires_original_complete_planner_independent_gate_and_CAS','authorization_granted':False,'committed':False}
-    if pv[0]['profile']in (MIGRATION,CLIPBOARD,CONTROL,PROJECT,SIGNATURE):
+    if pv[0]['profile']in (MIGRATION,CLIPBOARD,CONTROL,PROJECT,SIGNATURE,MOVE):
         res['observed_original_retirement_transitions']=migrations
         # If comparison starts after retirement, no prior incoming edges are
         # available within selected exact history. Do not reconstruct them.
@@ -125,7 +126,7 @@ def audit_transition(before,after,old,retired):
     Never infer a replacement or match against equal values/paths.
     """
     a=retired['retirement_audit'];f=old['definition_id']
-    need(before.m['definition_history_projection']['profile']==after.m['definition_history_projection']['profile'] and after.m['definition_history_projection']['profile']in (MIGRATION,CLIPBOARD,CONTROL,PROJECT,SIGNATURE) and a['old_definition_sha256']==old['canonical_definition_sha256'] and a['retired_revision']==after.pin['revision'],'E_PIN','exact original adjacent retirement source audit differs')
+    need(before.m['definition_history_projection']['profile']==after.m['definition_history_projection']['profile'] and after.m['definition_history_projection']['profile']in (MIGRATION,CLIPBOARD,CONTROL,PROJECT,SIGNATURE,MOVE) and a['old_definition_sha256']==old['canonical_definition_sha256'] and a['retired_revision']==after.pin['revision'],'E_PIN','exact original adjacent retirement source audit differs')
     old_card,old_rows=selected(before,f)
     need(canon(old)==canon(old_card)and retired['incoming_explicit']['count']==0 and retired['live_port_ids']==[],'E_PIN','exact old explicit refs/new retired identity differ')
     def port(rd,id,status,owner):

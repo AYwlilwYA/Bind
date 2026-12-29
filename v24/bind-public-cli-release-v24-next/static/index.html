@@ -78,7 +78,7 @@
 </section>
 
 <section id="standard-panel" class="panel hidden" aria-label="Bind 0.1 统一工作区">
-  <h2>Bind 0.1 · 同一程序权威</h2><p id="st-status" role="status"></p><p id="st-meta" class="notice"></p>
+  <h2>Bind 0.1 · 同一程序权威</h2><p id="st-status" role="status"></p><p id="st-meta" class="notice"></p><section id="graph-commit-panel" class="notice hidden"><h3>确认当前精确候选的小提交</h3><p id="graph-commit-review-text"></p><button id="graph-commit-review">复核这份候选</button><button id="graph-commit-confirm" class="hidden primary">确认小提交并运行原业务门禁</button></section><p id="graph-commit-receipt" class="notice hidden" role="status"></p><p id="st-beginner-help" class="notice hidden">先打开一个函数，点下方的语句块看内容；再选择新增输入、复制、移动或只调整显示顺序。页面仅预览，不会替你执行或提交。</p>
   <div class="actions"><button id="st-prev">上一组</button><button id="st-next">下一组</button><small id="st-page"></small></div>
   <label>当前实际定义目录<select id="st-def-select"></select></label><button id="st-open">打开共享定义</button>
   <label>精确 DefID<input id="st-def-exact" maxlength="512" placeholder="包@版本::函数"></label><button id="st-jump">打开指定定义</button>
@@ -89,7 +89,7 @@
     <section id="st-callable-edit" class="hidden"><label>接口端口ID<select id="st-callable-port"></select></label><label>新显示名<input id="st-callable-name" maxlength="64"></label><button id="st-callable-rename-preview">预览显示改名</button><button id="st-callable-rename-commit" class="hidden primary">确认小提交</button></section>
   </section>
   <button id="st-load-refs">查看真实调用处</button><div id="st-ref-cards" class="program-blocks"></div>
-  <h3>局部结构积木与文本</h3><p class="muted">稳定节点的源位置按实际路径显示。此图是源结构，不是假造的运行路径。</p>
+  <section id="st-human-structure" class="hidden"><h3>函数的源语句与嵌套结构（非实际运行轨迹）</h3><p id="st-human-structure-note" class="muted"></p><div id="st-human-structure-cards"></div></section><h3>局部结构积木与文本</h3><p class="muted">稳定节点的源位置按实际路径显示。此图是源结构，不是假造的运行路径。</p>
   <label>局部节点<select id="st-node-select"></select></label><button id="st-node-next">下一组节点</button><button id="st-node-open">展开选中节点</button>
   <pre id="st-node-text"></pre><div id="st-node-detail"></div>
   <section id="st-definition-lifecycle" class="hidden"><h3>定义与调用生命周期</h3><p id="st-dl-current"></p>
