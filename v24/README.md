@@ -1,8 +1,8 @@
-# Bind V27 incremental source preview
+# Bind V28 incremental source preview
 
 **New to Bind? [独立入门包及获取渠道](docs/STARTER-KIT.zh-CN.md) · [中文新手从零开始](docs/START-HERE.zh-CN.md) · [语言指南](docs/LANGUAGE-GUIDE.zh-CN.md) · [操作手册](docs/OPERATIONS.zh-CN.md) · [AI指南](docs/AI-GUIDE.md).**
 
-This source tree reuses the V24 source-preview directory name for compatibility; it now carries the V27 increment. V24–V26 previews remain in earlier Git commits. This is not the full historical V27 runtime/evidence kit or a production release. The repository's original MITNC-1.0 license remains in effect for original Bind work. Vendored pycparser is under its own accompanying license.
+This source tree reuses the V24 source-preview directory name for compatibility; it now carries the V28 increment. V24–V27 previews remain in earlier Git commits. This is not the full historical V28 runtime/evidence kit or a production release. The repository's original MITNC-1.0 license remains in effect for original Bind work. Vendored pycparser is under its own accompanying license.
 
 ## Build and smoke test (Linux AMD64)
 
@@ -13,6 +13,21 @@ Requires GCC/G++ 14, GNU Make, Python 3, zlib development files (static libz.a),
     python3 smoke_v25.py
 
 The original ordinary core source is unchanged from the V24 preview. The source build has its own actual SHA256 and is intentionally not substituted for the historical default binary pin. The initial smoke test validates ordinary interpretation (28) and direct fixed-width ELF wraparound (0). The V25 smoke checks local exact automatic package-lock creation, Unicode percent encoding, three-way typed map merge, a synthetic multi-cause maintenance example, and bounded Python range/map import, native Python projection and actual Bind interpretation. These run on the independently built core; no historical installation required.
+
+## V28 additions: stable nodes and unified language rules
+
+[Beginner NodeID workspace guide](docs/NODE-WORKSPACE.zh-CN.md) · [P0 verified progress and limits](docs/P0-LANGUAGE-PROGRESS.zh-CN.md).
+
+A fresh explicitly selected node-edit-v1 workspace supports stable identities for statements, expressions and blocks; use local bounded queries with a precise version pin, then scoped replacement/insertion/deletion and actual checked CAS submission. It does not silently migrate prior workspace formats. Compact local text and Studio graph cards remain projections of one program authority.
+
+Rebuild the unified optional interpreter from the same published source chain:
+
+    ./build-unified.sh /path/to/new-unified-build
+    python3 smoke_v28.py --unified-core /path/to/new-unified-build/build/bind-core
+
+The independent source build has its own actual SHA, not the historical exact unified runtime. A real inventory filter with lexical break/continue and static record projection returns count 1, first B, qty 9, scanned 2, natural false in 89 steps. Unknown literal field and removed field refuse E_TYPE; an empty-list fatal lookup and attempted lookup retain different trap/Result behavior. [V28 capability supplement](docs/reference/updates-v28.json) describes the explicit new profile. The full exact unified kit also includes a separate native profile; the source build is not automatically admitted to that exact native linker.
+
+For actual exact-kit NodeID regression, see [V28 tests](v28-tests/README.md). The [module experiment source notes](bind-v28-module-experiments/README.md) distinguish independent bounded experiments from default compilation.
 
 ## V27 additions: new project, compact text, local distribution, interop
 
@@ -84,10 +99,10 @@ Automatic derived signature migration and finite data-leaf correction sources ar
 
 This creates new synthetic Project databases only, runs the old independent gate and verifies wrong and stale updates are rejected, never modifies historical or user workspaces. It needs the exact earlier guard-core (41cdf8...) in the installed V24 tree. The derived signature script exercises the actual shared body/call migration, not an unrestricted higher-order transform.
 
-The full historical runtime objects/binaries, earlier verifier binaries, alternate Float/JVM/C++ core kits, legacy Std2 compatibility package and provider evidence, and private projects or approved workspaces are not distributed here. The documented Std2 compatibility probe requires the exact old package/core. Optional exact-pin routes may correctly refuse rather than silently weaken a pin. The public source preview does not claim the full V27 integrated package profiles are reproducible from this repository alone.
+The full historical runtime objects/binaries, earlier verifier binaries, alternate Float/JVM/C++ core kits, legacy Std2 compatibility package and provider evidence, and private projects or approved workspaces are not distributed here. The documented Std2 compatibility probe requires the exact old package/core. Optional exact-pin routes may correctly refuse rather than silently weaken a pin. The public source preview does not claim the full V28 integrated package profiles are reproducible from this repository alone.
 
 ## Progress
 
-See the unchanged project goal definitions in [LANGUAGE-GOALS.md](bind-selfhost-v2/docs/LANGUAGE-GOALS.md), the current [V27 goal map](bind-public-cli-release-v24-next/GOAL-STATUS.md) and [V27 notes](bind-public-cli-release-v24-next/RELEASE-V27.md). Goal-map evidence describes the full frozen development checkpoint, not proof that every profile is runnable in this smaller source preview.
+See the unchanged project goal definitions in [LANGUAGE-GOALS.md](bind-selfhost-v2/docs/LANGUAGE-GOALS.md), the current [V28 goal map](bind-public-cli-release-v24-next/GOAL-STATUS.md) and [V28 notes](bind-public-cli-release-v24-next/RELEASE-V28.md). Goal-map evidence describes the full frozen development checkpoint, not proof that every profile is runnable in this smaller source preview.
 
 Neither self-hosting nor a Linux kernel port is the project's final objective. All fourteen language goals are partial.

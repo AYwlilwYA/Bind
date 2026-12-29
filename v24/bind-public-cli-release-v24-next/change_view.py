@@ -7,7 +7,7 @@ ordinary Bind analysis component over exact historical edge projection.
 from collections import deque
 from pathlib import Path
 import hashlib,inspect,importlib.util
-from experiments.object_view import Error,need,canon,sha,locate,at,target_q,_ref_rows
+from query_object_view import Error,need,canon,sha,locate,at,target_q,_ref_rows
 PIN_KEYS={'store_id','revision','snapshot_sha256','source_sha256','source_schema'}
 SECTIONS={'definitions','references','migrations','impact','conditions','conflicts'}
 MAX_HISTORY_BYTES=32*1024*1024
@@ -63,12 +63,13 @@ def diff_refs(a,b,ao,bo):
             'correspondence':'same_DefID_relative_source_path_not_persistent_OpID' if x and y else 'only_one_side'})
     return rows
 
-def shortest_paths(rs,seeds,defs):
+def shortest_paths(rs,seeds,defs,*,reverse=None):
     """One deterministic shortest explicit reverse-source witness per owner.
     Cycles stop by visited DefID; no inference about runtime reachability."""
-    reverse={}
-    for r in rs:
-        if r['target_status']=='present_source':reverse.setdefault(r['target'],[]).append(r)
+    if reverse is None:
+        reverse={}
+        for r in rs:
+            if r['target_status']=='present_source':reverse.setdefault(r['target'],[]).append(r)
     pred={q:None for q in sorted(seeds)if q in defs};queue=deque(pred)
     while queue:
         q=queue.popleft()

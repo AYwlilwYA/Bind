@@ -4,6 +4,10 @@
 
 先完成 START-HERE.zh-CN.md 的入门。以下以完整 V26 工具包为例；在安装根目录设置 B 指向实际版本 bind，D 指向本说明和 examples 的目录。
 
+## V28 新工作区：操作稳定节点
+
+[新手稳定节点练习](NODE-WORKSPACE.zh-CN.md)介绍显式创建 node-edit-v1 工作区、图形选择、精确 pin 和局部 NodeID 查询，借助现有门禁安全插入、替换、删除节点。旧工作区不自动迁移。
+
 ## V27 的新建项目与紧凑局部阅读
 
 已安装 V27 完整工具时，无需手写 JSON：
@@ -18,7 +22,7 @@ AI 或人只读一个稳定定义，不必扫描整份中型 JSON：
 
     $B text view --source "$D/examples/add.bind.json" --definition add
 
-更改紧凑文本须实际工作区、当前 ProgramPin、准确预览 token，只有原独立门禁通过才提交。文本仅为结构投影，不是另一份权威源码。节点 locator 目前是版本绑定的相对路径与摘要，[稳定 NodeID 是下一步设计](NODE-IDENTITY-DESIGN.zh-CN.md)，不应冒称已完成。
+更改紧凑文本须实际工作区、当前 ProgramPin、准确预览 token，只有原独立门禁通过才提交。文本仅为结构投影，不是另一份权威源码。旧的局部文本模式使用版本绑定的位置/摘要。V28 的显式新 node-edit-v1 工作区另外支持稳定节点身份；文本仍是视图，具体允许的写入范围见 [实际操作](NODE-WORKSPACE.zh-CN.md)。
 
 ## 日常开发与调试
 

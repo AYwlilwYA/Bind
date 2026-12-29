@@ -9,14 +9,17 @@
 - [语言入门：数据、函数、分支、循环、库与兼容](v24/docs/LANGUAGE-GUIDE.zh-CN.md)
 - [操作手册：按任务查找命令](v24/docs/OPERATIONS.zh-CN.md)
 - [给 AI 开发者的操作指南](v24/docs/AI-GUIDE.md)
-- [机器可查询语言能力字典（V26 语言 / V27 纯值原生 profile）](v24/docs/reference/README.zh-CN.md)
+- [机器可查询语言能力字典（V26/V27 基础，附 V28 明确新增能力）](v24/docs/reference/README.zh-CN.md)
+- [V28 新手三步操作（完整 kit）](v24/docs/START-HERE-V28.md)
+- [V28 稳定节点：图形编辑与局部查询](v24/docs/NODE-WORKSPACE.zh-CN.md)
+- [V28 语言优先项进展与实测限制](v24/docs/P0-LANGUAGE-PROGRESS.zh-CN.md)
 - [配套可运行示例](v24/docs/examples)
 
 **直接使用与源码预览不同。** 推荐新手先用独立 Linux/WSL Starter（无需历史更新链）。[获取渠道与校验](v24/docs/STARTER-KIT.zh-CN.md)：本仓库当前尚无公开二进制 Release 附件，已有维护者提供的入门包可直接解压运行。本 GitHub 仓库是源码预览，需要自行编译，某些精确运行时、Studio 和目标编译配置仍需要相应 kit。请按教程选择，不要使用下方历史 V1.1 快速开始作为当前入门。
 
 ## Start here
 
-The [Chinese beginner guide](v24/docs/START-HERE.zh-CN.md) explains installation and the first runnable program. The current V27 source preview is [documented here](v24/README.md); it is not a complete installed historical kit.
+The [Chinese beginner guide](v24/docs/START-HERE.zh-CN.md) explains installation and the first runnable program. The current V28 source preview is [documented here](v24/README.md); it is not a complete installed historical kit.
 
 **An AI-native object-graph programming language for semantic constraints and native compilation.**
 
@@ -30,9 +33,9 @@ Bind represents a program as structured definitions, stable references, typed po
 - **Business constraints**: a separately supplied validation policy can reject a structurally valid change before publication.
 - **Host capabilities**: typed C ABI providers and callbacks are explicitly granted; library compatibility is separate from program semantics.
 
-## Latest development source preview: V27
+## Latest development source preview: V28
 
-The [V27 incremental source preview](v24/README.md) extends the existing verified sources with beginner project creation, compact local text projection, local package distribution, semantic TypeScript/C++ interoperability sources, and the explicit pure-value invariant-type native target adapter. It is not the full historical V27 runtime kit; exact-pinned optional profiles require separately installed verified artifacts. The original V1.1 quickstart below is unchanged.
+The [V28 incremental source preview](v24/README.md) extends V27 with stable NodeID workspace operations, constrained signature migration, Studio node/text views, and unified static product projection plus lexical loop exits. It is not the full historical V28 runtime kit; exact-pinned optional profiles require separately installed verified artifacts. The original V1.1 quickstart below is unchanged.
 
 ## Historical initial implementation: V1.1 (experimental)
 

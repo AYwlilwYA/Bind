@@ -4,15 +4,17 @@
 
 **如果从没学过编程，从这里开始。** 不需要先学编译器、AST、IR、哈希或 JSON。先学会打开项目、输入值、运行和修改，再了解程序内部。Bind 目前是实验性语言，会明确提示未支持的功能，不是所有语言代码都能转换。
 
-## 我已经安装 V27：三步创建第一个项目
+## 我已经安装 V28：三步创建第一个项目
 
-在 V27 安装根终端：
+[完整 V28 实际操作与高级 profile 说明](START-HERE-V28.md)。
+
+在 V28 安装根终端：
 ~~~sh
-B=./bind-public-cli-release-v27-next/bind
+B=./bind-public-cli-release-v28-next/bind
 $B new-project --template hello --directory "$HOME/my-hello"
 $B run --source "$HOME/my-hello/main.bind.json"
 ~~~
-输出 core.value 为 hello bind。练习加法和真正可编辑示例见 [BEGINNER-NEW-PROJECT.md](BEGINNER-NEW-PROJECT.md)。下文保留 V26 Starter、源码预览和通用概念；V27使用实际版本目录。
+输出 core.value 为 hello bind。练习加法和真正可编辑示例见 [BEGINNER-NEW-PROJECT.md](BEGINNER-NEW-PROJECT.md)。想直接在图形工作台练习稳定节点的新建、前后插入、替换与删除，请用 [V28 稳定节点练习](NODE-WORKSPACE.zh-CN.md)。下文保留 V26 Starter、源码预览和通用概念；按实际安装版本使用目录。
 
 ## 1. Bind 是什么？
 
@@ -67,9 +69,10 @@ make -C core-source -j2
 python3 smoke_test.py
 python3 smoke_v25.py
 python3 smoke_v26.py
+python3 smoke_v27.py
 ~~~
 
-Git 里的 v24 目录名称沿用历史，里面是更新后的 V26 源码预览。重建核心不是历史精确核心，不能假装成它。在源码预览中运行普通纯值程序可以传实际重编核心和 SHA：
+Git 里的 v24 目录名称沿用历史，里面是更新后的 V28 源码预览。重建核心不是历史精确核心，不能假装成它。在源码预览中运行普通纯值程序可以传实际重编核心和 SHA：
 
 ~~~sh
 B=./bind-public-cli-release-v24-next/bind

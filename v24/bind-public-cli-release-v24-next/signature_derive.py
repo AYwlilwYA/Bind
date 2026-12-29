@@ -84,7 +84,7 @@ def validate(source,request,sites,blockers):
             for parts,x in kids(v):eager(x,path+parts)
         eager(source['defs'][owner]['body'][i]['value'],['body',i,'value'])
 
-def lower(source,ident,draft,sem):
+def lower(source,ident,draft,sem,identity_trace=None):
     from signature_draft import family,route_key
     req=draft['request'];fid=req['definition_id'];port=req['port_id']
     validate(source,req,draft['sites'],draft['blockers'])
@@ -95,6 +95,10 @@ def lower(source,ident,draft,sem):
     for owner,path in sites:roots.setdefault(owner,set()).add(path[1])
     prefixes={(owner,path[:i])for owner,path in sites for i in range(len(path)+1)}
     migrations=[];restore=[]
+    # Optional identity transport evidence emitted at the SAME construction
+    # points as the old lowering. Nothing inferred from equal content.
+    def witness(owner,old,new,mode):
+        if identity_trace is not None:identity_trace.append({'owner':owner,'old_path':list(old),'new_path':list(new),'mode':mode})
     def every_string(x):
         if isinstance(x,str):yield x
         elif isinstance(x,dict):
@@ -106,7 +110,8 @@ def lower(source,ident,draft,sem):
         reserved=set(every_string(source['defs'][owner]))|{port}
         counter=0
         for index,stmt in enumerate(source['defs'][owner]['body']):
-            if index not in indices:body.append(copy.deepcopy(stmt));continue
+            if index not in indices:
+                witness(owner,['body',index],['body',len(body)],'whole_subtree');body.append(copy.deepcopy(stmt));continue
             start=len(body);prefix=[];temps=[];oldroot=['body',index,'value']
             stem='_bind_derived_'+sha([draft['program'],owner,index])[:20]+'_'
             def bind_expr(v):
@@ -124,7 +129,7 @@ def lower(source,ident,draft,sem):
                 # Do not expand a subtree without a migrated call: capture
                 # its original expression as a whole, once.
                 if (owner,tuple(path))not in prefixes:
-                    ref,_=bind_expr(copy.deepcopy(v));return ref
+                    ref,newpath=bind_expr(copy.deepcopy(v));witness(owner,path,newpath,'whole_subtree');return ref
                 outv=copy.deepcopy(v)
                 for cp,ch in kids(v):
                     ref=walk(ch,path+cp)
@@ -137,12 +142,13 @@ def lower(source,ident,draft,sem):
                     val=substitute(req['derivation'],ports)
                     outv['args'].append({'port':port,'value':val})
                     result,newpath=bind_expr(outv)
+                    witness(owner,path,newpath,'expression_root')
                     migrations.append({'from':owner,'to':fid,'path':path,'new_path':newpath,'before':order,'after':order+[port],'old_node_sha':site['old_node_sha'],'new_node_sha':sha(outv),'action':'derive_from_once_evaluated_old_edges','site_id':site['site_id'],'captured_ports':ports,'new_value_sha256':sha(val)})
                     return result
-                result,_=bind_expr(outv);return result
+                result,newpath=bind_expr(outv);witness(owner,path,newpath,'expression_root');return result
             value=walk(stmt['value'],oldroot)
             endstmt=copy.deepcopy(stmt);endstmt['value']=value
-            body.extend(prefix);body.append(endstmt)
+            body.extend(prefix);witness(owner,['body',index],['body',len(body)],'statement_root');body.append(endstmt)
             if stmt['op']!='end':
                 body.extend({'op':'bind','target':k,'value':None} for k in reversed(temps))
             restore.append((owner,start,len(body),copy.deepcopy(stmt)))

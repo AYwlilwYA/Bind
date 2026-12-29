@@ -5,7 +5,7 @@ role registry and actual checked projection. Never invents machine layout,
 persistent operation IDs, package ownership, dynamic callees or approval.
 """
 from collections import deque
-from experiments.object_view import Error,need,canon,sha,at,locate
+from query_object_view import Error,need,canon,sha,at,locate
 import change_view
 
 def approval_cases(ws,snapshot,program,profile):
@@ -85,10 +85,11 @@ def select_types(index,type_ids):
     # not inferred physical package boundaries or textual name matching.
     return {u['owner']for u in index['uses']if set(type_ids).intersection(u['type_dependencies'])}
 
-def forward_paths(refs,seeds,origins):
-    adjacency={}
-    for e in refs:
-        if e['target_status']=='present_source':adjacency.setdefault(e['owner'],[]).append(e)
+def forward_paths(refs,seeds,origins,*,adjacency=None):
+    if adjacency is None:
+        adjacency={}
+        for e in refs:
+            if e['target_status']=='present_source':adjacency.setdefault(e['owner'],[]).append(e)
     pred={q:None for q in sorted(set(seeds)&set(origins))};q=deque(pred)
     while q:
         owner=q.popleft()

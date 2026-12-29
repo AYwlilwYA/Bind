@@ -9,8 +9,8 @@ from urllib.parse import urlsplit
 from projection import body_projection,name,typ
 H=Path(__file__).resolve().parent;R=H.parent;B=H/'bind'
 MAX_BODY=128*1024;MAX_QUERY=8192;ASSETS=H/'static'
-STATIC_FILES={'/':('index.html','text/html; charset=utf-8'),'/app.js':('app.js','text/javascript; charset=utf-8'),'/style.css':('style.css','text/css; charset=utf-8')}
-CORE_CLI_SHA='48bd0237b6c5e558504af3f6c50f2db964a972d2f9c3728462094deb8f5ec812'
+STATIC_FILES={'/':('index.html','text/html; charset=utf-8'),'/app.js':('app.js','text/javascript; charset=utf-8'),'/text-view.js':('text-view.js','text/javascript; charset=utf-8'),'/node-view.js':('node-view.js','text/javascript; charset=utf-8'),'/style.css':('style.css','text/css; charset=utf-8')}
+CORE_CLI_SHA='18c71203942c6a557f4d67ced17dee65c1f9cb86541bb78b7468ba57423326bf'
 PIN_KEYS={'store_id','revision','snapshot_sha256','source_sha256','source_schema'}
 class LanguageError(ValueError):
     def __init__(self,code,message,data=None):super().__init__(message);self.code=code;self.data=data
@@ -53,6 +53,7 @@ class Studio:
         self.args=args;self.allow_run=bool(getattr(args,'allow_run',False));self.lock=threading.BoundedSemaphore(1);self.workspace=args.workspace is not None
         self.loc=['--workspace',str(args.workspace.resolve())] if self.workspace else ['--source',str(args.source.resolve())]
         cfg=read_json(args.workspace)if self.workspace else {}
+        self.text_source_profile=cfg.get('source_profile')
         self.workspace_kind=cfg.get('kind');self.workspace_edit_profile='composed-semantic-edit-v1' if cfg.get('source_profile')=='composed-v1' else cfg.get('edit_profile')
         self.allow_note_edit=bool(getattr(args,'allow_note_edit',False))
         self.notes_enabled=bool(getattr(args,'notes',False)or self.allow_note_edit)
@@ -205,6 +206,95 @@ class Studio:
             x=parse_json(r.stdout)
             if r.returncode!=0 or not x.get('ok'):raise LanguageError(x.get('code','E_CLI'),x.get('error','实际便签操作拒绝'),x)
             _require(canonical(x['program'])==canonical(pin) and x.get('not_business_approval') is True,'便签回执不能改变程序身份或批准','E_PIN');return x
+    def node_view_enabled(self):
+        return self.workspace and self.workspace_kind=='flat' and self.workspace_edit_profile=='node-edit-v1'
+    def node_view(self,pin,action,body):
+        # Identity, neighbors, subtree, and publication come from the exact
+        # pinned public node profile; never infer a permanent ID from path.
+        _require(self.node_view_enabled(),'仅显式稳定节点工作区支持此操作','E_READONLY')
+        if action in ('list','inspect','find'):
+            if action=='list':
+                _require(set(body)=={'pin','definition_id','cursor'} and type(body['cursor']) is int and body['cursor']>=0,'无效节点分页字段')
+                return self.query(pin,{'relation':'node-list','definition_id':body['definition_id'],'cursor':body['cursor'],'max_bytes':4096})
+            if action=='find':
+                _require(set(body)=={'pin','definition_id','path'} and isinstance(body['path'],list) and len(body['path'])<=192 and all(type(a) in (int,str) and (type(a)is str or a>=0)for a in body['path']),'无效当前图位置')
+                cursor=0
+                for _ in range(8):
+                    q=self.query(pin,{'relation':'node-list','definition_id':body['definition_id'],'cursor':cursor,'max_bytes':8192})
+                    rows=[r for r in q['nodes'] if r['path']==body['path'] and r['kind']=='stmt']
+                    if rows:
+                        _require(len(rows)==1,'节点位置不唯一','E_NODE')
+                        node_id=rows[0]['node_id'];break
+                    cursor=q['next_cursor']
+                    if cursor is None:raise LanguageError('E_NOT_FOUND','该位置没有已注册语句')
+                else:raise LanguageError('E_BUDGET','此图位置超出有界局部查询；请按稳定节点ID分页检查')
+            else:
+                _require(set(body)=={'pin','node_id'} and isinstance(body['node_id'],str) and len(body['node_id'])<=64,'无效节点ID')
+                node_id=body['node_id']
+            _require(isinstance(node_id,str),'无效节点ID')
+            # For an oversized subtree, still permit honest metadata inspection;
+            # do not turn a truncated rendering into an editable source.
+            x=self.query(pin,{'relation':'node','node_id':node_id,'max_bytes':16384},False)
+            if not x['ok'] and x.get('code')=='E_BUDGET':
+                x=self.query(pin,{'relation':'node','node_id':node_id,'max_bytes':4096,'expand':False})
+            elif not x['ok']:raise LanguageError(x.get('code','E_CLI'),x.get('error','节点读取拒绝'),x)
+            _require(x['node']['node_id']==node_id,'节点身份不符','E_PIN')
+            n=x['node'];x['value_json']=safe_text(n.pop('value')) if 'value'in n else None
+            return x
+        _require(action in ('preview','commit') and not self.navigation_only and self.historical_pin is None,'当前会话不可编辑','E_READONLY')
+        if action=='commit':_require(self.allow_commit,'本地会话未授权小提交','E_READONLY')
+        fields={'pin','request_json'}|({'preview_token','candidate_sha256'} if action=='commit' else set())
+        _require(set(body)==fields and isinstance(body['request_json'],str) and 0<len(body['request_json'].encode())<=65536,'无效有界节点修改')
+        req=parse_json(body['request_json'])
+        _require(isinstance(req,dict) and req.get('op') in ('insert_before','insert_after','replace_node','delete_node'),'仅实际节点修改操作')
+        q=self.query(pin,{'relation':'node','node_id':req.get('node_id'),'max_bytes':4096,'expand':False})
+        n=q['node'];_require(n['node_sha']==req.get('old_node_sha'),'节点已变化','E_STALE')
+        if action=='commit':
+            for k in ('preview_token','candidate_sha256'):
+                t=body[k];_require(isinstance(t,str) and len(t)==64 and all(c in '0123456789abcdef'for c in t),'需要真实预览身份','E_PIN')
+            # Reuse actual CLI planner to verify preview token/candidate prior
+            # to any commit; original CAS still checks the very same bytes.
+            p=self.cli('preview',pin,req)['preview']
+            _require(p['candidate_source_sha256']==body['candidate_sha256'] and p['preview_token']==body['preview_token'],'候选或预览身份变化','E_STALE')
+            x=self.cli('commit',pin,req,extra=['--preview-token',body['preview_token']])
+            new=x['program'];pin_exact(new)
+            _require(x['previous_program']==pin and new['store_id']==pin['store_id'] and new['revision']==pin['revision']+1 and new['source_sha256']==body['candidate_sha256'] and x['gate']['status']=='tested','实际发布身份不符；请重新读取权威','E_GATE')
+            return {'ok':True,'program':new,'previous_program':pin,'status':x['status'],'gate_status':x['gate']['status'],'gate_case_count':len(x['gate']['cases'])}
+        x=self.cli('preview',pin,req);p=x['preview']
+        # CLI currently returns whole registry internally. UI only needs these
+        # exact local consequences, never a second authoritative registry.
+        return {'ok':True,'program':pin,'preview':{k:p[k] for k in ('preview_token','candidate_source_sha256','change','affected_constraints','approval_impact') if k in p}}
+    def text_view_enabled(self,pin):
+        return self.historical_pin is None and pin['source_schema']==1 and (not self.workspace or (self.workspace_kind=='flat' and not self.text_source_profile))
+    def text_projection(self,pin,action,body):
+        # The compact text is a local projection, never a second program store.
+        _require(self.text_view_enabled(pin),'此会话未启用普通文本投影','E_READONLY')
+        _require(action in ('view','preview','commit'),'无效文本操作')
+        if action!='view':_require(self.signature_enabled(),'仅普通语义编辑工作区允许文本修改','E_READONLY')
+        if action=='commit':_require(self.allow_commit,'本地会话未授权小提交','E_READONLY')
+        fields={'pin','definition_id'}|({'text'} if action!='view' else set())|({'preview_token'} if action=='commit' else set())
+        _require(set(body)==fields,'无效文本投影字段')
+        fid=body['definition_id'];_require(isinstance(fid,str) and 0<len(fid.encode())<=512,'无效共享定义ID')
+        if action!='view':_require(isinstance(body['text'],str) and 0<len(body['text'].encode())<=65536,'文本超过本地编辑限额','E_RESOURCE')
+        if action=='commit':
+            t=body['preview_token'];_require(isinstance(t,str) and len(t)==64 and all(c in '0123456789abcdef' for c in t),'需要真实预览令牌','E_PIN')
+        _require(rawsha(B)==CORE_CLI_SHA,'冻结公开 CLI 已变化','E_ENGINE')
+        with tempfile.TemporaryDirectory(prefix='studio-text-',dir=H) as tmp:
+            w=Path(tmp);pinfile=w/'pin.json';pinfile.write_bytes(canonical(pin))
+            cmd=[str(B),'text',action,*self.loc,'--pin',str(pinfile),'--definition='+fid]
+            if action!='view':
+                f=w/'selected.bindtxt';f.write_bytes(body['text'].encode());cmd+=['--text-file',str(f)]
+            if action=='commit':cmd+=['--preview-token',t]
+            try:proc=subprocess.run(cmd,capture_output=True,timeout=180)
+            except subprocess.TimeoutExpired as e:raise LanguageError('E_TIMEOUT','真实文本操作超时；请重新读取当前权威') from e
+            _require(rawsha(B)==CORE_CLI_SHA and len(proc.stdout)<=2*1024*1024,'真实文本 CLI 输出或身份不符','E_ENGINE')
+            x=parse_json(proc.stdout)
+            if proc.returncode!=0 or not x.get('ok'):raise LanguageError(x.get('code','E_CLI'),x.get('error','真实文本操作拒绝'),x)
+            _require(x['program']==pin and x['definition_id']==fid,'真实文本投影身份不符','E_PIN')
+            if action=='commit':
+                new=x['new_program'];pin_exact(new)
+                _require(new['store_id']==pin['store_id'] and new['revision']==pin['revision']+1 and new['source_sha256']==x['candidate_source_sha256'] and x['gate']['status']=='tested' and x['publication']=='published_by_original_Project_Gate_CAS','实际发布回执身份不符；请重新读取权威','E_GATE')
+            return x
     def signature_enabled(self):
         return self.workspace and self.workspace_kind=='flat' and self.workspace_edit_profile=='semantic-edit-v1' and not self.navigation_only and self.historical_pin is None
     def signature(self,pin,action,body):
@@ -309,7 +399,7 @@ class Studio:
             if cr.get('ok'):entry=cr['core'].get('entry')
         goal=self.goal_head()if self.goal_store else None
         self.frame_last=self.frame_state(pin,goal)
-        result={'ok':True,'program':pin,'navigation':nav,'flow':flow,'entry':entry,'target':self.target(pin,flow),'workspace':self.workspace,'workspace_kind':self.workspace_kind,'workspace_edit_profile':self.workspace_edit_profile,'allow_commit':self.allow_commit,'goal':goal,'allow_goal_edit':self.allow_goal_edit,'navigation_only':self.navigation_only,'historical':self.historical_pin is not None,'compare_pins':self.compare_pins,'frame_condition_view':self.frame_last,'notes_enabled':self.notes_enabled,'allow_note_edit':self.allow_note_edit,'signature_draft_enabled':self.signature_enabled(),'allow_run':self.allow_run and not self.navigation_only,'run_fixed_budget':self.workspace and self.workspace_kind=='flat'}
+        result={'ok':True,'program':pin,'navigation':nav,'flow':flow,'entry':entry,'target':self.target(pin,flow),'workspace':self.workspace,'workspace_kind':self.workspace_kind,'workspace_edit_profile':self.workspace_edit_profile,'allow_commit':self.allow_commit,'goal':goal,'allow_goal_edit':self.allow_goal_edit,'navigation_only':self.navigation_only,'historical':self.historical_pin is not None,'compare_pins':self.compare_pins,'frame_condition_view':self.frame_last,'notes_enabled':self.notes_enabled,'allow_note_edit':self.allow_note_edit,'signature_draft_enabled':self.signature_enabled(),'node_view_enabled':self.node_view_enabled(),'node_edit_enabled':self.node_view_enabled() and not self.navigation_only and self.historical_pin is None,'text_view_enabled':self.text_view_enabled(pin),'text_edit_enabled':self.text_view_enabled(pin) and self.signature_enabled(),'allow_run':self.allow_run and not self.navigation_only,'run_fixed_budget':self.workspace and self.workspace_kind=='flat'}
         if self.evidence_workbench is not None and self.evidence_workbench.active():result['evidence_workbench']=self.evidence_workbench.session(pin,goal,self.frame_last)
         return result
     def definition(self,pin,fid):
@@ -326,7 +416,7 @@ class Studio:
             return {'ok':True,'program':pin,'definition':{k:v for k,v in row.items() if k!='source_object'},'display':None,'flow':flow,'outgoing':outgoing,'message':'此对象是导入；不虚构执行体。','constraints':None,'notes':self.definition_notes(pin,fid)}
         if 'source_object'in row:
             display=body_projection(row,references,flow.get('query') if flow['ok'] else None)
-            if self.workspace_kind=='flat' and self.workspace_edit_profile not in ('semantic-edit-v1','composed-semantic-edit-v1'):display['editable_expressions']=editable_expressions(row['source_object'])
+            if self.workspace_kind=='flat' and self.workspace_edit_profile not in ('semantic-edit-v1','composed-semantic-edit-v1','node-edit-v1'):display['editable_expressions']=editable_expressions(row['source_object'])
         else:
             display={'blocks':[],'ports':[{'id':p['id'],'display':name(p['id']),'type':typ(p['type'])}for p in row.get('ports',[])],'returns':typ(row.get('returns')),'source_json':'完整定义显示超过上限，使用逐位置准确展开。','coverage':{'display_omitted':True,'unknown_display_operations':None,'display_only':True}}
         display['semantic_positions']=self.position_index(pin,fid,row['origin']['path'],0)
@@ -640,7 +730,7 @@ class _Handler(BaseHTTPRequestHandler):
         if not self._authorized(write=True):return
         try:
             url=self._target();_require(not url.query,'不接受动态路径')
-            if url.path not in ('/api/run','/api/navigation','/api/definition','/api/positions','/api/position','/api/references','/api/changes','/api/preview','/api/commit','/api/goal-view','/api/goal-draft','/api/goal-role','/api/goal-edit','/api/explore-guided','/api/evidence-locate','/api/repair-diagnose','/api/notes-list','/api/notes-history','/api/notes-mutate','/api/signature-draft','/api/signature-preview','/api/signature-commit'):
+            if url.path not in ('/api/run','/api/navigation','/api/definition','/api/positions','/api/position','/api/references','/api/changes','/api/preview','/api/commit','/api/goal-view','/api/goal-draft','/api/goal-role','/api/goal-edit','/api/explore-guided','/api/evidence-locate','/api/repair-diagnose','/api/notes-list','/api/notes-history','/api/notes-mutate','/api/signature-draft','/api/signature-preview','/api/signature-commit','/api/text-view','/api/text-preview','/api/text-commit','/api/node-list','/api/node-inspect','/api/node-find','/api/node-preview','/api/node-commit'):
                 self._error(404,'E_ROUTE','unknown route');return
             types=self.headers.get_all('Content-Type',[]);lengths=self.headers.get_all('Content-Length',[])
             _require(types==['application/json'] and not self.headers.get_all('Transfer-Encoding',[]) and not self.headers.get_all('Content-Encoding',[]),'仅application/json，无编码传输')
@@ -667,6 +757,10 @@ class _Handler(BaseHTTPRequestHandler):
                     x=s.notes(pin,url.path.split('-')[-1],body)
                 elif url.path in ('/api/signature-draft','/api/signature-preview','/api/signature-commit'):
                     x=s.signature(pin,url.path.split('-')[-1],body)
+                elif url.path in ('/api/text-view','/api/text-preview','/api/text-commit'):
+                    x=s.text_projection(pin,url.path.split('-')[-1],body)
+                elif url.path in ('/api/node-list','/api/node-inspect','/api/node-find','/api/node-preview','/api/node-commit'):
+                    x=s.node_view(pin,url.path.split('-')[-1],body)
                 elif url.path=='/api/references':x=s.references(pin,body)
                 elif url.path=='/api/changes':x=s.changes(pin,body)
                 elif url.path=='/api/explore-guided':

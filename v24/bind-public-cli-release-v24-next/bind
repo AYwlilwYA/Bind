@@ -12,6 +12,10 @@ HERE=Path(__file__).resolve().parent
 ROOT=HERE.parent
 OBJECT=ROOT/'bind-object-model-unify'
 sys.path.insert(0,str(OBJECT))
+# Read-only next query engine is separately versioned; original authority path remains.
+QUERY_OBJECT=ROOT/'bind-object-model-v30-next'
+sys.path.insert(0,str(QUERY_OBJECT))
+import query_object_view
 from experiments.object_view import Error,need,canon,sha,locate,at,query as source_query
 from experiments.connection_gate import ConnectionGate
 import constraint_view
@@ -19,6 +23,7 @@ import constraint_view_v5
 import library_lock
 import goal_diff
 import project_onboarding
+import node_fork
 import package_resolution
 import package_distribution
 import js_target_cli
@@ -124,7 +129,7 @@ def exact_config(path):
     elif k=='compact':allowed=common|{'cases','cases_sha256','runner','compiler_ir','origin_linker_ir'};required=allowed-{'frozen_head_sha256'}
     else:raise Error('E_SCOPE','unsupported existing authority profile')
     need(required<=set(c)<=allowed and type(c['writable']) is bool and isinstance(c['store_id'],str) and bool(c['store_id']),'E_INPUT','invalid workspace host config')
-    if 'edit_profile'in c:need(c['edit_profile'] in (('bundle-expr-v1','bundle-semantic-v1') if k=='relationship' else ('semantic-edit-v1',)),'E_INPUT','unknown exact editor profile')
+    if 'edit_profile'in c:need(c['edit_profile'] in (('bundle-expr-v1','bundle-semantic-v1') if k=='relationship' else ('semantic-edit-v1','node-edit-v1')),'E_INPUT','unknown exact editor profile')
     if k=='relationship':
         need(('editor_sha256'in c)==(c.get('edit_profile') in ('bundle-expr-v1','bundle-semantic-v1')),'E_PIN','explicit bundle editor/profile pin required together')
         if 'editor_sha256'in c:need(isinstance(c['editor_sha256'],str)and re.fullmatch(r'[0-9a-f]{64}',c['editor_sha256']),'E_PIN','invalid editor SHA')
@@ -201,7 +206,10 @@ def get_flat_project(edit_profile=None,source_profile=None,policy_doc=None):
         need(mod.Project is Project,'E_ENGINE','typed32 profile did not use shared Project')
         return mod.FlatPolicy,mod.FlatProfile,Project,mod.pin,mod.new_project
     need(source_profile is None,'E_INPUT','unknown source profile')
-    if edit_profile=='semantic-edit-v1':
+    if edit_profile=='node-edit-v1':
+        from node_edit_profile import NodeEditProfile
+        FlatProfile=NodeEditProfile
+    elif edit_profile=='semantic-edit-v1':
         from flat_edit_profile import SemanticFlatProfile
         FlatProfile=SemanticFlatProfile
     else:need(edit_profile is None,'E_INPUT','unknown flat edit profile')
@@ -287,6 +295,8 @@ class Workspace:
         if self.kind=='relationship':return self.impl.query_input(pin,historical=historical)
         s=self.read(pin,historical)
         a={**pin,'status':s['status'],'validation':'stored_gate_not_revalidated'}
+        if self.kind=='flat' and self.c.get('edit_profile')=='node-edit-v1':
+            registry=s['relation_report']['identity_registry'];a.update(editor_profile='node-edit-v1',identity_registry_sha256=sha(registry))
         if self.kind=='flat' and self.c.get('edit_profile')=='semantic-edit-v1':
             registry=s['relation_report']['identity_registry'];a.update(editor_profile='semantic-edit-v1',retired_definition_count=len(registry['retired_definitions']),retired_port_count=len(registry['retired_ports']),identity_registry_sha256=sha(registry))
         if self.kind=='flat' and self.c.get('source_profile')=='typed32-v1':a['source_profile']='typed32-v1'
@@ -404,7 +414,7 @@ def parser():
     init.add_argument('--from-workspace',type=Path);init.add_argument('--from-pin',type=Path)
     init.add_argument('--approved-spec-sha256',required=True)
     init.add_argument('--core-sha256')
-    init.add_argument('--edit-profile',choices=('expression-v1','semantic-edit-v1','bundle-semantic-v1'),default='expression-v1',help='explicit editor profile; no migration of old snapshots')
+    init.add_argument('--edit-profile',choices=('expression-v1','semantic-edit-v1','bundle-semantic-v1','node-edit-v1'),default='expression-v1',help='explicit editor profile; no migration of old snapshots')
     init.add_argument('--source-profile',choices=('ordinary-v1','typed32-v1','composed-v1'),default='ordinary-v1',help='explicit source admission; composed ordinary roles/data/constraints/semantic editor')
     for cmd in ('query','read','preview','commit','check','run','compile'):
         q=subs.add_parser(cmd)
@@ -480,6 +490,7 @@ def parser():
     annotation_store.register(subs)
     signature_draft.register(subs)
     project_onboarding.register(subs)
+    node_fork.register(subs)
     package_resolution.register(subs)
     package_distribution.register(subs)
     js_target_cli.register(subs,CORE_DEFAULT)
@@ -731,6 +742,9 @@ def compile_direct(args,program,source,ws,work):
         if engine_hash==CORE_DEFAULT_SHA256:
             helper=ROOT/'bind-native-v19-gc-resource-next/shared_native_compile.py'
             expected_helper='aca478f5bfe962a700dc7596745abe34729aa6dfccd3274620139e27c2db15f1'
+        elif engine_hash=='626cea87e5b4e6993f08cc2ea5333e09c0e456908c582dc85ceea7b965cef72c':
+            helper=ROOT/'bind-native-v30-unified-next/shared_native_compile.py'
+            expected_helper='3e6a10623945ca7d4eeacbc22f8d3c746ef3abf4564e8ce46d6dcdfac8680146'
         elif engine_hash=='6ae0b530a80da3f3430b6d68617c186e6ff4de1cef54ceb513ae597a8dda1515':
             helper=ROOT/'bind-native-v27-type-next/shared_native_compile.py'
             expected_helper='a787fcd8f90c70342fc10779df4962e5699c005963c6e70e6945d31a72e5907c'
@@ -1023,11 +1037,11 @@ def invoke_flow(args,program,source,ws,request):
         return result,0
 
 def file_query(source,request,*,authority=None,connection_gate=None):
-    import experiments.object_view as view
-    old=view.EXPR
-    if authority is None:view.EXPR={**old,'attempt':{'value':'expr'}}
-    try:return source_query(source,request,authority=authority,connection_gate=connection_gate)
-    finally:view.EXPR=old
+    # Connection is an existing authority boundary. The next projection is
+    # exclusively read-only; preserve original gate and admitted semantics.
+    if isinstance(request,dict) and request.get('relation')=='connect':
+        return source_query(source,request,authority=authority,connection_gate=connection_gate)
+    return query_object_view.query(source,request,authority=authority,connection_gate=connection_gate)
 
 def composed_source_query(ws,program,source,req,auth,gate,context_options=None):
     # Same authority/raw source locators and fingerprints. Checked constraint
@@ -1067,12 +1081,12 @@ def composed_source_query(ws,program,source,req,auth,gate,context_options=None):
                 # permissive receipt. Unsupported selected entries unknown.
                 if getattr(exc,'code',None) not in ('E_PENDING','E_TYPE','E_ADMISSION','E_UNSUPPORTED'):raise
                 profile['effect_checks'].append({'unknown':True,'definition_id':selected,'reason':str(exc)[:512]})
-        old_walk=view.semantic_nodes
+        old_walk=query_object_view.semantic_nodes
         def composed_walk(node,path=(),kind='definition',*,strict=False):
             return composed.semantic_nodes(node,path,kind)
-        view.semantic_nodes=composed_walk
+        query_object_view.semantic_nodes=composed_walk
         try:return context_view.query(ws,program,source,req,constraint_rows=rows,constraint_proof=proof,composed_profile=(composed,profile),**context_options)
-        finally:view.semantic_nodes=old_walk
+        finally:query_object_view.semantic_nodes=old_walk
     if req.get('relation')=='constraints':
         result=cv.relation_query(source,req,rows,proof)
     else:
@@ -1089,6 +1103,7 @@ def composed_source_query(ws,program,source,req,auth,gate,context_options=None):
 
 def main():
     args=parser().parse_args()
+    if args.command=='node-fork':return node_fork.invoke(args,Workspace=Workspace,exact_config=exact_config,read_json=read_json,get_flat_project=get_flat_project,canon=canon,sha=sha,need=need,publish_files=publish_files)
     if args.command=='new-project':return project_onboarding.invoke(args,cli=HERE/'bind',core=CORE_DEFAULT,core_sha=CORE_DEFAULT_SHA256,canon=canon,need=need,publish_files=publish_files)
     if args.command=='package-pack':return package_distribution.pack(args,read_json,HERE/'bind',publish_files)
     if args.command=='package-install':return package_distribution.install(args,HERE/'bind')
@@ -1126,13 +1141,13 @@ def main():
                 return {'ok':True,'status':'initialized_verified_fork','program':program,'workspace_config':str(args.workspace),'gate':snapshot['gate'],'fork_origin':snapshot['relation_report']['fork_origin']},0
             finally:old.close()
         need(args.source is not None and args.core is not None and args.core_sha256 is not None and args.from_workspace is None and args.from_pin is None,'E_INPUT','flat init requires --source, --core and --core-sha256')
-        Policy,Profile,Project,flat_pin,new_project=get_flat_project('semantic-edit-v1' if args.edit_profile=='semantic-edit-v1' else None,args.source_profile if args.source_profile!='ordinary-v1' else None,policy_doc)
+        Policy,Profile,Project,flat_pin,new_project=get_flat_project(args.edit_profile if args.edit_profile in ('semantic-edit-v1','node-edit-v1') else None,args.source_profile if args.source_profile!='ordinary-v1' else None,policy_doc)
         source=read_json(args.source);need(source.get('schema')==(2 if args.source_profile=='typed32-v1' else 1),'E_SCOPE','init source schema and explicit source profile differ');policy=Policy(policy_doc,args.approved_spec_sha256)
         profile=Profile(policy,args.core,args.core_sha256)
         snapshot=new_project(args.database,policy,profile,source);program=flat_pin(snapshot)
         config={'schema':'bind-public-workspace-v1','kind':'flat','database':str(args.database.resolve()),'store_id':program['store_id'],'writable':True,
                 'policy':str(args.policy.resolve()),'approved_spec_sha256':policy.hash,'core':str(profile.engine.core),'core_sha256':profile.engine.core_sha}
-        if args.edit_profile=='semantic-edit-v1':config['edit_profile']='semantic-edit-v1'
+        if args.edit_profile in ('semantic-edit-v1','node-edit-v1'):config['edit_profile']=args.edit_profile
         if args.source_profile!='ordinary-v1':config['source_profile']=args.source_profile
         # Config is a separate host locator, not a second source authority.
         # Config failure leaves a real initialized DB; do not overwrite or
@@ -1176,6 +1191,12 @@ def main():
             req=request_value(args) if args.command=='query' else {'select':args.id,'relation':'self','expand':True,'max_bytes':args.max_bytes}
             if args.command=='query':
                 need(not args.context_goal_store or (isinstance(req,dict) and req.get('relation')=='context'),'E_QUERY','context goal store requires relation=context')
+                if isinstance(req,dict) and req.get('relation') in ('node','node-list'):
+                    need(ws and ws.kind=='flat' and ws.c.get('edit_profile')=='node-edit-v1','E_SCOPE','node query requires explicit stable-node workspace')
+                    need(supplied is not None,'E_PIN','node query/pagination requires exact ProgramPin')
+                    need(not any((args.root,args.checked_evidence,args.flow_output,args.diagram_output,args.analysis_output,args.branch_evidence,args.trace_evidence,args.evidence_dir,args.approved_target,args.causal_evidence,args.core,args.core_sha256,args.connection_gate,args.repair_roles,args.repair_roles_sha256)),'E_QUERY','stable node query does not accept unrelated engine/evidence options')
+                    from node_edit_profile import query as node_query
+                    return node_query(ws.read(program,historic),req),0
                 if isinstance(req,dict) and req.get('relation')=='changes':
                     need(not any((args.root,args.checked_evidence,args.flow_output,args.diagram_output,args.analysis_output,args.branch_evidence,args.branch_evidence_sha256,args.trace_evidence,args.trace_evidence_sha256,args.evidence_dir,args.approved_target,args.causal_evidence,args.core,args.core_sha256,args.connection_gate,args.repair_roles,args.repair_roles_sha256)),'E_QUERY','change comparison is read only; no unrelated evidence/engine options')
                     return change_view.query(ws,program,source,req,historical=args.historical,compact_guard=get_compact()._delta_guard if ws and ws.kind=='compact' else None),0

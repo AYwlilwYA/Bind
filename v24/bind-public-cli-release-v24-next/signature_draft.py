@@ -128,7 +128,7 @@ def binding_state(draft,doc):
            'status':'blocked_unknown_references'if draft['blockers']else 'draft_unbound'if missing else 'bindings_complete_unchecked'}
     return state,[by[s['site_id']]for s in draft['sites']if s['site_id']in by]
 
-def complete_plan(source,ident,draft,complete,sem):
+def complete_plan(source,ident,draft,complete,sem,identity_trace=None):
     need(components(sem)==draft['components']and sha(source)==draft['program']['source_sha256']and canon(create_draft(source,ident,draft['program'],draft['request'],sem))==canon(draft),'E_STALE','signature draft or verified planner components differ')
     ident=sem.ensure_registry(source,ident)
     need(exact(complete,{'op','draft_sha256','site_bindings','request','components'})and complete['op']=='signature_add_bound_v1'and complete['draft_sha256']==sha(draft)and complete['request']==draft['request']and complete['components']==draft['components'],'E_EDIT','complete exact signature operation differs')
@@ -136,7 +136,7 @@ def complete_plan(source,ident,draft,complete,sem):
     need(st['status']=='bindings_complete_unchecked','E_PENDING','unresolved signature draft cannot construct or publish a candidate')
     if 'derivation'in draft['request']:
         from signature_derive import lower
-        return lower(source,ident,draft,sem)
+        return lower(source,ident,draft,sem,identity_trace=identity_trace)
     req=draft['request'];fid=req['definition_id'];port=req['port_id'];out=copy.deepcopy(source)
     out['defs'][fid]['params'][port]=copy.deepcopy(req['type'])
     by={r['site_id']:r for r in rows}
@@ -201,6 +201,9 @@ def register(subs):
 
 def invoke(args,Workspace,exact_config,read_json,request_value):
     c=exact_config(args.workspace)
+    if c['kind']=='flat'and c.get('edit_profile')=='node-edit-v1'and not c.get('source_profile'):
+        from node_signature import invoke as node_invoke
+        return node_invoke(args,Workspace,c,read_json,request_value)
     need(c['kind']=='flat'and c.get('edit_profile')=='semantic-edit-v1'and not c.get('source_profile'),'E_SCOPE','initial signature draft supports actual flat semantic-edit-v1 only')
     op=args.signature_action;ws=Workspace(c,write=op=='commit')
     try:

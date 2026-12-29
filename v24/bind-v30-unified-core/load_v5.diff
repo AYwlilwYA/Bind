@@ -1,0 +1,84 @@
+--- a/src/load_v5.cpp
++++ b/src/load_v5.cpp
+@@ -186,8 +186,8 @@
+  Ty flow_join(Ty a,Ty b,bool a_empty,bool b_empty,const std::string& p){
+   touch();
+   if(tag(a)==Tag::List&&tag(b)==Tag::List){
+-   if(a_empty&&has_join_witness(b))return b;
+-   if(b_empty&&has_join_witness(a))return a;
++   if(a_empty&&(has_join_witness(b)||tag(at(b).key.children[0].second)==Tag::Record))return b;
++   if(b_empty&&(has_join_witness(a)||tag(at(a).key.children[0].second)==Tag::Record))return a;
+   }
+   return join(a,b,p);
+  }
+@@ -645,13 +645,25 @@
+   expect(0,listAny);out.type=listAny;
+   if(is(0,T::List)){auto element=pool.at(args[0].type).key.children[0].second;
+    allow(pool.compatible(args[1].type,element),"list append element mismatch");
+-   auto elem=args[0].literal==DirectEmptyList&&pool.has_join_witness(args[1].type)?args[1].type:pool.join(element,args[1].type,p);
++   const bool exact_product=args[0].literal==DirectEmptyList&&is(1,T::Record);
++   if(exact_product)pool.collections=true;
++   auto elem=args[0].literal==DirectEmptyList&&(pool.has_join_witness(args[1].type)||exact_product)?args[1].type:pool.join(element,args[1].type,p);
+    out.type=pool.list(elem,p);}break;
+  case Prim::Remove:expect(0,listAny);expect(1,I);out.type=args[0].type;break;
+  case Prim::Concat:expect(0,S);expect(1,S);out.type=S;break;
+  case Prim::IsList:case Prim::IsRecord:case Prim::IsI64:case Prim::IsBool:case Prim::IsText:case Prim::IsUnit:case Prim::IsRef:out.type=B;break;
+  case Prim::Keys:allow(is(0,T::Any)||is(0,T::Record)||is(0,T::Map),"record/map required");out.type=pool.list(S,p);break;
+- case Prim::Has:case Prim::DropKey:allow(is(0,T::Any)||is(0,T::Record)||is(0,T::Map),"record/map required");expect(1,S);out.type=op==Prim::Has?B:is(0,T::Map)?args[0].type:any;break;
++ case Prim::Has:case Prim::DropKey:allow(is(0,T::Any)||is(0,T::Record)||is(0,T::Map),"record/map required");expect(1,S);out.type=op==Prim::Has?B:is(0,T::Map)?args[0].type:any;
++  if(op==Prim::DropKey&&is(0,T::Record)&&args[1].literal>=0){
++   const auto& key=f.code[size_t(args[1].literal)].literal;
++   if(key.is_text()){
++    auto replacement=pool.at(args[0].type).key;
++    auto it=std::lower_bound(replacement.children.begin(),replacement.children.end(),key.as_text(),[](const auto& v,const auto& k){return v.first<k;});
++    if(it!=replacement.children.end()&&it->first==key.as_text())replacement.children.erase(it);
++    out.type=pool.make(std::move(replacement),p);
++    pool.collections=true;
++   }
++  }break;
+  case Prim::Put:
+   collection(false);
+   if(is(0,T::Record)){
+@@ -774,7 +786,14 @@
+    auto result=pool.result(fact.type,p);
+    if(final)check(ex.witness==result&&ex.operands==fact.expected,"attempt certificate differs from independently derived Result/operand types",p);
+    push(result);
+-  }else push(fact.type);break;}
++  }else{
++   // A proven empty list has no successful element projection. Do not
++   // propagate a fictitious Any result before a later loop back edge
++   // establishes the exact product element type. The real primitive
++   // traps E_BOUNDS; attempt above remains a recoverable Result.
++   if(Prim(i.a)==Prim::Get&&a[0].literal==DirectEmptyList&&pool.tag(a[0].type)==Tag::List)return {};
++   push(fact.type);
++  }break;}
+  case Op::Call:{
+   auto a=take(size_t(i.b));for(auto x:a)value_only(x.type);auto& target=t.sigs[size_t(i.a)];BindingMap m;std::set<Ty> exact;
+   for(bool complete:{true,false})
+@@ -865,18 +884,22 @@
+    if(changed&&!queued[to]){todo.push_back(to);queued[to]=true;}
+   }
+  }
+- bool returned=false;
++ bool terminated=false;
+  for(size_t pc=0;pc<n;++pc)if(states[pc]){
+   auto s=*states[pc];charge(t,s.stack.size()+s.locals.size()+1,f.id);
+-  if(f.code[pc].op==Op::End)returned=true;
+-  for(auto& [to,out]:transfer(t,fid,pc,std::move(s),true))edge(zone,f,pc,to,out);
++  auto next=transfer(t,fid,pc,std::move(s),true);
++  // End and the independently proved fatal empty projection are valid
++  // terminal paths; unlike an arbitrary dead-end wire, both execute a
++  // real terminal runtime operation.
++  if(f.code[pc].op==Op::End||(f.code[pc].op==Op::Prim&&next.empty()))terminated=true;
++  for(auto& [to,out]:next)edge(zone,f,pc,to,out);
+  }
+  // Reject dead operand-consuming typed instructions: their row shape
+  // alone does not establish a checked operand identity. ConstInt is
+  // fully proved by its literal descriptor with or without reachability.
+  for(size_t pc=0;pc<n;++pc)if(integer_operand_instruction(f.code[pc].op))
+   check(!f.code[pc].checked_operand_type.is_null(),"typed integer instruction has no reachable operand proof",f.code[pc].path);
+- check(returned,"no reachable value end",f.id);
++ check(terminated,"no reachable value end or proven terminal trap",f.id);
+ }
+ // Independently verify ordinary pure observable relation endpoints from
+ // complete checked signatures. No business approval is authorized by wire.

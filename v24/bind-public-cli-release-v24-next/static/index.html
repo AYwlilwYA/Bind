@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bind · 程序工作台</title>
   <link rel="stylesheet" href="/style.css">
+  <script defer src="/text-view.js"></script>
+  <script defer src="/node-view.js"></script>
   <script defer src="/app.js"></script>
 </head>
 <body>
@@ -56,6 +58,31 @@
         <label class="change-filter"><input type="checkbox" id="changes-select-current"> 仅当前共享定义范围（已变更定义展开其上游，未变更定义查看受影响依据）</label><div id="changes-page-label" class="muted"></div><div id="changes-body"></div>
       </section>
       <div class="evidence"><h3>语义位置检查器</h3><label>操作、表达式或端口连接<select id="semantic-choice"></select></label><button id="semantic-more" class="secondary hidden">读取后续语义位置</button><div id="semantic-coverage" class="muted"></div><pre id="semantic-detail"></pre><p class="muted">定位由此 ProgramPin + 稳定 DefID + 相对语义位置 + 哈希构成；尚非跨版本永久 OpID。常量内容不会被当成控制节点。</p></div>
+      <section id="node-view-panel" class="evidence hidden" aria-label="稳定节点局部检查和编辑">
+        <h3>稳定节点 · 局部编辑</h3>
+        <p class="muted">点击流程图卡片的「检查稳定节点」，或输入已知 NodeID。位置只用于当前图导航，编辑使用权威 NodeID 和指纹。</p>
+        <label>已知 NodeID<input id="node-view-id"></label><button id="node-view-inspect">读取节点</button>
+        <button id="node-view-list">读取当前定义ID</button><button id="node-view-more" class="hidden">下一页</button>
+        <div id="node-view-list-result"></div>
+        <p id="node-view-info" role="status"></p><pre id="node-view-value"></pre>
+        <div id="node-view-neighbors"></div>
+        <div id="node-view-edit" class="hidden">
+          <label>操作<select id="node-view-op"><option value="replace_node">替换当前子树</option><option value="insert_before">在当前语句前插入</option><option value="insert_after">在当前语句后插入</option><option value="delete_node">删除当前语句</option></select></label>
+          <label id="node-view-json-label">新子树（精确 JSON）<textarea id="node-view-json" rows="5"></textarea></label>
+          <button id="node-view-preview">实际预览</button>
+          <button id="node-view-commit" class="primary hidden">确认独立小提交</button>
+          <pre id="node-view-receipt"></pre>
+        </div>
+      </section>
+      <section id="text-view-panel" class="evidence hidden" aria-label="当前函数可读文本">
+        <h3>当前函数 · 可读文本视图</h3>
+        <p class="muted">只读取所选共享定义；文本由权威图派生。可修改现有表达式，不支持文本插入、删除语句或修改签名。新版本需重新读取。</p>
+        <button id="text-view-load" class="secondary">读取当前函数文本</button>
+        <p id="text-view-info" role="status" class="muted"></p>
+        <textarea id="text-view-editor" rows="12" readonly spellcheck="false" aria-label="所选函数文本" class="hidden"></textarea>
+        <div class="actions"><button id="text-view-preview" class="secondary hidden">实际预览表达式修改</button><button id="text-view-commit" class="primary hidden">确认独立小提交</button></div>
+        <pre id="text-view-receipt" class="hidden"></pre>
+      </section>
       <section id="signature-panel" class="evidence hidden" aria-label="共享定义签名草案">
         <h3>新增端口 · 逐调用补线</h3>
         <p class="notice">草案不是程序修改。保留每条旧连接和实际求值顺序；不猜新值。只有明确补齐所有调用、实际检查、再经独立验收的小提交才发布。</p>

@@ -1,0 +1,1 @@
+{"defs":{"main":{"body":[{"op":"bind","target":"force_typed_wire","value":{"args":[{"op":"const","value":{"drop":2,"keep":1}},{"op":"const","value":"drop"}],"name":"drop_key","op":"prim"}},{"op":"end","value":{"args":[{"op":"const","value":[]},{"op":"const","value":0}],"name":"get","op":"prim"}}],"params":{},"returns":"i64"}},"entry":"main","schema":1}

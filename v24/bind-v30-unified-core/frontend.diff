@@ -1,0 +1,211 @@
+--- a/src/frontend.cpp
++++ b/src/frontend.cpp
+@@ -4,6 +4,7 @@
+ #include <charconv>
+ #include <deque>
+ #include <limits>
++#include <optional>
+ #include <set>
+ #include <sstream>
+ #include <utility>
+@@ -479,8 +480,8 @@
+ }
+ Json flow_merge(const Json& a,const Json& b,bool a_empty,bool b_empty,const std::string& p){
+     if(kind(a,"list")&&kind(b,"list")){
+-        if(a_empty&&has_join_witness(b))return b;
+-        if(b_empty&&has_join_witness(a))return a;
++        if(a_empty&&(has_join_witness(b)||kind(b.at("list"),"record")))return b;
++        if(b_empty&&(has_join_witness(a)||kind(a.at("list"),"record")))return a;
+     }
+     return merge(a,b,p);
+ }
+@@ -541,6 +542,25 @@
+     std::map<std::string,uint32_t,std::less<>> slots;
+     bool emit=true, atomic=false, fixed32_profile=false;
+     Env fixed_slots;
++    // Loop control has no new runtime instruction. Its target is the nearest
++    // lexically active keep body; a break skips natural-exhaustion else.
++    struct LoopControl {
++        size_t start, payload_depth;
++        bool inside_atomic;
++        std::vector<size_t> breaks;
++        std::optional<FlowEnv> break_env, continue_env;
++        bool used=false;
++    };
++    std::vector<LoopControl*> active_loops;
++    std::vector<std::pair<std::string,int32_t>> active_payloads;
++    void merge_edge(std::optional<FlowEnv>& into,const FlowEnv& from,const std::string& p){
++        charge_env(from,p);
++        if(into){auto merged=join_env(*into,from,p);charge_env(merged,p);into=std::move(merged);}
++        else into=from;
++    }
++    static bool same_flow(const FlowEnv& a,const FlowEnv& b){
++        return static_cast<const Env&>(a)==static_cast<const Env&>(b)&&a.empty_lists==b.empty_lists;
++    }
+     std::set<uint32_t> constrained_targets,pure_boundary_targets;
+     size_t constraint_dependency_work=0;
+     bool track_atomic_footprint=false;
+@@ -995,7 +1015,7 @@
+                 if(kind(types[0],"list")){same(types[1],I64,p);result=types[0].at("list");}
+                 else if(kind(types[0],"map")){same(types[1],Text,p);result=types[0].at("map");}
+                 else if(kind(types[0],"record")){
+-                    same(types[1],Text,p);if(args[1].at("op")==Json("const")){auto& key=args[1].at("value");need(key.is_text()&&types[0].at("record").contains(key.as_text()),"E_REF","unknown record field",p);result=types[0].at("record").at(key.as_text());}
++                    same(types[1],Text,p);if(args[1].at("op")==Json("const")){auto& key=args[1].at("value");need(key.is_text()&&types[0].at("record").contains(key.as_text()),"E_TYPE","unknown record field",p);result=types[0].at("record").at(key.as_text());}
+                 }else need(types[0]==Any,"E_TYPE","get expects list/record/map",p);
+                 break;
+             case Prim::Append:if(kind(types[0],"list")){
+@@ -1003,7 +1023,9 @@
+                 // A syntactically empty literal contains no conflicting
+                 // value. It is not the same as an unknown list parameter.
+                 const bool empty=known_empty_list(args[0],e);
+-                result=list_t(empty&&has_join_witness(types[1])?types[1]:merge(types[0].at("list"),types[1],p));
++                const bool exact_product=empty&&kind(types[1],"record");
++                if(exact_product)out.extended_collections=true;
++                result=list_t(empty&&(has_join_witness(types[1])||exact_product)?types[1]:merge(types[0].at("list"),types[1],p));
+             }break;
+             case Prim::Remove:result=types[0];break;
+             case Prim::Alloc:result=cell_t(types[0]);break;
+@@ -1012,6 +1034,16 @@
+             case Prim::Keys:case Prim::Has:case Prim::DropKey:
+                 need(types[0]==Any||kind(types[0],"record")||kind(types[0],"map"),"E_TYPE","keyed primitive requires record/map",p);
+                 if(sig.op==Prim::DropKey&&kind(types[0],"map"))result=types[0];
++                if(sig.op==Prim::DropKey&&kind(types[0],"record")&&args[1].at("op")==Json("const")){
++                    const auto& key=args[1].at("value");
++                    if(key.is_text()){
++                        // Removing a known field returns a new product; missing
++                        // keys are a no-op, exactly as at runtime.
++                        auto fields=types[0].at("record").as_object();
++                        fields.erase(key.as_text());result=record_t(std::move(fields));
++                        out.extended_collections=true;
++                    }
++                }
+                 break;
+             case Prim::Put:
+                 need(types[0]==Any||kind(types[0],"record")||kind(types[0],"list")||kind(types[0],"map"),"E_TYPE","put requires record/list/map",p);
+@@ -1214,13 +1246,14 @@
+         }
+         fail("E_OP","unknown expression operation "+op,p);
+     }
+-    std::pair<FlowEnv,bool> block(const Json& blocks,const FlowEnv& incoming,const std::string& p){
++    std::pair<FlowEnv,bool> block(const Json& blocks,const FlowEnv& incoming,const std::string& p,bool reachable=true){
+         charge_env(incoming,p);FlowEnv e=incoming;
+         bool ended=false;size_t i=0;
+         for(auto& s:arr(blocks,p)){
+             auto q=p+"/"+std::to_string(i++);need(s.is_object()&&s.contains("op")&&id(s.at("op")),"E_SCHEMA","expected activation",q);
+             auto op=s.at("op").as_text();
+-            if(fixed32_profile)need(op=="bind"||op=="activate"||op=="end","E_UNSUPPORTED","activation outside typed32 profile",q);
++            bool live=reachable&&!ended;
++            if(fixed32_profile)need(op=="bind"||op=="activate"||op=="end"||op=="break"||op=="continue","E_UNSUPPORTED","activation outside typed32 profile",q);
+             if(op=="bind"){
+                 fields(s,{"op","target","value"},{},q);auto k=strid(s.at("target"),q);
+                 int32_t n=int32_t(slot(k));
+@@ -1230,17 +1263,70 @@
+                 fields(s,{"op","mode","cond","body"},{"else"},q);auto mode=strid(s.at("mode"),q);
+                 need(mode=="once"||mode=="keep","E_SCHEMA","unknown activation mode",q);
+                 auto start=pc();same(expr(s.at("cond"),e,q+"/cond"),Bool,q);auto other=push(Op::JumpFalse,q);
+-                auto [yes,yend]=block(s.at("body"),e,q+"/body");
+                 Json empty(A{});const auto& falseblock=optional(s,"else",empty);
+                 if(mode=="once"){
++                    auto [yes,yend]=block(s.at("body"),e,q+"/body",live);
+                     auto end=push(Op::Jump,q);patch(other,pc());
+-                    auto[no,nend]=block(falseblock,e,q+"/else");patch(end,pc());
++                    auto[no,nend]=block(falseblock,e,q+"/else",live);patch(end,pc());
+                     e=yend&&!nend?std::move(no):nend&&!yend?std::move(yes):join_env(yes,no,q);ended=ended||(yend&&nend);
+                 }else{
+-                    push(Op::Jump,q,int32_t(start));patch(other,pc());auto loop=yend?e:join_env(e,yes,q);
+-                    if(!yend){bool old=emit;emit=false;same(expr(s.at("cond"),loop,q+"/cond(reentry)"),Bool,q);block(s.at("body"),loop,q+"/body(reentry)");emit=old;}
+-                    auto [no,nend]=block(falseblock,std::move(loop),q+"/else");e=std::move(no);ended=ended||nend;
++                    LoopControl control{start,active_payloads.size(),atomic,{},{},{},false};
++                    active_loops.push_back(&control);
++                    auto [yes,yend]=block(s.at("body"),e,q+"/body",live);
++                    active_loops.pop_back();
++                    push(Op::Jump,q,int32_t(start));patch(other,pc());
++                    auto loop=yend?e:join_env(e,yes,q);
++                    if(control.continue_env)loop=join_env(loop,*control.continue_env,q);
++                    if(!yend||control.continue_env){
++                        bool old=emit;emit=false;
++                        same(expr(s.at("cond"),loop,q+"/cond(reentry)"),Bool,q);
++                        control.continue_env.reset();
++                        active_loops.push_back(&control);
++                        auto [back,terminal]=block(s.at("body"),loop,q+"/body(reentry)",live);
++                        active_loops.pop_back();
++                        // For new explicit control edges, prove a stable loop
++                        // header before admitting any exits. The independent
++                        // checked CFG separately proves real back-edge facts.
++                        if(control.used){
++                            auto invariant=loop;
++                            if(!terminal)invariant=join_env(invariant,back,q);
++                            if(control.continue_env)invariant=join_env(invariant,*control.continue_env,q);
++                            need(same_flow(invariant,loop),"E_TYPE","loop control changes the inferred header type; bind a stable type before keep",q);
++                        }
++                        emit=old;
++                    }
++                    // Natural exhaustion executes else; an explicit break
++                    // jumps after it. The exited loop is no longer active in else.
++                    auto [no,nend]=block(falseblock,std::move(loop),q+"/else",live);
++                    for(auto jump:control.breaks)patch(jump,pc());
++                    if(control.break_env){
++                        e=nend?std::move(*control.break_env):join_env(no,*control.break_env,q);
++                    }else{e=std::move(no);ended=ended||nend;}
++                }
++            }else if(op=="break"||op=="continue"){
++                fields(s,{"op"},{},q);
++                need(!active_loops.empty(),"E_LOOP","loop control requires an active keep body",q);
++                auto& loop=*active_loops.back();
++                need(atomic==loop.inside_atomic,"E_ATOMIC","loop control cannot leave an atomic retry region",q);
++                loop.used=true;
++                FlowEnv outgoing=e;
++                // Abrupt exit crosses only payload scopes entered after the
++                // loop header. Drop them before the edge, not after an
++                // unreachable branch epilogue. Other Bind locals retain
++                // their ordinary function-scoped lifetime.
++                for(size_t j=active_payloads.size();j>loop.payload_depth;--j){
++                    const auto& [name,index]=active_payloads[j-1];
++                    outgoing.erase(name);outgoing.empty_lists.erase(name);push(Op::Unbind,q,index);
++                }
++                if(op=="break"){
++                    auto jump=push(Op::Jump,q);
++                    if(emit)loop.breaks.push_back(jump);
++                    if(live)merge_edge(loop.break_env,outgoing,q);
++                }else{
++                    push(Op::Jump,q,int32_t(loop.start));
++                    if(live)merge_edge(loop.continue_env,outgoing,q);
+                 }
++                ended=true;
+             }else if(op=="match"){
+                 fields(s,{"op","value","cases"},{},q);
+                 const auto t=expr(s.at("value"),e,q+"/value");
+@@ -1269,9 +1355,13 @@
+                 for(const auto& [id,arm]:arms){
+                     auto ap=short_path(q+"/cases/"+segment(id));FlowEnv branch=e;
+                     if(emit)fn().code.at(dispatch).edges.at(j)=uint32_t(pc());
+-                    if(binders[j]>=0)branch.emplace(arm.at("bind").as_text(),expected.at(id));
+-                    auto [after,terminal]=block(arm.at("body"),std::move(branch),ap+"/body");
+                     if(binders[j]>=0){
++                        branch.emplace(arm.at("bind").as_text(),expected.at(id));
++                        active_payloads.emplace_back(arm.at("bind").as_text(),binders[j]);
++                    }
++                    auto [after,terminal]=block(arm.at("body"),std::move(branch),ap+"/body",live);
++                    if(binders[j]>=0){
++                        active_payloads.pop_back();
+                         after.erase(arm.at("bind").as_text());after.empty_lists.erase(arm.at("bind").as_text());
+                         push(Op::Unbind,ap,binders[j]);
+                     }
+@@ -1336,7 +1426,7 @@
+                     region_work.emplace_back();
+                 }
+                 active_region=ri;
+-                auto [inside,inner_end]=block(s.at("body"),e,q+"/body");atomic=false;active_region=UINT32_MAX;
++                auto [inside,inner_end]=block(s.at("body"),e,q+"/body",live);atomic=false;active_region=UINT32_MAX;
+                 need(!inner_end,"E_ATOMIC","atomic region cannot end frame",q);e=std::move(inside);
+                 auto end=push(Op::AtomicEnd,q,int32_t(begin));patch(begin,end);
+                 if(ri!=UINT32_MAX)out.atomic_regions.at(ri).end_pc=uint32_t(end);
+@@ -1347,7 +1437,7 @@
+     Program run(){
+         header();constraint_headers();
+         for(current=0;current<out.functions.size();++current){
+-            slots.clear();fixed_slots.clear();auto& f=fn();FlowEnv e;
++            slots.clear();fixed_slots.clear();active_loops.clear();active_payloads.clear();auto& f=fn();FlowEnv e;
+             for(uint32_t i=0;i<f.ports.size();++i){slots.emplace(f.ports[i],i);e.emplace(f.ports[i],f.param_types[i]);typed_slot(f.ports[i],f.param_types[i],"$/defs/"+segment(f.id));}
+             auto p=short_path("$/defs/"+segment(f.id)+"/body");auto[unused,end]=block(graph.at("defs").at(f.id).at("body"),std::move(e),p);need(end,"E_END","not all finite paths end",p);
+             // No instruction can jump outside the translated code. Unreachable

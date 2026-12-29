@@ -1,6 +1,6 @@
 # AI 开发入口：不需要先遍历编译器源码
 
-**先查实际注册语言能力：** [机器可查询语言字典（V26 语言 + V27 纯值原生 profile）](reference/README.zh-CN.md)。源预览可直接查询字典；完整运行自检需对应精确发布 kit。
+**先查实际注册语言能力：** [机器可查询语言字典（V26 语言 + V27 纯值原生 profile）](reference/README.zh-CN.md)。源预览可直接查询字典；V28 新能力先读 [机器可读补充](reference/updates-v28.json)，完整运行自检需对应精确发布 kit。
 
 [新手从零开始](START-HERE.zh-CN.md) · [语言指南](LANGUAGE-GUIDE.zh-CN.md) · [操作手册](OPERATIONS.zh-CN.md) · [AI指南](AI-GUIDE.md) · [示例](examples/)
 
@@ -29,6 +29,11 @@ $B query --source "$D/examples/add.bind.json" --request '{"relation":"flow","det
 
 工作区改成 --workspace path。先保存 actual response 中的 program 对象为 pin.json；后续在相应命令提供 --pin pin.json 固定一次读取的权威版本。复杂数据按功能提取而非读取全部代码；关系图分页需要精确图 SHA。只展开待修改定义、其输入输出、受影响调用点、原政策及实际测试。不要用付出 token 换取无关上下文。
 
+### V28 稳定身份与有限上下文
+[实际稳定节点操作说明](NODE-WORKSPACE.zh-CN.md)给出创建流程、node-list/node 查询、精确 pin、预算、编辑请求和提交边界。只在新 node-edit-v1 工作区使用稳定 NodeID/BlockID；旧工作区仍按原 profile。不要把文本、数组下标或图形坐标当成永久节点身份。
+
+对于未知语言能力，先查机器字典的明确版本，再看 [V28 新能力及已知限制](P0-LANGUAGE-PROGRESS.zh-CN.md) 与实际公共命令帮助；不要先扫描编译器或假装旧 V26 字典已自动覆盖 V28。
+
 ## 四、实际开发顺序
 1. **理解意图**：先把用户的独立业务目标、旧批准规则和本次要改的范围确认清楚。
 2. **读取**：实际 query/read、类型规则与调用边，定位稳定 DefID/PortID 和实际版本。
@@ -53,4 +58,4 @@ $B query --source "$D/examples/add.bind.json" --request '{"relation":"flow","det
 ~~~sh
 $B query --source "$D/examples/add.bind.json" --request '{"relation":"context","select":"add","max_bytes":4096,"limit":12,"code_bytes":600}'
 ~~~
-返回不到4096字节，带函数卡与真实调用关系、source/coverage/context digest；后续分页带原source hash、context hash和offset。91定义的实际较大 bundle 150KB context测试还发现variant遍历缺口，明确返回unknown而非假装没有调用者。稳定body Node ID 尚在补，不应将相对path当永久ID。
+返回不到4096字节，带函数卡与真实调用关系、source/coverage/context digest；后续分页带原source hash、context hash和offset。91定义的实际较大 bundle 150KB context测试还发现variant遍历缺口，明确返回unknown而非假装没有调用者。当实际工作区为 V28 node-edit-v1 时，使用 node-list/node 获取已存储的稳定 NodeID，而不是猜测相对 path；旧 profile 仍不具备该语义。
