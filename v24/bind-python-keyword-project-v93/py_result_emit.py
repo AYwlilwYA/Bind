@@ -1,0 +1,122 @@
+"""Current Bind finite sum graph -> CPython readonly dataclass projection."""
+from py_result_import import *
+def identity(o):
+ return {'definitions':{x['definition_id']:x for x in o['definitions']},'sums':o['sums'],'entry':o['entry'],'prefix':o['prefix'],'version':o['version']}
+def emit(w,o):
+ need(w['types']=={}and w['role_scope']==[],'ordinary exact finite sum source',code='E_PROJECTION')
+ meta={x['definition_id']:x for x in o['definitions']};defs={}
+ for p in w['packages']:
+  need(set(p)=={'id','version','defs','exports'}and p['version']==o['version'],'exact original package scope',code='E_PROJECTION')
+  for n,d in p['defs'].items():
+   q=p['id']+'@'+p['version']+'::'+n;f=meta.get(q);need(f and q not in defs and f['exported']==(n in p['exports'])and set(d)=={'params','returns','body'}and d['params']=={z['name']:z['type']for z in f['params']}and d['returns']==f['returns'],'exact original definition signature/exposure',code='E_PROJECTION');defs[q]=d
+ need(set(meta)==set(defs),'exact original definitions',code='E_PROJECTION')
+ em,en=o['entry'].split('.');need(w['entry']=={'package':o['prefix']+'.'+em,'version':o['version'],'def':en},'exact original root',code='E_PROJECTION')
+ classes={(v['module'],v['name']):v for s in o['sums']for v in s['variants']};tags={v['tag']:v for v in classes.values()};mods=sorted({x['module']for x in meta.values()}|{s['module']for s in o['sums']}|{c[0]for c in classes})
+ out={}
+ for mod in mods:
+  funs=[(k,f)for k,f in meta.items()if f['module']==mod]
+  used={f['name']for _,f in funs}|{n for _,f in funs for n in [*f['local_types'],*[p['name']for p in f['params']],*[c for p in f['patterns']for v in p['variants']for c in v['captures']]]}|{v['name']for v in classes.values()if v['module']==mod}|{s['name']for s in o['sums']if s['module']==mod}|{'bool','str'}
+  imports={};body=[]
+  def imp(m,n):
+   if m==mod:return ident0(n)
+   key=(m,n)
+   if key not in imports:
+    k='_bindImport'+str(len(imports)+1)
+    while k in used:k+='_'
+    used.add(k);imports[key]=k
+   return imports[key]
+  sdk=lambda n:imp('bind_checked_py',n)
+  def ty(t):
+   if t=='i64':return sdk('i64')
+   if t=='bool':return 'bool'
+   if t=='text':return 'str'
+   if isinstance(t,dict)and set(t)=={'list'} and t['list'] in ('i64','bool'):return 'list['+ty(t['list'])+']'
+   q=[s for s in o['sums']if s['type']==t];need(len(q)==1,'exact declared original union type',code='E_PROJECTION');return imp(q[0]['module'],q[0]['name'])
+  for (m,n),v in classes.items():
+   if m!=mod:continue
+   body.append('@'+imp('dataclasses','dataclass')+'(frozen=True, slots=True)\nclass '+ident0(n)+':\n'+'\n'.join('    '+f['name']+': '+ty(f['type'])+(' = '+repr(f['default'])if 'default'in f else '')for f in v['fields']))
+  for s in o['sums']:
+   if s['module']==mod:body.append(ident0(s['name'])+' = '+' | '.join(imp(v['module'],v['name'])for v in s['variants']))
+  for q,f in funs:
+   d=defs[q];types={**d['params'],**f['local_types']};patterns={v['id']:v for p in f['patterns']for v in p['variants']}
+   def target(x):
+    if isinstance(x,str):z=q.split('::')[0]+'::'+x
+    else:
+     need(isinstance(x,dict)and set(x)=={'package','version','def'},'exact original static function target',code='E_PROJECTION');z=x['package']+'@'+x['version']+'::'+x['def']
+    need(z in meta,'exact original static definition identity',code='E_PROJECTION');return z
+   def infer(x,expected=None):
+    op=x.get('op')
+    if op=='ref':
+     if x['id']in patterns:return tags[patterns[x['id']]['tag']]['payload']
+     need(x['id']in types,'original local type',code='E_PROJECTION');return types[x['id']]
+    if op=='const':
+     v=x['value'];need(type(v)in (int,bool,str),'exact scalar value',code='E_PROJECTION');return 'bool'if type(v)is bool else 'i64'if type(v)is int else 'text'
+    if op=='list':
+     if isinstance(expected,dict)and set(expected)=={'list'}:return expected
+     need(x['items'],'typed list context required',code='E_PROJECTION');t=infer(x['items'][0]);need(t in ('i64','bool')and all(infer(v)==t for v in x['items']),'homogeneous list items',code='E_PROJECTION');return {'list':t}
+    if op=='variant':return x['type']
+    if op=='call':return defs[target(x['target'])]['returns']
+    if op=='prim':
+     n=x['name'];a=x['args']
+     if n in ('add','sub','mul','div','mod'):return 'i64'
+     if n in ('eq','ne','lt','le','gt','ge','not','and','or'):return 'bool'
+     if n=='len':return 'i64'
+     if n=='get':
+      t=infer(a[0]);
+      if isinstance(t,dict)and set(t)=={'list'}:return t['list']
+      need(isinstance(t,dict)and 'record'in t and a[1].get('op')=='const'and a[1]['value']in t['record'],'exact original payload field',code='E_PROJECTION');return t['record'][a[1]['value']]
+    raise Refusal('E_PROJECTION','unsupported current graph expression '+str(op))
+   def expr(x,expected=None):
+    t=infer(x,expected);need(expected is None or t==expected,'exact original expression type',code='E_PROJECTION');op=x['op']
+    if op=='ref':
+     need(x['id']not in patterns,'no direct payload binder escape',code='E_PROJECTION');return ident0(x['id'])
+    if op=='const':
+     v=x['value'];return repr(v)
+    if op=='list':return '['+', '.join(expr(v,t['list'])for v in x['items'])+']'
+    if op=='variant':
+     z=tags.get(x['case']);need(z and x['type']==t and x['value'].get('op')=='record'and set(x['value']['fields'])=={v['name']for v in z['fields']}and any(s['type']==t and any(v['tag']==z['tag']for v in s['variants'])for s in o['sums']),'exact original constructor tag/payload',code='E_PROJECTION')
+     return imp(z['module'],z['name'])+'('+', '.join(expr(x['value']['fields'][v['name']],v['type'])for v in z['fields'])+')'
+    if op=='call':
+     z=target(x['target']);g=meta[z];a=x['args'];pt={p['name']:p['type']for p in g['params']};order=[v['port']for v in a];need(len(order)==len(pt)and set(order)==set(pt),'exact complete original declared arguments',code='E_PROJECTION');positional=order==list(pt)and not any(p.get('keyword_only')for p in g['params']);return imp(g['module'],g['name'])+'('+', '.join((''if positional else v['port']+'=')+expr(v['value'],pt[v['port']])for v in a)+')'
+    n=x['name'];a=x['args']
+    if n=='len':
+     need(len(a)==1 and isinstance(infer(a[0]),dict) and set(infer(a[0]))=={'list'},'exact list length',code='E_PROJECTION');return 'len('+expr(a[0])+')'
+    if n=='get':
+     t0=infer(a[0]);
+     if isinstance(t0,dict)and set(t0)=={'list'}:return sdk('bind_get')+'('+expr(a[0])+', '+expr(a[1],'i64')+')'
+     need(a[0].get('op')=='ref'and a[0]['id']in patterns and a[1].get('op')=='const','exact original pattern capture',code='E_PROJECTION');p=patterns[a[0]['id']];z=tags[p['tag']];i=next((i for i,v in enumerate(z['fields'])if v['name']==a[1]['value']),None);need(i is not None,'exact original payload capture',code='E_PROJECTION');return ident0(p['captures'][i])
+    if n in ('add','sub','mul','div','mod'):return sdk('bind_'+n)+'('+', '.join(expr(v,'i64')for v in a)+')'
+    if n=='not':return '(not '+expr(a[0],'bool')+')'
+    ops={'and':'and','or':'or','eq':'==','ne':'!=','lt':'<','le':'<=','gt':'>','ge':'>='}
+    need(n in ops and len(a)==2,'exact supported logical or compare primitive',code='E_PROJECTION');return '('+expr(a[0])+' '+ops[n]+' '+expr(a[1])+')'
+   def stmts(xs,scope,indent=1):
+    out=[];scope=set(scope);s='    '*indent
+    i=0;loopmap={v['snapshot']:v for v in f.get('loops',[])}
+    while i<len(xs):
+     x=xs[i];i+=1;op=x.get('op')
+     if op=='bind' and x['target'] in loopmap:
+      q=loopmap[x['target']];snap=q['snapshot'];idx=q['index'];item=q['item'];vt=q['type']
+      need(i+1<len(xs) and xs[i]==bind(idx,const(0)),'exact canonical for index init',code='E_PROJECTION')
+      y=xs[i+1];i+=2;b=y.get('body',[])
+      need(y.get('op')=='activate'and y.get('mode')=='keep'and y.get('cond')==prim('lt',ref(idx),prim('len',ref(snap)))and y.get('else')==[]and len(b)>=3 and b[0]==bind(item,prim('get',ref(snap),ref(idx)))and b[-1]==bind(idx,prim('add',ref(idx),const(1))),'exact canonical for traversal shape; changed machinery cannot be projected as original Python for',code='E_PROJECTION')
+      out.append(s+'for '+ident0(item)+' in '+expr(x['value'],vt)+':');out+=stmts(b[1:-1],scope|{item},indent+1);continue
+     if op=='bind':
+      k=x['target'];need(k in f['local_types'],'exact original local binding',code='E_PROJECTION');v=expr(x['value'],types[k]);out.append(s+k+(' = 'if k in scope else ': '+ty(types[k])+' = ')+v);scope.add(k)
+     elif op=='end':need(set(x)=={'op','value'},'ordinary explicit return',code='E_PROJECTION');out.append(s+'return '+expr(x['value'],d['returns']))
+     elif op=='activate':
+      need(x['mode']=='once'and x['body'],'ordinary conditional only',code='E_PROJECTION');out.append(s+'if '+expr(x['cond'],'bool')+':');out+=stmts(x['body'],scope,indent+1)
+      if x['else']:out.append(s+'else:');out+=stmts(x['else'],scope,indent+1)
+     elif op=='match':
+      need(x['value'].get('op')=='ref','exact original match selector',code='E_PROJECTION');sel=x['value']['id'];ps=[p for p in f['patterns']if p['selector']==sel and {v['tag']for v in p['variants']}==set(x['cases'])];need(len(ps)==1,'exact original exhaustive variant cases',code='E_PROJECTION')
+      out.append(s+'match '+ident0(sel)+':')
+      for p in ps[0]['variants']:
+       b=x['cases'][p['tag']];need(b.get('bind')==p['id']and b['body']and b['body'][-1]['op']=='end','exact original pattern and explicit return arm',code='E_PROJECTION');out.append(s+'    case '+imp(p['class_module'],p['class'])+'('+', '.join(ident0(v)for v in p['captures'])+'):');out+=stmts(b['body'],scope,indent+2)
+     else:raise Refusal('E_PROJECTION','unsupported current statement '+str(op))
+    return out
+   sigparts=[];kwonly=False
+   for v in f['params']:
+    if v.get('keyword_only')and not kwonly:sigparts.append('*');kwonly=True
+    sigparts.append(v['name']+': '+ty(v['type'])+(' = '+repr(v['default'])if 'default'in v else ''))
+   args=', '.join(sigparts);sig='def '+f['name']+'('+args+') -> '+ty(f['returns'])+':';body.append(('@'+sdk('bind_signature')+'\n'if f['decorated']else '')+sig+'\n'+'\n'.join(stmts(d['body'],d['params'])))
+  lines=['from '+m+' import '+n+' as '+a for (m,n),a in sorted(imports.items())];out[mod+'.py']=('\n'.join(lines)+'\n\n'+'\n\n'.join(body)+'\n').encode()
+ return out

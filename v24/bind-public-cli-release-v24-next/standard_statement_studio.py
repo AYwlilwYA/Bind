@@ -30,15 +30,17 @@ def invoke(w,p,b):
         row=next((r for r in rows if r['statement_id']==b['statement_node_id']),None)
         u.need(row and row['statement_sha256']==b['old_statement_sha'],'真实现存语句或指纹已变化','E_STALE')
         req.update(statement_node_id=b['statement_node_id'],old_statement_sha=b['old_statement_sha'])
-    out=s.cli('preview',p,req,extra=['--standard','bind-0.1'])['preview']
+    direct=graph and s.graph_commit.enabled()
+    out=s.graph_commit.direct_preview(p,req) if direct else s.cli('preview',p,req,extra=['--standard','bind-0.1'])['preview']
     u.need(out['program']==p and out['status']=='checked_candidate_execution_pending'and out['runtime_cases']=='not_run_in_preview','真实静态检查回执不符','E_PIN')
     import hashlib
     c=dict(out['change'])
     # Preserve exact counts/hashes, not a giant identity array in the browser.
     for k in ('allocated_node_ids','retired_node_ids','shifted_node_ids'):
+        if direct:continue  # original compact planner already emits exact list counts/hashes
         v=c[k];c[k]=v[:64];c[k+'_count']=len(v);c[k+'_omitted']=max(0,len(v)-64);c[k+'_sha256']=hashlib.sha256(u.canonical(v)).hexdigest()
     result={'ok':True,'program':p,'status':out['status'],'candidate_source_sha256':out['candidate_source_sha256'],
             'candidate_revision':out['candidate_revision'],'change':c,'runtime_cases':'not_run_in_preview',
             'publication':'NOT_PUBLISHED','commit_available':False}
     u.need(len(u.canonical(result))+1<=65536,'有界静态候选回执超限','E_BUDGET')
-    return s.graph_commit.offer(p,req,out,result) if graph else result
+    return s.graph_commit.offer(p,req,out,result,direct=direct) if graph else result

@@ -55,6 +55,17 @@ def compact_actual(s,req,profile,program):
     need(type(pv['approval_impact'].get('pending_approval'))is bool and pv['editor_profile']==gm.PROFILE,'E_PIN','original planner approval/profile must be explicit')
     brief={k:pv[k] for k in ('preview_token','candidate_source_sha256','candidate_revision','checked_receipt_sha256','approved_spec_sha256','status','runtime_cases','editor_profile')}
     brief['approval_impact']={'pending_approval':pv['approval_impact']['pending_approval']}
+    # Existing UI needs the exact operation/identity facts, not the entire
+    # accepted registry or an independently invented expression. Bound only
+    # known operation proof arrays; leave precise counts and hashes.
+    raw=pv['change']
+    names=('operation','node_id','block_id','definition_id','index','preserved_node_identity','inserted_statement_id','removed_statement_id','old_statement_sha256','new_statement_sha256','new_node_count','old_node_count','unaffected_identities_preserved','unrelated_statement_order_preserved')
+    change={k:raw[k]for k in names if k in raw}
+    for k in ('allocated_node_ids','retired_node_ids','shifted_node_ids'):
+        if k not in raw:continue
+        v=raw[k];need(isinstance(v,list),'E_PIN','original actual identity change list required')
+        change[k]=v[:64];change[k+'_count']=len(v);change[k+'_omitted']=max(0,len(v)-64);change[k+'_sha256']=sha(v)
+    brief['change']=change
     brief['identity_registry_sha256']=sha(pv['identity_registry'])
     brief['allocation_count']=len(allocated);brief['allocation_sha256']=sha(allocated)
     brief['allocation_prefix']=allocated[:64]

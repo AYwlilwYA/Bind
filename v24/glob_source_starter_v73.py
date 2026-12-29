@@ -1,0 +1,16 @@
+"""Source-only pure ordinary Glob example; no host access or approval."""
+from pathlib import Path
+import json,os,shutil,subprocess,hashlib
+
+def install_and_test(source,install,work,entry):
+ source,install,work,entry=map(Path,(source,install,work,entry));base=source/'bind-v97-stdlib-glob';dest=install/'bind-v97-stdlib-glob';assert not dest.exists();shutil.copytree(base,dest,ignore=shutil.ignore_patterns('__pycache__','*.pyc'));library=install/'library';lib=dest/'library/Bind.Glob@1.json';assert lib.is_file()and not (library/lib.name).exists();shutil.copy2(lib,library/lib.name)
+ env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1'}
+ def call(*args):
+  q=subprocess.run([str(entry),*map(str,args)],capture_output=True,text=True,timeout=180,env=env);result=json.loads(q.stdout);assert q.returncode==0 and result['ok'],result;return result
+ def b(s):return list(s.encode('utf8'))
+ recipes={'attachments':({'names':[b('invoice-01.pdf'),b('invoice-1.pdf'),b('invoice-99.pdf')]},[b('invoice-01.pdf'),b('invoice-99.pdf')]),'backup':({'minimum':10,'entries':[{'name':b('old.bak'),'kind':1,'size':15},{'name':b('folder.bak'),'kind':2,'size':20},{'name':b('small.bak'),'kind':1,'size':5}]},[{'name':b('old.bak'),'kind':1,'size':15}]),'symbols':({'pattern':b('*.o'),'symbols':[{'name':b('a.o'),'value':{'arch':'x86_64','object_id':13}},{'name':b('b.txt'),'value':{'arch':'x86_64','object_id':16}}]},[{'name':b('a.o'),'value':{'arch':'x86_64','object_id':13}}])}
+ core=install/'bind-v37-flow-fix/bind-core-flow-fix';digest=hashlib.sha256(core.read_bytes()).hexdigest();assert digest=='72505742891ee17969691164a8c8d711dd17690e85184164daa7f55d9fc9f6c8'
+ rows=[]
+ for n,(args,expected)in recipes.items():
+  app=dest/'demo'/f'{n}.json';lock=dest/'demo'/f'{n}.lock.json';fresh=work/f'glob-{n}.lock.json';res=call('package-lock','--package',app,'--package-entry','run','--library-dir',library,'--output',fresh,'--core',core,'--core-sha256',digest);assert not res['business_approval'] and not res['runtime_execution'];assert json.loads(fresh.read_text())==json.loads(lock.read_text());actual=call('check','--package',app,'--package-entry','run','--library-dir',library,'--library-lock',fresh,'--core',core,'--core-sha256',digest); ck=actual['core']; assert actual['engine']['sha256']==digest and ck['effect_mask']==0 and ck['requires_atomic']is False and ck['may_pause']is False and ck['independent_transport_verified'] is True and ck['checked_ir_serializable'] is True,actual; run=call('run','--package',app,'--package-entry','run','--library-dir',library,'--library-lock',fresh,'--core',core,'--core-sha256',digest,'--args',json.dumps(args),'--budget','50000000'); assert run['engine']['sha256']==digest and run['core']['checked_ir_sha256']==ck['checked_ir_sha256'] and run['core']['value']=={'case':'Ok','value':expected},run;rows.append({'sample':n,'exact_lock':True,'independent_checked_ir_sha256':ck['checked_ir_sha256'],'actual':run['core']['value']})
+ return {'ok':True,'coordinate':'Bind.Glob@1','canonical_package_sha256':'2041a7b7fb0e2ad7c1decd60e7ea3d75d31108856010b7e650f00809f7544483','actual_pure_runs':len(rows),'examples':rows,'business_approved':False,'host_granted':False,'source_native_not_claimed':True,'execution_scope':'ordinary explicit exact core, independently checked pure IR; no named native kit profile selected'}

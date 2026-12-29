@@ -75,6 +75,7 @@ def invoke(w,p,b):
   w.exact(b,('node_id',));n=w.q(p,'node',node_id=b['node_id'])['node'];return {'ok':True,'program':p,'node_id':n['node_id'],'node_sha':n['node_sha'],'choices':leaf_choices(w,p,n),'scope':'本函数正式端口及同一有序块唯一前置局部变量'}
  w.exact(b,('node_id','old_node_sha','value'));n=w.q(p,'node',node_id=b['node_id'])['node'];u.need(n['node_sha']==b['old_node_sha'],'原叶已变化','E_STALE')
  v=value(w,p,n['definition_id'],b['value'],leaf_choices(w,p,n));req={'op':'standard_replace_leaf_v1','node_id':n['node_id'],'old_node_sha':n['node_sha'],'value':v}
- z=s.cli('preview',p,req,extra=['--standard','bind-0.1'])['preview'];u.need(z['program']==p and z['status']=='checked_candidate_execution_pending'and z['runtime_cases']=='not_run_in_preview'and z['change']['preserved_node_identity']is True,'真实稳定叶预览身份不符','E_PIN')
+ direct=s.graph_commit.enabled()
+ z=s.graph_commit.direct_preview(p,req) if direct else s.cli('preview',p,req,extra=['--standard','bind-0.1'])['preview'];u.need(z['program']==p and z['status']=='checked_candidate_execution_pending'and z['runtime_cases']=='not_run_in_preview'and z['change']['preserved_node_identity']is True,'真实稳定叶预览身份不符','E_PIN')
  out={'ok':True,'program':p,'status':z['status'],'candidate_source_sha256':z['candidate_source_sha256'],'candidate_revision':z['candidate_revision'],'change':z['change'],'runtime_cases':'not_run_in_preview','publication':'NOT_PUBLISHED','commit_available':False}
- return s.graph_commit.offer(p,req,z,out)
+ return s.graph_commit.offer(p,req,z,out,direct=direct)

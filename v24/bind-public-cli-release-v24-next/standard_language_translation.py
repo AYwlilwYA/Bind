@@ -100,7 +100,7 @@ def invoke(a,*,root,bounded,need,canon,parse,legacy,core_identity,file_pin,pin_v
  need(a.output and not any((a.apply_to,a.pin,a.notes,a.notes_out,a.runtime_out,a.cpp_base_source,a.java_base_source,a.c_callback_base_source,a.c_struct_base_source)),'E_INPUT','standard translation outputs new candidates/derived projections only, no old authority or unrelated override')
  need(a.c_abi is None,'E_FOREIGN_ABI','use only explicit --source-abi in standard translation')
  if a.profile=='python-keyword-result-project-v1':
-  need(h((Path(__file__).resolve().parent/'python_keyword_cli.py').read_bytes())=='e9a50bea84af1c619f0643288c4f4d1d186162d386add67520ee4e8ec7bc582f','E_ENGINE','exact CPython keyword result adapter differs')
+  need(h((Path(__file__).resolve().parent/'python_keyword_cli.py').read_bytes())=='23b0fd4d6081fa419ceefd374af34d8e61c023e584a4560ea5b6756eb457bb78','E_ENGINE','exact CPython keyword result adapter differs')
   import python_keyword_cli
   return python_keyword_cli.invoke(a,root=root,bounded=bounded,need=need,canon=canon,parse=parse,preflight=preflight,publish_files=publish_files)
  if a.profile=='python-closed-result-project-v1':

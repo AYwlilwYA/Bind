@@ -8,7 +8,7 @@ installer still builds, verifies each actual object and checks the exact ELF.
 import argparse,hashlib,json,pathlib,platform,shutil,subprocess
 V=pathlib.Path(__file__).resolve().parent
 p=argparse.ArgumentParser(description=__doc__)
-p.add_argument('--lock',type=pathlib.Path,default=V/'PURE-STARTER-BUILD-LOCK-V72.json')
+p.add_argument('--lock',type=pathlib.Path,default=V/'PURE-STARTER-BUILD-LOCK-V73.json')
 a=p.parse_args()
 l=json.loads(a.lock.read_bytes())
 def hashfile(f):

@@ -1,0 +1,13 @@
+#!/usr/bin/env python3
+"""Synthetic closed Python-list source roundtrip; no workspace or policy approval."""
+from pathlib import Path
+import argparse,hashlib,json,os,subprocess,sys
+p=argparse.ArgumentParser(description=__doc__);p.add_argument('--bind',required=True,type=Path);p.add_argument('--fixtures',required=True,type=Path);p.add_argument('--directory',required=True,type=Path);a=p.parse_args();out=a.directory.absolute();out.mkdir();bind=a.bind.resolve();tests=a.fixtures.resolve();env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1'}
+def call(*args):return subprocess.check_output([str(x)for x in args],env=env,text=True,timeout=180)
+args=['--profile','python-keyword-result-project-v1','--standard','bind-0.1','--source-dialect','python3.12','--source-abi','none'];src=out/'candidate.json';proj=out/'projected';origin=Path(str(src)+'.origin.json');direct=json.loads(call(bind,'translate-language','--from','python','--to','bind',*args,'--source',tests/'fixture/project.json','--target-package','Import.Py.Batch','--target-version','1','--output',src));assert direct['ok']and direct['business_accepted']is False and not direct['workspace_created']
+reverse=json.loads(call(bind,'translate-language','--from','bind','--to','python',*args,'--source',src,'--standard-base-source',src,'--identity-map',origin,'--expect-map-sha256',direct['identity_map_sha256'],'--output',proj));assert reverse['ok']and reverse['projection']['actual_cpython_ast_compile_symtable_reimport_exact'] and reverse['projection']['actual_direct_authority_reimport_exact'] and not reverse['projection']['business_accepted']and not reverse['projection']['workspace_created']
+# The independent CPython oracle executes only this bundled authored fixture,
+# not the user's input and not foreign code as part of the import operation.
+original=json.loads(call(sys.executable,tests/'oracle.py',tests/'fixture'));projected=json.loads(call(sys.executable,tests/'oracle.py',proj));assert len(original)==266 and original==projected
+assert sum(x['ok']for x in original)==214 and sum(not x['ok']for x in original)==52;assert not (out/'workspace.json').exists()
+result={'ok':True,'source_checked_not_business_accepted':True,'no_workspace_or_policy_approval':True,'actual_cpython_ast_inverse':True,'canonical_source_sha256':direct['program']['source_sha256'],'checked_ir_sha256':direct['checked_ir_sha256'],'independent_cpython_cases':len(original),'normal':214,'traps':52,'original_projected_outcomes_equal':True,'actual_native_compilation_not_tested_in_source_starter':True};(out/'verification.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result))

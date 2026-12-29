@@ -491,9 +491,9 @@ let reproposalItems=[];
 function reproposalReset(s){
  const m=s.graph_reproposal;reproposalItems=m?.enabled?m.items:[];
  show('graph-reproposal-panel',reproposalItems.length>0);text('graph-reproposal-details','');
- stOptions('graph-reproposal-select',[['','明确选择原请求'],...reproposalItems.map(x=>[x.id,'原 rev '+x.base_revision+' · '+(x.node_id||x.block_id)+' · '+x.operation+' · '+(x.mode==='exact_current'?'当前确切请求':x.mode==='adjacent_reproposal'?'需重新检查':'版本不支持')])]);
+ stOptions('graph-reproposal-select',[['','明确选择原请求'],...reproposalItems.map(x=>[x.id,(x.origin==='this_volatile_session'?'本会话上次检查 · ':'本机固定 · ')+'原 rev '+x.base_revision+' · '+(x.node_id||x.block_id)+' · '+x.operation+' · '+(x.mode==='exact_current'?'当前确切请求':x.mode==='adjacent_reproposal'?'需重新检查':'版本不支持')])]);
  $('graph-reproposal-preview').disabled=true;
- text('graph-reproposal-status','仅限本机已固定的明确请求；当前版本改变后，须重新读取新Pin并明确选择。不会自动重绑、提交或改变批准。');
+ text('graph-reproposal-status','本机固定或本会话上一次明确检查的请求；当前版本改变后，须重新读取新Pin并明确选择。不会自动重绑、提交或改变批准。');
 }
 function reproposalSelect(){
  const q=reproposalItems.find(x=>x.id===$('graph-reproposal-select').value);
