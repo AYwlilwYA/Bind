@@ -1,0 +1,236 @@
+--- a/src/value_ops.cpp
++++ b/src/value_ops.cpp
+@@ -52,8 +52,7 @@
+ bool keyed(const Value& v){return v.kind()==K::Record||v.kind()==K::Map;}
+ size_t keyed_size(const Value& v){return v.kind()==K::Map?v.as_map().size():v.as_record().size();}
+ const Value* keyed_find(const Value& v,const std::string& k){
+-    if(v.kind()==K::Map)return v.as_map().find_value(k);
+-    const auto& r=v.as_record();auto i=r.find(k);return i==r.end()?nullptr:&i->second;
++    return (v.kind()==K::Map?v.as_map():v.as_record()).find_value(k);
+ }
+ 
+ ValueSize measure(const Value& v,Memo& memo,size_t level) {
+@@ -84,7 +83,9 @@
+             auto witness=complete_witness_size(*t);out.nodes+=witness.nodes;out.bytes+=witness.bytes;bounded(out);
+         }
+         require(v.as_list().size()<MAX_VALUE_NODES,"E_RESOURCE","list length limit");
+-        for(auto& x:v.as_list())child(x);
++        const auto entries=v.as_list().cached_elements_size();
++        out.nodes+=entries.nodes;out.bytes+=entries.bytes;out.depth=entries.depth;
++        require(level+out.depth<=MAX_VALUE_DEPTH,"E_RESOURCE","value depth limit");bounded(out);
+     } else if(v.kind()==K::Sum) {
+         const auto witness=sum_witness_size(v);
+         out.nodes+=witness.nodes;out.bytes+=witness.bytes;bounded(out);
+@@ -102,9 +103,9 @@
+     } else {
+         const auto& values=v.as_record();
+         require(values.size()<MAX_VALUE_NODES,"E_RESOURCE","keyed collection length limit");
+-        for(auto& [k,x]:values) {
+-            unicode_length(k);out.bytes+=k.size()+8;bounded(out);child(x);
+-        }
++        const auto entries=values.cached_entries_size();
++        out.nodes+=entries.nodes;out.bytes+=entries.bytes;out.depth=entries.depth;
++        require(level+out.depth<=MAX_VALUE_DEPTH,"E_RESOURCE","value depth limit");bounded(out);
+     }
+     memo.emplace(key,out);return out;
+ }
+@@ -357,10 +358,10 @@
+         auto t=scalar(T::List);
+         TypeSpec item;TypeMeter child;
+         if (!v.as_list().empty()) {
+-            item=infer(v.as_list().front(),depth+1,heap,seen,child);
+-            for(size_t i=1;i<v.as_list().size();++i){
++            auto it=v.as_list().begin();item=infer(*it,depth+1,heap,seen,child);++it;
++            for(;it!=v.as_list().end();++it){
+                 TypeMeter other;
+-                if(infer(v.as_list()[i],depth+1,heap,seen,other)!=item){item=TypeSpec{};child={};break;}
++                if(infer(*it,depth+1,heap,seen,other)!=item){item=TypeSpec{};child={};break;}
+             }
+         }
+         if(child.nodes==0)child.add(1,24,depth+1);
+@@ -513,8 +514,8 @@
+     case T::Record:{
+         if(v.kind()!=K::Record||v.as_record().size()!=t.keys.size())return false;
+         for(size_t i=0;i<t.keys.size();++i){
+-            auto it=v.as_record().find(t.keys[i]);
+-            if(it==v.as_record().end()||!matches(it->second,t.items.at(i),inferred,heap,depth+1))return false;
++            auto item=v.as_record().find_value(t.keys[i]);
++            if(!item||!matches(*item,t.items.at(i),inferred,heap,depth+1))return false;
+         }
+         return true;
+     }
+@@ -787,9 +788,9 @@
+             require(v.kind()==K::Record&&v.as_record().size()==t.keys.size(),
+                     "E_TYPE","generic record argument shape mismatch");
+             for(size_t i=0;i<t.keys.size();++i){
+-                auto it=v.as_record().find(t.keys[i]);
+-                require(it!=v.as_record().end(),"E_TYPE","generic record field missing");
+-                collect(it->second,t.items.at(i),depth+1,persistent);
++                auto item=v.as_record().find_value(t.keys[i]);
++                require(item!=nullptr,"E_TYPE","generic record field missing");
++                collect(*item,t.items.at(i),depth+1,persistent);
+             }break;
+         case T::Sum:
+             require(v.kind()==K::Sum,"E_TYPE","generic sum argument shape mismatch");
+@@ -852,8 +853,8 @@
+     case T::Record:
+         if(v.kind()!=K::Record||v.as_record().size()!=t.keys.size())return false;
+         for(size_t i=0;i<t.keys.size();++i){
+-            auto it=v.as_record().find(t.keys[i]);
+-            if(it==v.as_record().end()||!verify_resolved(it->second,t.items.at(i),solved,heap,depth+1,admission))return false;
++            auto item=v.as_record().find_value(t.keys[i]);
++            if(!item||!verify_resolved(*item,t.items.at(i),solved,heap,depth+1,admission))return false;
+         }return true;
+     case T::Cell:
+         return v.kind()==K::Ref&&heap.kind(v.as_ref())=="cell"&&
+@@ -924,6 +925,52 @@
+ }
+ 
+ ValueSize measure_value(const Value& v){ Memo memo;return measure(v,memo,0); }
++Value Value::list_from_tree(detail::PersistentList values,std::shared_ptr<const TypeSpec> witness){
++    if(witness&&witness->kind!=TypeSpec::Kind::List)
++        throw std::runtime_error("E_TYPE: expected complete list witness");
++    return Value(ListPtr(new detail::ListStorage(std::move(values),std::move(witness)),
++                         [](detail::ListStorage* p) noexcept { detail::release_container(p); }));
++}
++Value Value::list(List values,std::shared_ptr<const TypeSpec> witness){
++    Memo memo;detail::PersistentList tree(std::move(values),[&](const Value& v){return measure(v,memo,0);});
++    return list_from_tree(std::move(tree),std::move(witness));
++}
++Value Value::list_put(size_t index,Value value) const{
++    return list_from_tree(as_list().set(index,value,measure_value(value)),list_type_handle());
++}
++Value Value::list_append(Value value) const{
++    return list_from_tree(as_list().append(value,measure_value(value)),list_type_handle());
++}
++Value Value::list_remove(size_t index) const{
++    return list_from_tree(as_list().remove(index),list_type_handle());
++}
++Value Value::list_slice(size_t lo,size_t hi) const{
++    if(lo==0&&hi==as_list().size())return *this;
++    return list_from_tree(as_list().slice(lo,hi),list_type_handle());
++}
++Value Value::list_with_witness(std::shared_ptr<const TypeSpec> witness) const{
++    if(list_type_witness()&&(!witness||*list_type_witness()!=*witness))
++        throw std::runtime_error("E_TYPE: cannot replace complete list witness");
++    if(list_type_witness())return *this;
++    return list_from_tree(as_list(),std::move(witness));
++}
++Value Value::record_from_tree(detail::PersistentMap values){
++    return Value(RecordPtr(new detail::RecordStorage(std::move(values)),
++                        [](detail::RecordStorage* p) noexcept { detail::release_container(p); }));
++}
++Value Value::record(Record values){
++    Memo memo;detail::PersistentMap tree(std::move(values),[&](const std::string& k,const Value& v){
++        unicode_length(k); return measure(v,memo,0);
++    });
++    return record_from_tree(std::move(tree));
++}
++Value Value::record_put(std::string key,Value value) const{
++    unicode_length(key);return record_from_tree(as_record().set(key,value,measure_value(value)));
++}
++Value Value::record_drop(const std::string& key) const{
++    if(!as_record().contains(key))return *this;
++    return record_from_tree(as_record().drop(key));
++}
+ Value Value::map(Record values,std::shared_ptr<const TypeSpec> witness){
+     if(!witness||witness->kind!=TypeSpec::Kind::Map)
+         throw std::runtime_error("E_TYPE: expected complete homogeneous map witness");
+@@ -1150,33 +1197,28 @@
+         const bool attach=!witness&&positive_list_witness(t);
+         if(attach)witness=expected;
+         const auto child=child_handle(witness?witness:expected,0);
+-        std::optional<Value::List> copy;
++        Value result=v;
+         if(attach){
+             const auto extra=complete_witness_size(*expected);
+             projected.nodes+=extra.nodes;projected.bytes+=extra.bytes;bounded(projected);
+-            copy=v.as_list();
++            result=v.list_with_witness(witness);
+         }
+-        for(size_t i=0;i<v.as_list().size();++i){
+-            const auto& old=v.as_list()[i];
++        size_t i=0;
++        for(const auto& old:v.as_list()){
+             auto x=attach_impl(old,child,heap,depth+1,projected);
+-            if(attachment_changed(old,x)){
+-                if(!copy)copy=v.as_list();
+-                (*copy)[i]=std::move(x);
+-            }
++            if(attachment_changed(old,x))result=result.list_put(i,std::move(x));
++            ++i;
+         }
+-        return copy?Value::list(std::move(*copy),std::move(witness)):v;
++        return result;
+     }
+     if(t.kind==T::Record){
+-        std::optional<Value::Record> copy;
++        Value result=v;
+         for(size_t i=0;i<t.keys.size();++i){
+             const auto& old=v.as_record().at(t.keys[i]);
+             auto x=attach_impl(old,child_handle(expected,i),heap,depth+1,projected);
+-            if(attachment_changed(old,x)){
+-                if(!copy)copy=v.as_record();
+-                copy->insert_or_assign(t.keys[i],std::move(x));
+-            }
++            if(attachment_changed(old,x))result=result.record_put(t.keys[i],std::move(x));
+         }
+-        return copy?Value::record(std::move(*copy)):v;
++        return result;
+     }
+     if(t.kind==T::Sum){
+         const auto selected=case_index(v.sum_type(),v.sum_case());
+@@ -1279,14 +1321,14 @@
+         auto item=witness?admit_with_handle(a[1],child_handle(witness,0),heap):a[1];
+         auto x=measure_value(a[0]),y=measure_value(item);
+         bounded({x.nodes+y.nodes,x.bytes+y.bytes,std::max(x.depth,y.depth+1)});
+-        auto result=a[0].as_list();result.push_back(std::move(item));return Value::list(std::move(result),std::move(witness));
++        return a[0].list_append(std::move(item));
+     }
+     case Prim::Remove:{
+         arity(a,2);require(a[0].kind()==K::List&&a[1].kind()==K::I64,
+                            "E_BOUNDS","invalid remove index");
+         auto i=a[1].as_i64();
+         domain_require(i>=0&&uint64_t(i)<a[0].as_list().size(),FailureDomain::Bounds,"E_BOUNDS","invalid remove index");
+-        auto result=a[0].as_list();result.erase(result.begin()+i);return Value::list(std::move(result),a[0].list_type_handle());
++        return a[0].list_remove(size_t(i));
+     }
+     case Prim::Concat:{
+         arity(a,2);auto& x=text(a[0]);auto& y=text(a[1]);
+@@ -1327,8 +1369,7 @@
+                      old.bytes-removed.bytes+replacement.bytes+key_bytes,
+                      std::max(old.depth,replacement.depth+1)});
+             if(map)return a[0].map_put(k,std::move(value));
+-            auto result=a[0].as_record();result.insert_or_assign(k,std::move(value));
+-            return Value::record(std::move(result));
++            return a[0].record_put(k,std::move(value));
+         }
+         require(a[0].kind()==K::List&&a[1].kind()==K::I64,"E_TYPE","put expects record/map text or list/i64");
+         auto i=a[1].as_i64();
+@@ -1338,15 +1379,13 @@
+         auto replacement=measure_value(value);auto removed=measure_value(a[0].as_list()[size_t(i)]);
+         bounded({old.nodes-removed.nodes+replacement.nodes,old.bytes-removed.bytes+replacement.bytes,
+                  std::max(old.depth,replacement.depth+1)});
+-        auto result=a[0].as_list();result[size_t(i)]=std::move(value);return Value::list(std::move(result),std::move(witness));
++        return a[0].list_put(size_t(i),std::move(value));
+     }
+     case Prim::DropKey:{
+         arity(a,2);require(keyed(a[0]),"E_TYPE","drop_key expects record/map");
+         auto& k=text(a[1]);
+         if(a[0].kind()==K::Map)return a[0].map_drop(k);
+-        const auto& entries=a[0].as_record();
+-        if(!entries.contains(k))return a[0];
+-        auto result=entries;result.erase(k);return Value::record(std::move(result));
++        return a[0].record_drop(k);
+     }
+     case Prim::IsI64:arity(a,1);return boolean(a[0].kind()==K::I64);
+     case Prim::IsBool:arity(a,1);return boolean(a[0].kind()==K::Bool);
+@@ -1358,7 +1397,7 @@
+         if(a[0].kind()==K::List){
+             auto& list=a[0].as_list();auto [lo,hi]=slice_bounds(list.size(),a[1],a[2]);
+             if(lo==0&&hi==list.size())return a[0];
+-            return Value::list(Value::List(list.begin()+lo,list.begin()+hi),a[0].list_type_handle());
++            return a[0].list_slice(lo,hi);
+         }
+         auto& s=text(a[0]);auto [lo,hi]=slice_bounds(unicode_length(s),a[1],a[2]);
+         size_t start=s.size(),end=s.size(),cp=0;

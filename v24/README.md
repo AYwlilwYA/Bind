@@ -1,8 +1,8 @@
-# Bind V29 incremental source preview
+# Bind V30 incremental source preview
 
 **New to Bind? [独立入门包及获取渠道](docs/STARTER-KIT.zh-CN.md) · [中文新手从零开始](docs/START-HERE.zh-CN.md) · [语言指南](docs/LANGUAGE-GUIDE.zh-CN.md) · [操作手册](docs/OPERATIONS.zh-CN.md) · [AI指南](docs/AI-GUIDE.md).**
 
-This source tree reuses the V24 source-preview directory name for compatibility; it now carries the V29 increment. V24–V28 previews remain in earlier Git commits. This is not the full historical V29 runtime/evidence kit or a production release. The repository's original MITNC-1.0 license remains in effect for original Bind work. Vendored pycparser is under its own accompanying license.
+This source tree reuses the V24 source-preview directory name for compatibility; it now carries the V30 increment. V24–V29 previews remain in earlier Git commits. This is not the full historical V30 runtime/evidence kit or a production release. The repository's original MITNC-1.0 license remains in effect for original Bind work. Vendored pycparser is under its own accompanying license.
 
 ## Build and smoke test (Linux AMD64)
 
@@ -13,6 +13,21 @@ Requires GCC/G++ 14, GNU Make, Python 3, zlib development files (static libz.a),
     python3 smoke_v25.py
 
 The original ordinary core source is unchanged from the V24 preview. The source build has its own actual SHA256 and is intentionally not substituted for the historical default binary pin. The initial smoke test validates ordinary interpretation (28) and direct fixed-width ELF wraparound (0). The V25 smoke checks local exact automatic package-lock creation, Unicode percent encoding, three-way typed map merge, a synthetic multi-cause maintenance example, and bounded Python range/map import, native Python projection and actual Bind interpretation. These run on the independently built core; no historical installation required.
+
+## V30 additions: persistent collections, sparse versioned index, independent repair and C++ reverse
+
+[Chinese actual operations](docs/V30-OPERATIONS.zh-CN.md) · [V30 machine-readable supplement](docs/reference/updates-v30.json) · [small actual test entry points](v30-tests/README.md).
+
+The public source chain rebuilds the exact changed immutable collection implementation:
+
+    ./build-persistent-collections.sh /path/to/new-collections-build
+    python3 smoke_v30.py --collections-core /path/to/new-collections-build/build/bind-core
+
+Actual independent old/new checked values/steps/IR agree in a 10,000-element update program (5443 steps), a typed record and a slice example; old aliases and bounds/type refusals retained. The separately verified original named pure-collections-v32 profile requires exact matching runtime/native dependencies; a rebuilt source digest is not silently substituted. New operations/permissions are not inferred from the storage change.
+
+V30 includes the original sparse versioned index, independent finite goal repair and actual reverse concrete C++ projection. Sparse index inherits authenticated immutable old records and writes only changed records for an adjacent exact pin; no current-head or business proof, no published cache keys/databases. Repair tests only finite explicitly authorized one-field alternatives against an independently approved exact target, retaining original Project gate and explicit commit; unknown or ambiguous means no proposal. C++ reverse projection must independently GCC-reimport the byte-identical current supported graph and checked IR; generated C++ requires exact explicit GCC+UBSan execution contract, not general C++ compatibility.
+
+The [stable-ID module AOT research source](bind-v30-module-aot/README.md) is opt-in and preserves all original whole-program check/reload/link verification, not the default compiler. Its historical standalone verification uses exact matching kits and large fixture set not redistributed here.
 
 ## V29 additions: persistent Map, named profiles, local graph index and scoped editing
 
@@ -114,10 +129,10 @@ Automatic derived signature migration and finite data-leaf correction sources ar
 
 This creates new synthetic Project databases only, runs the old independent gate and verifies wrong and stale updates are rejected, never modifies historical or user workspaces. It needs the exact earlier guard-core (41cdf8...) in the installed V24 tree. The derived signature script exercises the actual shared body/call migration, not an unrestricted higher-order transform.
 
-The full historical runtime objects/binaries, earlier verifier binaries, alternate Float/JVM/C++ core kits, legacy Std2 compatibility package and provider evidence, and private projects or approved workspaces are not distributed here. The documented Std2 compatibility probe requires the exact old package/core. Optional exact-pin routes may correctly refuse rather than silently weaken a pin. The public source preview does not claim the full V29 integrated package profiles are reproducible from this repository alone.
+The full historical runtime objects/binaries, earlier verifier binaries, alternate Float/JVM/C++ core kits, legacy Std2 compatibility package and provider evidence, and private projects or approved workspaces are not distributed here. The documented Std2 compatibility probe requires the exact old package/core. Optional exact-pin routes may correctly refuse rather than silently weaken a pin. The public source preview does not claim the full V30 integrated package profiles are reproducible from this repository alone.
 
 ## Progress
 
-See the unchanged project goal definitions in [LANGUAGE-GOALS.md](bind-selfhost-v2/docs/LANGUAGE-GOALS.md), the current [V29 goal map](bind-public-cli-release-v24-next/GOAL-STATUS.md) and [V29 notes](bind-public-cli-release-v24-next/RELEASE-V29.md). Goal-map evidence describes the full frozen development checkpoint, not proof that every profile is runnable in this smaller source preview.
+See the unchanged project goal definitions in [LANGUAGE-GOALS.md](bind-selfhost-v2/docs/LANGUAGE-GOALS.md), the current [V30 goal map](bind-public-cli-release-v24-next/GOAL-STATUS.md) and [V30 notes](bind-public-cli-release-v24-next/RELEASE-V30.md). Goal-map evidence describes the full frozen development checkpoint, not proof that every profile is runnable in this smaller source preview.
 
 Neither self-hosting nor a Linux kernel port is the project's final objective. All fourteen language goals are partial.

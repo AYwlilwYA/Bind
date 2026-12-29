@@ -16,7 +16,10 @@ PERSISTENT_PROFILE='pure-persistent-v31'
 PROFILES={PROFILE:(CORE_PATH,CORE_SHA,HELPER_PATH,HELPER_SHA,KIT_PATH,KIT_SHA),
           PERSISTENT_PROFILE:('bind-v31-persistent-map/bind-core-persistent-map','cba78d0a71328c3b036f55ec5f647837f3e7ffa0106c34f4de973444561e5c0e',
           'bind-native-v31-persistent-map-next/shared_native_compile.py','804ad27e1be7645240d9d824e82052709d0f54cec7c736fb47c827c938ea36e6',
-          'bind-native-v31-persistent-map-next/kit/manifest.json','9ae661cd892f3596b72cdb4cc8bb02cb98cbbcba1dabd27238c72ac591274ef4')}
+          'bind-native-v31-persistent-map-next/kit/manifest.json','9ae661cd892f3596b72cdb4cc8bb02cb98cbbcba1dabd27238c72ac591274ef4'),
+          'pure-collections-v32':('bind-v32-persistent-collections/bind-core-persistent-collections','83e4f4ec51eb9be8456561c6fe7731907ff6a025ddbbc64ba7ca24f31ca71969',
+          'bind-native-v32-persistent-collections-next/shared_native_compile.py','bbb2e71ad443e8241266e59f52013ebc4c413160e6a62d65a6c1053b8a885c8f',
+          'bind-native-v32-persistent-collections-next/kit/manifest.json','3187a0572f23c4e6a0b2e1c45be129694af916763b6f3326197ebfe5444bf732')}
 
 def configure(args,root,rawsha,need):
     selected=getattr(args,'language_profile',None)

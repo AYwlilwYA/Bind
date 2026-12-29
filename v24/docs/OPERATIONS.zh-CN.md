@@ -4,6 +4,10 @@
 
 先完成 START-HERE.zh-CN.md 的入门。以下以完整 V26 工具包为例；在安装根目录设置 B 指向实际版本 bind，D 指向本说明和 examples 的目录。
 
+## V30 新增实际操作
+
+[持久集合、版本化稀疏索引、明确目标修复、准确 C++ 反译](V30-OPERATIONS.zh-CN.md)。已有工作区及原批准保持。
+
 ## V29 新增实际操作
 
 [命名纯值编译、精确局部索引、显式跨包签名与 C++ typed PortID 导入](V29-OPERATIONS.zh-CN.md)。原有默认工作区 pin 保持不变。

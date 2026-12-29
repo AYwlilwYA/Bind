@@ -1,0 +1,15 @@
+--- a/src/ffi.cpp
++++ b/src/ffi.cpp
+@@ -160,9 +160,9 @@
+          "E_FFI_TYPE","C struct requires exact named fields");
+     buffer.assign(layout.size,0); // padding is not language data
+     for(size_t i=0;i<layout.field_count;++i){
+-        const auto& f=layout.fields[i];auto it=value.as_record().find(f.id);
+-        need(it!=value.as_record().end(),"E_FFI_TYPE","missing C struct field");
+-        auto number=checked_number(it->second,f.kind);
++        const auto& f=layout.fields[i];auto item=value.as_record().find_value(f.id);
++        need(item!=nullptr,"E_FFI_TYPE","missing C struct field");
++        auto number=checked_number(*item,f.kind);
+         if(f.kind==BC_I64)std::memcpy(buffer.data()+f.offset,&number,sizeof number);
+         else {auto b=static_cast<uint8_t>(number);std::memcpy(buffer.data()+f.offset,&b,sizeof b);}
+     }

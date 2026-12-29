@@ -1,0 +1,257 @@
+--- a/include/value.hpp
++++ b/include/value.hpp
+@@ -59,6 +59,7 @@
+ struct RecordStorage;
+ struct MapStorage;
+ class PersistentMap;
++class PersistentList;
+ struct SumStorage;
+ 
+ // Intrusive deletion queue: each final-reference deleter schedules its node.
+@@ -134,8 +135,15 @@
+     }
+     bool as_bool() const { return get<bool>("bool"); }
+     const std::string& as_text() const { return *get<TextPtr>("text"); }
+-    const List& as_list() const;
+-    const Record& as_record() const;
++    const detail::PersistentList& as_list() const;
++    Value list_put(size_t index,Value value) const;
++    Value list_append(Value value) const;
++    Value list_remove(size_t index) const;
++    Value list_slice(size_t lo,size_t hi) const;
++    Value list_with_witness(std::shared_ptr<const TypeSpec> witness) const;
++    const detail::PersistentMap& as_record() const;
++    Value record_put(std::string key,Value value) const;
++    Value record_drop(const std::string& key) const;
+     Ref as_ref() const { return get<Ref>("Ref"); }
+     const void* container_identity() const noexcept;
+     friend bool operator==(const Value&, const Value&);
+@@ -150,6 +158,8 @@
+     using SumPtr = std::shared_ptr<const detail::SumStorage>;
+     using Storage = std::variant<std::monostate, std::int64_t, bool, TextPtr, ListPtr, RecordPtr, Ref, FixedInt, SumPtr, MapPtr>;
+     Storage data_;
++    static Value list_from_tree(detail::PersistentList values,std::shared_ptr<const TypeSpec> witness);
++    static Value record_from_tree(detail::PersistentMap values);
+     template<class T> explicit Value(T x) : data_(std::move(x)) {}
+     template<class T> const T& get(const char* expected) const {
+         if (auto p = std::get_if<T>(&data_)) return *p;
+@@ -158,16 +168,154 @@
+ };
+ 
+ namespace detail {
++// Ordered persistent chunk vector. Leaves carry at most 32 shallow Value
++// slots; interior balancing uses sequence length, never element identity.
++// Cached logical measure accounts for every occurrence, regardless of
++// sharing. The only payload-size producers are trusted runtime methods.
++class PersistentList {
++    static constexpr size_t CHUNK=32;
++    struct Slot {Value value;ValueSize measured;};
++    struct Node;
++    using Ptr=std::shared_ptr<const Node>;
++    struct Node {
++        std::vector<Slot> slots;
++        Ptr left,right;
++        size_t count=0,height=0;
++        ValueSize total{};
++        explicit Node(std::vector<Slot> v):slots(std::move(v)),count(slots.size()),height(1){
++            for(const auto& x:slots){total.nodes+=x.measured.nodes;total.bytes+=x.measured.bytes;total.depth=std::max(total.depth,x.measured.depth+1);}
++            ++allocated_nodes;allocated_slots+=slots.size();
++        }
++        Node(Ptr l,Ptr r):left(std::move(l)),right(std::move(r)),count(size(left)+size(right)),height(1+std::max(h(left),h(right))){
++            auto a=summary(left),b=summary(right);total={a.nodes+b.nodes,a.bytes+b.bytes,std::max(a.depth,b.depth)};++allocated_nodes;
++        }
++        bool leaf()const noexcept{return !left;}
++    };
++    Ptr root;
++    inline static std::atomic<uint64_t> allocated_nodes{0},allocated_slots{0};
++    static size_t size(const Ptr& p){return p?p->count:0;}
++    static size_t h(const Ptr& p){return p?p->height:0;}
++    static ValueSize summary(const Ptr& p){return p?p->total:ValueSize{};}
++    static Ptr leaf(std::vector<Slot> v){if(v.empty())return {};return std::make_shared<const Node>(std::move(v));}
++    static Ptr branch(Ptr l,Ptr r){if(!l)return r;
++        if(!r)return l;
++        return std::make_shared<const Node>(std::move(l),std::move(r));}
++    static Ptr balance(Ptr l,Ptr r){
++        if(!l)return r;
++        if(!r)return l;
++        const auto hl=h(l),hr=h(r);
++        if(hl>hr+1){
++            if(h(l->right)>h(l->left)){auto m=l->right;return branch(branch(l->left,m->left),branch(m->right,r));}
++            return branch(l->left,branch(l->right,r));
++        }
++        if(hr>hl+1){
++            if(h(r->left)>h(r->right)){auto m=r->left;return branch(branch(l,m->left),branch(m->right,r->right));}
++            return branch(branch(l,r->left),r->right);
++        }
++        return branch(std::move(l),std::move(r));
++    }
++    // Concatenate two balanced trees of possibly different heights,
++    // copying only the taller boundary and rebalancing once per level.
++    static Ptr join(Ptr l,Ptr r){
++        if(!l)return r;
++        if(!r)return l;
++        if(h(l)>h(r)+1)return balance(l->left,join(l->right,r));
++        if(h(r)>h(l)+1)return balance(join(l,r->left),r->right);
++        return branch(std::move(l),std::move(r));
++    }
++    static Ptr set(const Ptr& p,size_t i,const Slot& v){
++        if(p->leaf()){auto a=p->slots;a.at(i)=v;return leaf(std::move(a));}
++        const auto left=size(p->left);
++        return i<left?branch(set(p->left,i,v),p->right):branch(p->left,set(p->right,i-left,v));
++    }
++    static Ptr append(const Ptr& p,const Slot& v){
++        if(!p)return leaf({v});
++        if(p->leaf()){
++            if(p->slots.size()<CHUNK){auto a=p->slots;a.push_back(v);return leaf(std::move(a));}
++            return branch(p,leaf({v}));
++        }
++        return balance(p->left,append(p->right,v));
++    }
++    static Ptr remove(const Ptr& p,size_t i){
++        if(p->leaf()){auto a=p->slots;a.erase(a.begin()+i);return leaf(std::move(a));}
++        const auto left=size(p->left);
++        return i<left?join(remove(p->left,i),p->right):join(p->left,remove(p->right,i-left));
++    }
++    static Ptr slice(const Ptr& p,size_t lo,size_t hi){
++        if(lo==hi)return {};
++        if(lo==0&&hi==size(p))return p;
++        if(p->leaf())return leaf(std::vector<Slot>(p->slots.begin()+lo,p->slots.begin()+hi));
++        const auto left=size(p->left);
++        if(hi<=left)return slice(p->left,lo,hi);
++        if(lo>=left)return slice(p->right,lo-left,hi-left);
++        return join(slice(p->left,lo,left),slice(p->right,0,hi-left));
++    }
++    template<class Measure>static Ptr build(Value::List& values,size_t& i,size_t count,Measure& measure){
++        if(!count)return {};
++        if(count==1){
++            std::vector<Slot> a;a.reserve(std::min(CHUNK,values.size()-i));
++            for(size_t j=0;j<CHUNK&&i<values.size();++j,++i){
++                auto m=measure(values[i]);a.push_back({std::move(values[i]),m});
++            }
++            return leaf(std::move(a));
++        }
++        auto l=build(values,i,count/2,measure);
++        auto r=build(values,i,count-count/2,measure);
++        return branch(std::move(l),std::move(r));
++    }
++    explicit PersistentList(Ptr p):root(std::move(p)){}
++public:
++    PersistentList()=default;
++    template<class Measure>explicit PersistentList(Value::List values,Measure measure){
++        size_t i=0;root=build(values,i,(values.size()+CHUNK-1)/CHUNK,measure);
++    }
++    size_t size()const noexcept{return size(root);}
++    bool empty()const noexcept{return !root;}
++    size_t height()const noexcept{return h(root);}
++    ValueSize cached_elements_size()const noexcept{return summary(root);}
++    static uint64_t allocated_tree_nodes()noexcept{return allocated_nodes.load();}
++    static uint64_t allocated_element_slots()noexcept{return allocated_slots.load();}
++    const Value& operator[](size_t i)const{
++        if(i>=size())throw std::out_of_range("list index");
++        auto p=root.get();
++        while(!p->leaf()){const auto n=size(p->left);if(i<n)p=p->left.get();else{i-=n;p=p->right.get();}}
++        return p->slots[i].value;
++    }
++    const Value& front()const{return (*this)[0];}
++    PersistentList set(size_t i,const Value& v,ValueSize m)const{if(i>=size())throw std::out_of_range("list index");return PersistentList(set(root,i,{v,m}));}
++    PersistentList append(const Value& v,ValueSize m)const{return PersistentList(append(root,{v,m}));}
++    PersistentList remove(size_t i)const{if(i>=size())throw std::out_of_range("list index");return PersistentList(remove(root,i));}
++    PersistentList slice(size_t lo,size_t hi)const{if(lo>hi||hi>size())throw std::out_of_range("list slice");return PersistentList(slice(root,lo,hi));}
++    class const_iterator{
++        std::vector<const Node*> pending;
++        const Node* current=nullptr;
++        size_t index=0;
++        void descend(const Node* p){
++            while(p&&!p->leaf()){pending.push_back(p->right.get());p=p->left.get();}
++            current=p;index=0;
++        }
++    public:
++        const_iterator()=default;
++        explicit const_iterator(const Node* p){descend(p);}
++        const Value& operator*()const{return current->slots[index].value;}
++        const Value* operator->()const{return &current->slots[index].value;}
++        const_iterator& operator++(){
++            if(++index<current->slots.size())return *this;
++            if(pending.empty()){current=nullptr;index=0;}
++            else {auto p=pending.back();pending.pop_back();descend(p);}
++            return *this;
++        }
++        bool operator==(const const_iterator& o)const{return current==o.current&&index==o.index;}
++    };
++    const_iterator begin()const{return const_iterator(root.get());}
++    const_iterator end()const{return {};}
++};
+ struct ListStorage final : Container {
+-    Value::List values;
++    PersistentList values;
+     std::shared_ptr<const TypeSpec> witness;
+-    explicit ListStorage(Value::List v,std::shared_ptr<const TypeSpec> t={})
++    explicit ListStorage(PersistentList v,std::shared_ptr<const TypeSpec> t={})
+         : values(std::move(v)),witness(std::move(t)) {}
+ };
+-struct RecordStorage final : Container {
+-    Value::Record values;
+-    explicit RecordStorage(Value::Record v): values(std::move(v)) {}
+-};
+ // Persistent AVL: immutable nodes share untouched subtrees. The cached
+ // size measures logical occurrences (not physical distinct nodes). The
+ // only constructor inputs for payload sizes come from measure_value in
+@@ -249,6 +397,7 @@
+         }return nullptr;
+     }
+     bool contains(std::string_view key)const noexcept{return find_value(key)!=nullptr;}
++    const Value& at(std::string_view key)const{auto p=find_value(key);if(!p)throw std::out_of_range("record key");return *p;}
+     PersistentMap set(const std::string& k,const Value& v,ValueSize m)const{return PersistentMap(insert(root,k,v,m));}
+     PersistentMap drop(const std::string& k)const{return PersistentMap(erase(root,k));}
+     class const_iterator{
+@@ -268,6 +417,12 @@
+     const_iterator begin()const{return const_iterator(root.get());}
+     const_iterator end()const{return {};}
+ };
++// Record and Map reuse ordered physical nodes, never semantic kind or
++// a Map witness. Record field-shape rules remain in the checked compiler.
++struct RecordStorage final : Container {
++    PersistentMap values;
++    explicit RecordStorage(PersistentMap v):values(std::move(v)){}
++};
+ struct MapStorage final : Container {
+     PersistentMap values;
+     std::shared_ptr<const TypeSpec> map_witness;
+@@ -282,16 +437,6 @@
+ };
+ }
+ 
+-inline Value Value::list(List values,std::shared_ptr<const TypeSpec> witness) {
+-    if(witness&&witness->kind!=TypeSpec::Kind::List)
+-        throw std::runtime_error("E_TYPE: expected complete list witness");
+-    return Value(ListPtr(new detail::ListStorage(std::move(values),std::move(witness)),
+-                         [](detail::ListStorage* p) noexcept { detail::release_container(p); }));
+-}
+-inline Value Value::record(Record values) {
+-    return Value(RecordPtr(new detail::RecordStorage(std::move(values)),
+-                        [](detail::RecordStorage* p) noexcept { detail::release_container(p); }));
+-}
+ inline const TypeSpec* Value::list_type_witness() const { return get<ListPtr>("list")->witness.get(); }
+ inline const std::shared_ptr<const TypeSpec>& Value::list_type_handle() const { return get<ListPtr>("list")->witness; }
+ inline const std::shared_ptr<const TypeSpec>& Value::map_type_handle() const { return get<MapPtr>("map").ptr->map_witness; }
+@@ -306,8 +451,8 @@
+ inline const TypeSpec& Value::sum_type() const { return *get<SumPtr>("sum")->type; }
+ inline const std::string& Value::sum_case() const { return get<SumPtr>("sum")->case_id; }
+ inline const Value& Value::sum_payload() const { return get<SumPtr>("sum")->payload; }
+-inline const Value::List& Value::as_list() const { return get<ListPtr>("list")->values; }
+-inline const Value::Record& Value::as_record() const { return get<RecordPtr>("record")->values; }
++inline const detail::PersistentList& Value::as_list() const { return get<ListPtr>("list")->values; }
++inline const detail::PersistentMap& Value::as_record() const { return get<RecordPtr>("record")->values; }
+ inline const void* Value::container_identity() const noexcept {
+     if (auto p = std::get_if<ListPtr>(&data_)) return p->get();
+     if (auto p = std::get_if<RecordPtr>(&data_)) return p->get();
+@@ -342,7 +487,8 @@
+             if (left->container_identity()==right->container_identity()) break;
+             const auto& x=left->as_list(); const auto& y=right->as_list();
+             if (x.size()!=y.size()) return false;
+-            for (std::size_t i=0;i<x.size();++i) pending.emplace_back(&x[i],&y[i]);
++            auto j=y.begin();
++            for(auto i=x.begin();i!=x.end();++i,++j)pending.emplace_back(&*i,&*j);
+             break;
+         }
+         case ValueKind::Map: {
