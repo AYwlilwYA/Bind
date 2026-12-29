@@ -12,7 +12,9 @@ def register(subs):
     p.add_argument('--describe',action='store_true',help='查看模板、示例目标和预期结果；不写文件')
     p.add_argument('--demo-policy',choices=('hello-exact-v1','add-three-cases-v1'),
                    help='显式接受所选有限演示规则，仅创建练习工作区；先用 --describe 查看规则')
-    p.add_argument('--edit-profile',choices=('semantic-edit-v1','node-edit-v1'),default='semantic-edit-v1',
+    mode=p.add_mutually_exclusive_group()
+    mode.add_argument('--standard',choices=('bind-0.1',),help='Explicit frozen standard; new direct canonical source, same original demo cases')
+    mode.add_argument('--edit-profile',choices=('semantic-edit-v1','node-edit-v1'),default='semantic-edit-v1',
                    help='仅为显式演示工作区选择编辑模式；node-edit-v1 支持稳定节点、位置无关编辑')
 
 def spec(template):

@@ -1,0 +1,934 @@
+{
+  "exports": [
+    "file.close",
+    "file.input",
+    "file.output",
+    "file.read",
+    "file.read_input_bounded",
+    "file.write",
+    "random.os_bytes",
+    "time.monotonic_ms",
+    "time.wall_ms"
+  ],
+  "id": "Bind.IO",
+  "modules": {
+    "bounded_file": {
+      "defs": {
+        "file.read_input_bounded": {
+          "body": [
+            {
+              "body": [
+                {
+                  "op": "end",
+                  "value": {
+                    "case": "Error",
+                    "op": "variant",
+                    "type": {
+                      "sum": {
+                        "Error": {
+                          "sum": {
+                            "InvalidBounds": {
+                              "record": {
+                                "chunk_size": "i64",
+                                "limit": "i64"
+                              }
+                            },
+                            "TooLarge": {
+                              "record": {
+                                "limit": "i64",
+                                "observed_at_least": "i64"
+                              }
+                            }
+                          }
+                        },
+                        "Ok": {
+                          "list": "i64"
+                        }
+                      }
+                    },
+                    "value": {
+                      "case": "InvalidBounds",
+                      "op": "variant",
+                      "type": {
+                        "sum": {
+                          "InvalidBounds": {
+                            "record": {
+                              "chunk_size": "i64",
+                              "limit": "i64"
+                            }
+                          },
+                          "TooLarge": {
+                            "record": {
+                              "limit": "i64",
+                              "observed_at_least": "i64"
+                            }
+                          }
+                        }
+                      },
+                      "value": {
+                        "fields": {
+                          "chunk_size": {
+                            "id": "chunk_size",
+                            "op": "ref"
+                          },
+                          "limit": {
+                            "id": "limit",
+                            "op": "ref"
+                          }
+                        },
+                        "op": "record"
+                      }
+                    }
+                  }
+                }
+              ],
+              "cond": {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "id": "limit",
+                            "op": "ref"
+                          },
+                          {
+                            "op": "const",
+                            "value": 0
+                          }
+                        ],
+                        "name": "lt",
+                        "op": "prim"
+                      },
+                      {
+                        "args": [
+                          {
+                            "id": "limit",
+                            "op": "ref"
+                          },
+                          {
+                            "op": "const",
+                            "value": 65536
+                          }
+                        ],
+                        "name": "gt",
+                        "op": "prim"
+                      }
+                    ],
+                    "name": "or",
+                    "op": "prim"
+                  },
+                  {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "id": "chunk_size",
+                            "op": "ref"
+                          },
+                          {
+                            "op": "const",
+                            "value": 1
+                          }
+                        ],
+                        "name": "lt",
+                        "op": "prim"
+                      },
+                      {
+                        "args": [
+                          {
+                            "id": "chunk_size",
+                            "op": "ref"
+                          },
+                          {
+                            "op": "const",
+                            "value": 65536
+                          }
+                        ],
+                        "name": "gt",
+                        "op": "prim"
+                      }
+                    ],
+                    "name": "or",
+                    "op": "prim"
+                  }
+                ],
+                "name": "or",
+                "op": "prim"
+              },
+              "else": [],
+              "mode": "once",
+              "op": "activate"
+            },
+            {
+              "op": "bind",
+              "target": "input",
+              "value": {
+                "args": [],
+                "op": "call",
+                "target": "file.input"
+              }
+            },
+            {
+              "op": "bind",
+              "target": "all",
+              "value": {
+                "op": "const",
+                "value": []
+              }
+            },
+            {
+              "op": "bind",
+              "target": "remaining",
+              "value": {
+                "id": "limit",
+                "op": "ref"
+              }
+            },
+            {
+              "op": "bind",
+              "target": "chunk",
+              "value": {
+                "args": [
+                  {
+                    "port": "handle",
+                    "value": {
+                      "id": "input",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "max",
+                    "value": {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "id": "chunk_size",
+                              "op": "ref"
+                            },
+                            {
+                              "args": [
+                                {
+                                  "id": "remaining",
+                                  "op": "ref"
+                                },
+                                {
+                                  "op": "const",
+                                  "value": 1
+                                }
+                              ],
+                              "name": "add",
+                              "op": "prim"
+                            }
+                          ],
+                          "name": "lt",
+                          "op": "prim"
+                        },
+                        {
+                          "id": "chunk_size",
+                          "op": "ref"
+                        },
+                        {
+                          "args": [
+                            {
+                              "id": "remaining",
+                              "op": "ref"
+                            },
+                            {
+                              "op": "const",
+                              "value": 1
+                            }
+                          ],
+                          "name": "add",
+                          "op": "prim"
+                        }
+                      ],
+                      "name": "select",
+                      "op": "prim"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": "file.read"
+              }
+            },
+            {
+              "body": [
+                {
+                  "body": [
+                    {
+                      "op": "bind",
+                      "target": "closed",
+                      "value": {
+                        "args": [
+                          {
+                            "port": "handle",
+                            "value": {
+                              "id": "input",
+                              "op": "ref"
+                            }
+                          }
+                        ],
+                        "op": "call",
+                        "target": "file.close"
+                      }
+                    },
+                    {
+                      "op": "end",
+                      "value": {
+                        "case": "Error",
+                        "op": "variant",
+                        "type": {
+                          "sum": {
+                            "Error": {
+                              "sum": {
+                                "InvalidBounds": {
+                                  "record": {
+                                    "chunk_size": "i64",
+                                    "limit": "i64"
+                                  }
+                                },
+                                "TooLarge": {
+                                  "record": {
+                                    "limit": "i64",
+                                    "observed_at_least": "i64"
+                                  }
+                                }
+                              }
+                            },
+                            "Ok": {
+                              "list": "i64"
+                            }
+                          }
+                        },
+                        "value": {
+                          "case": "TooLarge",
+                          "op": "variant",
+                          "type": {
+                            "sum": {
+                              "InvalidBounds": {
+                                "record": {
+                                  "chunk_size": "i64",
+                                  "limit": "i64"
+                                }
+                              },
+                              "TooLarge": {
+                                "record": {
+                                  "limit": "i64",
+                                  "observed_at_least": "i64"
+                                }
+                              }
+                            }
+                          },
+                          "value": {
+                            "fields": {
+                              "limit": {
+                                "id": "limit",
+                                "op": "ref"
+                              },
+                              "observed_at_least": {
+                                "args": [
+                                  {
+                                    "args": [
+                                      {
+                                        "id": "all",
+                                        "op": "ref"
+                                      }
+                                    ],
+                                    "name": "len",
+                                    "op": "prim"
+                                  },
+                                  {
+                                    "args": [
+                                      {
+                                        "id": "chunk",
+                                        "op": "ref"
+                                      }
+                                    ],
+                                    "name": "len",
+                                    "op": "prim"
+                                  }
+                                ],
+                                "name": "add",
+                                "op": "prim"
+                              }
+                            },
+                            "op": "record"
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "cond": {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "id": "chunk",
+                            "op": "ref"
+                          }
+                        ],
+                        "name": "len",
+                        "op": "prim"
+                      },
+                      {
+                        "id": "remaining",
+                        "op": "ref"
+                      }
+                    ],
+                    "name": "gt",
+                    "op": "prim"
+                  },
+                  "else": [],
+                  "mode": "once",
+                  "op": "activate"
+                },
+                {
+                  "body": [
+                    {
+                      "op": "bind",
+                      "target": "all",
+                      "value": {
+                        "id": "chunk",
+                        "op": "ref"
+                      }
+                    }
+                  ],
+                  "cond": {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "id": "all",
+                            "op": "ref"
+                          }
+                        ],
+                        "name": "len",
+                        "op": "prim"
+                      },
+                      {
+                        "op": "const",
+                        "value": 0
+                      }
+                    ],
+                    "name": "eq",
+                    "op": "prim"
+                  },
+                  "else": [
+                    {
+                      "op": "bind",
+                      "target": "all",
+                      "value": {
+                        "args": [
+                          {
+                            "port": "buffer",
+                            "value": {
+                              "id": "all",
+                              "op": "ref"
+                            }
+                          },
+                          {
+                            "port": "chunk",
+                            "value": {
+                              "id": "chunk",
+                              "op": "ref"
+                            }
+                          }
+                        ],
+                        "op": "call",
+                        "target": {
+                          "def": "buffer.append",
+                          "package": "Bind.Std",
+                          "version": "6"
+                        }
+                      }
+                    }
+                  ],
+                  "mode": "once",
+                  "op": "activate"
+                },
+                {
+                  "op": "bind",
+                  "target": "remaining",
+                  "value": {
+                    "args": [
+                      {
+                        "id": "remaining",
+                        "op": "ref"
+                      },
+                      {
+                        "args": [
+                          {
+                            "id": "chunk",
+                            "op": "ref"
+                          }
+                        ],
+                        "name": "len",
+                        "op": "prim"
+                      }
+                    ],
+                    "name": "sub",
+                    "op": "prim"
+                  }
+                },
+                {
+                  "op": "bind",
+                  "target": "chunk",
+                  "value": {
+                    "args": [
+                      {
+                        "port": "handle",
+                        "value": {
+                          "id": "input",
+                          "op": "ref"
+                        }
+                      },
+                      {
+                        "port": "max",
+                        "value": {
+                          "args": [
+                            {
+                              "args": [
+                                {
+                                  "id": "chunk_size",
+                                  "op": "ref"
+                                },
+                                {
+                                  "args": [
+                                    {
+                                      "id": "remaining",
+                                      "op": "ref"
+                                    },
+                                    {
+                                      "op": "const",
+                                      "value": 1
+                                    }
+                                  ],
+                                  "name": "add",
+                                  "op": "prim"
+                                }
+                              ],
+                              "name": "lt",
+                              "op": "prim"
+                            },
+                            {
+                              "id": "chunk_size",
+                              "op": "ref"
+                            },
+                            {
+                              "args": [
+                                {
+                                  "id": "remaining",
+                                  "op": "ref"
+                                },
+                                {
+                                  "op": "const",
+                                  "value": 1
+                                }
+                              ],
+                              "name": "add",
+                              "op": "prim"
+                            }
+                          ],
+                          "name": "select",
+                          "op": "prim"
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": "file.read"
+                  }
+                }
+              ],
+              "cond": {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "id": "chunk",
+                        "op": "ref"
+                      }
+                    ],
+                    "name": "len",
+                    "op": "prim"
+                  },
+                  {
+                    "op": "const",
+                    "value": 0
+                  }
+                ],
+                "name": "gt",
+                "op": "prim"
+              },
+              "else": [],
+              "mode": "keep",
+              "op": "activate"
+            },
+            {
+              "op": "bind",
+              "target": "closed",
+              "value": {
+                "args": [
+                  {
+                    "port": "handle",
+                    "value": {
+                      "id": "input",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": "file.close"
+              }
+            },
+            {
+              "op": "end",
+              "value": {
+                "case": "Ok",
+                "op": "variant",
+                "type": {
+                  "sum": {
+                    "Error": {
+                      "sum": {
+                        "InvalidBounds": {
+                          "record": {
+                            "chunk_size": "i64",
+                            "limit": "i64"
+                          }
+                        },
+                        "TooLarge": {
+                          "record": {
+                            "limit": "i64",
+                            "observed_at_least": "i64"
+                          }
+                        }
+                      }
+                    },
+                    "Ok": {
+                      "list": "i64"
+                    }
+                  }
+                },
+                "value": {
+                  "id": "all",
+                  "op": "ref"
+                }
+              }
+            }
+          ],
+          "params": {
+            "chunk_size": "i64",
+            "limit": "i64"
+          },
+          "returns": {
+            "sum": {
+              "Error": {
+                "sum": {
+                  "InvalidBounds": {
+                    "record": {
+                      "chunk_size": "i64",
+                      "limit": "i64"
+                    }
+                  },
+                  "TooLarge": {
+                    "record": {
+                      "limit": "i64",
+                      "observed_at_least": "i64"
+                    }
+                  }
+                }
+              },
+              "Ok": {
+                "list": "i64"
+              }
+            }
+          }
+        }
+      }
+    },
+    "capability_imports": {
+      "imports": {
+        "native.close": {
+          "abi": "bind-c-v1",
+          "operation": "close",
+          "package": "Bind.StdHost",
+          "params": {
+            "handle": {
+              "resource": "Bind.StdHost.Stream"
+            }
+          },
+          "returns": "unit",
+          "version": "1"
+        },
+        "native.input": {
+          "abi": "bind-c-v1",
+          "operation": "input",
+          "package": "Bind.StdHost",
+          "params": {},
+          "returns": {
+            "resource": "Bind.StdHost.Stream"
+          },
+          "version": "1"
+        },
+        "native.monotonic_ms": {
+          "abi": "bind-c-v1",
+          "operation": "monotonic_ms",
+          "package": "Bind.StdHost",
+          "params": {},
+          "returns": "i64",
+          "version": "1"
+        },
+        "native.os_bytes": {
+          "abi": "bind-c-v1",
+          "operation": "os_bytes",
+          "package": "Bind.StdHost",
+          "params": {
+            "count": "i64"
+          },
+          "returns": {
+            "list": "i64"
+          },
+          "version": "1"
+        },
+        "native.output": {
+          "abi": "bind-c-v1",
+          "operation": "output",
+          "package": "Bind.StdHost",
+          "params": {},
+          "returns": {
+            "resource": "Bind.StdHost.Stream"
+          },
+          "version": "1"
+        },
+        "native.read": {
+          "abi": "bind-c-v1",
+          "operation": "read",
+          "package": "Bind.StdHost",
+          "params": {
+            "handle": {
+              "resource": "Bind.StdHost.Stream"
+            },
+            "max": "i64"
+          },
+          "returns": {
+            "list": "i64"
+          },
+          "version": "1"
+        },
+        "native.wall_ms": {
+          "abi": "bind-c-v1",
+          "operation": "wall_ms",
+          "package": "Bind.StdHost",
+          "params": {},
+          "returns": "i64",
+          "version": "1"
+        },
+        "native.write": {
+          "abi": "bind-c-v1",
+          "operation": "write",
+          "package": "Bind.StdHost",
+          "params": {
+            "bytes": {
+              "list": "i64"
+            },
+            "handle": {
+              "resource": "Bind.StdHost.Stream"
+            }
+          },
+          "returns": "i64",
+          "version": "1"
+        }
+      }
+    },
+    "io": {
+      "defs": {
+        "file.close": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "port": "handle",
+                    "value": {
+                      "id": "handle",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": "native.close"
+              }
+            }
+          ],
+          "params": {
+            "handle": {
+              "resource": "Bind.StdHost.Stream"
+            }
+          },
+          "returns": "unit"
+        },
+        "file.input": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [],
+                "op": "call",
+                "target": "native.input"
+              }
+            }
+          ],
+          "params": {},
+          "returns": {
+            "resource": "Bind.StdHost.Stream"
+          }
+        },
+        "file.output": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [],
+                "op": "call",
+                "target": "native.output"
+              }
+            }
+          ],
+          "params": {},
+          "returns": {
+            "resource": "Bind.StdHost.Stream"
+          }
+        },
+        "file.read": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "port": "handle",
+                    "value": {
+                      "id": "handle",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "max",
+                    "value": {
+                      "id": "max",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": "native.read"
+              }
+            }
+          ],
+          "params": {
+            "handle": {
+              "resource": "Bind.StdHost.Stream"
+            },
+            "max": "i64"
+          },
+          "returns": {
+            "list": "i64"
+          }
+        },
+        "file.write": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "port": "handle",
+                    "value": {
+                      "id": "handle",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "bytes",
+                    "value": {
+                      "id": "bytes",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": "native.write"
+              }
+            }
+          ],
+          "params": {
+            "bytes": {
+              "list": "i64"
+            },
+            "handle": {
+              "resource": "Bind.StdHost.Stream"
+            }
+          },
+          "returns": "i64"
+        },
+        "random.os_bytes": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "port": "count",
+                    "value": {
+                      "id": "count",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": "native.os_bytes"
+              }
+            }
+          ],
+          "params": {
+            "count": "i64"
+          },
+          "returns": {
+            "list": "i64"
+          }
+        },
+        "time.monotonic_ms": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [],
+                "op": "call",
+                "target": "native.monotonic_ms"
+              }
+            }
+          ],
+          "params": {},
+          "returns": "i64"
+        },
+        "time.wall_ms": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [],
+                "op": "call",
+                "target": "native.wall_ms"
+              }
+            }
+          ],
+          "params": {},
+          "returns": "i64"
+        }
+      }
+    }
+  },
+  "version": "2"
+}

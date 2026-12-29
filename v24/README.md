@@ -1,8 +1,14 @@
-# Bind V31 incremental source preview
+# Bind source previews
+
+## Current: V55 / Bind 0.1
+
+[中文新手及源码构建说明](docs/V55-SOURCE-PREVIEW.zh-CN.md) · [核对本次原创源码](SOURCE-LOCK-V55.json)。当前目录保留历史源码预览命名；V55 前端、原权威源和选定标准库源码更新不等于完整安装 kit。旧 V31 说明以下保留作历史记录；如需复现当时精确源码请使用其 Git commit。
+
+## Historical: V31 incremental source preview
 
 **New to Bind? [独立入门包及获取渠道](docs/STARTER-KIT.zh-CN.md) · [中文新手从零开始](docs/START-HERE.zh-CN.md) · [语言指南](docs/LANGUAGE-GUIDE.zh-CN.md) · [操作手册](docs/OPERATIONS.zh-CN.md) · [AI指南](docs/AI-GUIDE.md).**
 
-This source tree reuses the V24 source-preview directory name for compatibility; it now carries the V31 increment. V24–V30 previews remain in earlier Git commits. This is not the full historical V31 runtime/evidence kit or a production release. The repository's original MITNC-1.0 license remains in effect for original Bind work. Vendored pycparser is under its own accompanying license.
+At the V31 commit this source tree reused the V24 directory name for compatibility. V24–V30 previews remain in earlier Git commits. This is not the full historical V31 runtime/evidence kit or a production release. The repository's original MITNC-1.0 license remains in effect for original Bind work. Vendored pycparser is under its own accompanying license.
 
 ## Build and smoke test (Linux AMD64)
 

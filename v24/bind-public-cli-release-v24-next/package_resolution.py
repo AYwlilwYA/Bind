@@ -10,7 +10,7 @@ from experiments.object_view import EXPR, STMT, RULES
 EX = {**EXPR, 'attempt': {'value':'expr'}, 'variant':{'type':'type','value':'expr'},
       'const_float':{'type':'type'}, 'float_binary':{'args':'expr_list'},
       'float_compare':{'args':'expr_list'}, 'cast_numeric':{'value':'expr','to':'type'}}
-ST = {**STMT, 'match':{'value':'expr','cases':'case_map'}}
+ST = {**STMT, 'match':{'value':'expr','cases':'case_map'}, 'break':{}, 'continue':{}}
 RU = {**RULES, 'case':{'body':'block'},
       'type':{**RULES['type'],'map':'type','sum':'type_map'}}
 MAX_DEPTH = 128
@@ -36,6 +36,8 @@ def sites(pkg):
             op=x.get('op')
             table=EX if kind=='expr' else ST
             need(op in table, 'unsupported dependency traversal operation '+str(op)+' at '+str(path))
+            if kind=='stmt' and op in ('break','continue'):
+                need(set(x)=={'op'}, 'invalid loop-control statement at '+str(path))
             rule=table[op]
         else:
             op=None;rule=RU[kind]

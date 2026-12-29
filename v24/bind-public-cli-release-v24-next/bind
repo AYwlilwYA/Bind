@@ -23,13 +23,19 @@ import constraint_view_v5
 import library_lock
 import goal_diff
 import project_onboarding
+import project_quickstart
+import standard_entry
 import language_profile
+import large_native_cli
 import node_fork
 import node_extract
+import branch_witness_view
+import node_definition
 import package_resolution
 import package_distribution
 import js_target_cli
 import language_translation
+import legacy_schema1_cli
 import text_projection_cli
 import c_declaration_cli
 import goal_operations
@@ -52,6 +58,8 @@ FLOAT_CORE=ROOT/'bind-float-interpreted-runtime-kit/shared/bind-core'
 FLOAT_CORE_SHA256='a0b35098d663d88e1c872d4cccd1ab5214c3b6f08bb4588c4386f9cba5f4be4f'
 SQLITE_MEMORY_CORE=ROOT/'bind-sqlite-memory-runtime-kit/shared/bind-core'
 SQLITE_MEMORY_CORE_SHA256='665d6ecb7c70e0f0441e3557288d5349322076b96899c53fbd38938771aabe33'
+SQLITE_SNAPSHOT_CORE=ROOT/'bind-v42-db-snapshot/bind-core-db-snapshot'
+SQLITE_SNAPSHOT_CORE_SHA256='201aa4aa98c9600cb08b6487451c5aecb19088d9a961da9437c7b212ed6ead75'
 JVM_OBJECT_CORE=ROOT/'bind-jvm-objects-runtime-kit/shared/bind-core'
 JVM_OBJECT_CORE_SHA256='7ee2075cc5e33b5a4034870ad2a61752ea0b6679f5becc1168416a063958296d'
 JVM_OBJECT_PROFILES=frozenset(('jvm-objects-bitset-bytes', 'jvm-objects-bitset-close', 'jvm-objects-bitset-count', 'jvm-objects-bitset-flip', 'jvm-objects-bitset-get', 'jvm-objects-bitset-open', 'jvm-objects-bitset-set-range', 'jvm-objects-crc-close', 'jvm-objects-crc-open', 'jvm-objects-crc-reset', 'jvm-objects-crc-update', 'jvm-objects-crc-value'))
@@ -132,7 +140,7 @@ def exact_config(path):
     elif k=='compact':allowed=common|{'cases','cases_sha256','runner','compiler_ir','origin_linker_ir'};required=allowed-{'frozen_head_sha256'}
     else:raise Error('E_SCOPE','unsupported existing authority profile')
     need(required<=set(c)<=allowed and type(c['writable']) is bool and isinstance(c['store_id'],str) and bool(c['store_id']),'E_INPUT','invalid workspace host config')
-    if 'edit_profile'in c:need(c['edit_profile'] in (('bundle-expr-v1','bundle-semantic-v1','bundle-node-edit-v1','bundle-node-signature-v1') if k=='relationship' else ('semantic-edit-v1','node-edit-v1')),'E_INPUT','unknown exact editor profile')
+    if 'edit_profile'in c:need(c['edit_profile'] in (('bundle-expr-v1','bundle-semantic-v1','bundle-node-edit-v1','bundle-node-signature-v1') if k=='relationship' else ('semantic-edit-v1','node-edit-v1','typed-node-edit-v1','typed-port-edit-v1','serialized-guard-v1','typed-bundle-edit-v1','typed-bundle-node-edit-v1','typed-bundle-port-edit-v1','typed-bundle-record-edit-v1','typed-bundle-record-lifecycle-v1','nominal-role-bundle-v1','composed-role-bundle-v1','shared-role-lifecycle-v1','role-workbench-v1','standard-0.1-workbench','standard-0.1-workbench-direct','standard-0.1-workbench-direct-multi-entry','standard-0.1-workbench-direct-multi-entry-exported','standard-0.1-workbench-direct-large','standard-0.1-workbench-direct-statement','standard-0.1-workbench-direct-definition','standard-0.1-workbench-direct-definition-migration','standard-0.1-workbench-direct-clipboard','standard-0.1-workbench-direct-control-clipboard','standard-0.1-workbench-direct-signature-lifecycle','standard-0.1-workbench-direct-graph-move','standard-0.1-workbench-direct-project-clipboard','standard-0.1-workbench-direct-callable','standard-0.1-workbench-direct-callable-closed','standard-0.1-workbench-direct-callable-result','standard-0.1-workbench-direct-callable-result-closed','standard-0.1-workbench-direct-callable-result-lifecycle','standard-0.1-workbench-direct-callable-result-port-lifecycle','standard-0.1-workbench-direct-atomic','standard-0.1-workbench-direct-file-locked','standard-0.1-workbench-direct-large-locked','standard-0.1-workbench-direct-virtual','standard-0.1-workbench-direct-large-lock-revision')),'E_INPUT','unknown exact editor profile')
     if k=='relationship':
         need(('editor_sha256'in c)==(c.get('edit_profile') in ('bundle-expr-v1','bundle-semantic-v1','bundle-node-edit-v1','bundle-node-signature-v1')),'E_PIN','explicit bundle editor/profile pin required together')
         need(('editable_packages'in c)==(c.get('edit_profile') in ('bundle-node-edit-v1','bundle-node-signature-v1')),'E_PIN','explicit owned package scope required for bundle node editor')
@@ -210,7 +218,102 @@ def get_flat_project(edit_profile=None,source_profile=None,policy_doc=None):
         need(mod.Project is Project,'E_ENGINE','typed32 profile did not use shared Project')
         return mod.FlatPolicy,mod.FlatProfile,Project,mod.pin,mod.new_project
     need(source_profile is None,'E_INPUT','unknown source profile')
-    if edit_profile=='node-edit-v1':
+    if edit_profile=='standard-0.1-workbench-direct-callable-result-port-lifecycle':
+        from standard_callable_port_lifecycle import Profile as FlatProfile
+        from closed_callable_execution import Policy as FlatPolicy
+    elif edit_profile=='standard-0.1-workbench-direct-callable-result-lifecycle':
+        from standard_callable_lifecycle import Profile as FlatProfile
+        from closed_callable_execution import Policy as FlatPolicy
+    elif edit_profile=='standard-0.1-workbench-direct-callable-result-closed':
+        from standard_closed_result import Profile as FlatProfile
+        from closed_callable_execution import Policy as FlatPolicy
+    elif edit_profile=='standard-0.1-workbench-direct-callable-result':
+        from standard_direct_result import DirectProfile as FlatProfile
+    elif edit_profile=='standard-0.1-workbench-direct-callable-closed':
+        from standard_closed_callable import Profile as FlatProfile
+        from closed_callable_execution import Policy as FlatPolicy
+    elif edit_profile=='standard-0.1-workbench-direct-atomic':
+        from standard_atomic_execution import Policy as FlatPolicy,Profile as FlatProfile
+    elif edit_profile=='standard-0.1-workbench-direct-file-locked':
+        from standard_file_project import Policy as FlatPolicy,Profile as FlatProfile
+    elif edit_profile=='standard-0.1-workbench-direct-virtual':
+        from standard_direct_virtual import DirectProfile
+        from standard_virtual_execution import Policy as FlatPolicy
+        FlatProfile=DirectProfile
+    elif edit_profile=='standard-0.1-workbench-direct-callable':
+        from standard_direct_callable import DirectProfile
+        FlatProfile=DirectProfile
+    elif edit_profile=='standard-0.1-workbench-direct-large-lock-revision':
+        from standard_upgrade_project import Profile as FlatProfile
+    elif edit_profile=='standard-0.1-workbench-direct-large-locked':
+        from standard_locked_project import LockedDirectProfile
+        FlatProfile=LockedDirectProfile
+    elif edit_profile=='standard-0.1-workbench-direct-clipboard':
+        from standard_clipboard_project import Profile as FlatProfile
+    elif edit_profile=='standard-0.1-workbench-direct-control-clipboard':
+        from standard_control_clipboard_project import Profile as FlatProfile
+    elif edit_profile=='standard-0.1-workbench-direct-signature-lifecycle':
+        from standard_signature_lifecycle import Profile as FlatProfile
+    elif edit_profile=='standard-0.1-workbench-direct-graph-move':
+        from standard_graph_move import Profile as FlatProfile
+    elif edit_profile=='standard-0.1-workbench-direct-project-clipboard':
+        from standard_project_clipboard import Profile as FlatProfile
+    elif edit_profile=='standard-0.1-workbench-direct-definition-migration':
+        from standard_existing_definition_project import Profile as FlatProfile
+    elif edit_profile=='standard-0.1-workbench-direct-definition':
+        from standard_definition_project import Profile as FlatProfile
+    elif edit_profile=='standard-0.1-workbench-direct-statement':
+        from standard_statement_project import Profile as FlatProfile
+    elif edit_profile=='standard-0.1-workbench-direct-multi-entry-exported':
+        from standard_multi_entry_exported import Profile as FlatProfile
+    elif edit_profile=='standard-0.1-workbench-direct-multi-entry':
+        from standard_multi_entry import Profile as FlatProfile
+    elif edit_profile=='standard-0.1-workbench-direct-large':
+        from standard_direct_large import DirectProfile
+        FlatProfile=DirectProfile
+    elif edit_profile=='standard-0.1-workbench-direct':
+        from direct_port_project import DirectProfile
+        FlatProfile=DirectProfile
+    elif edit_profile=='standard-0.1-workbench':
+        from unified_project_profile import StandardProfile
+        FlatProfile=StandardProfile
+    elif edit_profile=='role-workbench-v1':
+        from role_workbench_profile import WorkbenchProfile
+        FlatProfile=WorkbenchProfile
+    elif edit_profile=='shared-role-lifecycle-v1':
+        from shared_role_lifecycle import SharedRoleProfile
+        FlatProfile=SharedRoleProfile
+    elif edit_profile=='composed-role-bundle-v1':
+        from composed_role_profile import ComposedRoleProfile
+        FlatProfile=ComposedRoleProfile
+    elif edit_profile=='nominal-role-bundle-v1':
+        from nominal_role_profile import RoleProfile
+        FlatProfile=RoleProfile
+    elif edit_profile=='typed-bundle-record-lifecycle-v1':
+        from typed_bundle_record_lifecycle import BundleRecordLifecycle
+        FlatProfile=BundleRecordLifecycle
+    elif edit_profile=='typed-bundle-record-edit-v1':
+        from typed_bundle_record_profile import BundleRecordProfile
+        FlatProfile=BundleRecordProfile
+    elif edit_profile=='typed-bundle-port-edit-v1':
+        from typed_bundle_port_profile import BundlePortProfile
+        FlatProfile=BundlePortProfile
+    elif edit_profile=='typed-bundle-node-edit-v1':
+        from typed_bundle_node_profile import BundleNodeProfile
+        FlatProfile=BundleNodeProfile
+    elif edit_profile=='typed-bundle-edit-v1':
+        from typed_bundle_profile import BundleProfile
+        FlatProfile=BundleProfile
+    elif edit_profile=='serialized-guard-v1':
+        from serialized_guard_profile import SerializedGuardProfile
+        FlatProfile=SerializedGuardProfile
+    elif edit_profile=='typed-port-edit-v1':
+        from typed_port_profile import PortProfile
+        FlatProfile=PortProfile
+    elif edit_profile=='typed-node-edit-v1':
+        from typed_node_profile import TypedNodeProfile
+        FlatProfile=TypedNodeProfile
+    elif edit_profile=='node-edit-v1':
         from node_edit_profile import NodeEditProfile
         FlatProfile=NodeEditProfile
     elif edit_profile=='semantic-edit-v1':
@@ -254,6 +357,21 @@ class Workspace:
             Policy,Profile,Project,self.flat_pin,_=get_flat_project(config.get('edit_profile'),config.get('source_profile'),policy_doc)
             policy=Policy(policy_doc,config['approved_spec_sha256'])
             profile=Profile(policy,config['core'],config['core_sha256'])
+            if config.get('edit_profile')=='standard-0.1-workbench-direct-project-clipboard':
+                def read_clipboard_source(path,program):
+                    from standard_project_clipboard import SOURCE_PROFILES
+                    need(isinstance(program,dict)and set(program)==PIN_KEYS and type(program['revision'])is int and program['revision']>0,'E_PIN','exact source ProgramPin required')
+                    sc=exact_config(path)
+                    need(sc['kind']=='flat' and sc.get('edit_profile')in SOURCE_PROFILES and sc['store_id']==program['store_id'] and sc['store_id']!=config['store_id'],'E_SCOPE','distinct explicit ordinary unlocked source workspace required')
+                    sw=Workspace(sc,write=False)
+                    try:
+                        snap=sw.read(program,historical=True);eng=sw.impl.engine;eng.verify_pins()
+                        tr=eng.call(eng.lower(snap['source']),snap['revision'],'translate')
+                        need(tr['checked_ir_sha256']==snap['gate']['checked']['checked_ir_sha256'] and sha(tr['ir'])==tr['checked_ir_sha256'],'E_PIN','actual independent historical source checked transport differs')
+                        return snap,{x['id']for x in tr['ir']['functions']}
+                    finally:sw.close()
+                profile.source_reader=read_clipboard_source
+
             # Verify an existing authority read-only before permitting writes.
             self.impl=Project(config['database'],policy,profile,readonly=True,create=False)
             try:self.impl.head(config['store_id'])
@@ -304,10 +422,13 @@ class Workspace:
         if self.kind=='relationship':return self.impl.query_input(pin,historical=historical)
         s=self.read(pin,historical)
         a={**pin,'status':s['status'],'validation':'stored_gate_not_revalidated'}
-        if self.kind=='flat' and self.c.get('edit_profile')=='node-edit-v1':
-            registry=s['relation_report']['identity_registry'];a.update(editor_profile='node-edit-v1',identity_registry_sha256=sha(registry))
+        if self.kind=='flat' and self.c.get('edit_profile') in ('node-edit-v1','typed-node-edit-v1','typed-port-edit-v1'):
+            registry=s['relation_report']['identity_registry'];a.update(editor_profile=self.c['edit_profile'],identity_registry_sha256=sha(registry))
+            if self.c['edit_profile']=='typed-port-edit-v1':a['port_registry_sha256']=sha(s['relation_report']['port_registry'])
         if self.kind=='flat' and self.c.get('edit_profile')=='semantic-edit-v1':
             registry=s['relation_report']['identity_registry'];a.update(editor_profile='semantic-edit-v1',retired_definition_count=len(registry['retired_definitions']),retired_port_count=len(registry['retired_ports']),identity_registry_sha256=sha(registry))
+        if self.kind=='flat' and self.c.get('edit_profile') in ('serialized-guard-v1','typed-bundle-edit-v1','typed-bundle-node-edit-v1','typed-bundle-port-edit-v1','typed-bundle-record-edit-v1','typed-bundle-record-lifecycle-v1','nominal-role-bundle-v1','composed-role-bundle-v1','shared-role-lifecycle-v1','role-workbench-v1','standard-0.1-workbench','standard-0.1-workbench-direct','standard-0.1-workbench-direct-multi-entry','standard-0.1-workbench-direct-multi-entry-exported','standard-0.1-workbench-direct-large','standard-0.1-workbench-direct-statement','standard-0.1-workbench-direct-definition','standard-0.1-workbench-direct-definition-migration','standard-0.1-workbench-direct-clipboard','standard-0.1-workbench-direct-control-clipboard','standard-0.1-workbench-direct-signature-lifecycle','standard-0.1-workbench-direct-graph-move','standard-0.1-workbench-direct-project-clipboard','standard-0.1-workbench-direct-callable','standard-0.1-workbench-direct-callable-closed','standard-0.1-workbench-direct-callable-result','standard-0.1-workbench-direct-callable-result-closed','standard-0.1-workbench-direct-callable-result-lifecycle','standard-0.1-workbench-direct-callable-result-port-lifecycle','standard-0.1-workbench-direct-atomic','standard-0.1-workbench-direct-file-locked','standard-0.1-workbench-direct-large-locked','standard-0.1-workbench-direct-virtual','standard-0.1-workbench-direct-large-lock-revision'):a['editor_profile']=self.c['edit_profile']
+        if self.kind=='flat' and self.c.get('edit_profile') in ('typed-bundle-node-edit-v1','typed-bundle-port-edit-v1','typed-bundle-record-edit-v1','typed-bundle-record-lifecycle-v1'):a.update(identity_registry_sha256=sha(s['relation_report']['identity_registry']),port_registry_sha256=sha(s['relation_report']['port_registry']))
         if self.kind=='flat' and self.c.get('source_profile')=='typed32-v1':a['source_profile']='typed32-v1'
         if self.kind=='flat' and self.c.get('source_profile')=='composed-v1':
             registry=s['relation_report']['identity_registry'];a.update(source_profile='composed-v1',editor_profile='composed-semantic-edit-v1',retired_definition_count=len(registry['retired_definitions']),retired_port_count=len(registry['retired_ports']),identity_registry_sha256=sha(registry))
@@ -412,22 +533,73 @@ class Parser(argparse.ArgumentParser):
 import annotation_store
 
 import signature_draft
+import typed_signature
+import typed_signature_delete
 
 def parser():
     p=Parser(description=__doc__)
     subs=p.add_subparsers(dest='command',required=True)
+    legacy_schema1_cli.register(subs)
+    import test_cli
+    test_cli.register(subs)
+    pp=subs.add_parser('path-plan',help='ordinary Bind portable relative manifest planner; explicitly authorize one read-only manifest, no directory access')
+    pp.add_argument('--manifest',type=Path,required=True,help='single explicit read-only manifest file; listing names grants no access to those paths')
+    pp.add_argument('--chunk-size',type=int,default=4096)
+    pp.add_argument('--budget',type=int,default=50000000)
+
+    guard_prop=subs.add_parser('propose-serialized-guard',help='actual V19 serialized guard rule proposal, not approved policy')
+    guard_prop.add_argument('--source',type=Path,required=True);guard_prop.add_argument('--core',type=Path,required=True);guard_prop.add_argument('--core-sha256',required=True)
+    role_new=subs.add_parser('role-new',help='explicit from-empty role/producer/consumer/entry with independently supplied approval; no separate source file')
+    for k in ('policy','workspace','database','core'):role_new.add_argument('--'+k,type=Path,required=True)
+    role_new.add_argument('--design',type=Path);role_new.add_argument('--role-name');role_new.add_argument('--field',action='append');role_new.add_argument('--producer');role_new.add_argument('--reader');role_new.add_argument('--entry');role_new.add_argument('--read-field')
+    role_new.add_argument('--approved-spec-sha256',required=True);role_new.add_argument('--core-sha256',required=True)
+    callable_direct=subs.add_parser('standard-callable-canonicalize',help='explicit accepted direct-static snapshot to direct callable interface artifact; existing store unchanged')
+    for k in ('workspace','pin','output'):callable_direct.add_argument('--'+k,type=Path,required=True)
+    result_canonical=subs.add_parser('standard-callable-result-canonicalize',help='explicit accepted declared-input callable source to new result-interface source artifact; old workspace unchanged')
+    for k in ('workspace','pin','output'):result_canonical.add_argument('--'+k,type=Path,required=True)
+    direct=subs.add_parser('standard-port-canonicalize',help='explicit accepted compatibility snapshot to new direct PortID source artifact; old workspace unchanged')
+    for k in ('workspace','pin','output'):direct.add_argument('--'+k,type=Path,required=True)
+    small=subs.add_parser('repropose-small-submit',help='read-only reconciliation of actual old callable signature preview with accepted current ProgramPin; no commit')
+    for k in ('workspace','base-pin','current-pin','request-file'):small.add_argument('--'+k,type=Path,required=True)
+    small.add_argument('--preview-token',required=True);small.add_argument('--max-bytes',type=int,default=65536)
+    lock_local=subs.add_parser('repropose-lock-local-edit',help='read-only exact app-local signature proposal across explicitly accepted lock revision; no version selection or commit')
+    for k in ('workspace','base-pin','current-pin','request-file'):lock_local.add_argument('--'+k,type=Path,required=True)
+    lock_local.add_argument('--preview-token',required=True);lock_local.add_argument('--max-bytes',type=int,default=65536)
+    local_body=subs.add_parser('repropose-local-body-edit',help='read-only exact closed literal local body proposal across accepted history')
+    for k in ('workspace','base-pin','current-pin','request-file'):local_body.add_argument('--'+k,type=Path,required=True)
+    local_body.add_argument('--preview-token',required=True);local_body.add_argument('--max-bytes',type=int,default=65536)
+    stmt_submit=subs.add_parser('repropose-statement-edit',help='read-only exact historical statement insertion/deletion on enabled engineering scope')
+    for k in ('workspace','base-pin','current-pin','request-file'):stmt_submit.add_argument('--'+k,type=Path,required=True)
+    stmt_submit.add_argument('--preview-token',required=True);stmt_submit.add_argument('--max-bytes',type=int,default=65536)
     init=subs.add_parser('init',help='explicit new flat source workspace or verified bundle fork; never migrate old DB')
     for k in ('workspace','database','policy'):
         init.add_argument('--'+k,type=Path,required=True)
     init.add_argument('--source',type=Path);init.add_argument('--core',type=Path)
+    init.add_argument('--package',type=Path,help='explicit ordinary package formation under --standard')
+    init.add_argument('--package-entry')
+    init.add_argument('--library-dir',type=Path)
+    init.add_argument('--library-lock',type=Path)
+    init.add_argument('--clipboard-editor',action='store_true',help='explicit graph clipboard and prior editing tools for new pure Bind 0.1 source; no copied identity or permission')
+    init.add_argument('--control-clipboard-editor',action='store_true',help='explicit bounded complete control graph clipboard for new pure Bind 0.1 source')
+    init.add_argument('--signature-lifecycle-editor',action='store_true',help='explicit pure private static signature add/delete lifecycle with ordered graph editing')
+    init.add_argument('--graph-move-editor',action='store_true',help='explicit pure same-owner stable graph relocation and display order editing')
+    init.add_argument('--project-clipboard-editor',action='store_true',help='explicit cross-project pure graph clipboard for new Bind 0.1 source')
+    init.add_argument('--definition-migration',action='store_true',help='explicit original private definition migration and existing editing tools for new pure Bind 0.1 source; no alternate language or permission')
+    init.add_argument('--definition-editor',action='store_true',help='explicit private definition lifecycle and ordered block tools for new pure Bind 0.1 source; no language or authority grant')
+    init.add_argument('--statement-editor',action='store_true',help='explicit ordered block editing tools for new pure Bind 0.1 source; no language or execution permission change')
+    init.add_argument('--library-upgrades',action='store_true',help='explicit new same-API lock revision capable standard authority; no automatic migration or upgrade')
+
     init.add_argument('--from-workspace',type=Path);init.add_argument('--from-pin',type=Path)
     init.add_argument('--approved-spec-sha256',required=True)
     init.add_argument('--core-sha256')
-    init.add_argument('--edit-profile',choices=('expression-v1','semantic-edit-v1','bundle-semantic-v1','node-edit-v1','bundle-node-edit-v1','bundle-node-signature-v1'),default='expression-v1',help='explicit editor profile; no migration of old snapshots')
+    init_mode=init.add_mutually_exclusive_group()
+    init_mode.add_argument('--standard',choices=(standard_entry.STANDARD,),help='Frozen Bind 0.1; canonical accepted source, partial implementation; no implicit migration')
+    init_mode.add_argument('--edit-profile',choices=('expression-v1','semantic-edit-v1','bundle-semantic-v1','node-edit-v1','bundle-node-edit-v1','bundle-node-signature-v1','typed-node-edit-v1','typed-port-edit-v1','serialized-guard-v1','typed-bundle-edit-v1','typed-bundle-node-edit-v1','typed-bundle-port-edit-v1','typed-bundle-record-edit-v1','typed-bundle-record-lifecycle-v1','nominal-role-bundle-v1','composed-role-bundle-v1','shared-role-lifecycle-v1','role-workbench-v1'),default='expression-v1',help='explicit editor profile; no migration of old snapshots')
     init.add_argument('--editable-package',action='append',help='explicit owned package@version; only explicit new bundle node profiles')
     init.add_argument('--source-profile',choices=('ordinary-v1','typed32-v1','composed-v1'),default='ordinary-v1',help='explicit source admission; composed ordinary roles/data/constraints/semantic editor')
     for cmd in ('query','read','preview','commit','check','run','compile'):
         q=subs.add_parser(cmd)
+        q.add_argument('--standard',choices=(standard_entry.STANDARD,),help='Assert existing accepted Bind 0.1 authority; no switching or migration')
         loc=q.add_mutually_exclusive_group(required=True)
         loc.add_argument('--source',type=Path)
         if cmd in ('query','read','check','run','compile'):
@@ -469,6 +641,7 @@ def parser():
             q.add_argument('--root',help='workspace accepted checked root (entry may be an included DefID)')
             q.add_argument('--checked-evidence',type=Path,help='existing exact checked evidence folder, relationship authority only')
         if cmd=='compile':
+            q.add_argument('--single-image',action='store_true',help='explicit one verified native image for standard multi-entry homogeneous wire1, fixed scalar wire4 or schema5 workspace; default multi-entry directory unchanged')
             q.add_argument('--target',choices=('i386','x86_64','amd64'),help='普通compile必选；pure-advanced-v30默认x86_64')
             q.add_argument('--output','-o',type=Path,required=True,help='new ELF object or standalone executable')
             q.add_argument('--manifest',type=Path,help='new ABI/identity sidecar (default OUTPUT.manifest.json)')
@@ -481,6 +654,8 @@ def parser():
             q.add_argument('--allow-host',action='append',default=[],help='trusted host profile; exact selected core validates authority (default deny)')
             q.add_argument('--stdlib-input',type=Path)
             q.add_argument('--stdlib-output',type=Path)
+            q.add_argument('--sqlite-input',type=Path,help='explicit immutable standalone SQLite snapshot input')
+            q.add_argument('--sqlite-output',type=Path,help='exclusive new SQLite snapshot output')
             a=q.add_mutually_exclusive_group();a.add_argument('--args');a.add_argument('--args-file',type=Path)
             q.add_argument('--mode',choices=('interpreted','direct','mixed'),default='interpreted')
             q.add_argument('--scheduler',action='store_true')
@@ -492,21 +667,80 @@ def parser():
     text_projection_cli.register(subs)
     c_declaration_cli.register(subs)
     goal_operations.register(subs)
+    td=subs.add_parser('typed-goal-diagram',help='freshly verify exact independent typed goal and actual evidence; render target/comparison DOT and SVG')
+    td.add_argument('--source',type=Path,required=True);td.add_argument('--store',type=Path,required=True);td.add_argument('--revision',type=int,required=True);td.add_argument('--approved-target-sha256',required=True);td.add_argument('--evidence',type=Path,required=True);td.add_argument('--evidence-sha256');td.add_argument('--output',type=Path,required=True)
     node_goal_repair.register(subs)
+    from typed_node_goal_repair import register as typed_node_repair_register
+    typed_node_repair_register(subs)
+    from structural_goal_repair import register as structural_goal_repair_register
+    structural_goal_repair_register(subs)
+    tr=subs.add_parser('typed-goal-repair-preview',help='read-only explicit typed source candidates; never a NodeID commit')
+    tr.add_argument('--source',type=Path,required=True);tr.add_argument('--policy',type=Path,required=True);tr.add_argument('--approved-spec-sha256',required=True);tr.add_argument('--request',type=Path,required=True);tr.add_argument('--request-sha256',required=True);tr.add_argument('--output',type=Path,required=True)
     goal_diff.register(subs)
     repair_operations.register(subs)
     finite_exploration.register(subs,CORE_DEFAULT)
+    import standard_goal_workflow
+    standard_goal_workflow.register(subs)
+    import standard_connection_goal_context
+    standard_connection_goal_context.register(subs)
+    import standard_connection_goal_repair
+    standard_connection_goal_repair.register(subs)
+    import standard_link_boundary_workflow
+    standard_link_boundary_workflow.register(subs)
+    import standard_atomic_goal_workflow
+    standard_atomic_goal_workflow.register(subs)
+    import standard_virtual_counterexample
+    standard_virtual_counterexample.register(subs)
+    tm=subs.add_parser('typed-match-observe',help='actual typed-exit and match payload causal trace, independently checked source and IR')
+    tm.add_argument('--source',type=Path,required=True);tm.add_argument('--args',required=True);tm.add_argument('--output',type=Path,required=True);tm.add_argument('--trace-limit',type=int,default=2048)
+    tc=subs.add_parser('typed-case-witness',help='predict actual unused match case within an explicit finite typed input domain, then verify source+IR')
+    tc.add_argument('--source',type=Path,required=True);tc.add_argument('--request',type=Path,required=True);tc.add_argument('--output',type=Path,required=True);tc.add_argument('--max-inputs',type=int,default=64);tc.add_argument('--max-static-steps',type=int,default=12000);tc.add_argument('--trace-limit',type=int,default=2048);tc.add_argument('--verify-all',action='store_true',help='actually verify every finite input (at most32), required for proved absence')
+    import approved_input_witness
+    import typed_control_view
+    typed_control_view.register(subs)
+    approved_input_witness.register(subs)
+    import approved_input_view
+    approved_input_view.register(subs)
+    tw=subs.add_parser('typed-pattern-workbench',help='structured finite map/list inputs, ordered typed case pattern and independent goal witness')
+    tw.add_argument('--source',type=Path,required=True);tw.add_argument('--request',type=Path,required=True);tw.add_argument('--output',type=Path,required=True);tw.add_argument('--max-inputs',type=int,default=64);tw.add_argument('--max-static-steps',type=int,default=30000);tw.add_argument('--trace-limit',type=int,default=2048);tw.add_argument('--no-diagram',action='store_true')
+    import typed_pattern_view
+    typed_pattern_view.register(subs)
+    import typed_control_witness
+    typed_control_witness.register(subs)
+    import typed_symbolic_witness
+    typed_symbolic_witness.register(subs)
+    import rule_coverage_gap
+    rule_coverage_gap.register(subs)
+    import approved_threshold_repair
+    approved_threshold_repair.register(subs)
+    import approved_symbolic_coverage
+    approved_symbolic_coverage.register(subs)
+    import approved_catalog_view
+    approved_catalog_view.register(subs)
+    import typed_symbolic_view
+    typed_symbolic_view.register(subs)
+    bw=subs.add_parser('branch-witness',help='predict an uncovered branch from an explicit i64/Bool input domain, then verify actual source and IR')
+    bw.add_argument('--source',type=Path,required=True);bw.add_argument('--request',type=Path,required=True);bw.add_argument('--output',type=Path,required=True)
+    branch_witness_view.register(subs)
+    bw.add_argument('--max-states',type=int,default=4000);bw.add_argument('--solver-ms',type=int,default=500);bw.add_argument('--trace-limit',type=int,default=2048);bw.add_argument('--loop-backedges',type=int,default=0,help='opt-in bounded loop backedge traversal per PC and activation (0 leaves old acyclic profile)')
     durable_claim.register(subs)
     observed_workbench.register(subs)
     durable_worker.register(subs)
     annotation_store.register(subs)
     signature_draft.register(subs)
+    typed_signature.register(subs)
+    typed_signature_delete.register(subs)
     project_onboarding.register(subs)
+    project_quickstart.register(subs)
     node_extract.register(subs)
+    node_definition.register(subs)
     node_fork.register(subs)
     package_resolution.register(subs)
     package_distribution.register(subs)
     js_target_cli.register(subs,CORE_DEFAULT)
+    large_native_cli.register(subs)
+    import large_workspace_native
+    large_workspace_native.register(subs)
     return p
 
 def core_identity(args):
@@ -585,11 +819,104 @@ def invoke_core(args,program,source,ws,work):
              'E_TARGET_UNSUPPORTED','JVM object capabilities do not permit mixed host profiles')
     if args.command=='run' and 'sqlite-memory' in args.allow_host:
         need(ws is None,'E_TARGET_UNSUPPORTED','sqlite-memory is an isolated source-only invocation profile')
+    output_requested=args.command=='run' and any(g in args.allow_host for g in ('stdlib-writeonly','stdlib-stream'))
+    if output_requested:
+        need(ws is None and args.allow_host in (['stdlib-writeonly'],['stdlib-stream']) and args.mode=='interpreted' and not args.scheduler and args.stdlib_output is not None and bool(args.stdlib_input)==(args.allow_host==['stdlib-stream']) and not args.evidence_dir and not args.root and not args.checked_evidence and not any(getattr(args,k,None) is not None for k in ('heap_objects','trace_limit','quantum','until','max_turns','cells','post','cancel')),'E_TARGET_UNSUPPORTED','explicit synchronous typed output source only')
+    readonly_requested=args.command=='run' and 'stdlib-readonly' in args.allow_host
+    if readonly_requested:
+        need(ws is None and args.allow_host==['stdlib-readonly'] and args.mode=='interpreted' and not args.scheduler and args.stdlib_input is not None and args.stdlib_output is None and not args.evidence_dir and not args.root and not args.checked_evidence and not any(getattr(args,k,None) is not None for k in ('heap_objects','trace_limit','quantum','until','max_turns','cells','post','cancel')),'E_TARGET_UNSUPPORTED','stdlib-readonly is explicit synchronous input-only typed source')
+    snapshot_requested=args.command=='run' and 'sqlite-snapshot-local' in args.allow_host
+    if snapshot_requested:
+        need(ws is None and args.allow_host==['sqlite-snapshot-local'] and args.mode=='interpreted' and not args.scheduler and not args.stdlib_input and not args.stdlib_output and not args.evidence_dir and not args.root and not args.checked_evidence and not any(getattr(args,k,None) is not None for k in ('heap_objects','trace_limit','quantum','until','max_turns','cells','post','cancel')) and (args.sqlite_input is not None or args.sqlite_output is not None),'E_TARGET_UNSUPPORTED','sqlite-snapshot-local is isolated ordinary interpreted source with explicit endpoints only')
+    if ws and ws.kind=='flat' and ws.c.get('edit_profile')=='standard-0.1-workbench-direct-atomic' and getattr(ws.impl.policy,'execution',None) is not None and args.command=='run':
+        import standard_atomic_execution as virtual
+        engine=ws.impl.engine
+        need(args.scheduler and args.mode=='interpreted' and not args.allow_host and args.stdlib_input is None and args.stdlib_output is None and not args.root and not args.checked_evidence and not args.heap_objects,'E_SCOPE','virtual activation requires exact explicit approved scheduler; no implicit substitution or live grants')
+        need((args.core==CORE_DEFAULT and args.core_sha256 is None) or (args.core.resolve()==engine.core and args.core_sha256==engine.core_sha),'E_ENGINE','exact standard authority core required')
+        need(not any(getattr(args,k,None)for k in ('approved_target','approved_target_sha256','target_case','target_occurrence','branch_evidence','causal_evidence','refine_roles')),'E_SCOPE','virtual case uses only its existing independent approved goal; no substituted approval')
+        need(all(getattr(args,k,None) is not None for k in ('quantum','budget','max_frames','max_turns','trace_limit','cells','post','cancel')),'E_POLICY','exact explicit approved virtual scenario fields required')
+        data=read_json(args.args_file) if args.args_file else parse(args.args) if args.args else {}
+        env={'scheduler':True,**{k:getattr(args,k)for k in ('quantum','budget','max_frames','max_turns','until')},**{k:parse(getattr(args,k))for k in ('cells','post','cancel')}}
+        b=engine.lower(source);root=b['entry']['package']+'@'+b['entry']['version']+'::'+b['entry']['def']
+        obs=virtual.run_approved(engine,source,program['revision'],data,args.entry or root,env,args.trace_limit)
+        snap=ws.read(program,args.historical);need(obs['checked_ir_sha256']==snap['gate']['checked']['checked_ir_sha256'] and obs['derived_transport_sha256']==snap['gate']['transport_source_sha256'] and sha(source)==program['source_sha256'],'E_PIN','observed virtual transport differs from exact accepted authority')
+        result={'ok':True,'program':program,'engine':{'mode':'actual_bind_core_virtual_atomic','sha256':engine.core_sha},'core':obs['source'],'source_profile':ws.c['edit_profile'],'virtual_observation':obs,'source_projection':{'authority_source_sha256':sha(source),'transport_source_sha256':sha(b),'mode':'bind_standard_candidate_lowering'}}
+        if args.evidence_dir is not None:
+            args.evidence_dir.mkdir();write_bound(args.evidence_dir/'standard-atomic-observation.json',canon(result))
+        return result,0
+    if ws and ws.kind=='flat' and ws.c.get('edit_profile')in ('standard-0.1-workbench-direct-callable-closed','standard-0.1-workbench-direct-callable-result','standard-0.1-workbench-direct-callable-result-closed','standard-0.1-workbench-direct-callable-result-lifecycle','standard-0.1-workbench-direct-callable-result-port-lifecycle','standard-0.1-workbench-direct-callable-result-closed','standard-0.1-workbench-direct-callable-result-lifecycle','standard-0.1-workbench-direct-callable-result-port-lifecycle'):
+        if ws.c['edit_profile']=='standard-0.1-workbench-direct-callable-result-port-lifecycle':import standard_callable_port_lifecycle as closed
+        elif ws.c['edit_profile']=='standard-0.1-workbench-direct-callable-result-lifecycle':import standard_callable_lifecycle as closed
+        elif ws.c['edit_profile']=='standard-0.1-workbench-direct-callable-result-closed':import standard_closed_result as closed
+        else:import standard_closed_callable as closed
+        engine=ws.impl.engine
+        need((args.core==CORE_DEFAULT and args.core_sha256 is None) or (args.core.resolve()==engine.core and args.core_sha256==engine.core_sha),'E_ENGINE','exact accepted closed callable core')
+        need(not args.root and not args.checked_evidence and not getattr(args,'evidence_dir',None) and args.entry in (None,engine.policy.execution['entry']),'E_SCOPE','closed callable exact root only, no separate evidence transport')
+        if args.command=='run':
+            need(args.mode=='interpreted' and not args.scheduler and not args.allow_host and not args.stdlib_input and not args.stdlib_output and not any(getattr(args,k,None) is not None for k in ('sqlite_input','sqlite_output','heap_objects','trace_limit','max_frames','quantum','until','max_turns','cells','post','cancel')) and not any(getattr(args,k,None)for k in ('approved_target','approved_target_sha256','target_case','target_occurrence','branch_evidence','causal_evidence','refine_roles')),'E_SCOPE','local closed callable interpreted VM only; no host/state/scheduler options')
+            data=read_json(args.args_file) if args.args_file else parse(args.args) if args.args else {}
+            obs=closed.run_approved(engine,source,program['revision'],data,engine.policy.execution['entry'],args.budget)
+            snap=ws.read(program,args.historical);need(obs['actual']['checked_ir_sha256']==snap['gate']['checked']['checked_ir_sha256'] and obs['actual']['source_sha256']==snap['gate']['transport_source_sha256'],'E_PIN','actual accepted closed callable receipt differs')
+            return {'ok':True,'program':program,'engine':{'mode':'actual_closed_callable_vm','sha256':engine.core_sha},'core':obs['actual'],'closed_callable_observation':obs,'source_profile':ws.c['edit_profile']},0
+        p=engine.prepare(source,program['revision']);return {'ok':True,'program':program,'engine':{'mode':'actual_closed_callable_check','sha256':engine.core_sha},'core':p['check'],'closed_callable_proof':p['proof'],'source_profile':ws.c['edit_profile']},0
+    if ws and ws.kind=='flat' and ws.c.get('edit_profile')=='standard-0.1-workbench-direct-virtual' and getattr(ws.impl.policy,'execution',None) is not None and args.command=='run':
+        import standard_virtual_execution as virtual
+        engine=ws.impl.engine
+        need(args.scheduler and args.mode=='interpreted' and not args.allow_host and args.stdlib_input is None and args.stdlib_output is None and not args.root and not args.checked_evidence and not args.heap_objects,'E_SCOPE','virtual activation requires exact explicit approved scheduler; no implicit substitution or live grants')
+        need((args.core==CORE_DEFAULT and args.core_sha256 is None) or (args.core.resolve()==engine.core and args.core_sha256==engine.core_sha),'E_ENGINE','exact standard authority core required')
+        need(not any(getattr(args,k,None)for k in ('approved_target','approved_target_sha256','target_case','target_occurrence','branch_evidence','causal_evidence','refine_roles')),'E_SCOPE','virtual case uses only its existing independent approved goal; no substituted approval')
+        need(all(getattr(args,k,None) is not None for k in ('quantum','budget','max_frames','max_turns','trace_limit','cells','post','cancel')),'E_POLICY','exact explicit approved virtual scenario fields required')
+        data=read_json(args.args_file) if args.args_file else parse(args.args) if args.args else {}
+        env={'scheduler':True,**{k:getattr(args,k)for k in ('quantum','budget','max_frames','max_turns','until')},**{k:parse(getattr(args,k))for k in ('cells','post','cancel')}}
+        b=engine.lower(source);root=b['entry']['package']+'@'+b['entry']['version']+'::'+b['entry']['def']
+        obs=virtual.run_approved(engine,b,program['revision'],data,args.entry or root,env,args.trace_limit)
+        snap=ws.read(program,args.historical);need(obs['checked_ir_sha256']==snap['gate']['checked']['checked_ir_sha256'] and obs['derived_transport_sha256']==snap['gate']['transport_source_sha256'] and sha(source)==program['source_sha256'],'E_PIN','observed virtual transport differs from exact accepted authority')
+        result={'ok':True,'program':program,'engine':{'mode':'actual_bind_core_virtual_activation','sha256':engine.core_sha},'core':obs['source'],'source_profile':ws.c['edit_profile'],'virtual_observation':obs,'stable_observation_nodes':virtual.stable_anchors(snap,obs),'source_projection':{'authority_source_sha256':sha(source),'transport_source_sha256':sha(b),'mode':'bind_standard_candidate_lowering'}}
+        if args.evidence_dir is not None:
+            args.evidence_dir.mkdir();write_bound(args.evidence_dir/'standard-virtual-observation.json',canon(result))
+        return result,0
     if ws and ws.kind=='flat':
         need(not getattr(args,'evidence_dir',None),'E_PENDING','flat guarded authority has no admitted lossless flow/causal journal integration')
         engine=ws.impl.engine
         need((args.core==CORE_DEFAULT and args.core_sha256 is None) or (args.core.resolve()==engine.core and args.core_sha256==engine.core_sha),'E_ENGINE','flat authority run must use host-pinned core')
         need(args.root is None and args.checked_evidence is None,'E_PENDING','flat guarded source requires its exact source, not a separately supplied IR')
+        role_projection=None
+        if ws.c.get('edit_profile')in ('standard-0.1-workbench-direct','standard-0.1-workbench-direct-multi-entry','standard-0.1-workbench-direct-multi-entry-exported','standard-0.1-workbench-direct-large','standard-0.1-workbench-direct-statement','standard-0.1-workbench-direct-definition','standard-0.1-workbench-direct-definition-migration','standard-0.1-workbench-direct-clipboard','standard-0.1-workbench-direct-control-clipboard','standard-0.1-workbench-direct-signature-lifecycle','standard-0.1-workbench-direct-graph-move','standard-0.1-workbench-direct-project-clipboard','standard-0.1-workbench-direct-callable','standard-0.1-workbench-direct-callable-closed','standard-0.1-workbench-direct-callable-result','standard-0.1-workbench-direct-callable-result-closed','standard-0.1-workbench-direct-callable-result-lifecycle','standard-0.1-workbench-direct-callable-result-port-lifecycle','standard-0.1-workbench-direct-atomic','standard-0.1-workbench-direct-large-locked','standard-0.1-workbench-direct-virtual','standard-0.1-workbench-direct-large-lock-revision'):
+            if ws.c['edit_profile']=='standard-0.1-workbench-direct-atomic':
+                from standard_atomic_direct import wire_from_direct,lower,views
+            elif ws.c['edit_profile']=='standard-0.1-workbench-direct-virtual':
+                from standard_direct_virtual import wire_from_direct
+                from standard_virtual_project import lower,views
+            elif ws.c['edit_profile']=='standard-0.1-workbench-direct-callable-result':
+                from standard_direct_result import wire_from_direct
+                from standard_large_project import lower,views
+            elif ws.c['edit_profile']=='standard-0.1-workbench-direct-callable':
+                from standard_direct_callable import wire_from_direct
+                from standard_large_project import lower,views
+            elif ws.c['edit_profile'] in ('standard-0.1-workbench-direct-multi-entry','standard-0.1-workbench-direct-multi-entry-exported','standard-0.1-workbench-direct-large','standard-0.1-workbench-direct-statement','standard-0.1-workbench-direct-definition','standard-0.1-workbench-direct-definition-migration','standard-0.1-workbench-direct-clipboard','standard-0.1-workbench-direct-control-clipboard','standard-0.1-workbench-direct-signature-lifecycle','standard-0.1-workbench-direct-graph-move','standard-0.1-workbench-direct-project-clipboard','standard-0.1-workbench-direct-large-locked','standard-0.1-workbench-direct-large-lock-revision'):
+                from standard_direct_large import wire_from_direct
+                from standard_large_project import lower,views
+            else:
+                from direct_port_project import wire_from_direct
+                from unified_project_profile import lower,views
+            source_original=source;wire,_,_=wire_from_direct(source);transport=lower(wire)
+            if args.entry in wire['role_scope']:
+                from composed_role_profile import scalar
+                _,ds=views(wire);need(all(scalar(t)for t in ds[args.entry]['params'].values())and scalar(ds[args.entry]['returns']),'E_EXTERN','role exterior uses only scalar bridge')
+            role_projection={'authority_source_sha256':sha(source_original),'transport_source_sha256':sha(transport),'mode':'bind_standard_direct_port_lowering'};source=transport
+        elif ws.c.get('edit_profile')=='standard-0.1-workbench':
+            from unified_project_profile import lower,views
+            if args.entry in source['role_scope']:
+                from composed_role_profile import scalar
+                _,ds=views(source);need(all(scalar(t)for t in ds[args.entry]['params'].values())and scalar(ds[args.entry]['returns']),'E_EXTERN','role exterior uses only scalar bridge')
+            transport=lower(source);role_projection={'authority_source_sha256':sha(source),'transport_source_sha256':sha(transport),'mode':'bind_standard_candidate_lowering'};source=transport
+        elif ws.c.get('edit_profile')in ('nominal-role-bundle-v1','composed-role-bundle-v1','shared-role-lifecycle-v1','role-workbench-v1'):
+            if ws.c['edit_profile']in ('composed-role-bundle-v1','shared-role-lifecycle-v1','role-workbench-v1','standard-0.1-workbench','standard-0.1-workbench-direct','standard-0.1-workbench-direct-multi-entry','standard-0.1-workbench-direct-multi-entry-exported','standard-0.1-workbench-direct-large','standard-0.1-workbench-direct-statement','standard-0.1-workbench-direct-definition','standard-0.1-workbench-direct-definition-migration','standard-0.1-workbench-direct-clipboard','standard-0.1-workbench-direct-control-clipboard','standard-0.1-workbench-direct-signature-lifecycle','standard-0.1-workbench-direct-graph-move','standard-0.1-workbench-direct-project-clipboard','standard-0.1-workbench-direct-callable','standard-0.1-workbench-direct-callable-closed','standard-0.1-workbench-direct-callable-result','standard-0.1-workbench-direct-callable-result-closed','standard-0.1-workbench-direct-callable-result-lifecycle','standard-0.1-workbench-direct-callable-result-port-lifecycle','standard-0.1-workbench-direct-atomic','standard-0.1-workbench-direct-large-locked','standard-0.1-workbench-direct-virtual','standard-0.1-workbench-direct-large-lock-revision'):from composed_role_profile import lower,scalar
+            else:from nominal_role_profile import lower,scalar
+            transport,roles=lower(source);entry=args.entry or roles.root
+            need(entry in roles.defs and all(scalar(t)for t in roles.defs[entry]['params'].values())and scalar(roles.defs[entry]['returns']),'E_EXTERN','role runtime boundary must be plain scalar declared entry')
+            role_projection={'authority_source_sha256':sha(source),'transport_source_sha256':sha(transport),'mode':'unique_role_declaration_to_checked_tagged_sum'}
+            source=transport
         if args.command=='run':
             need(args.mode=='interpreted' and not args.scheduler and not args.allow_host and args.stdlib_input is None and args.stdlib_output is None and not any(getattr(args,k,None) is not None for k in ('budget','max_frames','quantum','until','max_turns','trace_limit','cells','post','cancel')),'E_PENDING','this flat admission profile supports only pure interpreted guard execution; advanced state/trace/budget mode not admitted')
             data=read_json(args.args_file) if args.args_file else parse(args.args) if args.args else {}
@@ -600,7 +927,8 @@ def invoke_core(args,program,source,ws,work):
             projection=x['projection'];need(x['source_sha256']==program['source_sha256'] and x['actual_core']['source_sha256']==projection['projected_source_sha256'],'E_PIN','actual composed execution provenance differs')
             x=x['actual_core']
             result={'ok':x['ok'],'program':program,'engine':{'mode':'actual_bind_core','sha256':engine.core_sha},'core':x,'source_profile':'composed-v1','source_projection':projection}
-        else:result={'ok':x['ok'],'program':program,'engine':{'mode':'actual_bind_core','sha256':engine.core_sha},'core':x,'source_profile':'flat_guarded_source'}
+        else:result={'ok':x['ok'],'program':program,'engine':{'mode':'actual_bind_core','sha256':engine.core_sha},'core':x,'source_profile':ws.c['edit_profile']if ws.c.get('edit_profile')in ('typed-bundle-edit-v1','typed-bundle-node-edit-v1','typed-bundle-port-edit-v1','typed-bundle-record-edit-v1','typed-bundle-record-lifecycle-v1','nominal-role-bundle-v1','composed-role-bundle-v1','shared-role-lifecycle-v1','role-workbench-v1','standard-0.1-workbench','standard-0.1-workbench-direct','standard-0.1-workbench-direct-multi-entry','standard-0.1-workbench-direct-multi-entry-exported','standard-0.1-workbench-direct-large','standard-0.1-workbench-direct-statement','standard-0.1-workbench-direct-definition','standard-0.1-workbench-direct-definition-migration','standard-0.1-workbench-direct-clipboard','standard-0.1-workbench-direct-control-clipboard','standard-0.1-workbench-direct-signature-lifecycle','standard-0.1-workbench-direct-graph-move','standard-0.1-workbench-direct-project-clipboard','standard-0.1-workbench-direct-callable','standard-0.1-workbench-direct-callable-closed','standard-0.1-workbench-direct-callable-result','standard-0.1-workbench-direct-callable-result-closed','standard-0.1-workbench-direct-callable-result-lifecycle','standard-0.1-workbench-direct-callable-result-port-lifecycle','standard-0.1-workbench-direct-atomic','standard-0.1-workbench-direct-large-locked','standard-0.1-workbench-direct-virtual','standard-0.1-workbench-direct-large-lock-revision')else'flat_guarded_source'}
+        if role_projection is not None:need(x.get('source_sha256')==role_projection['transport_source_sha256'],'E_PIN','role transport execution differs');result['source_projection']=role_projection
         if not x['ok']:result.update(code=x.get('code','E_ENGINE'),error=x.get('message','actual core rejected'))
         return result,0 if x['ok'] else 1
     # The explicit host profile is the only convenience selector. Do not
@@ -623,6 +951,21 @@ def invoke_core(args,program,source,ws,work):
         else:
             need(args.core_sha256 in (JVM_OBJECT_CORE_SHA256,CORE_DEFAULT_SHA256),
                  'E_ENGINE','explicit JVM object interpreter requires its exact trusted core SHA')
+    elif snapshot_requested:
+        if not args.core_explicit:
+            need(args.core_sha256 in (None,SQLITE_SNAPSHOT_CORE_SHA256),'E_ENGINE','sqlite-snapshot-local requires its exact trusted core')
+            args.core=SQLITE_SNAPSHOT_CORE;args.core_sha256=SQLITE_SNAPSHOT_CORE_SHA256
+        else:need(args.core_sha256==SQLITE_SNAPSHOT_CORE_SHA256,'E_ENGINE','sqlite-snapshot-local explicit core mismatch')
+    elif output_requested:
+        if not args.core_explicit:
+            need(args.core_sha256 in (None,'304d74ecca336586a07d9cdb972bcc51a7ce66afee69b04ccd3b3fff0ec01c66'),'E_ENGINE','output requires exact typed output core')
+            args.core=ROOT/'bind-v44-atomic-output/bind-core-output';args.core_sha256='304d74ecca336586a07d9cdb972bcc51a7ce66afee69b04ccd3b3fff0ec01c66'
+        else:need(args.core_sha256 in ('58e69440d7ad00ff27373890e89a41038f80d589940ab441c195c1470943a009','304d74ecca336586a07d9cdb972bcc51a7ce66afee69b04ccd3b3fff0ec01c66','99bb463fe1c24dbe3d0c7bfc37ffd8c2410b9bb96d5b60eb9cc3997a7087076c'),'E_ENGINE','output explicit core mismatch')
+    elif readonly_requested:
+        if not args.core_explicit:
+            need(args.core_sha256 in (None,'6a37c05807ef68ae438be05ad6b2f35d9c9e2f1caf06c3e17a09a4c2fbfb47b3'),'E_ENGINE','stdlib-readonly requires exact typed input core')
+            args.core=ROOT/'bind-v43-readonly-input/bind-core-readonly';args.core_sha256='6a37c05807ef68ae438be05ad6b2f35d9c9e2f1caf06c3e17a09a4c2fbfb47b3'
+        else:need(args.core_sha256 in ('58e69440d7ad00ff27373890e89a41038f80d589940ab441c195c1470943a009','6a37c05807ef68ae438be05ad6b2f35d9c9e2f1caf06c3e17a09a4c2fbfb47b3','99bb463fe1c24dbe3d0c7bfc37ffd8c2410b9bb96d5b60eb9cc3997a7087076c'),'E_ENGINE','stdlib-readonly explicit core mismatch')
     elif args.command=='run' and 'sqlite-memory' in args.allow_host:
         need(ws is None,'E_TARGET_UNSUPPORTED','sqlite-memory is a flat/linked source-only invocation profile')
         if not args.core_explicit:
@@ -648,6 +991,10 @@ def invoke_core(args,program,source,ws,work):
         for flag in ('stdlib_input','stdlib_output'):
             val=getattr(args,flag)
             if val is not None:cmd+=['--'+flag.replace('_','-'),str(val)]
+        if snapshot_requested:
+            for flag in ('sqlite_input','sqlite_output'):
+                val=getattr(args,flag)
+                if val is not None:cmd+=['--'+flag.replace('_','-'),str(val.absolute())]
         for name in ('budget','heap_objects','max_frames','quantum','until','max_turns','trace_limit','cells','post','cancel'):
             val=getattr(args,name)
             if val is not None:cmd+=['--'+name.replace('_','-'),str(val)]
@@ -771,6 +1118,24 @@ def compile_direct(args,program,source,ws,work):
         elif engine_hash=='6f6735d00c0423e9ef81f1e1a275c0e05e773a4ffa88be1cff62bdbc8bdc89d3':
             helper=ROOT/'bind-native-v33-typed-exits-next/shared_native_compile.py'
             expected_helper='f1d1c47866811669a8cb1676dcfeb3e5108a6bf5341211e472a337fd9c838bd9'
+        elif engine_hash=='72505742891ee17969691164a8c8d711dd17690e85184164daa7f55d9fc9f6c8':
+            helper=ROOT/'bind-native-v37-flow-fix-next/shared_native_compile.py'
+            expected_helper='f36983f4e02ec4b98d5c2abc9d96f34f24079b221ac94b8529f89c16710502b9'
+        elif engine_hash=='338c13f0ae169c35cd0b51a406ecfdad0443fb9cee39011b44c780d8757de929':
+            helper=ROOT/'bind-native-v45-local-heap-sum-next/shared_native_compile.py'
+            expected_helper='58a2c306c13b4b01f39025605226f311eff05df5f38a93830e08623541e98171'
+        elif engine_hash=='58e69440d7ad00ff27373890e89a41038f80d589940ab441c195c1470943a009':
+            helper=ROOT/'bind-native-v50-scalar-witness-next/shared_native_compile.py'
+            expected_helper='1ab68f8fd0b20b73cacb41edeb42169e97cf5d2842c2ee454a0f122f20a6ce91'
+        elif engine_hash=='99bb463fe1c24dbe3d0c7bfc37ffd8c2410b9bb96d5b60eb9cc3997a7087076c':
+            helper=ROOT/'bind-native-v48-list-concat-next/shared_native_compile.py'
+            expected_helper='5db889cab0b7cea74c0601af6b41c009997d715d287017714143d5375ac2094f'
+        elif engine_hash=='304d74ecca336586a07d9cdb972bcc51a7ce66afee69b04ccd3b3fff0ec01c66':
+            helper=ROOT/'bind-native-v44-atomic-output-next/shared_native_compile.py'
+            expected_helper='acb7f8ae5b23237fc268ac889dce5eaff705f24bea9bffd9e98678769a8bb66d'
+        elif engine_hash=='6a37c05807ef68ae438be05ad6b2f35d9c9e2f1caf06c3e17a09a4c2fbfb47b3':
+            helper=ROOT/'bind-native-v43-readonly-next/shared_native_compile.py'
+            expected_helper='e381dcbb24741d4c1f6ce61fd2acf351f3935f8de92599d4b27b663d88c5709c'
         elif engine_hash=='82389505f5b022a9dcfb98950114385f9d32bc0fa4daca5a301d06305468dc6e':
             helper=ROOT/'bind-native-v18-trace-next/shared_native_compile.py'
             expected_helper='6a265e538925f3b931c1e05d76668707449102ceb1a1e6aee9ce77098d1564b5'
@@ -1126,26 +1491,259 @@ def composed_source_query(ws,program,source,req,auth,gate,context_options=None):
 
 def main():
     args=parser().parse_args()
+    if args.command=='compile' and getattr(args,'single_image',False):
+        need(rawsha(HERE/'standard_multi_image.py')=='214bc6c4e91dc02d7d236651e46b478e1ed198943f82e6e2b7b34fe7b24dbf39','E_ENGINE','exact single-native-image adapter differs')
+        import standard_multi_image
+        return standard_multi_image.invoke(args,Workspace=Workspace,exact_config=exact_config,read_json=read_json,cli=HERE/'bind',publish_files=publish_files)
+    if getattr(args,'workspace',None) is not None:
+        need(rawsha(HERE/'standard_history_dispatch.py')=='3e5e18ee19cee27367fe76f96bebfd95168ae8365eedd65c5ca9457df35fc54b','E_ENGINE','exact historical dispatch component differs')
+        import standard_history_dispatch
+        historical=standard_history_dispatch.invoke(args,root=ROOT,active_cli=HERE/'bind',argv=sys.argv[1:],exact_config=exact_config,canon=canon,need=need,get_flat_project=get_flat_project,read_json=read_json)
+        if historical is not None:return historical
+    if args.command=='test':
+        import test_cli
+        return test_cli.invoke(args,ROOT,HERE/'bind',need,Workspace=Workspace,exact_config=exact_config,read_json=read_json,sha=sha,canon=canon)
+    path_plan=args.command=='path-plan'
+    if path_plan:
+        tool=ROOT/'bind-v51-stdlib-path'
+        app=tool/'Bind.Tool.PathPlan@1.json';lock=tool/'path-tool.lock.json'
+        need(app.is_file() and rawsha(app)=='f4bf10c1e13be83df3859c9a94fbe94e8e7ac57a711051a7d70cdee31029af42' and lock.is_file() and rawsha(lock)=='aefd36de0191b2d10a55c448a571060371a915284e7dc7209fdc1b9224235c3f','E_ENGINE','exact ordinary Bind path-plan tool/lock differs')
+        # Desugar only the command line to ordinary package run, preserving
+        # exact compiler identity, checked IR and explicit single-file grant.
+        args=parser().parse_args(['run','--package',str(app),'--package-entry','plan_manifest',
+            '--library-dir',str(tool/'library'),'--library-lock',str(lock),
+            '--core',str(ROOT/'bind-v48-list-concat/bind-core-concat'),
+            '--core-sha256','99bb463fe1c24dbe3d0c7bfc37ffd8c2410b9bb96d5b60eb9cc3997a7087076c',
+            '--allow-host','stdlib-readonly','--stdlib-input='+str(args.manifest),
+            '--args',json.dumps({'chunk_size':args.chunk_size}),'--budget',str(args.budget)])
+
+    if args.command=='project' and args.project_action=='scope-view':
+        import standard_scope_view
+        return standard_scope_view.invoke(args,Workspace=Workspace,exact_config=exact_config,read_json=read_json,parse=parse)
+    preflight=standard_entry.preflight(args,root=ROOT,cli=HERE/'bind',read_json=read_json,rawsha=rawsha,sha=sha,canon=canon,file_pin=file_pin,get_flat_project=get_flat_project,need=need)
+    if preflight is not None:return preflight
+    file_scope=False
+    if args.command=='init':
+        standard_entry.configure_init(args,ROOT,rawsha,need,read_json,get_flat_project)
+        if args.edit_profile==standard_entry.FILE:import standard_file_entry
+    elif getattr(args,'workspace',None) is not None and Path(args.workspace).is_file():
+        file_scope=exact_config(args.workspace).get('edit_profile')==standard_entry.FILE
+        if file_scope:
+            get_flat_project('standard-0.1-workbench-direct-large')
+            import standard_file_entry
+            direct=standard_file_entry.dispatch(args,Workspace=Workspace,exact_config=exact_config,read_json=read_json,parse=parse,publish_files=publish_files)
+            if direct is not None:return direct
+    if args.command!='init' and not file_scope:standard_entry.asserted_workspace(args,exact_config,need)
+    if getattr(args,'workspace',None) and args.command in ('check','run','compile') and exact_config(args.workspace).get('edit_profile')=='standard-0.1-workbench-direct-multi-entry-exported':
+        need(rawsha(HERE/'standard_multi_entry_exported_cli.py')=='512054c3a1b2523f0753c2c6c11b25bc0a77e140c4e031fd3f6d12de80435730','E_ENGINE','exact multi-entry exported execution component differs')
+        import standard_multi_entry_exported_cli
+        multi=standard_multi_entry_exported_cli.invoke(args,Workspace=Workspace,exact_config=exact_config,read_json=read_json,parse=parse,cli=HERE/'bind',publish_files=publish_files)
+        if multi is not None:return multi
+    if getattr(args,'workspace',None) and args.command in ('check','run','compile') and exact_config(args.workspace).get('edit_profile')=='standard-0.1-workbench-direct-multi-entry':
+        need(rawsha(HERE/'standard_multi_entry_cli.py')=='b23b4c3fbcdb252def67e55bc9be31e1fa0a48afb60f5ab8239929d314a0854b','E_ENGINE','exact multi-entry execution component differs')
+        import standard_multi_entry_cli
+        multi=standard_multi_entry_cli.invoke(args,Workspace=Workspace,exact_config=exact_config,read_json=read_json,parse=parse,cli=HERE/'bind',publish_files=publish_files)
+        if multi is not None:return multi
+    native=standard_entry.native_dispatch(args,Workspace=Workspace,exact_config=exact_config,read_json=read_json,cli=HERE/'bind',publish_files=publish_files,need=need)
+    if native is not None:return native
     language_profile.configure(args,ROOT,rawsha,need)
+    if args.command=='compile' and args.core_sha256==SQLITE_SNAPSHOT_CORE_SHA256:
+        need(False,'E_TARGET_UNSUPPORTED','sqlite-snapshot-local is an explicit interpreted foreign-resource profile; no native fallback')
+    if args.command=='run' and (args.sqlite_input is not None or args.sqlite_output is not None):
+        need('sqlite-snapshot-local' in args.allow_host,'E_FFI_DENIED','SQLite snapshot endpoints require explicit sqlite-snapshot-local grant')
+    if args.command=='compile-large-workspace':
+        import large_workspace_native
+        return large_workspace_native.invoke(args,Workspace,exact_config,read_json,HERE/'bind',publish_files)
+    if args.command=='compile-large':return large_native_cli.invoke(args,ROOT,read_json=read_json,canon=canon,publish_files=publish_files,need=need)
+    if args.command in ('import-legacy-schema1','run-legacy-schema1'):return legacy_schema1_cli.invoke(args,ROOT,parse,canon,publish_files,need)
     if args.command=="extract-function":return node_extract.invoke(args,Workspace,exact_config,read_json,request_value)
+    if args.command=="node-definition":return node_definition.invoke(args,Workspace,exact_config,read_json,request_value)
     if args.command=='node-fork':return node_fork.invoke(args,Workspace=Workspace,exact_config=exact_config,read_json=read_json,get_flat_project=get_flat_project,canon=canon,sha=sha,need=need,publish_files=publish_files)
+    if args.command=='typed-goal-repair-preview':
+        import typed_repair_preview
+        v=typed_repair_preview.run(HERE/'bind',args.source,args.policy,args.approved_spec_sha256,args.request,args.request_sha256,args.output)
+        return ({'ok':True,'preview':v},0) if v['status']!='UNKNOWN' else ({'ok':False,'code':'E_PENDING','preview':v},1)
+    if args.command=='structural-goal-repair':
+        import structural_goal_repair
+        return structural_goal_repair.invoke(args,Workspace,exact_config,read_json,HERE/'bind')
+    if args.command=='typed-node-goal-repair':
+        import typed_node_goal_repair
+        return typed_node_goal_repair.invoke(args,Workspace,exact_config,read_json,HERE/'bind')
     if args.command=='node-goal-repair':return node_goal_repair.invoke(args,Workspace,exact_config,read_json,request_value,HERE/'bind')
-    if args.command=='new-project':return project_onboarding.invoke(args,cli=HERE/'bind',core=CORE_DEFAULT,core_sha=CORE_DEFAULT_SHA256,canon=canon,need=need,publish_files=publish_files)
+    if args.command=='project':
+        if args.project_action=='standard':return standard_entry.describe(args,Workspace=Workspace,exact_config=exact_config,read_json=read_json,sha=sha,need=need)
+        return project_quickstart.invoke(args,root=ROOT,cli=HERE/'bind')
+    if args.command=='propose-serialized-guard':
+        get_flat_project('serialized-guard-v1')  # exact historic import path, no workspace/approval creation
+        from serialized_guard_profile import propose
+        return propose(read_json(args.source),args.core,args.core_sha256),0
+    if args.command=='approved-input-view':
+        import approved_input_view
+        return approved_input_view.invoke(args,Workspace,exact_config,read_json,pin_validate,file_pin,ROOT,HERE/'bind')
+    if args.command=='new-project':
+        if getattr(args,'standard',None)=='bind-0.1':
+            import standard_new_project
+            return standard_new_project.invoke(args,cli=HERE/'bind',canon=canon,need=need,publish_files=publish_files,get_flat_project=get_flat_project)
+        return project_onboarding.invoke(args,cli=HERE/'bind',core=CORE_DEFAULT,core_sha=CORE_DEFAULT_SHA256,canon=canon,need=need,publish_files=publish_files)
     if args.command=='package-pack':return package_distribution.pack(args,read_json,HERE/'bind',publish_files)
     if args.command=='package-install':return package_distribution.install(args,HERE/'bind')
     if args.command=='package-lock':return package_resolution.invoke(args,read_json,HERE/'bind')
     if args.command=='compile-target':return js_target_cli.invoke(args,read_json=read_json,canon=canon,file_pin=file_pin,pin_validate=pin_validate,core_identity=core_identity,publish_files=publish_files,need=need)
+    if args.command=='typed-signature-delete':return typed_signature_delete.invoke(args,Workspace,exact_config,read_json,request_value)
+    if args.command=='typed-signature':return typed_signature.invoke(args,Workspace,exact_config,read_json,request_value)
     if args.command=='signature':return signature_draft.invoke(args,Workspace,exact_config,read_json,request_value)
     if args.command=='inspect-c-declaration':return c_declaration_cli.invoke(args,parse=parse,canon=canon,publish_files=publish_files,need=need)
     if args.command=='text':return text_projection_cli.execute(args,Workspace,exact_config,read_json,file_pin,pin_validate,canon,sha,publish_files,need)
     if args.command=='notes':return annotation_store.invoke(args,Workspace,exact_config,read_json,request_value)
     if args.command=='goal-diff':return goal_diff.invoke(args,read_json)
+    if args.command=='typed-goal-diagram':
+        import typed_goal_diagram
+        return typed_goal_diagram.run(HERE/'bind',args.source,args.store,args.revision,args.approved_target_sha256,args.evidence,args.output,args.evidence_sha256),0
     if args.command=='goal':return goal_operations.invoke(args,read_json)
     if args.command=='durable-claim':return durable_claim.invoke(args)
     if args.command=='evidence-flow':return observed_workbench.invoke(args)
     if args.command=='durable-worker':return durable_worker.invoke(args)
+    if args.command=='branch-witness-view':return branch_witness_view.invoke(args,Workspace,exact_config,read_json,pin_validate,file_pin,ROOT)
+    if args.command=='typed-match-observe':
+        import typed_match_observer
+        return typed_match_observer.run(ROOT/'bind-v39-typed-match-flow/bind-core-typed-match-flow',args.source,json.loads(args.args),args.output,args.trace_limit),0
+    if args.command=='typed-case-witness':
+        import typed_case_witness
+        return typed_case_witness.run(ROOT/'bind-v39-typed-match-flow/bind-core-typed-match-flow',args.source,args.request,args.output,args.max_inputs,args.max_static_steps,args.trace_limit,args.verify_all),0
+    if args.command=='typed-control-view':
+        import typed_control_view
+        return typed_control_view.invoke(args,Workspace,exact_config,read_json,pin_validate,file_pin,ROOT,HERE/'bind')
+    if args.command=='typed-symbolic-view':
+        import typed_symbolic_view
+        return typed_symbolic_view.invoke(args,read_json,pin_validate,file_pin,ROOT,HERE/'bind')
+    if args.command=='approved-catalog-view':
+        import approved_catalog_view
+        return approved_catalog_view.invoke(args,read_json,pin_validate,file_pin,ROOT,HERE/'bind')
+    if args.command=='approved-symbolic-coverage':
+        import approved_symbolic_coverage
+        return approved_symbolic_coverage.invoke(HERE/'bind',args)
+    if args.command=='approved-threshold-repair':
+        import approved_threshold_repair
+        return approved_threshold_repair.invoke(args,Workspace,exact_config,read_json,ROOT,HERE/'bind'),0
+    if args.command=='rule-coverage-gap':
+        import rule_coverage_gap
+        return rule_coverage_gap.invoke(args,Workspace,exact_config,read_json,ROOT,HERE/'bind'),0
+    if args.command=='typed-symbolic-witness':
+        import typed_symbolic_witness
+        return typed_symbolic_witness.invoke(HERE/'bind',args)
+    if args.command=='typed-control-witness':
+        import typed_control_witness
+        return typed_control_witness.invoke(HERE/'bind',args)
+    if args.command=='approved-input-witness':
+        import approved_input_witness
+        return approved_input_witness.invoke(HERE/'bind',args)
+    if args.command=='typed-pattern-workbench':
+        import typed_pattern_workbench
+        v=typed_pattern_workbench.run(HERE/'bind',args.source,args.request,args.output,args.max_inputs,args.max_static_steps,args.trace_limit,not args.no_diagram)
+        return typed_pattern_workbench.summary(v,args.output),0
+    if args.command=='typed-pattern-view':
+        import typed_pattern_view
+        return typed_pattern_view.invoke(args,Workspace,exact_config,read_json,pin_validate,file_pin,ROOT,HERE/'bind')
+    if args.command=='branch-witness':
+        import branch_witness
+        need(1<=args.max_states<=4000 and 1<=args.solver_ms<=1000 and 1<=args.trace_limit<=8192 and 0<=args.loop_backedges<=8,'E_INPUT','bounded resource settings required')
+        return branch_witness.run(ROOT/'bind-v35-call-flow/bind-core-call-flow-v35',args.source,args.request,args.output,args.max_states,args.solver_ms,args.trace_limit,args.loop_backedges),0
+    if args.command=='standard-atomic-goal-workflow':
+        import standard_atomic_goal_workflow
+        return standard_atomic_goal_workflow.invoke(args,Workspace,exact_config,read_json)
+    if args.command=='standard-virtual-counterexamples':
+        import standard_virtual_counterexample
+        return standard_virtual_counterexample.invocation(args,Workspace,exact_config,read_json)
+    if args.command=='standard-link-boundary':
+        import standard_link_boundary_workflow
+        return standard_link_boundary_workflow.invoke(args,Workspace,exact_config,read_json)
+    if args.command=='standard-connection-goal-repair':
+        import standard_connection_goal_repair
+        return standard_connection_goal_repair.invoke(args,Workspace,exact_config,read_json,HERE/'bind')
+    if args.command=='standard-connection-goal-context':
+        import standard_connection_goal_context
+        return standard_connection_goal_context.invoke(args,Workspace,exact_config,read_json,HERE/'bind')
+    if args.command=='standard-goal-workflow':
+        import standard_goal_workflow
+        return standard_goal_workflow.invoke(args,Workspace,exact_config,read_json,HERE/'bind')
     if args.command=='explore':return finite_exploration.invoke(args,Workspace=Workspace,exact_config=exact_config,read_json=read_json,pin_validate=pin_validate,file_pin=file_pin,core_identity=core_identity,core_input=core_input,core_call=core_call,verify_core_pin=verify_core_pin,write_bound=write_bound)
     if args.command=='repair':return repair_operations.invoke(args,Workspace,exact_config,read_json,request_value,pin_validate,file_pin,ConnectionGate)
+    if args.command=='repropose-small-submit':
+        config=exact_config(args.workspace);w=Workspace(config,write=False)
+        try:
+            import callable_small_submit
+            return callable_small_submit.reconcile(w,read_json(args.base_pin),read_json(args.current_pin),read_json(args.request_file),args.preview_token,args.max_bytes)
+        finally:w.close()
+    if args.command=='standard-callable-result-canonicalize':
+        config=exact_config(args.workspace);need(config.get('edit_profile') in ('standard-0.1-workbench-direct-callable','standard-0.1-workbench-direct-callable-closed'),'E_SCOPE','explicit accepted input callable standard workspace')
+        need(not os.path.lexists(args.output)and args.output.parent.is_dir(),'E_OUTPUT','new canonical result artifact path')
+        w=Workspace(config)
+        try:
+            oldpin=read_json(args.pin);snap=w.read(oldpin)
+            from standard_direct_result import canonicalize
+            b=canonicalize(snap);publish_files([(args.output,canon(b)+b'\n')])
+            return {'ok':True,'status':'canonical_source_prepared_not_committed','source_program':oldpin,'source_sha256':sha(b),'output':str(args.output),'invoke_encoding':b['invoke_encoding']},0
+        finally:w.close()
+    if args.command=='standard-callable-canonicalize':
+        config=exact_config(args.workspace);need(config.get('edit_profile') in ('standard-0.1-workbench-direct','standard-0.1-workbench-direct-large'),'E_SCOPE','explicit accepted named-interface direct standard workspace; locked/virtual migration not admitted')
+        need(not os.path.lexists(args.output) and args.output.parent.is_dir(),'E_OUTPUT','new canonical callable source artifact path required')
+        w=Workspace(config)
+        try:
+            oldpin=read_json(args.pin);snap=w.read(oldpin)
+            from standard_direct_callable import canonicalize
+            b=canonicalize(snap);data=canon(b)+b'\n';publish_files([(args.output,data)])
+            return {'ok':True,'status':'canonical_source_prepared_not_committed','source_program':oldpin,'source_sha256':sha(b),'output':str(args.output),'call_binding_encoding':b['port_encoding'],'invoke_encoding':b['invoke_encoding'],'approved_spec_sha256':w.impl.policy.hash,'next':'Explicit new standard init with independently selected original policy; new StoreID, no old history mutation'},0
+        finally:w.close()
+    if args.command=='repropose-local-body-edit':
+        config=exact_config(args.workspace);w=Workspace(config,write=False)
+        try:
+            import standard_mother_small_submit
+            return standard_mother_small_submit.reconcile(w,read_json(args.base_pin),read_json(args.current_pin),read_json(args.request_file),args.preview_token,args.max_bytes)
+        finally:w.close()
+    if args.command=='repropose-statement-edit':
+        config=exact_config(args.workspace);w=Workspace(config,write=False)
+        try:
+            import statement_small_submit
+            request=read_json(args.request_file);need(isinstance(request,dict),'E_INPUT','explicit statement request object required')
+            return statement_small_submit.reconcile(w,read_json(args.base_pin),read_json(args.current_pin),request,args.preview_token,args.max_bytes)
+        finally:w.close()
+    if args.command=='repropose-lock-local-edit':
+        config=exact_config(args.workspace);w=Workspace(config,write=False)
+        try:
+            import locked_local_submit
+            return locked_local_submit.reconcile(w,read_json(args.base_pin),read_json(args.current_pin),read_json(args.request_file),args.preview_token,args.max_bytes)
+        finally:w.close()
+    if args.command=='standard-port-canonicalize':
+        config=exact_config(args.workspace);need(config.get('edit_profile')=='standard-0.1-workbench','E_SCOPE','explicit compatible accepted standard workspace')
+        need(not args.output.exists()and args.output.parent.is_dir(),'E_OUTPUT','new canonical source artifact path required')
+        w=Workspace(config)
+        try:
+            oldpin=read_json(args.pin);snap=w.read(oldpin);from direct_port_project import canonicalize
+            b=canonicalize(snap);data=canon(b)+b'\n';publish_files([(args.output,data)])
+            return {'ok':True,'status':'canonical_source_prepared_not_committed','source_program':oldpin,'source_sha256':sha(b),'output':str(args.output),'call_binding_encoding':b['port_encoding'],'invoke_encoding':b['invoke_encoding']},0
+        finally:w.close()
+    if args.command=='role-new':
+        need(not args.workspace.exists() and not args.database.exists() and args.workspace.parent.is_dir() and args.database.parent.is_dir(),'E_OUTPUT','new explicit workspace and database paths required')
+        policy_doc=read_json(args.policy)
+        Policy,Profile,Project,flat_pin,new_project=get_flat_project('role-workbench-v1',None,policy_doc)
+        from role_workbench_profile import scaffold
+        if args.design:
+            need(not any((args.role_name,args.field,args.producer,args.reader,args.entry,args.read_field)),'E_INPUT','select explicit design or simple field/connection flags, not both')
+            design=read_json(args.design)
+        else:
+            need(all((args.role_name,args.field,args.producer,args.reader,args.entry,args.read_field)),'E_INPUT','role-name, field, producer, reader, entry and read-field required')
+            def role_coord(v):
+                need(v.count('::')==1 and v.split('::')[0].count('@')==1,'E_INPUT','qualified function Package@version::name required')
+                pkg,ver=v.split('::')[0].split('@');return {'package':pkg,'version':ver,'def':v.split('::')[1]}
+            fields=[]
+            for v in args.field:
+                need(v.count(':')==1,'E_INPUT','field syntax name:type');name,t=v.split(':');fields.append({'name':name,'type':t})
+            design={'role_name':args.role_name,'fields':fields,'producer':role_coord(args.producer),'consumer':{**role_coord(args.reader),'field_name':args.read_field},'entry':role_coord(args.entry)}
+        source=scaffold(design);policy=Policy(policy_doc,args.approved_spec_sha256);profile=Profile(policy,args.core,args.core_sha256)
+        snapshot=new_project(args.database,policy,profile,source);program=flat_pin(snapshot)
+        config={'schema':'bind-public-workspace-v1','kind':'flat','database':str(args.database.resolve()),'store_id':program['store_id'],'writable':True,'policy':str(args.policy.resolve()),'approved_spec_sha256':policy.hash,'core':str(profile.engine.core),'core_sha256':profile.engine.core_sha,'edit_profile':'role-workbench-v1'}
+        with args.workspace.open('xb')as f:f.write(canon(config)+b'\n')
+        return {'ok':True,'status':'initialized_role_workbench','program':program,'workspace_config':str(args.workspace),'gate':snapshot['gate']},0
     if args.command=='init':
         # All file paths and trusted expected digests originate from explicit
         # host invocation. Source proposes no policy. New identity only.
@@ -1181,20 +1779,23 @@ def main():
                 with args.workspace.open('xb') as f:f.write(canon(config)+b'\n')
                 return {'ok':True,'status':'initialized_verified_fork','program':program,'workspace_config':str(args.workspace),'gate':snapshot['gate'],'fork_origin':snapshot['relation_report']['fork_origin']},0
             finally:old.close()
-        need(args.source is not None and args.core is not None and args.core_sha256 is not None and args.from_workspace is None and args.from_pin is None,'E_INPUT','flat init requires --source, --core and --core-sha256')
-        Policy,Profile,Project,flat_pin,new_project=get_flat_project(args.edit_profile if args.edit_profile in ('semantic-edit-v1','node-edit-v1') else None,args.source_profile if args.source_profile!='ordinary-v1' else None,policy_doc)
-        source=read_json(args.source);need(source.get('schema')==(2 if args.source_profile=='typed32-v1' else 1),'E_SCOPE','init source schema and explicit source profile differ');policy=Policy(policy_doc,args.approved_spec_sha256)
+        need((args.source is not None or getattr(args,'locked_source',None) is not None) and args.core is not None and args.core_sha256 is not None and args.from_workspace is None and args.from_pin is None,'E_INPUT','flat init requires exact source or explicitly locked standard package formation and core pin')
+        Policy,Profile,Project,flat_pin,new_project=get_flat_project(args.edit_profile if args.edit_profile in ('semantic-edit-v1','node-edit-v1','typed-node-edit-v1','typed-port-edit-v1','serialized-guard-v1','typed-bundle-edit-v1','typed-bundle-node-edit-v1','typed-bundle-port-edit-v1','typed-bundle-record-edit-v1','typed-bundle-record-lifecycle-v1','nominal-role-bundle-v1','composed-role-bundle-v1','shared-role-lifecycle-v1','role-workbench-v1','standard-0.1-workbench','standard-0.1-workbench-direct','standard-0.1-workbench-direct-multi-entry','standard-0.1-workbench-direct-multi-entry-exported','standard-0.1-workbench-direct-large','standard-0.1-workbench-direct-statement','standard-0.1-workbench-direct-definition','standard-0.1-workbench-direct-definition-migration','standard-0.1-workbench-direct-clipboard','standard-0.1-workbench-direct-control-clipboard','standard-0.1-workbench-direct-signature-lifecycle','standard-0.1-workbench-direct-graph-move','standard-0.1-workbench-direct-project-clipboard','standard-0.1-workbench-direct-callable','standard-0.1-workbench-direct-callable-closed','standard-0.1-workbench-direct-callable-result','standard-0.1-workbench-direct-callable-result-closed','standard-0.1-workbench-direct-callable-result-lifecycle','standard-0.1-workbench-direct-callable-result-port-lifecycle','standard-0.1-workbench-direct-atomic','standard-0.1-workbench-direct-file-locked','standard-0.1-workbench-direct-large-locked','standard-0.1-workbench-direct-virtual','standard-0.1-workbench-direct-large-lock-revision') else None,args.source_profile if args.source_profile!='ordinary-v1' else None,policy_doc)
+        source=args.locked_source if getattr(args,'locked_source',None) is not None else read_json(args.source);need(source.get('schema')==('bind-standard-bundle-v0.1' if args.edit_profile in ('standard-0.1-workbench','standard-0.1-workbench-direct','standard-0.1-workbench-direct-multi-entry','standard-0.1-workbench-direct-multi-entry-exported','standard-0.1-workbench-direct-large','standard-0.1-workbench-direct-statement','standard-0.1-workbench-direct-definition','standard-0.1-workbench-direct-definition-migration','standard-0.1-workbench-direct-clipboard','standard-0.1-workbench-direct-control-clipboard','standard-0.1-workbench-direct-signature-lifecycle','standard-0.1-workbench-direct-graph-move','standard-0.1-workbench-direct-project-clipboard','standard-0.1-workbench-direct-callable','standard-0.1-workbench-direct-callable-closed','standard-0.1-workbench-direct-callable-result','standard-0.1-workbench-direct-callable-result-closed','standard-0.1-workbench-direct-callable-result-lifecycle','standard-0.1-workbench-direct-callable-result-port-lifecycle','standard-0.1-workbench-direct-atomic','standard-0.1-workbench-direct-file-locked','standard-0.1-workbench-direct-large-locked','standard-0.1-workbench-direct-virtual','standard-0.1-workbench-direct-large-lock-revision') else 'bind-composed-role-bundle-v1' if args.edit_profile in ('composed-role-bundle-v1','shared-role-lifecycle-v1','role-workbench-v1','standard-0.1-workbench','standard-0.1-workbench-direct','standard-0.1-workbench-direct-multi-entry','standard-0.1-workbench-direct-multi-entry-exported','standard-0.1-workbench-direct-large','standard-0.1-workbench-direct-statement','standard-0.1-workbench-direct-definition','standard-0.1-workbench-direct-definition-migration','standard-0.1-workbench-direct-clipboard','standard-0.1-workbench-direct-control-clipboard','standard-0.1-workbench-direct-signature-lifecycle','standard-0.1-workbench-direct-graph-move','standard-0.1-workbench-direct-project-clipboard','standard-0.1-workbench-direct-callable','standard-0.1-workbench-direct-callable-closed','standard-0.1-workbench-direct-callable-result','standard-0.1-workbench-direct-callable-result-closed','standard-0.1-workbench-direct-callable-result-lifecycle','standard-0.1-workbench-direct-callable-result-port-lifecycle','standard-0.1-workbench-direct-atomic','standard-0.1-workbench-direct-file-locked','standard-0.1-workbench-direct-large-locked','standard-0.1-workbench-direct-virtual','standard-0.1-workbench-direct-large-lock-revision') else 'bind-role-bundle-v1' if args.edit_profile=='nominal-role-bundle-v1' else 'bind-bundle-v1' if args.edit_profile in ('typed-bundle-edit-v1','typed-bundle-node-edit-v1','typed-bundle-port-edit-v1','typed-bundle-record-edit-v1','typed-bundle-record-lifecycle-v1','nominal-role-bundle-v1','composed-role-bundle-v1','shared-role-lifecycle-v1','role-workbench-v1','standard-0.1-workbench','standard-0.1-workbench-direct','standard-0.1-workbench-direct-multi-entry','standard-0.1-workbench-direct-multi-entry-exported','standard-0.1-workbench-direct-large','standard-0.1-workbench-direct-statement','standard-0.1-workbench-direct-definition','standard-0.1-workbench-direct-definition-migration','standard-0.1-workbench-direct-clipboard','standard-0.1-workbench-direct-control-clipboard','standard-0.1-workbench-direct-signature-lifecycle','standard-0.1-workbench-direct-graph-move','standard-0.1-workbench-direct-project-clipboard','standard-0.1-workbench-direct-callable','standard-0.1-workbench-direct-callable-closed','standard-0.1-workbench-direct-callable-result','standard-0.1-workbench-direct-callable-result-closed','standard-0.1-workbench-direct-callable-result-lifecycle','standard-0.1-workbench-direct-callable-result-port-lifecycle','standard-0.1-workbench-direct-atomic','standard-0.1-workbench-direct-file-locked','standard-0.1-workbench-direct-large-locked','standard-0.1-workbench-direct-virtual','standard-0.1-workbench-direct-large-lock-revision') else 2 if args.source_profile=='typed32-v1' else 1),'E_SCOPE','init source schema and explicit source profile differ');policy=Policy(policy_doc,args.approved_spec_sha256)
         profile=Profile(policy,args.core,args.core_sha256)
+        if args.edit_profile in ('standard-0.1-workbench-direct-large-locked',standard_entry.FILE,standard_entry.LOCK_REVISION):
+            need(getattr(args,'locked_provenance',None) is not None,'E_LIBRARY_LOCK','exact locked formation provenance required')
+            profile.initial_lock_provenance=args.locked_provenance
         snapshot=new_project(args.database,policy,profile,source);program=flat_pin(snapshot)
         config={'schema':'bind-public-workspace-v1','kind':'flat','database':str(args.database.resolve()),'store_id':program['store_id'],'writable':True,
                 'policy':str(args.policy.resolve()),'approved_spec_sha256':policy.hash,'core':str(profile.engine.core),'core_sha256':profile.engine.core_sha}
-        if args.edit_profile in ('semantic-edit-v1','node-edit-v1'):config['edit_profile']=args.edit_profile
+        if args.edit_profile in ('semantic-edit-v1','node-edit-v1','typed-node-edit-v1','typed-port-edit-v1','serialized-guard-v1','typed-bundle-edit-v1','typed-bundle-node-edit-v1','typed-bundle-port-edit-v1','typed-bundle-record-edit-v1','typed-bundle-record-lifecycle-v1','nominal-role-bundle-v1','composed-role-bundle-v1','shared-role-lifecycle-v1','role-workbench-v1','standard-0.1-workbench','standard-0.1-workbench-direct','standard-0.1-workbench-direct-multi-entry','standard-0.1-workbench-direct-multi-entry-exported','standard-0.1-workbench-direct-large','standard-0.1-workbench-direct-statement','standard-0.1-workbench-direct-definition','standard-0.1-workbench-direct-definition-migration','standard-0.1-workbench-direct-clipboard','standard-0.1-workbench-direct-control-clipboard','standard-0.1-workbench-direct-signature-lifecycle','standard-0.1-workbench-direct-graph-move','standard-0.1-workbench-direct-project-clipboard','standard-0.1-workbench-direct-callable','standard-0.1-workbench-direct-callable-closed','standard-0.1-workbench-direct-callable-result','standard-0.1-workbench-direct-callable-result-closed','standard-0.1-workbench-direct-callable-result-lifecycle','standard-0.1-workbench-direct-callable-result-port-lifecycle','standard-0.1-workbench-direct-atomic','standard-0.1-workbench-direct-file-locked','standard-0.1-workbench-direct-large-locked','standard-0.1-workbench-direct-virtual','standard-0.1-workbench-direct-large-lock-revision'):config['edit_profile']=args.edit_profile
         if args.source_profile!='ordinary-v1':config['source_profile']=args.source_profile
         # Config is a separate host locator, not a second source authority.
         # Config failure leaves a real initialized DB; do not overwrite or
         # delete an unrelated path. Explicit caller can recover locator.
         with args.workspace.open('xb') as f:f.write(canon(config)+b'\n')
-        return {'ok':True,'status':'initialized','program':program,'workspace_config':str(args.workspace),'gate':snapshot['gate']},0
+        return {'ok':True,'status':'initialized','program':program,'workspace_config':str(args.workspace),'gate':snapshot['gate'],**({'standard':standard_entry.standard_meta(args.edit_profile)}if args.edit_profile in standard_entry.INTERNALS else {}),**({'library_lock_provenance':snapshot['relation_report']['library_lock_provenance']}if args.edit_profile in ('standard-0.1-workbench-direct-large-locked',standard_entry.FILE,standard_entry.LOCK_REVISION)else {}),**({'standard':standard_file_entry.metadata()}if args.edit_profile==standard_entry.FILE else {})},0
     if args.command=='translate-language':
         return language_translation.invoke(args,core_identity=core_identity,core_call=core_call,file_pin=file_pin,pin_validate=pin_validate,read_json=read_json,parse=parse,publish_files=publish_files)
     if args.command=='run':flow_evidence.prepare_run(args)
@@ -1239,12 +1840,117 @@ def main():
                 else:from bundle_node_profile import query
                 return query(ws.read(program,args.historical),req),0
             if args.command=='query':
+                if ws and ws.kind=='flat' and ws.c.get('edit_profile')in ('nominal-role-bundle-v1','composed-role-bundle-v1','shared-role-lifecycle-v1','role-workbench-v1','standard-0.1-workbench','standard-0.1-workbench-direct','standard-0.1-workbench-direct-multi-entry','standard-0.1-workbench-direct-multi-entry-exported','standard-0.1-workbench-direct-large','standard-0.1-workbench-direct-statement','standard-0.1-workbench-direct-definition','standard-0.1-workbench-direct-definition-migration','standard-0.1-workbench-direct-clipboard','standard-0.1-workbench-direct-control-clipboard','standard-0.1-workbench-direct-signature-lifecycle','standard-0.1-workbench-direct-graph-move','standard-0.1-workbench-direct-project-clipboard','standard-0.1-workbench-direct-callable','standard-0.1-workbench-direct-callable-closed','standard-0.1-workbench-direct-callable-result','standard-0.1-workbench-direct-callable-result-closed','standard-0.1-workbench-direct-callable-result-lifecycle','standard-0.1-workbench-direct-callable-result-port-lifecycle','standard-0.1-workbench-direct-atomic','standard-0.1-workbench-direct-large-locked','standard-0.1-workbench-direct-virtual','standard-0.1-workbench-direct-large-lock-revision'):
+                    need(supplied is not None,'E_PIN','role query requires exact ProgramPin')
+                    if ws.c['edit_profile'] in ('nominal-role-bundle-v1','composed-role-bundle-v1') and isinstance(req,dict) and req.get('relation')=='context':
+                        need(not any(getattr(args,k,None)for k in ('root','checked_evidence','flow_output','diagram_output','analysis_output','branch_evidence','branch_evidence_sha256','trace_evidence','trace_evidence_sha256','evidence_dir','approved_target','approved_target_sha256','target_case','target_occurrence','causal_evidence','core','core_sha256','connection_gate','repair_roles','repair_roles_sha256','refine_roles')),'E_QUERY','role context uses exact original policy/optional GoalStore only')
+                        return context_view.query(ws,program,source,req,historical=args.historical,goal_store=args.context_goal_store,read_json=read_json),0
+                    need(not any((args.root,args.checked_evidence,args.flow_output,args.diagram_output,args.analysis_output,args.branch_evidence,args.trace_evidence,args.evidence_dir,args.approved_target,args.causal_evidence,args.core,args.core_sha256,args.connection_gate,args.repair_roles,args.context_goal_store)),'E_QUERY','no unrelated role query options')
+                    if ws.c['edit_profile']=='standard-0.1-workbench-direct-large-lock-revision' and isinstance(req,dict) and req.get('relation') in ('incoming','outgoing','context','self','lock-package','lock-revision','lock-port-history'):
+                        from standard_context_adapter import authority_query
+                        return authority_query(ws.read(program,historic),req,expected_profile=ws.c['edit_profile']),0
+                    elif ws.c['edit_profile'] in ('standard-0.1-workbench-direct','standard-0.1-workbench-direct-multi-entry','standard-0.1-workbench-direct-multi-entry-exported','standard-0.1-workbench-direct-large','standard-0.1-workbench-direct-statement','standard-0.1-workbench-direct-definition','standard-0.1-workbench-direct-definition-migration','standard-0.1-workbench-direct-clipboard','standard-0.1-workbench-direct-control-clipboard','standard-0.1-workbench-direct-signature-lifecycle','standard-0.1-workbench-direct-graph-move','standard-0.1-workbench-direct-project-clipboard','standard-0.1-workbench-direct-large-locked','standard-0.1-workbench-direct-virtual','standard-0.1-workbench-direct-callable','standard-0.1-workbench-direct-callable-closed','standard-0.1-workbench-direct-callable-result','standard-0.1-workbench-direct-callable-result-closed','standard-0.1-workbench-direct-callable-result-lifecycle','standard-0.1-workbench-direct-callable-result-port-lifecycle','standard-0.1-workbench-direct-atomic') and isinstance(req,dict) and req.get('relation') in ('incoming','outgoing','context','self','callable-interface','closed-callable-target','atomic-constraint','atomic-guard-refs','callable-signature-impact','port-history'):
+                        from standard_context_adapter import authority_query
+                        return authority_query(ws.read(program,historic),req,expected_profile=ws.c['edit_profile']),0
+                    elif ws.c['edit_profile']=='standard-0.1-workbench-direct-callable-result-port-lifecycle':from standard_callable_port_lifecycle import query as role_query
+                    elif ws.c['edit_profile']=='standard-0.1-workbench-direct-callable-result-lifecycle':from standard_callable_lifecycle import query as role_query
+                    elif ws.c['edit_profile']=='standard-0.1-workbench-direct-callable-result-closed':from standard_closed_result import query as role_query
+                    elif ws.c['edit_profile']=='standard-0.1-workbench-direct-callable-result':from standard_direct_result import query as role_query
+                    elif ws.c['edit_profile']=='standard-0.1-workbench-direct-callable-closed':
+                        from standard_closed_callable import query as role_query
+                    elif ws.c['edit_profile']=='standard-0.1-workbench-direct-atomic':
+                        from standard_atomic_direct import query as role_query
+                    elif ws.c['edit_profile']=='standard-0.1-workbench-direct-callable':
+                        need(not isinstance(req,dict)or req.get('relation') not in ('incoming','outgoing','context','self'),'E_TARGET_UNSUPPORTED','declared callable index not independently verified yet')
+                        if isinstance(req,dict)and req.get('relation')in ('standard-workbench-navigation','standard-workbench-definition','standard-workbench-roles','standard-workbench-evidence'):
+                            from standard_view_query import query as role_query
+                        else:from standard_direct_callable import query as role_query
+                    elif ws.c['edit_profile']=='standard-0.1-workbench-direct-large-lock-revision':
+                        need(not isinstance(req,dict)or req.get('relation') not in ('incoming','outgoing','context','self','callable-interface','closed-callable-target','atomic-constraint','atomic-guard-refs','callable-signature-impact','port-history','standard-workbench-navigation','standard-workbench-definition','standard-workbench-roles','standard-workbench-evidence'),'E_TARGET_UNSUPPORTED','lock revision indexed/Studio/other execution scope query not independently implemented')
+                        from standard_upgrade_project import query as role_query
+                    elif ws.c['edit_profile']=='standard-0.1-workbench-direct-large-locked':
+                        if isinstance(req,dict)and req.get('relation')in ('standard-workbench-navigation','standard-workbench-definition','standard-workbench-roles','standard-workbench-evidence'):
+                            from standard_view_query import query as role_query
+                        else:from standard_locked_project import query as role_query
+                    elif ws.c['edit_profile']=='standard-0.1-workbench-direct-virtual':
+                        if isinstance(req,dict)and req.get('relation')in ('standard-workbench-navigation','standard-workbench-definition','standard-workbench-roles','standard-workbench-evidence'):
+                            from standard_view_query import query as role_query
+                        else:from standard_direct_virtual import query as role_query
+                    elif ws.c['edit_profile']=='standard-0.1-workbench-direct-clipboard':
+                        if isinstance(req,dict)and req.get('relation')in ('standard-workbench-navigation','standard-workbench-definition','standard-workbench-roles','standard-workbench-evidence'):
+                            from standard_view_query import query as role_query
+                        else:from standard_clipboard_project import query as role_query
+                    elif ws.c['edit_profile']=='standard-0.1-workbench-direct-control-clipboard':
+                        if isinstance(req,dict)and req.get('relation')in ('standard-workbench-navigation','standard-workbench-definition','standard-workbench-roles','standard-workbench-evidence'):
+                            from standard_view_query import query as role_query
+                        else:from standard_control_clipboard_project import query as role_query
+                    elif ws.c['edit_profile']=='standard-0.1-workbench-direct-signature-lifecycle':
+                        if isinstance(req,dict)and req.get('relation')in ('standard-workbench-navigation','standard-workbench-definition','standard-workbench-roles','standard-workbench-evidence'):
+                            from standard_view_query import query as role_query
+                        else:from standard_signature_lifecycle import query as role_query
+                    elif ws.c['edit_profile']=='standard-0.1-workbench-direct-graph-move':
+                        if isinstance(req,dict)and req.get('relation')in ('standard-workbench-navigation','standard-workbench-definition','standard-workbench-roles','standard-workbench-evidence'):
+                            from standard_view_query import query as role_query
+                        else:from standard_graph_move import query as role_query
+                    elif ws.c['edit_profile']=='standard-0.1-workbench-direct-project-clipboard':
+                        if isinstance(req,dict)and req.get('relation')in ('standard-workbench-navigation','standard-workbench-definition','standard-workbench-roles','standard-workbench-evidence'):
+                            from standard_view_query import query as role_query
+                        else:
+                            from standard_project_clipboard import query as cross_query
+                            role_query=lambda snap,req:cross_query(snap,req,ws.impl.profile.source_reader)
+                    elif ws.c['edit_profile']=='standard-0.1-workbench-direct-definition-migration':
+                        if isinstance(req,dict)and req.get('relation')in ('standard-workbench-navigation','standard-workbench-definition','standard-workbench-roles','standard-workbench-evidence'):
+                            from standard_view_query import query as role_query
+                        else:from standard_existing_definition_project import query as role_query
+                    elif ws.c['edit_profile']=='standard-0.1-workbench-direct-definition':
+                        if isinstance(req,dict)and req.get('relation')in ('standard-workbench-navigation','standard-workbench-definition','standard-workbench-roles','standard-workbench-evidence'):
+                            from standard_view_query import query as role_query
+                        else:from standard_definition_project import query as role_query
+                    elif ws.c['edit_profile']=='standard-0.1-workbench-direct-statement':
+                        if isinstance(req,dict)and req.get('relation')in ('standard-workbench-navigation','standard-workbench-definition','standard-workbench-roles','standard-workbench-evidence'):
+                            from standard_view_query import query as role_query
+                        else:from standard_statement_project import query as role_query
+                    elif ws.c['edit_profile'] in ('standard-0.1-workbench-direct-multi-entry-exported','standard-0.1-workbench-direct-multi-entry'):
+                        if isinstance(req,dict)and req.get('relation')in ('standard-workbench-navigation','standard-workbench-definition','standard-workbench-roles','standard-workbench-evidence'):
+                            from standard_view_query import query as role_query
+                        else:from standard_multi_entry import query as role_query
+                    elif ws.c['edit_profile']=='standard-0.1-workbench-direct-large':
+                        if isinstance(req,dict)and req.get('relation')in ('standard-workbench-navigation','standard-workbench-definition','standard-workbench-roles','standard-workbench-evidence'):
+                            from standard_view_query import query as role_query
+                        else:from standard_direct_large import query as role_query
+                    elif ws.c['edit_profile']=='standard-0.1-workbench-direct':
+                        if isinstance(req,dict)and req.get('relation')in ('standard-workbench-navigation','standard-workbench-definition','standard-workbench-roles','standard-workbench-evidence'):
+                            from standard_view_query import query as role_query
+                        else:from direct_port_project import query as role_query
+                    elif ws.c['edit_profile']=='standard-0.1-workbench':
+                        if isinstance(req,dict)and req.get('relation')in ('standard-workbench-navigation','standard-workbench-definition','standard-workbench-roles','standard-workbench-evidence'):
+                            from standard_view_query import query as role_query
+                        else:from unified_project_profile import query as role_query
+                    elif ws.c['edit_profile']=='role-workbench-v1':from role_workbench_profile import query as role_query
+                    elif ws.c['edit_profile']=='shared-role-lifecycle-v1':from shared_role_lifecycle import query as role_query
+                    elif ws.c['edit_profile']=='composed-role-bundle-v1':from composed_role_profile import query as role_query
+                    else:from nominal_role_profile import query as role_query
+                    return role_query(ws.read(program,historic),req),0
                 need(not args.context_goal_store or (isinstance(req,dict) and req.get('relation')=='context'),'E_QUERY','context goal store requires relation=context')
+                if isinstance(req,dict) and req.get('relation') in ('node','node-list','bundle-refs','bundle-ports','bundle-signature-draft','bundle-port-change-draft','bundle-port','bundle-fields','bundle-field-draft','bundle-field-producers','bundle-field') and ws and ws.kind=='flat' and ws.c.get('edit_profile') in ('typed-bundle-node-edit-v1','typed-bundle-port-edit-v1','typed-bundle-record-edit-v1','typed-bundle-record-lifecycle-v1'):
+                    need(supplied is not None,'E_PIN','bundle stable query requires exact ProgramPin')
+                    need(not any((args.root,args.checked_evidence,args.flow_output,args.diagram_output,args.analysis_output,args.branch_evidence,args.branch_evidence_sha256,args.trace_evidence,args.trace_evidence_sha256,args.evidence_dir,args.approved_target,args.causal_evidence,args.core,args.core_sha256,args.connection_gate,args.repair_roles,args.repair_roles_sha256,args.context_goal_store)),'E_QUERY','bundle stable queries accept no unrelated engine/evidence options')
+                    if ws.c['edit_profile']=='typed-bundle-record-lifecycle-v1':from typed_bundle_record_lifecycle import query as typed_bundle_query
+                    elif ws.c['edit_profile']=='typed-bundle-record-edit-v1':from typed_bundle_record_profile import query as typed_bundle_query
+                    elif ws.c['edit_profile']=='typed-bundle-port-edit-v1':from typed_bundle_port_profile import query as typed_bundle_query
+                    else:from typed_bundle_node_profile import query as typed_bundle_query
+                    return (typed_bundle_query(ws.read(program,historic),req,ws.impl.profile)if ws.c['edit_profile']in ('typed-bundle-port-edit-v1','typed-bundle-record-edit-v1','typed-bundle-record-lifecycle-v1','nominal-role-bundle-v1','composed-role-bundle-v1','shared-role-lifecycle-v1','role-workbench-v1','standard-0.1-workbench','standard-0.1-workbench-direct','standard-0.1-workbench-direct-multi-entry','standard-0.1-workbench-direct-multi-entry-exported','standard-0.1-workbench-direct-large','standard-0.1-workbench-direct-statement','standard-0.1-workbench-direct-definition','standard-0.1-workbench-direct-definition-migration','standard-0.1-workbench-direct-clipboard','standard-0.1-workbench-direct-control-clipboard','standard-0.1-workbench-direct-signature-lifecycle','standard-0.1-workbench-direct-graph-move','standard-0.1-workbench-direct-project-clipboard','standard-0.1-workbench-direct-callable','standard-0.1-workbench-direct-callable-closed','standard-0.1-workbench-direct-callable-result','standard-0.1-workbench-direct-callable-result-closed','standard-0.1-workbench-direct-callable-result-lifecycle','standard-0.1-workbench-direct-callable-result-port-lifecycle','standard-0.1-workbench-direct-atomic','standard-0.1-workbench-direct-large-locked','standard-0.1-workbench-direct-virtual')else typed_bundle_query(ws.read(program,historic),req)),0
+                if isinstance(req,dict) and req.get('relation') in ('node','node-list','port-list','port','port-display','port-signature-draft') and ws and ws.kind=='flat' and ws.c.get('edit_profile')=='typed-port-edit-v1':
+                    need(supplied is not None,'E_PIN','port/node query requires exact ProgramPin')
+                    need(not any((args.root,args.checked_evidence,args.flow_output,args.diagram_output,args.analysis_output,args.branch_evidence,args.branch_evidence_sha256,args.trace_evidence,args.trace_evidence_sha256,args.evidence_dir,args.approved_target,args.causal_evidence,args.core,args.core_sha256,args.connection_gate,args.repair_roles,args.repair_roles_sha256,args.context_goal_store)),'E_QUERY','port/node queries accept no unrelated engine/evidence options')
+                    from typed_port_profile import query as port_query
+                    return port_query(ws.read(program,historic),req,ws.impl.profile),0
                 if isinstance(req,dict) and req.get('relation') in ('node','node-list'):
-                    need(ws and ws.kind=='flat' and ws.c.get('edit_profile')=='node-edit-v1','E_SCOPE','node query requires explicit stable-node workspace')
+                    need(ws and ws.kind=='flat' and ws.c.get('edit_profile')in ('node-edit-v1','typed-node-edit-v1','typed-port-edit-v1'),'E_SCOPE','node query requires explicit stable-node workspace')
                     need(supplied is not None,'E_PIN','node query/pagination requires exact ProgramPin')
                     need(not any((args.root,args.checked_evidence,args.flow_output,args.diagram_output,args.analysis_output,args.branch_evidence,args.trace_evidence,args.evidence_dir,args.approved_target,args.causal_evidence,args.core,args.core_sha256,args.connection_gate,args.repair_roles,args.repair_roles_sha256)),'E_QUERY','stable node query does not accept unrelated engine/evidence options')
-                    from node_edit_profile import query as node_query
+                    if ws.c.get('edit_profile')=='typed-node-edit-v1':from typed_node_profile import query as node_query
+                    else:from node_edit_profile import query as node_query
                     return node_query(ws.read(program,historic),req),0
                 if isinstance(req,dict) and req.get('relation')=='changes':
                     need(not any((args.root,args.checked_evidence,args.flow_output,args.diagram_output,args.analysis_output,args.branch_evidence,args.branch_evidence_sha256,args.trace_evidence,args.trace_evidence_sha256,args.evidence_dir,args.approved_target,args.causal_evidence,args.core,args.core_sha256,args.connection_gate,args.repair_roles,args.repair_roles_sha256)),'E_QUERY','change comparison is read only; no unrelated evidence/engine options')
@@ -1262,6 +1968,8 @@ def main():
             context_req=isinstance(req,dict) and req.get('relation')=='context'
             need(context_req or not getattr(args,'context_goal_store',None),'E_QUERY','context goal store requires relation=context')
             if context_req:
+                if not ws and source.get('schema')in ('bind-role-bundle-v1','bind-composed-role-bundle-v1'):
+                    get_flat_project('nominal-role-bundle-v1'if source['schema']=='bind-role-bundle-v1'else'composed-role-bundle-v1')
                 need(not args.connection_gate and not any(getattr(args,k,None) is not None for k in ('approved_target','approved_target_sha256','target_case','target_occurrence','causal_evidence','causal_evidence_sha256')),'E_QUERY','context uses explicit GoalStore identity, no unrelated connection/flow inputs')
             context_options={'historical':args.historical,'goal_store':getattr(args,'context_goal_store',None),'read_json':read_json,'library_input':library_evidence} if context_req else None
             gate=ConnectionGate(read_json(args.connection_gate),args.connection_gate.parent) if args.connection_gate else None
@@ -1296,7 +2004,9 @@ def main():
                 verify_core_pin(checked,program,None)
                 if rc or not checked['ok']:
                     return {'ok':False,'program':program,'code':checked.get('code','E_COMPILE'),'error':checked.get('message','actual constraint check rejected'),'core':checked},1
-                if not ws and translated is not None:
+                if flat_prepared and ws.c.get('edit_profile')=='serialized-guard-v1':
+                    rows=flat_prepared['public_rows'];proof=dict(flat_prepared['projection']['serialized_guard_proof'])
+                elif not ws and translated is not None:
                     if translated.get('ir',{}).get('atomic_regions'):
                         cv=ROOT/'bind-native-v19-gc-resource-next/constraint_view_v5_atomic.py'
                         cv_sha='6411bc6b7a6d7fd4ceb1d53c1fb62bafcb308b1b1a3c191007e7ea9d2e07471d'
@@ -1347,9 +2057,14 @@ def main():
         with tempfile.TemporaryDirectory(prefix='bind-public-',dir=temp_dir) as tmp:
             work=Path(tmp);(work/'checked').mkdir()
             profile_meta=None
+            if args.command=='compile' and ws and ws.kind=='flat':
+                from workspace_native import compile_flat
+                return compile_flat(args,program,source,ws,work,HERE/'bind',publish_files)
             if getattr(args,'language_profile',None):
                 admitted,arc=language_profile.preflight(args,program,source,ws,work,invoke_core,need)
-                if arc or args.command=='check':return admitted,arc
+                if arc or args.command=='check':
+                    if library_evidence:admitted['library_input']=library_evidence
+                    return admitted,arc
                 profile_meta=admitted['language_profile']
             if args.command=='compile':
                 need(not ws or ws.kind!='flat','E_PENDING','native constrained IR profile not admitted')
@@ -1357,6 +2072,8 @@ def main():
             else:result,rc=invoke_core(args,program,source,ws,work)
             if library_evidence:result['library_input']=library_evidence
             if profile_meta is not None:language_profile.attach(args,result,profile_meta,need)
+            if path_plan and not rc and result.get('core',{}).get('value',{}).get('case')=='Error':
+                result['ok']=False;result['code']='E_PATH_PLAN';rc=1
             return result,rc
     finally:
         if ws:ws.close()

@@ -1,7 +1,8 @@
 """Budgeted source-context projection, never a source/approval/edit authority.
 
 Only existing ProgramPin, source relation traversal, planner preview, stored
-gate cases and separately approved GoalStore data. No program execution.
+gate cases and separately approved GoalStore data. Executes only pinned ordinary
+Bind analysis, never the selected program.
 A page is an exact byte-bound read view, not a complete specification or proof.
 """
 from pathlib import Path
@@ -9,6 +10,8 @@ from types import SimpleNamespace
 import hashlib,inspect
 import change_view
 import reference_index
+import context_graph_runtime
+import role_index_adapter as role_adapter
 import composed_context
 import goal_operations
 import query_object_view as view
@@ -88,7 +91,15 @@ def query(ws,program,source,request,*,historical=False,goal_store=None,read_json
     need((off==0 or ('expected_context_sha256'in request and expected is not None)),'E_PIN','page requires exact context digest and source pin')
     need(sha(source)==program['source_sha256'],'E_PIN','context source identity differs')
     need(len(canon(source))<=32*1024*1024,'E_RESOURCE','context source exceeds admitted scan size')
-    origins=locate(source)
+    role_view=None;role_snap=None;role_selection=None
+    role_profile=role_adapter.source_profile(source)
+    if role_profile:
+        need('select'in request,'E_SCOPE','role context requires original identity selection; candidate edits use existing explicit preview authority')
+        if ws:
+            need(ws.kind=='flat' and ws.c.get('edit_profile')==role_profile,'E_SCOPE','exact original role context authority profile required')
+            role_snap=change_view.checked_snapshot(ws,program,program,current=True,historical=historical)
+        role_view=role_adapter.observe(source,role_profile,role_snap)
+    origins=role_view['origins']if role_view else locate(source)
     need(0<len(origins)<=4096,'E_RESOURCE','context supports at most 4096 known definition/import origins')
     profile=None;index=None;type_ids=[]
     if composed_profile is not None:
@@ -96,7 +107,12 @@ def query(ws,program,source,request,*,historical=False,goal_store=None,read_json
         index=composed_context.type_index(source,component,profile)
     if 'select'in request:
         q=request['select']
-        if isinstance(q,dict):
+        if isinstance(q,dict) and role_view:
+            need(set(q)=={'kind','id'}and q['kind'] in ('role','field')and isinstance(q['id'],str),'E_QUERY','select one exact RoleID or FieldID')
+            r=q['id']if q['kind']=='role'else role_view['field_owner'].get(q['id'])
+            need(r is not None,'E_NOT_FOUND','exact original FieldID absent')
+            ids=role_adapter.role_seeds(role_view,r,q['id']if q['kind']=='field'else None);role_selection=q
+        elif isinstance(q,dict):
             need(index is not None and set(q)=={'kind','id'} and q['kind']=='type' and isinstance(q['id'],str) and q['id']in index['declarations'],'E_NOT_FOUND','exact existing composed TypeID required')
             type_ids=[q['id']];ids=sorted(composed_context.select_types(index,type_ids))
         else:
@@ -110,14 +126,16 @@ def query(ws,program,source,request,*,historical=False,goal_store=None,read_json
             type_ids=info.get('type_changes',[])
             ids=sorted(set(ids)|composed_context.select_types(index,type_ids))
     seeds=set(ids)
-    rr,coverage,by_owner,by_target,reverse_adjacency,forward_adjacency,dangling_by_owner=reference_index.refs(source,program,origins)
+    rr,coverage,by_owner,by_target,reverse_adjacency,forward_adjacency,dangling_by_owner=role_adapter.adjacency(role_view['rows'],role_view['coverage'])if role_view else reference_index.refs(source,program,origins)
     need(rr is None or len(rr)<=100000,'E_RESOURCE','context explicit relation scan exceeds 100000 rows')
     unknown=rr is None or bool(coverage.get('unresolved_dynamic_invokes') or coverage.get('unresolved_static_targets'))
     # Existing read-only shortest reverse paths are source evidence only,
     # with bounded paths (not runtime reachability).
-    paths=change_view.shortest_paths(rr,seeds,origins,reverse=reverse_adjacency)if rr is not None else {}
+    if rr is not None:
+        paths,forward,impact_computation=context_graph_runtime.run_paths(rr,seeds,origins,program,coverage)
+    else:
+        paths,forward,impact_computation={},{},{'engine':'not_executed_unknown_source_relation','can_rule_out_indirect_callers':False}
     affected=set(paths)|seeds
-    forward=composed_context.forward_paths(rr,seeds,origins,adjacency=forward_adjacency)if rr is not None else {}
     if isinstance(info.get('reverse_dependency_closure'),list):
         affected.update(info['reverse_dependency_closure'])
     # Context pages retain rule/goal rows FIRST. Code never displaces their
@@ -126,7 +144,7 @@ def query(ws,program,source,request,*,historical=False,goal_store=None,read_json
     def emit(kind,**x):rows.append({'kind':kind,**x})
     snap=None;stable_nodes={};stable_registry_sha=None;policy_scope='no_workspace_independent_policy_supplied'
     if ws:
-        snap=change_view.checked_snapshot(ws,program,program,current=True,historical=historical)
+        snap=role_snap if role_snap is not None else change_view.checked_snapshot(ws,program,program,current=True,historical=historical)
         # Only the real accepted registry supplied by NodeEditProfile, not
         # the read-only query walk, can identify persistent nodes.
         if ws.kind=='flat' and ws.c.get('edit_profile')=='node-edit-v1':
@@ -187,13 +205,18 @@ def query(ws,program,source,request,*,historical=False,goal_store=None,read_json
             emit('approved_goal_interface',relevance=rel,goal_pin=gpin,object=bounded(doc['interface'],max(512,code_cap)))
     if index is not None and type_ids:
         composed_context.rows(index,seeds,type_ids,affected,forward,profile,info,emit,bounded,source_anchor,program,code_cap)
+    if role_selection:
+        selected=role_selection['id'];isrole=role_selection['kind']=='role'
+        card=role_view['role_cards'if isrole else'field_cards'][selected]
+        emit('original_role_declaration' if isrole else'original_role_field_declaration',card=card,read={'scope':'authenticated_index_exact_pin','request':{'relation':'role-record'if isrole else'role-field','role_id'if isrole else'field_id':selected}})
+        for site in role_view['role_sites'if isrole else'field_sites'].get(selected,[]):emit('original_role_reference',reference=site,scope='actual_original_role_source_not_runtime_trace')
     # Small exact declaration cards and a bounded body where helpful. No
     # code body for unrelated definitions, no fabricated candidate source.
     for q in sorted(seeds):
         if q not in origins:
             emit('candidate_only_definition',definition_id=q,scope='not_in_pinned_base_source',source_object=None);continue
-        o=origins[q];n=at(source,o['path']);card=view._object(q,o,n)
-        emit('definition',card=card,read={'relation':'self','select':q,'expand':True,'expected_source_sha256':program['source_sha256']},source_object=bounded(n,code_cap))
+        o=origins[q];n=at(source,o['path']);card=role_view['cards'][q]if role_view else view._object(q,o,n)
+        emit('definition',card=card,read={'scope':'authenticated_index_exact_pin','request':{'relation':'definition','select':q,'expand':True}}if role_view else{'relation':'self','select':q,'expand':True,'expected_source_sha256':program['source_sha256']},source_object=bounded(n,code_cap))
     for item in changes:
         emit('candidate_change',change=bounded(item,max(512,code_cap)),scope='actual_preview_not_validated')
     for item in migrations:
@@ -211,7 +234,7 @@ def query(ws,program,source,request,*,historical=False,goal_store=None,read_json
                 need(sha(at(source,r['locator']))==r['node_fingerprint'],'E_PIN','stable node anchor fingerprint differs')
                 extra={'stable_node_read':{'request':{'relation':'node','node_id':ident},'requires_exact_program_pin':True,
                                            'node_sha256':r['node_fingerprint'],'registry_sha256':stable_registry_sha}}
-            emit('explicit_reference',reference=r,read=source_anchor(r['owner'],r['locator'],r['node_fingerprint'],program),source_object=bounded(at(source,r['locator']),code_cap),**extra)
+            emit('explicit_reference',reference=r,read={'scope':'authenticated_index_exact_pin','request':{'relation':'anchor','select':r['owner'],'anchor':{'locator':r['locator'],'node_fingerprint':r['node_fingerprint']},'expand':True}}if role_view else source_anchor(r['owner'],r['locator'],r['node_fingerprint'],program),source_object=bounded(at(source,r['locator']),code_cap),**extra)
         if index is not None and not type_ids:
             composed_context.rows(index,seeds,type_ids,affected,forward,profile,info,emit,bounded,source_anchor,program,code_cap)
         # Ordinary profiles also expose transitive explicit dependencies;
@@ -220,8 +243,8 @@ def query(ws,program,source,request,*,historical=False,goal_store=None,read_json
             for q in sorted(set(forward)-seeds,key=lambda q:(forward[q]['distance'],q)):
                 origin=origins[q];node=at(source,origin['path'])
                 emit('potential_forward_dependency',definition_id=q,witness=forward[q],
-                     card=view._object(q,origin,node),source_object=bounded(node,code_cap),
-                     read={'relation':'self','select':q,'expand':True,'expected_source_sha256':program['source_sha256']},
+                     card=role_view['cards'][q]if role_view else view._object(q,origin,node),source_object=bounded(node,code_cap),
+                     read={'scope':'authenticated_index_exact_pin','request':{'relation':'definition','select':q,'expand':True}}if role_view else{'relation':'self','select':q,'expand':True,'expected_source_sha256':program['source_sha256']},
                      scope='possible_source_dependency_not_execution')
         for q in sorted(set(paths)-seeds,key=lambda q:(paths[q]['distance'],q)):
             emit('potential_reverse_impact',definition_id=q,witness=paths[q],scope='possible_source_dependency_not_execution')
@@ -245,7 +268,8 @@ def query(ws,program,source,request,*,historical=False,goal_store=None,read_json
                         'type_declaration_count':len(index['declarations']),
                         'type_use_count':len(index['uses']),
                         'known_forward_dependency_count':len(forward)}
-    projection_identity={'context_engine_sha256':identity(query),'relation_engine_sha256':identity(view._ref_rows),'impact_engine_sha256':identity(change_view.shortest_paths),'index_engine_sha256':identity(reference_index.refs)}
+    if role_view:extra_identity.update(role_projection=role_view['evidence'],selected_role_or_field=role_selection,role_context_adapter_sha256=identity(role_adapter.observe))
+    projection_identity={'context_engine_sha256':identity(query),'relation_engine_sha256':identity(view._ref_rows),'impact_engine_sha256':impact_computation.get('component_source_sha256'), 'impact_certificate_engine_sha256':identity(context_graph_runtime.verify_paths), 'impact_computation_sha256':sha(impact_computation),'index_engine_sha256':identity(reference_index.refs)}
     identity_fields={'projection_profile':'bind-read-query-v30','projection_identity':projection_identity,'program':program,'selection':sorted(seeds),'preview':preview,'policy_scope':policy_scope,'goal':goal_info,'constraint_proof':constraint_proof,
                      'coverage':coverage,'rows_sha256':sha(rows),'code_bytes':code_cap,**extra_identity}
     context_sha=sha(identity_fields)
@@ -259,7 +283,7 @@ def query(ws,program,source,request,*,historical=False,goal_store=None,read_json
                    'source_body_omission_is_not_absence':True},
        'policy':{'scope':policy_scope,'approved_spec_sha256':change_view.policy_id(snap)if snap else None},
        'goal':goal_info,'goal_relevance':goal_scope,'source_constraints':constraint_proof,
-       'identity':projection_identity,'projection_profile':'bind-read-query-v30',
+       'identity':projection_identity,'projection_profile':'bind-read-query-v30','impact_computation':{k:impact_computation[k]for k in ('engine','actual_steps','actual_native_regions','local_certificate_verified')if k in impact_computation}|{'receipt_sha256':sha(impact_computation)},
        **extra_identity,'total_by_kind':counts,'total':len(rows),'offset':off,'rows':[],'next_offset':None,'oversized_rows':0,'omitted_before':off,'omitted_after':len(rows)-off}
     result={'ok':True,'program':program,'query':q,**({'library_input':library_input}if library_input else {})}
     def update():

@@ -7,14 +7,15 @@ CONTROL='ca7ec9655a33a94760a096c088080319c72cc847c2cbe240b05fb3d64a8ee3ca'
 CORE='5ffbc42681f17ae388f77fc2bb8d9aca3fd918025828eff6c68b79e58c4fae73'
 def h(b):return hashlib.sha256(b).hexdigest()
 def invoke(a,*,root,bounded,need,canon,parse,file_pin,core_identity,core_call,publish_files):
-    need(a.from_language=='cpp' and a.to_language=='bind' and a.profile in ('cpp-gcc14-closed','cpp-gcc14-control'),'E_PROFILE','explicit supported C++ import profile required')
+    need(a.from_language=='cpp' and a.to_language=='bind' and a.profile in ('cpp-gcc14-closed','cpp-gcc14-control','cpp-gcc14-width'),'E_PROFILE','explicit supported C++ import profile required')
     need(a.output and not any((a.apply_to,a.identity_map,a.expect_map_sha256,a.entry,a.notes,a.notes_out,a.runtime_out,a.pin,a.c_abi,a.typescript_dir)),'E_INPUT','C++ semantic import creates ordinary graph, map and IR only; no authority mutation')
     need(isinstance(a.cpp_namespace,str) and re.fullmatch(r'[A-Za-z0-9_.-]{1,128}',a.cpp_namespace) and isinstance(a.cpp_entry_symbol,str) and re.fullmatch(r'_Z[A-Za-z0-9_]+',a.cpp_entry_symbol),'E_INPUT','explicit C++ namespace and exact GCC entry symbol required')
     base=root/'bind-cpp-executable-v32/translate_cpp.py';mapper=root/'bind-cpp-semantic-v27/inspect_cpp.py'
-    selected_control=a.profile=='cpp-gcc14-control'
-    tool=root/'bind-cpp-control-v34/translate_control.py' if selected_control else base
+    selected_control=a.profile=='cpp-gcc14-control';selected_width=a.profile=='cpp-gcc14-width'
+    tool=root/'bind-cpp-width-v53/translate_control.py' if selected_width else root/'bind-cpp-control-v34/translate_control.py' if selected_control else base
     def verify():
-        need(base.is_file() and mapper.is_file() and h(base.read_bytes())==SHA and h(mapper.read_bytes())==MAPPER and tool.is_file() and h(tool.read_bytes())==(CONTROL if selected_control else SHA),'E_ENGINE','exact C++ semantics mapper differs')
+        need(base.is_file() and mapper.is_file() and h(base.read_bytes())==SHA and h(mapper.read_bytes())==MAPPER and tool.is_file() and h(tool.read_bytes())==('816e17bcc0afd1047841e1a9246011256ac1b4637798d6547a9ba6adbe913923' if selected_width else CONTROL if selected_control else SHA),'E_ENGINE','exact C++ semantics mapper differs')
+        if selected_width:need(h((tool.parent/'translate_cpp.py').read_bytes())=='da4dc834831d25caf33d57367556c9c1c190248308f95079009a142cc52bc066','E_ENGINE','exact C++ width semantic base differs')
     verify()
     core,core_sha=core_identity(a);need(core_sha==CORE,'E_ENGINE','exact supported C++ import core required')
     raw=bounded(a.source);raw_sha=h(raw)

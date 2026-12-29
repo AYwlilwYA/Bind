@@ -29,18 +29,27 @@ def bounded(p):
 
 def register(sub,core):
     p=sub.add_parser('translate-language',help='explicit checked Python/C subset ↔ Bind, official AST TypeScript subset → Bind')
-    p.add_argument('--from',dest='from_language',required=True,choices=('bind','python','c','typescript','cpp'))
-    p.add_argument('--to',dest='to_language',required=True,choices=('bind','python','c','cpp'))
+    p.add_argument('--from',dest='from_language',required=True,choices=('bind','python','c','typescript','cpp','java'))
+    p.add_argument('--to',dest='to_language',required=True,choices=('bind','python','c','cpp','java','typescript'))
     p.add_argument('--source',required=True,type=Path,help='existing source or exact Bind source file, not a workspace edit')
     dest=p.add_mutually_exclusive_group(required=True)
     dest.add_argument('--output','-o',type=Path,help='new output file; never overwrite')
     dest.add_argument('--apply-to',type=Path,help='explicit ordinary Bind file CAS (requires exact file pin and map SHA; never workspace commit)')
-    p.add_argument('--profile',choices=(*COMP,'c-fixed32-multi','c-fixed32-const-data-multi','c-fixed32-mutable-data-multi','c-fixed-width','c-fixed-width-multi','typescript-checked-i64-sdk','typescript-number-f64','cpp-gcc14-closed','cpp-gcc14-control'),help='explicit source profile; C defaults to legacy i64, fixed32 requires flag or exact typed32 map; TypeScript requires checked-i64 SDK or number-f64 profile')
+    p.add_argument('--profile',choices=(*COMP,'c-fixed32-multi','c-fixed32-const-data-multi','c-fixed32-mutable-data-multi','c-fixed-width','c-fixed-width-multi','typescript-checked-i64-sdk','typescript-number-f64','typescript-readonly-package-v1','typescript-readonly-generic-project-v1','cpp-gcc14-closed','cpp-gcc14-control','cpp-gcc14-width','cpp-libclang19-pod-value','cpp-libclang19-enum-value','c-lp64-closed-callback','c-lp64-local-struct','c-gcc14-closed-ssa','java-javac21-static','java-javac21-record-value','java-javac21-record-project','java-javac21-sealed-record-project','java-javac21-role-sum-project','java-javac21-managed','java-javac21-ownership','java-javac21-object','java-javac21-composition','java-javac21-arrays','java-javac21-exceptions','java-javac21-sum-exceptions'),help='explicit source profile; C defaults to legacy i64, fixed32 requires flag or exact typed32 map; TypeScript requires checked-i64 SDK or number-f64 profile')
     p.add_argument('--c-abi',choices=('lp64-signed-char','lp64-unsigned-char'),help='exact ABI for explicit c-fixed-width only')
     p.add_argument('--identity-map',type=Path,help='exact multi-TU identity map on derived project export')
     p.add_argument('--expect-map-sha256',help='canonical projection-map hash, mandatory for apply-to')
     p.add_argument('--entry',help='explicit stable entry DefID (import direction only)')
     p.add_argument('--map',type=Path,help='input identity map on legacy import; output map on export or TypeScript AST import (default OUTPUT.map.json)')
+    p.add_argument('--java-managed-selection',choices=('all','compact'),help='explicit reviewed managed JDK binding subset; no run grants')
+    p.add_argument('--java-namespace',help='explicit stable identity namespace for Java static import')
+    p.add_argument('--java-entry-name',help='actual Java static method entry name')
+    p.add_argument('--java-entry-descriptor',help='actual JVM primitive method descriptor for exact overload selection')
+    p.add_argument('--java-base-source',type=Path,help='exact earlier ordinary source identified by Java origin map when projecting an edited graph')
+    p.add_argument('--c-struct-namespace',help='explicit stable namespace for closed C local struct import')
+    p.add_argument('--c-struct-base-source',type=Path,help='exact earlier Bind graph for C struct projection')
+    p.add_argument('--c-callback-namespace',help='explicit stable namespace for closed C callback import')
+    p.add_argument('--c-callback-base-source',type=Path,help='earlier exact ordinary Bind authority of prior closed C callback mapping when edited')
     p.add_argument('--cpp-namespace',help='explicit stable namespace for closed GCC C++ import')
     p.add_argument('--cpp-entry-symbol',help='exact actual GCC mangled entry symbol for closed C++ import')
     p.add_argument('--cpp-base-source',type=Path,help='exact earlier ordinary Bind graph identified by prior C++ identity map; required when current graph changed')
@@ -51,6 +60,8 @@ def register(sub,core):
     p.add_argument('--expect-input-sha256',help='exact raw input file identity')
     p.add_argument('--pin',type=Path,help='exact detached Bind source ProgramPin on export or explicit file CAS')
     p.add_argument('--core',type=Path,default=core);p.add_argument('--core-sha256')
+    import standard_language_translation as st
+    st.register(p);p.set_defaults(standard_default_core=core)
     return p
 
 class PublicationUncertain(Exception):
@@ -203,6 +214,49 @@ def invoke_multitu(a,*,core_identity,core_call,file_pin,pin_validate,read_json,p
                 'authority_scope':'new_checked_source_candidate_not_workspace_commit' if inbound else 'derived_multitu_text_projection_not_second_authority','translation_evidence':notes},0
     except mod.Error as e:return {**e.data(),'published':False,'profile_selection':a.profile},1
 def invoke(a,*,core_identity,core_call,file_pin,pin_validate,read_json,parse,publish_files):
+    if getattr(a,'standard',None) is not None:
+        need(rawsha(H/'standard_language_translation.py')=='0fe508e276f91b1a8d97a38fc6ecdc7fa0d29f3ac8060180c333b774a16964ba' and rawsha(H/'normalize_translation_candidate.py')=='b3f3f75e4a2f5e8dbadacc9f0335735098c647c2abf20fc6efaa1ed014c28dd9','E_ENGINE','pinned standard translation bridge differs; no fallback')
+        import standard_language_translation as st
+        return st.invoke(a,root=R,bounded=bounded,need=need,canon=canon,parse=parse,legacy=invoke,core_identity=core_identity,file_pin=file_pin,pin_validate=pin_validate,read_json=read_json,core_call=core_call,publish_files=publish_files)
+    need(a.profile not in ('typescript-readonly-package-v1','typescript-readonly-generic-project-v1') and a.to_language!='typescript','E_PROFILE','readonly TypeScript reverse/project translation requires explicit --standard bind-0.1; no legacy fallback')
+    need(not any(getattr(a,k,None) for k in ('source_dialect','source_abi','target_package','target_version','standard_base_source')),'E_INPUT','standard translation options require explicit --standard bind-0.1')
+    if a.profile=='c-lp64-local-struct':
+        import c_struct_cli
+        return c_struct_cli.invoke(a,root=R,bounded=bounded,need=need,canon=canon,parse=parse,read_json=read_json,file_pin=file_pin,pin_validate=pin_validate,core_identity=core_identity,core_call=core_call,publish_files=publish_files)
+    need(not any((a.c_struct_namespace,a.c_struct_base_source)),'E_INPUT','C struct options require explicit local struct profile')
+    if a.profile=='c-gcc14-closed-ssa':
+        import c_gcc_ssa_cli
+        return c_gcc_ssa_cli.invoke(a,root=R,bounded=bounded,need=need,canon=canon,parse=parse,core_identity=core_identity,core_call=core_call,publish_files=publish_files,file_pin=file_pin,pin_validate=pin_validate,read_json=read_json)
+    if a.profile=='java-javac21-sum-exceptions':
+        import java_sum_exceptions_cli
+        return java_sum_exceptions_cli.invoke(a,root=R,bounded=bounded,need=need,canon=canon,parse=parse,core_identity=core_identity,core_call=core_call,publish_files=publish_files)
+    if a.profile=='java-javac21-exceptions':
+        import java_exceptions_cli
+        return java_exceptions_cli.invoke(a,root=R,bounded=bounded,need=need,canon=canon,parse=parse,core_identity=core_identity,core_call=core_call,publish_files=publish_files)
+    if a.profile=='java-javac21-arrays':
+        import java_arrays_cli
+        return java_arrays_cli.invoke(a,root=R,bounded=bounded,need=need,canon=canon,parse=parse,core_identity=core_identity,core_call=core_call,publish_files=publish_files)
+    if a.profile=='java-javac21-composition':
+        import java_composition_cli
+        return java_composition_cli.invoke(a,root=R,bounded=bounded,need=need,canon=canon,parse=parse,core_identity=core_identity,core_call=core_call,publish_files=publish_files)
+    if a.profile=='java-javac21-object':
+        import java_object_cli
+        return java_object_cli.invoke(a,root=R,bounded=bounded,need=need,canon=canon,parse=parse,core_identity=core_identity,core_call=core_call,publish_files=publish_files)
+    if a.profile=='java-javac21-ownership':
+        import java_ownership_cli
+        return java_ownership_cli.invoke(a,root=R,bounded=bounded,need=need,canon=canon,parse=parse,core_identity=core_identity,core_call=core_call,publish_files=publish_files)
+    if a.profile=='java-javac21-managed':
+        import java_managed_cli
+        return java_managed_cli.invoke(a,root=R,bounded=bounded,need=need,canon=canon,parse=parse,core_identity=core_identity,core_call=core_call,publish_files=publish_files)
+    need(a.java_managed_selection is None,'E_INPUT','managed selection applies only to explicit Java managed profile')
+    if a.from_language=='java' or a.to_language=='java' or a.profile=='java-javac21-static':
+        import java_static_cli
+        return java_static_cli.invoke(a,root=R,bounded=bounded,need=need,canon=canon,parse=parse,read_json=read_json,file_pin=file_pin,pin_validate=pin_validate,core_identity=core_identity,core_call=core_call,publish_files=publish_files)
+    need(all(getattr(a,k,None) is None for k in ('java_namespace','java_entry_name','java_entry_descriptor','java_base_source')),'E_INPUT','Java options apply only to explicit Java static profile')
+    if a.profile=='c-lp64-closed-callback':
+        import c_callback_cli
+        return c_callback_cli.invoke(a,root=R,bounded=bounded,need=need,canon=canon,parse=parse,read_json=read_json,file_pin=file_pin,pin_validate=pin_validate,core_identity=core_identity,core_call=core_call,publish_files=publish_files)
+    need(getattr(a,'c_callback_namespace',None) is None and getattr(a,'c_callback_base_source',None) is None,'E_INPUT','C callback options apply only to explicit closed callback profile')
     if a.to_language=='cpp':
         import cpp_projection_cli
         return cpp_projection_cli.invoke(a,root=R,bounded=bounded,need=need,canon=canon,parse=parse,read_json=read_json,file_pin=file_pin,pin_validate=pin_validate,core_identity=core_identity,core_call=core_call,publish_files=publish_files)

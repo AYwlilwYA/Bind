@@ -9,14 +9,16 @@ CONTROL_EXPORT='0baa93f9d71abe4a222b0216a4ee6c021f1a136a1c8f7319f32a5e35f3669f2f
 CORE='5ffbc42681f17ae388f77fc2bb8d9aca3fd918025828eff6c68b79e58c4fae73'
 def h(b):return hashlib.sha256(b).hexdigest()
 def invoke(a,*,root,bounded,need,canon,parse,read_json,file_pin,pin_validate,core_identity,core_call,publish_files):
-    need(a.from_language=='bind' and a.to_language=='cpp' and a.profile in ('cpp-gcc14-closed','cpp-gcc14-control'),'E_PROFILE','explicit same-origin supported C++ projection profile only')
+    need(a.from_language=='bind' and a.to_language=='cpp' and a.profile in ('cpp-gcc14-closed','cpp-gcc14-control','cpp-gcc14-width'),'E_PROFILE','explicit same-origin supported C++ projection profile only')
     need(a.output and a.identity_map and not any((a.apply_to,a.entry,a.notes,a.notes_out,a.runtime_out,a.c_abi,a.typescript_dir,a.cpp_namespace,a.cpp_entry_symbol)),'E_INPUT','C++ projection requires existing identity map and new output paths only; no authority changes')
     base_tool=root/'bind-cpp-roundtrip-v33/export_cpp.py';imp=root/'bind-cpp-executable-v32/translate_cpp.py';mapper=root/'bind-cpp-semantic-v27/inspect_cpp.py'
-    selected_control=a.profile=='cpp-gcc14-control'
-    tool=root/'bind-cpp-control-v34/export_control.py' if selected_control else base_tool
+    selected_control=a.profile=='cpp-gcc14-control';selected_width=a.profile=='cpp-gcc14-width'
+    tool=root/'bind-cpp-width-v53/export_control.py' if selected_width else root/'bind-cpp-control-v34/export_control.py' if selected_control else base_tool
     def verify():
         for p,s in ((base_tool,SHA),(imp,IMPORT),(mapper,MAPPER))+(((tool,CONTROL_EXPORT),(root/'bind-cpp-control-v34/translate_control.py',CONTROL_IMPORT)) if selected_control else ()):
             need(p.is_file() and h(p.read_bytes())==s,'E_ENGINE','exact C++ projection component differs')
+        if selected_width:
+            for name,digest in {'translate_cpp.py': 'da4dc834831d25caf33d57367556c9c1c190248308f95079009a142cc52bc066', 'translate_control.py': '816e17bcc0afd1047841e1a9246011256ac1b4637798d6547a9ba6adbe913923', 'export_cpp.py': 'a27e849ab42cf96c62299f6c985502eff4b91d1c59609ea5402e956cda904d81', 'export_control.py': '3379f63014c31de6f4bc7d06b4936d301ff88c15e10e9d6ed1ae47cc25557daf'}.items():need(h((tool.parent/name).read_bytes())==digest,'E_ENGINE','exact C++ width projection component differs')
     verify();core,core_sha=core_identity(a);need(core_sha==CORE,'E_ENGINE','exact supported C++ projection core required')
     raw=bounded(a.source);raw_sha=h(raw);prior=bounded(a.identity_map);prior_sha=h(canon(parse(prior)))
     base=a.cpp_base_source or a.source;br=bounded(base)

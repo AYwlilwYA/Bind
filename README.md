@@ -1,5 +1,7 @@
 # Bind
 
+**最新原创源码预览：V55 / 冻结语言标准 Bind 0.1。** [新手、源码构建、当前能力与限制](v24/docs/V55-SOURCE-PREVIEW.zh-CN.md)。本仓库仍不含完整安装包和原生 kit；使用旧版指引时请注意其实现版本。
+
 ## 中文新手入口（第一次使用 Bind）
 
 没学过编程，也可以先从实际运行第一个程序开始。
@@ -26,7 +28,7 @@
 
 ## Start here
 
-The [Chinese beginner guide](v24/docs/START-HERE.zh-CN.md) explains installation and the first runnable program. The current V31 source preview is [documented here](v24/README.md); it is not a complete installed historical kit.
+The [Chinese beginner guide](v24/docs/START-HERE.zh-CN.md) explains installation and the first runnable program. The current V55 source preview is [documented here](v24/docs/V55-SOURCE-PREVIEW.zh-CN.md); it is not a complete installed runtime kit.
 
 **An AI-native object-graph programming language for semantic constraints and native compilation.**
 
@@ -40,7 +42,7 @@ Bind represents a program as structured definitions, stable references, typed po
 - **Business constraints**: a separately supplied validation policy can reject a structurally valid change before publication.
 - **Host capabilities**: typed C ABI providers and callbacks are explicitly granted; library compatibility is separate from program semantics.
 
-## Latest development source preview: V31
+## Historical source preview record: V31
 
 The [V31 incremental source preview](v24/README.md) adds typed exhaustive exits, precise authenticated semantic read, explicit interpreted cross-call causal evidence and repair, visual stable-node signature editing, bounded C++ control import/projection, pure UTC and Args libraries, and a separately bounded large-native experiment. It is not the full historical V31 runtime kit; exact-pinned optional profiles require separately installed verified artifacts. The original V1.1 quickstart below is unchanged.
 

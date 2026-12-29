@@ -1,0 +1,160 @@
+"""Bounded standard workbench presentation from one actual accepted snapshot.
+No additional executable source, registry, evaluator or persisted index.
+Current query uses exact source scan; this is not an authenticated sparse index.
+"""
+from flat_profile import pin,sha,canon,need
+from unified_project_profile import views,query as authoritative_query
+
+def query(s,req):
+    # The original authority validates identity registries and transport first.
+    src=s['source']
+    implementation=s['relation_report']['editor_profile']
+    # LockedDirectProfile deliberately retains its exact base relation_report
+    # editor_profile for unchanged base verification. The verified locked
+    # snapshot adds original lock provenance + exact locked engine pin.
+    if 'library_lock_provenance'in s['relation_report']:
+        import standard_locked_project as locked_profile
+        from pathlib import Path
+        from flat_profile import file_sha
+        need(implementation=='standard-0.1-workbench-direct-large' and s['engine_pins'].get('locked_direct_project')==file_sha(Path(locked_profile.__file__).resolve()),
+             'E_PIN','exact locked authority metadata/component differs')
+        implementation='standard-0.1-workbench-direct-large-locked'
+    if implementation=='standard-0.1-workbench-direct-callable':
+        from standard_direct_callable import query as direct_query,wire_from_direct,defs_raw
+        from standard_large_project import views as matching_views
+    elif implementation=='standard-0.1-workbench-direct-large-locked':
+        from standard_locked_project import query as direct_query,wire_from_direct
+        from standard_direct_large import defs_raw
+        from standard_large_project import views as matching_views
+    elif implementation=='standard-0.1-workbench-direct-virtual':
+        from standard_direct_virtual import query as direct_query,wire_from_direct,defs_raw
+        from standard_virtual_project import views as matching_views
+    elif implementation=='standard-0.1-workbench-direct-graph-move':
+        import standard_graph_move as move
+        from standard_direct_large import wire_from_direct,defs_raw
+        from standard_large_project import views as matching_views
+        from pathlib import Path
+        from flat_profile import file_sha
+        need(s['engine_pins'].get('graph_relocation_editor')==file_sha(Path(move.__file__).resolve()),'E_PIN','exact accepted graph relocation editor differs')
+        direct_query=move.query
+    elif implementation=='standard-0.1-workbench-direct-signature-lifecycle':
+        import standard_signature_lifecycle as signature
+        from standard_direct_large import wire_from_direct,defs_raw
+        from standard_large_project import views as matching_views
+        from pathlib import Path
+        from flat_profile import file_sha
+        need(s['engine_pins'].get('static_signature_lifecycle')==file_sha(Path(signature.__file__).resolve()),'E_PIN','exact static signature lifecycle editor differs')
+        direct_query=signature.query
+    elif implementation=='standard-0.1-workbench-direct-project-clipboard':
+        import standard_project_clipboard as clipboard
+        from standard_direct_large import wire_from_direct,defs_raw
+        from standard_large_project import views as matching_views
+        from pathlib import Path
+        from flat_profile import file_sha
+        need(s['engine_pins'].get('project_clipboard_editor')==file_sha(Path(clipboard.__file__).resolve()),'E_PIN','exact accepted cross-project clipboard editor differs')
+        direct_query=clipboard.query
+    elif implementation=='standard-0.1-workbench-direct-control-clipboard':
+        import standard_control_clipboard_project as clipboard
+        from standard_direct_large import wire_from_direct,defs_raw
+        from standard_large_project import views as matching_views
+        from pathlib import Path
+        from flat_profile import file_sha
+        need(s['engine_pins'].get('graph_control_clipboard_editor')==file_sha(Path(clipboard.__file__).resolve()),'E_PIN','exact accepted control clipboard editor differs')
+        direct_query=clipboard.query
+    elif implementation=='standard-0.1-workbench-direct-clipboard':
+        import standard_clipboard_project as clipboard
+        from standard_direct_large import wire_from_direct,defs_raw
+        from standard_large_project import views as matching_views
+        from pathlib import Path
+        from flat_profile import file_sha
+        need(s['engine_pins'].get('graph_clipboard_editor')==file_sha(Path(clipboard.__file__).resolve()),'E_PIN','exact accepted graph clipboard editor differs')
+        direct_query=clipboard.query
+    elif implementation=='standard-0.1-workbench-direct-definition':
+        import standard_definition_project as definition
+        from standard_direct_large import wire_from_direct,defs_raw
+        from standard_large_project import views as matching_views
+        from pathlib import Path
+        from flat_profile import file_sha
+        need(s['engine_pins'].get('definition_lifecycle_editor')==file_sha(Path(definition.__file__).resolve()),'E_PIN','exact accepted definition editor component differs')
+        direct_query=definition.query
+    elif implementation=='standard-0.1-workbench-direct-statement':
+        from standard_statement_project import query as direct_query
+        from standard_direct_large import wire_from_direct,defs_raw
+        from standard_large_project import views as matching_views
+        from pathlib import Path
+        from flat_profile import file_sha
+        import standard_statement_project as statement
+        need(s['engine_pins'].get('stable_statement_editor')==file_sha(Path(statement.__file__).resolve()),'E_PIN','exact accepted statement editor component differs')
+    elif implementation=='standard-0.1-workbench-direct-multi-entry-exported':
+        import standard_multi_entry_exported as multi
+        from standard_direct_large import wire_from_direct,defs_raw
+        from standard_large_project import views as matching_views
+        from pathlib import Path
+        from flat_profile import file_sha
+        need(s['engine_pins'].get('multi_entry_exported_project')==file_sha(Path(multi.__file__).resolve()),'E_PIN','exact accepted multi-entry exported component differs')
+        direct_query=multi.query
+    elif implementation=='standard-0.1-workbench-direct-multi-entry':
+        import standard_multi_entry as multi
+        from standard_direct_large import wire_from_direct,defs_raw
+        from standard_large_project import views as matching_views
+        from pathlib import Path
+        from flat_profile import file_sha
+        need(s['engine_pins'].get('multi_entry_project')==file_sha(Path(multi.__file__).resolve()),'E_PIN','exact accepted multi-entry component differs')
+        direct_query=multi.query
+    elif implementation=='standard-0.1-workbench-direct-large':
+        from standard_direct_large import query as direct_query,wire_from_direct,defs_raw
+        from standard_large_project import views as matching_views
+    elif implementation=='standard-0.1-workbench-direct':
+        from direct_port_project import query as direct_query,wire_from_direct,defs_raw
+        matching_views=views
+    else:need(implementation=='standard-0.1-workbench','E_SCOPE','exact known standard workbench authority required')
+    if implementation!='standard-0.1-workbench':
+        wire,_,_=wire_from_direct(src);orig,_=matching_views(wire);defs=defs_raw(src);adapter=direct_query
+    else:orig,defs=views(src);adapter=authoritative_query
+    meta=adapter(s,{'relation':'standard-project','max_bytes':65536});rel=req.get('relation')
+    locked=set()
+    if implementation=='standard-0.1-workbench-direct-large-locked':
+        proof=s['relation_report']['library_lock_provenance']
+        locked={(p['id'],p['version'])for p in proof['locked_dependencies']}
+    def is_locked(f):return (orig[f]['package'],orig[f]['version'])in locked
+    cap=req.get('max_bytes',16384);need(type(cap)is int and 1024<=cap<=65536,'E_QUERY','exact view byte cap')
+    out={'ok':True,'program':pin(s),'relation':rel,'scope':'actual canonical source metadata; full accepted source validation, no sparse read claim'}
+    if rel=='standard-workbench-navigation':
+        need(set(req)<={'relation','max_bytes','offset','limit'}and type(req.get('offset',0))is int and type(req.get('limit',48))is int,'E_QUERY','exact navigation page')
+        rows=[{'kind':'definition','id':f,'package':orig[f]['package'],'version':orig[f]['version'],'module':orig[f]['module'],'role_scoped':f in src['role_scope'],'locked_dependency':is_locked(f)}for f in sorted(defs)]
+        if implementation=='standard-0.1-workbench-direct-definition':
+            m=definition.metadata(s)
+            for r in rows:r['display_name']=definition.display(s,r['id'],m)
+        off=req.get('offset',0);limit=req.get('limit',48);need(0<=off<=len(rows)and 1<=limit<=128,'E_QUERY','bounded navigation page')
+        if implementation=='standard-0.1-workbench-direct-definition':
+            ids=sorted(m['retired']);out['retired_definitions']={'count':len(ids),'ids':ids[:64],'omitted':max(0,len(ids)-64),'sha256':sha(ids)}
+        out.update(total=len(rows),offset=off,rows=[],next_offset=off if off<len(rows)else None,
+                   entry=src['entry']['package']+'@'+src['entry']['version']+'::'+src['entry']['def'])
+        for i,r in enumerate(rows[off:off+limit],off):
+            out['rows'].append(r);out['next_offset']=i+1 if i+1<len(rows)else None
+            if len(canon(out))+1>cap:out['rows'].pop();out['next_offset']=i;break
+        need(out['rows'] or off==len(rows),'E_BUDGET','single definition metadata exceeds budget')
+    elif rel=='standard-workbench-definition':
+        need(set(req)<={'relation','definition_id','max_bytes'}and isinstance(req.get('definition_id'),str),'E_QUERY','one exact DefID')
+        f=req['definition_id'];need(f in defs,'E_REFERENCE','unknown exact original definition')
+        v=defs[f];p=adapter(s,{'relation':'standard-ports','definition_id':f,'max_bytes':65536})
+        out.update(definition_id=f,definition_sha256=sha(v),ports=p['ports'],returns=v.get('returns'),exits=v.get('exits'),
+                   type_params=v.get('type_params',[]),role_scoped=f in src['role_scope'],locked_dependency=is_locked(f),node_registry_sha256=meta['identity_registry_sha256'],
+                   port_registry_sha256=meta['port_registry_sha256'])
+        if implementation=='standard-0.1-workbench-direct-definition':
+            m=definition.metadata(s);out.update(display_name=definition.display(s,f,m),created_revision=m['created'].get(f,{}).get('created_revision',1),placement={k:orig[f][k]for k in ('package','version','module')})
+    elif rel=='standard-workbench-roles':
+        need(set(req)<={'relation','max_bytes'},'E_QUERY','exact role navigation')
+        out.update(roles=[{'role_id':i,'name':v['name'],'field_count':len(v['fields'])}for i,v in sorted(src['types'].items())])
+    elif rel=='standard-workbench-evidence':
+        need(set(req)<={'relation','max_bytes'},'E_QUERY','exact accepted Gate evidence')
+        g=s['gate'];need(g['status']=='tested'and g['program_sha']==sha(src)and g['transport_source_sha256']==meta['transport_source_sha256'],'E_PIN','exact gate and source')
+        out.update(approved_policy_sha256=g['spec_sha'],checked_ir_sha256=g['checked']['checked_ir_sha256'],transport_source_sha256=g['transport_source_sha256'],
+                   cases=[{'id':c['id'],'entry':c['entry'],'steps':c['actual'].get('steps'),'same_value':c['actual_sha256']==c['expected_sha256']}for c in g['cases']],
+                   evidence_kind='stored_actual_independent_case_executions_not_branch_trace_or_all_input_proof')
+        if implementation=='standard-0.1-workbench-direct-virtual':
+            out['virtual_scope']={'sha256':g['virtual_execution_scope_sha256'],'state_publish_scope':g['state_publish_scope']}
+            out['virtual_cases']=[{'id':c['id'],'status':c['virtual_observation']['status'],'source_ir_actual_agreement':c['virtual_observation']['source_ir_actual_agreement'],'actual_revision':c['virtual_observation']['actual_revision'],'actual_trace_event_count':len(c['virtual_observation']['source']['trace']['events'])}for c in g['cases']]
+    else:raise RuntimeError('Internal standard workbench relation not routed')
+    need(len(canon(out))+1<=cap,'E_BUDGET','exact workbench metadata exceeds budget')
+    return out

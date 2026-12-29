@@ -1,0 +1,59 @@
+--- a/src/load_v5.cpp
++++ b/src/load_v5.cpp
+@@ -898,6 +898,22 @@
+   charge(t,zone[pc].size()+zone[size_t(f.code[pc].a)].size()+1,f.id);
+   check(zone[pc]==zone[size_t(f.code[pc].a)],"crossing match/atomic lexical regions",f.code[pc].path);
+  }
++ // A single syntactic predecessor contributes its *current* transfer,
++ // not two alternative paths. Keeping stale successive worklist facts at
++ // a straight-line node can erase the proof that an empty list widened to
++ // an exact protected product (e.g. a record built after a loop).
++ // Count all possible edges, including the virtual function-entry edge;
++ // multi-predecessor nodes must still use the invariant flow join below.
++ std::vector<size_t> predecessors(n,0);predecessors[0]=1;
++ auto incoming=[&](size_t to){if(to<n){charge(t,1,f.id);++predecessors[to];}};
++ for(size_t pc=0;pc<n;++pc){
++  const auto& i=f.code[pc];
++  if(i.op==Op::End)continue;
++  if(i.op==Op::Jump)incoming(size_t(i.a));
++  else if(i.op==Op::JumpFalse){incoming(size_t(i.a));incoming(pc+1);}
++  else if(i.op==Op::Match){for(auto to:i.edges)incoming(to);}
++  else incoming(pc+1);
++ }
+  std::vector<std::optional<State>> states(n);std::deque<size_t> todo;std::vector<bool> queued(n,false);
+  State first;first.locals.resize(f.locals.size());
+  for(size_t k=0;k<f.ports.size();++k)first.locals[k]={t.sigs[fid].params[k],true};
+@@ -911,12 +927,18 @@
+    if(!states[to]){limit(size<=STATE_CELLS-cells,"proof state storage",f.id);cells+=size;states[to]=std::move(out);changed=true;}
+    else{
+     auto& old=*states[to];check(old.stack.size()==out.stack.size(),"stack height at join",f.id);
++    if(predecessors[to]==1){
++     // Straight-line transfer supersedes its own earlier approximation.
++     // No facts from distinct CFG paths can be overwritten here.
++     if(old.stack!=out.stack||old.locals!=out.locals){old=std::move(out);changed=true;}
++    }else{
+     for(size_t k=0;k<old.stack.size();++k){
+      Fact x{pool.flow_join(old.stack[k].type,out.stack[k].type,old.stack[k].literal==DirectEmptyList,out.stack[k].literal==DirectEmptyList,f.id),old.stack[k].literal==out.stack[k].literal?old.stack[k].literal:-1};
+      if(x!=old.stack[k]){old.stack[k]=x;changed=true;}}
+     for(size_t k=0;k<old.locals.size();++k){
+      auto a=old.locals[k],b=out.locals[k];Local x{a.def&&b.def?pool.flow_join(a.def,b.def,a.empty_list,b.empty_list,f.id):0,a.live||b.live,a.def&&b.def&&a.empty_list&&b.empty_list};
+      if(x!=a){old.locals[k]=x;changed=true;}}
++    }
+    }
+    if(changed&&!queued[to]){todo.push_back(to);queued[to]=true;}
+   }
+@@ -929,7 +951,13 @@
+   // terminal paths; unlike an arbitrary dead-end wire, both execute a
+   // real terminal runtime operation.
+   if(f.code[pc].op==Op::End||(f.code[pc].op==Op::Prim&&next.empty()))terminated=true;
+-  for(auto& [to,out]:next)edge(zone,f,pc,to,out);
++  for(auto& [to,out]:next){
++   edge(zone,f,pc,to,out);
++   // Final independently verified transfer must agree with the recorded
++   // straight-line state; no optimistic/stale witness can survive.
++   if(predecessors[to]==1)check(states[to]&&states[to]->stack==out.stack&&states[to]->locals==out.locals,
++                               "single-predecessor CFG state is not a fixed point",f.id);
++  }
+  }
+  // Reject dead operand-consuming typed instructions: their row shape
+  // alone does not establish a checked operand identity. ConstInt is

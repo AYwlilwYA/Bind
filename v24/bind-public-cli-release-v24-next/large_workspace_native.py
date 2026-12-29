@@ -1,0 +1,131 @@
+"""Compile an exact accepted pure typed bundle using existing large cache.
+Caches machine objects, never approval, source, checked IR or a Gate result.
+Every build, including warm hits, revalidates the original approved cases
+on actual VM and native executable and runs independent whole IR/link audit.
+"""
+from __future__ import annotations
+import json,os,hashlib,subprocess,tempfile,shutil,stat
+from pathlib import Path
+from experiments.object_view import Error,need,canon,sha
+from workspace_native import proc_json,raw
+PROFILE='typed-bundle-edit-v1'
+CORE='72505742891ee17969691164a8c8d711dd17690e85184164daa7f55d9fc9f6c8'
+def register(subs):
+    p=subs.add_parser('compile-large-workspace',help='exact accepted ordinary typed bundle, native all old policy cases, optional existing cache')
+    p.add_argument('--workspace',type=Path,required=True);p.add_argument('--pin',type=Path,required=True);p.add_argument('--historical',action='store_true')
+    p.add_argument('--output','-o',type=Path,required=True);p.add_argument('--manifest',type=Path)
+    p.add_argument('--cache',action='store_true',help='existing authenticated machine object cache; never caches Gate results')
+def invoke(args,Workspace,exact_config,read_json,cli,publish_files):
+    config=exact_config(args.workspace);need(config.get('kind')=='flat'and config.get('edit_profile')in (PROFILE,'typed-bundle-node-edit-v1','typed-bundle-port-edit-v1','typed-bundle-record-edit-v1','typed-bundle-record-lifecycle-v1','nominal-role-bundle-v1','composed-role-bundle-v1','shared-role-lifecycle-v1','role-workbench-v1','standard-0.1-workbench','standard-0.1-workbench-direct','standard-0.1-workbench-direct-large','standard-0.1-workbench-direct-statement','standard-0.1-workbench-direct-definition','standard-0.1-workbench-direct-definition-migration','standard-0.1-workbench-direct-clipboard','standard-0.1-workbench-direct-control-clipboard','standard-0.1-workbench-direct-signature-lifecycle','standard-0.1-workbench-direct-graph-move','standard-0.1-workbench-direct-project-clipboard','standard-0.1-workbench-direct-callable','standard-0.1-workbench-direct-large-locked'),'E_SCOPE','explicit pure typed bundle workspace required; declared guards not admitted by large native driver')
+    out=args.output.absolute();manifest=(args.manifest or Path(str(out)+'.manifest.json')).absolute()
+    need(out.resolve()!=manifest.resolve()and not os.path.lexists(out)and not os.path.lexists(manifest)and out.parent.is_dir()and manifest.parent.is_dir(),'E_OUTPUT','new ELF and manifest with existing distinct parent directories required')
+    ws=Workspace(config);cli=Path(cli).resolve();clih=raw(cli)
+    try:
+        from typed_bundle_profile import BundleProfile
+        if config['edit_profile']=='standard-0.1-workbench-direct-callable':
+            from standard_direct_callable import DirectProfile
+            need(type(ws.impl.profile)is DirectProfile,'E_ENGINE','same exact declared callable standard Project required')
+        elif config['edit_profile']=='standard-0.1-workbench-direct-large-locked':
+            from standard_locked_project import LockedDirectProfile
+            need(type(ws.impl.profile)is LockedDirectProfile,'E_ENGINE','same exact locked standard Project required')
+        elif config['edit_profile']=='standard-0.1-workbench-direct-clipboard':
+            from standard_clipboard_project import Profile
+            need(type(ws.impl.profile)is Profile,'E_ENGINE','same exact graph clipboard standard Project required')
+        elif config['edit_profile']=='standard-0.1-workbench-direct-control-clipboard':
+            from standard_control_clipboard_project import Profile
+            need(type(ws.impl.profile)is Profile,'E_ENGINE','same exact graph clipboard standard Project required')
+        elif config['edit_profile']=='standard-0.1-workbench-direct-signature-lifecycle':
+            from standard_signature_lifecycle import Profile
+            need(type(ws.impl.profile)is Profile,'E_ENGINE','same exact graph clipboard standard Project required')
+        elif config['edit_profile']=='standard-0.1-workbench-direct-graph-move':
+            from standard_graph_move import Profile
+            need(type(ws.impl.profile)is Profile,'E_ENGINE','same exact graph clipboard standard Project required')
+        elif config['edit_profile']=='standard-0.1-workbench-direct-project-clipboard':
+            from standard_project_clipboard import Profile
+            need(type(ws.impl.profile)is Profile,'E_ENGINE','same exact graph clipboard standard Project required')
+        elif config['edit_profile']=='standard-0.1-workbench-direct-definition-migration':
+            from standard_existing_definition_project import Profile
+            need(type(ws.impl.profile)is Profile,'E_ENGINE','same exact original definition migration standard Project required')
+        elif config['edit_profile']=='standard-0.1-workbench-direct-definition':
+            from standard_definition_project import Profile
+            need(type(ws.impl.profile)is Profile,'E_ENGINE','same exact definition lifecycle standard Project required')
+        elif config['edit_profile']=='standard-0.1-workbench-direct-statement':
+            from standard_statement_project import Profile
+            need(type(ws.impl.profile)is Profile,'E_ENGINE','same exact stable statement standard Project required')
+        elif config['edit_profile']=='standard-0.1-workbench-direct-large':
+            from standard_direct_large import DirectProfile
+            need(type(ws.impl.profile)is DirectProfile,'E_ENGINE','same exact bounded direct PortID standard project required')
+        elif config['edit_profile']=='standard-0.1-workbench-direct':
+            from direct_port_project import DirectProfile
+            need(type(ws.impl.profile)is DirectProfile,'E_ENGINE','same original direct PortID standard Project required')
+        elif config['edit_profile']=='standard-0.1-workbench':
+            from unified_project_profile import StandardProfile
+            need(type(ws.impl.profile)is StandardProfile,'E_ENGINE','same original Bind 0.1 candidate Project required')
+        elif config['edit_profile']=='role-workbench-v1':
+            from role_workbench_profile import WorkbenchProfile
+            need(type(ws.impl.profile)is WorkbenchProfile,'E_ENGINE','same original role workbench Project profile required')
+        elif config['edit_profile']=='shared-role-lifecycle-v1':
+            from shared_role_lifecycle import SharedRoleProfile
+            need(type(ws.impl.profile)is SharedRoleProfile,'E_ENGINE','same original shared role lifecycle Project profile required')
+        elif config['edit_profile']=='composed-role-bundle-v1':
+            from composed_role_profile import ComposedRoleProfile
+            need(type(ws.impl.profile)is ComposedRoleProfile,'E_ENGINE','same original composed role Project profile required')
+        elif config['edit_profile']=='nominal-role-bundle-v1':
+            from nominal_role_profile import RoleProfile
+            need(type(ws.impl.profile)is RoleProfile,'E_ENGINE','same original role Project profile required')
+        elif config['edit_profile']=='typed-bundle-record-lifecycle-v1':
+            from typed_bundle_record_lifecycle import BundleRecordLifecycle
+            need(type(ws.impl.profile)is BundleRecordLifecycle,'E_ENGINE','same original typed bundle record lifecycle Project profile required')
+        elif config['edit_profile']=='typed-bundle-record-edit-v1':
+            from typed_bundle_record_profile import BundleRecordProfile
+            need(type(ws.impl.profile)is BundleRecordProfile,'E_ENGINE','same original typed bundle record Project profile required')
+        elif config['edit_profile']=='typed-bundle-port-edit-v1':
+            from typed_bundle_port_profile import BundlePortProfile
+            need(type(ws.impl.profile)is BundlePortProfile,'E_ENGINE','same original typed bundle port Project profile required')
+        elif config['edit_profile']=='typed-bundle-node-edit-v1':
+            from typed_bundle_node_profile import BundleNodeProfile
+            need(type(ws.impl.profile)is BundleNodeProfile,'E_ENGINE','same original typed bundle node Project profile required')
+        else:need(type(ws.impl.profile)is BundleProfile,'E_ENGINE','same original typed bundle Project profile required')
+        pin=read_json(args.pin);snap=ws.read(pin,args.historical);source=snap['source'];eng=ws.impl.profile.engine;eng.verify_pins()
+        need(eng.core_sha==CORE and sha(source)==pin['source_sha256'],'E_PIN','exact accepted bundle/core differs')
+        oldgate=snap['gate'];need(oldgate['status']=='tested'and oldgate['spec_sha']==ws.impl.policy.hash and oldgate['program_sha']==sha(source)and oldgate['pins']==eng.pins,'E_GATE','accepted bundle Gate differs')
+        # Always fresh exact full source check+translate and old business VM
+        # executions, before calling any machine cache.
+        p=eng.prepare(source,pin['revision']);gate=eng.verify(source,p);need(sha(gate)==sha(oldgate),'E_GATE','fresh original bundle Gate differs from exact stored evidence')
+        transport=eng.lower(source)if config['edit_profile']in ('nominal-role-bundle-v1','composed-role-bundle-v1','shared-role-lifecycle-v1','role-workbench-v1','standard-0.1-workbench','standard-0.1-workbench-direct','standard-0.1-workbench-direct-large','standard-0.1-workbench-direct-statement','standard-0.1-workbench-direct-definition','standard-0.1-workbench-direct-definition-migration','standard-0.1-workbench-direct-clipboard','standard-0.1-workbench-direct-control-clipboard','standard-0.1-workbench-direct-signature-lifecycle','standard-0.1-workbench-direct-graph-move','standard-0.1-workbench-direct-project-clipboard','standard-0.1-workbench-direct-callable','standard-0.1-workbench-direct-large-locked')else source;transport_sha=sha(transport)
+        need(gate['checked']['source_sha256']==transport_sha,'E_PIN','actual checked transport differs')
+        ir=gate['checked']['checked_ir_sha256'];resolved=gate['checked']['resolved_graph_sha256']
+        with tempfile.TemporaryDirectory(prefix='bind-large-workspace-')as d:
+            w=Path(d);src=w/'bundle.json';src.write_bytes(canon(transport));elf=w/'native.elf';mf=w/'native.manifest.json'
+            schema=5
+            if config['edit_profile']in ('standard-0.1-workbench-direct-large','standard-0.1-workbench-direct-statement','standard-0.1-workbench-direct-definition','standard-0.1-workbench-direct-definition-migration','standard-0.1-workbench-direct-clipboard','standard-0.1-workbench-direct-control-clipboard','standard-0.1-workbench-direct-signature-lifecycle','standard-0.1-workbench-direct-graph-move','standard-0.1-workbench-direct-project-clipboard','standard-0.1-workbench-direct-callable','standard-0.1-workbench-direct-large-locked'):
+                tr=eng.call(transport,pin['revision'],'translate');need(sha(tr['ir'])==ir==tr['checked_ir_sha256'] and tr['resolved_graph_sha256']==resolved,'E_PIN','actual exact standard native wire schema')
+                schema=tr['ir']['schema']
+            if schema in (1,4):
+                from standard_native_legacy import build
+                elf,m,cases=build(args,ws,pin,gate,transport,tr,cli,w,read_json);eh=raw(elf);cache=None;old={r['id']:r for r in gate['cases']}
+            else:
+                cmd=[cli,'compile-large','--source',src,'--profile','typed','--output',elf,'--manifest',mf]
+                if args.cache:cmd+=['--cache']
+                x=proc_json(cmd,timeout=300)
+                need(raw(cli)==clih and raw(src)==transport_sha and elf.is_file()and mf.is_file(),'E_PIN','exact bundle transport/compiler changed')
+                m=read_json(mf);eh=raw(elf);b=m['actual_build'];ic=b['independent_check']
+                need(m['schema']=='bind-public-large-native-manifest-v1'and m['profile']=='typed'and m['actual_profile']=='bounded-typed-v33-two-bank-v1'and m['source_sha256']==transport_sha and m['checked_ir_sha256']==ir and m['artifact_sha256']==eh==x['artifact_sha256']and m['core_sha256']==CORE and b['no_interpreted_native_fallback'] is True and b['old_public_guard_unchanged'] is True and ic['independent_transport_verified'] is True and ic['checked_ir_sha256']==ir and ic['checked_ir_raw_sha256']==ir and isinstance(b.get('linked_image_audit'),dict)and b['actual_link_input_trace'],'E_PIN','actual cache/native full independent source/IR/link audit differs')
+                cache=m.get('authenticated_cache')
+                if args.cache:need(isinstance(cache,dict)and cache['successful_build'] is True and cache['full_check_and_link_image_audit_required'] is True and cache['profile']=='typed','E_PIN','existing authenticated cache full-check receipt missing')
+                else:need(cache is None,'E_PIN','unexpected persistent cache use')
+                old={r['id']:r for r in gate['cases']};cases=[]
+                for j,c in enumerate(ws.impl.policy.doc['cases']):
+                    a=w/f'args-{j}.json';a.write_bytes(canon(c['args']))
+                    n=proc_json([elf,'--entry',c['entry'],'--args-file',a,'--budget','15000000','--revision',pin['revision']],timeout=60)
+                    need(raw(elf)==eh and raw(a)==sha(c['args']) and n.get('mode')=='native_direct_shared_activation'and n.get('requested_mode')=='native-required'and n.get('native_plan_profile')=='bounded-typed-v33-two-bank-v1' and type(n.get('native_regions'))is int and n['native_regions']>0 and n.get('checked_ir_sha256')==ir and n.get('checked_ir_raw_sha256')==ir and n.get('revision')==pin['revision']and n.get('entry')==c['entry'] and n.get('status')=='returned'and n.get('independent_transport_verified')is True and n.get('effect_mask')==0 and n.get('requires_atomic')is False and n.get('host_admission',{}).get('profiles')==[],'E_GATE','actual native case did not run exact typed plan')
+                    v=old[c['id']]
+                    need(canon(n['value'])==canon(c['expected'])and sha(n['value'])==v['actual_sha256']and v['expected_sha256']==sha(c['expected'])and n['steps']==v['actual']['steps'],'E_VALIDATOR','actual native typed case diverges from independent old policy/VM: '+c['id'])
+                    cases.append({'id':c['id'],'entry':c['entry'],'args_sha256':sha(c['args']),'expected_sha256':sha(c['expected']),'actual_sha256':sha(n['value']),'actual':n})
+            need(len(cases)==len(old),'E_GATE','not all independent old cases actually ran')
+            latest=ws.read(pin,args.historical);eng.verify_pins();need(sha(latest)==sha(snap)and raw(cli)==clih and raw(elf)==eh,'E_STALE','exact authority/native changed before publication')
+            payload=elf.read_bytes();receipt={'schema':'bind-large-workspace-native-v1','program':pin,'source_sha256':sha(source),**({'transport_source_sha256':transport_sha}if config['edit_profile']in ('nominal-role-bundle-v1','composed-role-bundle-v1','shared-role-lifecycle-v1','role-workbench-v1','standard-0.1-workbench','standard-0.1-workbench-direct','standard-0.1-workbench-direct-large','standard-0.1-workbench-direct-statement','standard-0.1-workbench-direct-definition','standard-0.1-workbench-direct-definition-migration','standard-0.1-workbench-direct-clipboard','standard-0.1-workbench-direct-control-clipboard','standard-0.1-workbench-direct-signature-lifecycle','standard-0.1-workbench-direct-graph-move','standard-0.1-workbench-direct-project-clipboard','standard-0.1-workbench-direct-callable','standard-0.1-workbench-direct-large-locked')else{}),'resolved_graph_sha256':resolved,'checked_ir_sha256':ir,'core_sha256':CORE,'approved_spec_sha256':ws.impl.policy.hash,'stored_gate_sha256':sha(oldgate),'fresh_gate_sha256':sha(gate),'artifact_sha256':eh,'native_case_receipts':cases,'native_transport_manifest':m,'actual_wire_schema':schema,'machine_cache_only':True,'gate_cache_used':False,'not_all_inputs_proved':True,'scope':'exact pure typed bundle authority with fresh actual original Gate and native old-case execution; declared guards not supported; schema4 fixed-entry scalar carrier has no step counter'}
+            data=canon(receipt)+b'\n';need(min(shutil.disk_usage(out.parent).free,shutil.disk_usage(manifest.parent).free)>=15*1024**2+len(payload)+len(data),'E_RESOURCE','insufficient publication reserve')
+            publish_files([(out,payload,0o755),(manifest,data)]);need(raw(out)==eh and raw(manifest)==hashlib.sha256(data).hexdigest()and stat.S_IMODE(out.stat().st_mode)==0o755,'E_OUTPUT','published exact artifact differs')
+            return {'ok':True,'status':'compiled_large_workspace_native','program':pin,'artifact':str(out),'artifact_sha256':eh,'manifest':str(manifest),'manifest_sha256':raw(manifest),'checked_ir_sha256':ir,**({'transport_source_sha256':transport_sha}if config['edit_profile']in ('nominal-role-bundle-v1','composed-role-bundle-v1','shared-role-lifecycle-v1','role-workbench-v1','standard-0.1-workbench','standard-0.1-workbench-direct','standard-0.1-workbench-direct-large','standard-0.1-workbench-direct-statement','standard-0.1-workbench-direct-definition','standard-0.1-workbench-direct-definition-migration','standard-0.1-workbench-direct-clipboard','standard-0.1-workbench-direct-control-clipboard','standard-0.1-workbench-direct-signature-lifecycle','standard-0.1-workbench-direct-graph-move','standard-0.1-workbench-direct-project-clipboard','standard-0.1-workbench-direct-callable','standard-0.1-workbench-direct-large-locked')else{}),'native_case_count':len(cases),'actual_wire_schema':schema,'approved_spec_sha256':ws.impl.policy.hash,'gate_cache_used':False,**({'authenticated_cache':cache}if cache else{})},0
+    finally:ws.close()

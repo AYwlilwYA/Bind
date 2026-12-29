@@ -95,7 +95,7 @@ def outcome(a):
     if status in ('failed','error','cancelled') and code not in ('E_RUNTIME','E_ENGINE','E_GATE'):return 'observed_error_or_terminal_outcome'
     return 'unknown'
 
-def target_case(target,entry,journal,alignment,graph,causal,target_pin=None):
+def target_case(target,entry,journal,alignment,graph,causal,target_pin=None,*,checked_ir=None):
     if target is None:return {'status':'not_requested'},None
     case=journal['input'];a=journal['result'].get('actual')
     if frame_condition.has_profile(target):
@@ -109,7 +109,7 @@ def target_case(target,entry,journal,alignment,graph,causal,target_pin=None):
         if not journal['result'].get('trace_available'):return {'status':'unknown','reason':'runtime leaf requires retained actual trace'},None
         ev,_=flow_evidence.load_journal(journal,sha(journal),graph['program'],graph['checked'],causal)
         if ev is None:return {'status':'unknown','reason':'no exact actual runtime leaf journal'},None
-        obs,mapping=goal_trace_alignment.align_runtime_case(target,graph,journal,ev,ev.report(),alignment,causal)
+        obs,mapping=goal_trace_alignment.align_runtime_case(target,graph,journal,ev,ev.report(),alignment,causal,checked_ir=checked_ir)
         issues=[r for r in obs.get('items',[]) if r['status']in ('conflict','missing','extra')]
         order_issues=[r for r in mapping['causal']['required_relations']if r['status']=='conflict']
         return ({'status':obs['status'],'target_case_id':obs.get('case_id'),'first_issue':issues[0]if issues else order_issues[0]if order_issues else None,
@@ -307,7 +307,7 @@ def invoke(args,*,Workspace,exact_config,read_json,pin_validate,file_pin,core_id
                     for ed in rows.values():ed['unknown_cases']+=1
                 if out=='observed_error_or_terminal_outcome':
                     faults.append({'case':name,'journal_sha256':journal['journal_sha256'],'code':a.get('code'),'status':a.get('status'),'path':a.get('path'),'scope':'actual terminal fault/cancellation witness, not an independently specified business violation'})
-                t,detail=target_case(target,entry,journal,alignment,graph,causal,target_pin if interaction else None)
+                t,detail=target_case(target,entry,journal,alignment,graph,causal,target_pin if interaction else None,checked_ir=ir)
                 row['target']=t
                 if detail:
                     fname=f'target-{i:03d}.json';v=canon(detail)

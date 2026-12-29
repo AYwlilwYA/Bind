@@ -7,7 +7,24 @@
   <link rel="stylesheet" href="/style.css">
   <script defer src="/text-view.js"></script>
   <script defer src="/node-view.js"></script>
+  <script defer src="/typed-signature-view.js"></script>
+  <script defer src="/port-order-view.js"></script>
+  <script defer src="/shared-role-view.js"></script>
+  <script defer src="/record-field-view.js"></script>
+  <script defer src="/typed-signature-delete-view.js"></script>
+  <script defer src="/typed-node-view.js"></script>
   <script defer src="/node-signature-view.js"></script>
+  <script defer src="/node-builder.js"></script>
+  <script defer src="/branch-witness-view.js"></script>
+  <script defer src="/typed-pattern-view.js"></script>
+  <script defer src="/approved-input-view.js"></script>
+  <script defer src="/typed-control-view.js"></script>
+  <script defer src="/typed-symbolic-view.js"></script>
+  <script defer src="/approved-catalog-view.js"></script>
+  <script defer src="/repair-workbench.js"></script>
+  <script defer src="/standard-workbench.js"></script>
+  <script defer src="/standard-goal-workbench.js"></script>
+  <script defer src="/standard-scope-view.js"></script>
   <script defer src="/app.js"></script>
 </head>
 <body>
@@ -19,7 +36,143 @@
     </div>
     <button id="refresh" class="secondary">重新读取</button>
   </header>
-  <main>
+<section id="scope-panel" class="panel hidden" aria-label="Bind 0.1 受控只读工作区">
+  <h2>Bind 0.1 · 受控项目只读图</h2><p id="sv-status" role="status"></p><pre id="sv-meta" class="notice"></pre>
+  <div class="actions"><button id="sv-prev">上一组</button><button id="sv-next">下一组</button><small id="sv-page"></small></div>
+  <label>实际定义目录<select id="sv-defs"></select></label><button id="sv-open">打开定义</button>
+  <label>精确 DefID<input id="sv-exact" maxlength="512"></label><button id="sv-jump">打开指定定义</button>
+  <h3 id="sv-def-title">定义</h3><pre id="sv-def-ports"></pre>
+  <h3>实际局部节点</h3><p class="muted">源结构不是运行轨迹。查看固定身份、操作与准确连接；动态目标不猜测。</p>
+  <label>稳定 NodeID<select id="sv-nodes"></select></label><button id="sv-node-next">下一组节点</button><small id="sv-node-page"></small><button id="sv-node-open">展开选中节点</button><pre id="sv-node-detail"></pre>
+  <section id="sv-constraint-section" class="hidden"><h3>独立原子约束</h3><label>固定约束身份<select id="sv-constraints"></select></label><button id="sv-constraint-open">查看约束绑定</button><pre id="sv-constraint-detail"></pre></section>
+  <section id="sv-target-section" class="hidden"><h3>原独立批准的可能调用目标</h3><p class="muted">只展示实际已验证的有限可能目标，不是观测到的运行目标。</p><label>固定目标 DefID<select id="sv-targets"></select></label><button id="sv-target-open">查看真实可能调用点</button><pre id="sv-target-detail"></pre></section>
+  <section id="sv-lifecycle-section" class="hidden">
+    <h3>共享返回接口 · 新增一个输入</h3>
+    <p class="notice">这里只检查草案，没有提交按钮。原独立业务尚未运行；具体动态运行目标不能由形状猜出。</p>
+    <label>返回接口所在真实定义<select id="sl-owner"></select></label><button id="sl-open">展开返回接口</button>
+    <pre id="sl-interface"></pre><button id="sl-impact-read">查看原有限目标影响（仅参考）</button><pre id="sl-advisory"></pre>
+    <label>新输入名称<input id="sl-name" maxlength="64" placeholder="例如 adjustment"></label>
+    <label>显示位置<select id="sl-position"></select></label>
+    <button id="sl-draft">读取所有实际影响与新端口草案</button><pre id="sl-impact"></pre>
+    <label>可选：将一个现有标量参与新参数计算<select id="sl-target"></select></label><button id="sl-load-leaves">读取目标局部积木</button>
+    <label>现有叶节点<select id="sl-leaf"></select></label><button id="sl-select-leaf">明确将旧叶改为 add(旧值,新参数)</button><button id="sl-clear-leaves">清除可选叶</button><p id="sl-leaf-choice"></p>
+    <p>每个已验证的调用处都要明确填写一个有符号64位整数；不填写就不能预览。</p>
+    <div id="sl-bindings" class="program-blocks"></div>
+    <button id="sl-preview">静态检查草案（不提交）</button><pre id="sl-preview-result"></pre>
+  </section>
+  <section id="sv-lock-revision-section" class="hidden">
+    <h3>固定依赖 · 已发生的版本修订（只读）</h3>
+    <p class="notice">这里比较真实已验收的历史版本，不会自动搜索、选择、下载或安装新库，也不授予任何运行权限。</p>
+    <pre id="lk-origin"></pre><label>已接受的历史升级版本<select id="lk-revisions"></select></label><button id="lk-compare">比较原版本与新版本</button>
+    <pre id="lk-comparison"></pre>
+    <label>准确依赖坐标<input id="lk-package" maxlength="512" placeholder="例如 Bind.Log@2"></label><button id="lk-package-open">查看当前/历史坐标</button>
+    <label>准确稳定 PortID<input id="lk-port" maxlength="128" placeholder="例如 port:1"></label><button id="lk-port-open">查看已记录端口履历</button>
+    <h4>实际已记录的影响</h4><pre id="lk-metadata-card"></pre><div id="lk-metadata-rows" class="program-blocks"></div><button id="lk-next" disabled>读取该记录下一页</button>
+    <section id="lk-design-section" class="hidden"><h4>本机已经明确准备的固定设计</h4>
+      <p id="lk-design-hash"></p><button id="lk-design-inspect">读取原设计的真实草案与影响</button><pre id="lk-design-draft"></pre>
+      <button id="lk-design-preview" disabled>静态检查原设计（不提交）</button><pre id="lk-design-result"></pre>
+    </section>
+  </section>
+  <h3>库的固定版本</h3><pre id="sv-lock"></pre>
+  <h3>已记录的真实有限执行证据</h3><pre id="sv-evidence"></pre>
+</section>
+
+<section id="standard-panel" class="panel hidden" aria-label="Bind 0.1 统一工作区">
+  <h2>Bind 0.1 · 同一程序权威</h2><p id="st-status" role="status"></p><p id="st-meta" class="notice"></p>
+  <div class="actions"><button id="st-prev">上一组</button><button id="st-next">下一组</button><small id="st-page"></small></div>
+  <label>当前实际定义目录<select id="st-def-select"></select></label><button id="st-open">打开共享定义</button>
+  <label>精确 DefID<input id="st-def-exact" maxlength="512" placeholder="包@版本::函数"></label><button id="st-jump">打开指定定义</button>
+  <hr><h3 id="st-function">共享定义</h3><pre id="st-signature"></pre><div id="st-port-cards" class="ports"></div>
+  <section id="st-port-rename" class="hidden"><h3>直接端口 · 只改显示名</h3><label>稳定 PortID<select id="st-port-rename-select"></select></label><label>新显示名<input id="st-port-rename-name" maxlength="64"></label><button id="st-port-rename-preview">预览显示改名</button><button id="st-port-rename-commit" class="hidden primary">确认小提交</button></section>
+  <p id="st-lock-label" class="notice hidden"></p>
+  <section id="st-callable-panel" class="hidden"><h3>已声明的 callable 接口（不猜运行目标）</h3><div id="st-callable-cards"></div><div id="st-invoke-cards"></div>
+    <section id="st-callable-edit" class="hidden"><label>接口端口ID<select id="st-callable-port"></select></label><label>新显示名<input id="st-callable-name" maxlength="64"></label><button id="st-callable-rename-preview">预览显示改名</button><button id="st-callable-rename-commit" class="hidden primary">确认小提交</button></section>
+  </section>
+  <button id="st-load-refs">查看真实调用处</button><div id="st-ref-cards" class="program-blocks"></div>
+  <h3>局部结构积木与文本</h3><p class="muted">稳定节点的源位置按实际路径显示。此图是源结构，不是假造的运行路径。</p>
+  <label>局部节点<select id="st-node-select"></select></label><button id="st-node-next">下一组节点</button><button id="st-node-open">展开选中节点</button>
+  <pre id="st-node-text"></pre><div id="st-node-detail"></div>
+  <section id="st-definition-lifecycle" class="hidden"><h3>定义与调用生命周期</h3><p id="st-dl-current"></p>
+  <label>已明确退休的定义<select id="st-dl-retired"></select></label><label>或准确DefID<input id="st-dl-lookup"></label><button id="st-dl-identity">查看原身份</button><pre id="st-dl-identity-result"></pre>
+  <section id="st-dl-history-panel" class="hidden"><h4>真实已接受版本之间的定义和端口历史</h4><p id="st-dl-history-pins"></p><button id="st-dl-history-compare">查看选中定义的历史</button><div id="st-dl-history-cards"></div><div id="st-dl-history-page"></div><button id="st-dl-history-next" class="hidden">查看下一组原记录</button></section>
+  <div id="st-dl-controls" class="hidden"><h4>新增私有函数并连接实际旧叶</h4><p id="st-dl-placement"></p>
+   <label>稳定成员ID（创建后不改）<input id="st-dl-member"></label><label>显示名<input id="st-dl-name"></label><label>返回类型<select id="st-dl-return"><option value="">请选择</option><option>i64</option><option>bool</option><option>text</option><option>unit</option></select></label>
+   <div id="st-dl-parameters"></div><button id="st-dl-add-param">添加参数</button><button id="st-dl-add-draft">生成确切端口草案</button>
+   <div id="st-dl-add-detail" class="hidden"><p id="st-dl-draft-id"></p><div id="st-dl-ports"></div>
+    <label>返回积木<select id="st-dl-body-mode"><option value="">明确选择</option><option value="literal">返回字面值</option><option value="port">返回端口</option><option value="select">按布尔端口选择两字面值</option></select></label>
+    <label>返回/条件端口<select id="st-dl-body-port"></select></label><div id="st-dl-body-value"></div><div id="st-dl-true-value"></div><div id="st-dl-false-value"></div>
+    <button id="st-dl-connect">连接当前所选原叶（显式）</button><div id="st-dl-connections"></div><button id="st-dl-add-preview">静态检查新增与同步调用</button></div>
+   <h4>修改已选定义显示名</h4><label>新显示名<input id="st-dl-rename"></label><button id="st-dl-rename-preview">静态检查显示改名</button>
+   <div id="st-dl-delete-controls"><h4>退休已选私有函数</h4><button id="st-dl-delete-draft">查看真实调用及替换槽</button><div id="st-dl-delete-sites"></div><button id="st-dl-delete-preview">静态检查退休与替换</button></div>
+   <pre id="st-dl-preview-result"></pre><p>检查候选只做真实静态验证；业务案例尚未执行，不能由此提交。</p>
+  </div></section><section id="st-cross-source-panel" class="hidden" tabindex="0"><h4>跨项目图形复制（只读来源）</h4><p>只可选择启动时已经明确提供的来源工作区和确切接受版本，不输入磁盘路径，不复制原批准。</p>
+ <label>已连接来源<select id="st-cross-origin"></select></label><button id="st-cross-open">打开指定来源</button><p id="st-cross-origin-info"></p>
+ <label>真实定义<select id="st-cross-definition"></select></label><button id="st-cross-def-open">展开来源定义</button><button id="st-cross-def-next">下一组来源定义</button>
+ <label>真实块或表达式<select id="st-cross-node"></select></label><button id="st-cross-node-open">展开选中节点</button><button id="st-cross-node-next">下一组来源节点</button>
+ <div id="st-cross-rows"></div><label>第一条<select id="st-cross-first"></select></label><label>最后一条<select id="st-cross-last"></select></label>
+ <button id="st-cross-copy">复制指定来源图形（Ctrl+C）</button><p id="st-cross-status"></p>
+</section><section id="st-clipboard-panel" class="hidden" tabindex="0" aria-label="语句图形剪贴板">
+ <h4>复制 / 粘贴图形块</h4>
+ <p>在此图形区域按 Ctrl+C / Ctrl+V（Mac 用 Command），或直接点击按钮。文字输入框仍是普通文字复制粘贴。</p>
+ <div id="st-clipboard-source">
+  <p id="st-clipboard-block"></p>
+  <div id="st-clipboard-source-choices"></div>
+  <label>第一条语句<select id="st-clipboard-first"></select></label>
+  <label>最后一条语句<select id="st-clipboard-last"></select></label>
+  <button id="st-clipboard-copy">复制选中语句</button>
+ </div>
+ <div id="st-clipboard-template" class="hidden">
+  <p id="st-clipboard-template-info"></p><div id="st-clipboard-template-cards"></div>
+  <label>选择粘贴间隙<select id="st-clipboard-gap"></select></label>
+  <button id="st-clipboard-paste">粘贴到此位置（先检查）</button>
+ </div>
+ <div id="st-clipboard-paste-draft" class="hidden">
+  <p id="st-clipboard-destination"></p><div id="st-clipboard-draft-cards"></div>
+  <div id="st-clipboard-bindings"></div><div id="st-cross-static-mappings"></div><button id="st-clipboard-preview">检查粘贴候选</button>
+ </div>
+ <p id="st-clipboard-status" role="status"></p>
+</section>
+<section id="st-statement-panel" class="hidden"><h3>有序语句块</h3><p id="st-block-meta"></p><div id="st-block-rows"></div>
+   <div id="st-block-preview-controls" class="hidden"><label>插入位置<select id="st-block-gap"></select></label><label>新局部变量<input id="st-block-target"></label><label>明确整数值<input id="st-block-value"></label><button id="st-block-insert-preview">静态检查插入</button>
+   <label>明确删除现存语句<select id="st-block-delete"></select></label><button id="st-block-delete-preview">静态检查删除</button></div><pre id="st-block-result"></pre>
+  </section><section id="st-history-panel" class="hidden"><h3>这个节点在两个已接受版本之间发生了什么？</h3><p id="st-history-pins"></p><button id="st-history-compare">查看已接受版本的实际局部变化</button><div id="st-history-cards"></div></section>
+  <section id="st-node-edit" class="hidden"><label>改此叶（JSON标量或 $变量）<input id="st-node-value" placeholder='例如 7 或 "文字"'></label><button id="st-node-preview">预览精确小改</button><button id="st-node-commit" class="hidden primary">确认小提交</button></section>
+  <section id="st-signature-edit" class="hidden"><h3>增加共享输入端口</h3><label>名称<input id="st-new-port" maxlength="64"></label><label>类型<select id="st-new-type"><option>i64</option><option>text</option><option>bool</option><option>unit</option></select></label>
+    <label>展示位置（从0开始）<input id="st-port-position" type="number" min="0" value="0"></label><label><input id="st-use-node" type="checkbox"> 将选中的安全叶替换为此新参数</label><button id="st-sig-draft">读取每个真实调用缺槽</button>
+    <div id="st-binding-cards"></div><button id="st-sig-preview" class="hidden">预览所有显式绑定</button><button id="st-sig-commit" class="hidden primary">确认小提交</button>
+  </section>
+  <section id="gm-display" class="hidden"><h3>参数显示顺序（不改变求值）</h3><div id="gm-order-cards"></div><button id="gm-order-preview">预览完整显示排列</button><p id="gm-order-result"></p><button id="gm-history">查看已接受移动/排列记录</button><div id="gm-history-cards"></div></section>
+  <section id="gm-move" class="hidden"><h3>移动已有语句（不是复制）</h3><p>选择完整连续语句，先暂存移动来源，再展开同一函数中的目标块和两个真实相邻语句之间的位置。移动保留原稳定身份，不产生副本；改变运行顺序须由原独立业务门禁验证。</p><label>起始语句<select id="gm-first"></select></label><label>结束语句<select id="gm-last"></select></label><button id="gm-mark">标记选中语句为移动来源</button><p id="gm-source"></p><label>目标间隙<select id="gm-gap"></select></label><button id="gm-draft">读取真实移动计划</button><div id="gm-move-cards"></div><button id="gm-preview" class="hidden">原编译器检查移动（不提交）</button><p id="gm-result"></p></section>
+  <section id="st-signature-lifecycle" class="hidden"><h3>共享函数签名：删除输入端口</h3>
+    <p id="st-signature-scope-note">显示顺序不改变旧参数求值顺序。增加新参数可选择展示位置；已存在端口任意重排尚不支持。删除涉及计算或异常的参数会被拒绝。</p>
+    <button id="st-signature-history">查看已退休参数</button><div id="st-signature-history-cards"></div>
+    <div id="st-signature-delete-controls"><label>选择要删除的真实参数<select id="st-signature-delete-port"></select></label><button id="st-signature-delete-draft">查看所有受影响调用和函数体引用</button><div id="st-signature-delete-cards"></div><button id="st-signature-delete-preview" class="hidden">检查删除候选（不提交）</button></div><p id="st-signature-delete-result"></p>
+  </section>
+  <hr><h3>名义业务角色（同一项目）</h3><label>角色身份<select id="st-role-select"></select></label><button id="st-role-open">展开角色及实际构造者/读取者</button>
+  <div id="st-role-cards" class="program-blocks"></div><div id="st-role-sites"></div>
+  <section id="st-role-edit" class="hidden"><label>实际字段身份<select id="st-field-select"></select></label><label>修改<select id="st-role-action"><option value="rename">显示改名（不改角色身份）</option><option value="wrap">包裹字段（明确构造与访问适配）</option></select></label><label>新名称 / 新成员<input id="st-role-name" maxlength="64"></label><button id="st-role-draft">读取实际迁移点</button><div id="st-role-confirm"></div><button id="st-role-preview" class="hidden">预览字段变更</button><button id="st-role-commit" class="primary hidden">确认小提交</button></section>
+<section id="connection-goal-panel" class="hidden"><hr><h3>独立目标与实际流程对照</h3><p>只比较本机固定并已批准的目标和明确允许的连接候选。不自动批准或提交。唯一仅限本次有限候选集。</p><label>选择实际任务<select id="connection-goal-task"></select></label><button id="connection-goal-info">查看原依据</button><button id="connection-goal-evaluate">实际检查流程差异及修复</button><p id="connection-goal-status"></p><div id="connection-goal-cards"></div><div id="connection-goal-diagrams"></div></section>
+<section id="standard-goal-panel" class="hidden">
+  <hr><h3>独立目标 / 真实预测与修复提案</h3>
+  <p id="sg-root"></p><p id="sg-status" role="status"></p>
+  <div id="sg-cases"></div>
+  <h4>选择本机固定路径探索项（不修改独立批准）</h4><div id="sg-objectives"></div>
+  <label>实际输入预算 <input id="sg-max-inputs" type="number" min="1" max="8" value="8"></label>
+  <label>实际跟踪上限 <input id="sg-trace" type="number" min="1" max="4096" value="4096"></label>
+  <button id="sg-coverage-run">自动预测并核验真实路径</button><div id="sg-matrix"></div>
+  <h4>按稳定节点核验有限字段修复</h4>
+  <label>真实定义 <select id="sg-definition"></select></label><button id="sg-prev">前一页</button><span id="sg-page"></span><button id="sg-next">后一页</button><button id="sg-load-keys">读取真实字段节点</button>
+  <label>字段节点 <select id="sg-keys"></select></label><p id="sg-selected"></p>
+  <p>下列仅是来自原独立目标或当前字段的候选，请明确选择；系统不会猜哪个应批准。</p>
+  <div id="sg-field-choices"></div><label>额外明确候选字段 <input id="sg-custom-field" maxlength="128"></label><button id="sg-add-field">加入候选</button><button id="sg-repair-run">核验有限候选（不提交）</button>
+  <h4>真实观察 / 原目标对照</h4><div id="sg-actual"></div><div id="sg-repair"></div><div id="sg-proposal"></div>
+</section>
+
+  <hr><h3>检查与运行证据</h3><pre id="st-evidence"></pre><div id="st-flow-cases"></div>
+  <div id="st-run" class="hidden"><label>入口参数（原始JSON，整数不经浏览器浮点转换）<textarea id="st-run-args" rows="4">{}</textarea></label><button id="st-run-button">实际运行固定版本</button><pre id="st-run-result"></pre></div>
+</section>
+
+  <main id="legacy-main">
     <aside class="panel" aria-label="项目导航">
       <h2>项目 / 模块</h2><p class="muted" id="project-summary"></p>
       <nav id="modules" class="stack"></nav>
@@ -51,6 +204,87 @@
         <strong>返回值</strong><pre id="run-value"></pre>
         <details><summary>实际 CLI 返回（精确数字、错误和版本）</summary><pre id="run-result"></pre></details>
       </section>
+      <button id="bw-open" class="secondary hidden">可视调试 · 寻找未覆盖分支</button>
+      <section id="bw-panel" class="evidence hidden" aria-label="实际分支见证调试">
+        <h3>实际未覆盖分支 · 输入域与见证</h3>
+        <p class="notice">只运行明确固定版本。求解器给候选后实际源与独立IR完整核验，不修改程序或批准目标。范围内不可达不等于所有输入都不可达。</p>
+        <p id="bw-root" class="muted"></p>
+        <div id="bw-fields"></div>
+        <div class="actions"><button id="bw-use-last" class="secondary" disabled>沿用本页上次实际成功输入</button><button id="bw-run-baseline" class="secondary">实际运行起始输入</button></div>
+        <p id="bw-last" class="muted"></p>
+        <div class="ns-row">
+          <label>符号状态上限<input id="bw-max-states" type="number" min="1" max="4000" value="4000"></label>
+          <label>单次求解毫秒<input id="bw-solver-ms" type="number" min="1" max="1000" value="500"></label>
+          <label>实际轨迹事件上限<input id="bw-trace-limit" type="number" min="1" max="8192" value="2048"></label>
+          <label>每次激活/每回边上限（0 不展开循环）<input id="bw-loops" type="number" min="0" max="8" value="0"></label>
+        </div>
+        <button id="bw-search" class="primary">实际搜索并验证分支</button>
+        <p id="bw-status" role="status" class="notice"></p>
+        <div id="bw-results"></div><div id="bw-active" class="muted"></div><div id="bw-path"></div>
+      </section>
+      <button id="tp-open" class="secondary hidden">类型化工作台 · 输入结构与 case 顺序</button>
+      <section id="tp-panel" class="evidence hidden" aria-label="实际类型化case路径工作台">
+        <h3>类型化工作台 · 目标case与实际见证</h3>
+        <p class="notice">显式给有限Map和列表输入；真实source与独立IR核验。命中case不等于业务批准，永不修改程序。</p>
+        <p id="tp-root"></p>
+        <h4>整数 Map 输入域</h4><div id="tp-map"></div><button id="tp-add-map" class="secondary">+ Map键</button>
+        <h4>记录列表输入域</h4><div id="tp-positions"></div><button id="tp-add-position" class="secondary">+ 列表位置</button>
+        <div class="ns-row"><label>最小长度<input id="tp-min-len" type="number" min="0" max="8" value="1"></label><label>最大长度<input id="tp-max-len" type="number" min="0" max="8" value="1"></label><label>实际起始长度<input id="tp-base-len" type="number" min="0" max="8" value="1"></label></div>
+        <h4>明确有序目标case</h4><label>实际匹配位置<select id="tp-site"></select></label><div id="tp-cases"></div><button id="tp-add-case" class="secondary">+ 下一case</button>
+        <label><input id="tp-use-goal" type="checkbox"> 使用本机当前独立批准typed目标</label><p id="tp-goal-info" class="muted"></p>
+        <div class="ns-row"><label>输入域上限<input id="tp-max-inputs" type="number" value="64"></label><label>静态步预算<input id="tp-budget" type="number" value="30000"></label><label>真实trace上限<input id="tp-trace" type="number" value="2048"></label></div>
+        <button id="tp-search" class="primary">实际查找并核验有序case</button>
+        <section class="evidence" aria-label="独立批准输入自动见证">
+          <h4>按独立批准输入自动找见证（无需填写 case 顺序）</h4>
+          <p class="muted">使用上方明确有限输入域及实际匹配位置。本机独立批准输入哈希只决定输入身份，绝不批准预测顺序。</p>
+          <button id="ai-open" class="secondary">读取本机独立批准案例</button>
+          <section id="ai-panel" class="hidden"><p id="ai-goal"></p><label>批准案例<select id="ai-case"></select></label><button id="ai-run" class="primary">自动找到批准输入并实际核验</button></section>
+          <p id="ai-status" role="status" class="notice"></p><div id="ai-input"></div><div id="ai-prediction"></div><div id="ai-actual"></div><div id="ai-goal-results"></div>
+        </section>
+        <section class="evidence" aria-label="跨函数循环mixed路径选择">
+          <h4>跨函数与循环的混合控制路径</h4>
+          <p class="muted">从检查后的真实分支/match位置依次添加预期访问。所有选中位置的每次访问都必须出现（不能跳过循环迭代）；其他位置不参与此投影。路径不等于业务批准。</p>
+          <button id="mc-open" class="secondary">读取真实 checked 控制位置</button>
+          <section id="mc-panel" class="hidden"><div id="mc-visits"></div><button id="mc-add" class="secondary">+ 下一次控制访问</button>
+          <label><input id="mc-goal" type="checkbox"> 同时检查本机独立批准目标</label><p id="mc-goal-info" class="muted"></p><label>批准案例<select id="mc-case"></select></label>
+          <label><input id="mc-prove" type="checkbox"> 若无候选，且完整输入域≤16，逐个真实执行证明不可达</label>
+          <button id="mc-run" class="primary">冻结预测并实际核验混合路径</button></section>
+          <p id="mc-status" role="status" class="notice"></p><div id="mc-input"></div><div id="mc-prediction"></div><div id="mc-actual"></div><div id="mc-goal-results"></div>
+        </section>
+        <p id="tp-status" role="status" class="notice"></p><div id="tp-results"></div><div id="tp-goal-results"></div>
+      </section>
+      <button id="rw-open" class="secondary hidden">独立规则与稳定节点修复台</button>
+      <section id="rw-panel" class="evidence hidden" aria-label="实际只读修复证据">
+        <h3>独立规则与稳定节点修复</h3><p class="notice">当前已接受版本保持原样。查找具体反例，区分旧观察与独立批准，再验证明确有限修复草案。不会发布、批准或自动提交。</p>
+        <p id="rw-pin"></p><p id="rw-goals"></p><label>当前定义中的稳定节点<select id="rw-node"></select></label>
+        <section id="rw-threshold" class="hidden">
+          <label>未发布候选整数值<input id="rw-new" type="text"></label>
+          <label>真实业务根定义<select id="rw-root"></select></label><div id="rw-domain"></div>
+          <label>修复阈值下界<input id="rw-min" type="text" value="-9223372036854775808"></label><label>修复阈值上界<input id="rw-max" type="text" value="9223372036854775807"></label>
+          <label>符号执行预算<input id="rw-steps" type="number" value="5000"></label><label>求解毫秒预算<input id="rw-ms" type="number" value="1000"></label>
+          <button id="rw-gap" class="primary">查找实际反例和独立规则缺口</button><button id="rw-repair" class="primary">查找并核验唯一阈值草案</button>
+        </section>
+        <section id="rw-structural" class="hidden"><h4>许可哪些已存在的上游稳定绑定？</h4><div id="rw-donors"></div><button id="rw-structure-run" class="primary">验证有限来源重接候选</button></section>
+        <label>实际轨迹预算<input id="rw-trace" type="number" value="4096"></label>
+        <p id="rw-status" role="status"></p><div id="rw-witness"></div><div id="rw-rules"></div><div id="rw-candidates"></div><div id="rw-proposal"></div>
+      </section>
+      <button id="sy-open" class="secondary hidden">独立只读 bundle 符号搜索</button>
+      <section id="sy-panel" class="evidence hidden" aria-label="实际 bundle 符号见证工作台">
+        <h3 id="sy-heading">真实多包程序 · 符号范围搜索</h3><p id="sy-notice" class="notice">固定结构与明确整数叶范围，求解器找一个候选，再真实原 bundle/独立 IR 核验。不是穷举，不证明不可达，不是业务批准。</p>
+        <p id="sy-root"></p><h4>实际输入结构（固定形状；整数可符号范围）</h4><div id="sy-input-tree"></div>
+        <h4>实际 linked 控制位置及每次访问（包含循环终止门）</h4><div id="sy-visits"></div><button id="sy-add-visit" class="secondary">+ 下一次控制访问</button>
+        <h4>显式结果搜索条件（不是业务批准）</h4><div id="sy-constraints"></div><button id="sy-add-constraint" class="secondary">+ 整数结果条件</button>
+        <div class="ns-row"><label>符号dispatch上限<input id="sy-max-states" type="number" value="10000"></label><label>求解查询上限<input id="sy-max-queries" type="number" value="128"></label><label>单次求解ms<input id="sy-solver-ms" type="number" value="500"></label><label>每次循环回边上限<input id="sy-loops" type="number" value="8"></label><label>真实trace上限<input id="sy-trace" type="number" value="4096"></label></div>
+        <button id="sy-run" class="primary">求解一个候选并实际核验</button>
+        <section id="ac-panel" class="evidence hidden" aria-label="独立批准输入目录与实际覆盖">
+          <h3>独立批准输入目录 · 最少实际见证</h3><p class="notice">已知具体输入来自本机目录，系统核验独立批准哈希。不是从哈希求逆；预测集合最小仅限明确勾选的完整目录，并非全域最优。</p>
+          <p id="ac-goal-pin"></p><div id="ac-catalog"></div><button id="ac-seed" class="secondary">从所选已核验目录填充固定形状与范围</button>
+          <h4>保存上方当前访问投影和结果搜索条件为目标</h4><label>目标名称<input id="ac-name" type="text"></label><button id="ac-add-objective" class="secondary">+ 保存当前目标</button><div id="ac-objectives"></div>
+          <label>最多实际输入<input id="ac-max-actual" type="number" value="8"></label><button id="ac-run" class="primary">冻结预测矩阵，求最少目录见证并核验</button>
+          <p id="ac-status" role="status" class="notice"></p><div id="ac-matrix"></div><div id="ac-selection"></div><div id="ac-actual"></div>
+        </section>
+        <p id="sy-status" role="status" class="notice"></p><div id="sy-witness"></div><div id="sy-predicted"></div><div id="sy-actual"></div><div id="sy-goal"></div>
+      </section>
       <section class="evidence references" aria-label="真实引用和可能修改影响"><h3>引用 / 可能影响范围</h3><div class="actions"><button id="references-in" class="secondary">查直接调用者与上游</button><button id="references-out" class="secondary">查引用对象</button></div><div id="reference-scope" class="muted">未展开</div><div id="references-root"></div></section>
       <section id="changes-panel" class="evidence changes hidden" aria-label="真实版本变更比较">
         <h3>版本变更 / 影响 / 冲突</h3><p id="changes-summary" class="notice"></p>
@@ -58,7 +292,65 @@
         <div class="actions change-tabs"><button id="changes-definitions">定义与端口</button><button id="changes-migrations">已记录调用传播</button><button id="changes-references">源引用变化</button><button id="changes-impact">可能传递影响</button><button id="changes-conditions">历史独立条件</button><button id="changes-conflicts">历史冲突解释</button></div>
         <label class="change-filter"><input type="checkbox" id="changes-select-current"> 仅当前共享定义范围（已变更定义展开其上游，未变更定义查看受影响依据）</label><div id="changes-page-label" class="muted"></div><div id="changes-body"></div>
       </section>
+      <section id="ts-panel" class="evidence hidden" aria-label="类型化函数签名">
+        <h3>类型化函数签名同步</h3><button id="ts-open">查看输入和新增端口</button><p id="ts-info"></p>
+        <div id="ts-form" class="hidden">
+         <label>新端口名称<input id="ts-port"></label><label>类型<select id="ts-type"><option value="i64">整数</option><option value="text">文本</option><option value="bool">真假</option><option value="unit">空</option></select></label>
+         <label>可选修改函数体叶节点<select id="ts-body-leaf"></select></label><label>叶节点操作<select id="ts-body-mode"><option value="replace_with_port">改为新端口</option><option value="add_new_port">原值加上新整数端口</option></select></label>
+         <button id="ts-draft">列出所有调用并补线</button><div id="ts-sites"></div>
+         <button id="ts-preview" class="hidden">实际检查完整候选</button><button id="ts-commit" class="primary hidden">确认独立小提交</button>
+        </div><p id="ts-receipt" role="status"></p>
+      </section>
+      <section id="td-panel" class="evidence hidden" aria-label="删除类型化函数端口">
+        <h3>删除类型化参数并同步调用</h3><button id="td-open">查看可以选择的输入端口</button>
+        <div id="td-form" class="hidden"><label>删除哪个端口<select id="td-port"></select></label><button id="td-draft">检查所有调用和函数体引用</button>
+        <p>仅明确无副作用的标量实参叶节点可删除；其他表达式不猜测、不删除。逐个确认原实参，并明确替代函数体读取。</p><div id="td-sites"></div><div id="td-refs"></div>
+        <button id="td-preview" class="hidden">实际检查完整候选</button><button id="td-commit" class="primary hidden">确认独立小提交</button></div><p id="td-status" role="status"></p>
+      </section>
       <div class="evidence"><h3>语义位置检查器</h3><label>操作、表达式或端口连接<select id="semantic-choice"></select></label><button id="semantic-more" class="secondary hidden">读取后续语义位置</button><div id="semantic-coverage" class="muted"></div><pre id="semantic-detail"></pre><p class="muted">定位由此 ProgramPin + 稳定 DefID + 相对语义位置 + 哈希构成；尚非跨版本永久 OpID。常量内容不会被当成控制节点。</p></div>
+      <section id="typed-node-panel" class="evidence hidden" aria-label="类型化分支与出口">
+        <h3>类型化出口与分支积木</h3>
+        <button id="tn-load">读取当前函数的分支与出口积木</button>
+        <p id="tn-status" role="status"></p>
+        <div id="tn-matches"></div><div id="tn-cases"></div><div id="tn-fields"></div>
+        <div id="tn-exits"></div><div id="tn-impact"></div>
+        <p class="muted">新增或删除出口可能要求调用方同步更改。若候选不完整，原编译器拒绝；此处不自动猜测整组变更。</p>
+        <button id="tn-commit" class="primary hidden">确认独立小提交</button><p id="tn-receipt" role="status"></p>
+      </section>
+      <section id="rf-panel" class="evidence hidden" aria-label="跨包记录字段">
+        <h3>跨包记录字段 · 独立身份</h3>
+        <p class="muted">字段属于明确的记录生产者，不按同名字段猜测。旧外部形状保留须逐调用点确认。</p>
+        <button id="rf-list">读取可编辑记录生产者</button>
+        <label>生产者<select id="rf-producer"></select></label><button id="rf-open">展开实际字段和调用</button>
+        <div id="rf-fields"></div><p id="rf-retired"></p><div id="rf-calls"></div>
+        <div id="rf-edit" class="hidden">
+        <label>操作<select id="rf-action"><option value="add">新增字段</option><option value="rename">重命名字段</option><option value="type">修改字段类型</option><option value="delete">删除新增字段</option></select></label>
+        <label id="rf-field-label">现有字段<select id="rf-field"></select></label>
+        <label id="rf-name-label">新名称<input id="rf-name"></label>
+        <label id="rf-type-label">类型<select id="rf-type"><option value="i64">整数 i64</option><option value="text">文本</option><option value="bool">布尔</option><option value="unit">unit</option></select></label>
+        <label id="rf-value-label">明确字段值<input id="rf-value" placeholder="整数、文本、true/false 或 unit"></label>
+        <button id="rf-draft">查看实际迁移影响</button><div id="rf-confirmations"></div>
+        <button id="rf-preview" class="hidden">实际检查候选</button><button id="rf-commit" class="primary hidden">确认独立小提交</button>
+        </div><p id="rf-status" role="status"></p>
+      </section>
+      <section id="sr-panel" class="evidence hidden" aria-label="共享业务角色字段">
+        <h3>唯一业务角色 · 字段生命周期</h3><p>一个字段声明同步所有构造者和消费者；相同结构不代表同一角色。</p>
+        <button id="sr-list">读取角色声明</button><label>角色<select id="sr-role"></select></label><button id="sr-open">展开共享字段</button>
+        <div id="sr-fields"></div><p id="sr-retired"></p><div id="sr-refs"></div><div id="sr-edit" class="hidden">
+         <label>操作<select id="sr-action"><option value="add">新增字段</option><option value="rename">重命名</option><option value="type">未使用字段改类型</option><option value="wrap">已使用字段：包装结构并明确适配</option><option value="delete">删除未使用字段</option></select></label>
+         <label id="sr-field-label">已有字段<select id="sr-field"></select></label>
+         <label id="sr-id-label">新字段稳定ID（系统建议）<input id="sr-id" readonly placeholder="F10"></label>
+         <label id="sr-name-label">新字段名称<input id="sr-name"></label>
+         <label id="sr-type-label">新类型<select id="sr-type"><option value="i64">整数</option><option value="text">文本</option><option value="bool">布尔</option><option value="unit">unit</option></select></label>
+         <label id="sr-member-label">包装成员名称<input id="sr-member" placeholder="units"></label>
+         <button id="sr-draft">查看全部迁移点</button><div id="sr-confirm"></div>
+         <button id="sr-preview" class="hidden">实际检查候选</button><button id="sr-commit" class="primary hidden">确认独立小提交</button>
+        </div><p id="sr-status" role="status"></p>
+      </section>
+      <section id="po-panel" class="evidence hidden" aria-label="稳定端口与显示顺序">
+       <h3>稳定端口与独立显示顺序</h3><button id="po-open">查看当前函数的端口卡</button><p id="po-abi"></p><div id="po-rows"></div><div id="po-calls"></div><p id="po-retired"></p>
+       <button id="po-preview" class="hidden">实际检查排序</button><button id="po-commit" class="primary hidden">确认显示排序小提交</button><p id="po-status" role="status"></p>
+      </section>
       <section id="node-view-panel" class="evidence hidden" aria-label="稳定节点局部检查和编辑">
         <h3>稳定节点 · 局部编辑</h3>
         <p class="muted">点击流程图卡片的「检查稳定节点」，或输入已知 NodeID。位置只用于当前图导航，编辑使用权威 NodeID 和指纹。</p>
@@ -83,6 +375,21 @@
         <textarea id="text-view-editor" rows="12" readonly spellcheck="false" aria-label="所选函数文本" class="hidden"></textarea>
         <div class="actions"><button id="text-view-preview" class="secondary hidden">实际预览表达式修改</button><button id="text-view-commit" class="primary hidden">确认独立小提交</button></div>
         <pre id="text-view-receipt" class="hidden"></pre>
+      </section>
+      <button id="nb-open" class="secondary hidden">积木 · 新增函数 / 语句 / 删除</button>
+      <section id="nb-panel" class="evidence hidden" aria-label="稳定节点积木式编程">
+        <h3>基础积木 · 直接修改共享程序对象</h3>
+        <p class="notice">选择类型、变量、常量、调用和控制流。预览检查通过后仍须原独立验收，小提交才发布。</p>
+        <h4>新增函数</h4>
+        <div class="ns-row"><label>函数名称<input id="nb-fn-name" maxlength="128" placeholder="例如 audit_value"></label><label>返回类型<select id="nb-return-type"><option value="i64">整数 i64</option><option value="bool">布尔 bool</option><option value="text">文本 text</option><option value="unit">无值 unit</option></select></label></div>
+        <div id="nb-params"></div><button id="nb-add-param" class="secondary">+ 输入端口</button>
+        <p>返回值积木：</p><div id="nb-fn-expr"></div><button id="nb-create-preview" class="secondary">检查新增函数</button>
+        <hr><h4>当前稳定语句 · 插入或删除</h4>
+        <button id="nb-anchor" class="secondary">使用已点击检查的语句作锚点</button><p id="nb-anchor-info" class="muted">尚未选择语句锚点。</p>
+        <div class="ns-row"><label>操作<select id="nb-op"><option value="insert_before">在之前插入</option><option value="insert_after">在之后插入</option><option value="replace_node">替换语句</option><option value="delete_node">删除选中语句</option></select></label><label id="nb-kind-label">语句积木<select id="nb-kind"><option value="bind">绑定变量</option><option value="end">返回值</option><option value="once">如果条件成立</option><option value="keep">条件循环</option></select></label></div>
+        <div id="nb-stmt-form"></div><button id="nb-stmt-preview" class="secondary">检查语句修改</button>
+        <hr><h4>删除当前共享定义</h4><button id="nb-impact" class="secondary">先查看真实调用表及类型影响</button><div id="nb-impact-result"></div><button id="nb-remove-preview" disabled class="secondary hidden">检查删除函数</button>
+        <div class="actions"><button id="nb-commit" class="primary hidden" disabled>确认独立小提交</button></div><p id="nb-status" class="notice" role="status"></p>
       </section>
       <button id="ns-open" class="secondary hidden">编辑当前共享定义签名</button>
       <section id="ns-panel" class="evidence hidden" aria-label="稳定节点可视签名编辑">
