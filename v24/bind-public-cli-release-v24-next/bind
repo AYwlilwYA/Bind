@@ -1253,11 +1253,13 @@ def compile_direct(args,program,source,ws,work):
         if args.native_max_frames is None:args.native_max_frames=65536
     if recursive:need(target=='x86_64' and ir['schema'] in (1,4),'E_TARGET_UNSUPPORTED','recursive native requires AMD64 checked schema1/4; no schema2 recursion bypass')
     if ir['schema']==4:need(target=='x86_64','E_TARGET_UNSUPPORTED','mixed scalar direct native target AMD64 only')
-    emit=iosrc/'direct_product_io.py' if product_io else prodsrc/'direct_product.py' if product_profile else recsrc/'direct_recursive.py' if recursive else mixed/'direct_mixed.py' if ir['schema']==4 else typed if ir['schema']==2 else (legacy/'i386.py' if target=='i386' else upgraded/'direct_legacy_amd64.py')
+    loop_coalesced=ir['schema']==4 and not recursive and any(i['op']in ('jump','jump_false') and i['a']<=i['pc'] for f in ir['functions']for i in f['code'])
+    emit=iosrc/'direct_product_io.py' if product_io else prodsrc/'direct_product.py' if product_profile else recsrc/'direct_recursive.py' if recursive else ROOT/'bind-native-mixed-loop-v82/src/direct_mixed_loop.py' if loop_coalesced else mixed/'direct_mixed.py' if ir['schema']==4 else typed if ir['schema']==2 else (legacy/'i386.py' if target=='i386' else upgraded/'direct_legacy_amd64.py')
     deps=[emit,legacy/'i386.py',legacy/'x86_64.py']
     if ir['schema'] in (2,4):
         deps += [upgraded/'typed_admission.py',upgraded/'abi64.py',ROOT/'bind-machine-core-probe/src/typed32.py',ROOT/'bind-machine-core-probe/src/x86_operands.py']
         if ir['schema']==4:deps += [upgraded/'direct_typed.py',mixed/'mixed_admission.py',mixed/'mixed_numeric.py']
+        if loop_coalesced:deps += [mixed/'direct_mixed.py']
     else:
         deps += [ROOT/'bind-selfhost-v2-ir-cli-probe/build/bind']
         if target=='x86_64':deps += [upgraded/'abi64.py',upgraded/'legacy_admission.py']
@@ -1270,6 +1272,7 @@ def compile_direct(args,program,source,ws,work):
     admitted_native.update({'bind-native-recursive-next/src/legacy_recursive_admission.py': '355df177662a9d6361491b9dc8c29db40f8939cafe0bdcad736da5142b469e13', 'bind-native-recursive-next/src/recursive_plan.py': 'f7741aeb4a185362cfa2d1238355010bb1aca76381a855ed02a64c96994eda6f', 'bind-native-recursive-next/src/link_recursive.py': 'e35e109e7b067bcd15eb838f830c2f98d49ac30dcbf09b67d16b1dbf38525ae2', 'bind-native-recursive-next/src/mixed_recursive_admission.py': 'efb539343966fcb7ce75aa18ec9803e53ef01996641abd532354867f8a2a3ac3', 'bind-native-recursive-next/src/direct_recursive.py': '81dc30bd012ddc7460018728b0b20cdbdc5bd9f25b469ebbe03c8f9754b9b2d6', 'bind-native-mixed-next/src/link_executable.py': '944ee9d0428889cecb7113aaab033edd8aeb2f7043a89e9623b1ef535f71f2f1', 'bind-selfhost-v2-ir-cli-probe/build/bind': '055ceacbcc28156825a258634bc4f55dc04db3d43cc21e842d6ef5f6d0fe1830'})
     admitted_native.update({'bind-native-product-next/src/direct_product.py':'cf52bd9258c4ac1b0a5ec63c32f35d62b821afeea9ea891098d64cb480eaf0ea','bind-native-product-next/src/link_product.py':'247ae27144a3453d1d7b21974dfd9f34a19ea699720faa9421618163e7868e66','bind-native-product-next/src/product_plan.py':'a9b9db5c8ee3bfc90b183c4cee3cecab462ad9a2861961f23b67731aa2dfe415','bind-machine-core-probe/src/layout.py':'cf3e1fb2052f5a36abcb82323643ed7819a49d139ed3378812165831125ca556'})
     admitted_native.update({'bind-native-product-io-next/src/direct_product_io.py':'9da869892b36842b3af7c14c6049641fa5548a281fce2c19616ebcda088a95f2','bind-native-product-io-next/src/link_product_io.py':'7796c6a922aefd596fe2bb3e33a1871bddac22358c7757706464b8ca5918ccd9','bind-native-product-io-next/src/product_io_plan.py':'fb06c0b6f8b843348b9f2da9169425388540e5460427a83363ae1b792fcaa5ac'})
+    admitted_native.update({'bind-native-mixed-loop-v82/src/direct_mixed_loop.py':'5bbfb806964d75bbd18fbbf06c6d3e101d1ce0f6030d66f67d0911f56a76cf78'})
     need(all(v==admitted_native[k] for k,v in hashes.items() if k in admitted_native),'E_ENGINE','new native emitter dependency differs from admitted release')
     if ir['schema']==4 or recursive:need(all(k in admitted_native and v==admitted_native[k] for k,v in hashes.items()),'E_ENGINE','mixed/recursive native component not in exact admitted manifest')
     obj=work/'generated.o';mfile=work/'native-manifest.json'

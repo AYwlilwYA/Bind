@@ -11,6 +11,7 @@ ROUTES={
  'python-value-collections':('python','python3',('none',)),
  'python-range':('python','python3',('none',)),
  'python-map':('python','python3',('none',)),
+ 'python-keyword-result-project-v1':('python','python3.12',('none',)),
  'python-closed-result-project-v1':('python','python3.12',('none',)),
  'c-i64':('c','c11',('lp64-signed-char',)),
  'c-fixed32':('c','c11',('lp64-signed-char',)),
@@ -98,6 +99,10 @@ def invoke(a,*,root,bounded,need,canon,parse,legacy,core_identity,file_pin,pin_v
  need(a.core_sha256 is None and Path(a.core).resolve()==Path(a.standard_default_core).resolve() and a.typescript_dir is None,'E_INPUT','standard translation uses exact bundled historical adapter and standard checker; no explicit core override')
  need(a.output and not any((a.apply_to,a.pin,a.notes,a.notes_out,a.runtime_out,a.cpp_base_source,a.java_base_source,a.c_callback_base_source,a.c_struct_base_source)),'E_INPUT','standard translation outputs new candidates/derived projections only, no old authority or unrelated override')
  need(a.c_abi is None,'E_FOREIGN_ABI','use only explicit --source-abi in standard translation')
+ if a.profile=='python-keyword-result-project-v1':
+  need(h((Path(__file__).resolve().parent/'python_keyword_cli.py').read_bytes())=='ecbb62a05b1d14e2521f26429a82dd5c36e96f360b1046e8e33a5919b4bc0943','E_ENGINE','exact CPython keyword result adapter differs')
+  import python_keyword_cli
+  return python_keyword_cli.invoke(a,root=root,bounded=bounded,need=need,canon=canon,parse=parse,preflight=preflight,publish_files=publish_files)
  if a.profile=='python-closed-result-project-v1':
   need(h((Path(__file__).resolve().parent/'python_result_cli.py').read_bytes())=='4604ce4bb67c6a2c22360733737e252d071eb56bfa9a736801d5523fac0e151b','E_ENGINE','exact CPython finite-result project adapter differs')
   import python_result_cli

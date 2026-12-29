@@ -72,7 +72,8 @@ SCALAR_NATIVE_COMPONENTS=(
  'bind-native-scalar-next/src/direct_typed.py',
  'bind-native-scalar-next/src/typed_admission.py',
 )
-def scalar_native_pins(entry):
+SCALAR_LOOP_COMPONENT='bind-native-mixed-loop-v82/src/direct_mixed_loop.py'
+def scalar_native_pins(entry,include_loop=False):
     source_bytes=entry.read_bytes();tree=ast.parse(source_bytes.decode('utf-8'));f=[x for x in tree.body if isinstance(x,ast.FunctionDef)and x.name=='compile_direct']
     if len(f)!=1:raise ValueError('exact original compile_direct absent')
     pins={}
@@ -85,7 +86,7 @@ def scalar_native_pins(entry):
             z=ast.literal_eval(x.value.args[0])
             if set(z)&set(pins):raise ValueError('duplicate original component pins')
             pins.update(z)
-    selected={k:pins[k]for k in SCALAR_NATIVE_COMPONENTS}
+    selected={k:pins[k]for k in SCALAR_NATIVE_COMPONENTS+((SCALAR_LOOP_COMPONENT,)if include_loop else ())}
     if not all(isinstance(v,str)and len(v)==64 and all(c in '0123456789abcdef'for c in v)for v in selected.values()):raise ValueError('invalid original component pin')
     return selected,hashlib.sha256(source_bytes).hexdigest()
 
@@ -131,6 +132,20 @@ except (Reject,ValueError,KeyError,TypeError):
         z=json.loads(q.stdout)
     except (OSError,ValueError,subprocess.TimeoutExpired):return MISSING,{**evidence,'original_static_verifier_status':'unavailable_or_timeout'}
     if q.returncode or z.get('ok')is not True:return ABSENT,{**evidence,'original_static_verifier_status':'refused'}
+    # Same original V82 selection for the nonrecursive verified schema4
+    # fixed-entry scalar route. The old scalar verifier already refused
+    # recursion; this adds no alternate admission or execution.
+    loop_selected=any(i['op']in ('jump','jump_false')and i['a']<=i['pc']for f in ir['functions']for i in f['code'])
+    evidence['loop_coalesced_emitter_required']=loop_selected
+    if loop_selected:
+        try:
+            selected,actual_entry_sha=scalar_native_pins(entry,include_loop=True)
+        except (OSError,ValueError,KeyError,SyntaxError,TypeError):
+            return MISSING,{**evidence,'missing_or_changed_component_paths':[SCALAR_LOOP_COMPONENT],'original_static_verifier_status':'passed','loop_component_pin_available':False}
+        need(actual_entry_sha==entry_sha,'E_PIN','exact original direct scalar CLI changed')
+        pins=selected;missing=[k for k,v in pins.items()if not asset(k,v)]
+        evidence.update(original_component_pins_sha256=sha(pins),missing_or_changed_component_paths=missing,loop_component_pin_available=True)
+        if missing:return MISSING,{**evidence,'original_static_verifier_status':'passed'}
     need(z['schema']==4 and z['function_count']==len(ir['functions'])and hashlib.sha256(entry.read_bytes()).hexdigest()==entry_sha and all(hashlib.sha256((root/k).read_bytes()).hexdigest()==v for k,v in pins.items()),'E_PIN','exact original direct scalar verifier/component evidence differs')
     evidence.update(original_static_verifier_status='passed',static_stack_bytes=z['static_stack_bytes'],function_count=z['function_count'])
     return GATE,evidence

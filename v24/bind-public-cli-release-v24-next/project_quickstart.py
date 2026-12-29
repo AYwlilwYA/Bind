@@ -63,7 +63,9 @@ def register(subs):
  for cmd in ('preview','commit'):
   local=q.add_parser(cmd,help='Original exact pinned small-submit '+cmd+'; explicit request'+(' and prior preview token'if cmd=='commit'else''))
   local.add_argument('--pin',type=Path,default=Path('pin.json'));local.add_argument('--request-file',type=Path,required=True)
-  if cmd=='commit':local.add_argument('--preview-token',required=True)
+  if cmd=='commit':
+   local.add_argument('--preview-token',required=True)
+   local.add_argument('--next-pin',type=Path,help='Save this exact accepted commit Pin as a NEW file, not a later head; no overwrite')
  local=q.add_parser('current-pin',help='Explicitly save the actual currently accepted pin as a new file; never overwrite an old pin')
  local.add_argument('--output',type=Path,required=True)
  local=q.add_parser('snapshot-source',help='Write a new exact accepted ordinary editable source snapshot for a separately approved new project')
@@ -282,7 +284,21 @@ def local_project(a,result,Workspace=None,exact_config=None,read_json=None):
   else:args+=['--args-file',a.args_file or Path('input.json')]
  elif a.project_action in ('preview','commit'):
   args=[a.project_action,'--standard','bind-0.1','--workspace',workspace,'--pin',a.pin,'--request-file',a.request_file]
-  if a.project_action=='commit':args+=['--preview-token',a.preview_token]
+  if a.project_action=='commit':
+   args+=['--preview-token',a.preview_token]
+   if a.next_pin is not None:
+    dest=a.next_pin.absolute()
+    if os.path.lexists(dest)or not dest.parent.is_dir()or dest.parent.resolve()!=dest.parent or dest.resolve().is_relative_to(Path(result['root'])):return fail('E_OUTPUT','New commit Pin path required outside kit; original commit not requested')
+    x,rc=delegation(entry,*args)
+    if rc or not x.get('ok'):return x,rc or 1
+    if x.get('status')!='committed' or not isinstance(x.get('program'),dict):return fail('E_ENGINE','Original commit response lacked exact committed ProgramPin; no pin published',original_result=x)
+    try:save_exact_pin(dest,x['program'])
+    except (KeyError,ValueError,OSError):
+     # Database publication and a local file are not one transaction.
+     # The original Gate already accepted this exact revision: never
+     # retry, roll back, read a newer head, or overwrite a competing file.
+     return {**x,'ok':False,'code':'E_PIN_PUBLISH_AFTER_COMMIT','error':'Original commit accepted; requested Pin file was NOT created; retain exact returned program, do not retry commit','committed':True,'pin_file_written':False,'requested_pin_file':str(dest)},1
+    return {**x,'committed':True,'pin_file_written':True,'next_pin_file':str(dest),'pin_scope':'Exact result of this accepted commit; later head may differ; no old Pin overwritten'},0
  elif a.project_action=='compile':
   args=['compile','--standard','bind-0.1','--workspace',workspace,'--pin',a.pin,'--output',a.output]
   if a.manifest:args+=['--manifest',a.manifest]

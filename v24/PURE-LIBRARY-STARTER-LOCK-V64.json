@@ -1,0 +1,97 @@
+{
+  "examples": [
+    {
+      "case_count": 4,
+      "entry": "main",
+      "files": {
+        "app.json": "a494c1d9adb2e463f6b01f73f7c0d3d9bacc3f5b5aee225074e7c4aa9bb04b08",
+        "demo-policy.json": "1c4885f342d24141e029f508bfb0ea619c1d8da066189f6802dc860a0215bd14",
+        "demo-policy.sha256": "c50bf7ca4bf4e92cec95c903c554002b1f5ba28998c247dc3252218c9fbae7af"
+      },
+      "name": "sequence",
+      "locked_packages": {
+        "Bind.Sequence@1": "6805a17ee0cda2cb7c4dfc35d3a3a8104fdfca435c6d1ed247bdbfaa506d0bed",
+        "Bind.Std@9": "0e2c2add94c217565bd6d29af1b2d7380b558c4f107f7fb78ae292b960a161d9"
+      }
+    },
+    {
+      "case_count": 4,
+      "entry": "main",
+      "files": {
+        "app.json": "f6ba49b138bd0248d6cc6c7188342041fc40b9fb14c417dd67e5cc8c21bdedb2",
+        "demo-policy.json": "53a1869bd51a5ed7cbf46efb70adb4f1279523ae47e4a5dea51ce19ca1230bad",
+        "demo-policy.sha256": "8925bcae51e5d2b7e334fce10d1fb947a30cc644cbd9ee4a6bc77fe1823f2724"
+      },
+      "name": "date",
+      "locked_packages": {
+        "Bind.Date@1": "acaa5326b368b5a0d2f147bc0fefd7956860e2b75d1e9d596c60af0aed6fef70",
+        "Bind.Time.UTC@1": "b157c82cb18c784db244a88f178887650630ef55faf9a6ac17797d34c70dfc50"
+      }
+    },
+    {
+      "case_count": 4,
+      "entry": "main",
+      "files": {
+        "app.json": "b9183248b3b8975ac193b523e4c00e77acee15278e95a4f15ba6a0a45c135085",
+        "demo-policy.json": "2dea84fffa097ed9ac926347d74d2787055d6b4615b984fd5e8d2d2ea4effb09",
+        "demo-policy.sha256": "c6b09eba08f8d8ab3bc318679b24b57c68ef0bcef4048c60417193adbbf79284"
+      },
+      "name": "checksum",
+      "locked_packages": {
+        "Bind.Checksum@1": "fd4165efc27e4d35e5b13e4b2b700da3dd9183446e7b85ceb382a53d5a03a9cf"
+      }
+    },
+    {
+      "name": "csv",
+      "entry": "main",
+      "case_count": 4,
+      "files": {
+        "demo-policy.sha256": "9707f8561f9073c52b1e4dea787385c319ae008d7f920673a135ab522c638bd3",
+        "demo-policy.json": "d211fe01ce06339b38cac59d1868af1a82a3ecda6e123a0c79da668a496f71cc",
+        "app.json": "9aa861db535e067811f9997148c12d4fd30b33192c9f2ee69d0d5c1774a29b19"
+      },
+      "locked_packages": {
+        "Bind.CSV@1": "5dfba994be516019ba2a306140b5ec6ff0013634619c7e77f6c3fdda12406426"
+      }
+    }
+  ],
+  "original_packages": [
+    {
+      "canonical_sha256": "6805a17ee0cda2cb7c4dfc35d3a3a8104fdfca435c6d1ed247bdbfaa506d0bed",
+      "coordinate": "Bind.Sequence@1",
+      "file_sha256": "107c64c1b9026e97d1ab5bc2fbfb136d2bafd5f613aaa9c6c83777c5196484af",
+      "public_path": "bind-v80-stdlib-sequence/library/Bind.Sequence@1.json"
+    },
+    {
+      "canonical_sha256": "acaa5326b368b5a0d2f147bc0fefd7956860e2b75d1e9d596c60af0aed6fef70",
+      "coordinate": "Bind.Date@1",
+      "file_sha256": "4dff6445ca2d615779a5054e6e2ca1daebc450aa5fb4455ae63bc99cc1d8e1bb",
+      "public_path": "bind-v78-stdlib-date/library/Bind.Date@1.json"
+    },
+    {
+      "canonical_sha256": "fd4165efc27e4d35e5b13e4b2b700da3dd9183446e7b85ceb382a53d5a03a9cf",
+      "coordinate": "Bind.Checksum@1",
+      "file_sha256": "3dfbb01ae55c6bae4089a0b61bdbcc2cbbde8de4ff7c4379bee1843558d0e852",
+      "public_path": "bind-v79-stdlib-checksum/library/Bind.Checksum@1.json"
+    },
+    {
+      "canonical_sha256": "0e2c2add94c217565bd6d29af1b2d7380b558c4f107f7fb78ae292b960a161d9",
+      "coordinate": "Bind.Std@9",
+      "file_sha256": "5e5892f2fb0796284a59fe86fa95af7b5a9bd55972ba03e3310e7425e7e39d32",
+      "public_path": "v19-stdlib-json/generated/Bind.Std@9.json"
+    },
+    {
+      "canonical_sha256": "b157c82cb18c784db244a88f178887650630ef55faf9a6ac17797d34c70dfc50",
+      "coordinate": "Bind.Time.UTC@1",
+      "file_sha256": "0fbfe96dbe108b0340c55a7702171207bfa34f20def5817468415494ed0edb00",
+      "public_path": "bind-v34-stdlib-utc/library/Bind.Time.UTC@1.json"
+    },
+    {
+      "coordinate": "Bind.CSV@1",
+      "public_path": "bind-v84-stdlib-csv/library/Bind.CSV@1.json",
+      "file_sha256": "b4ab0d87f13b4fdecb6fbc4a3aa15b63d81527c0a99ea75c239d26c3f8b33e8e",
+      "canonical_sha256": "5dfba994be516019ba2a306140b5ec6ff0013634619c7e77f6c3fdda12406426"
+    }
+  ],
+  "schema": "bind-pure-library-source-starter-v1"
+}

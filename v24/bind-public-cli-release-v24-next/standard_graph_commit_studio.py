@@ -3,7 +3,7 @@ Preview certificates never leave server memory. Existing CLI Gate/CAS owns accep
 """
 import copy,hashlib,secrets,re
 PROFILE='standard-0.1-workbench-direct-graph-move'
-OPS={'standard_paste_graph_v1','standard_statement_move_v1','standard_port_display_reorder_v1','standard_signature_add_v1','standard_signature_delete_v1'}
+OPS={'standard_paste_graph_v1','standard_statement_move_v1','standard_port_display_reorder_v1','standard_signature_add_v1','standard_signature_delete_v1','standard_statement_insert_v1','standard_statement_delete_v1','standard_replace_leaf_v1'}
 class Workbench:
     def __init__(self,s,args,u):
         self.s,self.u=s,u;self.optin=bool(getattr(args,'allow_graph_commit',False));self.pending=None;self.config_sha=None

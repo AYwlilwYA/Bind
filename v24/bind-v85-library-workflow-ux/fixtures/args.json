@@ -1,0 +1,1 @@
+{"events":[{"fields":[{"key":"sku","value":"A-10"},{"key":"qty","value":"3"}],"id":"order-1","level":{"case":"Info","value":null},"message":"stock changed","seconds":0}],"minimum":{"case":"Info","value":null}}
