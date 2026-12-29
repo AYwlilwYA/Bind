@@ -657,6 +657,10 @@ def parser():
             q.add_argument('--allow-host',action='append',default=[],help='trusted host profile; exact selected core validates authority (default deny)')
             q.add_argument('--stdlib-input',type=Path)
             q.add_argument('--stdlib-output',type=Path)
+            q.add_argument('--listen-port',type=int,help='explicit 127.0.0.1 listener port')
+            q.add_argument('--listen-timeout-ms',type=int,help='explicit total listener I/O deadline (1..10000 ms)')
+            q.add_argument('--listen-max-request',type=int,help='explicit request byte bound (1..4096)')
+            q.add_argument('--listen-max-response',type=int,help='explicit response byte bound (1..4096)')
             q.add_argument('--loopback-port',type=int,help='explicit 127.0.0.1 port for the single loopback transport capability')
             q.add_argument('--loopback-timeout-ms',type=int,help='explicit total exchange deadline (1..10000 ms)')
             q.add_argument('--loopback-max-response',type=int,help='explicit maximum loopback response bytes (1..4096)')
@@ -1014,7 +1018,7 @@ def invoke_core(args,program,source,ws,work):
         grants=args.allow_host
         need(len(set(grants))==len(grants),'E_INPUT','duplicate host grant profile')
         for grant in grants:cmd+=['--allow-host',grant]
-        for flag in ('stdlib_input','stdlib_output','loopback_port','loopback_timeout_ms','loopback_max_response'):
+        for flag in ('stdlib_input','stdlib_output','loopback_port','loopback_timeout_ms','loopback_max_response','listen_port','listen_timeout_ms','listen_max_request','listen_max_response'):
             val=getattr(args,flag)
             if val is not None:cmd+=['--'+flag.replace('_','-'),str(val)]
         if snapshot_requested:
@@ -1156,6 +1160,9 @@ def compile_direct(args,program,source,ws,work):
         elif engine_hash=='99bb463fe1c24dbe3d0c7bfc37ffd8c2410b9bb96d5b60eb9cc3997a7087076c':
             helper=ROOT/'bind-native-v48-list-concat-next/shared_native_compile.py'
             expected_helper='5db889cab0b7cea74c0601af6b41c009997d715d287017714143d5375ac2094f'
+        elif engine_hash=='3873bd4e632ec262a206cbee9b68e4a6ec9f73fb47624efe056da51104d6956a':
+            helper=ROOT/'bind-v92-http-loopback-server/shared_native_compile.py'
+            expected_helper='653d8f796fd95bcb909c05c5b94aedb3277818cdce4a82a247e3724160425ddf'
         elif engine_hash=='6064c4c634bc0030d08c2fc25cc75a1bddb0738c14dbd732d0b9bec3277cbfc9':
             helper=ROOT/'bind-v91-http-loopback-native/shared_native_compile.py'
             expected_helper='8d921e7014399e288081c4bd8543ac7f607a8ef1188fb97a93d9ab4d306298ec'
@@ -1523,6 +1530,16 @@ def composed_source_query(ws,program,source,req,auth,gate,context_options=None):
 
 def main():
     main_parser=parser();args=main_parser.parse_args()
+    if args.command=='compile' and getattr(args,'core_sha256',None)=='3873bd4e632ec262a206cbee9b68e4a6ec9f73fb47624efe056da51104d6956a':
+        need(args.emit=='shared-native-executable' and args.workspace is None and not args.standard,'E_TARGET_UNSUPPORTED','loopback server native requires explicit detached source/linked package and matched shared-native-executable kit')
+    if args.command=='run' and ('stdlib-http-loopback-server' in args.allow_host or any(getattr(args,k,None) is not None for k in ('listen_port','listen_timeout_ms','listen_max_request','listen_max_response'))):
+        need(args.allow_host==['stdlib-http-loopback-server'] and all(getattr(args,k,None) is not None for k in ('listen_port','listen_timeout_ms','listen_max_request','listen_max_response')) and not any(getattr(args,k,None) is not None for k in ('loopback_port','loopback_timeout_ms','loopback_max_response')),'E_FFI_DENIED','explicit sole listener grant, port, total timeout and both byte bounds required')
+        need(1<=args.listen_port<=65535 and 1<=args.listen_timeout_ms<=10000 and 1<=args.listen_max_request<=4096 and 1<=args.listen_max_response<=4096,'E_INPUT','explicit listener bounds exceeded')
+        need(args.workspace is None and not args.standard and args.mode=='interpreted' and not args.scheduler and not args.language_profile and not any(getattr(args,k,None) is not None for k in ('stdlib_input','stdlib_output','sqlite_input','sqlite_output','heap_objects','trace_limit','quantum','until','max_turns','cells','post','cancel','root','checked_evidence','evidence_dir','approved_target','approved_target_sha256','branch_evidence','causal_evidence','target_case','target_occurrence')) and not getattr(args,'refine_roles',False),'E_TARGET_UNSUPPORTED','explicit detached ordinary synchronous listener only; no workspace, other capability or derived trace')
+        if not args.core_explicit:
+            need(args.core_sha256 in (None,'3873bd4e632ec262a206cbee9b68e4a6ec9f73fb47624efe056da51104d6956a'),'E_ENGINE','exact listener interpreter core required')
+            args.core=ROOT/'bind-v92-http-loopback-server/bind-core-server';args.core_sha256='3873bd4e632ec262a206cbee9b68e4a6ec9f73fb47624efe056da51104d6956a'
+        else:need(args.core_sha256=='3873bd4e632ec262a206cbee9b68e4a6ec9f73fb47624efe056da51104d6956a','E_ENGINE','explicit exact listener interpreter core required')
     if args.command=='compile' and getattr(args,'core_sha256',None)=='6064c4c634bc0030d08c2fc25cc75a1bddb0738c14dbd732d0b9bec3277cbfc9':
         need(args.emit=='shared-native-executable' and args.workspace is None and not args.standard,'E_TARGET_UNSUPPORTED','loopback native requires explicit detached source/linked package and matched shared-native-executable kit')
     if args.command=='run' and ('stdlib-http-loopback' in args.allow_host or any(getattr(args,k,None) is not None for k in ('loopback_port','loopback_timeout_ms','loopback_max_response'))):
@@ -1909,6 +1926,16 @@ def main():
             # Compact delta path may explicitly preview an old accepted base,
             # or replay disjoint at latest. Others require the exact head.
             historic=args.historical or (ws.kind=='compact' and (args.command=='preview' or (args.command=='commit' and args.rebase_disjoint)))
+            # Exact current ordinary multi-entry Studio session: use one original
+            # accepted authority read instead of materializing the same source
+            # once for generic input and again for the workbench projection.
+            if args.command=='query':
+                local_request=request_value(args)
+                if isinstance(local_request,dict)and local_request.get('relation')=='standard-workbench-session':
+                    need(supplied is not None and not historic and ws.kind=='flat' and ws.c.get('edit_profile')=='standard-0.1-workbench-direct-multi-entry-edit','E_SCOPE','exact current ordinary multi-entry accepted Studio session only')
+                    need(not any((args.context_goal_store,args.root,args.checked_evidence,args.flow_output,args.diagram_output,args.analysis_output,args.branch_evidence,args.branch_evidence_sha256,args.trace_evidence,args.trace_evidence_sha256,args.evidence_dir,args.approved_target,args.approved_target_sha256,args.target_case,args.target_occurrence,args.causal_evidence,args.causal_evidence_sha256,args.core,args.core_sha256,args.connection_gate,args.repair_roles,args.repair_roles_sha256)),'E_QUERY','exact current Studio session uses no unrelated query options')
+                    from standard_view_query import query as session_query
+                    return session_query(ws.read(program,False),local_request),0
             box=ws.query_input(program,historic)
             source=box['source'];auth=box['authority']
         else:
@@ -1921,7 +1948,7 @@ def main():
             program=file_pin(source);auth=None
             if supplied is not None:pin_validate(supplied,program)
         if args.command in ('query','read'):
-            req=request_value(args) if args.command=='query' else {'select':args.id,'relation':'self','expand':True,'max_bytes':args.max_bytes}
+            req=(local_request if args.workspace else request_value(args)) if args.command=='query' else {'select':args.id,'relation':'self','expand':True,'max_bytes':args.max_bytes}
             if args.command=='query' and isinstance(req,dict) and req.get('relation') in ('node','node-list','signature-anchor') and ws and ws.kind=='relationship':
                 need(ws.c.get('edit_profile') in ('bundle-node-edit-v1','bundle-node-signature-v1'),'E_SCOPE','stable nodes require explicit new bundle node profile')
                 need(req['relation']!='signature-anchor' or ws.c.get('edit_profile')=='bundle-node-signature-v1','E_SCOPE','signature anchor requires explicit new signature profile')

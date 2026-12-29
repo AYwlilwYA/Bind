@@ -7,7 +7,7 @@ from pathlib import Path
 PROFILE='standard-0.1-workbench-direct-multi-entry-edit'
 class Workbench:
     def __init__(self,s,args,u):
-        self.s=s;self.u=u;self.tasks={};self.manifest=None;self.cache=None;self.family=None
+        self.s=s;self.u=u;self.tasks={};self.manifest=None;self.cache=None;self.family=None;self.warm=None
         path=getattr(args,'affected_goal_manifest',None);h=getattr(args,'affected_goal_manifest_sha256',None)
         u.need(bool(path)==bool(h),'本机目标目录须精确SHA','E_PIN')
         if path is None:return
@@ -34,7 +34,8 @@ class Workbench:
         if m['repair_family']is not None:
             f=m['repair_family'];u.need(type(f)is dict and set(f)=={'node_id','values'} and type(f['node_id'])is str and len(f['node_id'])<=64 and type(f['values'])is list and 1<=len(f['values'])<=4 and all(type(v)is str and len(v.encode())<=256 for v in f['values'])and len(set(f['values']))==len(f['values']),'本机明确的有限文本常量候选','E_INPUT')
             self.family=f
-        self.meta(self.current)
+        from standard_cached_graph_studio import Cached
+        self.warm=Cached(self)
     def enabled(self):return self.manifest is not None
     def cli(self,args,timeout=240):
         u=self.u;u.need(u.rawsha(u.cli)==u.cli_sha,'准确冻结CLI不匹配','E_ENGINE')
@@ -53,8 +54,7 @@ class Workbench:
         u=self.u;u.need(self.enabled(),'本机未授权受影响目标目录','E_READONLY')
         u.need(p==self.current and u.rawsha(self.manifest)==self.msha and u.rawsha(self.cfg)==self.cfgsha and u.rawsha(self.policy)==self.policysha and self.dbid==(self.db.stat().st_dev,self.db.stat().st_ino) and all(u.rawsha(q)==h for q,h,_ in self.pins.values()),'原目录/ProgramPin/Authority变化；重新明确选择','E_STALE')
         u.need(all(u.rawsha(Path(t['store']))==t['raw_sha']and self.goal(t)==t['goal_pin']for t in self.tasks.values()),'原独立批准变化','E_STALE')
-        x=self.s.query(p,{'relation':'standard-entry-points','max_bytes':262144});u.need(x['program']==p,'原已接受当前Pin变化','E_STALE')
-        entries=x['multi_entry']['entries'];u.need(2<=len(entries)<=8 and all(t['root']in entries for t in self.tasks.values()),'批准目标必须属于确切原入口','E_SCOPE')
+        entries=self.warm.roots(p);u.need(2<=len(entries)<=8 and all(t['root']in entries for t in self.tasks.values()),'批准目标必须属于确切原入口','E_SCOPE')
         return entries
     def meta(self,p):
         if not self.enabled():return {'enabled':False}

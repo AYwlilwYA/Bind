@@ -11,7 +11,7 @@ from studio_node_signature import expression_label,edge_view
 H=Path(__file__).resolve().parent;R=H.parent;B=H/'bind'
 MAX_BODY=128*1024;MAX_QUERY=8192;ASSETS=H/'static'
 STATIC_FILES={'/standard-goal-workbench.js':('standard-goal-workbench.js','text/javascript; charset=utf-8'),'/standard-scope-view.js':('standard-scope-view.js','text/javascript; charset=utf-8'),'/standard-workbench.js':('standard-workbench.js','text/javascript; charset=utf-8'),'/repair-workbench.js':('repair-workbench.js','text/javascript; charset=utf-8'),'/shared-role-view.js':('shared-role-view.js','text/javascript; charset=utf-8'),'/':('index.html','text/html; charset=utf-8'),'/app.js':('app.js','text/javascript; charset=utf-8'),'/text-view.js':('text-view.js','text/javascript; charset=utf-8'),'/node-view.js':('node-view.js','text/javascript; charset=utf-8'),'/typed-control-view.js':('typed-control-view.js','text/javascript; charset=utf-8'),'/typed-symbolic-view.js':('typed-symbolic-view.js','text/javascript; charset=utf-8'),'/approved-catalog-view.js':('approved-catalog-view.js','text/javascript; charset=utf-8'),'/approved-input-view.js':('approved-input-view.js','text/javascript; charset=utf-8'),'/typed-pattern-view.js':('typed-pattern-view.js','text/javascript; charset=utf-8'),'/record-field-view.js':('record-field-view.js','text/javascript; charset=utf-8'),'/port-order-view.js':('port-order-view.js','text/javascript; charset=utf-8'),'/typed-signature-delete-view.js':('typed-signature-delete-view.js','text/javascript; charset=utf-8'),'/typed-signature-view.js':('typed-signature-view.js','text/javascript; charset=utf-8'),'/typed-node-view.js':('typed-node-view.js','text/javascript; charset=utf-8'),'/node-signature-view.js':('node-signature-view.js','text/javascript; charset=utf-8'),'/node-builder.js':('node-builder.js','text/javascript; charset=utf-8'),'/branch-witness-view.js':('branch-witness-view.js','text/javascript; charset=utf-8'),'/style.css':('style.css','text/css; charset=utf-8')}
-CORE_CLI_SHA='d11c94135751dd5c09c19c17a1434535cde852fb652e867ea0793233168a50bc'
+CORE_CLI_SHA='21a3f46232a7c5ac6384992e4d04a6f99b175a26536128e52f59817381b3408d'
 PIN_KEYS={'store_id','revision','snapshot_sha256','source_sha256','source_schema'}
 class LanguageError(ValueError):
     def __init__(self,code,message,data=None):super().__init__(message);self.code=code;self.data=data
@@ -1103,6 +1103,13 @@ class Studio:
 
 class _EditorServer(ThreadingHTTPServer):
     daemon_threads=True
+    def server_close(self):
+        try:
+            super().server_close()
+        finally:
+            with self.studio.lock:
+                warm=getattr(getattr(self.studio,'affected_goal_ui',None),'warm',None)
+                if warm is not None:warm.close()
     def __init__(self,studio,port):
         self.studio=studio;self.token=secrets.token_urlsafe(32)
         super().__init__(('127.0.0.1',port),_Handler)
