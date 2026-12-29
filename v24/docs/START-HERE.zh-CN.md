@@ -4,7 +4,9 @@
 
 **如果从没学过编程，从这里开始。** 不需要先学编译器、AST、IR、哈希或 JSON。先学会打开项目、输入值、运行和修改，再了解程序内部。Bind 目前是实验性语言，会明确提示未支持的功能，不是所有语言代码都能转换。
 
-## 我已经安装 V30：三步创建第一个项目
+## 我已经安装 V31：三步创建第一个项目
+
+[V31 快速入口](START-HERE-V31.md) · [实际新增操作](V31-OPERATIONS.zh-CN.md)。
 
 [V30 快速入口](START-HERE-V30.md) · [完整新增实际操作](V30-OPERATIONS.zh-CN.md)。
 
@@ -12,9 +14,9 @@
 
 [完整 V28 实际操作与高级 profile 说明](START-HERE-V28.md)。
 
-在 V30 安装根终端：
+在 V31 安装根终端：
 ~~~sh
-B=./bind-public-cli-release-v30-next/bind
+B=./bind-public-cli-release-v31-next/bind
 $B new-project --template hello --directory "$HOME/my-hello"
 $B run --source "$HOME/my-hello/main.bind.json"
 ~~~
@@ -76,7 +78,7 @@ python3 smoke_v26.py
 python3 smoke_v27.py
 ~~~
 
-Git 里的 v24 目录名称沿用历史，里面是更新后的 V30 源码预览。重建核心不是历史精确核心，不能假装成它。在源码预览中运行普通纯值程序可以传实际重编核心和 SHA：
+Git 里的 v24 目录名称沿用历史，里面是更新后的 V31 源码预览。重建核心不是历史精确核心，不能假装成它。在源码预览中运行普通纯值程序可以传实际重编核心和 SHA：
 
 ~~~sh
 B=./bind-public-cli-release-v24-next/bind

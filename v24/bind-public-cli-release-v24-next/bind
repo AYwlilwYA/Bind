@@ -768,6 +768,9 @@ def compile_direct(args,program,source,ws,work):
         elif engine_hash=='83e4f4ec51eb9be8456561c6fe7731907ff6a025ddbbc64ba7ca24f31ca71969':
             helper=ROOT/'bind-native-v32-persistent-collections-next/shared_native_compile.py'
             expected_helper='bbb2e71ad443e8241266e59f52013ebc4c413160e6a62d65a6c1053b8a885c8f'
+        elif engine_hash=='6f6735d00c0423e9ef81f1e1a275c0e05e773a4ffa88be1cff62bdbc8bdc89d3':
+            helper=ROOT/'bind-native-v33-typed-exits-next/shared_native_compile.py'
+            expected_helper='f1d1c47866811669a8cb1676dcfeb3e5108a6bf5341211e472a337fd9c838bd9'
         elif engine_hash=='82389505f5b022a9dcfb98950114385f9d32bc0fa4daca5a301d06305468dc6e':
             helper=ROOT/'bind-native-v18-trace-next/shared_native_compile.py'
             expected_helper='6a265e538925f3b931c1e05d76668707449102ceb1a1e6aee9ce77098d1564b5'

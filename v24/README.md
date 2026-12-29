@@ -1,8 +1,8 @@
-# Bind V30 incremental source preview
+# Bind V31 incremental source preview
 
 **New to Bind? [独立入门包及获取渠道](docs/STARTER-KIT.zh-CN.md) · [中文新手从零开始](docs/START-HERE.zh-CN.md) · [语言指南](docs/LANGUAGE-GUIDE.zh-CN.md) · [操作手册](docs/OPERATIONS.zh-CN.md) · [AI指南](docs/AI-GUIDE.md).**
 
-This source tree reuses the V24 source-preview directory name for compatibility; it now carries the V30 increment. V24–V29 previews remain in earlier Git commits. This is not the full historical V30 runtime/evidence kit or a production release. The repository's original MITNC-1.0 license remains in effect for original Bind work. Vendored pycparser is under its own accompanying license.
+This source tree reuses the V24 source-preview directory name for compatibility; it now carries the V31 increment. V24–V30 previews remain in earlier Git commits. This is not the full historical V31 runtime/evidence kit or a production release. The repository's original MITNC-1.0 license remains in effect for original Bind work. Vendored pycparser is under its own accompanying license.
 
 ## Build and smoke test (Linux AMD64)
 
@@ -13,6 +13,31 @@ Requires GCC/G++ 14, GNU Make, Python 3, zlib development files (static libz.a),
     python3 smoke_v25.py
 
 The original ordinary core source is unchanged from the V24 preview. The source build has its own actual SHA256 and is intentionally not substituted for the historical default binary pin. The initial smoke test validates ordinary interpretation (28) and direct fixed-width ELF wraparound (0). The V25 smoke checks local exact automatic package-lock creation, Unicode percent encoding, three-way typed map merge, a synthetic multi-cause maintenance example, and bounded Python range/map import, native Python projection and actual Bind interpretation. These run on the independently built core; no historical installation required.
+
+## V31 known compatibility regression — not fixed
+
+The exact optional typed-exit core (6f6735d0…) presently rejects the existing generic `Bind.Std@9::map.diff` path with independent `E_IR`: incompatible/unknown complete Sum/Map or generic witness at value join. The unchanged old default 5ffbc426… actually returns Modified and Added on the same map input. This is a real compatibility regression in the new alternate, not an unsupported-library illusion or accepted fix. No checks weakened, no silent fallback. Existing programs can continue using their original verified default/profile pin. Optional tiny reproduction with the installed V31 kit and already published Std@9:
+
+    python3 v31-tests/verify_mapdiff_regression.py /path/to/Bind-V31
+
+## V31 additions: typed exits, precise local reads, actual causal repair and libraries
+
+[中文实际操作](docs/V31-OPERATIONS.zh-CN.md) · [new capability supplement](docs/reference/updates-v31.json) · [14 fixed-goal map](docs/GOAL-MAP-V31.zh-CN.md) · [actual synthetic tests](v31-tests/README.md).
+
+The public source chain can independently rebuild the exact new typed-exit core source and the distinct interpreted call-flow core source:
+
+    ./build-typed-exits.sh /path/to/typed-build
+    python3 smoke_v31.py --typed-core /path/to/typed-build/build/bind-core
+    ./build-call-flow.sh /path/to/flow-build
+    python3 smoke_call_flow.py --call-flow-core /path/to/flow-build/build/bind-core
+
+Real independent source build checks typed four-case payloads, exhaustive match, exact legacy wire, and independently malformed wire refusal. The separate interpreted flow profile verifies actual consumed producer identity from checked dispatch traces even when an unused producer returned the same scalar; incomplete/forged evidence is not invented. Neither rebuilt executable substitutes the exact frozen named/profile runtime.
+
+The full separately verified V31 includes typed native, precise stable node/subtree/signature/call index, stronger finite goal repair using authentic cross-activation data dependency, visual stable-node signature editing, bounded C++ Bool/local/pre-test loop reimport and ordinary UTC/Args local libraries. Advanced new structural text is a read-only projection, exact unchanged roundtrip only; stable authoritative modification remains scoped. New local test scripts verify actual public entry without private goals, existing workspaces, token, private cache keys or huge historical receipts. Old default core/legacy history and goal approval remain unchanged.
+
+[Large-native independent source experiment](bind-v35-bounded-large-native/README.md) reconstructs exact 25 driver inputs from already published sources plus two changed patches, not repeating old code. The complete installed experiment actually executes 115/117 reachable functions of Bind's own compiler under a new strictly bounded pure 128-function profile. This is not the default compiler, unrestricted large-app support or proof of mature language. Old profile refusals, whole-source check and independent IR/native link verification remain. Large repeated original project fixtures and exact compiled runtime objects are not distributed here.
+
+The goal map explicitly uses original G01–G14 definitions; original LANGUAGE-GOALS.md and original LICENSE remain unchanged.
 
 ## V30 additions: persistent collections, sparse versioned index, independent repair and C++ reverse
 
@@ -129,10 +154,10 @@ Automatic derived signature migration and finite data-leaf correction sources ar
 
 This creates new synthetic Project databases only, runs the old independent gate and verifies wrong and stale updates are rejected, never modifies historical or user workspaces. It needs the exact earlier guard-core (41cdf8...) in the installed V24 tree. The derived signature script exercises the actual shared body/call migration, not an unrestricted higher-order transform.
 
-The full historical runtime objects/binaries, earlier verifier binaries, alternate Float/JVM/C++ core kits, legacy Std2 compatibility package and provider evidence, and private projects or approved workspaces are not distributed here. The documented Std2 compatibility probe requires the exact old package/core. Optional exact-pin routes may correctly refuse rather than silently weaken a pin. The public source preview does not claim the full V30 integrated package profiles are reproducible from this repository alone.
+The full historical runtime objects/binaries, earlier verifier binaries, alternate Float/JVM/C++ core kits, legacy Std2 compatibility package and provider evidence, and private projects or approved workspaces are not distributed here. The documented Std2 compatibility probe requires the exact old package/core. Optional exact-pin routes may correctly refuse rather than silently weaken a pin. The public source preview does not claim the full V31 integrated package profiles are reproducible from this repository alone.
 
 ## Progress
 
-See the unchanged project goal definitions in [LANGUAGE-GOALS.md](bind-selfhost-v2/docs/LANGUAGE-GOALS.md), the current [V30 goal map](bind-public-cli-release-v24-next/GOAL-STATUS.md) and [V30 notes](bind-public-cli-release-v24-next/RELEASE-V30.md). Goal-map evidence describes the full frozen development checkpoint, not proof that every profile is runnable in this smaller source preview.
+See the unchanged project goal definitions in [LANGUAGE-GOALS.md](bind-selfhost-v2/docs/LANGUAGE-GOALS.md), the current [V31 goal map](docs/GOAL-MAP-V31.zh-CN.md) and [V31 notes](bind-public-cli-release-v24-next/RELEASE-V31.md). Goal-map evidence describes the full frozen development checkpoint, not proof that every profile is runnable in this smaller source preview.
 
 Neither self-hosting nor a Linux kernel port is the project's final objective. All fourteen language goals are partial.

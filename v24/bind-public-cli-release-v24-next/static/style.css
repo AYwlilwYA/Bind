@@ -93,3 +93,6 @@ input,select{display:block;width:100%;background:#0f1b2b;color:var(--text);borde
 
 /* Independent non-executing note display, never rendered as executable HTML. */
 .notes-panel{border-color:#796838}.note-card{background:#3b321c;border:1px solid #8f7840;border-radius:7px;padding:10px;margin:7px 0;overflow-wrap:anywhere}.note-card pre{white-space:pre-wrap;margin:6px 0}.note-card textarea,#notes-text{width:100%;box-sizing:border-box;white-space:pre-wrap}.note-card small{display:block;color:#f0d89c}.note-history-card{border-top:1px solid var(--line);padding:8px}.note-history-card pre{white-space:pre-wrap}
+
+/* Stable signature blocks, independent of legacy raw editor. */
+.ns-row{display:flex;flex-wrap:wrap;align-items:end;gap:.65rem;margin:.55rem 0}.ns-row label{flex:1 1 9rem;min-width:8rem}.ns-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0}.ns-chip{border:1px solid var(--line,#7989a0);border-radius:.5rem;padding:.25rem .5rem}.ns-new{border:2px dashed #0b879e;padding:.35rem .6rem;background:#def5fb;color:#183949}.ns-site{margin:.5rem 0;border:1px solid var(--line,#b5bfcd);border-radius:.6rem;padding:.65rem}.ns-wire{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}.ns-site .muted{overflow-wrap:anywhere}.ns-bound{color:#18784e}.ns-pending{color:#ad5412}#ns-panel input,#ns-panel select{max-width:100%;min-width:0}

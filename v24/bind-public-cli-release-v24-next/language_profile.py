@@ -19,7 +19,10 @@ PROFILES={PROFILE:(CORE_PATH,CORE_SHA,HELPER_PATH,HELPER_SHA,KIT_PATH,KIT_SHA),
           'bind-native-v31-persistent-map-next/kit/manifest.json','9ae661cd892f3596b72cdb4cc8bb02cb98cbbcba1dabd27238c72ac591274ef4'),
           'pure-collections-v32':('bind-v32-persistent-collections/bind-core-persistent-collections','83e4f4ec51eb9be8456561c6fe7731907ff6a025ddbbc64ba7ca24f31ca71969',
           'bind-native-v32-persistent-collections-next/shared_native_compile.py','bbb2e71ad443e8241266e59f52013ebc4c413160e6a62d65a6c1053b8a885c8f',
-          'bind-native-v32-persistent-collections-next/kit/manifest.json','3187a0572f23c4e6a0b2e1c45be129694af916763b6f3326197ebfe5444bf732')}
+          'bind-native-v32-persistent-collections-next/kit/manifest.json','3187a0572f23c4e6a0b2e1c45be129694af916763b6f3326197ebfe5444bf732'),
+          'pure-typed-exits-v33':('bind-v33-typed-exits/bind-core-typed-exits','6f6735d00c0423e9ef81f1e1a275c0e05e773a4ffa88be1cff62bdbc8bdc89d3',
+          'bind-native-v33-typed-exits-next/shared_native_compile.py','f1d1c47866811669a8cb1676dcfeb3e5108a6bf5341211e472a337fd9c838bd9',
+          'bind-native-v33-typed-exits-next/kit/manifest.json','961e2d053769a20dc05c4ca6871a9c48ce473eef4f763d0d0f451efd73ae631f')}
 
 def configure(args,root,rawsha,need):
     selected=getattr(args,'language_profile',None)

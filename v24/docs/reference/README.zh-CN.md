@@ -1,5 +1,7 @@
 # Bind 语言能力查询（V26 语言 + V27 纯值原生）
 
+**V31 增量能力：** [updates-v31.json](updates-v31.json) 为实际最终版本补充，原机器字典和早期补充仍各自保留。
+
 **V30 增量能力：** [updates-v30.json](updates-v30.json) 记录准确交付的纯集合命名 profile、稀疏索引、限定独立目标修复、实际 C++ 反向投影和实验模块 AOT。旧字典继续保留版本区分。
 
 **V29 增量能力：** [updates-v29.json](updates-v29.json) 记录实际交付的命名 profile、持久 Map、认证派生索引、声明自有包的签名、受限提取与 C++ 语义导入。基础字典和V28补充仍保留版本区分。

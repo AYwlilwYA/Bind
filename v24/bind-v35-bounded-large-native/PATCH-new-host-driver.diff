@@ -1,0 +1,34 @@
+--- a/src/host_driver.cpp
++++ b/src/host_driver.cpp
+@@ -349,7 +349,7 @@
+ }
+ int main(int argc,char** argv){
+     if(argc==2&&(std::string(argv[1])=="--help"||std::string(argv[1])=="help")){
+-        std::cout<<"Compiled Bind program. Options: --args JSON | --args-file FILE, --entry DefID, --budget N, --max-frames N, --revision N, --allow-host builtin-c | zlib-* | sqlite-memory (explicit; resources one synchronous provider). Managed checked schema1 and explicit --scheduler (or scheduler invocation options --post JSON --cancel JSON --quantum N --until N --max-turns N); Verified v5 pure values, ordinary local-authority scheduler, and explicit guarded state/ordinary async composition with --scheduler; guarded state uses local --cells JSON. Verified schema5 trace only without grants/callbacks; host access denied by default.\n";
++        std::cout<<"V35 bounded pure module native program (two 64-entry banks). Options: --args JSON | --args-file FILE, --entry DefID, --budget N, --max-frames N, --revision N. No host grants, scheduler or trace.\n";
+         return 0;
+     }
+     // Program transport is linked readonly bytes, never caller-supplied IR.
+@@ -376,7 +376,10 @@
+             need(grant=="builtin-c"||grant=="sqlite-memory"||bind::generated_profile(grant),"E_TARGET_UNSUPPORTED",
+                  "only existing trusted C capability profiles admitted by this target");
+         info["revision"]=count(o.revision);info["revision_scope"]="caller_runtime_label_not_store_authority";
++        need(!o.scheduler&&!o.trace_limit&&o.grants.empty(),"E_TARGET_UNSUPPORTED",
++             "large pure module profile forbids host/scheduler/trace authority");
+         auto raw=std::string(bind::host_direct::bind_host_ir);
++        need(raw.size()<=bind::host_direct::large_ir_bytes,"E_RESOURCE","large pure checked IR byte bound");
+         need(bind::sha256_bytes(raw)==bind::host_direct::bind_host_ir_sha256,
+              "E_VERSION","embedded checked IR identity mismatch");
+         Json input=bind::parse(raw);
+@@ -516,8 +519,10 @@
+                 report_counter_resource|=imp.package=="BindC";
+             }
+         }
+-        auto native=bind::host_direct::resolver(program,verified_v5,o.scheduler,input.at("schema")==Json(5),bool(o.trace_limit),
++        auto native=bind::host_direct::large_pure_resolver(program,verified_v5,o.scheduler,input.at("schema")==Json(5),bool(o.trace_limit),
+                                                info.at("checked_ir_sha256").as_text());
++        info["native_plan_profile"]="bounded-pure-two-bank-v1";
++        info["native_plan_function_limit"]=count(bind::host_direct::large_function_limit);
+         if(resources)info["native_resource_plan"]="same_shared_hostregistry_opaque_resource_v1";
+         // Only independently verified guarded state-only v5 may use a
+         // local virtual CellStore. Do not guess missing/wrong cells here;

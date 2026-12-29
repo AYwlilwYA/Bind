@@ -1,0 +1,106 @@
+--- a/src/core_main.cpp
++++ b/src/core_main.cpp
+@@ -96,6 +96,7 @@
+     std::set<std::string> grants;
+     std::optional<std::string> stdlib_input,stdlib_output;
+     bool scheduler=false;
++    bool call_flow_trace=false;
+     bool ir=false,run=false,translate=false;
+ };
+ Options options(int argc,char** argv){
+@@ -107,6 +108,7 @@
+     for(int k=3;k<argc;++k){
+         std::string opt=argv[k];need(opt=="--allow-host"||seen.insert(opt).second,"E_INPUT","duplicate option: "+opt);
+         if(opt=="--scheduler"){need(o.run,"E_INPUT","--scheduler requires run");o.scheduler=true;continue;}
++        if(opt=="--call-flow-trace"){need(o.run,"E_INPUT","--call-flow-trace requires run");o.call_flow_trace=true;continue;}
+         need(k+1<argc,"E_INPUT","missing option value: "+opt);std::string v=argv[++k];
+         if(opt=="--entry"){need(!o.translate&&!v.empty(),"E_INPUT","invalid entry option");o.entry=v;}
+         else if(opt=="--mode"){o.mode=v;}
+@@ -145,16 +147,16 @@
+     need(o.mode=="interpreted"||o.mode=="direct"||o.mode=="mixed"||o.mode=="native-required","E_INPUT","unknown execution mode");
+     return o;
+ }
+-void attach_trace(Obj& info,const std::shared_ptr<bind::RuntimeTrace>& trace){
++void attach_trace(Obj& info,const std::shared_ptr<bind::RuntimeTrace>& trace,bool call_flow=false){
+     if(!trace)return;
+     // Diagnostics don't retroactively convert successful business execution
+     // into a failed run if a bounded report cannot be projected.
+     try{
+-        auto value=trace->report();Obj identity;
++        auto value=trace->report();if(call_flow)value.as_object().at("schema")=Json("bind.actual-call-flow-trace-v2");Obj identity;
+         for(auto key:{"identity_profile","source_kind","source_schema","source_sha256","resolved_graph_sha256","checked_ir_sha256","checked_ir_raw_sha256","revision","revision_scope","entry"})
+             if(info.contains(key))identity.emplace(key,info.at(key));
+         value.as_object().emplace("program",std::move(identity));info["trace"]=std::move(value);
+-    }catch(...){info["trace"]=Obj{{"schema","bind.actual-flow-trace-v1"},{"status","report_unavailable"},{"coverage_complete",false},{"event_stream_complete",false}};}
++    }catch(...){info["trace"]=Obj{{"schema",call_flow?"bind.actual-call-flow-trace-v2":"bind.actual-flow-trace-v1"},{"status","report_unavailable"},{"coverage_complete",false},{"event_stream_complete",false}};}
+ }
+ Json canonical_scalar(const Json& t){
+     if(auto k=bind::integer_type(t))return bind::canonical_integer_json(*k);
+@@ -486,6 +488,36 @@
+         report_jvm_objects=o.run&&(jvm_object_grant||jvm_object_import);
+         auto& fn=program->functions.at(it->second);merge(info,metadata(*program,fn));
+         if(!o.run){info["ok"]=true;info["status"]="checked";emit(std::move(info));return 0;}
++        if(o.call_flow_trace){
++            using bind::Op;using bind::Prim;
++            // Explicit, modest pure scalar profile. Nothing about another
++            // runtime, host/resource/message identity, or dynamic trace
++            // is inferred from this extra instrumentation.
++            need(o.trace_limit&&!o.scheduler&&o.mode=="interpreted"&&o.grants.empty()&&!o.stdlib_input&&!o.stdlib_output&&
++                 program->imports.empty()&&program->constraints.empty()&&program->atomic_regions.empty()&&
++                 !checked_descriptor.is_null()&&checked_descriptor.at("schema")==Json(1),
++                 "E_TARGET_UNSUPPORTED","call-flow trace requires ordinary independently checked synchronous no-host scalar schema1");
++            auto scalar=[](const Json& t){return t==Json("i64")||t==Json("bool")||t==Json("text")||t==Json("unit");};
++            for(const auto& f:program->functions){
++                need(f.effect_mask==0&&!f.requires_atomic&&f.type_params.empty()&&scalar(f.returns)&&
++                     std::all_of(f.param_types.begin(),f.param_types.end(),scalar)&&f.exits==std::vector<std::string>{"value"},
++                     "E_TARGET_UNSUPPORTED","call-flow trace requires exact monomorphic scalar pure activation");
++                for(const auto& i:f.code){
++                    switch(i.op){
++                    case Op::Const:
++                        need(i.literal.is_null()||i.literal.is_int()||i.literal.is_bool()||i.literal.is_text(),"E_TARGET_UNSUPPORTED","call-flow scalar literals only");break;
++                    case Op::Load:case Op::Bind:case Op::Unbind:case Op::Call:case Op::Jump:case Op::JumpFalse:case Op::End:case Op::Dup:case Op::Pop:break;
++                    case Op::Prim:
++                        need(i.literal.is_null(),"E_TARGET_UNSUPPORTED","call-flow attempt outside current profile");
++                        switch(Prim(i.a)){
++                        case Prim::Add:case Prim::Sub:case Prim::Mul:case Prim::Div:case Prim::Mod:case Prim::Eq:case Prim::Ne:case Prim::Lt:case Prim::Le:case Prim::Gt:case Prim::Ge:case Prim::And:case Prim::Or:case Prim::Not:case Prim::Select:case Prim::Concat:case Prim::Len:case Prim::Slice:break;
++                        default:fail("E_TARGET_UNSUPPORTED","call-flow primitive outside exact scalar trace profile");
++                        }break;
++                    default:fail("E_TARGET_UNSUPPORTED","call-flow operation outside exact scalar trace profile");
++                    }
++                }
++            }
++        }
+         auto args=arguments(bind::parse(o.args),fn);
+         // RuntimeTrace is virtual/read-only; no live effects in trace mode.
+         need(!o.trace_limit||o.grants.empty(),"E_FFI_DENIED","live host grants cannot be combined with trace");
+@@ -577,20 +609,21 @@
+             }
+             auto mc=scheduler.managed_gc_report();
+             if(!mc.is_null()&&(o.heap_objects||mc.at("sweeps").as_int()>0||mc.at("deferred_pressure_sites").as_int()>0))info["managed_gc"]=std::move(mc);
+-            attach_trace(info,trace);emit(std::move(info));return returned?0:1;
++            attach_trace(info,trace,opts&&opts->call_flow_trace);emit(std::move(info));return returned?0:1;
+         }
+         {
+         bind::VM vm(program,bind::Limits{o.budget,size_t(o.max_frames)},nullptr,o.revision,{}, {},hosts);
+         if(!hosts&&bind::managed_gc_eligible(*program))vm.enable_owned_managed_gc(o.heap_objects.value_or(bind::managed_heap_default_objects));
+         else need(!o.heap_objects,"E_TARGET_UNSUPPORTED","managed heap limit requires no foreign capabilities");
+         if(trace)vm.set_trace(trace);
++        if(o.call_flow_trace)vm.enable_call_flow_trace();
+         auto record_gc=[&]{auto mc=vm.managed_gc_report();
+             if(!mc.is_null()&&(o.heap_objects||mc.at("sweeps").as_int()>0||mc.at("deferred_pressure_sites").as_int()>0))info["managed_gc"]=std::move(mc);};
+         try{
+             auto value=vm.call(target,args);steps=vm.steps();record_gc();
+             info["ok"]=true;info["status"]="returned";info["value"]=bind::inspect_value(value);info["steps"]=count(steps);
+             if(!program->constraints.empty())info["constraint_receipts"]=vm.constraint_receipts();
+-            info["peak_frames"]=count(vm.peak_frames());info["reason"]=vm.exit_reason();attach_trace(info,trace);
++            info["peak_frames"]=count(vm.peak_frames());info["reason"]=vm.exit_reason();attach_trace(info,trace,opts&&opts->call_flow_trace);
+         }catch(...){steps=vm.steps();record_gc();if(!program->constraints.empty())info["constraint_receipts"]=vm.constraint_receipts();throw;}
+         } // actual VM/heap teardown before reporting resource cleanup
+         emit(std::move(info));return 0;
+@@ -598,5 +631,5 @@
+     catch(const bind::Error& e){info["ok"]=false;info["status"]="failed";info["code"]=e.code;info["message"]=e.what();info["path"]=e.path;info["steps"]=count(steps);}
+     catch(const std::bad_alloc&){info["ok"]=false;info["status"]="failed";info["code"]="E_RESOURCE";info["message"]="host allocation failed";info["path"]=nullptr;info["steps"]=count(steps);}
+     catch(const std::exception& e){info["ok"]=false;info["status"]="failed";info["code"]="E_RUNTIME";info["message"]=e.what();info["path"]=nullptr;info["steps"]=count(steps);}
+-    attach_trace(info,trace);emit(std::move(info));return 1;
++    attach_trace(info,trace,opts&&opts->call_flow_trace);emit(std::move(info));return 1;
+ }

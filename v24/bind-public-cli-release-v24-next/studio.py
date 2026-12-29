@@ -7,10 +7,11 @@ from pathlib import Path
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from urllib.parse import urlsplit
 from projection import body_projection,name,typ
+from studio_node_signature import expression_label,edge_view
 H=Path(__file__).resolve().parent;R=H.parent;B=H/'bind'
 MAX_BODY=128*1024;MAX_QUERY=8192;ASSETS=H/'static'
-STATIC_FILES={'/':('index.html','text/html; charset=utf-8'),'/app.js':('app.js','text/javascript; charset=utf-8'),'/text-view.js':('text-view.js','text/javascript; charset=utf-8'),'/node-view.js':('node-view.js','text/javascript; charset=utf-8'),'/style.css':('style.css','text/css; charset=utf-8')}
-CORE_CLI_SHA='0bcec86c502bef4ef789b0fbc014190222d506166dcef69f4e3ef2f455007a6e'
+STATIC_FILES={'/':('index.html','text/html; charset=utf-8'),'/app.js':('app.js','text/javascript; charset=utf-8'),'/text-view.js':('text-view.js','text/javascript; charset=utf-8'),'/node-view.js':('node-view.js','text/javascript; charset=utf-8'),'/node-signature-view.js':('node-signature-view.js','text/javascript; charset=utf-8'),'/style.css':('style.css','text/css; charset=utf-8')}
+CORE_CLI_SHA='abf21c35ce7a15e927b19cdcc8797c22eb09b23654b7e374ec2be4cb1f6813f6'
 PIN_KEYS={'store_id','revision','snapshot_sha256','source_sha256','source_schema'}
 class LanguageError(ValueError):
     def __init__(self,code,message,data=None):super().__init__(message);self.code=code;self.data=data
@@ -297,9 +298,28 @@ class Studio:
             return x
     def signature_enabled(self):
         return self.workspace and self.workspace_kind=='flat' and self.workspace_edit_profile=='semantic-edit-v1' and not self.navigation_only and self.historical_pin is None
+    def node_signature_enabled(self):
+        return self.node_view_enabled() and not self.navigation_only and self.historical_pin is None
+    def node_signature_overview(self,pin,body):
+        _require(self.node_signature_enabled(),'仅当前普通稳定节点工作区支持签名积木','E_READONLY')
+        _require(set(body)=={'pin','definition_id','offset'} and isinstance(body['definition_id'],str) and type(body['offset'])is int and body['offset']>=0,'无效签名调用者查询')
+        fid=body['definition_id'];out=self.references(pin,{'pin':pin,'select':fid,'relation':'incoming','offset':body['offset']})['references'];rows=[]
+        for r in out['rows']:
+            row={'owner':r['owner'],'relation':r['relation'],'port_order':r['port_order'],'target_status':r['target_status'],'arguments':None}
+            if r['relation']=='call' and r['target']==fid and r['target_status']=='present_source':
+                x=self.query(pin,{'relation':'self','select':r['owner'],'anchor':{'locator':r['locator'],'node_fingerprint':r['node_fingerprint']},'expand':True,'expected_source_sha256':pin['source_sha256'],'max_bytes':65536},False)
+                if x['ok']:
+                    v=x['query']['rows'][0];n=v.get('source_object')
+                    _require(v['locator']==r['locator'] and v['node_fingerprint']==r['node_fingerprint'] and isinstance(n,dict)and n.get('op')=='call' and n.get('target')==fid,'调用者实际源锚不符','E_PIN')
+                    _require([a['port']for a in n['args']]==r['port_order'],'调用实参求值顺序不符','E_PIN')
+                    row['arguments']=[{'port_id':a['port'],'label':expression_label(a['value'])}for a in n['args']]
+                elif x.get('code') not in ('E_RESOURCE','E_BUDGET'):raise LanguageError(x.get('code','E_CLI'),x.get('error','调用者读取拒绝'),x)
+            rows.append(row)
+        return {'ok':True,'program':pin,'definition_id':fid,'rows':rows,'total':out['total'],'offset':out['offset'],'next_offset':out['next_offset'],'coverage':out['coverage']}
     def signature(self,pin,action,body):
         # Same pinned V29 command; no server-held candidate or alternate planner.
-        _require(self.signature_enabled(),'此会话未启用普通语义工作区签名草案','E_READONLY')
+        node_mode=self.node_signature_enabled()
+        _require(self.signature_enabled() or node_mode,'此会话未启用普通语义或稳定节点工作区签名草案','E_READONLY')
         _require(action in ('draft','preview','commit'),'无效签名操作')
         if action=='commit':_require(self.allow_commit,'本地会话未授权小提交','E_READONLY')
         pin_exact(pin)
@@ -314,7 +334,7 @@ class Studio:
             if 'derivation_json'in r:r['derivation']=decode(r.pop('derivation_json'),16384)
             r['type']=decode(r.pop('type_json'),4096)
             if r['body_edit'] is not None:
-                e=r['body_edit'];_require(isinstance(e,dict) and set(e)=={'relative_path','old_node_sha','value_json'},'精确本体表达式字段无效');e['value']=decode(e.pop('value_json'))
+                e=r['body_edit'];_require(isinstance(e,dict) and set(e)==({ 'node_id'if node_mode else'relative_path','old_node_sha','value_json'}),'精确本体表达式字段无效');e['value']=decode(e.pop('value_json'))
         else:
             fields={'pin','draft_json','draft_sha256','bindings'}|({'preview_token','candidate_sha256'} if action=='commit' else set())
             _require(set(body)==fields and isinstance(body['bindings'],list) and len(body['bindings'])<=256,'无效签名绑定请求')
@@ -322,9 +342,9 @@ class Studio:
             _require(isinstance(d,dict) and d.get('program')==pin and digest(d)==body['draft_sha256'],'签名草案身份不符','E_PIN')
             rows=[]
             for row in body['bindings']:
-                _require(isinstance(row,dict) and set(row)=={'site_id','owner','relative_path','old_node_sha','value_json'},'精确调用绑定字段无效')
+                _require(isinstance(row,dict) and set(row)==({'site_id','call_node_id','old_node_sha','value_json'} if node_mode else {'site_id','owner','relative_path','old_node_sha','value_json'}),'精确调用绑定字段无效')
                 q=dict(row);q['value']=decode(q.pop('value_json'));rows.append(q)
-            bindings={'schema':'bind.signature-bindings-v1','draft_sha256':body['draft_sha256'],'bindings':rows}
+            bindings={'schema':'bind.node-signature-bindings-v1'if node_mode else'bind.signature-bindings-v1','draft_sha256':body['draft_sha256'],'bindings':rows}
         _require(rawsha(B)==CORE_CLI_SHA,'冻结公开 CLI 已变化','E_ENGINE')
         with tempfile.TemporaryDirectory(prefix='studio-signature-',dir=H) as tmp:
             w=Path(tmp)
@@ -351,7 +371,11 @@ class Studio:
                 _require(digest(x['draft'])==x['draft_sha256'],'实际草案身份不符','E_PIN')
                 # Opaque exact JSON avoids loss of i64 precision in browser.
                 x['draft_json']=canonical(x['draft']).decode()
-                x['site_edge_json']={v['site_id']:safe_text(v['old_edges']) for v in x['draft']['sites']}
+                if node_mode:
+                    p=x['draft']['planner_draft'];sites={v['site_id']:v for v in x['draft']['sites']}
+                    _require(set(sites)=={v['site_id']for v in p['sites']},'实际节点草案/调用身份不符','E_PIN')
+                    x['site_cards']=[{**{k:v[k]for k in ('site_id','owner','old_node_sha','old_evaluation_order','new_slot')},'call_node_id':sites[v['site_id']]['call_node_id'],'arguments':[edge_view(e)for e in v['old_edges']]}for v in p['sites']]
+                else:x['site_edge_json']={v['site_id']:safe_text(v['old_edges']) for v in x['draft']['sites']}
             elif action=='commit':x['publication_json']=safe_text({'program':x['program'],'signature_change':x['signature_change'],'gate':x['gate']})
             elif action=='preview':
                 _require(x['draft_sha256']==body['draft_sha256'],'实际草案身份不符','E_PIN')
@@ -399,7 +423,7 @@ class Studio:
             if cr.get('ok'):entry=cr['core'].get('entry')
         goal=self.goal_head()if self.goal_store else None
         self.frame_last=self.frame_state(pin,goal)
-        result={'ok':True,'program':pin,'navigation':nav,'flow':flow,'entry':entry,'target':self.target(pin,flow),'workspace':self.workspace,'workspace_kind':self.workspace_kind,'workspace_edit_profile':self.workspace_edit_profile,'allow_commit':self.allow_commit,'goal':goal,'allow_goal_edit':self.allow_goal_edit,'navigation_only':self.navigation_only,'historical':self.historical_pin is not None,'compare_pins':self.compare_pins,'frame_condition_view':self.frame_last,'notes_enabled':self.notes_enabled,'allow_note_edit':self.allow_note_edit,'signature_draft_enabled':self.signature_enabled(),'node_view_enabled':self.node_view_enabled(),'node_edit_enabled':self.node_view_enabled() and not self.navigation_only and self.historical_pin is None,'text_view_enabled':self.text_view_enabled(pin),'text_edit_enabled':self.text_view_enabled(pin) and self.signature_enabled(),'allow_run':self.allow_run and not self.navigation_only,'run_fixed_budget':self.workspace and self.workspace_kind=='flat'}
+        result={'ok':True,'program':pin,'navigation':nav,'flow':flow,'entry':entry,'target':self.target(pin,flow),'workspace':self.workspace,'workspace_kind':self.workspace_kind,'workspace_edit_profile':self.workspace_edit_profile,'allow_commit':self.allow_commit,'goal':goal,'allow_goal_edit':self.allow_goal_edit,'navigation_only':self.navigation_only,'historical':self.historical_pin is not None,'compare_pins':self.compare_pins,'frame_condition_view':self.frame_last,'notes_enabled':self.notes_enabled,'allow_note_edit':self.allow_note_edit,'signature_draft_enabled':self.signature_enabled(),'node_signature_draft_enabled':self.node_signature_enabled(),'node_view_enabled':self.node_view_enabled(),'node_edit_enabled':self.node_view_enabled() and not self.navigation_only and self.historical_pin is None,'text_view_enabled':self.text_view_enabled(pin),'text_edit_enabled':self.text_view_enabled(pin) and self.signature_enabled(),'allow_run':self.allow_run and not self.navigation_only,'run_fixed_budget':self.workspace and self.workspace_kind=='flat'}
         if self.evidence_workbench is not None and self.evidence_workbench.active():result['evidence_workbench']=self.evidence_workbench.session(pin,goal,self.frame_last)
         return result
     def definition(self,pin,fid):
@@ -730,7 +754,7 @@ class _Handler(BaseHTTPRequestHandler):
         if not self._authorized(write=True):return
         try:
             url=self._target();_require(not url.query,'不接受动态路径')
-            if url.path not in ('/api/run','/api/navigation','/api/definition','/api/positions','/api/position','/api/references','/api/changes','/api/preview','/api/commit','/api/goal-view','/api/goal-draft','/api/goal-role','/api/goal-edit','/api/explore-guided','/api/evidence-locate','/api/repair-diagnose','/api/notes-list','/api/notes-history','/api/notes-mutate','/api/signature-draft','/api/signature-preview','/api/signature-commit','/api/text-view','/api/text-preview','/api/text-commit','/api/node-list','/api/node-inspect','/api/node-find','/api/node-preview','/api/node-commit'):
+            if url.path not in ('/api/run','/api/navigation','/api/definition','/api/positions','/api/position','/api/references','/api/changes','/api/preview','/api/commit','/api/goal-view','/api/goal-draft','/api/goal-role','/api/goal-edit','/api/explore-guided','/api/evidence-locate','/api/repair-diagnose','/api/notes-list','/api/notes-history','/api/notes-mutate','/api/signature-draft','/api/signature-preview','/api/signature-commit','/api/node-signature-view','/api/text-view','/api/text-preview','/api/text-commit','/api/node-list','/api/node-inspect','/api/node-find','/api/node-preview','/api/node-commit'):
                 self._error(404,'E_ROUTE','unknown route');return
             types=self.headers.get_all('Content-Type',[]);lengths=self.headers.get_all('Content-Length',[])
             _require(types==['application/json'] and not self.headers.get_all('Transfer-Encoding',[]) and not self.headers.get_all('Content-Encoding',[]),'仅application/json，无编码传输')
@@ -755,6 +779,7 @@ class _Handler(BaseHTTPRequestHandler):
                 elif url.path=='/api/position':x=s.position(pin,body)
                 elif url.path in ('/api/notes-list','/api/notes-history','/api/notes-mutate'):
                     x=s.notes(pin,url.path.split('-')[-1],body)
+                elif url.path=='/api/node-signature-view':x=s.node_signature_overview(pin,body)
                 elif url.path in ('/api/signature-draft','/api/signature-preview','/api/signature-commit'):
                     x=s.signature(pin,url.path.split('-')[-1],body)
                 elif url.path in ('/api/text-view','/api/text-preview','/api/text-commit'):

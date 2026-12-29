@@ -35,7 +35,7 @@ def register(sub,core):
     dest=p.add_mutually_exclusive_group(required=True)
     dest.add_argument('--output','-o',type=Path,help='new output file; never overwrite')
     dest.add_argument('--apply-to',type=Path,help='explicit ordinary Bind file CAS (requires exact file pin and map SHA; never workspace commit)')
-    p.add_argument('--profile',choices=(*COMP,'c-fixed32-multi','c-fixed32-const-data-multi','c-fixed32-mutable-data-multi','c-fixed-width','c-fixed-width-multi','typescript-checked-i64-sdk','typescript-number-f64','cpp-gcc14-closed'),help='explicit source profile; C defaults to legacy i64, fixed32 requires flag or exact typed32 map; TypeScript requires checked-i64 SDK or number-f64 profile')
+    p.add_argument('--profile',choices=(*COMP,'c-fixed32-multi','c-fixed32-const-data-multi','c-fixed32-mutable-data-multi','c-fixed-width','c-fixed-width-multi','typescript-checked-i64-sdk','typescript-number-f64','cpp-gcc14-closed','cpp-gcc14-control'),help='explicit source profile; C defaults to legacy i64, fixed32 requires flag or exact typed32 map; TypeScript requires checked-i64 SDK or number-f64 profile')
     p.add_argument('--c-abi',choices=('lp64-signed-char','lp64-unsigned-char'),help='exact ABI for explicit c-fixed-width only')
     p.add_argument('--identity-map',type=Path,help='exact multi-TU identity map on derived project export')
     p.add_argument('--expect-map-sha256',help='canonical projection-map hash, mandatory for apply-to')
@@ -207,7 +207,7 @@ def invoke(a,*,core_identity,core_call,file_pin,pin_validate,read_json,parse,pub
         import cpp_projection_cli
         return cpp_projection_cli.invoke(a,root=R,bounded=bounded,need=need,canon=canon,parse=parse,read_json=read_json,file_pin=file_pin,pin_validate=pin_validate,core_identity=core_identity,core_call=core_call,publish_files=publish_files)
     need(getattr(a,'cpp_base_source',None) is None,'E_INPUT','--cpp-base-source only applies to C++ projection')
-    if a.from_language=='cpp' or a.profile=='cpp-gcc14-closed':
+    if a.from_language=='cpp' or a.profile in ('cpp-gcc14-closed','cpp-gcc14-control'):
         import cpp_executable_cli
         return cpp_executable_cli.invoke(a,root=R,bounded=bounded,need=need,canon=canon,parse=parse,file_pin=file_pin,core_identity=core_identity,core_call=core_call,publish_files=publish_files)
     need(getattr(a,'cpp_namespace',None) is None and getattr(a,'cpp_entry_symbol',None) is None,'E_INPUT','C++ options only apply to explicit C++ import')

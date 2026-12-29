@@ -1,0 +1,55 @@
+--- a/src/vm.cpp
++++ b/src/vm.cpp
+@@ -452,6 +452,7 @@
+     std::shared_ptr<HostRegistry> hosts;
+     std::function<void(uint64_t)> guard;
+     std::shared_ptr<RuntimeTrace> trace;
++    bool call_flow_evidence=false;
+     std::shared_ptr<const NativeV5Admission> native_trace_plan;
+     uint64_t native_regions=0,max_native_region_ticks=0;
+     std::vector<Frame> frames;
+@@ -817,6 +818,20 @@
+                 row.emplace("exit",fn.exits.at(size_t(index)));row.emplace("value",trace_value(v));
+             });
+         }
++        // Explicit actual synchronous publication into the caller operand
++        // stack. Identity is the real returning context and caller site,
++        // never matching equal values or guessing a later event.
++        if(call_flow_evidence&&!root&&trace){
++            auto& parent=frames[frames.size()-2];
++            uint32_t site=UINT32_MAX;
++            if(parent.pc>0&&parent.pc-1<parent.fn().native->code.size()&&parent.fn().native->code[parent.pc-1].op==Op::Call)
++                site=uint32_t(parent.pc-1);
++            trace_frame("call_flow_result",parent,site,site!=UINT32_MAX?parent.fn().native->code[site].path:"$",[&](Json::Object& row){
++                row.emplace("child_context",int64_t(f.context));row.emplace("child_definition",fn.id);
++                row.emplace("exit",fn.exits.at(size_t(index)));row.emplace("stack_after",int64_t(parent.stack.size()));
++                row.emplace("value",trace_value(parent.stack.back()));
++            });
++        }
+         frames.pop_back();
+     }
+     const std::vector<size_t>& phase_constraints(const Frame& f)const{
+@@ -1264,6 +1279,12 @@
+         require(f.pc<def.code.size(),"E_END","definition finished without explicit end");
+         auto& x=def.code[f.pc++];const auto& i=*x.native;
+         path=i.path;budget.tick(path);
++        // Exact actual dispatched instruction + operand depth. Only the
++        // explicit call-flow trace profile emits these rows. Existing
++        // no-throw recorder accounts for omission/failure, not runtime ticks.
++        if(call_flow_evidence&&trace)trace_frame("call_flow_instruction",f,uint32_t(f.pc-1),i.path,[&](Json::Object& row){
++            row.emplace("opcode",int64_t(i.op));row.emplace("stack_before",int64_t(f.stack.size()));
++        });
+         switch(i.op){
+         case Op::Const:case Op::ConstInt:construct_constant(f,x);break;
+         case Op::IntBinary:case Op::BitBinary:case Op::Shift:case Op::IntCompare:
+@@ -1470,6 +1491,10 @@
+     if(trace)trace->bind_execution(false);
+     p_->trace=std::move(trace);p_->native_trace_plan.reset();
+ }
++void VM::enable_call_flow_trace(){
++    require(!p_->started&&p_->trace&&!p_->native&&!p_->hosts,"E_TARGET_UNSUPPORTED","call-flow trace requires explicit actual interpreted trace without host/native");
++    p_->call_flow_evidence=true;
++}
+ void VM::set_verified_native_trace(std::shared_ptr<RuntimeTrace> trace,std::shared_ptr<const NativeV5Admission> token){
+     require(!p_->started,"E_RUNTIME","trace must be attached before root activation");
+     require(trace&&p_->native&&!p_->hosts&&token&&token->program().get()==p_->primary->source.get()&&

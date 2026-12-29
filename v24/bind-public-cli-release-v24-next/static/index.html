@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="/style.css">
   <script defer src="/text-view.js"></script>
   <script defer src="/node-view.js"></script>
+  <script defer src="/node-signature-view.js"></script>
   <script defer src="/app.js"></script>
 </head>
 <body>
@@ -82,6 +83,43 @@
         <textarea id="text-view-editor" rows="12" readonly spellcheck="false" aria-label="所选函数文本" class="hidden"></textarea>
         <div class="actions"><button id="text-view-preview" class="secondary hidden">实际预览表达式修改</button><button id="text-view-commit" class="primary hidden">确认独立小提交</button></div>
         <pre id="text-view-receipt" class="hidden"></pre>
+      </section>
+      <button id="ns-open" class="secondary hidden">编辑当前共享定义签名</button>
+      <section id="ns-panel" class="evidence hidden" aria-label="稳定节点可视签名编辑">
+        <h3>共享定义 · 签名接线积木</h3>
+        <p id="ns-definition" class="muted"></p>
+        <div id="ns-current-ports" class="ns-chips"></div>
+        <p class="notice">这里只修改同一个共享定义及它的真实调用连接。旧连接保留；新值必须明确选择，草案不是提交。</p>
+        <h4>现有调用者与实际实参</h4>
+        <div id="ns-overview"></div><button id="ns-more" class="secondary hidden">后续调用者</button>
+        <p id="ns-overview-status" class="muted"></p>
+        <h4>拼入新端口</h4>
+        <div class="ns-row">
+          <label>端口名称<input id="ns-port" placeholder="例如 a1" maxlength="128"></label>
+          <label>类型<select id="ns-type"></select></label>
+          <label>显示位置<select id="ns-insert"></select></label>
+        </div>
+        <p id="ns-new-signature" class="notice"></p>
+        <div class="ns-row">
+          <button id="ns-capture-body" class="secondary">将当前检查的表达式改为读取新端口</button>
+          <button id="ns-clear-body" class="secondary">保持原本体</button>
+        </div>
+        <p id="ns-body-status" class="muted">原函数本体不改变。</p>
+        <label>新值连接方式<select id="ns-mode"><option value="explicit">各调用分别选择变量或常量</option><option value="derived">由旧端口唯一明确派生</option></select></label>
+        <div id="ns-derive" class="ns-row hidden">
+          <label>旧端口<select id="ns-left"></select></label>
+          <label>运算<select id="ns-op"><option value="ref">读取</option><option value="add">+</option><option value="sub">−</option><option value="mul">×</option><option value="div">÷</option><option value="mod">余数</option><option value="eq">=</option><option value="ne">≠</option><option value="lt">&lt;</option><option value="le">≤</option><option value="gt">&gt;</option><option value="ge">≥</option></select></label>
+          <label id="ns-right-label">旧端口<select id="ns-right"></select></label>
+        </div>
+        <button id="ns-draft" class="primary">建立精确签名草案</button>
+        <p id="ns-status" role="status" class="notice"></p>
+        <div id="ns-sites"></div>
+        <div id="ns-actions" class="hidden">
+          <button id="ns-preview" class="secondary">检查实际连接</button>
+          <button id="ns-commit" disabled class="primary hidden">独立验收并确认小提交</button>
+        </div>
+        <div id="ns-migrations"></div>
+        <p id="ns-publication" class="muted"></p>
       </section>
       <section id="signature-panel" class="evidence hidden" aria-label="共享定义签名草案">
         <h3>新增端口 · 逐调用补线</h3>

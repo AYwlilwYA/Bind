@@ -1,0 +1,11 @@
+--- a/include/vm.hpp
++++ b/include/vm.hpp
+@@ -189,6 +189,8 @@
+     // Optional bounded observation of real interpreted dispatch, attached
+     // before the root starts. Never changes the execution plan.
+     void set_trace(std::shared_ptr<RuntimeTrace>);
++    // Explicit new interpreted checked call evidence profile, never native or scheduler.
++    void enable_call_flow_trace();
+     // Trusted verified shared-gate native adapter only. Ordinary set_trace
+     // still refuses native resolutions; exact token checked every activation.
+     void set_verified_native_trace(std::shared_ptr<RuntimeTrace>,std::shared_ptr<const NativeV5Admission>);

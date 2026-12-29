@@ -1,0 +1,1 @@
+{"defs":{"main":{"body":[{"op":"bind","target":"v","value":{"op":"const","value":1}},{"op":"bind","target":"v","value":{"id":"untrusted","op":"ref"}},{"op":"end","reason":"Ok","value":{"id":"v","op":"ref"}}],"exits":{"Invalid":"text","Ok":"i64"},"params":{"untrusted":"any"}}},"entry":"main","schema":1}

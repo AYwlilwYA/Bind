@@ -1,6 +1,6 @@
 # AI 开发入口：不需要先遍历编译器源码
 
-**先查实际注册语言能力：** [机器可查询语言字典（V26 语言 + V27 纯值原生 profile）](reference/README.zh-CN.md)。源预览可直接查询字典；V28 新能力先读 [机器可读补充](reference/updates-v28.json)，V29 新增能力见 [机器可读补充](reference/updates-v29.json) 和 [实际操作](V29-OPERATIONS.zh-CN.md)；V30 新增能力见 [机器可读补充](reference/updates-v30.json) 和 [实际操作](V30-OPERATIONS.zh-CN.md)；完整运行自检需对应精确发布 kit。
+**先查实际注册语言能力：** [机器可查询语言字典（V26 语言 + V27 纯值原生 profile）](reference/README.zh-CN.md)。源预览可直接查询字典；V28 新能力先读 [机器可读补充](reference/updates-v28.json)，V29 新增能力见 [机器可读补充](reference/updates-v29.json) 和 [实际操作](V29-OPERATIONS.zh-CN.md)；V30 新增能力见 [机器可读补充](reference/updates-v30.json) 和 [实际操作](V30-OPERATIONS.zh-CN.md)；V31 新增明确能力见 [机器可读补充](reference/updates-v31.json) 和 [实际操作](V31-OPERATIONS.zh-CN.md)；完整运行自检需对应精确发布 kit。
 
 [新手从零开始](START-HERE.zh-CN.md) · [语言指南](LANGUAGE-GUIDE.zh-CN.md) · [操作手册](OPERATIONS.zh-CN.md) · [AI指南](AI-GUIDE.md) · [示例](examples/)
 

@@ -13,9 +13,13 @@ OPS={'eq','ne','lt','le','gt','ge'}
 MAX_BYTES=64*1024*1024
 def exact(x,k):return isinstance(x,dict)and set(x)==set(k)
 def raw(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
-def components(ne):
+def components(ne,flow_profile=None):
     here=Path(__file__).resolve().parent
-    return {'node_repair_sha256':raw(__file__),'node_profile_sha256':raw(ne.__file__),'flow_adapter_sha256':raw(here/'flow_evidence.py'),'goal_leaf_components':goal_trace_alignment.component_pins(),**flow_evidence.verify_components()}
+    out={'node_repair_sha256':raw(__file__),'node_profile_sha256':raw(ne.__file__),'flow_adapter_sha256':raw(here/'flow_evidence.py'),'goal_leaf_components':goal_trace_alignment.component_pins(),**flow_evidence.verify_components()}
+    if flow_profile:
+        import call_flow_repair_profile as profile
+        out['call_flow_profile']=profile.pins()
+    return out
 def invoke_json(argv):
     try:r=subprocess.run(list(map(str,argv)),capture_output=True,timeout=90,env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1'})
     except subprocess.TimeoutExpired:return {'exit':-1,'actual':None,'stderr':'actual command timeout'}
@@ -145,11 +149,11 @@ def actual_case(a,cli,core,core_hash,s,case,path,goalfile,goal,read_json,expecte
         status='observed_match'if obs['status']=='observed_match'and leaf['status']=='observed_match'else'conflict'if obs['status']=='conflict'and leaf['status']=='conflict'else'unknown'
     return {'case_id':case['id'],'status':status,'source_sha256':sha(s),'checked_ir_sha256':checked['checked_ir_sha256'],'actual_journal_sha256':journal['journal_sha256'],'manifest_sha256':raw(ev/'manifest.json'),'actual_result':q.get('value'),'observation_status':obs['status'],'causal_status':leaf['causal']['status'],'structural_status':m['summary']['target'].get('structure_status'),'complete_actual_trace':complete,'actual_issues':[i for i in obs.get('items',[])if i['status']!='observed_match']},leaf.get('observed_value_witnesses',[])
 @contextmanager
-def scoped(source,reg,edit,goalpin,candidate_sha,anchor,ne):
+def scoped(source,reg,edit,goalpin,candidate_sha,anchor,ne,flow_profile=None):
     original=ne.apply;need(original.__module__==ne.__name__,'E_ENGINE','unexpected original node planner')
-    request={'op':'node_goal_repair_exact_v1','edit':edit,'approved_goal_pin':goalpin,'components':components(ne),'candidate_source_sha256':candidate_sha,'base_registry_sha256':sha(reg)}
+    request={'op':'node_goal_repair_exact_v1','edit':edit,'approved_goal_pin':goalpin,'components':components(ne,flow_profile),'candidate_source_sha256':candidate_sha,'base_registry_sha256':sha(reg)}
     def apply(s,q,r):
-        need(canon(q)==canon(request)and sha(s)==sha(source)and sha(r)==sha(reg)and components(ne)==request['components'],'E_STALE','repair base/request/component differs')
+        need(canon(q)==canon(request)and sha(s)==sha(source)and sha(r)==sha(reg)and components(ne,flow_profile)==request['components'],'E_STALE','repair base/request/component differs')
         b,n,new_hash=candidate(s,r,edit,ne);need(sha(b)==candidate_sha,'E_GATE','candidate changed during actual Project')
         return b,n,{'definition_id':edit['definition_id'],'operation':'node_goal_repair_exact_v1','edit':edit,'new_node_sha':new_hash,'preserved_node_count':len(r['live']),'old_approved_goal_pin':goalpin,'runtime_witness':anchor,'scope':'one exact field change; unchanged structure and identity registry'}
     ne.apply=apply
@@ -160,7 +164,7 @@ def register(subs):
     sub=p.add_subparsers(dest='node_repair_action',required=True)
     for name in ('diagnose','commit'):
         q=sub.add_parser(name);q.add_argument('--workspace',type=Path,required=True);q.add_argument('--pin',type=Path,required=True)
-        q.add_argument('--goal-store',type=Path,required=True);q.add_argument('--goal-revision',type=int,required=True);q.add_argument('--approved-target-sha256',required=True)
+        q.add_argument('--flow-profile',choices=('call-flow-v2',),help='explicit verified V35 synchronous call/data evidence; old default flow unchanged');q.add_argument('--goal-store',type=Path,required=True);q.add_argument('--goal-revision',type=int,required=True);q.add_argument('--approved-target-sha256',required=True)
         q.add_argument('--evidence-dir',type=Path,required=True);r=q.add_mutually_exclusive_group(required=True);r.add_argument('--request');r.add_argument('--request-file',type=Path)
         if name=='commit':q.add_argument('--repair-token',required=True);q.add_argument('--preview-token',required=True);q.add_argument('--candidate-sha256',required=True)
 def invoke(a,Workspace,exact_config,read_json,request_value,cli):
@@ -171,7 +175,10 @@ def invoke(a,Workspace,exact_config,read_json,request_value,cli):
         need(type(ws.impl.profile)is ne.NodeEditProfile,'E_ENGINE','same actual Node Project required')
         pin=read_json(a.pin);snap=ws.read(pin);source=snap['source'];reg=snap['relation_report']['identity_registry']
         req=request_value(a);v=goal_view(a,cli);goal=v['value']['object'];gp=v['value']['pin'];verify_inputs(req,goal,source);a.trace_limit=req['trace_limit']
-        edits=possible_edits(source,reg,req,ne);comp=components(ne);core=ws.impl.engine.core;core_hash=ws.impl.engine.core_sha
+        edits=possible_edits(source,reg,req,ne);profile=getattr(a,'flow_profile',None);comp=components(ne,profile);core=ws.impl.engine.core;core_hash=ws.impl.engine.core_sha
+        if profile:
+            import call_flow_repair_profile as call_profile
+            a.trace_core=call_profile.select(cli,core_hash)
         dest=a.evidence_dir.absolute();need(dest.parent.is_dir()and not os.path.lexists(dest),'E_OUTPUT','new repair evidence directory required');dest.mkdir()
         go=save(dest/'approved-goal-view.json',v);save(dest/'request.json',req);save(dest/'base-program-pin.json',pin)
         # Existing target object validator checks actual GoalStore view envelope
@@ -182,20 +189,35 @@ def invoke(a,Workspace,exact_config,read_json,request_value,cli):
             s=source if edit is None else candidate(source,reg,edit,ne)[0]
             statuses=[];details=[]
             admitted,expected_ir=independent_admit(core,core_hash,s,dest/f'candidate-{j}-independent')
+            trace_ip=None;trace_ir_sha=None;admission_reason='independent actual source/IR admission'
+            if profile and admitted=='checked':
+                path=dest/f'candidate-{j}-call-flow-independent'
+                sa,sh=independent_admit(a.trace_core,call_profile.CORE_SHA,s,path)
+                # The trace engine must independently admit EXACT same wire
+                # as current workspace engine, not just equivalent output.
+                trace_ir_sha=sh
+                if sa!='checked'or sh!=expected_ir:
+                    admitted='unknown';admission_reason='trace core did not independently admit exact same checked wire as original workspace engine'
+                else:trace_ip=path/'checked-ir.json'
             for k,case in enumerate(req['cases']):
-                if admitted!='checked':statuses.append(admitted);details.append({'case_id':case['id'],'status':admitted,'reason':'independent actual source/IR admission'});continue
+                if admitted!='checked':statuses.append(admitted);details.append({'case_id':case['id'],'status':admitted,'reason':admission_reason});continue
                 if sum(f.stat().st_size for f in dest.rglob('*')if f.is_file())>MAX_BYTES:
                     statuses.append('unknown');details.append({'case_id':case['id'],'status':'unknown','reason':'overall repair evidence budget'});continue
-                row,ww=actual_case(a,cli,core,core_hash,s,case,dest/f'candidate-{j}-case-{k}',go,goal,read_json,expected_ir);statuses.append(row['status']);details.append(row)
+                if profile:
+                    row,ww=call_profile.actual_case(a,core,core_hash,s,case,dest/f'candidate-{j}-case-{k}',goal,expected_ir,trace_ip,read_json)
+                else:
+                    row,ww=actual_case(a,cli,core,core_hash,s,case,dest/f'candidate-{j}-case-{k}',go,goal,read_json,expected_ir)
+                statuses.append(row['status']);details.append(row)
                 if j==0:witnesses.extend(ww)
             status='unknown'
             if all(z=='observed_match'for z in statuses):status='all_match'
             elif all(z in ('observed_match','conflict')for z in statuses)and 'conflict'in statuses:status='conflict'
             elif all(z=='compile_rejected'for z in statuses):status='compile_rejected'
-            rows.append({'candidate_index':j,'edit':edit,'status':status,'source_sha256':sha(s),'cases':details})
+            rows.append({'candidate_index':j,'edit':edit,'status':status,'source_sha256':sha(s),'cases':details,**({'original_checked_ir_sha256':expected_ir,'trace_checked_ir_sha256':trace_ir_sha}if profile else{})})
         wins=[x for x in rows[1:]if x['status']=='all_match']
         result={'schema':'bind.node-goal-repair-v1','program':pin,'approved_goal_pin':gp,'approved_target_sha256':sha(goal),'approved_workspace_spec_sha256':ws.impl.policy.hash,'identity_registry_sha256':sha(reg),'components':comp,'candidates':rows,'proposal':None,'status':'UNKNOWN','scope':'finite authorized single leaf edits; actual separately pinned runtime observations/causal DAG; not global repair or structure proof','publication':'not_published'}
-        need(goal_view(a,cli)==v and components(ne)==comp,'E_STALE','goal/evidence component changed during diagnosis');ws.read(pin)
+        if profile:result['flow_profile']=profile
+        need(goal_view(a,cli)==v and components(ne,profile)==comp,'E_STALE','goal/evidence component changed during diagnosis');ws.read(pin)
         if rows[0]['status']!='conflict' or len(wins)!=1 or any(x['status']not in ('all_match','conflict','compile_rejected')for x in rows):
             result['reason']='original lacks complete conflict, multiple/no winners, or incomplete candidate evidence'
         else:
@@ -210,7 +232,7 @@ def invoke(a,Workspace,exact_config,read_json,request_value,cli):
                     result['reason']='original independent workspace gate refused candidate';result['gate_refusal']={'code':exc.code,'message':str(exc)}
                 else:
                     need(gate['program_sha']==sha(b)and gate['spec_sha']==ws.impl.policy.hash and gate['status']=='tested','E_GATE','original independent workspace gate evidence differs')
-                    with scoped(source,reg,edit,gp,sha(b),anchor,ne)as complete:
+                    with scoped(source,reg,edit,gp,sha(b),anchor,ne,profile)as complete:
                         pv=ws.preview(pin,complete)
                         need(pv['preview_token'] is not None and pv['candidate_source_sha256']==sha(b)and sha(pv['identity_registry'])==sha(n),'E_GATE','actual Project preview differs')
                         # No runtime journal nonce in token: exact semantic

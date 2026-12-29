@@ -1,0 +1,1 @@
+{"defs":{"pick":{"body":[{"body":[{"op":"end","reason":"ok","value":{"op":"const","value":7}}],"cond":{"id":"ok","op":"ref"},"else":[],"mode":"once","op":"activate"},{"op":"end","reason":"err","value":{"op":"const","value":-2}}],"exits":["ok","err"],"params":{"ok":"bool"},"returns":"i64"}},"entry":"pick","schema":1}

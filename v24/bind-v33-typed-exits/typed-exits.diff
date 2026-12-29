@@ -1,0 +1,316 @@
+--- a/include/ir.hpp
++++ b/include/ir.hpp
+@@ -83,6 +83,8 @@
+     std::vector<std::string> type_params;
+     uint32_t effect_mask=0;
+     bool requires_atomic=false;
++    // Schema5 typed exits: returns is the derived complete Sum; End carries the selected payload.
++    bool typed_exits=false;
+ };
+ struct Import {
+     std::string id, package, version, operation, abi;
+--- a/src/value_ops.cpp
++++ b/src/value_ops.cpp
+@@ -568,7 +568,7 @@
+             if(!signature_match(params[i],expect,actual,inferred,depth+1))return false;
+         }
+         auto returns=decode_type(fn.returns,fn.type_params);
+-        if(fn.exits!=std::vector<std::string>{"value"}){
++        if(!fn.typed_exits&&fn.exits!=std::vector<std::string>{"value"}){
+             auto wrapped=scalar(T::Record);wrapped.keys={"reason","value"};
+             wrapped.items.push_back(scalar(T::Text));wrapped.items.push_back(std::move(returns));
+             returns=std::move(wrapped);
+@@ -1554,6 +1554,7 @@
+ }
+ Value wrap_exit(const Function& fn,int32_t reason,Value v){
+     require(reason>=0&&size_t(reason)<fn.exits.size(),"E_END","invalid end port");
++    require(!fn.typed_exits,"E_TARGET_UNSUPPORTED","typed exit must use the checked Sum return path");
+     if(fn.exits.size()==1&&fn.exits.front()=="value")return v;
+     auto out=Value::record({{"reason",Value::text(fn.exits[size_t(reason)])},{"value",std::move(v)}});
+     validate_value(out);return out;
+--- a/src/linker.cpp
++++ b/src/linker.cpp
+@@ -240,6 +240,8 @@
+                     if(body.contains("params")&&body.at("params").is_object())
+                         for(auto&[k,v]:body.at("params").as_object())type(v,r.coord,subpath(path,"/params/",k));
+                     if(body.contains("returns"))type(body.at("returns"),r.coord,path+"/returns");
++                    if(body.contains("exits")&&body.at("exits").is_object())
++                        for(auto& [k,v]:body.at("exits").as_object())type(v,r.coord,subpath(path,"/exits/",k));
+                     if(body.contains("body"))block(body.at("body"),r.coord,path+"/body");
+                 }
+                 bump(linked_size,1,8+name.size(),path);measure(body,linked_size,path);
+--- a/src/load_v5.cpp
++++ b/src/load_v5.cpp
+@@ -161,6 +161,23 @@
+   auto& x=at(a).key.children;auto& y=at(b).key.children;
+   for(size_t i=0;i<x.size();++i)if(!compatible(x[i].second,y[i].second))return false;
+   return true;
++ }
++ // Independently prove the selected exit payload, not merely the wire's
++ // asserted complete function return shape. Only declared Any is open.
++ bool exact_exit_payload(Ty a,Ty e,bool empty=false)const{
++  touch();if(a==e||e==any)return true;
++  auto ta=tag(a),te=tag(e);
++  if(ta==Tag::List&&te==Tag::List){
++   auto left=at(a).key.children[0].second,right=at(e).key.children[0].second;
++   if(empty&&left==any)return true;
++   return exact_exit_payload(left,right);
++  }
++  if(ta==Tag::Record&&te==Tag::Record&&keys(a,e)){
++   const auto& x=at(a).key.children;const auto& y=at(e).key.children;
++   for(size_t i=0;i<x.size();++i)if(!exact_exit_payload(x[i].second,y[i].second))return false;
++   return true;
++  }
++  return false;
+  }
+  bool has_join_witness(Ty t)const{
+   touch();const auto& k=at(t).key;
+@@ -324,7 +341,9 @@
+   check(d.at("may_pause").as_bool()==bool(f.effect_mask&EFFECT_MAY_PAUSE),
+         "pause declaration inconsistent with stated effects",path);
+   if(!t.stateful)check(!f.requires_atomic,"no guarded state profile can require atomic caller",path);
+-  f.exits=ids(d.at("exits"),LOC,path);support(f.exits==std::vector<std::string>{"value"},"multiple exits not yet verified",path);
++  f.exits=ids(d.at("exits"),LOC,path);
++  f.typed_exits=f.exits!=std::vector<std::string>{"value"};
++  if(f.typed_exits)check(f.exits.size()>=2,"typed multi-exit requires at least two cases",path);
+   f.locals=ids(d.at("locals"),LOC,path);f.type_params=ids(d.at("type_params"),1024,path);
+   Signature sig;
+   for(auto& var:f.type_params){
+@@ -332,6 +351,11 @@
+    sig.variables.emplace(var,t.types.make({Tag::Var,uint32_t(i),var,{}},path));
+   }
+   f.returns=d.at("returns");sig.result=t.types.type(f.returns,sig.variables,path);
++  if(f.typed_exits){
++   check(t.types.tag(sig.result)==Tag::Sum,"typed exits require exact complete Sum result",path);
++   std::vector<std::string> cases;for(const auto& [name,_]:t.types.at(sig.result).key.children)cases.push_back(name);
++   check(cases==f.exits,"typed exit reasons differ from canonical Sum cases",path);
++  }
+   auto& ps=arr(d.at("ports"),path);check(ps.size()<=f.locals.size(),"parameter slots exceed locals",path);
+   for(size_t k=0;k<ps.size();++k){
+    auto& port=ps[k];fields(port,{"id","slot","type"},path);auto name=id(port.at("id"),path);
+@@ -339,6 +363,10 @@
+    f.ports.push_back(name);f.param_types.push_back(port.at("type"));sig.params.push_back(t.types.type(port.at("type"),sig.variables,path));
+   }
+   t.p.by_id.emplace(f.id,uint32_t(i));t.p.functions.push_back(std::move(f));t.sigs.push_back(std::move(sig));
++ }
++ if(std::any_of(t.p.functions.begin(),t.p.functions.end(),[](const Function& f){return f.typed_exits;})){
++  support(!t.stateful&&!t.scheduler_seen,"typed exit schema5 initial profile only ordinary synchronous pure code","$");
++  for(const auto& f:t.p.functions)support(!f.effect_mask&&!f.requires_atomic,"typed exit profile cannot include effects",f.id);
+  }
+  t.extras.resize(fs.size());
+ }
+@@ -475,7 +503,8 @@
+     auto& es=arr(row.at("edges"),path);check(es.size()==n,"call edge count",path);std::vector<bool> seen(n);
+     for(auto& x:es){auto e=idx(x,n,path);check(!seen[e],"duplicate stable input port",path);seen[e]=true;ins.edges.push_back(e);}break;}
+    case Op::Jump:case Op::JumpFalse:zero(false,true);check(ins.a>=0&&size_t(ins.a)<=rows.size(),"jump target range",path);break;
+-   case Op::End:case Op::Dup:case Op::Pop:zero(true,true);break;
++   case Op::End:zero(false,true);check(ins.a>=0&&size_t(ins.a)<f.exits.size(),"invalid stable exit index",path);break;
++   case Op::Dup:case Op::Pop:zero(true,true);break;
+    case Op::Emit:case Op::Wait:
+     ins.text=id(row.at("text"),path);
+     support(!ins.text.starts_with("@callback/"),"schema5 callback capability not yet verified",path);
+@@ -733,7 +762,7 @@
+   }
+   // Keep old known ordinary dynamic-boundary behavior, NEVER preserve
+   // claimed scheduler provenance from an unknown replacement.
+-  l={l.def&&!pool.authority(l.def)&&ty==pool.any?l.def:ty,true,empty&&pool.tag(ty)==Tag::List};
++  l={!f.typed_exits&&l.def&&!pool.authority(l.def)&&ty==pool.any?l.def:ty,true,empty&&pool.tag(ty)==Tag::List};
+  };
+  if(final&&scheduler_site(i))t.scheduler_proved[fid][pc]=true;
+  switch(i.op){
+@@ -850,7 +879,15 @@
+  case Op::Jump:return {{size_t(i.a),std::move(s)}};
+  case Op::JumpFalse:{auto cond=pop();value_only(cond.type);need(cond.type,pool.boolean);charge(t,s.locals.size()+s.stack.size()+1,p);return {{size_t(i.a),s},{pc+1,std::move(s)}};}
+  case Op::AtomicBegin:case Op::AtomicEnd:check(s.stack.empty(),"atomic statement boundary must have empty operand stack",p);break;
+- case Op::End:{check(s.stack.size()==1,"end requires one value",p);auto result=pop();value_only(result.type);need(result.type,sig.result);return {};}
++ case Op::End:{
++  check(s.stack.size()==1,"end requires one value",p);auto result=pop();value_only(result.type);
++  if(f.typed_exits){
++   auto expected=pool.field(sig.result,f.exits.at(size_t(i.a)));
++   if(final)check(expected&&pool.exact_exit_payload(result.type,expected,result.literal==DirectEmptyList),
++                 "typed exit payload lacks exact declared case type",p);
++  }else need(result.type,sig.result);
++  return {};
++ }
+  default:throw Error("E_IR","unverified v5 operation",p);
+  }
+  return {{pc+1,std::move(s)}};
+--- a/src/frontend.cpp
++++ b/src/frontend.cpp
+@@ -224,6 +224,23 @@
+     return false;
+ }
+ void same(const Json& a,const Json& e,const std::string& p){if(!compatible(a,e))fail("E_TYPE","expected "+dump(e)+", got "+dump(a),p);}
++// A typed exit publishes a checked case, not a dynamic text-tagged record.
++// Any is allowed as a declared payload, never as evidence for a concrete
++// typed payload. Products/lists recurse; protected Sum/Map remain exact.
++bool exact_exit_payload(const Json& actual,const Json& expected,bool empty=false){
++    if(actual==expected||expected==Any)return true;
++    if(kind(actual,"list")&&kind(expected,"list")){
++        if(empty&&actual.at("list")==Any)return true;
++        return exact_exit_payload(actual.at("list"),expected.at("list"));
++    }
++    if(kind(actual,"record")&&kind(expected,"record")){
++        const auto& a=actual.at("record").as_object();const auto& e=expected.at("record").as_object();
++        if(!same_keys(a,e))return false;
++        for(const auto& [k,v]:a)if(!exact_exit_payload(v,e.at(k)))return false;
++        return true;
++    }
++    return false;
++}
+ // Constraints consume detached immutable observations, not live authority.
+ // Any is allowed only as a pending dynamic type/liveness check. A nominal
+ // descriptor, managed cell or region handle is never equivalent to its layout.
+@@ -485,9 +502,9 @@
+     }
+     return merge(a,b,p);
+ }
+-void env_bind(FlowEnv& e,const std::string& k,Json t,const std::string& p,bool empty=false){
++void env_bind(FlowEnv& e,const std::string& k,Json t,const std::string& p,bool empty=false,bool keep_legacy_unknown=true){
+     e.empty_lists.erase(k);if(empty&&kind(t,"list"))e.empty_lists.insert(k);
+-    auto i=e.find(k);if(i!=e.end()){same(t,i->second,p);if(t==Any)return;}e[k]=std::move(t);
++    auto i=e.find(k);if(i!=e.end()){same(t,i->second,p);if(t==Any&&keep_legacy_unknown)return;}e[k]=std::move(t);
+ }
+ FlowEnv join_env(const FlowEnv& a,const FlowEnv& b,const std::string& p){
+     FlowEnv e;
+@@ -707,15 +724,26 @@
+         const auto& defs_json=graph.at("defs");need(defs_json.is_object(),"E_SCHEMA","expected definitions map","$/defs");const auto& defs=defs_json.as_object();need(!defs.empty(),"E_SCHEMA","empty definitions");
+         for(auto&[fid,def]:defs){
+             std::string p=short_path("$/defs/"+segment(fid));need(!fid.empty(),"E_SCHEMA","empty def ID",p);
+-            fields(def,{"params","returns","body"},{"exits","type_params"},p);
++            const bool typed_exits=def.is_object()&&def.contains("exits")&&def.at("exits").is_object();
++            // Typed exits define the single case table. No duplicated returns:
++            // the complete call result is derived from the same declaration.
++            if(typed_exits)fields(def,{"params","exits","body"},{"type_params"},p);
++            else fields(def,{"params","returns","body"},{"exits","type_params"},p);
+             if(fixed32_profile)need(!def.contains("exits")&&!def.contains("type_params"),"E_UNSUPPORTED","typed32 profile has one value exit and no generics",p);
+-            Function f;f.id=fid;S vars;
++            Function f;f.id=fid;f.typed_exits=typed_exits;S vars;
+             if(def.contains("type_params")) {vars=variables(def.at("type_params"),p);for(auto& x:def.at("type_params").as_array())f.type_params.push_back(x.as_text());}
+             const auto& params_json=def.at("params");need(params_json.is_object(),"E_SCHEMA","expected parameter map",p+"/params");
+             for(auto&[k,t]:params_json.as_object()){need(!k.empty(),"E_TYPE","invalid parameter ID",p);f.ports.push_back(k);f.param_types.push_back(source_type(t,vars,p+"/params/"+segment(k)));}
+-            f.returns=source_type(def.at("returns"),vars,p+"/returns");
+-            S reasons;if(def.contains("exits")){for(auto& x:arr(def.at("exits"),p)){auto reason=strid(x,p);need(reasons.insert(reason).second,"E_SCHEMA","duplicate end reason",p);f.exits.push_back(reason);}need(!f.exits.empty(),"E_SCHEMA","empty exits",p);}
+-            else f.exits={"value"};
++            if(typed_exits){
++                const auto& cases=def.at("exits").as_object();
++                need(cases.size()>=2,"E_SCHEMA","typed exit table requires at least two stable cases; ordinary returns handles one value",p+"/exits");
++                f.returns=source_type(O{{"sum",def.at("exits")}},vars,p+"/exits");
++                for(const auto& [name,_]:cases)f.exits.push_back(name);
++            }else{
++                f.returns=source_type(def.at("returns"),vars,p+"/returns");
++                S reasons;if(def.contains("exits")){for(auto& x:arr(def.at("exits"),p)){auto reason=strid(x,p);need(reasons.insert(reason).second,"E_SCHEMA","duplicate end reason",p);f.exits.push_back(reason);}need(!f.exits.empty(),"E_SCHEMA","empty exits",p);}
++                else f.exits={"value"};
++            }
+             arr(def.at("body"),p+"/body");f.locals=f.ports;
+             out.by_id.emplace(fid,uint32_t(out.functions.size()));out.functions.push_back(std::move(f));
+         }
+@@ -966,7 +994,7 @@
+     Json result_type(const Function& f,const Env& m,const std::string& p,bool partial=false){
+         if(!partial)for(auto& t:f.type_params)need(m.contains(t),"E_TYPE","cannot infer generic parameter "+t,p);
+         Json r=substitute(f.returns,m,p);
+-        if(f.exits!=std::vector<std::string>{"value"})r=record_t(O{{"reason",Text},{"value",std::move(r)}});
++        if(!f.typed_exits&&f.exits!=std::vector<std::string>{"value"})r=record_t(O{{"reason",Text},{"value",std::move(r)}});
+         return r;
+     }
+     Json primitive(const Json& x,FlowEnv& e,const std::string& p,bool attempt=false){
+@@ -1258,7 +1286,7 @@
+                 fields(s,{"op","target","value"},{},q);auto k=strid(s.at("target"),q);
+                 int32_t n=int32_t(slot(k));
+                 if(s.at("value").is_null()){e.erase(k);e.empty_lists.erase(k);push(Op::Unbind,q,n);}
+-                else{const auto prev=e.find(k);auto t=expr(s.at("value"),e,q+"/value",prev==e.end()?nullptr:&prev->second);typed_slot(k,t,q);bool empty=known_empty_list(s.at("value"),e);env_bind(e,k,std::move(t),q,empty);push(Op::Bind,q,n);}
++                else{const auto prev=e.find(k);auto t=expr(s.at("value"),e,q+"/value",prev==e.end()?nullptr:&prev->second);typed_slot(k,t,q);bool empty=known_empty_list(s.at("value"),e);env_bind(e,k,std::move(t),q,empty,!fn().typed_exits);push(Op::Bind,q,n);}
+             }else if(op=="activate"){
+                 fields(s,{"op","mode","cond","body"},{"else"},q);auto mode=strid(s.at("mode"),q);
+                 need(mode=="once"||mode=="keep","E_SCHEMA","unknown activation mode",q);
+@@ -1382,7 +1410,11 @@
+                 need(optional(s,"target",default_target)==default_target,"E_END","end must target current instance",q);
+                 auto reason=strid(optional(s,"reason",default_reason),q,"E_END");auto j=std::find(fn().exits.begin(),fn().exits.end(),reason);need(j!=fn().exits.end(),"E_END","undeclared reason",q);
+                 need(!atomic,"E_ATOMIC","end cannot directly exit atomic retry region",q);
+-                same(expr(s.at("value"),e,q+"/value",&fn().returns),fn().returns,q);
++                const auto& expected=fn().typed_exits?fn().returns.at("sum").at(reason):fn().returns;
++                auto actual=expr(s.at("value"),e,q+"/value",&expected);
++                if(fn().typed_exits)need(exact_exit_payload(actual,expected,known_empty_list(s.at("value"),e)),
++                    "E_TYPE","typed exit payload does not prove declared case "+reason,q+"/value");
++                else same(actual,expected,q);
+                 push(Op::End,q,int32_t(j-fn().exits.begin()));ended=true;
+             }else if(op=="emit"){
+                 fields(s,{"op","event","value"},{"target"},q);note_unsafe(q,EffectActivation);
+@@ -1444,7 +1476,14 @@
+             // artificial joins at final End may equal code.size(), so retain a
+             // safe dead trap target only if actually reached (VM falls off as error).
+         }
+-        verify_fixed32_dag();verify_effects();verify_constraints();return std::move(out);
++        verify_fixed32_dag();verify_effects();verify_constraints();
++        if(std::any_of(out.functions.begin(),out.functions.end(),[](const Function& f){return f.typed_exits;})){
++            need(out.imports.empty(),"E_UNSUPPORTED","typed exits initial profile is ordinary synchronous code without host imports");
++            for(const auto& f:out.functions)need(!f.effect_mask&&!f.requires_atomic&&
++                (f.typed_exits||f.exits==std::vector<std::string>{"value"}),
++                "E_UNSUPPORTED","typed exits initial profile is pure synchronous; legacy reason-record exits remain separate",f.id);
++        }
++        return std::move(out);
+     }
+ };
+ } // namespace
+--- a/src/emit_v5.cpp
++++ b/src/emit_v5.cpp
+@@ -62,7 +62,13 @@
+  A functions;
+  for(size_t fid=0;fid<p.functions.size();++fid){
+   const auto& f=p.functions[fid];support(!(f.effect_mask&~(scheduler_effects|(stateful?state_effects:0u)))&&(stateful||!f.requires_atomic),"schema5 outside guarded state / ordinary scheduler profile");
+-  support(f.exits==std::vector<std::string>{"value"},"schema5 multiple exits pending");
++  support(f.exits==std::vector<std::string>{"value"}||f.typed_exits,"schema5 legacy reason-record exits not admitted");
++  if(f.typed_exits){
++   support(f.exits.size()>=2&&f.returns.is_object()&&f.returns.contains("sum")&&f.returns.at("sum").is_object(),
++           "typed exit signature must derive complete Sum");
++   std::vector<std::string> names;for(const auto& [name,_]:f.returns.at("sum").as_object())names.push_back(name);
++   support(names==f.exits&&!f.effect_mask&&!f.requires_atomic,"typed exit case order/proof differs");
++  }
+   support(supported_type(f.returns),"schema5 unsupported exact return type");
+   A ports,code;
+   for(size_t i=0;i<f.ports.size();++i){
+--- a/src/vm.cpp
++++ b/src/vm.cpp
+@@ -54,7 +54,8 @@
+         // composed plan requires the separate scheduler marker too.
+         if((width_profile&&!permit_width_scheduler&&(f.effect_mask&scheduler_effects))||
+            (f.effect_mask&~(scheduler_effects|(stateful?state_effects:0u)))||(!stateful&&f.requires_atomic)||
+-           f.exits!=std::vector<std::string>{"value"})deny();
++           (f.exits!=std::vector<std::string>{"value"}&&!f.typed_exits))deny();
++        if(f.typed_exits&&(f.effect_mask||f.requires_atomic||stateful))deny();
+         for(const auto& i:f.code){
+             switch(i.op){
+                 case Op::Const:case Op::Load:case Op::Bind:case Op::Unbind:
+@@ -804,7 +805,10 @@
+     }
+     void publish(Frame& f,int32_t index,Value v){
+         const auto& fn=*f.fn().native;
+-        auto wrapped=wrap_exit(fn,index,v);
++        // The selected reason and raw payload remain the actual exit
++        // observation. Calls and root Value receive the derived exact Sum.
++        auto wrapped=fn.typed_exits?make_sum_value(resolve_sum_type(f.fn().returns,f.inferred),
++                         fn.exits.at(size_t(index)),v,*heap):wrap_exit(fn,index,v);
+         const bool root=frames.size()==1;
+         if(root){raw=v;returned=std::move(wrapped);reason=fn.exits.at(size_t(index));state=VMState::Returned;}
+         else frames[frames.size()-2].stack.push_back(std::move(wrapped));
+@@ -875,10 +879,16 @@
+         active_constraint->predicate_context=frames.back().context;
+     }
+     void finish(Frame& f,int32_t index,Value v){
+-        require(f.fn().native->type_params.empty()?matches_type(v,f.fn().returns,f.inferred,*heap):
+-                matches_bound_type(v,f.fn().returns,f.inferred,*heap),"E_TYPE",
+-                "end payload does not match return type");
+-        v=attach_checked(std::move(v),f.fn().returns,f.inferred);
++        const auto& fn=*f.fn().native;
++        require(index>=0&&size_t(index)<fn.exits.size(),"E_END","invalid stable end port");
++        const auto& complete=f.fn().returns;
++        if(fn.typed_exits)require(complete.kind==TypeSpec::Kind::Sum&&complete.keys==fn.exits,
++                                  "E_TYPE","typed exit witness differs from stable cases");
++        const auto& expected=fn.typed_exits?complete.items.at(size_t(index)):complete;
++        require(fn.type_params.empty()?matches_type(v,expected,f.inferred,*heap):
++                matches_bound_type(v,expected,f.inferred,*heap),"E_TYPE",
++                "end payload does not match declared return/exit case type");
++        v=attach_checked(std::move(v),expected,f.inferred);
+         if(active_constraint&&f.context==active_constraint->predicate_context){
+             const auto& a=*active_constraint;const auto& c=a.relation();
+             require(index==0&&v.kind()==K::Bool,"E_TYPE","constraint must return exact Bool");

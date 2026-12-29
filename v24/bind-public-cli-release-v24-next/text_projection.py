@@ -58,6 +58,9 @@ def walk_ids(x,out):
   if op=='const':return
   if op=='ref':out.add(x['id'])
   if op=='bind':out.add(x['target'])
+  if op=='match' and isinstance(x.get('cases'),dict):
+   for c in x['cases'].values():
+    if isinstance(c,dict) and isinstance(c.get('bind'),str):out.add(c['bind'])
   for z in x.values():walk_ids(z,out)
 class Projection:
  def __init__(self,source):
@@ -65,12 +68,17 @@ class Projection:
   need(type(source['schema']) is int and source['schema']==1 and isinstance(source['defs'],dict) and source['entry'] in source['defs'],'E_UNSUPPORTED','initial projection admits closed ordinary flat schema1 only')
   self.source=source;self.defs=source['defs'];self.fa=aliases(self.defs);self.af={v:k for k,v in self.fa.items()};self.locals={};self.revlocals={}
   for k,d in self.defs.items():
-   exact(d,('params','returns','body'),('type_params','exits'));need(isinstance(d['params'],dict) and isinstance(d['body'],list),'E_TEXT','definition shape')
+   # Typed exit table is the only return fact; legacy return declarations unchanged.
+   if isinstance(d.get('exits'),dict):
+    exact(d,('params','exits','body'),('type_params',));need(len(d['exits'])>=2 and all(isinstance(k,str) for k in d['exits']),'E_TEXT','typed exit case table')
+   else:exact(d,('params','returns','body'),('type_params','exits'))
+   need(isinstance(d['params'],dict) and isinstance(d['body'],list),'E_TEXT','definition shape')
    names=set(d['params']);walk_ids(d['body'],names);local=aliases(names,self.fa.values())
    self.locals[k]=local;self.revlocals[k]={v:id for id,v in local.items()}
  def header(self,k):
   d=self.defs[k];a=self.locals[k];params=', '.join(a[p]+': '+type_text(t) for p,t in sorted(d['params'].items()))
-  return 'def '+self.fa[k]+'('+params+') -> '+type_text(d['returns'])+':'
+  t='Exits('+lit(d['exits'])+')' if isinstance(d.get('exits'),dict) else type_text(d['returns'])
+  return 'def '+self.fa[k]+'('+params+') -> '+t+':'
  def expr(self,k,x):
   need(isinstance(x,dict),'E_TEXT','expression object required');op=x.get('op');a=self.locals[k]
   if op=='const':
@@ -110,13 +118,26 @@ class Projection:
     exact(s,('op','target','value'));n=self.locals[k][s['target']]
     z.append(pad+('unbind('+n+')' if s['value'] is None else n+' = '+self.expr(k,s['value'])))
    elif op=='end':
-    exact(s,('op','value'),('reason','target'));need(s.get('reason','value')=='value' and s.get('target','current')=='current','E_UNSUPPORTED','nonlocal/multiexit return')
-    z.append(pad+'return '+self.expr(k,s['value']))
+    exact(s,('op','value'),('reason','target'));need(s.get('target','current')=='current','E_UNSUPPORTED','nonlocal return')
+    exits=self.defs[k].get('exits');reason=s.get('reason','value')
+    if isinstance(exits,dict):
+     need(reason in exits,'E_TEXT','unknown typed exit ID');z.append(pad+'return exit_value('+lit(reason)+', '+self.expr(k,s['value'])+')')
+    else:
+     need(reason=='value','E_UNSUPPORTED','legacy reason return not supported in structural view');z.append(pad+'return '+self.expr(k,s['value']))
    elif op=='activate':
     exact(s,('op','mode','cond','body'),('else',));need(s['mode'] in ('once','keep'),'E_UNSUPPORTED','activation mode')
     z.append(pad+('if ' if s['mode']=='once' else 'while ')+self.expr(k,s['cond'])+':')
     z+=self.block(k,s['body'],depth+1)
     if 'else'in s:z.append(pad+'else:');z+=self.block(k,s['else'],depth+1)
+   elif op in ('break','continue'):
+    exact(s,('op',));z.append(pad+op)
+   elif op=='match':
+    exact(s,('op','value','cases'));need(isinstance(s['cases'],dict) and s['cases'],'E_TEXT','match cases required')
+    z.append(pad+'match '+self.expr(k,s['value'])+':')
+    for case,c in sorted(s['cases'].items()):
+     exact(c,('body',),('bind',));binder=self.locals[k][c['bind']] if c.get('bind') is not None else '_'
+     z.append(pad+'    case Exit('+lit(case)+', '+binder+'):')
+     z+=self.block(k,c['body'],depth+2)
    else:raise TextRefusal('E_UNSUPPORTED','unmapped statement operation '+str(op))
   return z
  def render(self,definition=None):
@@ -127,7 +148,7 @@ class Projection:
   for k in selected:
    d=self.defs[k];lines.append('# DefID: '+k.replace('\n','\\n').replace('\r','\\r'))
    if 'type_params'in d:lines.append('# type_params (pinned): '+lit(d['type_params']))
-   if 'exits'in d:lines.append('# exits (pinned): '+lit(d['exits']))
+   if 'exits'in d and not isinstance(d['exits'],dict):lines.append('# exits (pinned): '+lit(d['exits']))
    lines.append(self.header(k));lines+=self.block(k,d['body']);lines.append('')
   return '\n'.join(lines)
  def expression(self,k,n):
@@ -201,13 +222,27 @@ class Projection:
     out.append({**s,'value':self.expression(k,n.value)})
    elif op=='end':
     need(isinstance(n,ast.Return) and n.value is not None,'E_EDIT','return statement shape changed')
-    out.append({**s,'value':self.expression(k,n.value)})
+    value=n.value
+    if isinstance(self.defs[k].get('exits'),dict):
+     need(isinstance(value,ast.Call) and isinstance(value.func,ast.Name) and value.func.id=='exit_value' and len(value.args)==2 and not value.keywords and literal(value.args[0])==s.get('reason','value'),'E_EDIT','typed exit identity changed; edit graph explicitly')
+     value=value.args[1]
+    out.append({**s,'value':self.expression(k,value)})
    elif op=='activate':
     cls=ast.If if s['mode']=='once' else ast.While
     need(isinstance(n,cls) and bool(n.orelse)==('else'in s),'E_EDIT','condition/loop mode or else shape changed')
     d={**s,'cond':self.expression(k,n.test),'body':self.read_block(k,n.body,s['body'])}
     if 'else'in s:d['else']=self.read_block(k,n.orelse,s['else'])
     out.append(d)
+   elif op in ('break','continue'):
+    need(isinstance(n,ast.Break if op=='break' else ast.Continue),'E_EDIT','loop transfer changed');out.append(copy.deepcopy(s))
+   elif op=='match':
+    need(isinstance(n,ast.Match) and len(n.cases)==len(s['cases']),'E_EDIT','match case set changed; use explicit graph edit')
+    cases={}
+    for (case,c),arm in zip(sorted(s['cases'].items()),n.cases):
+     pat=arm.pattern
+     need(arm.guard is None and isinstance(pat,ast.MatchClass) and isinstance(pat.cls,ast.Name) and pat.cls.id=='Exit' and len(pat.patterns)==2 and not pat.kwd_attrs and not pat.kwd_patterns and isinstance(pat.patterns[0],ast.MatchValue) and literal(pat.patterns[0].value)==case and isinstance(pat.patterns[1],ast.MatchAs) and pat.patterns[1].pattern is None and pat.patterns[1].name==(self.locals[k][c['bind']] if c.get('bind') is not None else None),'E_EDIT','case identity/binding/order changed; use explicit graph edit')
+     cases[case]={**c,'body':self.read_block(k,arm.body,c['body'])}
+    out.append({**s,'value':self.expression(k,n.subject),'cases':cases})
    else:raise TextRefusal('E_UNSUPPORTED','unmapped statement')
   return out
  def decode(self,text,definition=None):
@@ -225,6 +260,11 @@ class Projection:
   need(seen==wanted,'E_REFERENCE','missing selected definition')
   return result
  def delta(self,text,k):
+  def advanced(x):
+   if isinstance(x,dict):return isinstance(x.get('exits'),dict) or x.get('op') in ('match','break','continue') or any(advanced(v) for v in x.values() if x.get('op')!='const')
+   if isinstance(x,list):return any(advanced(v) for v in x)
+   return False
+  need(not advanced(self.source),'E_SCOPE','typed-exit/match/loop-transfer text is read-only; use original graph authority for edits')
   new=self.decode(text,k);old=self.source;edits=[]
   def expr(o,n,path):
    if eq(o,n):return

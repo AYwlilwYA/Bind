@@ -1,0 +1,13 @@
+{
+  "base_core_sha256": "626cea87e5b4e6993f08cc2ea5333e09c0e456908c582dc85ceea7b965cef72c",
+  "base_vm_source_sha256": "ec55d867964c75abda4d370c511bad49579fda8b6a9160de1f38bdccba46f95e",
+  "base_core_main_source_sha256": "f3ac5ce9cc3037ac1ba7be4da37aa0cd37f4a9efd344b668ad342f2cfe6d2d39",
+  "base_vm_header_sha256": "291781e6de1bbd3bb5722646be1de5fbf533bf47d10ad968096a136a50953097",
+  "candidate_core_sha256": "ee11a4aa7f8cc9af3e2e43cac17787cad6869dd59e676e4dc09f7ed0f951c4aa",
+  "candidate_vm_source_sha256": "0cedb85a4193c916e228343ac22d51a1203dff82f5f3a9027c06a0b9b040f412",
+  "candidate_core_main_source_sha256": "571e4a4ad7a8813bc7cac4eb6a1e76dd422774150ebf8062502054fd7de6b79a",
+  "candidate_vm_header_sha256": "4e2651b32175e1093f9d0b163c2a6e11f61af2fe7b653e122c23ef1ffd671412",
+  "independent_verifier_sha256": "14733febac403e748ebbed71499412bc2f2366e786f5fd74b2d40d319c150abf",
+  "standalone_observer_sha256": "2feb57067eef2512b4e4b5da3794710fbeef5f17121076eab98b268833aa3dd8",
+  "strong_goal_approved_sha256": "262505b86443782982cbcd0f322d73b31a24d1b3b89d10e3343741f31c8f911e"
+}

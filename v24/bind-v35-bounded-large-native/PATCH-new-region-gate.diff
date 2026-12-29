@@ -1,0 +1,84 @@
+--- a/src/region_gate.hpp
++++ b/src/region_gate.hpp
+@@ -440,4 +440,81 @@
+         return p.get()==code->program.get() ? code : nullptr;
+     };
+ }
++// V35 explicitly separate bounded pure module plan. The historical resolver
++// and its 64-entry limit above remain unchanged and are not used here.
++extern "C" const char bind_host_large_module_plan_ir_sha256[];
++inline constexpr size_t large_bank_size=64;
++inline constexpr size_t large_bank_count=2;
++inline constexpr size_t large_function_limit=large_bank_size*large_bank_count;
++inline constexpr size_t large_total_ops=32768;
++inline constexpr size_t large_region_ops=4096;
++inline constexpr size_t large_ir_bytes=4*1024*1024;
++template<size_t Base,size_t... I> constexpr auto large_bank(std::index_sequence<I...>) {
++    return std::array<NativeEntry,sizeof...(I)>{&adapter<Base+I>...};
++}
++inline bool large_pure_prim(Prim p) {
++    switch(p) {
++    case Prim::Add:case Prim::Sub:case Prim::Mul:case Prim::Div:case Prim::Mod:
++    case Prim::Eq:case Prim::Ne:case Prim::Lt:case Prim::Le:case Prim::Gt:case Prim::Ge:
++    case Prim::And:case Prim::Or:case Prim::Not:case Prim::Select:case Prim::Len:
++    case Prim::Get:case Prim::Append:case Prim::Remove:case Prim::Concat:case Prim::IsList:
++    case Prim::IsRecord:case Prim::Keys:case Prim::Has:case Prim::Put:case Prim::DropKey:
++    case Prim::IsI64:case Prim::IsBool:case Prim::IsText:case Prim::IsUnit:case Prim::IsRef:
++    case Prim::Slice:case Prim::I64Text:case Prim::TextI64:case Prim::TextBytes:
++    case Prim::BytesText:case Prim::JsonText:case Prim::TextJson:case Prim::JoinText: return true;
++    default:return false;
++    }
++}
++inline NativeResolver large_pure_resolver(std::shared_ptr<const Program> checked,
++                                       std::shared_ptr<const NativeV5Admission> verified,
++                                       bool scheduler,bool schema5_wire,bool tracing,
++                                       std::string_view checked_digest) {
++    const char* marker=bind_host_large_module_plan_ir_sha256;
++    if(program||verified||scheduler||schema5_wire||tracing||
++       !marker||marker[64]!='\0'||checked_digest.size()!=64||
++       std::string_view(marker,64)!=checked_digest||std::string_view(bind_host_ir_sha256)!=checked_digest||
++       checked->functions.empty()||checked->functions.size()>large_function_limit||
++       checked->source_schema!=1||checked->extended_scalar||checked->extended_sum||
++       checked->extended_collections||!checked->imports.empty()||
++       !checked->constraints.empty()||!checked->atomic_regions.empty())
++        throw Error("E_TARGET_UNSUPPORTED","not an exact bounded pure module Program");
++    size_t total=0;
++    for(const auto& f:checked->functions) {
++        if(f.effect_mask||f.requires_atomic||f.exits!=std::vector<std::string>{"value"}||
++           f.code.empty()||f.code.size()>large_region_ops||f.code.size()>large_total_ops-total)
++            throw Error("E_TARGET_UNSUPPORTED","large pure checked region/resource bound");
++        total+=f.code.size();
++        for(const auto& i:f.code) {
++            switch(i.op) {
++            case Op::Const:case Op::Load:case Op::Bind:case Op::Unbind:
++            case Op::List:case Op::Record:case Op::Dup:case Op::Pop:
++            case Op::Jump:case Op::JumpFalse:case Op::End:break;
++            case Op::Prim:
++                if(!large_pure_prim(Prim(i.a)))throw Error("E_TARGET_UNSUPPORTED","large pure primitive denied");
++                break;
++            case Op::Call:
++                if(i.a<0||size_t(i.a)>=checked->functions.size())
++                    throw Error("E_TARGET_UNSUPPORTED","large checked call target outside Program");
++                break;
++            default:throw Error("E_TARGET_UNSUPPORTED","large pure operation denied");
++            }
++        }
++    }
++    // Exactly two independent fixed-size banks of the genuine native adapter.
++    // No interpreted entry, raw code pointer injection, or altered NativeFrame.
++    constexpr auto bank0=large_bank<0>(std::make_index_sequence<large_bank_size>{});
++    constexpr auto bank1=large_bank<large_bank_size>(std::make_index_sequence<large_bank_size>{});
++    program=std::move(checked);
++    scheduler_mode=guarded_state_mode=strict_v5_mode=verified_width_mode=verified_resource_mode=false;
++    auto code=std::make_shared<NativeCode>();code->program=program;
++    for(size_t i=0;i<program->functions.size();++i) {
++        const auto entry=i<large_bank_size?bank0[i]:bank1[i-large_bank_size];
++        if(!entry||entry==&NativeFrame::interpreted_entry)
++            throw Error("E_TARGET_UNSUPPORTED","large native bank lacks generated entry");
++        code->entries.push_back(entry);
++    }
++    return [code](const std::shared_ptr<const Program>& p)->std::shared_ptr<const NativeCode>{
++        return p.get()==code->program.get()?code:nullptr;
++    };
++}
+ } // namespace bind::host_direct
