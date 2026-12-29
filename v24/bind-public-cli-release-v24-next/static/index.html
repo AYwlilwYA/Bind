@@ -64,7 +64,18 @@
         <label>显示插入位置<select id="signature-insert"></select></label>
         <label><input id="signature-body-enable" type="checkbox">同时修改语义检查器当前所选的本体表达式（精确旧位置）</label>
         <label>新本体表达式（JSON，选填）<textarea id="signature-body" rows="3"></textarea></label>
-        <button id="signature-draft" class="secondary">建立未连接签名草案</button>
+        <button id="signature-body-use-port" class="secondary">将当前所选本体表达式改为新端口读取</button>
+        <hr>
+        <label><input id="signature-derived" type="checkbox">统一旧端口派生新值（不逐调用手填）</label>
+        <div id="signature-derived-form" class="hidden">
+          <p class="muted">由旧实参原次序求值并各捕获一次，再计算新值。仅支持可证明的普通纯表达式和安全直接调用；未知、递归或动态引用不猜测。类型仍由真实检查器验证。</p>
+          <label>左 / 来源旧端口<select id="signature-derived-left"></select></label>
+          <label>运算<select id="signature-derived-op"><option value="ref">读取一个旧端口</option><option value="add">加法 (+)</option><option value="sub">减法 (-)</option><option value="mul">乘法 (×)</option><option value="div">除法 (÷)</option><option value="mod">取余</option><option value="eq">相等</option><option value="ne">不等</option><option value="lt">小于</option><option value="le">小于等于</option><option value="gt">大于</option><option value="ge">大于等于</option></select></label>
+          <label id="signature-derived-right-label">右旧端口<select id="signature-derived-right"></select></label>
+          <button id="signature-type-use-left" class="secondary">沿用左旧端口类型</button>
+          <p id="signature-derived-expression" class="notice"></p>
+        </div>
+        <button id="signature-draft" class="secondary">建立签名草案</button>
         <p id="signature-status" class="notice"></p>
         <p id="signature-orders" class="muted"></p>
         <div id="signature-sites"></div>
@@ -72,6 +83,7 @@
           <button id="signature-preview" class="secondary">检查当前补线</button>
           <button id="signature-commit" class="primary hidden" disabled>实际独立验收并小提交</button>
         </div>
+        <div id="signature-captures" aria-label="实际派生调用捕获回执"></div>
         <pre id="signature-receipt"></pre>
         <p class="muted">草案仅当前页面；离开定义或刷新丢弃未提交输入。选择旧边读取是明确新表达式，不是缓存旧实参。调用处显示顺序与真实求值顺序不同。</p>
       </section>

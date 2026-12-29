@@ -30,6 +30,8 @@ def type_ok(t):
  if isinstance(t,str):return t in {'any','i64','bool','text','unit'}
  if isinstance(t,dict) and set(t)=={'list'}:return type_ok(t['list'])
  if isinstance(t,dict) and set(t)=={'record'}:return isinstance(t['record'],dict) and all(type_ok(a) for a in t['record'].values())
+ if isinstance(t,dict) and set(t)=={'sum'}:return isinstance(t['sum'],dict) and bool(t['sum']) and all(type_ok(a) for a in t['sum'].values())
+ if isinstance(t,dict) and set(t)=={'map'}:return type_ok(t['map'])
  return False
 # Direct templates, not generated generic opcode dispatch or interpreter.
 PRIMS={
@@ -41,7 +43,7 @@ PRIMS={
  'concat':(2,'bounded(str(a[0])+str(a[1]))'),'keys':(1,'keys(a[0])'),'has':(2,'hasKey(a[0],a[1])'),'put':(3,'put(a[0],a[1],a[2])'),
  'drop_key':(2,'drop(a[0],a[1])'),'is_list':(1,'Array.isArray(a[0])'),'is_record':(1,'record(a[0])'),
  'is_i64':(1,'typeof a[0]==="bigint"'),'is_bool':(1,'typeof a[0]==="boolean"'),'is_text':(1,'typeof a[0]==="string"'),'is_unit':(1,'a[0]===null'),
- 'slice':(3,'slice(a[0],a[1],a[2])'),'i64_text':(1,'i64(a[0]).toString()')}
+ 'slice':(3,'slice(a[0],a[1],a[2])'),'i64_text':(1,'i64(a[0]).toString()'),'text_bytes':(1,'textBytes(a[0])'),'bytes_text':(1,'bytesText(a[0])')}
 def invoke(core,args):
  p=subprocess.run([str(core),*map(str,args)],capture_output=True,timeout=60)
  x=read_json(p.stdout)
@@ -86,7 +88,7 @@ def generate(ir):
   line('for(;;){switch(pc){')
   for row in f['code']:
    op=row['op'];pc=row['pc'];a=row['a'];b=row['b'];path=row['path']
-   base_fields={'op','a','b','pc','path'};extra={'const':{'literal'},'record':{'literal'},'call':{'edges'},'prim':{'primitive'}}.get(op,set())
+   base_fields={'op','a','b','pc','path'};extra={'const':{'literal'},'record':{'literal'}|({'type'} if 'type'in row else set()),'call':{'edges'},'prim':{'primitive'},'variant':{'type','case'},'match':{'type','arms'}}.get(op,set())
    need(set(row)==base_fields|extra,'unknown checked instruction metadata/unsupported witness: '+op)
    line(f'case {pc}:{{tick({j(path)});')
    mapping.append({'def_id':f['id'],'pc':pc,'path':path,'generated_body_line':len(lines)})
@@ -100,7 +102,23 @@ def generate(ir):
    elif op=='list':
     need(set(row)<= {'op','a','b','pc','path'},'typed list witness unsupported');stmt=f's.push(bounded(take(s,{a})));'
    elif op=='record':
-    need(set(row)<= {'op','a','b','literal','pc','path'},'typed record witness unsupported');stmt=f's.push(rec({j(row["literal"])},take(s,{a})));'
+    if 'type' in row:
+     t=row['type'];need(type_ok(t) and isinstance(t,dict) and set(t)=={'map'},'unsupported typed record witness')
+     stmt=f's.push(mapValue({j(t)},{j(row["literal"])},take(s,{a})));'
+    else:stmt=f's.push(rec({j(row["literal"])},take(s,{a})));'
+   elif op=='variant':
+    t=row['type'];k=row['case'];need(type_ok(t) and isinstance(t,dict) and set(t)=={'sum'} and k in t['sum'],'not a closed sum witness')
+    stmt=f's.push(variant({j(t)},{j(k)},pop(s)));'
+   elif op=='match':
+    t=row['type'];arms=row['arms']
+    need(type_ok(t) and isinstance(t,dict) and set(t)=={'sum'} and {x['case'] for x in arms}==set(t['sum']) and len(arms)==len(t['sum']),'match is not a closed exhaustive sum')
+    need(all(set(x)=={'bind_slot','case','target_pc'} and (x['bind_slot'] is None or (type(x['bind_slot']) is int and -1<=x['bind_slot']<len(f['locals']))) and pc<x['target_pc']<a<=len(f['code']) for x in arms),'invalid checked match metadata')
+    stmt=f'const subject=check(pop(s),{j(t)});switch(subject.case){{'
+    for arm in arms:
+     stmt+=f'case {j(arm["case"])}:'
+     if arm['bind_slot'] is not None and arm['bind_slot']>=0:stmt+=f'l[{arm["bind_slot"]}]=subject.value;'
+     stmt+=f'pc={arm["target_pc"]};break;'
+    stmt+='default:throw new BindError("E_MATCH","unrecognized stable case");}break;';nextpc=''
    elif op=='prim':
     name=row['primitive'];need('attempt' not in row and name in PRIMS and b==PRIMS[name][0],'primitive/Attempt unsupported: '+name)
     stmt=f'const a=take(s,{b});s.push({PRIMS[name][1]});'
@@ -141,7 +159,8 @@ try{{
  else if(k==='--budget'){{need(/^\\d+$/.test(v),'E_INPUT','invalid budget');budget=BigInt(v);need(budget>0n&&budget<=10000000n,'E_TARGET_LIMIT','JS budget cap')}}
  else throw new BindError('E_INPUT','unknown option '+k)}}
  const args=parse(raw??'{{}}');const names={j(names)};need(record(args)&&Object.keys(args).length===names.length&&names.every(k=>has(args,k)),'E_TYPE','exact named argument set required');
- const value=f{entry['index']}(names.map(k=>args[k]));
+ const types={j([p['type'] for p in entry['ports']])};
+ const value=f{entry['index']}(names.map((k,i)=>input(args[k],types[i])));
  console.log(stringify({{ok:true,mode:'javascript_direct_generated',value,steps,source_sha256:SOURCE_SHA,checked_ir_sha256:IR_SHA}}))
 }}catch(e){{if(!(e instanceof BindError))throw e;console.log(stringify({{ok:false,mode:'javascript_direct_generated',code:e.code,message:e.message,path:e.path,steps,source_sha256:SOURCE_SHA,checked_ir_sha256:IR_SHA}}));process.exitCode=1}}
 '''

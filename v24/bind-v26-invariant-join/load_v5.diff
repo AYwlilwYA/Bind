@@ -1,0 +1,126 @@
+--- a/src/load_v5.cpp
++++ b/src/load_v5.cpp
+@@ -162,17 +162,34 @@
+   for(size_t i=0;i<x.size();++i)if(!compatible(x[i].second,y[i].second))return false;
+   return true;
+  }
++ bool has_join_witness(Ty t)const{
++  touch();const auto& k=at(t).key;
++  if(k.tag==Tag::Sum||k.tag==Tag::Map||k.tag==Tag::Var)return true;
++  if(k.tag==Tag::List||k.tag==Tag::Record)for(const auto& x:k.children)if(has_join_witness(x.second))return true;
++  return false;
++ }
+  Ty join(Ty a,Ty b,const std::string& p){
+   touch();if(a==b)return a;
+   // Do not turn a scheduler-token branch into ordinary Any at a join.
+-  // Mixed provenance is neither an executable authority nor plain data.
+   if(authority(a)||authority(b))return scheduler_token(Tag::AuthorityMixed,p);
+-  if(a==any||b==any)return any;
+-  auto ta=tag(a),tb=tag(b);if(ta!=tb||(ta!=Tag::List&&ta!=Tag::Record)||!keys(a,b))return any;
+-  // Copy only compact IDs before recursive interning can reallocate nodes.
++  auto ta=tag(a),tb=tag(b);
++  if(ta!=tb||(ta!=Tag::List&&ta!=Tag::Record)||!keys(a,b)){
++   // Independent CFG facts: never erase a direct or nested complete
++   // invariant witness to Any just to admit a subsequent checked use.
++   check(!has_join_witness(a)&&!has_join_witness(b),"incompatible or unknown complete Sum/Map or generic witness at value join",p);
++   return any;
++  }
+   auto x=at(a).key.children,y=at(b).key.children;Key out{ta,0,{},{}};
+   for(size_t i=0;i<x.size();++i)out.children.emplace_back(x[i].first,join(x[i].second,y[i].second,p));
+   return make(std::move(out),p);
++ }
++ Ty flow_join(Ty a,Ty b,bool a_empty,bool b_empty,const std::string& p){
++  touch();
++  if(tag(a)==Tag::List&&tag(b)==Tag::List){
++   if(a_empty&&has_join_witness(b))return b;
++   if(b_empty&&has_join_witness(a))return a;
++  }
++  return join(a,b,p);
+  }
+  Ty literal(const Json& v,const std::string& p,size_t depth=0){
+   touch();limit(depth<=128,"literal nesting",p);
+@@ -552,8 +569,11 @@
+   }
+  }
+ }
++// A direct empty literal fact is distinct from unknown list content.
++// It is a checker-only stack fact; no new instruction or wire descriptor.
++constexpr int32_t DirectEmptyList=-2;
+ struct Fact{Ty type=0;int32_t literal=-1;bool operator==(const Fact&)const=default;};
+-struct Local{Ty def=0;bool live=false;bool operator==(const Local&)const=default;};
++struct Local{Ty def=0;bool live=false;bool empty_list=false;bool operator==(const Local&)const=default;};
+ struct State{std::vector<Fact> stack;std::vector<Local> locals;};
+ struct Zone{size_t match,arm,begin,end;int32_t binder;bool operator==(const Zone&)const=default;};
+ using Zones=std::vector<std::vector<Zone>>;
+@@ -608,7 +628,7 @@
+  case Prim::Eq:case Prim::Ne:allow(pool.compatible(args[0].type,args[1].type),"incompatible equality types");out.type=B;break;
+  case Prim::And:case Prim::Or:expect(0,B);expect(1,B);out.type=B;break;
+  case Prim::Not:expect(0,B);out.type=B;break;
+- case Prim::Select:expect(0,B);out.type=pool.join(args[1].type,args[2].type,p);break;
++ case Prim::Select:expect(0,B);out.type=pool.flow_join(args[1].type,args[2].type,args[1].literal==DirectEmptyList,args[2].literal==DirectEmptyList,p);break;
+  case Prim::Len:collection(true);out.type=I;break;
+  case Prim::Get:
+   collection(false);
+@@ -624,7 +644,9 @@
+  case Prim::Append:
+   expect(0,listAny);out.type=listAny;
+   if(is(0,T::List)){auto element=pool.at(args[0].type).key.children[0].second;
+-   allow(pool.compatible(args[1].type,element),"list append element mismatch");out.type=pool.list(pool.join(element,args[1].type,p),p);}break;
++   allow(pool.compatible(args[1].type,element),"list append element mismatch");
++   auto elem=args[0].literal==DirectEmptyList&&pool.has_join_witness(args[1].type)?args[1].type:pool.join(element,args[1].type,p);
++   out.type=pool.list(elem,p);}break;
+  case Prim::Remove:expect(0,listAny);expect(1,I);out.type=args[0].type;break;
+  case Prim::Concat:expect(0,S);expect(1,S);out.type=S;break;
+  case Prim::IsList:case Prim::IsRecord:case Prim::IsI64:case Prim::IsBool:case Prim::IsText:case Prim::IsUnit:case Prim::IsRef:out.type=B;break;
+@@ -691,7 +713,7 @@
+  auto push=[&](Ty a,int32_t lit=-1){limit(s.stack.size()<STACK,"operand stack bound",p);s.stack.push_back({a,lit});};
+  auto value_only=[&](Ty ty){if(final)check(!pool.authority(ty),"scheduler authority cannot escape into ordinary value",p);};
+  auto require_token=[&](Ty ty,Tag tag){auto expected=pool.scheduler_token(tag,p);if(final)check(ty==expected,"scheduler authority requires exact local provenance",p);};
+- auto bind_local=[&](size_t slot,Ty ty){
++ auto bind_local=[&](size_t slot,Ty ty,bool empty=false){
+   auto& l=s.locals[slot];
+   if(l.def){
+    need(ty,l.def);
+@@ -699,11 +721,11 @@
+   }
+   // Keep old known ordinary dynamic-boundary behavior, NEVER preserve
+   // claimed scheduler provenance from an unknown replacement.
+-  l={l.def&&!pool.authority(l.def)&&ty==pool.any?l.def:ty,true};
++  l={l.def&&!pool.authority(l.def)&&ty==pool.any?l.def:ty,true,empty&&pool.tag(ty)==Tag::List};
+  };
+  if(final&&scheduler_site(i))t.scheduler_proved[fid][pc]=true;
+  switch(i.op){
+- case Op::Const:push(ex.witness,i.literal.is_text()?int32_t(pc):-1);break;
++ case Op::Const:push(ex.witness,i.literal.is_text()?int32_t(pc):i.literal.is_array()&&i.literal.as_array().empty()?DirectEmptyList:-1);break;
+  case Op::ConstInt:push(ex.witness);break;
+  case Op::IntBinary:case Op::BitBinary:case Op::BitUnary:case Op::Shift:case Op::IntCompare:case Op::CastInt:{
+   const auto arity=(i.op==Op::BitUnary||i.op==Op::CastInt)?1u:2u;
+@@ -722,12 +744,12 @@
+   // Cast/comparison have known result shape, checked at final transfer.
+   push(i.op==Op::CastInt?ex.witness:i.op==Op::IntCompare?pool.boolean:n?type:pool.any);
+   break;}
+- case Op::Load:{auto l=s.locals[size_t(i.a)];check(l.def!=0,"load not definitely initialized",p);push(l.def);break;}
+- case Op::Bind:{auto value=pop();bind_local(size_t(i.a),value.type);break;}
++ case Op::Load:{auto l=s.locals[size_t(i.a)];check(l.def!=0,"load not definitely initialized",p);push(l.def,l.empty_list?DirectEmptyList:-1);break;}
++ case Op::Bind:{auto value=pop();bind_local(size_t(i.a),value.type,value.literal==DirectEmptyList);break;}
+  case Op::Unbind:s.locals[size_t(i.a)]={};break;
+  case Op::Dup:check(!s.stack.empty(),"dup empty stack",p);push(s.stack.back().type);break;
+  case Op::Pop:(void)pop();break;
+- case Op::List:{auto a=take(size_t(i.a));Ty ty=0;for(auto x:a){value_only(x.type);ty=ty?pool.join(ty,x.type,p):x.type;}push(pool.list(ty?ty:pool.any,p));break;}
++ case Op::List:{auto a=take(size_t(i.a));Ty ty=0;for(auto x:a){value_only(x.type);ty=ty?pool.join(ty,x.type,p):x.type;}push(pool.list(ty?ty:pool.any,p),a.empty()?DirectEmptyList:-1);break;}
+  case Op::Record:{auto a=take(size_t(i.a));
+   for(auto x:a)value_only(x.type);
+   if(ex.witness){
+@@ -834,10 +856,10 @@
+    else{
+     auto& old=*states[to];check(old.stack.size()==out.stack.size(),"stack height at join",f.id);
+     for(size_t k=0;k<old.stack.size();++k){
+-     Fact x{pool.join(old.stack[k].type,out.stack[k].type,f.id),old.stack[k].literal==out.stack[k].literal?old.stack[k].literal:-1};
++     Fact x{pool.flow_join(old.stack[k].type,out.stack[k].type,old.stack[k].literal==DirectEmptyList,out.stack[k].literal==DirectEmptyList,f.id),old.stack[k].literal==out.stack[k].literal?old.stack[k].literal:-1};
+      if(x!=old.stack[k]){old.stack[k]=x;changed=true;}}
+     for(size_t k=0;k<old.locals.size();++k){
+-     auto a=old.locals[k],b=out.locals[k];Local x{a.def&&b.def?pool.join(a.def,b.def,f.id):0,a.live||b.live};
++     auto a=old.locals[k],b=out.locals[k];Local x{a.def&&b.def?pool.flow_join(a.def,b.def,a.empty_list,b.empty_list,f.id):0,a.live||b.live,a.def&&b.def&&a.empty_list&&b.empty_list};
+      if(x!=a){old.locals[k]=x;changed=true;}}
+    }
+    if(changed&&!queued[to]){todo.push_back(to);queued[to]=true;}

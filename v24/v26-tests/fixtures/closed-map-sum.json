@@ -1,0 +1,648 @@
+{
+  "defs": {
+    "Empty": {
+      "body": [
+        {
+          "op": "end",
+          "value": {
+            "fields": {},
+            "op": "record"
+          }
+        }
+      ],
+      "params": {},
+      "returns": {
+        "map": {
+          "sum": {
+            "Active": {
+              "record": {
+                "enabled": "bool",
+                "limit": "i64"
+              }
+            },
+            "Revoked": "unit"
+          }
+        }
+      }
+    },
+    "Main": {
+      "body": [
+        {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "case": "Ok",
+                "op": "variant",
+                "type": {
+                  "sum": {
+                    "Error": {
+                      "sum": {
+                        "Disabled": "text",
+                        "InvalidLimit": "i64",
+                        "NotActive": "text",
+                        "UnknownKey": "text"
+                      }
+                    },
+                    "Ok": {
+                      "map": {
+                        "sum": {
+                          "Active": {
+                            "record": {
+                              "enabled": "bool",
+                              "limit": "i64"
+                            }
+                          },
+                          "Revoked": "unit"
+                        }
+                      }
+                    }
+                  }
+                },
+                "value": {
+                  "args": [],
+                  "op": "call",
+                  "target": "Empty"
+                }
+              }
+            }
+          ],
+          "cond": {
+            "args": [
+              {
+                "id": "kind",
+                "op": "ref"
+              },
+              {
+                "op": "const",
+                "value": "reset"
+              }
+            ],
+            "name": "eq",
+            "op": "prim"
+          },
+          "else": [],
+          "mode": "once",
+          "op": "activate"
+        },
+        {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "case": "Ok",
+                "op": "variant",
+                "type": {
+                  "sum": {
+                    "Error": {
+                      "sum": {
+                        "Disabled": "text",
+                        "InvalidLimit": "i64",
+                        "NotActive": "text",
+                        "UnknownKey": "text"
+                      }
+                    },
+                    "Ok": {
+                      "map": {
+                        "sum": {
+                          "Active": {
+                            "record": {
+                              "enabled": "bool",
+                              "limit": "i64"
+                            }
+                          },
+                          "Revoked": "unit"
+                        }
+                      }
+                    }
+                  }
+                },
+                "value": {
+                  "args": [
+                    {
+                      "id": "state",
+                      "op": "ref"
+                    },
+                    {
+                      "id": "key",
+                      "op": "ref"
+                    }
+                  ],
+                  "name": "drop_key",
+                  "op": "prim"
+                }
+              }
+            }
+          ],
+          "cond": {
+            "args": [
+              {
+                "id": "kind",
+                "op": "ref"
+              },
+              {
+                "op": "const",
+                "value": "remove"
+              }
+            ],
+            "name": "eq",
+            "op": "prim"
+          },
+          "else": [],
+          "mode": "once",
+          "op": "activate"
+        },
+        {
+          "op": "end",
+          "value": {
+            "args": [
+              {
+                "port": "state",
+                "value": {
+                  "id": "state",
+                  "op": "ref"
+                }
+              },
+              {
+                "port": "key",
+                "value": {
+                  "id": "key",
+                  "op": "ref"
+                }
+              },
+              {
+                "port": "limit",
+                "value": {
+                  "id": "limit",
+                  "op": "ref"
+                }
+              }
+            ],
+            "op": "call",
+            "target": "change"
+          }
+        }
+      ],
+      "params": {
+        "key": "text",
+        "kind": "text",
+        "limit": "i64",
+        "state": {
+          "map": {
+            "sum": {
+              "Active": {
+                "record": {
+                  "enabled": "bool",
+                  "limit": "i64"
+                }
+              },
+              "Revoked": "unit"
+            }
+          }
+        }
+      },
+      "returns": {
+        "sum": {
+          "Error": {
+            "sum": {
+              "Disabled": "text",
+              "InvalidLimit": "i64",
+              "NotActive": "text",
+              "UnknownKey": "text"
+            }
+          },
+          "Ok": {
+            "map": {
+              "sum": {
+                "Active": {
+                  "record": {
+                    "enabled": "bool",
+                    "limit": "i64"
+                  }
+                },
+                "Revoked": "unit"
+              }
+            }
+          }
+        }
+      }
+    },
+    "change": {
+      "body": [
+        {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "case": "Error",
+                "op": "variant",
+                "type": {
+                  "sum": {
+                    "Error": {
+                      "sum": {
+                        "Disabled": "text",
+                        "InvalidLimit": "i64",
+                        "NotActive": "text",
+                        "UnknownKey": "text"
+                      }
+                    },
+                    "Ok": {
+                      "map": {
+                        "sum": {
+                          "Active": {
+                            "record": {
+                              "enabled": "bool",
+                              "limit": "i64"
+                            }
+                          },
+                          "Revoked": "unit"
+                        }
+                      }
+                    }
+                  }
+                },
+                "value": {
+                  "case": "InvalidLimit",
+                  "op": "variant",
+                  "type": {
+                    "sum": {
+                      "Disabled": "text",
+                      "InvalidLimit": "i64",
+                      "NotActive": "text",
+                      "UnknownKey": "text"
+                    }
+                  },
+                  "value": {
+                    "id": "limit",
+                    "op": "ref"
+                  }
+                }
+              }
+            }
+          ],
+          "cond": {
+            "args": [
+              {
+                "id": "limit",
+                "op": "ref"
+              },
+              {
+                "op": "const",
+                "value": 0
+              }
+            ],
+            "name": "lt",
+            "op": "prim"
+          },
+          "else": [],
+          "mode": "once",
+          "op": "activate"
+        },
+        {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "case": "Error",
+                "op": "variant",
+                "type": {
+                  "sum": {
+                    "Error": {
+                      "sum": {
+                        "Disabled": "text",
+                        "InvalidLimit": "i64",
+                        "NotActive": "text",
+                        "UnknownKey": "text"
+                      }
+                    },
+                    "Ok": {
+                      "map": {
+                        "sum": {
+                          "Active": {
+                            "record": {
+                              "enabled": "bool",
+                              "limit": "i64"
+                            }
+                          },
+                          "Revoked": "unit"
+                        }
+                      }
+                    }
+                  }
+                },
+                "value": {
+                  "case": "UnknownKey",
+                  "op": "variant",
+                  "type": {
+                    "sum": {
+                      "Disabled": "text",
+                      "InvalidLimit": "i64",
+                      "NotActive": "text",
+                      "UnknownKey": "text"
+                    }
+                  },
+                  "value": {
+                    "id": "key",
+                    "op": "ref"
+                  }
+                }
+              }
+            }
+          ],
+          "cond": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "id": "state",
+                    "op": "ref"
+                  },
+                  {
+                    "id": "key",
+                    "op": "ref"
+                  }
+                ],
+                "name": "has",
+                "op": "prim"
+              }
+            ],
+            "name": "not",
+            "op": "prim"
+          },
+          "else": [],
+          "mode": "once",
+          "op": "activate"
+        },
+        {
+          "cases": {
+            "Active": {
+              "bind": "current",
+              "body": [
+                {
+                  "body": [
+                    {
+                      "op": "end",
+                      "value": {
+                        "case": "Error",
+                        "op": "variant",
+                        "type": {
+                          "sum": {
+                            "Error": {
+                              "sum": {
+                                "Disabled": "text",
+                                "InvalidLimit": "i64",
+                                "NotActive": "text",
+                                "UnknownKey": "text"
+                              }
+                            },
+                            "Ok": {
+                              "map": {
+                                "sum": {
+                                  "Active": {
+                                    "record": {
+                                      "enabled": "bool",
+                                      "limit": "i64"
+                                    }
+                                  },
+                                  "Revoked": "unit"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "value": {
+                          "case": "Disabled",
+                          "op": "variant",
+                          "type": {
+                            "sum": {
+                              "Disabled": "text",
+                              "InvalidLimit": "i64",
+                              "NotActive": "text",
+                              "UnknownKey": "text"
+                            }
+                          },
+                          "value": {
+                            "id": "key",
+                            "op": "ref"
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "cond": {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "id": "current",
+                            "op": "ref"
+                          },
+                          {
+                            "op": "const",
+                            "value": "enabled"
+                          }
+                        ],
+                        "name": "get",
+                        "op": "prim"
+                      }
+                    ],
+                    "name": "not",
+                    "op": "prim"
+                  },
+                  "else": [],
+                  "mode": "once",
+                  "op": "activate"
+                },
+                {
+                  "op": "end",
+                  "value": {
+                    "case": "Ok",
+                    "op": "variant",
+                    "type": {
+                      "sum": {
+                        "Error": {
+                          "sum": {
+                            "Disabled": "text",
+                            "InvalidLimit": "i64",
+                            "NotActive": "text",
+                            "UnknownKey": "text"
+                          }
+                        },
+                        "Ok": {
+                          "map": {
+                            "sum": {
+                              "Active": {
+                                "record": {
+                                  "enabled": "bool",
+                                  "limit": "i64"
+                                }
+                              },
+                              "Revoked": "unit"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "value": {
+                      "args": [
+                        {
+                          "id": "state",
+                          "op": "ref"
+                        },
+                        {
+                          "id": "key",
+                          "op": "ref"
+                        },
+                        {
+                          "case": "Active",
+                          "op": "variant",
+                          "type": {
+                            "sum": {
+                              "Active": {
+                                "record": {
+                                  "enabled": "bool",
+                                  "limit": "i64"
+                                }
+                              },
+                              "Revoked": "unit"
+                            }
+                          },
+                          "value": {
+                            "fields": {
+                              "enabled": {
+                                "op": "const",
+                                "value": true
+                              },
+                              "limit": {
+                                "id": "limit",
+                                "op": "ref"
+                              }
+                            },
+                            "op": "record"
+                          }
+                        }
+                      ],
+                      "name": "put",
+                      "op": "prim"
+                    }
+                  }
+                }
+              ]
+            },
+            "Revoked": {
+              "body": [
+                {
+                  "op": "end",
+                  "value": {
+                    "case": "Error",
+                    "op": "variant",
+                    "type": {
+                      "sum": {
+                        "Error": {
+                          "sum": {
+                            "Disabled": "text",
+                            "InvalidLimit": "i64",
+                            "NotActive": "text",
+                            "UnknownKey": "text"
+                          }
+                        },
+                        "Ok": {
+                          "map": {
+                            "sum": {
+                              "Active": {
+                                "record": {
+                                  "enabled": "bool",
+                                  "limit": "i64"
+                                }
+                              },
+                              "Revoked": "unit"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "value": {
+                      "case": "NotActive",
+                      "op": "variant",
+                      "type": {
+                        "sum": {
+                          "Disabled": "text",
+                          "InvalidLimit": "i64",
+                          "NotActive": "text",
+                          "UnknownKey": "text"
+                        }
+                      },
+                      "value": {
+                        "id": "key",
+                        "op": "ref"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "op": "match",
+          "value": {
+            "args": [
+              {
+                "id": "state",
+                "op": "ref"
+              },
+              {
+                "id": "key",
+                "op": "ref"
+              }
+            ],
+            "name": "get",
+            "op": "prim"
+          }
+        }
+      ],
+      "params": {
+        "key": "text",
+        "limit": "i64",
+        "state": {
+          "map": {
+            "sum": {
+              "Active": {
+                "record": {
+                  "enabled": "bool",
+                  "limit": "i64"
+                }
+              },
+              "Revoked": "unit"
+            }
+          }
+        }
+      },
+      "returns": {
+        "sum": {
+          "Error": {
+            "sum": {
+              "Disabled": "text",
+              "InvalidLimit": "i64",
+              "NotActive": "text",
+              "UnknownKey": "text"
+            }
+          },
+          "Ok": {
+            "map": {
+              "sum": {
+                "Active": {
+                  "record": {
+                    "enabled": "bool",
+                    "limit": "i64"
+                  }
+                },
+                "Revoked": "unit"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "entry": "Main",
+  "schema": 1
+}

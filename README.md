@@ -12,9 +12,9 @@ Bind represents a program as structured definitions, stable references, typed po
 - **Business constraints**: a separately supplied validation policy can reject a structurally valid change before publication.
 - **Host capabilities**: typed C ABI providers and callbacks are explicitly granted; library compatibility is separate from program semantics.
 
-## Latest development source preview: V25
+## Latest development source preview: V26
 
-The [V25 incremental source preview](v24/README.md) extends the independently built V24 core and command with local package lock resolution, ordinary library additions, bounded Python projections, JavaScript target and IDE sources, and a separately buildable product-shape type increment. It is not the full historical V25 runtime kit; some exact-pinned optional profiles require separately installed verified artifacts. The original V1.1 quickstart below is unchanged.
+The [V26 incremental source preview](v24/README.md) extends the independently built V24 core and V25 command with closed Sum/Map JavaScript and scalar C target generation, C declaration inspection, actual goal-diff, derived signature Studio editing, and a separately buildable invariant-join type increment. It is not the full historical V26 runtime kit; exact-pinned optional profiles require separately installed verified artifacts. The original V1.1 quickstart below is unchanged.
 
 ## Status: V1.1 (experimental)
 

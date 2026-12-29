@@ -17,9 +17,11 @@ from experiments.connection_gate import ConnectionGate
 import constraint_view
 import constraint_view_v5
 import library_lock
+import goal_diff
 import package_resolution
 import js_target_cli
 import language_translation
+import c_declaration_cli
 import goal_operations
 import flow_view
 import flow_analysis
@@ -463,7 +465,9 @@ def parser():
             for n in ('cells','post','cancel'):q.add_argument('--'+n)
         if cmd in ('run','query'):flow_evidence.register(q,cmd)
     language_translation.register(subs,CORE_DEFAULT)
+    c_declaration_cli.register(subs)
     goal_operations.register(subs)
+    goal_diff.register(subs)
     repair_operations.register(subs)
     finite_exploration.register(subs,CORE_DEFAULT)
     durable_claim.register(subs)
@@ -1079,7 +1083,9 @@ def main():
     if args.command=='package-lock':return package_resolution.invoke(args,read_json,HERE/'bind')
     if args.command=='compile-target':return js_target_cli.invoke(args,read_json=read_json,canon=canon,file_pin=file_pin,pin_validate=pin_validate,core_identity=core_identity,publish_files=publish_files,need=need)
     if args.command=='signature':return signature_draft.invoke(args,Workspace,exact_config,read_json,request_value)
+    if args.command=='inspect-c-declaration':return c_declaration_cli.invoke(args,parse=parse,canon=canon,publish_files=publish_files,need=need)
     if args.command=='notes':return annotation_store.invoke(args,Workspace,exact_config,read_json,request_value)
+    if args.command=='goal-diff':return goal_diff.invoke(args,read_json)
     if args.command=='goal':return goal_operations.invoke(args,read_json)
     if args.command=='durable-claim':return durable_claim.invoke(args)
     if args.command=='evidence-flow':return observed_workbench.invoke(args)

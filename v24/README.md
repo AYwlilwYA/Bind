@@ -1,6 +1,6 @@
-# Bind V25 incremental source preview
+# Bind V26 incremental source preview
 
-This source tree reuses the V24 source-preview directory name for compatibility; it now carries the V25 increment. The old V24 preview remains in the previous Git commit. This is not the full historical V25 runtime/evidence kit or a production release. The repository's original MITNC-1.0 license remains in effect for original Bind work. Vendored pycparser is under its own accompanying license.
+This source tree reuses the V24 source-preview directory name for compatibility; it now carries the V26 increment. V24 and V25 previews remain in earlier Git commits. This is not the full historical V26 runtime/evidence kit or a production release. The repository's original MITNC-1.0 license remains in effect for original Bind work. Vendored pycparser is under its own accompanying license.
 
 ## Build and smoke test (Linux AMD64)
 
@@ -11,6 +11,31 @@ Requires GCC/G++ 14, GNU Make, Python 3, zlib development files (static libz.a),
     python3 smoke_v25.py
 
 The original ordinary core source is unchanged from the V24 preview. The source build has its own actual SHA256 and is intentionally not substituted for the historical default binary pin. The initial smoke test validates ordinary interpretation (28) and direct fixed-width ELF wraparound (0). The V25 smoke checks local exact automatic package-lock creation, Unicode percent encoding, three-way typed map merge, a synthetic multi-cause maintenance example, and bounded Python range/map import, native Python projection and actual Bind interpretation. These run on the independently built core; no historical installation required.
+
+## V26 additions and public reproducibility
+
+    python3 smoke_v26.py
+
+This basic smoke inspects the synthetic C function-pointer declaration using the pinned vendored pycparser. The display is signal(sig: i32, handler: CFn(i32)->unit)->CFn(i32)->unit; no C library is loaded, called, or granted callback authority. C declarations do not by themselves enable calling foreign function pointers.
+
+JS code generation now supports closed Sum/Result/Map values and nested combinations, and C one-way code generation supports the admitted scalar, fixed-width and Boolean subset with explicit overflow, traps and evaluation order. Both routes still require the exact original 5ffbc... core at the default pinned location (see below). They produce derived code, not another program authority. With that separately installed executable, and Node/GCC available:
+
+    python3 smoke_v26.py --target-tests
+
+This verifies actual GNU C11 output under UBSan (28), and a synthetic nested Map/Sum update and unknown-key typed Error on Node against the real interpreted result and step counts. The C target emits source, local checked arithmetic header, and manifest; the caller then builds the C program. Not all Bind programs/constraints/resources are admitted.
+
+The invariant-join alternate interpreter builds from the committed ordinary core plus the V25 product-shape and V26 invariant diffs:
+
+    ./build-invariant.sh /path/to/new-invariant-build
+    python3 smoke_v26.py --invariant-core /path/to/new-invariant-build/build/bind-core
+
+The separate source-built executable's own digest is explicit. Positive synthetic tests preserve complete business roles in both select branches and independent checked IR; the old invalid role-source and its old independently encoded IR are now rejected with E_TYPE and E_IR. The default core and V25 alternate are unchanged; native support for this alternate is not claimed.
+
+Cross-version goal diff is a read-only check of actual finite observations under one independent target, retaining unknown observations rather than inventing proof. The full V26 kit retains a synthetic fixture; to repeat the 3 regressions, 4 retained matches, 6 unknown check without publishing that historical trace archive:
+
+    python3 smoke_v26.py --installed-kit /path/to/verified-v26-installed-root
+
+Studio now exposes a single pure user-specified derivation for a new stable port and reuses the actual signature planner, independent gate and CAS. A separately runnable synthetic HTTP/Node DOM test lives in v26-tests/derived-ui; it uses the already-published signature fixtures, an isolated fresh work directory and exact guarded historical core. See its README. Real Chromium visual rendering remains unverified.
 
 ### Immutable product-shape alternate interpreter
 
@@ -35,10 +60,10 @@ Automatic derived signature migration and finite data-leaf correction sources ar
 
 This creates new synthetic Project databases only, runs the old independent gate and verifies wrong and stale updates are rejected, never modifies historical or user workspaces. It needs the exact earlier guard-core (41cdf8...) in the installed V24 tree. The derived signature script exercises the actual shared body/call migration, not an unrestricted higher-order transform.
 
-The full historical runtime objects/binaries, earlier verifier binaries, alternate Float/JVM/C++ core kits, legacy Std2 compatibility package and provider evidence, and private projects or approved workspaces are not distributed here. The documented Std2 compatibility probe requires the exact old package/core. Optional exact-pin routes may correctly refuse rather than silently weaken a pin. The public source preview does not claim the full V25 integrated package profiles are reproducible from this repository alone.
+The full historical runtime objects/binaries, earlier verifier binaries, alternate Float/JVM/C++ core kits, legacy Std2 compatibility package and provider evidence, and private projects or approved workspaces are not distributed here. The documented Std2 compatibility probe requires the exact old package/core. Optional exact-pin routes may correctly refuse rather than silently weaken a pin. The public source preview does not claim the full V26 integrated package profiles are reproducible from this repository alone.
 
 ## Progress
 
-See the unchanged project goal definitions in [LANGUAGE-GOALS.md](bind-selfhost-v2/docs/LANGUAGE-GOALS.md), the current [V25 goal map](bind-public-cli-release-v24-next/GOAL-STATUS.md) and [V25 notes](bind-public-cli-release-v24-next/RELEASE-V25.md). Goal-map evidence describes the full frozen development checkpoint, not proof that every profile is runnable in this smaller source preview.
+See the unchanged project goal definitions in [LANGUAGE-GOALS.md](bind-selfhost-v2/docs/LANGUAGE-GOALS.md), the current [V26 goal map](bind-public-cli-release-v24-next/GOAL-STATUS.md) and [V26 notes](bind-public-cli-release-v24-next/RELEASE-V26.md). Goal-map evidence describes the full frozen development checkpoint, not proof that every profile is runnable in this smaller source preview.
 
 Neither self-hosting nor a Linux kernel port is the project's final objective. All fourteen language goals are partial.

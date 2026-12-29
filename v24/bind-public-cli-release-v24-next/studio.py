@@ -10,7 +10,7 @@ from projection import body_projection,name,typ
 H=Path(__file__).resolve().parent;R=H.parent;B=H/'bind'
 MAX_BODY=128*1024;MAX_QUERY=8192;ASSETS=H/'static'
 STATIC_FILES={'/':('index.html','text/html; charset=utf-8'),'/app.js':('app.js','text/javascript; charset=utf-8'),'/style.css':('style.css','text/css; charset=utf-8')}
-CORE_CLI_SHA='ba8f324775c186f15700a4ce9a0456d83758cd391521f4529e320ba21f5954d5'
+CORE_CLI_SHA='195ae8ec75d5cbe77f6529b3760b5d2745ee995c8b3e21628c20746837139025'
 PIN_KEYS={'store_id','revision','snapshot_sha256','source_sha256','source_schema'}
 class LanguageError(ValueError):
     def __init__(self,code,message,data=None):super().__init__(message);self.code=code;self.data=data
@@ -219,7 +219,9 @@ class Studio:
         if action=='draft':
             _require(set(body)=={'pin','request'} and isinstance(body['request'],dict),'无效签名草案请求')
             r=copy.deepcopy(body['request'])
-            _require(set(r)=={'definition_id','expected_definition_sha','port_id','type_json','display_order','body_edit'},'签名草案字段无效')
+            fields={'definition_id','expected_definition_sha','port_id','type_json','display_order','body_edit'}
+            _require(set(r) in (fields,fields|{'derivation_json'}),'签名草案字段无效')
+            if 'derivation_json'in r:r['derivation']=decode(r.pop('derivation_json'),16384)
             r['type']=decode(r.pop('type_json'),4096)
             if r['body_edit'] is not None:
                 e=r['body_edit'];_require(isinstance(e,dict) and set(e)=={'relative_path','old_node_sha','value_json'},'精确本体表达式字段无效');e['value']=decode(e.pop('value_json'))

@@ -460,18 +460,44 @@ $('notes-create').addEventListener('click',()=>action(()=>annotationMutate({op:'
 // no executable candidate before real CLI completeness check.
 let sigDraft=null,sigInputs=[],sigPreview=null,sigGeneration=0;
 function signatureAvailable(){return ui.session?.signature_draft_enabled===true&&!!ui.current?.display;}
-function signatureInvalidate(){sigPreview=null;show('signature-commit',false);$('signature-commit').disabled=true;text('signature-receipt','');}
+function signatureInvalidate(){sigPreview=null;$('signature-captures').replaceChildren();show('signature-commit',false);$('signature-commit').disabled=true;text('signature-receipt','');}
 function signatureReset(){sigGeneration++;sigDraft=null;sigInputs=[];signatureInvalidate();$('signature-sites').replaceChildren();show('signature-controls',false);text('signature-orders','');text('signature-status','尚无未连接草案。');}
 function renderSignatureForm(d){
  signatureReset();show('signature-panel',signatureAvailable());if(!signatureAvailable())return;
  $('signature-port').value='';$('signature-type').value='';$('signature-body-enable').checked=false;$('signature-body').value='';
  const ports=(d.definition.ports||[]).map(x=>x.id),sel=$('signature-insert');sel.replaceChildren();
+ $('signature-derived').checked=false;$('signature-derived-op').value='ref';
+ for(const id of ['signature-derived-left','signature-derived-right']){const x=$(id);x.replaceChildren();for(const p of ports){const o=element('option',p);o.value=p;x.append(o);}x.value=ports[id.endsWith('right')&&ports.length>1?1:0]||'';}
+ $('signature-derived').disabled=!ports.length;updateDerivationForm();
  for(let i=0;i<=ports.length;i++){const o=element('option',i===ports.length?'末尾':'在 '+ports[i]+' 前');o.value=String(i);sel.append(o);}
  sel.value=String(ports.length);
 }
 for(const k of ['signature-port','signature-type','signature-insert','signature-body-enable','signature-body']){
  $(k).addEventListener('input',signatureReset);$(k).addEventListener('change',signatureReset);
 }
+const DERIVE_OP_LABEL={ref:'读取',add:'+',sub:'-',mul:'×',div:'÷',mod:'余数',eq:'=',ne:'≠',lt:'<',le:'≤',gt:'>',ge:'≥'};
+function deriveExpression(){
+ const ports=(ui.current?.definition.ports||[]).map(p=>p.id),a=$('signature-derived-left').value,b=$('signature-derived-right').value,op=$('signature-derived-op').value;
+ if(!ports.includes(a)||!Object.hasOwn(DERIVE_OP_LABEL,op)||(op!=='ref'&&!ports.includes(b)))throw Error('请选择实际存在的旧端口及运算。');
+ const left={op:'ref',id:a};return op==='ref'?left:{op:'prim',name:op,args:[left,{op:'ref',id:b}]};
+}
+function updateDerivationForm(){
+ const active=$('signature-derived').checked;show('signature-derived-form',active);show('signature-derived-right-label',$('signature-derived-op').value!=='ref');
+ if(!active){text('signature-derived-expression','');return;}
+ try{const x=deriveExpression(),port=$('signature-port').value||'新端口';text('signature-derived-expression',port+' ← '+(x.op==='ref'?x.id:x.args[0].id+' '+DERIVE_OP_LABEL[x.name]+' '+x.args[1].id));}
+ catch(e){text('signature-derived-expression',e.message);}
+}
+for(const id of ['signature-derived','signature-derived-left','signature-derived-op','signature-derived-right','signature-port']){
+ $(id).addEventListener('input',()=>{signatureReset();updateDerivationForm();});$(id).addEventListener('change',()=>{signatureReset();updateDerivationForm();});
+}
+$('signature-type-use-left').addEventListener('click',()=>action(async()=>{
+ const p=(ui.current?.definition.ports||[]).find(x=>x.id===$('signature-derived-left').value);
+ if(!p)throw Error('请选择存在的旧端口。');$('signature-type').value=JSON.stringify(p.type);signatureReset();
+}));
+$('signature-body-use-port').addEventListener('click',()=>action(async()=>{
+ const p=$('signature-port').value,r=ui.semanticSelected;if(!p||!r||r.kind!=='expr')throw Error('请输入新端口并在语义位置检查器中选中本体表达式。');
+ $('signature-body-enable').checked=true;$('signature-body').value=JSON.stringify({op:'ref',id:p});signatureReset();
+}));
 async function createSignatureDraft(){
  if(!signatureAvailable())throw Error('当前源未启用签名草案。');
  signatureReset();
@@ -483,14 +509,16 @@ async function createSignatureDraft(){
   body_edit={relative_path:r.relative_path,old_node_sha:r.node_sha,value_json:$('signature-body').value};
  }
  const form={pin:ui.pin,request:{definition_id:ui.fn,expected_definition_sha:ui.current.definition.fingerprint,port_id:port,type_json:typed,display_order:order,body_edit}};
+ if($('signature-derived').checked)form.request.derivation_json=JSON.stringify(deriveExpression());
  const generation=sigGeneration;const x=await post('/api/signature-draft',form);if(generation!==sigGeneration)throw Error('建立草案期间表单变化，已丢弃旧草案回执；请重新建立。');sigDraft=x;sigInputs=[];
  text('signature-orders','显示顺序：'+x.draft.new_display_order.join(' → ')+'；独立于下列真实求值边。');
- const box=$('signature-sites');
+ const box=$('signature-sites'),derived=Object.hasOwn(x.draft.request,'derivation');
  for(const p of x.draft.sites){
   const card=element('div','','role-line');card.dataset.signatureSite=p.site_id;card.dataset.signatureOwner=p.owner;card.dataset.signaturePath=JSON.stringify(p.relative_path);
   const order=p.old_evaluation_order.join(' → ');
   card.append(element('strong',p.owner+' · '+JSON.stringify(p.relative_path)),element('p','原求值：'+order+'；新求值：'+order+' → '+p.new_slot.port_id),element('pre',x.site_edge_json[p.site_id]),element('small','旧调用 SHA '+p.old_node_sha,'muted'));
-  const state=element('strong','未连接：'+p.new_slot.port_id+' · '+JSON.stringify(p.new_slot.declared_type));state.dataset.signatureState=p.site_id;
+  const state=element('strong',(derived?'统一派生，等待实际检查：':'未连接：')+p.new_slot.port_id+' · '+JSON.stringify(p.new_slot.declared_type));state.dataset.signatureState=p.site_id;
+  if(derived){card.append(state);box.append(card);continue;}
   const input=element('textarea');input.dataset.signatureValue=p.site_id;input.setAttribute('aria-label','新端口明确表达式 JSON');input.rows=3;
   const touch=()=>{state.textContent=input.value.trim()?'已填表达式，尚未检查':'未连接：'+p.new_slot.port_id+' · '+JSON.stringify(p.new_slot.declared_type);signatureInvalidate();text('signature-status','补线有修改；需再次实际检查。');};
   input.addEventListener('input',touch);input.addEventListener('change',touch);
@@ -501,7 +529,7 @@ async function createSignatureDraft(){
   sigInputs.push({site:p,input});box.append(card);
  }
  for(const b of x.draft.blockers)box.append(element('pre','待迁移未知引用（禁止提交）：'+JSON.stringify(b)));
- show('signature-controls',true);text('signature-status',x.draft.sites.length+' 个实际调用，'+x.draft.sites.length+' 个未连接；'+x.draft.blockers.length+' 个待决引用。');
+ show('signature-controls',true);text('signature-status',x.draft.sites.length+' 个实际调用，'+(derived?'采用一个明确派生规则，待检查':x.draft.sites.length+' 个未连接')+'；'+x.draft.blockers.length+' 个待决引用。');
  feedback('已建立未提交的精确签名草案。',true);
 }
 function signatureBindings(){return sigInputs.filter(x=>x.input.value.trim()).map(({site:s,input})=>({site_id:s.site_id,owner:s.owner,relative_path:s.relative_path,old_node_sha:s.old_node_sha,value_json:input.value}));}
@@ -512,6 +540,15 @@ async function checkSignature(){
  if(sigDraft!==d||JSON.stringify(signaturePacket())!==JSON.stringify(packet))throw Error('检查期间补线发生变化；请重新检查。');
  if(!x.preview){text('signature-status',x.binding_state.status+'：'+x.binding_state.unbound_site_ids.length+' 个未连接；无候选、无令牌、未提交。');feedback('保留草案，尚不能小提交。',true);return;}
  text('signature-receipt',x.preview_json);text('signature-status','真实检查：'+x.preview.status+'；独立业务验收尚未运行。');
+ if(Object.hasOwn(d.draft.request,'derivation')){
+  const migrations=x.preview.change?.direct_call_migrations||[],box=$('signature-captures');box.replaceChildren();
+  for(const m of migrations){
+   const c=element('div','','role-line');c.dataset.signatureCapture=m.site_id;
+   c.append(element('strong',m.from+' · '+JSON.stringify(m.path)),element('p','实际捕获顺序：'+m.before.join(' → ')+'；新调用：'+m.after.join(' → ')),
+    element('p','端口捕获：'+m.before.map(p=>p+' → '+m.captured_ports[p]).join('；')),element('small','新位置 '+JSON.stringify(m.new_path)+'；新 SHA '+m.new_node_sha,'muted'));
+   box.append(c);
+  }
+ }
  if(x.preview.preview_token&&x.candidate_source_sha256){sigPreview={packet,token:x.preview.preview_token,candidate:x.candidate_source_sha256};}
  const can=!!sigPreview&&ui.session.allow_commit===true;show('signature-commit',can);$('signature-commit').disabled=!can;
  feedback('真实候选检查完成，尚未提交或批准。',true);

@@ -1,0 +1,231 @@
+--- a/src/frontend.cpp
++++ b/src/frontend.cpp
+@@ -16,6 +16,9 @@
+ namespace {
+ using S=std::set<std::string,std::less<>>;
+ using Env=std::map<std::string,Json,std::less<>>;
++// Definite-empty is a flow fact only, not a source type or Any witness.
++// It is carried with ordinary lexical locals and intersected at joins.
++struct FlowEnv : Env { S empty_lists; };
+ const Json Any("any"), I64("i64"), Bool("bool"), Text("text"), Unit("unit");
+ // URI-like path segments retain stable IDs without ambiguity. Extremely long
+ // user-supplied IDs remain in Program metadata, not duplicated into every PC.
+@@ -241,11 +244,25 @@
+     }
+     return false;
+ }
+-Json merge(const Json& a,const Json& b){
++// Invariant value witnesses cannot disappear at a data join. Recurse
++// through structural products/lists only. Legacy dynamic scalar data and
++// closure/resource semantics retain their separately defined rules.
++bool has_join_witness(const Json& t){
++    // Distinct lexical variables might be instantiated with distinct
++    // invariant witnesses. A generic body cannot erase that uncertainty.
++    if(t.is_text()&&!base_types.contains(t.as_text()))return true;
++    if(kind(t,"sum")||kind(t,"map"))return true;
++    if(kind(t,"list"))return has_join_witness(t.at("list"));
++    if(kind(t,"record"))for(const auto& [_,v]:t.at("record").as_object())if(has_join_witness(v))return true;
++    return false;
++}
++Json merge(const Json& a,const Json& b,const std::string& p="$"){
+     if(a==b)return a;
+-    if(kind(a,"list")&&kind(b,"list"))return list_t(merge(a.at("list"),b.at("list")));
+-    if(kind(a,"record")&&kind(b,"record")&&same_keys(a.at("record").as_object(),b.at("record").as_object())){O out;for(auto& [k,t]:a.at("record").as_object())out.emplace(k,merge(t,b.at("record").at(k)));return record_t(std::move(out));}
+-
++    if(kind(a,"list")&&kind(b,"list"))return list_t(merge(a.at("list"),b.at("list"),p));
++    if(kind(a,"record")&&kind(b,"record")&&same_keys(a.at("record").as_object(),b.at("record").as_object())){O out;for(auto& [k,t]:a.at("record").as_object())out.emplace(k,merge(t,b.at("record").at(k),p));return record_t(std::move(out));}
++    // A complete Sum/Map (even nested in a product or list) is not a
++    // dynamic layout. Unknown Any is not an alternative positive witness.
++    need(!has_join_witness(a)&&!has_join_witness(b),"E_TYPE","incompatible or unknown complete Sum/Map or generic witness at value join; use a common type or explicit union",p);
+     return Any;
+ }
+ constexpr size_t TYPE_NODES=16384,TYPE_BYTES=1048576;
+@@ -254,7 +271,7 @@
+     if(v.is_bool())return Bool;
+     if(v.is_int())return I64;
+     if(v.is_text())return Text;
+-    if(v.is_array()){Json result;for(auto& x:v.as_array()){auto y=literal_type(x,p);result=result.is_null()?std::move(y):merge(result,y);}return list_t(result.is_null()?Any:result);}
++    if(v.is_array()){Json result;for(auto& x:v.as_array()){auto y=literal_type(x,p);result=result.is_null()?std::move(y):merge(result,y,p);}return list_t(result.is_null()?Any:result);}
+     O m;Size size;for(auto&[k,x]:v.as_object()){need(!k.empty(),"E_TYPE","empty record field",p);auto t=literal_type(x,p);bump(size,1,8+k.size(),p,TYPE_NODES,TYPE_BYTES);measure(t,size,p,0,TYPE_NODES,TYPE_BYTES);m.emplace(k,std::move(t));}return record_t(std::move(m));
+ }
+ // A generic argument term belongs to the caller's scope, and is inserted
+@@ -454,8 +471,32 @@
+     // Mismatched ordinary shapes or quantified closure signatures may
+     // contain unresolved formals; check them only under the final solution.
+ }
+-void env_bind(Env& e,const std::string& k,Json t,const std::string& p){auto i=e.find(k);if(i!=e.end()){same(t,i->second,p);if(t==Any)return;}e[k]=std::move(t);}
+-Env join_env(const Env& a,const Env& b){Env e;for(auto&[k,v]:a){auto i=b.find(k);if(i!=b.end())e.emplace(k,merge(v,i->second));}return e;}
++bool known_empty_list(const Json& x,const FlowEnv& e){
++    const auto& op=x.at("op");
++    return (op==Json("list")&&x.at("items").as_array().empty())||
++           (op==Json("const")&&x.at("value").is_array()&&x.at("value").as_array().empty())||
++           (op==Json("ref")&&e.empty_lists.contains(x.at("id").as_text()));
++}
++Json flow_merge(const Json& a,const Json& b,bool a_empty,bool b_empty,const std::string& p){
++    if(kind(a,"list")&&kind(b,"list")){
++        if(a_empty&&has_join_witness(b))return b;
++        if(b_empty&&has_join_witness(a))return a;
++    }
++    return merge(a,b,p);
++}
++void env_bind(FlowEnv& e,const std::string& k,Json t,const std::string& p,bool empty=false){
++    e.empty_lists.erase(k);if(empty&&kind(t,"list"))e.empty_lists.insert(k);
++    auto i=e.find(k);if(i!=e.end()){same(t,i->second,p);if(t==Any)return;}e[k]=std::move(t);
++}
++FlowEnv join_env(const FlowEnv& a,const FlowEnv& b,const std::string& p){
++    FlowEnv e;
++    for(auto&[k,v]:a){auto i=b.find(k);if(i!=b.end()){
++        bool x=a.empty_lists.contains(k),y=b.empty_lists.contains(k);
++        e.emplace(k,flow_merge(v,i->second,x,y,p));
++        if(x&&y)e.empty_lists.insert(k);
++    }}
++    return e;
++}
+ struct Sig { Prim op; A params; Json result; };
+ const auto& signatures(){
+     static const std::map<std::string,Sig,std::less<>> sig={
+@@ -875,7 +916,7 @@
+     template<class Fn> O params(const Fn& f){O m;for(size_t i=0;i<f.ports.size();++i)m.emplace(f.ports[i],f.param_types[i]);return m;}
+     S typevars(const Function& f){return S(f.type_params.begin(),f.type_params.end());}
+     struct Edges{S seen;Env inferred;std::vector<uint32_t> ids;std::vector<int32_t> refs;A names;};
+-    Edges edges(const Json& list,const O* ps,const S& vars,Env& e,const std::string& p,bool partial=false,bool capture=false){
++    Edges edges(const Json& list,const O* ps,const S& vars,FlowEnv& e,const std::string& p,bool partial=false,bool capture=false){
+         Edges ret;size_t n=0;S exact;
+         struct CheckEdge {std::string port,path;Json actual;};
+         std::vector<CheckEdge> obligations;Size collected;
+@@ -908,7 +949,7 @@
+         if(f.exits!=std::vector<std::string>{"value"})r=record_t(O{{"reason",Text},{"value",std::move(r)}});
+         return r;
+     }
+-    Json primitive(const Json& x,Env& e,const std::string& p,bool attempt=false){
++    Json primitive(const Json& x,FlowEnv& e,const std::string& p,bool attempt=false){
+         fields(x,{"op","name","args"},{},p);auto name=strid(x.at("name"),p);auto it=signatures().find(name);
+         if(fixed32_profile)need(name=="and"||name=="or"||name=="not","E_UNSUPPORTED","only boolean primitives in typed32 profile",p);
+         if(it==signatures().end()){
+@@ -948,7 +989,7 @@
+         Json result=sig.result;
+         switch(sig.op){
+             case Prim::Eq:case Prim::Ne:same(types[0],types[1],p);break;
+-            case Prim::Select:result=merge(types[1],types[2]);break;
++            case Prim::Select:result=flow_merge(types[1],types[2],known_empty_list(args[1],e),known_empty_list(args[2],e),p);break;
+             case Prim::Len:need(types[0]==Any||types[0]==Text||kind(types[0],"list")||kind(types[0],"record")||kind(types[0],"map"),"E_TYPE","len expects sequence or record",p);break;
+             case Prim::Get:
+                 if(kind(types[0],"list")){same(types[1],I64,p);result=types[0].at("list");}
+@@ -957,7 +998,13 @@
+                     same(types[1],Text,p);if(args[1].at("op")==Json("const")){auto& key=args[1].at("value");need(key.is_text()&&types[0].at("record").contains(key.as_text()),"E_REF","unknown record field",p);result=types[0].at("record").at(key.as_text());}
+                 }else need(types[0]==Any,"E_TYPE","get expects list/record/map",p);
+                 break;
+-            case Prim::Append:if(kind(types[0],"list")){same(types[1],types[0].at("list"),p);result=list_t(merge(types[0].at("list"),types[1]));}break;
++            case Prim::Append:if(kind(types[0],"list")){
++                same(types[1],types[0].at("list"),p);
++                // A syntactically empty literal contains no conflicting
++                // value. It is not the same as an unknown list parameter.
++                const bool empty=known_empty_list(args[0],e);
++                result=list_t(empty&&has_join_witness(types[1])?types[1]:merge(types[0].at("list"),types[1],p));
++            }break;
+             case Prim::Remove:result=types[0];break;
+             case Prim::Alloc:result=cell_t(types[0]);break;
+             case Prim::Read:if(kind(types[0],"cell"))result=types[0].at("cell");break;
+@@ -1018,7 +1065,7 @@
+         }
+         push(Op::Prim,p,int32_t(sig.op),int32_t(args.size()));return result;
+     }
+-    Json typed_integer_expr(const Json& x,Env& e,const std::string& p,const std::string& op){
++    Json typed_integer_expr(const Json& x,FlowEnv& e,const std::string& p,const std::string& op){
+         out.extended_scalar=true;
+         auto exact_int=[&](const Json& t)->IntType{
+             auto i=integer_type(t);need(i&&executable_int(*i)&&(!fixed32_profile||i->bits==32),"E_TYPE","exact supported integer type required",p);return *i;
+@@ -1075,14 +1122,14 @@
+         need(oper=="eq"||oper=="ne"||oper=="lt"||oper=="le"||oper=="gt"||oper=="ge","E_OP","unknown integer comparison",p);
+         checked_push(Op::IntCompare,first,0,{},oper);return Bool;
+     }
+-    Json expr(const Json& x,Env& e,const std::string& p,const Json* expected=nullptr){
++    Json expr(const Json& x,FlowEnv& e,const std::string& p,const Json* expected=nullptr){
+         auto t=expr_impl(x,e,p,expected);
+         need(supported_sum_witness(t),"E_UNSUPPORTED","instantiated finite sum contains separately quantified closure witness",p);
+         if(fixed32_profile)need(fixed32_internal_type(t),"E_TYPE","typed32 expression cannot become Any or a non-scalar",p);
+         Size z;measure(t,z,p,0,TYPE_NODES,TYPE_BYTES);bump(type_work,z.n,z.b,p);
+         return t;
+     }
+-    Json expr_impl(const Json& x,Env& e,const std::string& p,const Json* expected){
++    Json expr_impl(const Json& x,FlowEnv& e,const std::string& p,const Json* expected){
+         need(x.is_object()&&x.contains("op")&&id(x.at("op")),"E_SCHEMA","expected expression",p);auto op=x.at("op").as_text();
+         if(op=="const_int"||op=="int_binary"||op=="bit_binary"||op=="bit_unary"||op=="shift"||op=="int_compare"||op=="cast_int")return typed_integer_expr(x,e,p,op);
+         if(fixed32_profile)need(op=="const"||op=="ref"||op=="prim"||op=="call","E_UNSUPPORTED","expression outside typed32 profile",p);
+@@ -1091,7 +1138,7 @@
+         if(op=="list"){
+             fields(x,{"op","items"},{},p);Json result;auto& a=arr(x.at("items"),p);size_t i=0;
+             const Json* item=expected&&kind(*expected,"list")?&expected->at("list"):nullptr;
+-            for(auto& y:a){Json t=expr(y,e,p+"/items/"+std::to_string(i++),item);result=result.is_null()?std::move(t):merge(result,t);}
++            for(auto& y:a){Json t=expr(y,e,p+"/items/"+std::to_string(i++),item);result=result.is_null()?std::move(t):merge(result,t,p);}
+             push(Op::List,p,int32_t(a.size()));return list_t(result.is_null()?Any:result);
+         }
+         if(op=="record"){
+@@ -1167,8 +1214,8 @@
+         }
+         fail("E_OP","unknown expression operation "+op,p);
+     }
+-    std::pair<Env,bool> block(const Json& blocks,const Env& incoming,const std::string& p){
+-        charge_env(incoming,p);Env e=incoming;
++    std::pair<FlowEnv,bool> block(const Json& blocks,const FlowEnv& incoming,const std::string& p){
++        charge_env(incoming,p);FlowEnv e=incoming;
+         bool ended=false;size_t i=0;
+         for(auto& s:arr(blocks,p)){
+             auto q=p+"/"+std::to_string(i++);need(s.is_object()&&s.contains("op")&&id(s.at("op")),"E_SCHEMA","expected activation",q);
+@@ -1177,8 +1224,8 @@
+             if(op=="bind"){
+                 fields(s,{"op","target","value"},{},q);auto k=strid(s.at("target"),q);
+                 int32_t n=int32_t(slot(k));
+-                if(s.at("value").is_null()){e.erase(k);push(Op::Unbind,q,n);}
+-                else{const auto prev=e.find(k);auto t=expr(s.at("value"),e,q+"/value",prev==e.end()?nullptr:&prev->second);typed_slot(k,t,q);env_bind(e,k,std::move(t),q);push(Op::Bind,q,n);}
++                if(s.at("value").is_null()){e.erase(k);e.empty_lists.erase(k);push(Op::Unbind,q,n);}
++                else{const auto prev=e.find(k);auto t=expr(s.at("value"),e,q+"/value",prev==e.end()?nullptr:&prev->second);typed_slot(k,t,q);bool empty=known_empty_list(s.at("value"),e);env_bind(e,k,std::move(t),q,empty);push(Op::Bind,q,n);}
+             }else if(op=="activate"){
+                 fields(s,{"op","mode","cond","body"},{"else"},q);auto mode=strid(s.at("mode"),q);
+                 need(mode=="once"||mode=="keep","E_SCHEMA","unknown activation mode",q);
+@@ -1188,9 +1235,9 @@
+                 if(mode=="once"){
+                     auto end=push(Op::Jump,q);patch(other,pc());
+                     auto[no,nend]=block(falseblock,e,q+"/else");patch(end,pc());
+-                    e=yend&&!nend?std::move(no):nend&&!yend?std::move(yes):join_env(yes,no);ended=ended||(yend&&nend);
++                    e=yend&&!nend?std::move(no):nend&&!yend?std::move(yes):join_env(yes,no,q);ended=ended||(yend&&nend);
+                 }else{
+-                    push(Op::Jump,q,int32_t(start));patch(other,pc());auto loop=yend?e:join_env(e,yes);
++                    push(Op::Jump,q,int32_t(start));patch(other,pc());auto loop=yend?e:join_env(e,yes,q);
+                     if(!yend){bool old=emit;emit=false;same(expr(s.at("cond"),loop,q+"/cond(reentry)"),Bool,q);block(s.at("body"),loop,q+"/body(reentry)");emit=old;}
+                     auto [no,nend]=block(falseblock,std::move(loop),q+"/else");e=std::move(no);ended=ended||nend;
+                 }
+@@ -1218,20 +1265,20 @@
+                     binders.push_back(dst);
+                 }
+                 auto dispatch=push(Op::Match,q,0,0,t,std::vector<uint32_t>(arms.size()),binders);
+-                std::vector<size_t> exits;Env joined;bool have_continuation=false,all_end=true;size_t j=0;
++                std::vector<size_t> exits;FlowEnv joined;bool have_continuation=false,all_end=true;size_t j=0;
+                 for(const auto& [id,arm]:arms){
+-                    auto ap=short_path(q+"/cases/"+segment(id));Env branch=e;
++                    auto ap=short_path(q+"/cases/"+segment(id));FlowEnv branch=e;
+                     if(emit)fn().code.at(dispatch).edges.at(j)=uint32_t(pc());
+                     if(binders[j]>=0)branch.emplace(arm.at("bind").as_text(),expected.at(id));
+                     auto [after,terminal]=block(arm.at("body"),std::move(branch),ap+"/body");
+                     if(binders[j]>=0){
+-                        after.erase(arm.at("bind").as_text());
++                        after.erase(arm.at("bind").as_text());after.empty_lists.erase(arm.at("bind").as_text());
+                         push(Op::Unbind,ap,binders[j]);
+                     }
+                     if(!terminal){
+                         all_end=false;
+                         if(!have_continuation){joined=std::move(after);have_continuation=true;}
+-                        else joined=join_env(joined,after);
++                        else joined=join_env(joined,after,q);
+                     }
+                     exits.push_back(push(Op::Jump,ap));++j;
+                 }
+@@ -1300,7 +1347,7 @@
+     Program run(){
+         header();constraint_headers();
+         for(current=0;current<out.functions.size();++current){
+-            slots.clear();fixed_slots.clear();auto& f=fn();Env e;
++            slots.clear();fixed_slots.clear();auto& f=fn();FlowEnv e;
+             for(uint32_t i=0;i<f.ports.size();++i){slots.emplace(f.ports[i],i);e.emplace(f.ports[i],f.param_types[i]);typed_slot(f.ports[i],f.param_types[i],"$/defs/"+segment(f.id));}
+             auto p=short_path("$/defs/"+segment(f.id)+"/body");auto[unused,end]=block(graph.at("defs").at(f.id).at("body"),std::move(e),p);need(end,"E_END","not all finite paths end",p);
+             // No instruction can jump outside the translated code. Unreachable

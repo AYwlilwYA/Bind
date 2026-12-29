@@ -15,14 +15,17 @@ def register(subs,default_core):
     q.add_argument('--pin',type=Path,help='optional exact immutable source ProgramPin')
     q.add_argument('--core',type=Path,default=default_core)
     q.add_argument('--core-sha256')
-    q.add_argument('--target',choices=('js',),required=True)
+    q.add_argument('--target',choices=('js','c'),required=True)
     q.add_argument('--output','-o',type=Path,required=True)
     q.add_argument('--manifest',type=Path,help='new derived artifact and source identity map (default OUTPUT.manifest.json)')
 
 def invoke(args,*,read_json,canon,file_pin,pin_validate,core_identity,publish_files,need):
+    if args.target=='c':
+        import c_target_cli
+        return c_target_cli.invoke(args,read_json=read_json,canon=canon,file_pin=file_pin,pin_validate=pin_validate,core_identity=core_identity,publish_files=publish_files,need=need)
     component=Path(__file__).resolve().parent/'js_target_backend'
-    pins={'compile_target.py':'ceb43e579c428414df5aa62ff2f3cfe6c7fcd7f16d2c7e3c9d7c95c2976eb179',
-          'runtime.mjs':'9c675dbd36aeea08a200eddb632f8765261cc89f94801165e287184f0d56b1d1'}
+    pins={'compile_target.py':'cc7ccc16776511de0e3b996976869d53e1b37fff40cb01767bf9bd020d694ff4',
+          'runtime.mjs':'824ab84f570d7891e0471caa22d4be0220a558f2417f0fa715878c686b60ac35'}
     def verify_components():
         need(all((component/n).is_file() and hashlib.sha256((component/n).read_bytes()).hexdigest()==h for n,h in pins.items()),
              'E_ENGINE','JavaScript target component differs from verified release')
