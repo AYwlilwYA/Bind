@@ -694,6 +694,8 @@ def parser():
     standard_branch_coverage.register(subs)
     import standard_multi_goal_workflow
     standard_multi_goal_workflow.register(subs)
+    import standard_multi_goal_workbench
+    standard_multi_goal_workbench.register(subs)
     import standard_link_boundary_workflow
     standard_link_boundary_workflow.register(subs)
     import standard_atomic_goal_workflow
@@ -1506,7 +1508,7 @@ def main():
         standard_capabilities.validate_discovery(args,need)
         args._capability_routes=standard_capabilities.routes(main_parser)
     if args.command=='compile' and getattr(args,'single_image',False):
-        need(rawsha(HERE/'standard_multi_image.py')=='55cd31b2512b2d614b28fb7e7f6bdfdb40b157b31d3caa9552fb4a79d8e102f9','E_ENGINE','exact single-native-image adapter differs')
+        need(rawsha(HERE/'standard_multi_image.py')=='db418021c501daebbd0e44b12bfd0d9e851efaec79caf29b6b2e5ffff1678be9','E_ENGINE','exact single-native-image adapter differs')
         import standard_multi_image
         return standard_multi_image.invoke(args,Workspace=Workspace,exact_config=exact_config,read_json=read_json,cli=HERE/'bind',publish_files=publish_files)
     if getattr(args,'workspace',None) is not None:
@@ -1678,6 +1680,9 @@ def main():
     if args.command=='standard-link-boundary':
         import standard_link_boundary_workflow
         return standard_link_boundary_workflow.invoke(args,Workspace,exact_config,read_json)
+    if args.command=='standard-multi-goal-workbench':
+        import standard_multi_goal_workbench
+        return standard_multi_goal_workbench.serve(args,Workspace,exact_config,read_json,HERE/'bind')
     if args.command=='standard-multi-goal-workflow':
         import standard_multi_goal_workflow
         return standard_multi_goal_workflow.invoke(args,Workspace,exact_config,read_json,HERE/'bind')

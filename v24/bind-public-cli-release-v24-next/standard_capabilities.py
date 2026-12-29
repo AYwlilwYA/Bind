@@ -5,7 +5,7 @@ actual read-only relation probe, NEVER a permission, target proof, migration,
 new program, or blanket statement about arbitrary source.
 """
 from pathlib import Path
-import argparse,hashlib,sys,importlib
+import argparse,hashlib,sys,importlib,json
 import standard_entry as se
 SCHEMA='bind-standard-accepted-capabilities-v1'
 READ='available_read_only'
@@ -13,6 +13,7 @@ GATE='requires_explicit_request_and_original_gate'
 INPUT='requires_explicit_independent_inputs_or_cache'
 GRANT='requires_explicit_per_invocation_authorization'
 ABSENT='not_admitted_for_selected_engine_scope'
+MISSING='not_available_required_installation_components'
 HIST='not_verified_for_exact_historical_engine'
 SCOPE='exact_accepted_engine_routes_and_read_only_probes_not_permissions_or_all_input_proof'
 
@@ -55,7 +56,7 @@ def historical(a,result,need):
     return pack(a,x),rc
 
 FEATURE_LABELS={
-'accepted_source_metadata':'原工程信息','stable_identity_navigation':'对象/函数/参数查找','fresh_check':'重新静态检查','interpreted_execution':'解释执行','native_compile':'原生编译','leaf_edit':'局部修改','signature_add':'新增函数参数','signature_delete':'删除函数参数','statement_edit':'插入/删除语句','private_definition_lifecycle':'新增/退役私有定义','original_definition_migration':'原有私有定义迁移','local_graph_clipboard':'同工程复制粘贴','complete_control_clipboard':'完整控制结构复制','cross_project_clipboard':'跨工程复制粘贴','graph_move':'稳定节点移动','port_display_reorder':'参数展示顺序调整','graph_edit_index':'图移动/展示历史索引','static_signature_index':'静态参数历史索引','copy_provenance_index':'复制来源索引','cross_copy_index':'跨工程复制来源索引','authenticated_context_index':'局部代码认证索引','graphical_preview':'图形编辑静态预览','multi_root_execution':'多批准入口运行','locked_dependency_upgrade':'锁定依赖版本显式升级','closed_callable_lifecycle':'封闭可调用接口演化','goal_workflow':'独立目标流程核对','goal_draft_wizard':'独立目标草案向导','finite_branch_coverage':'有限实际分支覆盖','connection_goal_repair':'独立目标连接修复候选','connection_goal_context':'独立目标局部发生上下文','general_external_host':'任意外部库/宿主访问','universal_business_proof':'所有输入业务正确性证明'}
+'accepted_source_metadata':'原工程信息','stable_identity_navigation':'对象/函数/参数查找','fresh_check':'重新静态检查','interpreted_execution':'解释执行','native_compile':'原生编译','leaf_edit':'局部修改','signature_add':'新增函数参数','signature_delete':'删除函数参数','statement_edit':'插入/删除语句','private_definition_lifecycle':'新增/退役私有定义','original_definition_migration':'原有私有定义迁移','local_graph_clipboard':'同工程复制粘贴','complete_control_clipboard':'完整控制结构复制','cross_project_clipboard':'跨工程复制粘贴','graph_move':'稳定节点移动','port_display_reorder':'参数展示顺序调整','graph_edit_index':'图移动/展示历史索引','static_signature_index':'静态参数历史索引','copy_provenance_index':'复制来源索引','cross_copy_index':'跨工程复制来源索引','authenticated_context_index':'局部代码认证索引','graphical_preview':'图形编辑静态预览','multi_root_execution':'多批准入口运行','locked_dependency_upgrade':'锁定依赖版本显式升级','closed_callable_lifecycle':'封闭可调用接口演化','goal_workflow':'独立目标流程核对','goal_draft_wizard':'独立目标草案向导','finite_branch_coverage':'有限实际分支覆盖','multi_root_goal_draft':'多入口独立目标草案','multi_root_goal_analysis':'多入口目标核对与修复草案','connection_goal_repair':'独立目标连接修复候选','connection_goal_context':'独立目标局部发生上下文','general_external_host':'任意外部库/宿主访问','universal_business_proof':'所有输入业务正确性证明'}
 def current(a,w,s,pin,q,query,sha,need):
     profile=w.c['edit_profile'];g=s['gate'];eng=w.impl.engine;eng.verify_pins()
     # All pin maps, accepted ProgramPin and original independent Gate checked
@@ -64,6 +65,32 @@ def current(a,w,s,pin,q,query,sha,need):
     need(s['engine_pins']==eng.pins==g['pins'] and g['spec_sha']==eng.policy.hash and q['program']==pin and g['program_sha']==pin['source_sha256'] and g['status']=='tested' and q['transport_source_sha256']==g['transport_source_sha256']==g['checked']['source_sha256'],'E_PIN','Exact original accepted engine, source and independent Gate evidence required')
     mro={k.__module__ for k in type(w.impl.profile).__mro__};registered=set(getattr(a,'_capability_routes',()))
     proof={}
+    # Project inspection is read-only. These are exact installed asset checks,
+    # not a claim that a user's selected program compiles, no path disclosure.
+    root=Path(se.__file__).resolve().parent.parent; entry=Path(se.__file__).resolve().parent/'bind'
+    asset_cache={}
+    def asset(relative,expected):
+        k=(relative,expected)
+        if k not in asset_cache:
+            f=root/relative
+            try:asset_cache[k]=f.is_file() and hashlib.sha256(f.read_bytes()).hexdigest()==expected
+            except OSError:asset_cache[k]=False
+        return asset_cache[k]
+    def index_install():
+        base=entry.parent;mf=base/'PACK-MANIFEST.json';helper=base/'graph_index_v34.py'
+        try:
+            if mf.is_symlink()or mf.stat().st_size>64*1024*1024 or helper.is_symlink():return False
+            rec=json.loads(mf.read_bytes())['files'][str(helper.relative_to(root))]
+            return helper.stat().st_size==rec['bytes']and hashlib.sha256(helper.read_bytes()).hexdigest()==rec['sha256']
+        except (OSError,ValueError,KeyError,TypeError):return False
+    install_index=None
+    def index_present():
+        nonlocal install_index
+        if install_index is None:install_index=index_install()
+        return install_index
+    def variant_observer_present():
+        import typed_match_evidence as trace_meta
+        return asset('bind-v60-variant-observer/bind-core-typed-match-flow',trace_meta.CORE_VARIANT)
     def component(name):
         if name in proof:return proof[name]
         if name not in mro:return None
@@ -111,9 +138,13 @@ def current(a,w,s,pin,q,query,sha,need):
     elif virtual or closed:
         add('interpreted_execution',INPUT,'仅原批准的有限执行范围；无外部或本机状态授权。',{'registered_command':route('run'),'stored_execution_scope_sha256':g.get('virtual_execution_scope_sha256',g.get('closed_callable_scope_sha256'))},'bind run --standard bind-0.1',('exact original scope and args',))
     else:add('interpreted_execution',GATE,'原工程解释运行；批准有限案例不等于所有输入正确。',{'registered_command':route('run')},'bind run --standard bind-0.1',('exact ProgramPin','args','explicit entry if multi-root'))
+    import large_native_cli as native_meta
+    native_kits={'exact_pure_link_kit_manifest':asset(native_meta.PURE_KIT,native_meta.PURE_KIT_SHA),'exact_typed_link_kit_manifest':asset(native_meta.TYPED_KIT,native_meta.TYPED_KIT_SHA)}
     if virtual or closed:add('native_compile',ABSENT,'原入口明确拒绝该虚拟/封闭动态执行范围的原生编译，无降级或换引擎。',original_route='bind compile --standard bind-0.1')
+    elif route('compile') and not any(native_kits.values()):
+        add('native_compile',MISSING,'当前安装没有核对到原链接原生工具包；纯源码入门版仅解释/图形。需要准确验证安装的目标工具链，不修改原哈希。',native_kits,'bind compile / compile-large-workspace',('exact verified native kit','corresponding original Gate'))
     elif route('compile'):
-        add('native_compile',GATE,'仅实际现有 Linux AMD64 目标，须重新通过原独立 Gate、目标 ABI/工具链验证；不保证任意代码或混合单镜像。',{'stored_checked_ir_sha256':g['checked']['checked_ir_sha256'],'registered_command':True},'bind compile --standard bind-0.1',('new output path','exact ProgramPin','exact selected root if multi-root'))
+        add('native_compile',GATE,'仅实际现有 Linux AMD64 目标，须重新通过原独立 Gate、目标 ABI/工具链验证；不保证任意代码或混合单镜像。',{'stored_checked_ir_sha256':g['checked']['checked_ir_sha256'],'registered_command':True,**native_kits},'bind compile --standard bind-0.1',('new output path','exact ProgramPin','exact selected root if multi-root'))
     else:add('native_compile',ABSENT,'当前公开原生入口未注册。')
     direct=component('standard_direct_large') or component('direct_port_project')
     regular_base=profile in (se.DIRECT,se.DIRECT_LARGE,se.STATEMENT,se.DEFINITION,se.DEFINITION_MIGRATION,se.CLIPBOARD,se.CONTROL_CLIPBOARD,se.SIGNATURE_LIFECYCLE,se.GRAPH_MOVE,se.PROJECT_CLIPBOARD)
@@ -149,7 +180,9 @@ def current(a,w,s,pin,q,query,sha,need):
     except Exception as exc:
         if getattr(exc,'code',None) is None:raise
     def index_feature(id,enabled,note,cmd='bind project inspect --index-cache'):
-        add(id,INPUT if enabled else ABSENT,note if enabled else'当前安装没有验证此选定工程范围的派生索引；保留原权威查询，不自动迁移。',{'actual_index_adapter_profile':index_profile,'adapter_module_sha256':raw(adapter)}if enabled else None,cmd,('explicit private index cache','exact ProgramPin','selected identity')if enabled else())
+        if enabled and not index_present():
+            add(id,MISSING,'当前安装缺少原公共认证索引入口所需的精确安装清单/帮助器；不自动改写清单或绕过。',{'actual_index_adapter_profile':index_profile,'exact_index_manifest_helper_verified':False},cmd,('exact verified installation','explicit private index cache'));return
+        add(id,INPUT if enabled else ABSENT,note if enabled else'当前安装没有验证此选定工程范围的派生索引；保留原权威查询，不自动迁移。',{'actual_index_adapter_profile':index_profile,'adapter_module_sha256':raw(adapter),'exact_index_manifest_helper_verified':True}if enabled else None,cmd,('explicit private index cache','exact ProgramPin','selected identity')if enabled else())
     index_feature('authenticated_context_index',index_profile is not None,'需显式构建认证本地索引；暖查询只认精确缓存版本，当前头和业务不重检。')
     def index_module(name,allowed):
         if not allowed or index_profile is None:return False
@@ -187,7 +220,8 @@ def current(a,w,s,pin,q,query,sha,need):
             conn=profile==cg.PROFILE and ordinary and type(w.impl.profile).__module__=='standard_control_clipboard_project'and eng.pins.get('graph_control_clipboard_editor')==cg.CONTROL and eng.pins.get('direct_port_project')==gf.DIRECT_ADAPTER and eng.pins.get('unified_project_profile')==gf.DIRECT_BASE_ADAPTER and raw(gf)==cg.FLOW
             if conn:connproof={'exact_connection_workflow_module_sha256':raw(cg),'selected_engine_profile':profile}
             ctx=conn and route('standard-connection-goal-context')
-    add('goal_workflow',INPUT if goal else ABSENT,'须独立已批准目标、完整输入案例和原实际观察；不自动推导业务意图。'if goal else'此精确工程范围没有验证旧目标流程入口。',goalproof,'standard-goal-workflow',('approved GoalStore Pin and explicit complete cases','new evidence directory')if goal else())
+    observer_present=variant_observer_present() if goal or conn else None
+    add('goal_workflow',(INPUT if observer_present else MISSING)if goal else ABSENT,('须独立已批准目标、完整输入案例和原实际观察；不自动推导业务意图。'if observer_present else'当前安装不含精确目标观察核心；不替换原运行时。')if goal else'此精确工程范围没有验证旧目标流程入口。',goalproof,'standard-goal-workflow',('approved GoalStore Pin and explicit complete cases','new evidence directory')if goal else())
     # Current V86 ordinary observation/draft scope is exact, not an
     # extension of the old connection repair or general Goal workflow.
     observation=None
@@ -204,10 +238,27 @@ def current(a,w,s,pin,q,query,sha,need):
                     if getattr(exc,'code',None) is None:raise
                 else:
                     observation={**observation,'exact_observation_scope_sha256':raw(observation_scope)}
-    add('goal_draft_wizard',INPUT if observation and route('standard-goal-wizard')else ABSENT,'以明确选择和输入生成独立目标草案；保存须明确本机请求，不替用户批准。'if observation else'此工程未通过原普通目标草案范围核验。',observation,'standard-goal-wizard',('exact current ProgramPin','independent GoalStore','explicit authoring form and save permission')if observation else())
-    add('finite_branch_coverage',INPUT if observation and route('standard-branch-coverage')else ABSENT,'限定实际控制覆盖和候选输入；未观察的路径 UNKNOWN，不批准、不自动修复。'if observation else'此工程未通过原普通控制观察范围核验。',observation,'standard-branch-coverage',('exact ProgramPin','explicit bounded input domain and request hash','new evidence directory','origin preview receipt if GRAPH and approved GoalPin supplied')if observation else())
-    add('connection_goal_repair',INPUT if conn and route('standard-connection-goal-repair') else ABSENT,'独立批准目标、精确消费端与显式候选；歧义 UNKNOWN，不提交。'if conn else'连接目标修复仅原精确 control-clipboard 角色无关纯工程；继承剪贴板不等于此目标范围。',connproof,'standard-connection-goal-repair',('independently approved GoalStore','exact consumer NodeID and bindings')if conn else())
-    add('connection_goal_context',INPUT if ctx else ABSENT,'需原实际观察构建私有认证索引；旧/新精确 ProgramPin 与独立 GoalPin 局部查询，不重跑或授权。'if ctx else'此选定范围无独立目标连接上下文构建能力；不能套用别的范围缓存。',connproof,'standard-connection-goal-context',('exact GoalPin/input and consumer PortID','explicit local cache')if ctx else())
+    if observation:observation={**observation,'exact_variant_observer_installed':variant_observer_present()}
+    def observation_status(cmd):return (INPUT if observation['exact_variant_observer_installed']else MISSING)if observation and route(cmd)else ABSENT
+    add('goal_draft_wizard',observation_status('standard-goal-wizard'),('以明确选择和输入生成独立目标草案；保存须明确本机请求，不替用户批准。'if observation['exact_variant_observer_installed']else'缺少精确目标观察核心；取得验证安装后才可请求草案。')if observation else'此工程未通过原普通目标草案范围核验。',observation,'standard-goal-wizard',('exact current ProgramPin','independent GoalStore','explicit authoring form and save permission')if observation else())
+    add('finite_branch_coverage',observation_status('standard-branch-coverage'),('限定实际控制覆盖和候选输入；未观察的路径 UNKNOWN，不批准、不自动修复。'if observation['exact_variant_observer_installed']else'缺少精确目标观察核心；不模拟观察。')if observation else'此工程未通过原普通控制观察范围核验。',observation,'standard-branch-coverage',('exact ProgramPin','explicit bounded input domain and request hash','new evidence directory','origin preview receipt if GRAPH and approved GoalPin supplied')if observation else())
+    add('connection_goal_repair',(INPUT if observer_present else MISSING)if conn and route('standard-connection-goal-repair') else ABSENT,('独立批准目标、精确消费端与显式候选；歧义 UNKNOWN，不提交。'if observer_present else'当前安装缺精确目标观察核心，不推断连接修复。')if conn else'连接目标修复仅原精确 control-clipboard 角色无关纯工程；继承剪贴板不等于此目标范围。',connproof,'standard-connection-goal-repair',('independently approved GoalStore','exact consumer NodeID and bindings')if conn else())
+    add('connection_goal_context',(INPUT if observer_present else MISSING)if ctx else ABSENT,('需原实际观察构建私有认证索引；旧/新精确 ProgramPin 与独立 GoalPin 局部查询，不重跑或授权。'if observer_present else'当前安装缺精确目标观察核心，不能建立此原独立目标上下文。')if ctx else'此选定范围无独立目标连接上下文构建能力；不能套用别的范围缓存。',connproof,'standard-connection-goal-context',('exact GoalPin/input and consumer PortID','explicit local cache')if ctx else())
+    multi_goal=None;multi_goal_error=None
+    if multi_edit and ordinary and route('standard-multi-goal-workflow'):
+        import standard_multi_goal_workflow as mg
+        if profile==mg.PROFILE:
+            try:
+                core=mg.scope(w,s,entry)
+                multi_goal={'exact_workflow_module_sha256':raw(mg),'exact_observer_sha256':mg.raw(core),'original_root_count':len(g['multi_entry']['entries']),'original_case_count':len(g['cases']),'scope':'original_accepted_role_free_root_scope_verified_fresh_scalar_schema1_required_by_tool'}
+            except OSError:multi_goal_error='missing_exact_observer_asset'
+            except Exception as exc:
+                if getattr(exc,'code',None) is None:raise
+                multi_goal_error=exc.code
+    can_analyze=multi_goal and 2<=multi_goal['original_root_count']<=8 and multi_goal['original_case_count']<=48
+    missing_multi=multi_goal_error in ('missing_exact_observer_asset','E_ENGINE')
+    add('multi_root_goal_draft',INPUT if multi_goal else MISSING if missing_multi else ABSENT,'选择原批准具体入口，独立目标草案仍需显式保存请求，不批准。'if multi_goal else'此安装或原工程范围未验证多入口独立目标草案。',multi_goal or ({'original_scope_refusal':multi_goal_error}if multi_goal_error else None),'standard-multi-goal-workflow catalog / preview / draft',('exact ProgramPin','explicit original exported root','independent GoalStore','fresh exact role-free scalar schema1 check','explicit authoring form/save permission')if multi_goal else())
+    add('multi_root_goal_analysis',INPUT if can_analyze else MISSING if missing_multi else ABSENT,'全部2–8原批准根分别给独立目标与完整输入；原Gate和独立目标的案例各≤48，有限候选草案不自动发布；未知保留。'if can_analyze else'无已验证的全根目标核对范围（角色/旧多入口或超过当前根数/案例限额不能套用）。',multi_goal or ({'original_scope_refusal':multi_goal_error}if multi_goal_error else None),'standard-multi-goal-workflow analyze',('all original approved roots','distinct exact current approved GoalStore per root','explicit original authoring preview hashes and all concrete inputs','bounded input domain','explicit finite leaf candidates','at most 48 original Gate cases and at most 48 total independent goal cases','fresh exact role-free scalar schema1 check','new evidence directory')if can_analyze else())
     add('general_external_host',ABSENT,'无任意宿主/指针/动态库权限；独立兼容工具或明确专用授权另论，不能从此项目推断。')
     add('universal_business_proof',ABSENT,'有限批准案例和实际编译不等于所有输入业务证明。')
     need(set(rows)==set(FEATURE_LABELS),'E_ENGINE','complete discovery labels expected')
