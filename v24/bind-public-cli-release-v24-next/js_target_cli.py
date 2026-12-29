@@ -15,23 +15,30 @@ def register(subs,default_core):
     q.add_argument('--pin',type=Path,help='optional exact immutable source ProgramPin')
     q.add_argument('--core',type=Path,default=default_core)
     q.add_argument('--core-sha256')
-    q.add_argument('--target',choices=('js','c','java','c-abi'),required=True)
+    q.add_argument('--target',choices=('js','c','java','c-abi','c-abi-native'),required=True)
     q.add_argument('--standard',choices=('bind-0.1',),help='Java/C ABI target canonical source preflight; not business approval')
     q.add_argument('--java-package',help='explicit Java package')
     q.add_argument('--java-class',help='explicit Java public class')
     q.add_argument('--java-export',action='append',default=[],help='repeat alias=exact exported DefID')
     q.add_argument('--cabi-export',action='append',default=[],help='repeat bind_symbol=exact exported DefID')
+    q.add_argument('--cabi-fuel',type=int,help='native C ABI per-call instruction fuel 1..10000000 (default10000000)')
     q.set_defaults(target_default_core=default_core)
     q.add_argument('--output','-o',type=Path,required=True)
     q.add_argument('--manifest',type=Path,help='new derived artifact and source identity map (default OUTPUT.manifest.json)')
 
 def invoke(args,*,read_json,canon,file_pin,pin_validate,core_identity,publish_files,need):
+    if args.target=='c-abi-native':
+        need(not args.java_package and not args.java_class and not args.java_export,'E_INPUT','Java target options require explicit --target java')
+        need(hashlib.sha256((Path(__file__).resolve().parent/'native_cabi_target_cli.py').read_bytes()).hexdigest()=='a0b1ec98e838081c99b30183c782bc81cabbd2306e2feba9841accbb06413f50','E_ENGINE','exact direct native C ABI target CLI differs')
+        import native_cabi_target_cli
+        return native_cabi_target_cli.invoke(args,read_json=read_json,canon=canon,file_pin=file_pin,pin_validate=pin_validate,core_identity=core_identity,publish_files=publish_files,need=need)
+    need(args.cabi_fuel is None,'E_INPUT','native C ABI fuel only applies to --target c-abi-native')
     if args.target=='c-abi':
         need(not args.java_package and not args.java_class and not args.java_export,'E_INPUT','Java target options require explicit --target java')
         need(hashlib.sha256((Path(__file__).resolve().parent/'cabi_target_cli.py').read_bytes()).hexdigest()=='2f810dbfd9627292db52818d4ba7be28dd9608cec0e31480b6a232931b181828','E_ENGINE','exact C ABI target CLI differs')
         import cabi_target_cli
         return cabi_target_cli.invoke(args,read_json=read_json,canon=canon,file_pin=file_pin,pin_validate=pin_validate,core_identity=core_identity,publish_files=publish_files,need=need)
-    need(not args.cabi_export,'E_INPUT','C ABI export options require explicit --target c-abi')
+    need(not args.cabi_export,'E_INPUT','C ABI export options require explicit --target c-abi or c-abi-native')
     if args.target=='java':
         need(hashlib.sha256((Path(__file__).resolve().parent/'java_target_cli.py').read_bytes()).hexdigest()=='6eda53df158ec4a9e48423a5cd7cd01b1cc9c51c11c061149cce2fd0eae50082','E_ENGINE','exact Java target CLI differs')
         import java_target_cli

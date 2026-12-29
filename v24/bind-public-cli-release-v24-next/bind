@@ -657,6 +657,7 @@ def parser():
             q.add_argument('--allow-host',action='append',default=[],help='trusted host profile; exact selected core validates authority (default deny)')
             q.add_argument('--stdlib-input',type=Path)
             q.add_argument('--stdlib-output',type=Path)
+            q.add_argument('--listen-max-requests',type=int,help='explicit sequential accepted connection cap (1..32)')
             q.add_argument('--listen-port',type=int,help='explicit 127.0.0.1 listener port')
             q.add_argument('--listen-timeout-ms',type=int,help='explicit total listener I/O deadline (1..10000 ms)')
             q.add_argument('--listen-max-request',type=int,help='explicit request byte bound (1..4096)')
@@ -1018,7 +1019,7 @@ def invoke_core(args,program,source,ws,work):
         grants=args.allow_host
         need(len(set(grants))==len(grants),'E_INPUT','duplicate host grant profile')
         for grant in grants:cmd+=['--allow-host',grant]
-        for flag in ('stdlib_input','stdlib_output','loopback_port','loopback_timeout_ms','loopback_max_response','listen_port','listen_timeout_ms','listen_max_request','listen_max_response'):
+        for flag in ('stdlib_input','stdlib_output','loopback_port','loopback_timeout_ms','loopback_max_response','listen_port','listen_timeout_ms','listen_max_request','listen_max_response','listen_max_requests'):
             val=getattr(args,flag)
             if val is not None:cmd+=['--'+flag.replace('_','-'),str(val)]
         if snapshot_requested:
@@ -1160,6 +1161,12 @@ def compile_direct(args,program,source,ws,work):
         elif engine_hash=='99bb463fe1c24dbe3d0c7bfc37ffd8c2410b9bb96d5b60eb9cc3997a7087076c':
             helper=ROOT/'bind-native-v48-list-concat-next/shared_native_compile.py'
             expected_helper='5db889cab0b7cea74c0601af6b41c009997d715d287017714143d5375ac2094f'
+        elif engine_hash=='c444d1b710bc943e4244cf2ab1b6a608dbc0f6a2b2804eaff488c10544863714':
+            helper=ROOT/'bind-v94-http-sqlite-session/shared_native_compile.py'
+            expected_helper='45d4ae1f4ff9c719fccee23aa1a13f8358057821e55d4d57cac0ba265e349436'
+        elif engine_hash=='b91fa83216ddc754eb21e6a2e7fc1e0743fa890bbf90f59a35ae513e301711d8':
+            helper=ROOT/'bind-v93-http-loopback-sequential/shared_native_compile.py'
+            expected_helper='8cf8c2f9b9d4c5fd1e013087ea73294086dd94ec7902190fbfac2bb495aa4c24'
         elif engine_hash=='3873bd4e632ec262a206cbee9b68e4a6ec9f73fb47624efe056da51104d6956a':
             helper=ROOT/'bind-v92-http-loopback-server/shared_native_compile.py'
             expected_helper='653d8f796fd95bcb909c05c5b94aedb3277818cdce4a82a247e3724160425ddf'
@@ -1530,9 +1537,32 @@ def composed_source_query(ws,program,source,req,auth,gate,context_options=None):
 
 def main():
     main_parser=parser();args=main_parser.parse_args()
+    if args.command=='compile' and getattr(args,'core_sha256',None)=='c444d1b710bc943e4244cf2ab1b6a608dbc0f6a2b2804eaff488c10544863714':
+        need(args.emit=='shared-native-executable' and args.workspace is None and not args.standard,'E_TARGET_UNSUPPORTED','SQLite memory session native requires explicit detached source/linked package and matched shared-native-executable kit')
+    if args.command=='run' and 'sqlite-memory-session' in args.allow_host:
+        http='stdlib-http-loopback-sequential' in args.allow_host
+        fields=('listen_port','listen_timeout_ms','listen_max_request','listen_max_response','listen_max_requests')
+        need(len(args.allow_host)==(2 if http else 1) and set(args.allow_host)==(set(('sqlite-memory-session','stdlib-http-loopback-sequential')) if http else set(('sqlite-memory-session',))),'E_FFI_DENIED','explicit separate memory-session and optional exact sequential grant only')
+        need((all(getattr(args,k,None) is not None for k in fields) if http else not any(getattr(args,k,None) is not None for k in fields)) and not any(getattr(args,k,None) is not None for k in ('loopback_port','loopback_timeout_ms','loopback_max_response')),'E_FFI_DENIED','composed listener endpoint/time/bytes/count explicitly required, none on session-only')
+        if http:need(1<=args.listen_port<=65535 and 1<=args.listen_timeout_ms<=10000 and 1<=args.listen_max_request<=4096 and 1<=args.listen_max_response<=4096 and 1<=args.listen_max_requests<=32,'E_INPUT','explicit sequential listener bounds exceeded')
+        need(args.workspace is None and not args.standard and args.mode=='interpreted' and not args.scheduler and not args.language_profile and not any(getattr(args,k,None) is not None for k in ('stdlib_input','stdlib_output','sqlite_input','sqlite_output','heap_objects','trace_limit','quantum','until','max_turns','cells','post','cancel','root','checked_evidence','evidence_dir','approved_target','approved_target_sha256','branch_evidence','causal_evidence','target_case','target_occurrence')) and not getattr(args,'refine_roles',False),'E_TARGET_UNSUPPORTED','explicit detached ordinary synchronous memory session composition only; no workspace, file or derived trace')
+        if not args.core_explicit:
+            need(args.core_sha256 in (None,'c444d1b710bc943e4244cf2ab1b6a608dbc0f6a2b2804eaff488c10544863714'),'E_ENGINE','exact memory session interpreter core required')
+            args.core=ROOT/'bind-v94-http-sqlite-session/bind-core-session';args.core_sha256='c444d1b710bc943e4244cf2ab1b6a608dbc0f6a2b2804eaff488c10544863714'
+        else:need(args.core_sha256=='c444d1b710bc943e4244cf2ab1b6a608dbc0f6a2b2804eaff488c10544863714','E_ENGINE','explicit exact memory session interpreter core required')
+    if args.command=='compile' and getattr(args,'core_sha256',None)=='b91fa83216ddc754eb21e6a2e7fc1e0743fa890bbf90f59a35ae513e301711d8':
+        need(args.emit=='shared-native-executable' and args.workspace is None and not args.standard,'E_TARGET_UNSUPPORTED','sequential listener native requires explicit detached source/linked package and matched shared-native-executable kit')
+    if args.command=='run' and 'sqlite-memory-session' not in args.allow_host and ('stdlib-http-loopback-sequential' in args.allow_host or getattr(args,'listen_max_requests',None) is not None):
+        need(args.allow_host==['stdlib-http-loopback-sequential'] and all(getattr(args,k,None) is not None for k in ('listen_port','listen_timeout_ms','listen_max_request','listen_max_response','listen_max_requests')) and not any(getattr(args,k,None) is not None for k in ('loopback_port','loopback_timeout_ms','loopback_max_response')),'E_FFI_DENIED','explicit sole sequential listener grant, port, cumulative timeout, byte bounds and count required')
+        need(1<=args.listen_port<=65535 and 1<=args.listen_timeout_ms<=10000 and 1<=args.listen_max_request<=4096 and 1<=args.listen_max_response<=4096 and 1<=args.listen_max_requests<=32,'E_INPUT','explicit sequential listener bounds exceeded')
+        need(args.workspace is None and not args.standard and args.mode=='interpreted' and not args.scheduler and not args.language_profile and not any(getattr(args,k,None) is not None for k in ('stdlib_input','stdlib_output','sqlite_input','sqlite_output','heap_objects','trace_limit','quantum','until','max_turns','cells','post','cancel','root','checked_evidence','evidence_dir','approved_target','approved_target_sha256','branch_evidence','causal_evidence','target_case','target_occurrence')) and not getattr(args,'refine_roles',False),'E_TARGET_UNSUPPORTED','explicit detached ordinary synchronous sequential listener only; no workspace, other capability or derived trace')
+        if not args.core_explicit:
+            need(args.core_sha256 in (None,'b91fa83216ddc754eb21e6a2e7fc1e0743fa890bbf90f59a35ae513e301711d8'),'E_ENGINE','exact sequential listener interpreter core required')
+            args.core=ROOT/'bind-v93-http-loopback-sequential/bind-core-sequential';args.core_sha256='b91fa83216ddc754eb21e6a2e7fc1e0743fa890bbf90f59a35ae513e301711d8'
+        else:need(args.core_sha256=='b91fa83216ddc754eb21e6a2e7fc1e0743fa890bbf90f59a35ae513e301711d8','E_ENGINE','explicit exact sequential listener interpreter core required')
     if args.command=='compile' and getattr(args,'core_sha256',None)=='3873bd4e632ec262a206cbee9b68e4a6ec9f73fb47624efe056da51104d6956a':
         need(args.emit=='shared-native-executable' and args.workspace is None and not args.standard,'E_TARGET_UNSUPPORTED','loopback server native requires explicit detached source/linked package and matched shared-native-executable kit')
-    if args.command=='run' and ('stdlib-http-loopback-server' in args.allow_host or any(getattr(args,k,None) is not None for k in ('listen_port','listen_timeout_ms','listen_max_request','listen_max_response'))):
+    if args.command=='run' and 'stdlib-http-loopback-sequential' not in args.allow_host and getattr(args,'listen_max_requests',None) is None and ('stdlib-http-loopback-server' in args.allow_host or any(getattr(args,k,None) is not None for k in ('listen_port','listen_timeout_ms','listen_max_request','listen_max_response'))):
         need(args.allow_host==['stdlib-http-loopback-server'] and all(getattr(args,k,None) is not None for k in ('listen_port','listen_timeout_ms','listen_max_request','listen_max_response')) and not any(getattr(args,k,None) is not None for k in ('loopback_port','loopback_timeout_ms','loopback_max_response')),'E_FFI_DENIED','explicit sole listener grant, port, total timeout and both byte bounds required')
         need(1<=args.listen_port<=65535 and 1<=args.listen_timeout_ms<=10000 and 1<=args.listen_max_request<=4096 and 1<=args.listen_max_response<=4096,'E_INPUT','explicit listener bounds exceeded')
         need(args.workspace is None and not args.standard and args.mode=='interpreted' and not args.scheduler and not args.language_profile and not any(getattr(args,k,None) is not None for k in ('stdlib_input','stdlib_output','sqlite_input','sqlite_output','heap_objects','trace_limit','quantum','until','max_turns','cells','post','cancel','root','checked_evidence','evidence_dir','approved_target','approved_target_sha256','branch_evidence','causal_evidence','target_case','target_occurrence')) and not getattr(args,'refine_roles',False),'E_TARGET_UNSUPPORTED','explicit detached ordinary synchronous listener only; no workspace, other capability or derived trace')
