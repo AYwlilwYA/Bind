@@ -694,6 +694,8 @@ def parser():
     standard_branch_coverage.register(subs)
     import standard_multi_goal_workflow
     standard_multi_goal_workflow.register(subs)
+    import standard_role_goal_workflow
+    standard_role_goal_workflow.register(subs)
     import standard_multi_goal_workbench
     standard_multi_goal_workbench.register(subs)
     import standard_link_boundary_workflow
@@ -1683,6 +1685,9 @@ def main():
     if args.command=='standard-multi-goal-workbench':
         import standard_multi_goal_workbench
         return standard_multi_goal_workbench.serve(args,Workspace,exact_config,read_json,HERE/'bind')
+    if args.command=='standard-role-goal-workflow':
+        import standard_role_goal_workflow
+        return standard_role_goal_workflow.invoke(args,Workspace,exact_config,read_json,HERE/'bind')
     if args.command=='standard-multi-goal-workflow':
         import standard_multi_goal_workflow
         return standard_multi_goal_workflow.invoke(args,Workspace,exact_config,read_json,HERE/'bind')

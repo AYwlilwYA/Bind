@@ -5,7 +5,7 @@ actual read-only relation probe, NEVER a permission, target proof, migration,
 new program, or blanket statement about arbitrary source.
 """
 from pathlib import Path
-import argparse,hashlib,sys,importlib,json
+import argparse,hashlib,sys,importlib,json,ast,os,platform,subprocess
 import standard_entry as se
 SCHEMA='bind-standard-accepted-capabilities-v1'
 READ='available_read_only'
@@ -56,7 +56,85 @@ def historical(a,result,need):
     return pack(a,x),rc
 
 FEATURE_LABELS={
-'accepted_source_metadata':'原工程信息','stable_identity_navigation':'对象/函数/参数查找','fresh_check':'重新静态检查','interpreted_execution':'解释执行','native_compile':'原生编译','leaf_edit':'局部修改','signature_add':'新增函数参数','signature_delete':'删除函数参数','statement_edit':'插入/删除语句','private_definition_lifecycle':'新增/退役私有定义','original_definition_migration':'原有私有定义迁移','local_graph_clipboard':'同工程复制粘贴','complete_control_clipboard':'完整控制结构复制','cross_project_clipboard':'跨工程复制粘贴','graph_move':'稳定节点移动','port_display_reorder':'参数展示顺序调整','graph_edit_index':'图移动/展示历史索引','static_signature_index':'静态参数历史索引','copy_provenance_index':'复制来源索引','cross_copy_index':'跨工程复制来源索引','authenticated_context_index':'局部代码认证索引','graphical_preview':'图形编辑静态预览','multi_root_execution':'多批准入口运行','locked_dependency_upgrade':'锁定依赖版本显式升级','closed_callable_lifecycle':'封闭可调用接口演化','goal_workflow':'独立目标流程核对','goal_draft_wizard':'独立目标草案向导','finite_branch_coverage':'有限实际分支覆盖','multi_root_goal_draft':'多入口独立目标草案','multi_root_goal_analysis':'多入口目标核对与修复草案','connection_goal_repair':'独立目标连接修复候选','connection_goal_context':'独立目标局部发生上下文','general_external_host':'任意外部库/宿主访问','universal_business_proof':'所有输入业务正确性证明'}
+'accepted_source_metadata':'原工程信息','stable_identity_navigation':'对象/函数/参数查找','fresh_check':'重新静态检查','interpreted_execution':'解释执行','native_compile':'原生编译','direct_scalar_native':'限定标量原生编译','leaf_edit':'局部修改','signature_add':'新增函数参数','signature_delete':'删除函数参数','statement_edit':'插入/删除语句','private_definition_lifecycle':'新增/退役私有定义','original_definition_migration':'原有私有定义迁移','local_graph_clipboard':'同工程复制粘贴','complete_control_clipboard':'完整控制结构复制','cross_project_clipboard':'跨工程复制粘贴','graph_move':'稳定节点移动','port_display_reorder':'参数展示顺序调整','graph_edit_index':'图移动/展示历史索引','static_signature_index':'静态参数历史索引','copy_provenance_index':'复制来源索引','cross_copy_index':'跨工程复制来源索引','authenticated_context_index':'局部代码认证索引','graphical_preview':'图形编辑静态预览','multi_root_execution':'多批准入口运行','locked_dependency_upgrade':'锁定依赖版本显式升级','closed_callable_lifecycle':'封闭可调用接口演化','goal_workflow':'独立目标流程核对','goal_draft_wizard':'独立目标草案向导','finite_branch_coverage':'有限实际分支覆盖','multi_root_goal_draft':'多入口独立目标草案','multi_root_goal_analysis':'多入口目标核对与修复草案','connection_goal_repair':'独立目标连接修复候选','connection_goal_context':'独立目标局部发生上下文','general_external_host':'任意外部库/宿主访问','universal_business_proof':'所有输入业务正确性证明'}
+# The direct emitter's original owner stays compile_direct. Parse only
+# literal original pin dictionaries (no evaluation of CLI Python).
+SCALAR_NATIVE_COMPONENTS=(
+ 'bind-freestanding-i386-probe/src/i386.py',
+ 'bind-freestanding-i386-probe/src/x86_64.py',
+ 'bind-machine-core-probe/src/typed32.py',
+ 'bind-machine-core-probe/src/x86_operands.py',
+ 'bind-native-mixed-next/src/direct_mixed.py',
+ 'bind-native-mixed-next/src/mixed_admission.py',
+ 'bind-native-mixed-next/src/mixed_numeric.py',
+ 'bind-native-mixed-next/src/link_executable.py',
+ 'bind-native-scalar-next/src/abi64.py',
+ 'bind-native-scalar-next/src/direct_typed.py',
+ 'bind-native-scalar-next/src/typed_admission.py',
+)
+def scalar_native_pins(entry):
+    source_bytes=entry.read_bytes();tree=ast.parse(source_bytes.decode('utf-8'));f=[x for x in tree.body if isinstance(x,ast.FunctionDef)and x.name=='compile_direct']
+    if len(f)!=1:raise ValueError('exact original compile_direct absent')
+    pins={}
+    for x in f[0].body:
+        if isinstance(x,ast.Assign)and any(isinstance(t,ast.Name)and t.id=='admitted_native'for t in x.targets):
+            if pins:raise ValueError('duplicate original admitted-native map')
+            pins.update(ast.literal_eval(x.value))
+        elif isinstance(x,ast.Expr)and isinstance(x.value,ast.Call)and isinstance(x.value.func,ast.Attribute)and isinstance(x.value.func.value,ast.Name)and x.value.func.value.id=='admitted_native'and x.value.func.attr=='update':
+            if len(x.value.args)!=1 or x.value.keywords:raise ValueError('unexpected original pin update')
+            z=ast.literal_eval(x.value.args[0])
+            if set(z)&set(pins):raise ValueError('duplicate original component pins')
+            pins.update(z)
+    selected={k:pins[k]for k in SCALAR_NATIVE_COMPONENTS}
+    if not all(isinstance(v,str)and len(v)==64 and all(c in '0123456789abcdef'for c in v)for v in selected.values()):raise ValueError('invalid original component pin')
+    return selected,hashlib.sha256(source_bytes).hexdigest()
+
+def scalar_native_probe(w,s,root,entry,asset,sha,need):
+    g=s['gate'];ck=g['checked'];profile=w.c['edit_profile'];eng=w.impl.engine
+    # This explicitly narrow route is the actual tested direct-large
+    # starter example. Other profiles retain original compilation tools.
+    original=sys.modules.get('standard_direct_large')
+    if profile!=se.DIRECT_LARGE or original is None or type(w.impl.profile)is not original.DirectProfile or type(eng)is not original.Engine or s['source']['role_scope'] or s['source']['types'] or getattr(eng.policy,'execution',None)is not None or ck.get('admission_profile')!='source_checked_then_independently_verified_mixed_scalar_ir':
+        return ABSENT,{'scope':'exact_role_free_direct_large_mixed_scalar_admission_only','stored_admission_profile':ck.get('admission_profile'),'fresh_translation_check':False}
+    if platform.system()!='Linux'or platform.machine()!='x86_64':
+        return MISSING,{'scope':'exact_linux_amd64_target_only','fresh_translation_check':False}
+    try:pins,entry_sha=scalar_native_pins(entry)
+    except (OSError,ValueError,KeyError,SyntaxError,TypeError):
+        return MISSING,{'scope':'exact_original_compiler_component_pins_unavailable','fresh_translation_check':False}
+    missing=[k for k,v in pins.items()if not asset(k,v)]
+    tools=all((Path('/usr/bin')/n).is_file()and os.access(Path('/usr/bin')/n,os.X_OK)for n in ('as','ld'))
+    evidence={'scope':'exact_fixed_entry_linux_amd64_mixed_scalar_source_components_static_preflight_not_native_execution','original_component_pins_sha256':sha(pins),'original_cli_sha256':entry_sha,'missing_or_changed_component_paths':missing,'gnu_as_ld_available':tools,'fresh_translation_check':False}
+    if missing or not tools:return MISSING,evidence
+    # Fresh translation only, never program run or native artifact. Bind
+    # exact checked wire to the original accepted Gate before verifier use.
+    transport=eng.lower(s['source']);rev=s['revision'];sh=sha(transport);tr=eng.call(transport,rev,'translate');ir=tr.get('ir')
+    need(tr.get('ok')is True and tr.get('independent_transport_verified')is True and tr.get('checked_ir_serializable')is True and isinstance(ir,dict)and tr.get('revision')==rev and tr.get('source_sha256')==sh==g['transport_source_sha256']==ck['source_sha256'] and sha(ir)==tr.get('checked_ir_sha256')==ck['checked_ir_sha256']and tr.get('resolved_graph_sha256')==ck['resolved_graph_sha256']and tr.get('entry')==ck['entry']and sha(tr)==g['projection']['actual_translate_receipt_sha256'],'E_PIN','exact original accepted scalar translation evidence differs')
+    evidence.update(fresh_translation_check=True,actual_checked_wire_schema=ir.get('schema'),checked_ir_sha256=ck['checked_ir_sha256'],transport_source_sha256=sh,translation_receipt_sha256=sha(tr))
+    if ir.get('schema')!=4:return ABSENT,evidence
+    from flat_profile import canon
+    raw_ir=canon(ir)
+    if len(raw_ir)>4*1024*1024:return ABSENT,{**evidence,'original_static_verifier_status':'bounded_IR_refused'}
+    # Isolate exact original static verifier imports. No emitter/linker
+    # execution and no program/source evaluation.
+    script="""import sys,json
+from pathlib import Path
+r=Path(sys.argv[1]);sys.path.insert(0,str(r/'bind-native-scalar-next/src'));sys.path.insert(0,str(r/'bind-native-mixed-next/src'))
+from mixed_admission import decode_checked_ir,Reject
+try:
+ p,(_,peaks,bound)=decode_checked_ir(sys.stdin.buffer.read(4*1024*1024+1),'amd64')
+ print(json.dumps({'ok':True,'schema':p['schema'],'function_count':len(p['functions']),'static_stack_bytes':bound}))
+except (Reject,ValueError,KeyError,TypeError):
+ print(json.dumps({'ok':False,'code':'E_TYPED_IR'}))
+"""
+    try:
+        q=subprocess.run([sys.executable,'-I','-B','-c',script,str(root)],input=raw_ir,capture_output=True,timeout=15)
+        z=json.loads(q.stdout)
+    except (OSError,ValueError,subprocess.TimeoutExpired):return MISSING,{**evidence,'original_static_verifier_status':'unavailable_or_timeout'}
+    if q.returncode or z.get('ok')is not True:return ABSENT,{**evidence,'original_static_verifier_status':'refused'}
+    need(z['schema']==4 and z['function_count']==len(ir['functions'])and hashlib.sha256(entry.read_bytes()).hexdigest()==entry_sha and all(hashlib.sha256((root/k).read_bytes()).hexdigest()==v for k,v in pins.items()),'E_PIN','exact original direct scalar verifier/component evidence differs')
+    evidence.update(original_static_verifier_status='passed',static_stack_bytes=z['static_stack_bytes'],function_count=z['function_count'])
+    return GATE,evidence
+
 def current(a,w,s,pin,q,query,sha,need):
     profile=w.c['edit_profile'];g=s['gate'];eng=w.impl.engine;eng.verify_pins()
     # All pin maps, accepted ProgramPin and original independent Gate checked
@@ -129,7 +207,7 @@ def current(a,w,s,pin,q,query,sha,need):
         add(id,GATE,note+(' 当前选择为历史或只读，不能提交；需明确当前可写版本。'if not head_edit else''),e,route_text,inputs)
     add('accepted_source_metadata',READ,'已读取并验证同一权威工程与原独立批准。',{'actual_read_probe':'standard-project','receipt_sha256':sha(q)},'bind project standard')
     add('stable_identity_navigation',READ,'查询精确 DefID/PortID/NodeID；不要用同名或同值猜身份。',{'verified_program_pin':pin,'original_standard_project_receipt_sha256':sha(q)},'bind query --standard bind-0.1',('exact identity/relation',))
-    add('fresh_check',GATE if route('check')else ABSENT,'只读重新检查原工程；此发现命令没有执行检查。',{'registered_command':route('check')},'bind check --standard bind-0.1',('exact ProgramPin',))
+    add('fresh_check',GATE if route('check')else ABSENT,'只读重新检查原工程；能力发现不运行程序或原完整业务Gate，限定标量的静态翻译探针另列。',{'registered_command':route('check')},'bind check --standard bind-0.1',('exact ProgramPin',))
     file=profile==se.FILE; virtual=profile in (se.VIRTUAL,se.ATOMIC);closed=profile in (se.CLOSED,se.RESULT_CLOSED,se.RESULT_LIFECYCLE,se.RESULT_PORT_LIFECYCLE)
     multi_edit=profile==getattr(se,'MULTI_EDIT',None) and component('standard_multi_edit')
     multi=profile in (se.MULTI,se.MULTI_EXPORTED) or bool(multi_edit)
@@ -140,9 +218,15 @@ def current(a,w,s,pin,q,query,sha,need):
     else:add('interpreted_execution',GATE,'原工程解释运行；批准有限案例不等于所有输入正确。',{'registered_command':route('run')},'bind run --standard bind-0.1',('exact ProgramPin','args','explicit entry if multi-root'))
     import large_native_cli as native_meta
     native_kits={'exact_pure_link_kit_manifest':asset(native_meta.PURE_KIT,native_meta.PURE_KIT_SHA),'exact_typed_link_kit_manifest':asset(native_meta.TYPED_KIT,native_meta.TYPED_KIT_SHA)}
+    scalar_status,scalar_proof=scalar_native_probe(w,s,root,entry,asset,sha,need)if route('compile')and route('compile-large-workspace')else(ABSENT,{'scope':'exact_original_scalar_route_not_registered'})
+    add('direct_scalar_native',scalar_status,'限定原 schema4 固定入口标量，实际原编译器翻译及独立静态 verifier 核对通过；仍须原全部 Gate 和实际编译/链接、原生案例。'if scalar_status==GATE else'当前精确标量通路未通过安装或原工程范围核对；不能把 schema1/5、其他入口或未验子集当作标量原生。',scalar_proof,'bind compile-large-workspace',('new output path','exact ProgramPin','original fresh Gate','no --cache')if scalar_status==GATE else())
     if virtual or closed:add('native_compile',ABSENT,'原入口明确拒绝该虚拟/封闭动态执行范围的原生编译，无降级或换引擎。',original_route='bind compile --standard bind-0.1')
+    elif route('compile') and not any(native_kits.values()) and scalar_status==GATE:
+        add('native_compile',GATE,'当前仅经核对的 schema4 固定标量入口可申请原 native 编译；完整链接原生 kit 未安装，不支持其他 schema 或通用原生。实际原 Gate 及链接仍必须通过。',{**native_kits,**scalar_proof},'bind compile-large-workspace',('exact ProgramPin','new output/manifest path','original fresh Gate','no --cache'))
+    elif route('compile') and not any(native_kits.values()) and scalar_proof.get('original_static_verifier_status')=='refused':
+        add('native_compile',ABSENT,'原固定标量 verifier 已拒绝此实际 schema4 工程；不是缺少标量组件。本安装没有核证其他原生路径，不推断递归或其他目标。',{**native_kits,**scalar_proof},'bind compile-large-workspace')
     elif route('compile') and not any(native_kits.values()):
-        add('native_compile',MISSING,'当前安装没有核对到原链接原生工具包；纯源码入门版仅解释/图形。需要准确验证安装的目标工具链，不修改原哈希。',native_kits,'bind compile / compile-large-workspace',('exact verified native kit','corresponding original Gate'))
+        add('native_compile',MISSING,'当前安装没有完整链接原生工具包，此工程也未通过限定 schema4 标量通路核对。需要相应精确安装组件；不修改原哈希。',{**native_kits,'direct_scalar_status':scalar_status},'bind compile / compile-large-workspace',('exact verified native kit','corresponding original Gate'))
     elif route('compile'):
         add('native_compile',GATE,'仅实际现有 Linux AMD64 目标，须重新通过原独立 Gate、目标 ABI/工具链验证；不保证任意代码或混合单镜像。',{'stored_checked_ir_sha256':g['checked']['checked_ir_sha256'],'registered_command':True,**native_kits},'bind compile --standard bind-0.1',('new output path','exact ProgramPin','exact selected root if multi-root'))
     else:add('native_compile',ABSENT,'当前公开原生入口未注册。')
