@@ -16,7 +16,8 @@ CONTROL_CLIPBOARD='standard-0.1-workbench-direct-control-clipboard'
 PROJECT_CLIPBOARD='standard-0.1-workbench-direct-project-clipboard'
 SIGNATURE_LIFECYCLE='standard-0.1-workbench-direct-signature-lifecycle'
 GRAPH_MOVE='standard-0.1-workbench-direct-graph-move'
-DIRECTS=(DIRECT,DIRECT_LARGE,VIRTUAL,LOCKED,CALLABLE,STATEMENT,DEFINITION,CLIPBOARD,CONTROL_CLIPBOARD,PROJECT_CLIPBOARD,SIGNATURE_LIFECYCLE,GRAPH_MOVE)
+MULTI_EDIT='standard-0.1-workbench-direct-multi-entry-edit'
+DIRECTS=(MULTI_EDIT,DIRECT,DIRECT_LARGE,VIRTUAL,LOCKED,CALLABLE,STATEMENT,DEFINITION,CLIPBOARD,CONTROL_CLIPBOARD,PROJECT_CLIPBOARD,SIGNATURE_LIFECYCLE,GRAPH_MOVE)
 
 class Workbench:
     def __init__(self,s,u):
@@ -25,7 +26,7 @@ class Workbench:
     def exact(self,body,keys):
         self.u.need(isinstance(body,dict)and set(body)==set(keys)|{'pin','action'},'明确标准工作台字段')
     def can_edit(self):
-        self.u.need(self.s.workspace_edit_profile not in (STATEMENT,DEFINITION,CLIPBOARD,CONTROL_CLIPBOARD,PROJECT_CLIPBOARD,SIGNATURE_LIFECYCLE,GRAPH_MOVE),'语句/定义工作台仅明确原静态预览；提交请使用原CLI','E_READONLY')
+        self.u.need(self.s.workspace_edit_profile not in (STATEMENT,DEFINITION,CLIPBOARD,CONTROL_CLIPBOARD,PROJECT_CLIPBOARD,SIGNATURE_LIFECYCLE,GRAPH_MOVE,MULTI_EDIT),'语句/定义工作台仅明确原静态预览；提交请使用原CLI','E_READONLY')
         self.u.need(self.enabled() and not self.s.navigation_only and self.s.historical_pin is None,'标准历史/只读视图不能修改','E_READONLY')
     def q(self,pin,rel,**kw):return self.s.query(pin,{'relation':rel,'max_bytes':65536,**kw})
     def editable_definition(self,pin,f):
@@ -33,16 +34,20 @@ class Workbench:
             d=self.q(pin,'standard-workbench-definition',definition_id=f)
             self.u.need(d.get('locked_dependency')is False,'固定依赖只读，不能在应用工作区改写库；升级需明确独立事务','E_READONLY')
     def session(self):
-        x=self.s.cli('check',self.s.historical_pin);pin=x['program'];self.u.pin_exact(pin)
+        selected=self.s.historical_pin
+        if self.s.workspace_edit_profile==MULTI_EDIT:
+            if self.s.affected_goal_ui.enabled():selected=self.s.affected_goal_ui.current
+            self.u.need(selected is not None,'多入口只读导航需要明确本机当前目标目录Pin或历史Pin','E_PIN')
+        x=self.s.cli('check',selected);pin=x['program'];self.u.pin_exact(pin)
         q=self.q(pin,'standard-project');nav=self.q(pin,'standard-workbench-navigation',offset=0,limit=48)
         g=self.q(pin,'standard-workbench-evidence')
         self.u.need(q['transport_source_sha256']==x['core']['source_sha256']==g['transport_source_sha256']and g['checked_ir_sha256']==x['core']['checked_ir_sha256'],'标准源、实际checker与存储Gate不一致','E_PIN')
-        statement_cfg=self.u.read_json(self.s.args.workspace,16384)if self.s.workspace_edit_profile in (STATEMENT,DEFINITION,CLIPBOARD,CONTROL_CLIPBOARD,PROJECT_CLIPBOARD,SIGNATURE_LIFECYCLE,GRAPH_MOVE) else {}
+        statement_cfg=self.u.read_json(self.s.args.workspace,16384)if self.s.workspace_edit_profile in (STATEMENT,DEFINITION,CLIPBOARD,CONTROL_CLIPBOARD,PROJECT_CLIPBOARD,SIGNATURE_LIFECYCLE,GRAPH_MOVE,MULTI_EDIT) else {}
         editable=statement_cfg.get('writable')is True and not statement_cfg.get('frozen_head_sha256')and not self.s.navigation_only and self.s.historical_pin is None
         return {'ok':True,'program':pin,'standard_mode':True,'standard':standard_meta(self.s.workspace_edit_profile) if self.s.workspace_edit_profile in DIRECTS else standard_meta(),'project':q,'standard_navigation':nav,'gate_evidence':g,
-                'graph_goal_targets':self.s.graph_goal_ui.meta(pin),'graph_commit_enabled':self.s.graph_commit.enabled(),'graph_move_view':self.s.workspace_edit_profile==GRAPH_MOVE,'graph_move_preview':self.s.workspace_edit_profile==GRAPH_MOVE and editable,'connection_goal_tasks':self.s.connection_goal_ui.meta(pin),'signature_lifecycle':self.s.workspace_edit_profile in (SIGNATURE_LIFECYCLE,GRAPH_MOVE),'signature_lifecycle_preview':self.s.workspace_edit_profile in (SIGNATURE_LIFECYCLE,GRAPH_MOVE) and editable,'statement_view':self.s.workspace_edit_profile in (STATEMENT,CLIPBOARD,CONTROL_CLIPBOARD,PROJECT_CLIPBOARD,SIGNATURE_LIFECYCLE,GRAPH_MOVE),'clipboard_view':self.s.workspace_edit_profile in (CLIPBOARD,CONTROL_CLIPBOARD,PROJECT_CLIPBOARD,SIGNATURE_LIFECYCLE,GRAPH_MOVE),'control_clipboard':self.s.workspace_edit_profile in (CONTROL_CLIPBOARD,PROJECT_CLIPBOARD,SIGNATURE_LIFECYCLE,GRAPH_MOVE),'project_clipboard_view':self.s.workspace_edit_profile==PROJECT_CLIPBOARD,'project_clipboard_origins':self.s.project_clipboard.meta(pin),'clipboard_preview':self.s.workspace_edit_profile in (CLIPBOARD,CONTROL_CLIPBOARD,PROJECT_CLIPBOARD,SIGNATURE_LIFECYCLE,GRAPH_MOVE) and editable,'statement_preview':self.s.workspace_edit_profile in (STATEMENT,GRAPH_MOVE) and editable,'graph_variable_preview':self.s.workspace_edit_profile==GRAPH_MOVE and editable,'definition_view':self.s.workspace_edit_profile in (DEFINITION,GRAPH_MOVE),'definition_preview':self.s.workspace_edit_profile in (DEFINITION,GRAPH_MOVE) and editable,'history_view':self.s.standard_history.meta(pin),'entry':nav['entry'],'workspace':True,'workspace_kind':'flat','workspace_edit_profile':self.s.workspace_edit_profile,
-                'allow_commit':self.s.workspace_edit_profile not in (STATEMENT,DEFINITION,CLIPBOARD,CONTROL_CLIPBOARD,PROJECT_CLIPBOARD,SIGNATURE_LIFECYCLE,GRAPH_MOVE) and self.s.allow_commit and not self.s.navigation_only and self.s.historical_pin is None,'historical':self.s.historical_pin is not None,
-                'navigation_only':self.s.navigation_only or self.s.workspace_edit_profile in (STATEMENT,DEFINITION,CLIPBOARD,CONTROL_CLIPBOARD,PROJECT_CLIPBOARD,SIGNATURE_LIFECYCLE,GRAPH_MOVE),'allow_run':self.s.workspace_edit_profile not in (STATEMENT,DEFINITION,CLIPBOARD,CONTROL_CLIPBOARD,PROJECT_CLIPBOARD,SIGNATURE_LIFECYCLE,GRAPH_MOVE) and self.s.allow_run and not self.s.navigation_only and self.s.workspace_edit_profile!=VIRTUAL,
+                'affected_goal_targets':self.s.affected_goal_ui.meta(pin),'graph_goal_targets':self.s.graph_goal_ui.meta(pin),'graph_commit_enabled':self.s.graph_commit.enabled(),'graph_move_view':self.s.workspace_edit_profile==GRAPH_MOVE,'graph_move_preview':self.s.workspace_edit_profile==GRAPH_MOVE and editable,'connection_goal_tasks':self.s.connection_goal_ui.meta(pin),'signature_lifecycle':self.s.workspace_edit_profile in (SIGNATURE_LIFECYCLE,GRAPH_MOVE),'signature_lifecycle_preview':self.s.workspace_edit_profile in (SIGNATURE_LIFECYCLE,GRAPH_MOVE) and editable,'statement_view':self.s.workspace_edit_profile in (STATEMENT,CLIPBOARD,CONTROL_CLIPBOARD,PROJECT_CLIPBOARD,SIGNATURE_LIFECYCLE,GRAPH_MOVE),'clipboard_view':self.s.workspace_edit_profile in (CLIPBOARD,CONTROL_CLIPBOARD,PROJECT_CLIPBOARD,SIGNATURE_LIFECYCLE,GRAPH_MOVE),'control_clipboard':self.s.workspace_edit_profile in (CONTROL_CLIPBOARD,PROJECT_CLIPBOARD,SIGNATURE_LIFECYCLE,GRAPH_MOVE),'project_clipboard_view':self.s.workspace_edit_profile==PROJECT_CLIPBOARD,'project_clipboard_origins':self.s.project_clipboard.meta(pin),'clipboard_preview':self.s.workspace_edit_profile in (CLIPBOARD,CONTROL_CLIPBOARD,PROJECT_CLIPBOARD,SIGNATURE_LIFECYCLE,GRAPH_MOVE) and editable,'statement_preview':self.s.workspace_edit_profile in (STATEMENT,GRAPH_MOVE) and editable,'graph_variable_preview':self.s.workspace_edit_profile==GRAPH_MOVE and editable,'definition_view':self.s.workspace_edit_profile in (DEFINITION,GRAPH_MOVE),'definition_preview':self.s.workspace_edit_profile in (DEFINITION,GRAPH_MOVE) and editable,'history_view':self.s.standard_history.meta(pin),'entry':nav['entry'],'workspace':True,'workspace_kind':'flat','workspace_edit_profile':self.s.workspace_edit_profile,
+                'allow_commit':self.s.workspace_edit_profile not in (STATEMENT,DEFINITION,CLIPBOARD,CONTROL_CLIPBOARD,PROJECT_CLIPBOARD,SIGNATURE_LIFECYCLE,GRAPH_MOVE,MULTI_EDIT) and self.s.allow_commit and not self.s.navigation_only and self.s.historical_pin is None,'historical':self.s.historical_pin is not None,
+                'navigation_only':self.s.navigation_only or self.s.workspace_edit_profile in (STATEMENT,DEFINITION,CLIPBOARD,CONTROL_CLIPBOARD,PROJECT_CLIPBOARD,SIGNATURE_LIFECYCLE,GRAPH_MOVE,MULTI_EDIT),'allow_run':self.s.workspace_edit_profile not in (STATEMENT,DEFINITION,CLIPBOARD,CONTROL_CLIPBOARD,PROJECT_CLIPBOARD,SIGNATURE_LIFECYCLE,GRAPH_MOVE,MULTI_EDIT) and self.s.allow_run and not self.s.navigation_only and self.s.workspace_edit_profile!=VIRTUAL,
                 'flow_report':self.report(pin,g,q),'scope':'bounded actual standard source views; full source validation, no sparse read claim'}
     def report(self,pin,g,q):
         f=getattr(self.s.args,'standard_flow_report',None);h=getattr(self.s.args,'standard_flow_sha256',None)
@@ -89,6 +94,10 @@ class Workbench:
     def invoke(self,pin,body):
         self.u.need(self.enabled(),'仅标准工作区','E_SCOPE');self.u.pin_exact(pin)
         a=body.get('action')
+        if a in ('affected-goal-impact','affected-goal-review'):
+            return self.s.affected_goal_ui.invoke(pin,body)
+        if self.s.workspace_edit_profile==MULTI_EDIT:
+            self.u.need(a in ('navigation','definition','nodes','refs','node','roles','evidence'),'多入口目标审查只读，不授予运行/发布/批准','E_READONLY')
         if a in ('graph-goal-info','graph-goal-align','graph-goal-coverage','graph-goal-repair-preview'):
             return self.s.graph_goal_ui.invoke(pin,body)
         if a in ('graph-review-commit','graph-confirm-commit'):

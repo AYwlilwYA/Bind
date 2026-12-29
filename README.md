@@ -1,13 +1,13 @@
 # Bind
 
-**一门面向 AI 和人的对象图语言。** 当前实现 V67，统一冻结语言标准 Bind 0.1。函数、端口、调用各有稳定身份；改函数签名时不会自动猜新参数，原独立业务门禁通过后才能更新。
+**一门面向 AI 和人的对象图语言。** 当前实现 V68，统一冻结语言标准 Bind 0.1。函数、端口、调用各有稳定身份；改函数签名时不会自动猜新参数，原独立业务门禁通过后才能更新。
 
 ## 第一次使用：从零运行一个程序
 
 实测 Debian Linux x86-64（WSL、Windows、macOS 未独立验证）。按[工具链准备](v24/docs/SOURCE-TOOLCHAIN.zh-CN.md)核对原 GCC/G++、zlib，再在本源码仓库终端依次运行：
 
 ```sh
-python3 v24/install-pure-starter-v67.py "$HOME/bind-learn" --pure-libraries
+python3 v24/install-pure-starter-v68.py "$HOME/bind-learn" --pure-libraries
 B="$HOME/bind-learn/bind-public-cli-release-v24-next/bind"
 "$B" new-project --standard bind-0.1 --template hello --describe
 "$B" new-project --standard bind-0.1 --template hello --directory "$HOME/hello-bind" --demo-policy hello-exact-v1
@@ -15,15 +15,16 @@ cd "$HOME/hello-bind"
 "$B" run --standard bind-0.1 --workspace workspace.json --pin pin.json --args-file input.json
 ```
 
-看到 `hello bind` 就成功。若已有目录，换一个新名字；describe 只展示独立合成演示规则，明确接受该练习才建真实工程。重新开终端需重新设置 B。无需手写 JSON 语言源码。[完整入门：Hello、Add、Graph、源安装与操作](v24/docs/PURE-SOURCE-STARTER-V67.zh-CN.md)。
+看到 `hello bind` 就成功。若已有目录，换一个新名字；describe 只展示独立合成演示规则，明确接受该练习才建真实工程。重新开终端需重新设置 B。无需手写 JSON 语言源码。[完整入门：Hello、Add、Graph、源安装与操作](v24/docs/PURE-SOURCE-STARTER-V68.zh-CN.md)。
 
 ## 下一步：看图、编辑、自己的库、输出程序
 
-- [图形练习与语言说明](v24/docs/PURE-SOURCE-STARTER-V67.zh-CN.md)：运行 Graph 后启动本机 Studio，默认静态预览、真实小提交需明确授权及复核；不会自动批准业务。
+- [图形练习与语言说明](v24/docs/PURE-SOURCE-STARTER-V68.zh-CN.md)：运行 Graph 后启动本机 Studio，默认静态预览、真实小提交需明确授权及复核；不会自动批准业务。
 - [普通标准库四个真实练习](v24/docs/PURE-LIBRARY-STARTER-V64.zh-CN.md) · [库目录](v24/bind-v82-library-catalog/标准库目录.zh-CN.md) · [自己的本地库与精确升级](v24/bind-v89-project-library/README.zh-CN.md)。自家库统一工作流需相应精确完整或精简工具链。
 - [已审查 C 库](v24/bind-c-library-workflow-v87/README.md) · [已审查 JDK 对象库](v24/bind-java-library-workflow-v86/README.md) · [显式授权的有限本机HTTP](v24/bind-v90-http-loopback/README.zh-CN.md)。仅对应确切安装范围，默认无宿主grant，不提供任意DSO/JAR执行或网络权限。
-- 可选 `--native-scalars` [限定真实 ELF](v24/docs/NATIVE-SOURCE-STARTER-V67.zh-CN.md)、`--cpp-projects` [受限 C++20 多文件往返](v24/docs/CPP-SOURCE-STARTER-V67.zh-CN.md)、`--java-target` [实际 Java JAR](v24/docs/JAVA-SOURCE-STARTER-V67.zh-CN.md)。Java 仅受检普通标量与实际 OpenJDK21 模块，classfile52，不承诺 Java8/Android。
-- [独立文件工程](v24/docs/V65-FILE-WORKFLOW.zh-CN.md) · [当前能力与边界](v24/docs/V67-SOURCE-PREVIEW.zh-CN.md) · [完整或精简工具链获取/校验](v24/docs/STARTER-KIT.zh-CN.md)。本仓库是**原创源码预览**，目前无公开二进制 Release 附件；源入门不是完整历史安装，也不包含独立文件/目标观察宿主组件或完整 native kit。所有原 pin 与独立门禁保持。
+- [受限原生本机HTTP](v24/bind-v91-http-loopback-native/README.zh-CN.md) · [已有封闭SQLite能力](v24/bind-c-library-catalog-v88/README.md) · [多入口目标图形工作台](v24/bind-v99-affected-goal-studio/README.zh-CN.md)。使用当前准确精简或完整安装；公开源入门不含这些独立宿主/目标所需全部资产。
+- 可选 `--native-scalars` [限定真实 ELF](v24/docs/NATIVE-SOURCE-STARTER-V68.zh-CN.md)、`--cpp-projects` [受限 C++20 多文件往返](v24/docs/CPP-SOURCE-STARTER-V68.zh-CN.md)、`--java-target` [实际 Java JAR](v24/docs/JAVA-SOURCE-STARTER-V68.zh-CN.md)。Java 仅受检普通标量与实际 OpenJDK21 模块，classfile52，不承诺 Java8/Android。
+- [独立文件工程](v24/docs/V65-FILE-WORKFLOW.zh-CN.md) · [当前能力与边界](v24/docs/V68-SOURCE-PREVIEW.zh-CN.md) · [完整或精简工具链获取/校验](v24/docs/STARTER-KIT.zh-CN.md)。本仓库是**原创源码预览**，目前无公开二进制 Release 附件；源入门不是完整历史安装，也不包含独立文件/目标观察宿主组件或完整 native kit。所有原 pin 与独立门禁保持。
 
 **An AI-native object-graph programming language for semantic constraints and native compilation.**
 

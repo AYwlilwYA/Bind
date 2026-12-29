@@ -672,7 +672,7 @@ def parser():
     language_translation.register(subs,CORE_DEFAULT)
     text_projection_cli.register(subs)
     c_declaration_cli.register(subs)
-    need(rawsha(HERE/'c_library_cli.py')=='417b92ea9b79f4c8508dd229160fc56c7d3a29333ab585c80e47c81d563ebc63','E_ENGINE','exact C library workflow component differs')
+    need(rawsha(HERE/'c_library_cli.py')=='10aa19dfe32deb16e22dbbd069a0eb7cfb7979aa6f988ba915d78c2811f9b466','E_ENGINE','exact C library workflow component differs')
     import c_library_cli
     c_library_cli.register(subs)
     goal_operations.register(subs)
@@ -1156,6 +1156,9 @@ def compile_direct(args,program,source,ws,work):
         elif engine_hash=='99bb463fe1c24dbe3d0c7bfc37ffd8c2410b9bb96d5b60eb9cc3997a7087076c':
             helper=ROOT/'bind-native-v48-list-concat-next/shared_native_compile.py'
             expected_helper='5db889cab0b7cea74c0601af6b41c009997d715d287017714143d5375ac2094f'
+        elif engine_hash=='6064c4c634bc0030d08c2fc25cc75a1bddb0738c14dbd732d0b9bec3277cbfc9':
+            helper=ROOT/'bind-v91-http-loopback-native/shared_native_compile.py'
+            expected_helper='8d921e7014399e288081c4bd8543ac7f607a8ef1188fb97a93d9ab4d306298ec'
         elif engine_hash=='304d74ecca336586a07d9cdb972bcc51a7ce66afee69b04ccd3b3fff0ec01c66':
             helper=ROOT/'bind-native-v44-atomic-output-next/shared_native_compile.py'
             expected_helper='acb7f8ae5b23237fc268ac889dce5eaff705f24bea9bffd9e98678769a8bb66d'
@@ -1521,7 +1524,7 @@ def composed_source_query(ws,program,source,req,auth,gate,context_options=None):
 def main():
     main_parser=parser();args=main_parser.parse_args()
     if args.command=='compile' and getattr(args,'core_sha256',None)=='6064c4c634bc0030d08c2fc25cc75a1bddb0738c14dbd732d0b9bec3277cbfc9':
-        need(False,'E_TARGET_UNSUPPORTED','loopback transport has independently checked interpreted execution only; no matched native runtime kit')
+        need(args.emit=='shared-native-executable' and args.workspace is None and not args.standard,'E_TARGET_UNSUPPORTED','loopback native requires explicit detached source/linked package and matched shared-native-executable kit')
     if args.command=='run' and ('stdlib-http-loopback' in args.allow_host or any(getattr(args,k,None) is not None for k in ('loopback_port','loopback_timeout_ms','loopback_max_response'))):
         need(args.allow_host==['stdlib-http-loopback'] and all(getattr(args,k,None) is not None for k in ('loopback_port','loopback_timeout_ms','loopback_max_response')),'E_FFI_DENIED','explicit single loopback grant, port, total timeout and response bound required')
         need(1<=args.loopback_port<=65535 and 1<=args.loopback_timeout_ms<=10000 and 1<=args.loopback_max_response<=4096,'E_INPUT','explicit loopback endpoint bounds exceeded')
@@ -1656,7 +1659,7 @@ def main():
     if args.command=='typed-signature':return typed_signature.invoke(args,Workspace,exact_config,read_json,request_value)
     if args.command=='signature':return signature_draft.invoke(args,Workspace,exact_config,read_json,request_value)
     if args.command=='c-library':
-        need(rawsha(HERE/'c_library_cli.py')=='417b92ea9b79f4c8508dd229160fc56c7d3a29333ab585c80e47c81d563ebc63','E_ENGINE','exact C library workflow component differs')
+        need(rawsha(HERE/'c_library_cli.py')=='10aa19dfe32deb16e22dbbd069a0eb7cfb7979aa6f988ba915d78c2811f9b466','E_ENGINE','exact C library workflow component differs')
         import c_library_cli
         return c_library_cli.invoke(args,root=ROOT,read_json=read_json,canon=canon,publish_files=publish_files,need=need)
     if args.command=='inspect-c-declaration':return c_declaration_cli.invoke(args,parse=parse,canon=canon,publish_files=publish_files,need=need)
@@ -1999,7 +2002,9 @@ def main():
                             from standard_view_query import query as role_query
                         else:from standard_statement_project import query as role_query
                     elif ws.c['edit_profile']=='standard-0.1-workbench-direct-multi-entry-edit':
-                        from standard_multi_edit import query as role_query
+                        if isinstance(req,dict)and req.get('relation')in ('standard-workbench-navigation','standard-workbench-definition','standard-workbench-roles','standard-workbench-evidence'):
+                            from standard_view_query import query as role_query
+                        else:from standard_multi_edit import query as role_query
                     elif ws.c['edit_profile'] in ('standard-0.1-workbench-direct-multi-entry-exported','standard-0.1-workbench-direct-multi-entry'):
                         if isinstance(req,dict)and req.get('relation')in ('standard-workbench-navigation','standard-workbench-definition','standard-workbench-roles','standard-workbench-evidence'):
                             from standard_view_query import query as role_query

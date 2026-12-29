@@ -88,6 +88,14 @@ def query(s,req):
         from flat_profile import file_sha
         import standard_statement_project as statement
         need(s['engine_pins'].get('stable_statement_editor')==file_sha(Path(statement.__file__).resolve()),'E_PIN','exact accepted statement editor component differs')
+    elif implementation=='standard-0.1-workbench-direct-multi-entry-edit':
+        import standard_multi_edit as multi
+        from standard_direct_large import wire_from_direct,defs_raw
+        from standard_large_project import views as matching_views
+        from pathlib import Path
+        from flat_profile import file_sha
+        need(s['engine_pins'].get('multi_entry_graph_editor')==file_sha(Path(multi.__file__).resolve()) and src['role_scope']==[] and src['types']=={},'E_SCOPE','exact ordinary role-free multi-entry read-only source view required')
+        direct_query=multi.query
     elif implementation=='standard-0.1-workbench-direct-multi-entry-exported':
         import standard_multi_entry_exported as multi
         from standard_direct_large import wire_from_direct,defs_raw
