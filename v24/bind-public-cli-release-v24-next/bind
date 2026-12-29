@@ -692,6 +692,9 @@ def parser():
     need(rawsha(HERE/'c_library_cli.py')=='10aa19dfe32deb16e22dbbd069a0eb7cfb7979aa6f988ba915d78c2811f9b466','E_ENGINE','exact C library workflow component differs')
     import c_library_cli
     c_library_cli.register(subs)
+    need(rawsha(HERE/'typescript_sdk_cli.py')=='d0fa4bb9976c726e587b49c170cdc2d0cabdc2b83b317b3961055894a6cd758a','E_ENGINE','exact TypeScript SDK setup component differs')
+    import typescript_sdk_cli
+    typescript_sdk_cli.register(subs)
     goal_operations.register(subs)
     td=subs.add_parser('typed-goal-diagram',help='freshly verify exact independent typed goal and actual evidence; render target/comparison DOT and SVG')
     td.add_argument('--source',type=Path,required=True);td.add_argument('--store',type=Path,required=True);td.add_argument('--revision',type=int,required=True);td.add_argument('--approved-target-sha256',required=True);td.add_argument('--evidence',type=Path,required=True);td.add_argument('--evidence-sha256');td.add_argument('--output',type=Path,required=True)
@@ -721,6 +724,8 @@ def parser():
     standard_branch_coverage.register(subs)
     import standard_multi_goal_workflow
     standard_multi_goal_workflow.register(subs)
+    import standard_multi_threshold_goal_repair
+    standard_multi_threshold_goal_repair.register(subs)
     import standard_affected_goal_review
     standard_affected_goal_review.register(subs)
     import standard_goal_revision_review
@@ -1767,6 +1772,10 @@ def main():
     if args.command=='typed-signature-delete':return typed_signature_delete.invoke(args,Workspace,exact_config,read_json,request_value)
     if args.command=='typed-signature':return typed_signature.invoke(args,Workspace,exact_config,read_json,request_value)
     if args.command=='signature':return signature_draft.invoke(args,Workspace,exact_config,read_json,request_value)
+    if args.command=='typescript-sdk':
+        need(rawsha(HERE/'typescript_sdk_cli.py')=='d0fa4bb9976c726e587b49c170cdc2d0cabdc2b83b317b3961055894a6cd758a','E_ENGINE','exact TypeScript SDK setup component differs')
+        import typescript_sdk_cli
+        return typescript_sdk_cli.invoke(args,root=ROOT,need=need,publish_files=publish_files)
     if args.command=='c-library':
         need(rawsha(HERE/'c_library_cli.py')=='10aa19dfe32deb16e22dbbd069a0eb7cfb7979aa6f988ba915d78c2811f9b466','E_ENGINE','exact C library workflow component differs')
         import c_library_cli
@@ -1848,6 +1857,9 @@ def main():
     if args.command=='standard-affected-goal-review':
         import standard_affected_goal_review
         return standard_affected_goal_review.invoke(args,Workspace,exact_config,read_json,HERE/'bind')
+    if args.command=='standard-multi-threshold-goal-repair':
+        import standard_multi_threshold_goal_repair
+        return standard_multi_threshold_goal_repair.invoke(args,Workspace,exact_config,read_json,HERE/'bind')
     if args.command=='standard-multi-goal-workflow':
         import standard_multi_goal_workflow
         return standard_multi_goal_workflow.invoke(args,Workspace,exact_config,read_json,HERE/'bind')

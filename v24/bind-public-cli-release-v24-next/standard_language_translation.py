@@ -120,7 +120,7 @@ def invoke(a,*,root,bounded,need,canon,parse,legacy,core_identity,file_pin,pin_v
   import c_embedded_array_cli
   return c_embedded_array_cli.invoke(a,root=root,bounded=bounded,need=need,canon=canon,parse=parse,preflight=preflight,publish_files=publish_files)
  if a.profile=='typescript-discriminated-project-v1':
-  need(h((Path(__file__).resolve().parent/'ts_sum_project_cli.py').read_bytes())=='310aafd20583d0eda7cfcf09c5a873b2267cc5b95e58c7d50c9bff9d63bee721','E_ENGINE','exact official TS discriminated project adapter differs')
+  need(h((Path(__file__).resolve().parent/'ts_sum_project_cli.py').read_bytes())=='f5dfb8928e6e88f68bc78e4d572ab4dad2008f7a9b29071986e96cd1445e6a44','E_ENGINE','exact official TS discriminated project adapter differs')
   import ts_sum_project_cli
   return ts_sum_project_cli.invoke(a,root=root,bounded=bounded,need=need,canon=canon,parse=parse,preflight=preflight,publish_files=publish_files)
  if a.profile=='typescript-readonly-generic-project-v1':

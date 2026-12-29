@@ -4,14 +4,14 @@ import hashlib,json,os,re,subprocess,sys,tempfile
 import direct_translation_candidate as direct
 from normalize_translation_candidate import NORMATIVE_SHA
 PROFILE='typescript-discriminated-project-v1'
-IMPORT_SHA='6113358c5e64f309d3f11cad88ce439a203fb0ac013e14f83668365fdba4691e'
-EMIT_SHA='af4f2747c831f9db6bf9a147298d1ee39ba97d296d3535d5192e8771f71be7b1'
+IMPORT_SHA='ea3895c92bfcf85ecb57337e12e67db4250da02f234a7d33545d9e3f71d2940b'
+EMIT_SHA='b820147658671144c913f950f7bc57bfe96c29dcf72809acbaea03257d77ad2d'
 VALUE_SHA='b1fbfb2cb0cc02d03766d8616e2f0b0fb28f9615c926fcf1f20b1ca5da3701f0'
 I64_SHA='b9b9b4553e142f6e67d315e1fe726894237157951fe06fdd15cbc1bf560efa86'
 PREP_SHA='247c41d8681f65c23c72246008b49793649aca41703749dd9053e67b56813068'
 def h(b):return hashlib.sha256(b).hexdigest()
 def invoke(a,*,root,bounded,need,canon,parse,preflight,publish_files):
- comp=root/'bind-typescript-discriminated-v71';vendor=root/'bind-typescript-ast-v27';sdk={'bind_i64.mts':vendor/'bind_i64.mts','bind_value.mts':comp/'bind_value.mts'}
+ comp=root/'bind-typescript-discriminated-v99';vendor=root/'bind-typescript-ast-v27';sdk={'bind_i64.mts':vendor/'bind_i64.mts','bind_value.mts':comp/'bind_value.mts'}
  for p,sha0 in ((comp/'import_sum_ts.cjs',IMPORT_SHA),(comp/'emit_sum_ts.py',EMIT_SHA),(sdk['bind_i64.mts'],I64_SHA),(sdk['bind_value.mts'],VALUE_SHA),(vendor/'prepare_vendor.py',PREP_SHA)):
   need(p.is_file()and h(p.read_bytes())==sha0,'E_ENGINE','exact original official TS adapter dependency differs')
  need('emit_sum_ts' not in sys.modules,'E_ENGINE','fresh isolated official TS project adapter')

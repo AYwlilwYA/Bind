@@ -53,6 +53,9 @@ def register(subs):
  n.add_argument('--accept-example-policy',action='store_true',help='Accept only the displayed synthetic practice cases')
  local=q.add_parser('rules',help='Review a local independent policy and its exact digest; no approval')
  local.add_argument('--policy',type=Path,default=Path('policy.json'))
+ local=q.add_parser('plan',help='Read-only exact ordinary pure single-root source admission; no approval or project creation')
+ local.add_argument('--source',type=Path,default=Path('app.bind.json'))
+ local.add_argument('--policy',type=Path,default=Path('policy.json'))
  local=q.add_parser('start',help='Start a new standard workspace from local source + explicitly approved rules; never overwrite or migrate')
  local.add_argument('--source',type=Path,default=Path('app.bind.json'))
  local.add_argument('--policy',type=Path,default=Path('policy.json'))
@@ -198,7 +201,7 @@ def native_test(result,profile):
    return {'profile':profile,'status':'failed','stage':'actual_run','code':y.get('code','E_VALIDATOR'),'error':'Actual compiled add did not return 5'},1
   return {'profile':profile,'status':'actual_compile_and_run_pass','native_value':5,'artifact_sha256':digest(elf),'manifest_sha256':digest(receipt),'source_sha256':digest(demo/'main.bind.json'),'scope':'Verified only this temporary ordinary pure file program, not existing constrained workspaces or every feature; temporary outputs removed'},0
 
-LOCAL_ACTIONS=('rules','start','run','compile','graph','preview','commit','current-pin','snapshot-source')
+LOCAL_ACTIONS=('rules','plan','start','run','compile','graph','preview','commit','current-pin','snapshot-source')
 def policy_read(path):
  # Match canonical JSON hashing used by original approval module, but never
  # claim these rules approved or semantically valid from parsing alone.
@@ -219,6 +222,61 @@ def policy_read(path):
  if not isinstance(v,dict)or v.get('schema')!='bind-approved-flat-workspace-v1' or not isinstance(v.get('cases'),list):raise ValueError('expected original independent workspace policy')
  raw=json.dumps(v,sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False).encode()
  return v,hashlib.sha256(raw).hexdigest()
+
+def new_source_snapshot(path):
+ # This is input capture, not a second persistent authority. The strict
+ # checker and delegated init consume the very same private temporary bytes.
+ def pairs(xs):
+  d={}
+  for k,v in xs:
+   if k in d:raise ValueError('duplicate JSON key')
+   d[k]=v
+  return d
+ def invalid(x):raise ValueError('nonfinite JSON value')
+ fd=os.open(path,os.O_RDONLY|os.O_CLOEXEC|os.O_NONBLOCK)
+ with os.fdopen(fd,'rb')as f:
+  a=os.fstat(f.fileno())
+  if not stat.S_ISREG(a.st_mode)or a.st_size>8*1024*1024:raise ValueError('expected bounded regular canonical source JSON')
+  raw=f.read(8*1024*1024+1);b=os.fstat(f.fileno())
+ def identity(x):return (x.st_dev,x.st_ino,x.st_size,x.st_mtime_ns,x.st_ctime_ns)
+ if len(raw)>8*1024*1024 or identity(a)!=identity(b)or identity(b)!=identity(path.stat()):raise ValueError('source changed during exact input capture')
+ source=json.loads(raw,object_pairs_hook=pairs,parse_constant=invalid)
+ return source,raw
+
+def pure_single_root(source,rules):
+ # Reject unknown execution, constraints, ambiguous roots or callable source.
+ # Does not validate source or grant any scope; exact check/init still required.
+ if not isinstance(source,dict)or source.get('schema')!=standard_entry.SOURCE_SCHEMA or source.get('constraints') or 'execution'in rules:return None
+ if source.get('port_encoding')!=standard_entry.DIRECT_ENCODING or source.get('invoke_encoding')!=standard_entry.INVOKE_ENCODING:return None
+ roles=source.get('role_scope');entry=source.get('entry');cases=rules.get('cases')
+ if not isinstance(roles,list)or not isinstance(entry,dict)or not isinstance(cases,list)or not cases:return None
+ if set(entry)!={'package','version','def'}or not all(isinstance(v,str)and v for v in entry.values()):return None
+ root=entry['package']+'@'+entry['version']+'::'+entry['def']
+ if any(not isinstance(c,dict)or c.get('entry')!=root for c in cases):return None
+ return root
+
+def plan_pure_source(entry,path,source,raw,rules,h):
+ root=pure_single_root(source,rules)
+ if root is None:return fail('E_SCOPE','This read-only plan only covers one ordinary pure direct-static root; use the existing explicit standard workflow for other scopes. No permission or approval inferred.')
+ # The default checker is still authoritative. The only fallback is its exact
+ # known old role/keep refusal, and then the existing strict role-control check.
+ x,rc=delegation(entry,'check','--standard','bind-0.1','--source',path)
+ chosen='ordinary';default_refusal=None
+ if rc or not x.get('ok'):
+  if not (source['role_scope'] and x.get('code')=='E_SCOPE'and x.get('error')=='only existing once activation in role block'):
+   return x,rc or 1
+  default_refusal={'code':x['code'],'error':x['error']}
+  x,rc=delegation(entry,'check','--standard','bind-0.1','--role-control','--source',path)
+  if rc or not x.get('ok'):return {**x,'default_refusal':default_refusal,'approval_granted':False,'workspace_created':False},rc or 1
+  chosen='role_control'
+ c=x.get('core',{});p=x.get('program',{});st=x.get('standard',{})
+ # Never interpret a receipt as a grant or accepted Store. Bind exactly the
+ # canonical source hash, standard, core, entry and actual independent IR.
+ source_sha=hashlib.sha256(json.dumps(source,sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False).encode()).hexdigest()
+ if not(x.get('business_accepted')is False and x.get('workspace_created')is False and p.get('store_id')is None and p.get('snapshot_sha256')is None and p.get('source_sha256')==source_sha and st.get('id')==standard_entry.STANDARD and st.get('normative_sha256')==standard_entry.NORMATIVE_SHA256 and x.get('engine',{}).get('sha256')==standard_entry.CORE_SHA and c.get('entry')==root and type(c.get('effect_mask'))is int and c['effect_mask']==0 and c.get('requires_atomic')is False and c.get('may_pause')is False and c.get('independent_transport_verified')is True and c.get('checked_ir_serializable')is True and isinstance(c.get('checked_ir_sha256'),str)and re.fullmatch(r'[0-9a-f]{64}',c['checked_ir_sha256']) and (chosen!='role_control' or st==standard_entry.standard_meta(standard_entry.ROLE_CONTROL))):
+  return fail('E_ENGINE','Exact read-only pure source preflight evidence differs; no scope selected')
+ if digest(path)!=hashlib.sha256(raw).hexdigest():return fail('E_STALE','Captured canonical source changed during exact preflight')
+ return {'ok':True,'schema':'bind-project-pure-admission-plan-v1','standard':standard_entry.STANDARD,'normative_sha256':standard_entry.NORMATIVE_SHA256,'selection':chosen,'source_sha256':source_sha,'input_bytes_sha256':hashlib.sha256(raw).hexdigest(),'policy_sha256':h,'entry':root,'checked_ir_sha256':c['checked_ir_sha256'],'original_case_count':len(rules['cases']),'default_refusal':default_refusal,'business_accepted':False,'approval_granted':False,'workspace_created':False,'scope':'Read-only exact pure source preflight only; project start repeats admission as needed and the original independent full Gate before accepting a new Store. No host permission, editor promotion or migration.'},0
 
 def save_exact_pin(path,pin):
  # Same-directory exclusive publish; no replace even if another writer races.
@@ -242,17 +300,49 @@ def local_project(a,result,Workspace=None,exact_config=None,read_json=None):
  entry=result['current_cli'];cwd=Path.cwd()
  if cwd.is_relative_to(Path(result['root'])):return fail('E_SCOPE','Use an ordinary project directory outside the installed kit')
  workspace=cwd/'workspace.json';pin=cwd/'pin.json';db=cwd/'program.sqlite'
- if a.project_action in ('rules','start'):
+ if a.project_action in ('rules','plan','start'):
   try:rules,h=policy_read(a.policy)
   except (OSError,ValueError,TypeError)as e:return fail('E_POLICY','Cannot read exact independent policy: '+str(e))
   if a.project_action=='rules':return {'ok':True,'policy':rules,'policy_sha256':h,'approval_granted':False,'scope':'Read-only policy review; not validation, authorization or execution'},0
-  if a.approved_spec_sha256!=h:return fail('E_PIN','Explicit policy digest differs from independently supplied rules; review again')
+  if a.project_action=='start'and a.approved_spec_sha256!=h:return fail('E_PIN','Explicit policy digest differs from independently supplied rules; review again')
   if any(os.path.lexists(x)for x in (workspace,db,pin)):return fail('E_OUTPUT','New local project requires absent workspace.json, program.sqlite and pin.json; changed rules require separate explicit new authority')
-  args=['init','--standard','bind-0.1','--source',a.source,'--workspace',workspace,'--database',db,'--policy',a.policy,'--approved-spec-sha256',h]
-  if a.edit_graph:args+=['--graph-move-editor']
-  if a.edit_multi_entry:args+=['--multi-entry-editor']
-  x,rc=delegation(entry,*args)
-  if rc or not x.get('ok'):return x,rc or 1
+  args=['init','--standard','bind-0.1','--workspace',workspace,'--database',db,'--policy',a.policy,'--approved-spec-sha256',h]
+  if getattr(a,'edit_graph',False):args+=['--graph-move-editor']
+  if getattr(a,'edit_multi_entry',False):args+=['--multi-entry-editor']
+  # Preserve explicit old workflows; only a new ordinary role source can
+  # ask the original pure checker for a deterministic compatible execution scope.
+  if a.project_action=='plan' or (not getattr(a,'edit_graph',False)and not getattr(a,'edit_multi_entry',False)and 'execution'not in rules):
+   try:source,raw=new_source_snapshot(a.source)
+   except (OSError,ValueError,TypeError)as e:return fail('E_INPUT','Cannot capture exact canonical source: '+str(e))
+   eligible=pure_single_root(source,rules)
+   if a.project_action=='plan' or (eligible is not None and source['role_scope']):
+    with tempfile.TemporaryDirectory(prefix='bind-new-pure-source-')as td:
+     captured=Path(td)/'source.json';captured.write_bytes(raw)
+     selection,rc=plan_pure_source(entry,captured,source,raw,rules,h)
+     if a.project_action=='plan' or rc:return selection,rc
+     if selection['selection']=='role_control':args+=['--role-control']
+     # Source/policy are checked again by original init. Policy retains its
+     # original path; the captured source never persists as another authority.
+     x,rc=delegation(entry,*args,'--source',captured)
+    if not rc and x.get('ok'):x['pure_admission_plan']=selection
+   elif (eligible is None and isinstance(source,dict)and source.get('schema')==standard_entry.SOURCE_SCHEMA and source.get('port_encoding')==standard_entry.DIRECT_ENCODING and source.get('invoke_encoding')==standard_entry.INVOKE_ENCODING and source.get('role_scope')and not source.get('constraints')):
+    # Preserve old supported multi-root sources, but do not create even a
+    # placeholder database for an already known role-control ambiguity.
+    with tempfile.TemporaryDirectory(prefix='bind-new-pure-source-')as td:
+     captured=Path(td)/'source.json';captured.write_bytes(raw)
+     default,dr=delegation(entry,'check','--standard','bind-0.1','--source',captured)
+     if dr and default.get('code')=='E_SCOPE' and default.get('error')=='only existing once activation in role block':
+      return fail('E_SCOPE','Role-control automatic admission is limited to one exact independently specified ordinary root; no scope guessed, review the project rules.',default_refusal=default,approval_granted=False,workspace_created=False)
+    x,rc=delegation(entry,*args,'--source',a.source)
+   else:x,rc=delegation(entry,*args,'--source',a.source)
+  else:x,rc=delegation(entry,*args,'--source',a.source)
+  if rc or not x.get('ok'):
+   # Do not remove or reinterpret files after original init refusal. Some
+   # original Gate failures leave an unaccepted SQLite placeholder; the
+   # user needs to know why the new-directory guard will refuse a retry.
+   if os.path.lexists(db)and not os.path.lexists(workspace)and not os.path.lexists(pin):
+    return {**x,'local_init_refusal':{'database_path_present':str(db),'workspace_created':False,'pin_file_written':False,'next':'Original init refused. No workspace or Pin was published. The database path remains; use a new local project directory after reviewing the rules. No automatic cleanup or retry.'}},rc or 1
+   return x,rc or 1
   try:save_exact_pin(pin,x['program'])
   except (KeyError,ValueError,OSError)as e:return fail('E_OUTPUT','Original init succeeded; pin file was not published, use explicit current-pin to a new file',accepted_program=x.get('program'),accepted_workspace=str(workspace))
   return {**x,'local_pin_file':str(pin),'local_workspace':str(workspace),'local_workflow':'Original exact independent Gate; same accepted authority'},0
