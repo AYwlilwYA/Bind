@@ -140,7 +140,7 @@ def invoke(a,*,root,bounded,need,canon,parse,legacy,core_identity,file_pin,pin_v
   import java_adt_cli
   return java_adt_cli.invoke(a,root=root,bounded=bounded,need=need,canon=canon,parse=parse,preflight=preflight,publish_files=publish_files)
  if a.profile=='java-javac21-record-project':
-  need(h((Path(__file__).resolve().parent/'java_record_project_cli.py').read_bytes())=='b234926c7ba7a07a955711cbafeec9d3d909c9854c588e9d50afd66c0999a8aa','E_ENGINE','exact Java record project adapter differs')
+  need(h((Path(__file__).resolve().parent/'java_record_project_cli.py').read_bytes())=='0b483f3c7fe1cf03c8a011145e021c5cd9b2d496921561f7e10d6301f3d64f0d','E_ENGINE','exact Java record project adapter differs')
   import java_record_project_cli
   return java_record_project_cli.invoke(a,root=root,bounded=bounded,need=need,canon=canon,parse=parse,preflight=preflight,publish_files=publish_files)
  if a.profile=='java-javac21-record-value':
