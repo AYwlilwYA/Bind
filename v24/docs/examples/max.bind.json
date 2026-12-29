@@ -1,0 +1,1 @@
+{"schema":1,"entry":"max","defs":{"max":{"params":{"a":"i64","b":"i64"},"returns":"i64","body":[{"op":"activate","mode":"once","cond":{"op":"prim","name":"gt","args":[{"op":"ref","id":"a"},{"op":"ref","id":"b"}]},"body":[{"op":"end","value":{"op":"ref","id":"a"}}],"else":[{"op":"end","value":{"op":"ref","id":"b"}}]}]}}}

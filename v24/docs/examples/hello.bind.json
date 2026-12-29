@@ -1,0 +1,1 @@
+{"schema":1,"entry":"main","defs":{"main":{"params":{},"returns":"text","body":[{"op":"end","value":{"op":"const","value":"hello bind"}}]}}}

@@ -1,5 +1,7 @@
 # Bind V26 incremental source preview
 
+**New to Bind? [中文新手从零开始](docs/START-HERE.zh-CN.md) · [语言指南](docs/LANGUAGE-GUIDE.zh-CN.md) · [操作手册](docs/OPERATIONS.zh-CN.md) · [AI指南](docs/AI-GUIDE.md).**
+
 This source tree reuses the V24 source-preview directory name for compatibility; it now carries the V26 increment. V24 and V25 previews remain in earlier Git commits. This is not the full historical V26 runtime/evidence kit or a production release. The repository's original MITNC-1.0 license remains in effect for original Bind work. Vendored pycparser is under its own accompanying license.
 
 ## Build and smoke test (Linux AMD64)

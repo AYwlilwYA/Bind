@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "entry": "main",
+  "defs": {
+    "add": {
+      "params": {"a":"i64","b":"i64"},
+      "returns":"i64",
+      "body":[{"op":"end","value":{"op":"prim","name":"add","args":[{"op":"ref","id":"a"},{"op":"ref","id":"b"}]}}]
+    },
+    "main": {
+      "params":{"x":"i64","y":"i64"},
+      "returns":"i64",
+      "body":[
+        {"op":"bind","target":"result","value":{"op":"call","target":"add","args":[{"port":"a","value":{"op":"ref","id":"x"}},{"port":"b","value":{"op":"ref","id":"y"}}]}},
+        {"op":"end","value":{"op":"ref","id":"result"}}
+      ]
+    }
+  }
+}

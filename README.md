@@ -1,5 +1,21 @@
 # Bind
 
+## 中文新手入口（第一次使用 Bind）
+
+没学过编程，也可以先从实际运行第一个程序开始。
+
+- [从零开始：安装、运行、看懂和编辑第一个程序](v24/docs/START-HERE.zh-CN.md)
+- [语言入门：数据、函数、分支、循环、库与兼容](v24/docs/LANGUAGE-GUIDE.zh-CN.md)
+- [操作手册：按任务查找命令](v24/docs/OPERATIONS.zh-CN.md)
+- [给 AI 开发者的操作指南](v24/docs/AI-GUIDE.md)
+- [配套可运行示例](v24/docs/examples)
+
+**直接使用与源码预览不同。** 推荐新手使用已验证完整 Linux/WSL 开发包；本 GitHub 仓库是源码预览，需要自行编译，且某些精确运行时、Studio 和目标编译配置仍需要完整 kit。请按教程选择，不要使用下方历史 V1.1 快速开始作为当前入门。
+
+## Start here
+
+The [Chinese beginner guide](v24/docs/START-HERE.zh-CN.md) explains installation and the first runnable program. The current source preview is [documented here](v24/README.md); it is not a complete installed historical kit.
+
 **An AI-native object-graph programming language for semantic constraints and native compilation.**
 
 Bind represents a program as structured definitions, stable references, typed ports, local operations, and activation relationships. The graph is the program body; text, dependency maps, and future visual views are projections.
@@ -16,11 +32,11 @@ Bind represents a program as structured definitions, stable references, typed po
 
 The [V26 incremental source preview](v24/README.md) extends the independently built V24 core and V25 command with closed Sum/Map JavaScript and scalar C target generation, C declaration inspection, actual goal-diff, derived signature Studio editing, and a separately buildable invariant-join type increment. It is not the full historical V26 runtime kit; exact-pinned optional profiles require separately installed verified artifacts. The original V1.1 quickstart below is unchanged.
 
-## Status: V1.1 (experimental)
+## Historical initial implementation: V1.1 (experimental)
 
 The initial native implementation targets Linux x86-64. It is implemented in C++20/C11, with a frozen Python reference implementation for differential testing. The full self-hosted compiler, broader standard library, graphical editor, and platform adapters are being developed separately. This is not yet a production-ready replacement for established languages.
 
-## Quickstart
+## Historical V1.1 quickstart (not current version)
 
 Requirements: Linux x86-64, a C++20 compiler (GCC), C11 compiler, make, Python 3 for tests, and the SQLite shared library.
 
