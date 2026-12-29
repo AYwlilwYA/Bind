@@ -657,6 +657,9 @@ def parser():
             q.add_argument('--allow-host',action='append',default=[],help='trusted host profile; exact selected core validates authority (default deny)')
             q.add_argument('--stdlib-input',type=Path)
             q.add_argument('--stdlib-output',type=Path)
+            q.add_argument('--loopback-port',type=int,help='explicit 127.0.0.1 port for the single loopback transport capability')
+            q.add_argument('--loopback-timeout-ms',type=int,help='explicit total exchange deadline (1..10000 ms)')
+            q.add_argument('--loopback-max-response',type=int,help='explicit maximum loopback response bytes (1..4096)')
             q.add_argument('--sqlite-input',type=Path,help='explicit immutable standalone SQLite snapshot input')
             q.add_argument('--sqlite-output',type=Path,help='exclusive new SQLite snapshot output')
             a=q.add_mutually_exclusive_group();a.add_argument('--args');a.add_argument('--args-file',type=Path)
@@ -669,6 +672,9 @@ def parser():
     language_translation.register(subs,CORE_DEFAULT)
     text_projection_cli.register(subs)
     c_declaration_cli.register(subs)
+    need(rawsha(HERE/'c_library_cli.py')=='417b92ea9b79f4c8508dd229160fc56c7d3a29333ab585c80e47c81d563ebc63','E_ENGINE','exact C library workflow component differs')
+    import c_library_cli
+    c_library_cli.register(subs)
     goal_operations.register(subs)
     td=subs.add_parser('typed-goal-diagram',help='freshly verify exact independent typed goal and actual evidence; render target/comparison DOT and SVG')
     td.add_argument('--source',type=Path,required=True);td.add_argument('--store',type=Path,required=True);td.add_argument('--revision',type=int,required=True);td.add_argument('--approved-target-sha256',required=True);td.add_argument('--evidence',type=Path,required=True);td.add_argument('--evidence-sha256');td.add_argument('--output',type=Path,required=True)
@@ -694,6 +700,8 @@ def parser():
     standard_branch_coverage.register(subs)
     import standard_multi_goal_workflow
     standard_multi_goal_workflow.register(subs)
+    import standard_affected_goal_review
+    standard_affected_goal_review.register(subs)
     import standard_goal_revision_review
     standard_goal_revision_review.register(subs)
     import standard_role_goal_workflow
@@ -751,6 +759,9 @@ def parser():
     node_definition.register(subs)
     node_fork.register(subs)
     package_resolution.register(subs)
+    need(rawsha(HERE/'java_library_cli.py')=='c918a3230086d96d4254b0adeb2955030124f4378ee33de8c28d46028551d376','E_ENGINE','exact Java library workflow component differs')
+    import java_library_cli
+    java_library_cli.register(subs)
     package_distribution.register(subs)
     js_target_cli.register(subs,CORE_DEFAULT)
     large_native_cli.register(subs)
@@ -1003,7 +1014,7 @@ def invoke_core(args,program,source,ws,work):
         grants=args.allow_host
         need(len(set(grants))==len(grants),'E_INPUT','duplicate host grant profile')
         for grant in grants:cmd+=['--allow-host',grant]
-        for flag in ('stdlib_input','stdlib_output'):
+        for flag in ('stdlib_input','stdlib_output','loopback_port','loopback_timeout_ms','loopback_max_response'):
             val=getattr(args,flag)
             if val is not None:cmd+=['--'+flag.replace('_','-'),str(val)]
         if snapshot_requested:
@@ -1509,6 +1520,16 @@ def composed_source_query(ws,program,source,req,auth,gate,context_options=None):
 
 def main():
     main_parser=parser();args=main_parser.parse_args()
+    if args.command=='compile' and getattr(args,'core_sha256',None)=='6064c4c634bc0030d08c2fc25cc75a1bddb0738c14dbd732d0b9bec3277cbfc9':
+        need(False,'E_TARGET_UNSUPPORTED','loopback transport has independently checked interpreted execution only; no matched native runtime kit')
+    if args.command=='run' and ('stdlib-http-loopback' in args.allow_host or any(getattr(args,k,None) is not None for k in ('loopback_port','loopback_timeout_ms','loopback_max_response'))):
+        need(args.allow_host==['stdlib-http-loopback'] and all(getattr(args,k,None) is not None for k in ('loopback_port','loopback_timeout_ms','loopback_max_response')),'E_FFI_DENIED','explicit single loopback grant, port, total timeout and response bound required')
+        need(1<=args.loopback_port<=65535 and 1<=args.loopback_timeout_ms<=10000 and 1<=args.loopback_max_response<=4096,'E_INPUT','explicit loopback endpoint bounds exceeded')
+        need(args.workspace is None and not args.standard and args.mode=='interpreted' and not args.scheduler and not args.language_profile and not any(getattr(args,k,None) is not None for k in ('stdlib_input','stdlib_output','sqlite_input','sqlite_output','heap_objects','trace_limit','quantum','until','max_turns','cells','post','cancel','root','checked_evidence','evidence_dir','approved_target','approved_target_sha256','branch_evidence','causal_evidence','target_case','target_occurrence')) and not getattr(args,'refine_roles',False),'E_TARGET_UNSUPPORTED','explicit detached ordinary synchronous loopback only; no workspace, other capability or derived trace')
+        if not args.core_explicit:
+            need(args.core_sha256 in (None,'6064c4c634bc0030d08c2fc25cc75a1bddb0738c14dbd732d0b9bec3277cbfc9'),'E_ENGINE','exact loopback interpreter core required')
+            args.core=ROOT/'bind-v90-http-loopback/bind-core-loopback';args.core_sha256='6064c4c634bc0030d08c2fc25cc75a1bddb0738c14dbd732d0b9bec3277cbfc9'
+        else:need(args.core_sha256=='6064c4c634bc0030d08c2fc25cc75a1bddb0738c14dbd732d0b9bec3277cbfc9','E_ENGINE','explicit exact loopback interpreter core required')
     if args.command=='project' and args.project_action=='file':
         need(rawsha(HERE/'project_file_recipe.py')=='d428db609c818fd898e5d278aec7ebda7e45fe3bd44e4eef35edb41188fe2faa','E_ENGINE','exact project file recipe adapter differs')
         import project_file_recipe
@@ -1625,11 +1646,19 @@ def main():
         return project_onboarding.invoke(args,cli=HERE/'bind',core=CORE_DEFAULT,core_sha=CORE_DEFAULT_SHA256,canon=canon,need=need,publish_files=publish_files)
     if args.command=='package-pack':return package_distribution.pack(args,read_json,HERE/'bind',publish_files)
     if args.command=='package-install':return package_distribution.install(args,HERE/'bind')
+    if args.command=='java-library':
+        need(rawsha(HERE/'java_library_cli.py')=='c918a3230086d96d4254b0adeb2955030124f4378ee33de8c28d46028551d376','E_ENGINE','exact Java library workflow component differs')
+        import java_library_cli
+        return java_library_cli.invoke(args,root=ROOT,read_json=read_json,canon=canon,publish_files=publish_files,need=need)
     if args.command=='package-lock':return package_resolution.invoke(args,read_json,HERE/'bind')
     if args.command=='compile-target':return js_target_cli.invoke(args,read_json=read_json,canon=canon,file_pin=file_pin,pin_validate=pin_validate,core_identity=core_identity,publish_files=publish_files,need=need)
     if args.command=='typed-signature-delete':return typed_signature_delete.invoke(args,Workspace,exact_config,read_json,request_value)
     if args.command=='typed-signature':return typed_signature.invoke(args,Workspace,exact_config,read_json,request_value)
     if args.command=='signature':return signature_draft.invoke(args,Workspace,exact_config,read_json,request_value)
+    if args.command=='c-library':
+        need(rawsha(HERE/'c_library_cli.py')=='417b92ea9b79f4c8508dd229160fc56c7d3a29333ab585c80e47c81d563ebc63','E_ENGINE','exact C library workflow component differs')
+        import c_library_cli
+        return c_library_cli.invoke(args,root=ROOT,read_json=read_json,canon=canon,publish_files=publish_files,need=need)
     if args.command=='inspect-c-declaration':return c_declaration_cli.invoke(args,parse=parse,canon=canon,publish_files=publish_files,need=need)
     if args.command=='text':return text_projection_cli.execute(args,Workspace,exact_config,read_json,file_pin,pin_validate,canon,sha,publish_files,need)
     if args.command=='notes':return annotation_store.invoke(args,Workspace,exact_config,read_json,request_value)
@@ -1704,6 +1733,9 @@ def main():
     if args.command=='standard-goal-revision-review':
         import standard_goal_revision_review
         return standard_goal_revision_review.invoke(args,Workspace,exact_config,read_json,HERE/'bind')
+    if args.command=='standard-affected-goal-review':
+        import standard_affected_goal_review
+        return standard_affected_goal_review.invoke(args,Workspace,exact_config,read_json,HERE/'bind')
     if args.command=='standard-multi-goal-workflow':
         import standard_multi_goal_workflow
         return standard_multi_goal_workflow.invoke(args,Workspace,exact_config,read_json,HERE/'bind')
