@@ -10,6 +10,7 @@ DIRECT='standard-0.1-workbench-direct'
 DIRECT_LARGE='standard-0.1-workbench-direct-large'
 MULTI='standard-0.1-workbench-direct-multi-entry'
 MULTI_EXPORTED='standard-0.1-workbench-direct-multi-entry-exported'
+MULTI_EDIT='standard-0.1-workbench-direct-multi-entry-edit'
 STATEMENT='standard-0.1-workbench-direct-statement'
 DEFINITION='standard-0.1-workbench-direct-definition'
 DEFINITION_MIGRATION='standard-0.1-workbench-direct-definition-migration'
@@ -38,7 +39,7 @@ RESULT_CLOSED='standard-0.1-workbench-direct-callable-result-closed'
 RESULT_ENCODING='direct-declared-callable-result-v1'
 RESULT_LIFECYCLE='standard-0.1-workbench-direct-callable-result-lifecycle'
 RESULT_PORT_LIFECYCLE='standard-0.1-workbench-direct-callable-result-port-lifecycle'
-DIRECT_IMPLEMENTATIONS=(DIRECT,DIRECT_LARGE,MULTI,MULTI_EXPORTED,STATEMENT,DEFINITION,DEFINITION_MIGRATION,CLIPBOARD,CONTROL_CLIPBOARD,SIGNATURE_LIFECYCLE,GRAPH_MOVE,PROJECT_CLIPBOARD,VIRTUAL,LOCKED_DIRECT,CALLABLE,CLOSED,ATOMIC,RESULT,RESULT_CLOSED,LOCK_REVISION,RESULT_LIFECYCLE,RESULT_PORT_LIFECYCLE)
+DIRECT_IMPLEMENTATIONS=(DIRECT,DIRECT_LARGE,MULTI,MULTI_EXPORTED,MULTI_EDIT,STATEMENT,DEFINITION,DEFINITION_MIGRATION,CLIPBOARD,CONTROL_CLIPBOARD,SIGNATURE_LIFECYCLE,GRAPH_MOVE,PROJECT_CLIPBOARD,VIRTUAL,LOCKED_DIRECT,CALLABLE,CLOSED,ATOMIC,RESULT,RESULT_CLOSED,LOCK_REVISION,RESULT_LIFECYCLE,RESULT_PORT_LIFECYCLE)
 INTERNALS=(INTERNAL,*DIRECT_IMPLEMENTATIONS)
 DIRECT_ENCODING='direct-static-v1'
 INVOKE_ENCODING='named-callable-compat-v1'
@@ -53,6 +54,7 @@ def register_project(q):
     p.add_argument('--workspace',type=Path,required=True)
     p.add_argument('--pin',type=Path,required=True)
     p.add_argument('--historical',action='store_true')
+    p.add_argument('--capabilities-only',action='store_true',help='只读精确标准工程能力；无授权、无迁移')
 
 def source_implementation(source,need):
     need(isinstance(source,dict)and source.get('schema')==SOURCE_SCHEMA,'E_SCOPE','Exact canonical Bind 0.1 source required')
@@ -63,6 +65,7 @@ def source_implementation(source,need):
     return INTERNAL
 
 def standard_meta(implementation=INTERNAL):
+    if implementation==MULTI_EDIT:return {**standard_meta(MULTI_EXPORTED),'implementation_scope':'all original independently approved exported roots; explicit pure ordinary private signature and same-owner movement, display-only reorder with unchanged actual per-root ABI/IR, original all-root Gate; role-scoped signature/move not admitted'}
     if implementation==MULTI_EXPORTED:return {'id':STANDARD,'normative_sha256':NORMATIVE_SHA256,'status':'partial_implementation_of_frozen_standard','port_encoding':DIRECT_ENCODING,'invoke_encoding':INVOKE_ENCODING,'implementation_scope':'multiple explicit independently approved original exported scalar roots including exact module ownership; one canonical source and Gate, separate actual checked IR and schema1/4/5 native image per root','not_yet_conforming':['mixed schema single image; arbitrary dynamic host/async, general editor coverage, universal proof']}
     if implementation==MULTI:return {'id':STANDARD,'normative_sha256':NORMATIVE_SHA256,'status':'partial_implementation_of_frozen_standard','port_encoding':DIRECT_ENCODING,'invoke_encoding':INVOKE_ENCODING,'implementation_scope':'multiple explicit independently approved original exported scalar roots, one canonical source and Gate, separate derived IR per root','not_yet_conforming':['mixed schema single image; arbitrary dynamic host/async, general editor coverage, universal proof']}
     if implementation==RESULT_PORT_LIFECYCLE:return {'id':STANDARD,'normative_sha256':NORMATIVE_SHA256,'status':'partial_implementation_of_frozen_standard','port_encoding':DIRECT_ENCODING,'invoke_encoding':RESULT_ENCODING,'actual_checked_ir_schemas':[1],'implementation_scope':'explicit independent finite closed callable input/result target scope, generic returned callable and bounded explicit signature add, scalar i64-to-bool retype and neutral-literal deletion with stable tombstones, exact scalar root cases, source and independent IR interpreted only; actual Heap/Dynamic effect flags retained','not_yet_conforming':['arbitrary callable local/data escape or nested interface lifecycle, host/state/scheduler, native dynamic execution, complete proof of all inputs','general editor/toolchain integration']}
@@ -84,6 +87,12 @@ def standard_meta(implementation=INTERNAL):
                 ('virtual case runtime only; no native activation and no proof of all inputs' if virtual else 'schema4 current scalar carrier has fixed entry/fuel and no native step receipt; complex platforms and proof of all business inputs')]}
 
 def configure_init(args,root,rawsha,need,read_json,get_flat_project=None):
+    if getattr(args,'multi_entry_editor',False):
+        need(not any(getattr(args,k,False)for k in ('clipboard_editor','control_clipboard_editor','signature_lifecycle_editor','graph_move_editor','project_clipboard_editor','statement_editor','definition_editor','definition_migration','library_upgrades')),'E_INPUT','explicit independent multi-root engineering scope cannot stack older single-root scopes')
+        need(getattr(args,'standard',None)==STANDARD and getattr(args,'source',None) is not None and getattr(args,'from_workspace',None)is None
+             and all(getattr(args,k,None)is None for k in ('package','package_entry','library_dir','library_lock')),'E_INPUT','explicit new canonical source for multi-root editor only')
+        source=read_json(args.source);policy=read_json(args.policy)
+        need(source_implementation(source,need)==DIRECT_LARGE and isinstance(policy,dict)and 'execution'not in policy and isinstance(policy.get('cases'),list) and 2<=len({c.get('entry')for c in policy['cases']if isinstance(c,dict)and isinstance(c.get('entry'),str)})<=32,'E_TARGET_UNSUPPORTED','explicit pure static independently approved two to 32 original roots')
     if any(getattr(args,k,False) for k in ('clipboard_editor','control_clipboard_editor','signature_lifecycle_editor','graph_move_editor','project_clipboard_editor')):
         need(sum(bool(getattr(args,k,False))for k in ('clipboard_editor','control_clipboard_editor','signature_lifecycle_editor','graph_move_editor','project_clipboard_editor'))==1 and not any(getattr(args,k,False)for k in ('statement_editor','definition_editor','definition_migration')),'E_INPUT','choose one explicit engineering editing scope; clipboard includes prior tools')
         need(getattr(args,'standard',None)==STANDARD and getattr(args,'source',None) is not None
@@ -187,7 +196,7 @@ def configure_init(args,root,rawsha,need,read_json,get_flat_project=None):
         implementation=GRAPH_MOVE if getattr(args,'graph_move_editor',False) else SIGNATURE_LIFECYCLE if getattr(args,'signature_lifecycle_editor',False) else PROJECT_CLIPBOARD if getattr(args,'project_clipboard_editor',False) else CONTROL_CLIPBOARD if getattr(args,'control_clipboard_editor',False) else CLIPBOARD
     if isinstance(policy,dict) and 'execution' not in policy and isinstance(policy.get('cases'),list) and len({c.get('entry') for c in policy['cases'] if isinstance(c,dict) and isinstance(c.get('entry'),str)})>1:
         need(implementation==DIRECT_LARGE,'E_SCOPE','multi-entry independently approved roots require ordinary direct standard source; no stacked engineering scope')
-        implementation=MULTI_EXPORTED
+        implementation=MULTI_EDIT if getattr(args,'multi_entry_editor',False)else MULTI_EXPORTED
     args.edit_profile=implementation;args.core=core;args.core_sha256=ATOMIC_CORE_SHA if implementation==ATOMIC else CORE_SHA
 
 def asserted_workspace(args,exact_config,need):
@@ -230,7 +239,7 @@ def describe(args,*,Workspace,exact_config,read_json,sha,need):
     c=exact_config(args.workspace)
     need(c.get('kind')=='flat'and c.get('edit_profile') in INTERNALS and c.get('core_sha256')==(ATOMIC_CORE_SHA if c.get('edit_profile')==ATOMIC else CORE_SHA),
          'E_SCOPE','Exact Bind 0.1 accepted authority required; historical profile is not automatically standard compliant')
-    w=Workspace(c)
+    w=Workspace(c,write=False)
     try:
         if c['edit_profile']==RESULT_PORT_LIFECYCLE:from standard_callable_port_lifecycle import query
         elif c['edit_profile']==RESULT_LIFECYCLE:from standard_callable_lifecycle import query
@@ -251,6 +260,7 @@ def describe(args,*,Workspace,exact_config,read_json,sha,need):
         elif c['edit_profile']==DEFINITION:from standard_definition_project import query
         elif c['edit_profile']==STATEMENT:from standard_statement_project import query
         elif c['edit_profile']==MULTI_EXPORTED:from standard_multi_entry_exported import query
+        elif c['edit_profile']==MULTI_EDIT:from standard_multi_edit import query
         elif c['edit_profile']==MULTI:from standard_multi_entry import query
         elif c['edit_profile']==DIRECT_LARGE:from standard_direct_large import query
         elif c['edit_profile']==DIRECT:from direct_port_project import query
@@ -263,11 +273,14 @@ def describe(args,*,Workspace,exact_config,read_json,sha,need):
              and g['checked']['source_sha256']==g['transport_source_sha256']
              and g['spec_sha']==w.impl.policy.hash and g['status']=='tested',
              'E_PIN','Exact current standard source/transport/independent Gate differs')
-        return {'ok':True,'program':pin,'standard':standard_meta(c['edit_profile']),'implementation':{'core_sha256':c['core_sha256'],'internal_adapter':c['edit_profile'],
+        from standard_capabilities import current,pack
+        capabilities=current(args,w,s,pin,q,query,sha,need)
+        result={'ok':True,'program':pin,'standard':standard_meta(c['edit_profile']),'capabilities':capabilities,'implementation':{'core_sha256':c['core_sha256'],'internal_adapter':c['edit_profile'],
             'source_schema':SOURCE_SCHEMA,'checked_ir_sha256':g['checked']['checked_ir_sha256'],
             'approved_spec_sha256':g['spec_sha'],'stored_gate_sha256':sha(g),'finite_case_count':len(g['cases']),
             'fresh_execution':False,'scope':'exact accepted source and stored actual Gate; no claim of all inputs',**({'virtual_execution_scope_sha256':g['virtual_execution_scope_sha256'],'state_publish_scope':g['state_publish_scope']}if c['edit_profile'] in (VIRTUAL,ATOMIC) else {}),**({'closed_callable_scope_sha256':g['closed_callable_scope_sha256']}if c['edit_profile'] in (CLOSED,RESULT_CLOSED,RESULT_LIFECYCLE,RESULT_PORT_LIFECYCLE) else {})},
-            'project':q,'read_scope':'full canonical metadata/transport validation, not sparse index'},0
+            'project':q,'read_scope':'full canonical metadata/transport validation, not sparse index'}
+        return pack(args,result),0
     finally:w.close()
 
 def preflight(args,*,root,cli,read_json,rawsha,sha,canon,file_pin,get_flat_project,need):

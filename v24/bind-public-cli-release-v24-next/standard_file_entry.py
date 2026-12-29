@@ -82,14 +82,20 @@ def dispatch(args,*,Workspace,exact_config,read_json,parse,publish_files):
     if c.get('edit_profile')!=f.PROFILE:return None
     need(c.get('core_sha256')==f.CORE_SHA and getattr(args,'pin',None)is not None,'E_PIN','exact accepted file standard core and ProgramPin')
     is_project=args.command=='project'and getattr(args,'project_action',None)=='standard'
+    if args.command=='project' and not is_project:
+        from standard_capabilities import is_discovery
+        if is_discovery(args):return None # same original project standard read-only alias below
     need(is_project or getattr(args,'standard',None)=='bind-0.1','E_SCOPE','explicit bind-0.1 file scope workspace required')
     need(not getattr(args,'core_explicit',False)and not getattr(args,'core_sha256',None)and not getattr(args,'language_profile',None),'E_INPUT','no core/profile override')
     if args.command in ('preview','commit','read'):return None # same existing Project/CAS path
     need(args.command in ('check','run','compile','query')or is_project,'E_TARGET_UNSUPPORTED','file scope supports standard read/check/run/compile/query/leaf edits; separate effects or roots unsupported')
-    w=Workspace(c)
+    w=Workspace(c,write=False) if is_project else Workspace(c)
     try:
         p=read_json(args.pin);s=w.read(p,getattr(args,'historical',False));eng=w.impl.engine
-        if is_project:return {'ok':True,'program':p,'standard':metadata(),'project':query(s,{'relation':'standard-project'}),'implementation':{'internal_adapter':f.PROFILE,'core_sha256':eng.core_sha,'approved_spec_sha256':eng.policy.hash,'checked_ir_sha256':s['gate']['checked']['checked_ir_sha256'],'finite_case_count':len(s['gate']['cases'])}},0
+        if is_project:
+            from standard_capabilities import current,pack
+            q=query(s,{'relation':'standard-project'});cap=current(args,w,s,p,q,query,sha,need)
+            return pack(args,{'ok':True,'program':p,'standard':metadata(),'project':q,'capabilities':cap,'implementation':{'internal_adapter':f.PROFILE,'core_sha256':eng.core_sha,'approved_spec_sha256':eng.policy.hash,'checked_ir_sha256':s['gate']['checked']['checked_ir_sha256'],'finite_case_count':len(s['gate']['cases']),'fresh_execution':False}}),0
         if args.command=='query':
             need(not any(getattr(args,k,None)for k in ('root','checked_evidence','flow_output','diagram_output','analysis_output','branch_evidence','trace_evidence','evidence_dir','approved_target','causal_evidence','core','core_sha256','connection_gate','context_goal_store')),'E_QUERY','exact file standard query only');req=parse(args.request)if args.request else {}
             out=query(s,req);need(len(canon(out))<=req.get('max_bytes',65536),'E_BUDGET','bounded query response');return out,0

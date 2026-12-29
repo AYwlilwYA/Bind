@@ -1,0 +1,215 @@
+"""Unified read-only capability discovery for the one frozen Bind 0.1 standard.
+
+Availability is an exact accepted-engine route and (where possible) an
+actual read-only relation probe, NEVER a permission, target proof, migration,
+new program, or blanket statement about arbitrary source.
+"""
+from pathlib import Path
+import argparse,hashlib,sys,importlib
+import standard_entry as se
+SCHEMA='bind-standard-accepted-capabilities-v1'
+READ='available_read_only'
+GATE='requires_explicit_request_and_original_gate'
+INPUT='requires_explicit_independent_inputs_or_cache'
+GRANT='requires_explicit_per_invocation_authorization'
+ABSENT='not_admitted_for_selected_engine_scope'
+HIST='not_verified_for_exact_historical_engine'
+SCOPE='exact_accepted_engine_routes_and_read_only_probes_not_permissions_or_all_input_proof'
+
+def raw(module):
+    return hashlib.sha256(Path(module.__file__).read_bytes()).hexdigest()
+
+def routes(parser):
+    return tuple(sorted({k for a in parser._actions if isinstance(a,argparse._SubParsersAction) for k in a.choices}))
+
+def is_discovery(a):
+    if getattr(a,'command','project')!='project':return False
+    return a.project_action=='standard' or a.project_action=='doctor' and (getattr(a,'workspace',None) is not None or getattr(a,'pin',None) is not None or getattr(a,'historical',False)) or a.project_action=='inspect' and getattr(a,'capabilities',False)
+
+def validate_discovery(a,need):
+    need(getattr(a,'workspace',None) is not None and getattr(a,'pin',None)is not None,'E_INPUT','Capability discovery needs the explicit accepted workspace and exact ProgramPin')
+    if a.project_action=='doctor':
+        need(not getattr(a,'test_native',None),'E_INPUT','Workspace capability discovery is read-only; use standalone doctor --test-native separately')
+    if a.project_action=='inspect':
+        names=('definition','index_relation','references','nodes','role_id','field_id','owner_port_id','owner_return_def_id','package_coordinate','lock_revision','port_id','block_id','node_id','cross_source_coordinate','copy_audit_sha','constraint_id','index_context_sha256','graph_edit_revision','library_lock','library_dir','package_entry','offset')
+        need(not any(getattr(a,k,None)for k in names)and a.max_bytes==8192 and a.limit==4,'E_INPUT','Capability card uses its fixed bounded schema; no other inspection selectors/pagination')
+def original_standard_argv(a,need):
+    validate_discovery(a,need)
+    return ['project','standard','--workspace',str(a.workspace),'--pin',str(a.pin),*(['--historical']if getattr(a,'historical',False)else[])]
+def only(a):return a.project_action!='standard' or bool(getattr(a,'capabilities_only',False))
+def pack(a,x):
+    if not only(a):return x
+    return {k:v for k,v in x.items()if k in ('ok','program','standard','implementation','capabilities','historical_engine_dispatch','engine_locator_relocation')}
+
+def historical(a,result,need):
+    x,rc=result
+    if rc or not x.get('ok'):return x,rc
+    if 'capabilities'in x:return pack(a,x),rc # same current Engine locator-only relocation
+    h=x.get('historical_engine_dispatch',{});impl=x.get('implementation',{});std=x.get('standard',{})
+    need(h.get('full_historical_project_head_verified')is True and h.get('workspace_migrated')is False and std.get('id')==se.STANDARD and std.get('normative_sha256')==se.NORMATIVE_SHA256 and x.get('program')is not None,'E_HISTORY_ENGINE','Exact original historical standard receipt required; no modern scope inference')
+    rows=[{'id':'accepted_source_metadata','label_zh':'原工程信息','status':READ,'evidence':{'original_historical_release':h['release'],'verified_engine_pins_sha256':h['complete_engine_pins_sha256']},'note_zh':'原引擎已验证读取；标准仍是 Bind 0.1。'}]
+    for k,label in FEATURE_LABELS.items():
+        if k=='accepted_source_metadata':continue
+        rows.append({'id':k,'label_zh':label,'status':HIST,'note_zh':'本次仅验证原历史工程读取；其他工具必须由该原引擎独立验证，绝不套用新版能力。'})
+    x['capabilities']={'schema':SCHEMA,'standard_id':se.STANDARD,'normative_sha256':se.NORMATIVE_SHA256,'standard_note_zh':'只有 Bind 0.1；历史引擎编号及内部工程范围不是语言版本。','selected_program':x['program'],'engineering_scope':impl.get('internal_adapter'),'compatibility_route':'exact_historical_engine_verified_no_migration','historical_engine_release':h['release'],'selected_pin_read_only':True if getattr(a,'historical',False)else None,'capability_query_read_only':True,'engine_pins_sha256':h['complete_engine_pins_sha256'],'finite_case_count':impl.get('finite_case_count'),'authorization_granted':False,'automatic_migration':False,'scope':SCOPE,'features':rows}
+    return pack(a,x),rc
+
+FEATURE_LABELS={
+'accepted_source_metadata':'原工程信息','stable_identity_navigation':'对象/函数/参数查找','fresh_check':'重新静态检查','interpreted_execution':'解释执行','native_compile':'原生编译','leaf_edit':'局部修改','signature_add':'新增函数参数','signature_delete':'删除函数参数','statement_edit':'插入/删除语句','private_definition_lifecycle':'新增/退役私有定义','original_definition_migration':'原有私有定义迁移','local_graph_clipboard':'同工程复制粘贴','complete_control_clipboard':'完整控制结构复制','cross_project_clipboard':'跨工程复制粘贴','graph_move':'稳定节点移动','port_display_reorder':'参数展示顺序调整','graph_edit_index':'图移动/展示历史索引','static_signature_index':'静态参数历史索引','copy_provenance_index':'复制来源索引','cross_copy_index':'跨工程复制来源索引','authenticated_context_index':'局部代码认证索引','graphical_preview':'图形编辑静态预览','multi_root_execution':'多批准入口运行','locked_dependency_upgrade':'锁定依赖版本显式升级','closed_callable_lifecycle':'封闭可调用接口演化','goal_workflow':'独立目标流程核对','goal_draft_wizard':'独立目标草案向导','finite_branch_coverage':'有限实际分支覆盖','connection_goal_repair':'独立目标连接修复候选','connection_goal_context':'独立目标局部发生上下文','general_external_host':'任意外部库/宿主访问','universal_business_proof':'所有输入业务正确性证明'}
+def current(a,w,s,pin,q,query,sha,need):
+    profile=w.c['edit_profile'];g=s['gate'];eng=w.impl.engine;eng.verify_pins()
+    # All pin maps, accepted ProgramPin and original independent Gate checked
+    # by Workspace.read + original standard-project route; no claim on
+    # arbitrary future edits or live endpoints.
+    need(s['engine_pins']==eng.pins==g['pins'] and g['spec_sha']==eng.policy.hash and q['program']==pin and g['program_sha']==pin['source_sha256'] and g['status']=='tested' and q['transport_source_sha256']==g['transport_source_sha256']==g['checked']['source_sha256'],'E_PIN','Exact original accepted engine, source and independent Gate evidence required')
+    mro={k.__module__ for k in type(w.impl.profile).__mro__};registered=set(getattr(a,'_capability_routes',()))
+    proof={}
+    def component(name):
+        if name in proof:return proof[name]
+        if name not in mro:return None
+        mod=sys.modules.get(name)
+        if mod is None:return None
+        h=raw(mod);ks=sorted(k for k,v in eng.pins.items()if v==h)
+        if not ks:return None
+        z={'verified_engine_component':name,'module_sha256':h,'accepted_engine_pin_keys':ks};proof[name]=z;return z
+    source=s['source'];ordinary=not source.get('role_scope')and not source.get('types')and getattr(eng.policy,'execution',None)is None
+    hist=bool(getattr(a,'historical',False)); writable=bool(w.c.get('writable'));head_edit=not hist and writable
+    rows={}
+    def add(id,status,note,why=None,original_route=None,inputs=()):
+        z={'id':id,'label_zh':FEATURE_LABELS[id],'status':status,'note_zh':note}
+        if why is not None:z['evidence']=why
+        if original_route:z['original_route']=original_route
+        if inputs:z['required_explicit_inputs']=list(inputs)
+        rows[id]=z
+    def route(cmd):return cmd in registered
+    def probe(rel):
+        try:
+            x=query(s,{'relation':rel,'max_bytes':262144 if rel in ('standard-graph-edit-history','standard-signature-retirement-history','standard-cross-clipboard-history') else 65536})
+            need(x.get('ok')is True and x.get('program')==pin,'E_PIN','exact original read relation result differs')
+            return {'relation':rel,'status':'actual_read_probe_pass','receipt_sha256':sha(x)}
+        except Exception as exc:
+            cd=getattr(exc,'code',None)
+            if cd is None:raise
+            return {'relation':rel,'status':'response_bound_requires_narrower_query'if cd=='E_BUDGET'else'original_read_probe_refused','code':cd}
+    def engine_feature(id,module,note,route_text,inputs=(),rel=None,allowed=True):
+        e=component(module)
+        if not e or not allowed:
+            add(id,ABSENT,'此工程当前原引擎没有此精确操作入口；不得自动切换范围。',original_route=route_text);return
+        if rel:
+            z=probe(rel);e={**e,'original_read_probe':z}
+            if z['status']=='original_read_probe_refused':
+                add(id,ABSENT,'原只读查询未通过，不推断操作可用。',e,route_text);return
+        add(id,GATE,note+(' 当前选择为历史或只读，不能提交；需明确当前可写版本。'if not head_edit else''),e,route_text,inputs)
+    add('accepted_source_metadata',READ,'已读取并验证同一权威工程与原独立批准。',{'actual_read_probe':'standard-project','receipt_sha256':sha(q)},'bind project standard')
+    add('stable_identity_navigation',READ,'查询精确 DefID/PortID/NodeID；不要用同名或同值猜身份。',{'verified_program_pin':pin,'original_standard_project_receipt_sha256':sha(q)},'bind query --standard bind-0.1',('exact identity/relation',))
+    add('fresh_check',GATE if route('check')else ABSENT,'只读重新检查原工程；此发现命令没有执行检查。',{'registered_command':route('check')},'bind check --standard bind-0.1',('exact ProgramPin',))
+    file=profile==se.FILE; virtual=profile in (se.VIRTUAL,se.ATOMIC);closed=profile in (se.CLOSED,se.RESULT_CLOSED,se.RESULT_LIFECYCLE,se.RESULT_PORT_LIFECYCLE)
+    multi_edit=profile==getattr(se,'MULTI_EDIT',None) and component('standard_multi_edit')
+    multi=profile in (se.MULTI,se.MULTI_EXPORTED) or bool(multi_edit)
+    if file:
+        add('interpreted_execution',GRANT,'每次运行必须显式授权限定文件端点及已批准匹配案例；当前未读取任何文件端点。',component('standard_file_project'),'bind run --standard bind-0.1',('exact case args','allow_host grant','explicit endpoints'))
+    elif virtual or closed:
+        add('interpreted_execution',INPUT,'仅原批准的有限执行范围；无外部或本机状态授权。',{'registered_command':route('run'),'stored_execution_scope_sha256':g.get('virtual_execution_scope_sha256',g.get('closed_callable_scope_sha256'))},'bind run --standard bind-0.1',('exact original scope and args',))
+    else:add('interpreted_execution',GATE,'原工程解释运行；批准有限案例不等于所有输入正确。',{'registered_command':route('run')},'bind run --standard bind-0.1',('exact ProgramPin','args','explicit entry if multi-root'))
+    if virtual or closed:add('native_compile',ABSENT,'原入口明确拒绝该虚拟/封闭动态执行范围的原生编译，无降级或换引擎。',original_route='bind compile --standard bind-0.1')
+    elif route('compile'):
+        add('native_compile',GATE,'仅实际现有 Linux AMD64 目标，须重新通过原独立 Gate、目标 ABI/工具链验证；不保证任意代码或混合单镜像。',{'stored_checked_ir_sha256':g['checked']['checked_ir_sha256'],'registered_command':True},'bind compile --standard bind-0.1',('new output path','exact ProgramPin','exact selected root if multi-root'))
+    else:add('native_compile',ABSENT,'当前公开原生入口未注册。')
+    direct=component('standard_direct_large') or component('direct_port_project')
+    regular_base=profile in (se.DIRECT,se.DIRECT_LARGE,se.STATEMENT,se.DEFINITION,se.DEFINITION_MIGRATION,se.CLIPBOARD,se.CONTROL_CLIPBOARD,se.SIGNATURE_LIFECYCLE,se.GRAPH_MOVE,se.PROJECT_CLIPBOARD)
+    if direct and (regular_base or multi or profile in (se.LOCKED_DIRECT,se.LOCK_REVISION)) or file:
+        add('leaf_edit',GATE,'现有精确节点及原指纹；编辑必须由原预览、检查、独立 Gate 和 CAS 接受。'+(' 历史或只读选择不能提交。'if not head_edit else''),direct or component('standard_file_project'),'standard_replace_leaf_v1',('NodeID','old node sha','explicit replacement','preview token'))
+    else:add('leaf_edit',ABSENT,'此范围未独立确认一般叶改写入口；不得猜权限。')
+    if direct and regular_base:
+        add('signature_add',GATE,'保留原参数和有序实参；必须显式绑定所有新增参数调用点。'+(' 当前选择不能提交。'if not head_edit else''),direct,'standard_signature_add_v1',('DefID','old definition sha','all explicit new bindings','original preview token'))
+    elif multi_edit and ordinary:
+        add('signature_add',GATE,'仅普通无角色私有定义；明确所有调用绑定，全部原批准入口的ABI和真实Gate保持。'+(' 当前选择不能提交。'if not head_edit else''),multi_edit,'standard_signature_add_v1',('private non-exported DefID','old definition sha','all explicit new bindings','original preview token','all original roots'))
+    else:add('signature_add',ABSENT,'此范围没有独立确认普通静态签名新增（旧多入口与角色工程明确限制）；勿套用普通单根操作。')
+    engine_feature('statement_edit','standard_statement_project','精确 BlockID、邻接、内容；原 Gate 判定。','standard_statement_insert_v1 / standard_statement_delete_v1',('BlockID','old block hash','exact adjacency/content'))
+    engine_feature('private_definition_lifecycle','standard_definition_project','仅原允许私有定义，须显式调用连接或替代。','standard-definition-add-draft / standard-definition-delete-draft',('DefID or explicit new definition','all caller mappings'),allowed=ordinary)
+    engine_feature('original_definition_migration','standard_existing_definition_project','原有私有定义退役或显式迁移，不能猜调用或原业务意图。','standard-existing-definition-retirement-draft',('old DefID','explicit replacement and all mappings'),allowed=ordinary)
+    clipboard=component('standard_control_clipboard_project') or component('standard_clipboard_project')
+    if clipboard and ordinary:
+        z=probe('standard-clipboard-history')
+        add('local_graph_clipboard',GATE if z['status']!='original_read_probe_refused'else ABSENT,'同 Store 精确来源、外部绑定与新 NodeID；不复制批准。',{**clipboard,'original_read_probe':z},'standard-copy-graph / standard_paste_graph_v1',('source selection','destination BlockID','explicit bindings'))
+    else:add('local_graph_clipboard',ABSENT,'此原工程范围未接入精确同工程剪贴板。')
+    engine_feature('complete_control_clipboard','standard_control_clipboard_project','完整显式控制范围，词法/循环目标须由原检查器认可。','standard-copy-graph / standard_paste_graph_v1',('complete selected control graph','explicit external bindings'),allowed=ordinary)
+    engine_feature('cross_project_clipboard','standard_project_clipboard','必须另一个真实来源 StoreID、精确历史 Pin 与明确 DefID/PortID 映射；不复制授权。','standard-cross-copy-graph / standard_cross_paste_graph_v1',('foreign source workspace and ProgramPin','exact graph selection','explicit source-to-target DefID/PortID mappings','explicit external bindings'),rel='standard-cross-clipboard-history',allowed=ordinary)
+    engine_feature('signature_delete','standard_multi_edit'if multi_edit else'standard_signature_lifecycle','仅原允许无副作用实参；所有调用点和剩余引用须明确替换，退役 ID 不重用。','standard-signature-delete-draft / standard_signature_delete_v1',('PortID','all explicit removed argument identities','all body replacements',*(['private non-exported DefID','all original roots']if multi_edit else[])),rel='standard-signature-retirement-history',allowed=ordinary)
+    engine_feature('graph_move','standard_multi_edit'if multi_edit else'standard_graph_move','同一所有者完整连续范围移动；保留稳定 ID；词法正确不代表业务等价。','standard-statement-move-draft / standard_statement_move_v1',('source/destination BlockID and hashes','selection','exact destination adjacency',*(['all original roots']if multi_edit else[])),rel='standard-graph-edit-history',allowed=ordinary)
+    engine_feature('port_display_reorder','standard_multi_edit'if multi_edit else'standard_graph_move','仅参数展示排列；不能改变 ABI 或实参求值顺序。','standard_port_display_reorder_v1',('DefID','old definition hash','full PortID permutation',*(['all original entry transport/IR unchanged']if multi_edit else[])),allowed=ordinary or bool(multi_edit))
+    # Index availability comes from installed exact adapter, not the newest
+    # UI's existence or original plan inheritance. Actual index build is
+    # separately required and may refuse bounded source shape.
+    adapter=None;index_profile=None
+    try:
+        import standard_context_adapter as adapter
+        ip=adapter.profile_of(s)
+        if adapter.is_standard(ip):index_profile=ip
+    except Exception as exc:
+        if getattr(exc,'code',None) is None:raise
+    def index_feature(id,enabled,note,cmd='bind project inspect --index-cache'):
+        add(id,INPUT if enabled else ABSENT,note if enabled else'当前安装没有验证此选定工程范围的派生索引；保留原权威查询，不自动迁移。',{'actual_index_adapter_profile':index_profile,'adapter_module_sha256':raw(adapter)}if enabled else None,cmd,('explicit private index cache','exact ProgramPin','selected identity')if enabled else())
+    index_feature('authenticated_context_index',index_profile is not None,'需显式构建认证本地索引；暖查询只认精确缓存版本，当前头和业务不重检。')
+    def index_module(name,allowed):
+        if not allowed or index_profile is None:return False
+        try:m=importlib.import_module(name)
+        except ModuleNotFoundError as exc:
+            if exc.name==name:return False
+            raise
+        return index_profile in getattr(m,'PROFILES',(getattr(m,'PROFILE',None),))
+    index_feature('copy_provenance_index',index_module('copy_provenance_index',bool(clipboard)),'同 Store 原接受复制履历与真实新/旧身份，不猜来源。')
+    index_feature('cross_copy_index',index_module('cross_copy_provenance_index',bool(component('standard_project_clipboard'))),'明确外部 StoreID+历史 Pin+NodeID；不声称外部当前状态。')
+    index_feature('static_signature_index',index_module('static_signature_index',bool(component('standard_signature_lifecycle'))),'原签名变更履历、稳定 PortID/NodeID、真实有序边；只读。')
+    # V68 static_signature_index uses inherited MOVE separately from PROFILE;
+    # explicitly admit only if the actual installed adapter knows this scope.
+    if index_profile==se.GRAPH_MOVE and component('standard_signature_lifecycle') and adapter and hasattr(adapter,'MOVE'):
+        im=importlib.import_module('static_signature_index')
+        if getattr(im,'MOVE',None)==index_profile:index_feature('static_signature_index',True,'继承原静态签名履历；需实际认证索引。')
+    index_feature('graph_edit_index',index_module('graph_move_history_index',bool(component('standard_graph_move'))),'原图移动与展示排列履历，仅精确历史，不按相同值推断移动。')
+    studio=False
+    if profile in (se.GRAPH_MOVE,se.SIGNATURE_LIFECYCLE,se.CONTROL_CLIPBOARD,se.PROJECT_CLIPBOARD,se.CLIPBOARD,se.STATEMENT,se.DEFINITION):
+        import standard_studio as st
+        studio=profile in st.DIRECTS
+    add('graphical_preview',INPUT if studio else ABSENT,'图形导航和明确原静态预览；原 CLI 才能独立审核/提交，当前不启动、不授权。'if studio else'此范围未确认通用图形编辑入口。',{'actual_studio_scope':profile}if studio else None,'python3 studio.py: original static preview; bind preview/commit separately',('exact workspace/Pin','explicit preview design')if studio else())
+    add('multi_root_execution',INPUT if multi else ABSENT,'需选择已批准独立入口，各根验证与目标映像保持明确；不暗中合并。'if multi else'该工程非明确多入口权威。',multi_edit or component('standard_multi_entry_exported')or component('standard_multi_entry'),'standard-entry-points / bind run/compile',('explicit original approved entry',)if multi else())
+    engine_feature('locked_dependency_upgrade','standard_upgrade_project','仅锁定精确同 API 版本迁移；独立 Gate 和原授权。','standard lock upgrade',('explicit version coordinates','immutable lock','all exact approved cases'))
+    callable_engine=component('standard_callable_port_lifecycle')or component('standard_callable_lifecycle')
+    add('closed_callable_lifecycle',GATE if callable_engine else ABSENT,'仅原批准的有限封闭接口、实际目标集合及明确参数变更；不猜动态目标。'if callable_engine else'此次工程没有该明确封闭可调用接口演化范围。',callable_engine,'standard-callable-signature-draft / port change',('explicit target set and typed mappings',)if callable_engine else())
+    # Exact V83/V67 are tool-scope checks, not all descendants of control clipboard.
+    goal=False;conn=False;ctx=False;goalproof=None;connproof=None
+    if route('standard-goal-workflow')or route('standard-connection-goal-repair')or route('standard-connection-goal-context'):
+        import standard_goal_workflow as gf
+        goal=route('standard-goal-workflow')and profile in (se.INTERNAL,se.DIRECT_LARGE)and getattr(eng.policy,'execution',None)is None and ((profile==se.DIRECT_LARGE and type(w.impl.profile).__module__=='standard_direct_large'and eng.pins.get('direct_port_project')==gf.DIRECT_ADAPTER and eng.pins.get('unified_project_profile')==gf.DIRECT_BASE_ADAPTER)or(profile==se.INTERNAL and type(w.impl.profile).__module__=='unified_project_profile'and eng.pins.get('unified_project_profile')==gf.STANDARD_ADAPTER))
+        if goal:goalproof={'exact_goal_workflow_module_sha256':raw(gf),'selected_engine_profile':profile}
+        if route('standard-connection-goal-repair')or route('standard-connection-goal-context'):
+            import standard_connection_goal_repair as cg
+            conn=profile==cg.PROFILE and ordinary and type(w.impl.profile).__module__=='standard_control_clipboard_project'and eng.pins.get('graph_control_clipboard_editor')==cg.CONTROL and eng.pins.get('direct_port_project')==gf.DIRECT_ADAPTER and eng.pins.get('unified_project_profile')==gf.DIRECT_BASE_ADAPTER and raw(gf)==cg.FLOW
+            if conn:connproof={'exact_connection_workflow_module_sha256':raw(cg),'selected_engine_profile':profile}
+            ctx=conn and route('standard-connection-goal-context')
+    add('goal_workflow',INPUT if goal else ABSENT,'须独立已批准目标、完整输入案例和原实际观察；不自动推导业务意图。'if goal else'此精确工程范围没有验证旧目标流程入口。',goalproof,'standard-goal-workflow',('approved GoalStore Pin and explicit complete cases','new evidence directory')if goal else())
+    # Current V86 ordinary observation/draft scope is exact, not an
+    # extension of the old connection repair or general Goal workflow.
+    observation=None
+    if ordinary and (route('standard-goal-wizard') or route('standard-branch-coverage')):
+        try:
+            import standard_ordinary_goal_scope as observation_scope
+        except ModuleNotFoundError as exc:
+            if exc.name!='standard_ordinary_goal_scope':raise
+        else:
+            if profile in (observation_scope.CONTROL,observation_scope.GRAPH):
+                try:
+                    observation=observation_scope.verify(w,s)
+                except Exception as exc:
+                    if getattr(exc,'code',None) is None:raise
+                else:
+                    observation={**observation,'exact_observation_scope_sha256':raw(observation_scope)}
+    add('goal_draft_wizard',INPUT if observation and route('standard-goal-wizard')else ABSENT,'以明确选择和输入生成独立目标草案；保存须明确本机请求，不替用户批准。'if observation else'此工程未通过原普通目标草案范围核验。',observation,'standard-goal-wizard',('exact current ProgramPin','independent GoalStore','explicit authoring form and save permission')if observation else())
+    add('finite_branch_coverage',INPUT if observation and route('standard-branch-coverage')else ABSENT,'限定实际控制覆盖和候选输入；未观察的路径 UNKNOWN，不批准、不自动修复。'if observation else'此工程未通过原普通控制观察范围核验。',observation,'standard-branch-coverage',('exact ProgramPin','explicit bounded input domain and request hash','new evidence directory','origin preview receipt if GRAPH and approved GoalPin supplied')if observation else())
+    add('connection_goal_repair',INPUT if conn and route('standard-connection-goal-repair') else ABSENT,'独立批准目标、精确消费端与显式候选；歧义 UNKNOWN，不提交。'if conn else'连接目标修复仅原精确 control-clipboard 角色无关纯工程；继承剪贴板不等于此目标范围。',connproof,'standard-connection-goal-repair',('independently approved GoalStore','exact consumer NodeID and bindings')if conn else())
+    add('connection_goal_context',INPUT if ctx else ABSENT,'需原实际观察构建私有认证索引；旧/新精确 ProgramPin 与独立 GoalPin 局部查询，不重跑或授权。'if ctx else'此选定范围无独立目标连接上下文构建能力；不能套用别的范围缓存。',connproof,'standard-connection-goal-context',('exact GoalPin/input and consumer PortID','explicit local cache')if ctx else())
+    add('general_external_host',ABSENT,'无任意宿主/指针/动态库权限；独立兼容工具或明确专用授权另论，不能从此项目推断。')
+    add('universal_business_proof',ABSENT,'有限批准案例和实际编译不等于所有输入业务证明。')
+    need(set(rows)==set(FEATURE_LABELS),'E_ENGINE','complete discovery labels expected')
+    ex=getattr(eng.policy,'execution',None)
+    return {'schema':SCHEMA,'standard_id':se.STANDARD,'normative_sha256':se.NORMATIVE_SHA256,'standard_note_zh':'只有 Bind 0.1。工程实现范围不是不同语言版本，也不是授权；本查询不自动迁移或组合不同范围。','selected_program':pin,'engineering_scope':profile,'compatibility_route':'exact_current_accepted_engine_no_migration','verified_engine_class':type(w.impl.profile).__module__+'.'+type(w.impl.profile).__name__,'engine_pins_sha256':sha(eng.pins),'stored_gate_sha256':sha(g),'approved_policy_sha256':eng.policy.hash,'finite_case_count':len(g['cases']),'execution_scope_schema':ex.get('schema')if isinstance(ex,dict)else None,'selected_pin_read_only':hist or not writable,'capability_query_read_only':True,'host_config_writable':writable,'commit_requires_exact_current_pin_and_original_gate':True,'authorization_granted':False,'automatic_migration':False,'fresh_execution':False,'scope':SCOPE,'features':[rows[k]for k in FEATURE_LABELS]}

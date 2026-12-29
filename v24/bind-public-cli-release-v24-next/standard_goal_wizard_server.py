@@ -5,9 +5,11 @@ import base64,json,os,secrets,subprocess,tempfile
 from http.server import BaseHTTPRequestHandler,HTTPServer
 from experiments.object_view import need,canon
 from standard_goal_wizard import raw,MAX_FORM
+from standard_ordinary_goal_scope import GRAPH
 def serve(a,Workspace,exact_config,read_json,cli):
  need(0<=a.port<=65535,'E_INPUT','bounded loopback port')
  p=a.pin.resolve();w=a.workspace.resolve();store=a.store.resolve();cli=Path(cli).resolve();clih=raw(cli);token=secrets.token_urlsafe(32)
+ graph_origin=exact_config(w).get('edit_profile')==GRAPH
  html=Path(__file__).with_name('standard_goal_wizard.html').read_text().replace('@@TOKEN@@',token)
  def run(action,form=None,preview=None):
   need(raw(cli)==clih,'E_ENGINE','wizard CLI identity changed')
@@ -23,6 +25,10 @@ def serve(a,Workspace,exact_config,read_json,cli):
    if r.returncode or not x.get('ok'):return x
    if action=='preview':
     svg=out/'target-draft.svg';need(svg.is_file()and raw(svg)==x['target_draft_svg_sha256'],'E_PIN','actual draft graph differs');x['target_svg_data']='data:image/svg+xml;base64,'+base64.b64encode(svg.read_bytes()).decode()
+    if graph_origin:
+     receipt=out/'preview.json';need(receipt.is_file()and receipt.stat().st_size<=MAX_FORM*4,'E_RESOURCE','bounded exact original preview receipt')
+     v=json.loads(receipt.read_bytes());need(v['preview_sha256']==x['preview_sha256']and v['document_sha256']==x['document_sha256']and v['approval_granted'] is False,'E_PIN','exact draft preview receipt differs')
+     x['origin_preview_raw_sha256']=raw(receipt);x['origin_preview_data']='data:application/json;base64,'+base64.b64encode(receipt.read_bytes()).decode()
    return x
  class H(BaseHTTPRequestHandler):
   def log_message(self,*args):pass

@@ -5,6 +5,7 @@ from pathlib import Path
 import argparse,copy,hashlib,importlib.util,json,os,stat,subprocess,sys,tempfile
 from experiments.object_view import Error,need,sha,canon
 import standard_goal_workflow as flow
+import standard_ordinary_goal_scope as ordinary
 from standard_goal_workflow import prior,ev,raw,save,read
 import goal_operations as go
 from typed_goal_profile import PROFILE as TYPED,install as typed_install,validate_common as typed_validate
@@ -26,7 +27,7 @@ def register(subs):
  for k in ('workspace','pin','store'):p.add_argument('--'+k,type=Path,required=True)
  p.add_argument('--profile',choices=MODES,required=True)
  p.add_argument('--request',type=Path);p.add_argument('--request-sha256');p.add_argument('--output',type=Path)
- p.add_argument('--preview-sha256');p.add_argument('--allow-draft-save',action='store_true')
+ p.add_argument('--preview-sha256');p.add_argument('--allow-draft-save',action='store_true');p.add_argument('--origin-preview',type=Path);p.add_argument('--origin-preview-sha256')
  p.add_argument('--port',type=int,default=0);p.add_argument('--trace-limit',type=int,default=4096)
 def form_file(a):
  need(a.request and a.request.is_file() and a.request.stat().st_size<=MAX_FORM and raw(a.request)==a.request_sha256,'E_PIN','exact bounded human-authored form file required')
@@ -68,8 +69,7 @@ def catalog(ws,pin,snap,mode,out,cli):
  import standard_control_clipboard_project as control
  import standard_direct_large as direct
  need(raw(flow.__file__)==FLOW,'E_ENGINE','exact existing standard goal transport helper');prior.components()
- need(type(ws.impl.profile)is control.Profile and raw(control.__file__)==CONTROL and raw(direct.__file__)==flow.DIRECT_ADAPTER,'E_ENGINE','exact existing control clipboard authority')
- need(snap['source']['role_scope']==[]and snap['source']['types']=={}and getattr(ws.impl.policy,'execution',None)is None,'E_SCOPE','ordinary pure exact project only')
+ scope=ordinary.verify(ws,snap);save(out/'ordinary-goal-authority.json',scope)
  trace=Path(cli).resolve().parents[1]/'bind-v60-variant-observer/bind-core-typed-match-flow'
  need(raw(trace)==ev.CORE_VARIANT,'E_ENGINE','exact checked typed observer')
  t=flow.transport(ws,snap['source'],pin['revision'],flow.expected_wire(snap),out/'checked',trace)
@@ -106,9 +106,12 @@ def catalog(ws,pin,snap,mode,out,cli):
       if canonical is None:continue
       add('consumer_port',sel,{'def_id':target['id'],'kind':'input_port','port_id':port['id']},port['type'],'消费端口 '+target['id']+' / '+port['id'],node_id=paths.get((fn['id'],ins['path'])),canonical_port_id=canonical,pc=ins['pc'])
  else:
-  need(root['exits']==['value']and type(root['returns'])is str,'E_SCOPE','branch wizard initial scalar root result only')
-  sel={'schema':LEAF,'kind':'return_value','def_id':root['id'],'exit':'value','value_path':[]}
-  add('result',sel,{'def_id':root['id'],'kind':'return','exit':'value'},root['returns'],'程序返回 '+root['id'])
+  need(root['exits']==['value'],'E_SCOPE','branch wizard single ordinary root return only')
+  leaves=[(p,t)for p,t in fields_of(root['returns'])if type(t)is str]
+  need(bool(leaves),'E_SCOPE','branch wizard requires checked scalar root or record scalar leaf')
+  for p,ty in leaves:
+   sel={'schema':LEAF,'kind':'return_value','def_id':root['id'],'exit':'value','value_path':p}
+   add('result',sel,{'def_id':root['id'],'kind':'return','exit':'value'},ty,'程序返回 '+root['id']+(' / '+'.'.join(p)if p else ''))
   for fn in ir['functions']:
    for ins in fn['code']:
     if ins['op']=='jump_false':
@@ -246,12 +249,22 @@ def branch_actual(t,path,args,target,limit):
      need(type(z['condition'])is bool and z['successor_pc']==(i['pc']+1 if z['condition']else i['a']),'E_EVIDENCE','actual checked branch successor differs')
      a.append({'seq':z['seq'],'context':z['context'],'value':z['condition'],'pc':z['pc'],'kind':'branch'})
   elif k=='return_value':
-   need(s['def_id']==root and s['exit']=='value'and f['exits']==['value']and type(f['returns'])is str and not s['value_path'],'E_SCOPE','initial branch wizard exact scalar root result only')
+   need(s['def_id']==root and s['exit']=='value'and f['exits']==['value'],'E_SCOPE','branch wizard exact ordinary root return only')
+   selected={tuple(p):ty for p,ty in fields_of(f['returns'])if type(ty)is str}
+   need(tuple(s['value_path'])in selected,'E_SCOPE','exact approved scalar root/record leaf no longer present')
    for z in events:
     if z['kind']=='return'and z['definition']==root and z['context']==z['root_context']and z['exit']=='value':
-     try:value=ev.value(z['value'],f['returns'])
-     except (ValueError,TypeError,KeyError):return {'status':'unknown','reason':'root value omitted'}
-     need(value==res[0]['value'],'E_EVIDENCE','root observed return differs');a.append({'seq':z['seq'],'context':z['context'],'value':value,'pc':z['pc'],'kind':'return'})
+     try:
+      outline=z['value'];ty=f['returns']
+      for field in s['value_path']:
+       # Only a checked record field is selected; unrelated list/map outline
+       # completeness is never substituted for the exact selected scalar.
+       if set(ty)!={'record'}or field not in ty['record']or set(outline)!={'kind','complete','field_count','fields'}or outline['kind']!='record'or type(outline['complete']) is not bool or outline['field_count']!=len(ty['record'])or set(outline['fields'])!=set(ty['record']):raise ValueError('selected record outline incomplete')
+       outline=outline['fields'][field];ty=ty['record'][field]
+      leaf=ev.value(outline,ty)
+     except (ValueError,TypeError,KeyError):return {'status':'unknown','reason':'root selected value omitted'}
+     need(typed_value(leaf,selected[tuple(s['value_path'])])and leaf==at(res[0]['value'],s['value_path']),'E_EVIDENCE','root observed selected return differs from checked actual value')
+     a.append({'seq':z['seq'],'context':z['context'],'value':leaf,'pc':z['pc'],'kind':'return'})
   else:raise Error('E_SCOPE','branch wizard does not mix typed payload and runtime selector profiles')
   exp=case['observations'][ch['id']]
   if len(a)!=len(exp):st='conflict'
@@ -267,21 +280,48 @@ def branch_actual(t,path,args,target,limit):
   if not a or not b or a['context']!=b['context']:st='unknown'
   else:st='observed_match'if a['seq']<b['seq']else'conflict'
   status.append(st);relations.append({**z,'status':st,'scope':'same actual activation observed order, not causal lineage'})
- result={'schema':'bind.standard-branch-goal-observation-v1','status':'conflict'if'conflict'in status else'observed_match'if all(s=='observed_match'for s in status)else'unknown','case_id':case['id'],'root':root,'actual_value':res[0]['value'],'actual_steps':res[0]['steps'],'observations':rows,'relations':relations,'actual_source_ir_agreement':True,'scope':'actual exact branch conditions and scalar return, observed order only'}
+ result={'schema':'bind.standard-branch-goal-observation-v1','status':'conflict'if'conflict'in status else'observed_match'if all(s=='observed_match'for s in status)else'unknown','case_id':case['id'],'root':root,'actual_value':res[0]['value'],'actual_steps':res[0]['steps'],'observations':rows,'relations':relations,'actual_source_ir_agreement':True,'scope':'actual exact branch conditions and scalar root/record leaf, observed order only'}
  save(path/'branch-goal-alignment.json',result);return result
-def align_existing(cat,t,form,store,cli,out,limit):
+def verify_origin(ws,cat,approved,receipt,receipt_sha,cli,out):
+ # The independent GoalStore approval remains the business authority.
+ # Explicit preview evidence binds its unchanged payload to the authoring
+ # program. For a newer graph revision, verify every selected endpoint
+ # against its original accepted historical catalog and current exact
+ # stable identity; never rewrite a positional selector silently.
+ need(receipt is not None and raw(receipt)==receipt_sha,'E_PIN','explicit exact graph goal authoring preview receipt required')
+ x=read(receipt);need(x.get('schema')=='bind.standard-goal-wizard-preview-v1'and x.get('status')=='VALIDATED_UNAPPROVED_TARGET'and x.get('execution_performed') is False and x.get('approval_granted') is False,'E_SCOPE','exact independent authoring preview receipt')
+ need(x['preview_sha256']==sha({k:v for k,v in x.items()if k!='preview_sha256'})and x['document_sha256']==sha(x['document'])==sha(approved['payload'])and x['document']==approved['payload']and x['profile']==cat['profile']and x['goal_head']['store_id']==approved['pin']['store_id'],'E_PIN','authoring receipt does not bind independently approved payload/profile/Store')
+ origin=x['program'];current=cat['program'];need(origin['store_id']==current['store_id']and origin['revision']<=current['revision'],'E_STALE','authoring receipt does not bind this graph project/history')
+ if origin==current:old=cat
+ else:
+  op=out/'origin-catalog';op.mkdir()
+  hist=ws.read(origin,True);old,_=catalog(ws,origin,hist,cat['profile'],op,cli);save(op/'catalog.json',old)
+ field='typed_match_leaf'if cat['profile']=='typed-match'else'runtime_leaf'
+ rows=[]
+ for ch in approved['payload']['channels']:
+  sel=ch[field]
+  former=[c for c in old['choices']if c['selector']==sel];new=[c for c in cat['choices']if c['selector']==sel]
+  need(len(former)==len(new)==1 and former[0]==new[0],'E_STALE','approved selected graph endpoint identity/location changed; independently rebind goal, do not silently reinterpret')
+  rows.append({'channel_id':ch['id'],'choice_id':new[0]['choice_id'],'node_id':new[0].get('node_id'),'canonical_port_id':new[0].get('canonical_port_id'),'pc':new[0].get('pc')})
+ v={'origin_program':origin,'current_program':current,'preview_raw_sha256':receipt_sha,'approved_target_sha256':approved['pin']['approved_sha256'],'selected_endpoints':rows,'scope':'read-only comparison of original/current actual checked endpoint choices; no implicit goal migration or approval'}
+ save(out/'graph-goal-origin-binding.json',v);return v
+
+def align_existing(cat,t,form,store,cli,out,limit,ws=None,receipt=None,receipt_sha=None):
  exact(form,('revision','approved_sha256','args'));need(1<=limit<=16384,'E_RESOURCE','bounded actual trace')
  head=goal_call(cli,['view','--store',store,'--head']);x=goal_call(cli,['view','--store',store,'--approved','--revision',form['revision']])
  need(x['pin']==head and head['approved_sha256']==form['approved_sha256']==sha(x['object']),'E_STALE','exact current independent approved goal pin required')
  doc=x['object'];same_profile(cat['profile'],x['payload']);need(doc['root_def_id']==cat['root_def_id'],'E_SCOPE','approved goal root differs')
  before=raw(store)
+ if ws is not None and ordinary.allowed(ws.c)==ordinary.GRAPH:verify_origin(ws,cat,x,receipt,receipt_sha,cli,out)
  if cat['profile']=='typed-match':
   row,_=flow.actual(t,out/'actual',form['args'],doc,limit)
  else:row=branch_actual(t,out/'actual',form['args'],doc,limit)
  need(raw(store)==before,'E_STALE','approved goal changed during read-only alignment')
  return {'ok':True,'program':cat['program'],'approved_head':head,'alignment':row,'approval_granted':False}
 def invoke(a,Workspace,exact_config,read_json,cli):
- cfg=exact_config(a.workspace);need(cfg['kind']=='flat'and cfg.get('edit_profile')=='standard-0.1-workbench-direct-control-clipboard','E_SCOPE','exact current control clipboard workspace required')
+ cfg=exact_config(a.workspace);scope=ordinary.allowed(cfg)
+ need((a.origin_preview is None)==(a.origin_preview_sha256 is None)and (a.origin_preview is None or a.action=='align'),'E_INPUT','explicit paired origin preview receipt only for alignment')
+ if scope==ordinary.GRAPH and a.action=='align':need(a.origin_preview is not None,'E_PIN','graph alignment requires exact original authoring preview receipt')
  pin=read_json(a.pin);store=a.store.resolve();need(store.is_file()and store.stat().st_size<=64*1024*1024,'E_INPUT','explicit existing local independent GoalStore only')
  if a.action=='serve':
   from standard_goal_wizard_server import serve
@@ -295,7 +335,7 @@ def invoke(a,Workspace,exact_config,read_json,cli):
    x=preview(cat,form_file(a),store,cli);save(a.output/'preview.json',x);v={'ok':True,**x,**render_target(a.output,x['document'])}
   elif a.action=='draft':
    need(a.allow_draft_save,'E_READONLY','explicit local draft-save permission required');v=draft_save(cat,form_file(a),store,cli,a.preview_sha256,a.output)
-  else:v=align_existing(cat,t,form_file(a),store,cli,a.output,a.trace_limit)
+  else:v=align_existing(cat,t,form_file(a),store,cli,a.output,a.trace_limit,ws,a.origin_preview,a.origin_preview_sha256)
   need(ws.read(pin)==snap,'E_STALE','accepted program changed during wizard')
   save(a.output/'receipt.json',v);return v,0
  finally:ws.close()

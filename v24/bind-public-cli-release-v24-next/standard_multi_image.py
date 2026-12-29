@@ -8,7 +8,7 @@ LINKER_SHA='fdedd0a1208af3092ecbde4d392176c39b94f8d762f2a1a5351cfd94c17f0f58'
 WIRE1_LINKER_SHA='06c4bf963b2e3d7d8100bd389fc580006f15849aa4c3fb75f391627188854204'
 WIRE4_LINKER_SHA='9ce93c3971d1fa6e4919f09568ad7dba982229d7d997aaae00cf3b087b8a522c'
 WIRE1_NATIVE_CORE_SHA='5ffbc42681f17ae388f77fc2bb8d9aca3fd918025828eff6c68b79e58c4fae73'
-PROFILES=('standard-0.1-workbench-direct-multi-entry','standard-0.1-workbench-direct-multi-entry-exported')
+PROFILES=('standard-0.1-workbench-direct-multi-entry','standard-0.1-workbench-direct-multi-entry-exported','standard-0.1-workbench-direct-multi-entry-edit')
 def invoke(args,*,Workspace,exact_config,read_json,cli,publish_files):
     if args.command!='compile' or not getattr(args,'single_image',False):return None
     need(getattr(args,'workspace',None) is not None and getattr(args,'standard',None)=='bind-0.1','E_SCOPE','single image requires explicit accepted standard multi-entry workspace')

@@ -1,6 +1,6 @@
 # Bind
 
-**最新原创源码预览：V56 / 冻结语言标准 Bind 0.1。** [零基础图形练习、源码构建、当前能力与限制](v24/docs/V56-SOURCE-PREVIEW.zh-CN.md)。本仓库仍不含完整安装包和原生 kit；使用旧版指引时请注意其实现版本。
+**最新原创源码预览：V57 / 冻结语言标准 Bind 0.1。** [零基础图形练习、源码构建、当前能力与限制](v24/docs/V57-SOURCE-PREVIEW.zh-CN.md)。本仓库仍不含完整安装包和原生 kit；使用旧版指引时请注意其实现版本。
 
 ## 中文新手入口（第一次使用 Bind）
 
@@ -28,7 +28,7 @@
 
 ## Start here
 
-The [Chinese beginner guide](v24/docs/START-HERE.zh-CN.md) explains installation and the first runnable program. The current V56 source preview is [documented here](v24/docs/V56-SOURCE-PREVIEW.zh-CN.md); it is not a complete installed runtime kit.
+The [Chinese beginner guide](v24/docs/START-HERE.zh-CN.md) explains installation and the first runnable program. The current V57 source preview is [documented here](v24/docs/V57-SOURCE-PREVIEW.zh-CN.md); it is not a complete installed runtime kit.
 
 **An AI-native object-graph programming language for semantic constraints and native compilation.**
 

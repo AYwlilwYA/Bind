@@ -11,6 +11,7 @@ ROUTES={
  'python-value-collections':('python','python3',('none',)),
  'python-range':('python','python3',('none',)),
  'python-map':('python','python3',('none',)),
+ 'python-closed-result-project-v1':('python','python3.12',('none',)),
  'c-i64':('c','c11',('lp64-signed-char',)),
  'c-fixed32':('c','c11',('lp64-signed-char',)),
  'c-fixed32-multi':('c','c11',('lp64-signed-char',)),
@@ -19,6 +20,7 @@ ROUTES={
  'c-fixed-width':('c','gnu11',('lp64-signed-char','lp64-unsigned-char')),
  'c-fixed-width-multi':('c','c11',('lp64-signed-char','lp64-unsigned-char')),
  'c-lp64-closed-callback':('c','c11',('lp64-signed-char',)),
+ 'c-lp64-embedded-array-project':('c','c11',('lp64-signed-char',)),
  'c-lp64-local-struct':('c','c11',('lp64-signed-char',)),
  'c-lp64-struct-array-project':('c','c11',('lp64-signed-char',)),
  'c-gcc14-closed-ssa':('c','gnu11',('lp64-signed-char',)),
@@ -91,6 +93,14 @@ def invoke(a,*,root,bounded,need,canon,parse,legacy,core_identity,file_pin,pin_v
  need(a.core_sha256 is None and Path(a.core).resolve()==Path(a.standard_default_core).resolve() and a.typescript_dir is None,'E_INPUT','standard translation uses exact bundled historical adapter and standard checker; no explicit core override')
  need(a.output and not any((a.apply_to,a.pin,a.notes,a.notes_out,a.runtime_out,a.cpp_base_source,a.java_base_source,a.c_callback_base_source,a.c_struct_base_source)),'E_INPUT','standard translation outputs new candidates/derived projections only, no old authority or unrelated override')
  need(a.c_abi is None,'E_FOREIGN_ABI','use only explicit --source-abi in standard translation')
+ if a.profile=='python-closed-result-project-v1':
+  need(h((Path(__file__).resolve().parent/'python_result_cli.py').read_bytes())=='4604ce4bb67c6a2c22360733737e252d071eb56bfa9a736801d5523fac0e151b','E_ENGINE','exact CPython finite-result project adapter differs')
+  import python_result_cli
+  return python_result_cli.invoke(a,root=root,bounded=bounded,need=need,canon=canon,parse=parse,preflight=preflight,publish_files=publish_files)
+ if a.profile=='c-lp64-embedded-array-project':
+  need(h((Path(__file__).resolve().parent/'c_embedded_array_cli.py').read_bytes())=='1d7ce2c49cee78bda62f85b406fcf17ccdc63e0b3c1879efd8487c2e8cc69ab8','E_ENGINE','exact C embedded-array project adapter differs')
+  import c_embedded_array_cli
+  return c_embedded_array_cli.invoke(a,root=root,bounded=bounded,need=need,canon=canon,parse=parse,preflight=preflight,publish_files=publish_files)
  if a.profile=='typescript-discriminated-project-v1':
   need(h((Path(__file__).resolve().parent/'ts_sum_project_cli.py').read_bytes())=='310aafd20583d0eda7cfcf09c5a873b2267cc5b95e58c7d50c9bff9d63bee721','E_ENGINE','exact official TS discriminated project adapter differs')
   import ts_sum_project_cli

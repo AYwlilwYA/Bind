@@ -9,6 +9,8 @@ def register(subs):
  p=subs.add_parser('inspect',help='Bounded current project navigation (read-only; no code bodies)')
  g=p.add_mutually_exclusive_group(required=True)
  for s in ('source','workspace','package','index-cache'):g.add_argument('--'+s,type=Path)
+ p.add_argument('--capabilities',action='store_true',help='Same exact standard capability card; workspace and ProgramPin only')
+ p.add_argument('--historical',action='store_true',help='Only with --capabilities: exact historical accepted pin')
  p.add_argument('--index-relation',choices=('self','incoming','outgoing','context','role-record','role-field','callable-interface','closed-callable-target','atomic-constraint','atomic-guard-refs','callable-signature-impact','port-history','lock-package','lock-revision','lock-port-history','statement-block','statement-node-history','definition-history','copy-target-origin','copy-source-history','copy-audit-history','cross-copy-target-origin','cross-copy-source-history','cross-copy-audit-history','static-port-retirement','static-port-addition','graph-edit-event','graph-node-move-history','graph-port-display-history'),help='One exact derived local index relation, no source graph read')
  p.add_argument('--role-id',help='Exact original RoleID in existing role index')
  p.add_argument('--field-id',help='Exact original FieldID in existing role index')
@@ -243,6 +245,7 @@ def indexed(a,*,entry,release,cli_sha):
  return result,0
 
 def invoke(a,*,entry,release,cli_sha):
+ if getattr(a,'historical',False):return fail('E_INPUT','--historical requires --capabilities; use explicit authenticated history otherwise')
  if not 2048<=a.max_bytes<=65536 or not 1<=a.limit<=8 or a.offset<0 or len(a.definition)>4 or len(set(a.definition))!=len(a.definition):
   return fail('E_INPUT','Budget 2048–65536, page limit 1–8, nonnegative offset, at most four unique exact definitions')
  if a.index_cache:return indexed(a,entry=entry,release=release,cli_sha=cli_sha)

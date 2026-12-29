@@ -33,6 +33,9 @@ def register(subs):
  import standard_scope_view
  standard_scope_view.register(q)
  doc=q.add_parser('doctor',help='Identify newest complete install, entry and core; no writes by default')
+ doc.add_argument('--workspace',type=Path,help='Exact accepted workspace for read-only capability discovery')
+ doc.add_argument('--pin',type=Path,help='Exact accepted ProgramPin; no implicit head')
+ doc.add_argument('--historical',action='store_true',help='Explicit exact historical accepted pin')
  doc.add_argument('--test-native',nargs='?',const='pure-typed-exits-v37',choices=NATIVE_PROFILES,help='Explicit temporary pure-native compile and actual run test; no user project or cache writes')
  n=q.add_parser('new',help='Existing new-project, with explicit optional editable demo')
  n.add_argument('--template',choices=tuple(POLICY)+('utc',),required=True)
@@ -165,6 +168,11 @@ def invoke(a,*,root,cli=None):
  result,rc=locate(root,cli)
  if rc:return result,rc
  entry=result['current_cli']
+ from standard_capabilities import is_discovery,original_standard_argv
+ from experiments.object_view import need
+ if is_discovery(a):
+  args=original_standard_argv(a,need)+['--capabilities-only']
+  return delegation(entry,*args)
  if a.project_action=='inspect':return project_inspect.invoke(a,entry=entry,release=result['release'],cli_sha=result['entry_sha256'])
  if a.project_action=='compare-impact':return project_inspect.compare_impact(a,entry=entry,release=result['release'],cli_sha=result['entry_sha256'])
  if a.project_action=='context-pack':return project_context_pack.invoke(a,entry=entry,release=result['release'],cli_sha=result['entry_sha256'])
@@ -177,6 +185,7 @@ def invoke(a,*,root,cli=None):
   if standard_rc or not standard_demo.get('ok') or standard_demo.get('files_created') or standard_demo.get('approval_granted'):
    return fail('E_ENGINE','Read-only standard onboarding descriptor failed',current_cli=entry)
   result.update({'standard_demo_descriptor':standard_demo,'recommended_new_project':'new-project --standard bind-0.1 --template add --describe','standard_workspace_workflow':'new-project or init --standard bind-0.1, independent policy, exact ProgramPin; then run/compile/query on the same workspace','legacy_workflows_scope':'The original when_to_choose and ordinary_demo_descriptor are retained for compatibility only, not recommended as another language standard.'})
+  result['unified_standard_discovery']={'id':standard_entry.STANDARD,'normative_sha256':standard_entry.NORMATIVE_SHA256,'accepted_workspace_capability_command':'bind project doctor --workspace WORKSPACE --pin PROGRAM_PIN','same_capability_command':'bind project standard --workspace WORKSPACE --pin PROGRAM_PIN --capabilities-only','internal_engineering_scope_is_not_language_version':True,'no_automatic_migration_or_authorization':True}
   if getattr(a,'test_native',None):
    check,nrc=native_test(result,a.test_native);result['native_selfcheck']=check
    if nrc:result.update(ok=False,code=check['code'],error=check['error']);return result,nrc

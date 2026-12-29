@@ -8,6 +8,7 @@ import itertools
 from pathlib import Path
 from experiments.object_view import need,sha,canon,Error
 import standard_goal_workflow as flow
+import standard_ordinary_goal_scope as ordinary
 import typed_symbolic_witness as sw
 import typed_control_witness as cw
 import typed_match_evidence as ev
@@ -17,7 +18,7 @@ raw,save,read,command=flow.raw,flow.save,flow.read,flow.command
 def register(subs):
  p=subs.add_parser('standard-branch-coverage',help='derive actual branch/match coverage and bounded new input witnesses; no new approval')
  for k in ('workspace','pin','request','output'):p.add_argument('--'+k,type=Path,required=True)
- p.add_argument('--goal-store',type=Path);p.add_argument('--goal-revision',type=int);p.add_argument('--goal-sha256');p.add_argument('--repair-request',type=Path);p.add_argument('--repair-request-sha256');p.add_argument('--request-sha256',required=True);p.add_argument('--max-searches',type=int,default=8)
+ p.add_argument('--goal-store',type=Path);p.add_argument('--goal-revision',type=int);p.add_argument('--goal-sha256');p.add_argument('--origin-preview',type=Path);p.add_argument('--origin-preview-sha256');p.add_argument('--repair-request',type=Path);p.add_argument('--repair-request-sha256');p.add_argument('--request-sha256',required=True);p.add_argument('--max-searches',type=int,default=8)
  p.add_argument('--max-states',type=int,default=30000);p.add_argument('--max-queries',type=int,default=64)
  p.add_argument('--solver-ms',type=int,default=250);p.add_argument('--loop-backedges',type=int,default=8);p.add_argument('--trace-limit',type=int,default=16384)
 
@@ -57,7 +58,7 @@ def predict(ir,args,sites,states,backs):
 
 def invoke(a,Workspace,exact_config,read_json,cli):
  cfg=exact_config(a.workspace)
- need(cfg['kind']=='flat'and cfg.get('edit_profile')=='standard-0.1-workbench-direct-control-clipboard','E_SCOPE','exact ordinary control clipboard authority supported')
+ scope=ordinary.allowed(cfg);need(scope==ordinary.CONTROL or a.repair_request is None,'E_SCOPE','graph move goal observation does not grant old control-only repair authority')
  need(0<=a.max_searches<=16 and 1<=a.max_states<=50000 and 1<=a.max_queries<=128 and 1<=a.solver_ms<=1000 and 0<=a.loop_backedges<=16 and 1<=a.trace_limit<=16384,'E_RESOURCE','bounded search resources')
  need(not a.output.exists(),'E_OUTPUT','new evidence directory required');rh=raw(a.request);req=read_json(a.request)
  need(rh==a.request_sha256 and set(req)=={'schema','baseline','axes','visit_window'}and req['schema']=='bind.standard-branch-coverage-v1'and type(req['visit_window'])is int and 1<=req['visit_window']<=3,'E_INPUT','explicit bounded domain and 1..3 visit window')
@@ -69,11 +70,13 @@ def invoke(a,Workspace,exact_config,read_json,cli):
  out=a.output;out.mkdir()
  goal=None;graw=None;gcase={};repair=None;repair_store_pins={}
  need((a.goal_store is None)==(a.goal_revision is None)==(a.goal_sha256 is None),'E_INPUT','complete explicit independent GoalStore revision/hash required')
+ need((a.origin_preview is None)==(a.origin_preview_sha256 is None)and (a.origin_preview is None or a.goal_store is not None),'E_INPUT','paired explicit authoring receipt with independent goal only')
+ if scope==ordinary.GRAPH and a.goal_store is not None:need(a.origin_preview is not None,'E_PIN','graph goal observation requires explicit original authoring preview receipt')
  need((a.repair_request is None)==(a.repair_request_sha256 is None)and (a.repair_request is None or a.goal_store is not None),'E_INPUT','complete explicit repair request and goal pin required')
  if a.goal_store:
   graw=raw(a.goal_store);v,rc=command(out,'approved-goal-view',[cli,'goal','view','--store',a.goal_store,'--approved','--revision',a.goal_revision])
   need(rc==0 and v and v.get('ok')and v['value']['pin']['approved_sha256']==a.goal_sha256==sha(v['value']['object']),'E_PIN','exact approved goal pin differs')
-  goal=v['value']['object'];from typed_goal_profile import validate_common
+  approved_view=v['value'];goal=approved_view['object'];from typed_goal_profile import validate_common
   validate_common(goal)
   for c in goal['cases']:gcase.setdefault(c['input_sha256'],[]).append(c['id'])
  if a.repair_request:
@@ -83,15 +86,18 @@ def invoke(a,Workspace,exact_config,read_json,cli):
  try:
   import standard_control_clipboard_project as control
   import standard_direct_large as direct
-  need(type(ws.impl.profile)is control.Profile and raw(control.__file__)=='2b19ae194a1acba0bdc0da963832dd9e3a95c2fd89babba6c2d441f800f5e07e'and raw(direct.__file__)==flow.DIRECT_ADAPTER,'E_ENGINE','exact original authority')
   prior.components()
   need(raw(flow.__file__)=='07c365c179799afc969834e2c8f370245214ba9f5afd5cbd7f4cb8fd95cfb087'and raw(sw.__file__)=='cbd8504484c86051b20a6540a0172f66377fc75591ae3f307d8a6d6e524915f3'and raw(cw.__file__)==sw.CW and raw(sw.smt.__file__)==sw.SMT,'E_ENGINE','exact existing analysis components')
-  snap=ws.read(pin);need(snap['source']['types']=={}and snap['source']['role_scope']==[]and getattr(ws.impl.policy,'execution',None)is None,'E_SCOPE','ordinary pure role-free standard only')
+  snap=ws.read(pin);authority=ordinary.verify(ws,snap);save(out/'ordinary-goal-authority.json',authority)
   trace=Path(cli).resolve().parents[1]/'bind-v60-variant-observer/bind-core-typed-match-flow';need(raw(trace)==ev.CORE_VARIANT,'E_ENGINE','exact checked observer')
   t=flow.transport(ws,snap['source'],pin['revision'],flow.expected_wire(snap),out/'checked',trace);need(t is not None,'E_SCOPE','exact accepted checked typed IR unavailable')
   ir=t['ir'];sites=cw.table(ir);need(0<len(sites)<=128,'E_SCOPE','bounded linked control site inventory')
   entry=next(f['id']for f in ir['functions']if f['index']==ir['entry'])
   need(goal is None or goal['root_def_id']==entry,'E_SCOPE','independent goal root differs')
+  if scope==ordinary.GRAPH and goal is not None:
+   import standard_goal_wizard as wizard
+   go=out/'goal-current-catalog';go.mkdir();gc,_=wizard.catalog(ws,pin,snap,'typed-match',go,cli);save(go/'catalog.json',gc)
+   wizard.same_profile('typed-match',approved_view['payload']);wizard.verify_origin(ws,gc,approved_view,a.origin_preview,a.origin_preview_sha256,cli,out)
   need(all(set(c)>= {'entry','id','args','expected'}and c['entry']==entry for c in pol['cases']),'E_SCOPE','single root independently approved cases only')
   reg=snap['relation_report']['identity_registry']['live'];node={(z['definition_id'],prior.path_text(z['definition_id'],z['path'])):n for n,z in reg.items()}
   obs=[]

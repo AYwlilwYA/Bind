@@ -1,0 +1,224 @@
+"""CPython3.12 official ast/compile/symtable, closed explicit typed value subset.
+No execution of foreign source during import and no new Bind language op.
+"""
+from __future__ import annotations
+import ast,hashlib,json,re,pathlib,symtable,sys,keyword
+SDK_SHA='474758e2ca7b8927ae4b80857da00a4b860ee5e64949a99f946f7007e49c1d2b'
+SDK={'i64','bind_signature','bind_add','bind_sub','bind_mul','bind_div','bind_mod'}
+SCALARS={'bool':'bool','str':'text'}
+SCHEMA='bind-python-closed-result-project-v1'
+ORIGIN='bind-python-closed-result-project-origin-v1'
+def can(x):return json.dumps(x,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()
+def h(b):return hashlib.sha256(b).hexdigest()
+class Refusal(ValueError):
+ def __init__(self,code,msg):super().__init__(msg);self.code=code
+def need(ok,msg,node=None,code='E_AST_UNSUPPORTED'):
+ if not ok:raise Refusal(code,msg+(' @'+str(getattr(node,'lineno','?'))+':'+str(getattr(node,'col_offset','?')) if node else ''))
+def ident(n):return isinstance(n,str)and re.fullmatch('[A-Za-z_][A-Za-z0-9_]{0,47}',n)and not n.startswith('__')and not keyword.iskeyword(n)
+def ident0(n):need(ident(n),'bounded Python identifier');return n
+def ref(n):return {'op':'ref','id':n}
+def const(v):return {'op':'const','value':v}
+def prim(n,*a):return {'op':'prim','name':n,'args':list(a)}
+def rec(fs):return {'op':'record','fields':fs}
+def bind(k,v):return {'op':'bind','target':k,'value':v}
+def read_set(p):
+ p=pathlib.Path(p);need(p.is_file()and not p.is_symlink(),'regular source-set file',code='E_PIN');raw=p.read_bytes();need(len(raw)<=65536,'bounded manifest',code='E_RESOURCE')
+ def pairs(xs):
+  d={}
+  for k,v in xs:
+   need(k not in d,'duplicate manifest key',code='E_INPUT');d[k]=v
+  return d
+ try:m=json.loads(raw,object_pairs_hook=pairs)
+ except Exception as e:raise Refusal('E_INPUT','exact source-set manifest JSON')from e
+ need(isinstance(m,dict)and set(m)=={'schema','files','entry'}and m['schema']==SCHEMA and isinstance(m['files'],dict)and isinstance(m['entry'],str)and re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*\.[A-Za-z_][A-Za-z0-9_]*',m['entry']),'exact closed Python source-set declaration',code='E_INPUT')
+ need(3<=len(m['files'])<=32 and m['files'].get('bind_checked_py.py')==SDK_SHA,'exact bundled checked Python scalar SDK',code='E_PIN')
+ files={}
+ for n,s in m['files'].items():
+  need(re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]{0,47}\.py',n)and isinstance(s,str)and re.fullmatch('[0-9a-f]{64}',s),'exact module filename/hash',code='E_INPUT')
+  f=p.parent/n;need(f.is_file()and not f.is_symlink()and f.resolve().parent==p.parent.resolve(),'exact local source-set file',code='E_PIN');b=f.read_bytes();need(len(b)<=131072 and h(b)==s,'exact source-set member hash/size',code='E_PIN');files[n]=b
+ need(sum(map(len,files.values()))<=524288,'bounded source set',code='E_RESOURCE')
+ return m,raw,files
+class Import:
+ def __init__(self,p,prefix,version):
+  need(sys.version_info[:2]==(3,12),'exact CPython 3.12 AST/compile tool',code='E_ENGINE')
+  self.p=pathlib.Path(p);self.m,self.raw,self.files=read_set(p);self.prefix=prefix;self.version=version
+  need(re.fullmatch('[A-Za-z][A-Za-z0-9_.-]{0,79}',prefix)and re.fullmatch('[A-Za-z0-9_.-]{1,24}',version),'explicit immutable package coordinates',code='E_INPUT')
+  self.asts={};self.tables={};self.modules={};self.positions={};self.classes={};self.sums={};self.fns={};self.calls=[];self.patterns=[];self.ast_evidence={}
+  for n,b in self.files.items():
+   if n=='bind_checked_py.py':continue
+   mod=n[:-3];need(mod not in sys.stdlib_module_names and mod!='bind_checked_py'and ident(mod),'no local SDK/stdlib shadow module')
+   try:
+    text=b.decode('utf8');t=ast.parse(text,filename=n,mode='exec',type_comments=True,feature_version=(3,12));compile(t,n,'exec',dont_inherit=True);st=symtable.symtable(text,n,'exec')
+   except (SyntaxError,UnicodeError,ValueError)as e:raise Refusal('E_AST_PARSE','CPython actual parse/compile/symtable refused: '+str(e))from e
+   need(not t.type_ignores,'no type ignore directives');self.asts[mod]=t;self.tables[mod]=st;self.modules[mod]={};self.ast_evidence[mod]={'ast_sha256':h(ast.dump(t,include_attributes=False).encode()),'symbols':sorted(st.get_identifiers()),'functions':sorted(x.get_name()for x in st.get_children()if x.get_type()=='function')}
+  # Register all exact module-bound symbols before resolving closed imports.
+  for mod,t in self.asts.items():
+   names=self.modules[mod];positions=self.positions[mod]={}
+   def add(n,z,node):
+    need(ident(n)and n not in names and n not in SCALARS,'unique explicit nonshadowing top-level name',node);names[n]=z;positions[n]=node.lineno
+   declarations=[]
+   seen_decl=False
+   for n in t.body:
+    if isinstance(n,ast.ImportFrom):
+     need(not seen_decl and n.level==0 and n.module in ({'dataclasses','bind_checked_py'}|set(self.asts))and n.names,'only explicit leading local/known SDK imports',n)
+     need(n.module!=mod,'no self import',n)
+     for a in n.names:
+      need(ident(a.name),'no star imports',n);add(a.asname or a.name,('import',n.module,a.name),n)
+    elif isinstance(n,ast.ClassDef):seen_decl=True;add(n.name,('class',mod,n.name),n);self.classes[(mod,n.name)]={'node':n,'module':mod,'name':n.name};declarations.append(n.name)
+    elif isinstance(n,ast.Assign):
+     seen_decl=True;need(len(n.targets)==1 and isinstance(n.targets[0],ast.Name),'explicit named finite union alias only',n);nm=n.targets[0].id;add(nm,('sum',mod,nm),n);self.sums[(mod,nm)]={'node':n,'module':mod,'name':nm};declarations.append(nm)
+    elif isinstance(n,ast.FunctionDef):
+     seen_decl=True;add(n.name,('function',mod,n.name),n);self.fns[(mod,n.name)]={'node':n,'module':mod,'name':n.name};declarations.append(n.name)
+    else:raise Refusal('E_AST_UNSUPPORTED','unsupported module statement '+type(n).__name__)
+  for mod,names in self.modules.items():
+   for k,z in list(names.items()):
+    need(k in self.tables[mod].get_identifiers(),'actual CPython module symbol present')
+    if z[0]!='import':continue
+    _,m,n=z
+    if m=='dataclasses':need(n=='dataclass','only exact dataclasses.dataclass import');target=('stdlib',m,n)
+    elif m=='bind_checked_py':need(n in SDK,'only exact checked scalar SDK import');target=('sdk',m,n)
+    else:target=self.modules[m].get(n);need(target and target[0]in ('class','sum','function')and not n.startswith('_'),'explicit actual exported local declaration only')
+    names[k]=target
+  # Cross-module import dependency must be acyclic. Local type and callable
+  # visibility is later checked by original declaration order/CPython.
+  edges={m:{x.module for x in t.body if isinstance(x,ast.ImportFrom)and x.module in self.asts}for m,t in self.asts.items()}
+  def cycle(m,s):
+   need(m not in s,'cyclic module imports refused')
+   for n in edges[m]:cycle(n,s|{m})
+  for m in edges:cycle(m,set())
+  for key,c in self.classes.items():
+   n=c['node'];need(not n.bases and not n.keywords and not n.type_params and len(n.decorator_list)==1,'exact final-style readonly dataclass without inheritance',n);d=n.decorator_list[0]
+   need(isinstance(d,ast.Call)and self.resolve(c['module'],d.func)==('stdlib','dataclasses','dataclass')and not d.args and len(d.keywords)==2 and {x.arg for x in d.keywords}=={'frozen','slots'}and all(isinstance(x.value,ast.Constant)and x.value.value is True for x in d.keywords),'exact @dataclass(frozen=True, slots=True)',d)
+   fs=[];need(1<=len(n.body)<=16,'bounded nonempty immutable dataclass payload',n)
+   for x in n.body:
+    need(isinstance(x,ast.AnnAssign)and x.simple==1 and isinstance(x.target,ast.Name)and x.value is None and ident(x.target.id)and x.target.id not in {p['name']for p in fs},'plain annotated dataclass field without default',x)
+    ty=self.type(c['module'],x.annotation,False);fs.append({'name':x.target.id,'type':ty})
+   c['fields']=fs
+  for key,s in self.sums.items():
+   def flatten(x):
+    if isinstance(x,ast.BinOp)and isinstance(x.op,ast.BitOr):return flatten(x.left)+flatten(x.right)
+    r=self.resolve(s['module'],x);need(r and r[0]=='class','finite explicit readonly class union',x);need(r[1]!=s['module']or self.positions[s['module']][r[2]]<s['node'].lineno,'actual Python class declared before union alias',x);return [r[1:]]
+   cs=flatten(s['node'].value);need(2<=len(cs)<=16 and len(set(cs))==len(cs),'bounded unique class union',s['node'])
+   vs=[]
+   for ckey in cs:
+    c=self.classes[ckey];need('union'not in c,'each class owned by one finite declared union');c['union']=key
+    tag='V'+h(can({'package':self.pkg(s['module']),'version':version,'union':s['name'],'class_module':c['module'],'class':c['name']}))[:32]+'_'+c['name'][:20]
+    c['tag']=tag;c['payload']={'record':{f['name']:f['type']for f in c['fields']}};vs.append({'module':c['module'],'name':c['name'],'tag':tag,'fields':c['fields'],'payload':c['payload']})
+   s['variants']=vs;s['type']={'sum':{v['tag']:v['payload']for v in vs}}
+  need(self.sums and all('union'in c for c in self.classes.values()),'all frozen classes participate in exact finite unions')
+  for key,f in self.fns.items():
+   n=f['node'];a=n.args;need(not n.type_params and not a.posonlyargs and not a.kwonlyargs and not a.vararg and not a.kwarg and not a.defaults and not a.kw_defaults and len(a.args)<=8 and n.returns and n.type_comment is None,'explicit ordinary positional function signature only',n)
+   p=[]
+   for x in a.args:
+    need(ident(x.arg)and x.annotation and x.arg not in self.modules[f['module']]and x.arg not in SCALARS and x.arg not in {p0['name']for p0 in p},'explicit unshadowed typed parameter',x);p.append({'name':x.arg,'type':self.type(f['module'],x.annotation)})
+   f['params']=p;f['returns']=self.type(f['module'],n.returns);f['decorated']=bool(n.decorator_list)
+   if f['decorated']:need(len(n.decorator_list)==1 and self.resolve(f['module'],n.decorator_list[0])==('sdk','bind_checked_py','bind_signature')and all(x['type']in ('i64','bool')for x in p)and f['returns']in ('i64','bool'),'checked scalar boundary decorator only',n)
+  e=tuple(self.m['entry'].split('.'));need(e in self.fns and self.fns[e]['decorated'] and not e[1].startswith('_'),'explicit checked scalar public entry required',code='E_SCOPE');self.entry=e
+  self.edges={k:set()for k in self.fns}
+ def pkg(self,m):return self.prefix+'.'+m
+ def qual(self,m,n):return self.pkg(m)+'@'+self.version+'::'+n
+ def resolve(self,m,n):
+  if isinstance(n,ast.Name):return self.modules[m].get(n.id)
+  return None
+ def type(self,m,n,allow_sum=True):
+  need(isinstance(n,ast.Name),'explicit supported value type annotation',n)
+  if n.id in SCALARS:return SCALARS[n.id]
+  r=self.resolve(m,n)
+  if r==('sdk','bind_checked_py','i64'):return 'i64'
+  if allow_sum and r and r[0]=='sum':
+   s=self.sums[r[1:]];need('type'in s and (r[1]!=m or self.positions[m][r[2]]<n.lineno),'nonrecursive exact declared union available before annotation',n);return s['type']
+  raise Refusal('E_AST_UNSUPPORTED','unsupported declared type '+n.id)
+ def lower(self):
+  packs={};records=[]
+  for key,f in self.fns.items():
+   mod,nm=key;n=f['node'];env={p['name']:{'id':p['name'],'type':p['type'],'mutable':False}for p in f['params']};local={};used=set(env);seq=0;patrows=[]
+   st=next((x for x in self.tables[mod].get_children()if x.get_type()=='function'and x.get_name()==nm),None);need(st is not None,'actual CPython lexical symbol table',n)
+   def newlocal(nm,t,synth=False):
+    need(ident(nm)and nm not in used and nm not in self.modules[mod]and nm not in SCALARS,'unique unshadowed local');used.add(nm);local[nm]=t
+    if not synth:need(st.lookup(nm).is_local(),'actual CPython local binding')
+    env[nm]={'id':nm,'type':t,'mutable':True};return nm
+   def tmp(t):
+    nonlocal seq
+    while True:
+     seq+=1;k='_bindField'+str(seq)
+     if k not in used and k not in self.modules[mod]:return newlocal(k,t,True)
+   def expr(x,expected=None,pre=None,construct=False):
+    if pre is None:pre=[]
+    if isinstance(x,ast.Constant)and type(x.value) in (int,bool,str):
+     v=x.value;t='bool'if type(v)is bool else 'i64'if type(v)is int else 'text'
+     if t=='i64':need(-(1<<63)<=v<(1<<63),'checked i64 literal range',x)
+     if t=='text':need(not any(0xD800<=ord(c)<=0xDFFF for c in v),'no isolated surrogate',x)
+     r=const(v)
+    elif isinstance(x,ast.UnaryOp)and isinstance(x.op,ast.USub)and isinstance(x.operand,ast.Constant)and type(x.operand.value)is int:
+     v=-x.operand.value;need(-(1<<63)<=v<(1<<63),'checked i64 literal range',x);t='i64';r=const(v)
+    elif isinstance(x,ast.Name):
+     z=env.get(x.id);need(z is not None,'actual lexical local value only',x);t=z['type'];r=z.get('expr',ref(z['id']))
+    elif isinstance(x,ast.UnaryOp)and isinstance(x.op,ast.Not):
+     a,_=expr(x.operand,'bool',pre);r,t=prim('not',a),'bool'
+    elif isinstance(x,ast.BoolOp):
+     need(len(x.values)==2 and isinstance(x.op,(ast.And,ast.Or)),'explicit binary short-circuit bool only',x);a,_=expr(x.values[0],'bool',pre);b,_=expr(x.values[1],'bool',pre);r,t=prim('and'if isinstance(x.op,ast.And)else 'or',a,b),'bool'
+    elif isinstance(x,ast.Compare):
+     ops={ast.Eq:'eq',ast.NotEq:'ne',ast.Lt:'lt',ast.LtE:'le',ast.Gt:'gt',ast.GtE:'ge'};need(len(x.ops)==len(x.comparators)==1 and type(x.ops[0])in ops,'ordinary scalar comparison only',x);a,at=expr(x.left,None,pre);b,bt=expr(x.comparators[0],at,pre);op=ops[type(x.ops[0])];need(at in ('i64','bool','text')and (op in ('eq','ne')or at=='i64'),'no object identity or mixed Python comparison',x);r,t=prim(op,a,b),'bool'
+    elif isinstance(x,ast.Call):
+     need(isinstance(x.func,ast.Name)and x.func.id not in env and not x.keywords and not any(isinstance(z,ast.Starred)for z in x.args),'exact ordered direct call only',x);z=self.resolve(mod,x.func);need(z is not None,'exact resolved module declaration',x)
+     if z[0]=='sdk':
+      need(z[2] in SDK-{'i64','bind_signature'}and len(x.args)==2,'exact checked i64 SDK helper',x);args=[expr(a,'i64',pre)[0]for a in x.args];r,t=prim(z[2][5:],*args),'i64'
+     elif z[0]=='class':
+      c=self.classes[z[1:]];s=self.sums[c['union']];t=s['type'];need(construct and expected==t and len(x.args)==len(c['fields']),'explicit union constructor in typed return/local only',x)
+      complex=any(not isinstance(a,(ast.Name,ast.Constant))for a in x.args);fs={}
+      for q,a in zip(c['fields'],x.args):
+       e,_=expr(a,q['type'],pre)
+       if complex:k=tmp(q['type']);pre.append(bind(k,e));e=ref(k)
+       fs[q['name']]=e
+      r={'op':'variant','type':t,'case':c['tag'],'value':rec(fs)}
+     elif z[0]=='function':
+      g=self.fns[z[1:]];need(len(x.args)==len(g['params']),'exact source call arity',x);t=g['returns'];args=[{'port':p['name'],'value':expr(a,p['type'],pre)[0]}for a,p in zip(x.args,g['params'])];gkey=z[1:];self.edges[key].add(gkey);self.calls.append({'owner':self.qual(*key),'target':self.qual(*gkey),'ordered_ports':[p['port']for p in args]});r={'op':'call','target':g['name']if g['module']==mod else {'package':self.pkg(g['module']),'version':self.version,'def':g['name']},'args':args}
+     else:raise Refusal('E_AST_UNSUPPORTED','call is not an admitted function or constructor')
+    else:raise Refusal('E_AST_UNSUPPORTED','unsupported Python value expression '+type(x).__name__)
+    need(expected is None or expected==t,'exact declared expression type mismatch',x);return r,t
+   def stmts(xs,in_case=False):
+    out=[]
+    for x in xs:
+     if isinstance(x,ast.Return):
+      need(x.value is not None,'explicit typed return',x);pre=[];r,_=expr(x.value,f['returns'],pre,True);out.extend(pre+[{'op':'end','value':r}]);continue
+     if isinstance(x,ast.AnnAssign):
+      need(x.simple==1 and isinstance(x.target,ast.Name)and x.value is not None,'explicit typed local initializer',x);t=self.type(mod,x.annotation);pre=[];r,_=expr(x.value,t,pre,True);k=newlocal(x.target.id,t);out.extend(pre+[bind(k,r)]);continue
+     if isinstance(x,ast.Assign):
+      need(len(x.targets)==1 and isinstance(x.targets[0],ast.Name)and x.type_comment is None,'scalar/local rebinding only; no mutation',x);z=env.get(x.targets[0].id);need(z and z['mutable']and 'expr'not in z,'exact mutable local binding',x);pre=[];r,_=expr(x.value,z['type'],pre,True);out.extend(pre+[bind(z['id'],r)]);continue
+     if isinstance(x,ast.If):
+      pre=[];c,_=expr(x.test,'bool',pre);need(not pre,'conditional evaluation not moved',x);before=dict(env)
+      yes=stmts(x.body,in_case);env.clear();env.update(before);no=stmts(x.orelse,in_case);env.clear();env.update(before)
+      out.append({'op':'activate','mode':'once','cond':c,'body':yes,'else':no});continue
+     if isinstance(x,ast.Match):
+      need(not in_case and x is xs[-1]and isinstance(x.subject,ast.Name),'terminal exhaustive match on exact immutable union variable',x);z=env.get(x.subject.id);su=next((s for s in self.sums.values()if z and s['type']==z['type']),None);need(su,'exact declared union match subject',x)
+      cases={};pat=[];before=dict(env)
+      for c in x.cases:
+       p=c.pattern;need(c.guard is None and isinstance(p,ast.MatchClass)and isinstance(p.cls,ast.Name)and not p.kwd_attrs and not p.kwd_patterns,'closed exact positional class pattern, no wildcard/guard',p);q=self.resolve(mod,p.cls);need(q and q[0]=='class','actual class pattern symbol',p);v=self.classes[q[1:]];need(v['union']==(su['module'],su['name'])and v['tag']not in cases and len(p.patterns)==len(v['fields']),'unique known exact variant pattern',p)
+       captures=[];bid='_bindCase_'+v['tag'];need(bid not in used,'exact unique payload binder',p);used.add(bid)
+       for a,field in zip(p.patterns,v['fields']):
+        need(isinstance(a,ast.MatchAs)and a.pattern is None and a.name and ident(a.name)and a.name not in env and a.name not in self.modules[mod]and a.name not in SCALARS,'exact nonshadowing field capture',a);need(st.lookup(a.name).is_local(),'actual CPython pattern capture scope',a);captures.append(a.name);env[a.name]={'id':bid,'expr':prim('get',ref(bid),const(field['name'])),'type':field['type'],'mutable':False}
+       need(c.body and isinstance(c.body[-1],ast.Return)and all(isinstance(q,ast.AnnAssign)for q in c.body[:-1]),'explicit ordered local initializers then return per case',p)
+       cases[v['tag']]={'bind':bid,'body':stmts(c.body,True)};pat.append({'tag':v['tag'],'id':bid,'captures':captures,'class_module':v['module'],'class':v['name']});env.clear();env.update(before)
+      need(len(cases)==len(su['variants']),'every declared variant must have explicit case',x);patrows.append({'selector':z['id'],'variants':sorted(pat,key=lambda v:v['tag'])});out.append({'op':'match','value':ref(z['id']),'cases':cases});continue
+     raise Refusal('E_AST_UNSUPPORTED','unsupported Python statement '+type(x).__name__)
+    return out
+   body=stmts(n.body)
+   def must_end(rows):
+    for q in rows:
+     if q['op']=='end':return True
+     if q['op']=='activate'and must_end(q['body'])and must_end(q['else']):return True
+     if q['op']=='match'and all(must_end(v['body'])for v in q['cases'].values()):return True
+    return False
+   need(must_end(body),'every reachable Python branch explicitly returns; no implicit None',n)
+   p=packs.setdefault(self.pkg(mod),{'id':self.pkg(mod),'version':self.version,'defs':{},'exports':[]});p['defs'][nm]={'params':{p['name']:p['type']for p in f['params']},'returns':f['returns'],'body':body}
+   if not nm.startswith('_'):p['exports'].append(nm)
+   records.append({'definition_id':self.qual(mod,nm),'module':mod,'name':nm,'params':f['params'],'returns':f['returns'],'decorated':f['decorated'],'exported':not nm.startswith('_'),'local_types':local,'patterns':patrows})
+  def visit(k,seen):
+   need(k not in seen,'recursive Python call graph not admitted')
+   for q in self.edges[k]:visit(q,seen|{k})
+  for k in self.edges:visit(k,set())
+  for p in packs.values():p['exports'].sort()
+  wire={'schema':'bind-standard-bundle-v0.1','entry':{'package':self.pkg(self.entry[0]),'version':self.version,'def':self.entry[1]},'packages':sorted(packs.values(),key=lambda p:p['id']),'types':{},'role_scope':[]}
+  origin={'schema':ORIGIN,'python_version':sys.version,'manifest':self.m,'source_set_sha256':h(self.raw),'source_files_sha256':self.m['files'],'ast_evidence':self.ast_evidence,'prefix':self.prefix,'version':self.version,'entry':self.m['entry'],'definitions':records,'sums':[{k:v for k,v in s.items()if k!='node'}for s in self.sums.values()],'calls':self.calls,'wire_sha256':h(can(wire)),'scope':'closed explicit readonly dataclass union/class patterns; precise checked integer SDK; no general Python typing or reference identity'}
+  need(read_set(self.p)==(self.m,self.raw,self.files),'exact original source-set changed',code='E_PIN')
+  return wire,origin

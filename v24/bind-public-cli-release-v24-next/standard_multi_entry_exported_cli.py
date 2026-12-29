@@ -5,11 +5,12 @@ from workspace_native import proc_json,raw
 from experiments.object_view import canon,sha,need
 PROFILE='standard-0.1-workbench-direct-multi-entry'
 EXPANDED='standard-0.1-workbench-direct-multi-entry-exported'
+EDITED='standard-0.1-workbench-direct-multi-entry-edit'
 
 def invoke(args,*,Workspace,exact_config,read_json,parse,cli,publish_files):
     if args.command not in ('check','run','compile')or not getattr(args,'workspace',None):return None
     c=exact_config(args.workspace)
-    if c.get('edit_profile')!=EXPANDED:return None
+    if c.get('edit_profile')not in (EXPANDED,EDITED):return None
     need(args.pin is not None and not args.core_explicit and not any(getattr(args,k,None)for k in ('language_profile','core_sha256','root','checked_evidence')),'E_PIN','exact accepted multi-entry ProgramPin, no alternate core/root/evidence')
     w=Workspace(c,write=False);p=read_json(args.pin);cli=Path(cli).resolve()
     try:
