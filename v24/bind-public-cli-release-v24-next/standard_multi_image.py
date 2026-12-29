@@ -61,9 +61,12 @@ def invoke(args,*,Workspace,exact_config,read_json,cli,publish_files):
         t=time.perf_counter();reuse=c['edit_profile']==PROFILES[1]
         if reuse:prepared,primary,common,tt,proof_counts=prepare_roots_once(eng,source,p['revision'],w.impl.policy,c['edit_profile'])
         else:
-            # Historical initial multi-entry profile keeps its exact former
-            # preparation, duplicate translation and serial verification.
-            from standard_multi_entry import transports
+            # Keep original scope-specific transport selection. The existing
+            # edit profile inherits exported transport semantics, but is not
+            # the exact exported Engine admitted to the fresh reuse observer.
+            # Both non-optimized profiles retain full preparation/Gate.
+            if c['edit_profile']==PROFILES[0]:from standard_multi_entry import transports
+            else:from standard_multi_entry_exported import transports
             _,primary,common,tt=transports(source,w.impl.policy);prepared=eng.prepare(source,p['revision'])
         timers['prepare_transport_seconds']=time.perf_counter()-t
         schemas={e['ir']['schema']for e in prepared['entries'].values()}

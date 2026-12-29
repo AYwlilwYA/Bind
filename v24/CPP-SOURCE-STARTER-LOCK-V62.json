@@ -1,0 +1,37 @@
+{
+  "schema": "bind-source-cpp-starter-fixtures-v1",
+  "actual_libclang_path": "/usr/lib/x86_64-linux-gnu/libclang-19.so.19",
+  "actual_libclang_sha256": "a376ffcb5b1714685f7deec6ba344cf5e1eadde83c7ccb74bd557d75f9096b6d",
+  "examples": {
+    "pod": {
+      "component": "bind-cpp-pod-project-v79",
+      "entry_symbol": "_ZN6parcel8checkoutEll",
+      "package": "ParcelCpp",
+      "profile": "cpp-libclang19-pod-project-v1",
+      "fixture_files_sha256": {
+        "demo-policy.json": "44db2c84ff544a5b12eef3a453816981260cd1524048db80deaca0f56326f5e6",
+        "demo-policy.sha256": "53f2ce1c6ffd7d2cad7ccafb9586feffb93bfbae050bb9780d2d973cdde65c58",
+        "driver.cpp": "b6fb4af89e26d9b92a5db6779df8ddc66cbc83a29a281dda694302eb364d606b",
+        "source/checkout.cpp": "da8de26e4fb8be8232b8af061ec7b980711579d1ca6217365b1c70518c0acf05",
+        "source/model.cpp": "4389a4d8fea208c14bf8ae8656475345bcea78bc9cfd27c48d929b2750f9c1fa",
+        "source/pricing.hpp": "299a06695f2875797ef083754ffd3eba9683961ce1964c93d36685d35607eefe",
+        "source/project.json": "2232adb0bf0dc0f0ac4b984ce9b1ec715ca6ffe97141d3ad1ce6f152913fcac2"
+      }
+    },
+    "template": {
+      "component": "bind-cpp-template-project-v79",
+      "entry_symbol": "_ZN6parcel5quoteElb",
+      "package": "ParcelTemplate",
+      "profile": "cpp-libclang19-template-project-v1",
+      "fixture_files_sha256": {
+        "demo-policy.json": "e0662583c0329767353fbd023e6a4ff08a727e240aa29aa05cf6632be13921c8",
+        "demo-policy.sha256": "bca6cfb8000008e782d6c01418e64050dac1c446e74a03039b5fe2e10ca36fca",
+        "driver.cpp": "3f2f525678c0c9f8283b75293ee429062d2561d87c72bd7975b5c689ba1c425e",
+        "source/pricing.hpp": "8af6b139ea117b79df7dc795d353914f275af2ecf8147e051f03d84655f806b8",
+        "source/project.json": "06fd9126b57f5ae7d4a224238d13ccc8f0495cc1e6794c13522fd8b998bdf0fc",
+        "source/quote.cpp": "1a2d412bef93e3bd92c1882b1c6b2dc33e48429a156e9cb899e615ca800b088b",
+        "source/rules.cpp": "4f6bde235307021fdcdf8ec5b5d9a9ea32f0bdb4863b3a235c40d91404c245f8"
+      }
+    }
+  }
+}

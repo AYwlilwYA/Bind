@@ -19,6 +19,7 @@ ROUTES={
  'c-fixed32-mutable-data-multi':('c','c11',('lp64-signed-char',)),
  'c-fixed-width':('c','gnu11',('lp64-signed-char','lp64-unsigned-char')),
  'c-fixed-width-multi':('c','c11',('lp64-signed-char','lp64-unsigned-char')),
+ 'c-lp64-closed-callback-project-v1':('c','c11',('lp64-signed-char',)),
  'c-lp64-closed-callback':('c','c11',('lp64-signed-char',)),
  'c-lp64-embedded-array-project':('c','c11',('lp64-signed-char',)),
  'c-lp64-local-struct':('c','c11',('lp64-signed-char',)),
@@ -100,6 +101,10 @@ def invoke(a,*,root,bounded,need,canon,parse,legacy,core_identity,file_pin,pin_v
   need(h((Path(__file__).resolve().parent/'python_result_cli.py').read_bytes())=='4604ce4bb67c6a2c22360733737e252d071eb56bfa9a736801d5523fac0e151b','E_ENGINE','exact CPython finite-result project adapter differs')
   import python_result_cli
   return python_result_cli.invoke(a,root=root,bounded=bounded,need=need,canon=canon,parse=parse,preflight=preflight,publish_files=publish_files)
+ if a.profile=='c-lp64-closed-callback-project-v1':
+  need(h((Path(__file__).resolve().parent/'c_closed_callback_project_cli.py').read_bytes())=='f17b3a6606053d0fb1158ed3b20bb8d7be2710065f4432cf374be08b29c6f1de','E_ENGINE','exact closed C callback source-set adapter differs')
+  import c_closed_callback_project_cli
+  return c_closed_callback_project_cli.invoke(a,root=root,bounded=bounded,need=need,canon=canon,parse=parse,preflight=preflight,publish_files=publish_files)
  if a.profile=='c-lp64-embedded-array-project':
   need(h((Path(__file__).resolve().parent/'c_embedded_array_cli.py').read_bytes())=='1d7ce2c49cee78bda62f85b406fcf17ccdc63e0b3c1879efd8487c2e8cc69ab8','E_ENGINE','exact C embedded-array project adapter differs')
   import c_embedded_array_cli
@@ -141,11 +146,11 @@ def invoke(a,*,root,bounded,need,canon,parse,legacy,core_identity,file_pin,pin_v
   import cpp_role_template_cli
   return cpp_role_template_cli.invoke(a,root=root,bounded=bounded,need=need,canon=canon,parse=parse,preflight=preflight,publish_files=publish_files)
  if a.profile=='cpp-libclang19-template-project-v1':
-  need(h((Path(__file__).resolve().parent/'cpp_template_cli.py').read_bytes())=='f47c2fa47dde939d7ef6c541b339af4825b13bcfd64dffbec3587cecadc45c20','E_ENGINE','exact C++ template source-set adapter differs')
+  need(h((Path(__file__).resolve().parent/'cpp_template_cli.py').read_bytes())=='fca1465faa090bfcddbc1b7ed8d576113b2a6dc8fc046db8a30df98b50e0b532','E_ENGINE','exact C++ template source-set adapter differs')
   import cpp_template_cli
   return cpp_template_cli.invoke(a,root=root,bounded=bounded,need=need,canon=canon,parse=parse,preflight=preflight,publish_files=publish_files)
  if a.profile=='cpp-libclang19-pod-project-v1':
-  need(h((Path(__file__).resolve().parent/'cpp_project_cli.py').read_bytes())=='de0843890577bc15901b1c29d771e4f2ac2d58ddff86b5de042bd61bdf7342d9','E_ENGINE','exact C++ POD source-set adapter differs')
+  need(h((Path(__file__).resolve().parent/'cpp_project_cli.py').read_bytes())=='1180033ea8730d8276b334524b39471f7667cc2163619be8d9d96ee200ce3650','E_ENGINE','exact C++ POD source-set adapter differs')
   import cpp_project_cli
   return cpp_project_cli.invoke(a,root=root,bounded=bounded,need=need,canon=canon,parse=parse,preflight=preflight,publish_files=publish_files)
  if a.profile=='cpp-libclang19-pod-value':

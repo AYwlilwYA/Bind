@@ -1,0 +1,71 @@
+# 第一次使用 Bind 0.1：从公开源码安装纯值入门版
+
+**V62 已验证的 CLI 图形练习仍可运行；原 Studio 当前启动准确身份校验 E_ENGINE 拒绝，等待后续修复，不绕过原校验。以下带 Studio 的旧操作只作为历史说明，不是本版有效入口。**
+
+本说明适用于 V62 原创源码预览，不需要下载所有历史版本或第三方归档，也不需要知道 C++ 的写法。安装会用电脑上的准确工具链构建原有 Bind 纯值解释核心，并核对它是否与已经验证的历史核心逐字节相同。不冒充老版本，不自动批准你的业务规则。
+
+## 第一步：准备工具、安装
+
+实测环境：Debian Linux x86-64。WSL（Windows 子系统）须满足相同工具链条件，尚未独立实测；未验证原生 Windows、macOS 或 ARM。需要 Python 3、GNU make、patch、GCC/G++ 14.2.0-19（Debian 构建）、相同系统 zlib 开发静态库及系统开发头，磁盘预留约 200 MB。脚本不联网、不替你安装系统包。其他工具版本可能产生不同字节；若报 E_TOOLCHAIN 或 E_ENGINE，应停下准备相同工具链，不要改哈希。
+
+在 V62 GitHub 源码仓库根目录的终端，先按 [官方软件包准备和只读预检](SOURCE-TOOLCHAIN.zh-CN.md) 检查准确工具，再执行：
+
+~~~sh
+python3 v24/install-pure-starter-v62.py "$HOME/bind-source-starter"
+~~~
+
+须指定不存在的新目录。安装核验实际原核心 SHA-256 72505742891ee17969691164a8c8d711dd17690e85184164daa7f55d9fc9f6c8，并在独立临时目录试验三个练习，成功才独占发布安装目录；临时试验不会变成你的项目，旧文件不覆盖。
+
+## 第二步：第一个程序
+
+复制到终端：
+
+~~~sh
+B="$HOME/bind-source-starter/bind-public-cli-release-v24-next/bind"
+"$B" new-project --standard bind-0.1 --template hello --describe
+"$B" new-project --standard bind-0.1 --template hello --directory "$HOME/my-hello" --demo-policy hello-exact-v1
+cd "$HOME/my-hello"
+"$B" run --workspace workspace.json --pin pin.json --args-file input.json
+~~~
+
+第一行给工具起一个暂时的短名字 B。第二行显示演示规则；第三行只接受这个例子规则并创建新练习项目。最后 JSON 中 core.value 应为 hello bind。这是真正程序返回的文字，不是未经授权的系统打印操作。
+
+## 第三步：两个数相加、学习图编辑
+
+~~~sh
+"$B" new-project --standard bind-0.1 --template add --describe
+"$B" new-project --standard bind-0.1 --template add --directory "$HOME/my-add" --demo-policy add-three-cases-v1
+cd "$HOME/my-add"
+"$B" run --workspace workspace.json --pin pin.json --args-file input.json
+~~~
+
+输出 core.value 应为 5。add 函数只定义一次；其它函数连接真实端口。
+
+~~~sh
+"$B" new-project --standard bind-0.1 --template graph --describe
+"$B" new-project --standard bind-0.1 --template graph --directory "$HOME/my-graph" --demo-policy graph-four-cases-v1
+cd "$HOME/my-graph"
+python3 "$(dirname "$B")/studio.py" --workspace workspace.json
+~~~
+
+终端出现本机 http://127.0.0.1 地址后在浏览器打开。可以查看真实节点、共享函数的三处调用、复制和移动，默认只静态预览，不写入。停止后只有明确加入 --allow-graph-commit、接着在页面复核并确认，才可运行原独立业务门禁与版本检查。旧规则未通过时更新拒绝。不要添加其他授权选项来解决错误。
+
+本安装工具的独立测试覆盖 hello/add/graph 的 1/3/4 原业务演示案例与原同一已接受版本的 standard 能力查询入口。服务实际本地 HTTP 可启动；浏览器画面未在无浏览器引擎的构建环境完成渲染验证。停止服务按 Ctrl+C。
+
+## 当前范围和限制
+
+默认安装是精确原核心的普通纯值解释运行和图形入门子集，不是 V62 全量安装 kit。历史默认核心、native SDK、可选语言适配器、外部工具及库、跨平台/宿主权限不在这里。原生编译需要另外一套经验证的准确工具链资产；compile-large-workspace 会拒绝缺失 native kit。原检查不会关闭。完整 kit 的 project doctor / inspect 会明确拒绝本子集（E_INSTALL）；已接受项目可直接查询：
+
+~~~sh
+"$B" project standard --workspace workspace.json --pin pin.json --capabilities-only
+~~~
+
+若希望编译一个真正的限定混合标量原生程序，可选择独立新安装目录加 --native-scalars；[原生入门课程](NATIVE-SOURCE-STARTER-V62.zh-CN.md)。其他原生或工程能力请使用相应维护者验证的安装版。源码与原许可证一起保留，原冻结语言标准不因安装方式改变。旧项目不自动迁移，不重新授予旧权限。
+
+## 可选 C++20 入门
+
+选择全新安装目录，明确加 `--cpp-projects` 后安装器会检查原官方 libclang19 精确路径及哈希，真实运行两个受控 C++20 多文件往返示例；详见 [C++ 源码往返](CPP-SOURCE-STARTER-V62.zh-CN.md)。可与 `--native-scalars` 一起使用。不是复杂C++或全原生kit。
+
+## 可选真正普通库
+
+安装命令明确加 `--pure-libraries`，选择新的目录。五个原普通包和三个验证过的练习见 [本地普通标准库](PURE-LIBRARY-STARTER.zh-CN.md)，[原库目录](../bind-v82-library-catalog/标准库目录.zh-CN.md)。

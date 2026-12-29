@@ -1,8 +1,14 @@
 # Bind
 
-**最新原创源码预览：V61 / 冻结语言标准 Bind 0.1。** [零基础图形练习、源码构建、当前能力与限制](v24/docs/V61-SOURCE-PREVIEW.zh-CN.md)。此版可从公开源码构建精确历史核心并安装纯值入门子集；不含完整安装包或原生 kit。
+**最新原创源码预览：V62 / 冻结语言标准 Bind 0.1。** [零基础图形练习、源码构建、当前能力与限制](v24/docs/V62-SOURCE-PREVIEW.zh-CN.md)。此版可从公开源码构建精确历史核心并安装纯值入门子集；不含完整安装包或原生 kit。
 
-**第一次使用请先看 [从公开源码安装并运行第一个 Bind 程序](v24/docs/PURE-SOURCE-STARTER-V61.zh-CN.md)。** 实测 Debian Linux x86-64（WSL 须相同工具链、尚未独立验证），需准确 GCC/G++ 14.2.0-19 与 zlib 开发库，构建成功后可直接运行 Hello、Add、Graph 并打开 Studio。另有 [真正原生入门：可选混合标量后端](v24/docs/NATIVE-SOURCE-STARTER-V61.zh-CN.md)，从源构建并生成实际 ELF，并可运行 [17条独立业务规则的包裹计费例子](v24/docs/NATIVE-PARCEL-FEE.zh-CN.md)。另可选 [普通 C++20 多文件往返](v24/docs/CPP-SOURCE-STARTER-V61.zh-CN.md)，独立执行两例。仍不含完整 native kit。首次准备编译器可先看 [系统工具准备和预检](v24/docs/SOURCE-TOOLCHAIN.zh-CN.md)。
+**第一次使用请先运行一个真正的程序。** 实测 Debian Linux x86-64（WSL 尚未独立验证），先按 [工具链准备](v24/docs/SOURCE-TOOLCHAIN.zh-CN.md)核对确切 GCC/G++ 与 zlib。
+
+```sh
+python3 v24/install-pure-starter-v62.py "$HOME/bind-learn" --pure-libraries
+```
+
+[零基础安装与 Hello/Add/Graph](v24/docs/PURE-SOURCE-STARTER-V62.zh-CN.md) · [实际标准库三个练习](v24/docs/PURE-LIBRARY-STARTER.zh-CN.md) · [标准库目录](v24/bind-v82-library-catalog/标准库目录.zh-CN.md)。可另加 `--native-scalars` 或 `--cpp-projects`，分别学习[真正限定原生 ELF](v24/docs/NATIVE-SOURCE-STARTER-V62.zh-CN.md)及[C++20 多文件往返](v24/docs/CPP-SOURCE-STARTER-V62.zh-CN.md)。默认不是完整 native kit，普通库不授予宿主权限。**V62 已知图形 Studio 启动回归：精确旧CLI校验拒绝 E_ENGINE；请先用正常CLI，勿关闭校验。**
 
 ## 中文新手入口（第一次使用 Bind）
 
@@ -26,11 +32,11 @@
 - [V28 语言优先项进展与实测限制](v24/docs/P0-LANGUAGE-PROGRESS.zh-CN.md)
 - [配套可运行示例](v24/docs/examples)
 
-**直接使用与源码预览不同。** 推荐新手先用上方公开源码纯值入门安装器（不需历史更新链）；需要完整 native 时使用验证过的独立 Linux/WSL Starter 或完整 kit。[获取渠道与校验](v24/docs/STARTER-KIT.zh-CN.md)：本仓库当前尚无公开二进制 Release 附件，已有维护者提供的入门包可直接解压运行。本 GitHub 仓库是源码预览；只需上方安装器即可获得限定纯值解释/Studio，其他精确运行时和目标编译配置仍需相应 kit。请按教程选择，不要使用下方历史 V1.1 快速开始作为当前入门。
+**直接使用与源码预览不同。** 推荐新手先用上方公开源码纯值入门安装器（不需历史更新链）；需要完整 native 时使用验证过的独立 Linux/WSL Starter 或完整 kit。[获取渠道与校验](v24/docs/STARTER-KIT.zh-CN.md)：本仓库当前尚无公开二进制 Release 附件，已有维护者提供的入门包可直接解压运行。本 GitHub 仓库是源码预览；只需上方安装器即可获得限定纯值解释（当前Studio版本身份回归见上），其他精确运行时和目标编译配置仍需相应 kit。请按教程选择，不要使用下方历史 V1.1 快速开始作为当前入门。
 
 ## Start here
 
-The [Chinese beginner guide](v24/docs/START-HERE.zh-CN.md) explains installation and the first runnable program. The current V61 source preview is [documented here](v24/docs/V61-SOURCE-PREVIEW.zh-CN.md); it is not a complete installed runtime kit.
+The [Chinese beginner guide](v24/docs/START-HERE.zh-CN.md) explains installation and the first runnable program. The current V62 source preview is [documented here](v24/docs/V62-SOURCE-PREVIEW.zh-CN.md); it is not a complete installed runtime kit.
 
 **An AI-native object-graph programming language for semantic constraints and native compilation.**
 

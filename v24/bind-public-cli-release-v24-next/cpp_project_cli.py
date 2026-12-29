@@ -3,10 +3,10 @@ from pathlib import Path
 import hashlib,os,sys,tempfile
 import direct_translation_candidate as direct
 from normalize_translation_candidate import NORMATIVE_SHA
-PINS={'clang_meta.py': '48e73315a01c91d9784a01d1e4214d7207b354f3157f8e45c3052858d41a4697', 'cpp_project.py': 'd9ff217a99654459d756015ba84ebcdaa1b68aacdfecb0d31b7388d62a577161', 'pod_bridge.py': '2b2500b6106d0114487fadaa3063b91bfd050d035af2520fade8cb950cf13b9a'}
+PINS={'clang_meta.py': '48e73315a01c91d9784a01d1e4214d7207b354f3157f8e45c3052858d41a4697', 'cpp_project.py': 'd9ff217a99654459d756015ba84ebcdaa1b68aacdfecb0d31b7388d62a577161', 'pod_bridge.py': 'c4c50843abded03a84fbfb26acb479902b4919f0ab62e48e0e53810d4863239e'}
 def h(b):return hashlib.sha256(b).hexdigest()
 def invoke(a,*,root,bounded,need,canon,parse,preflight,publish_files):
- component=root/'bind-cpp-pod-project-v76'
+ component=root/'bind-cpp-pod-project-v79'
  for name,digest in PINS.items():need((component/name).is_file()and h((component/name).read_bytes())==digest,'E_ENGINE','exact C++ source-set frontend differs')
  need(not any(n.removesuffix('.py')in sys.modules for n in PINS),'E_ENGINE','fresh isolated C++ AST frontend')
  sys.path.insert(0,str(component));import cpp_project as I;import pod_bridge as P

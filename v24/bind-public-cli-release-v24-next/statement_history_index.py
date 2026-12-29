@@ -59,7 +59,7 @@ def node(rd,id,serial):
         out['block']['omitted']=max(0,len(b['rows'])-64)
     return out
 
-def compare(root,key,base,current,extra,id,cap,IndexReader,pincheck,serial,request=None,definition_id=None,copy_history=False,signature_port_id=None,graph_edit_revision=None):
+def compare(root,key,base,current,extra,id,cap,IndexReader,pincheck,serial,request=None,definition_id=None,copy_history=False,signature_port_id=None,graph_edit_revision=None,dependency_definition_id=None):
     base=pincheck(base);current=pincheck(current)
     need(base['store_id'] is not None and base['store_id']==current['store_id'] and base['source_schema']==current['source_schema'],'E_PIN','exact same accepted StoreID/source schema required')
     need(type(base['revision'])is int and type(current['revision'])is int and 0<current['revision']-base['revision']<=MAX_HISTORY,'E_STALE','bounded strictly newer accepted revision required')
@@ -85,6 +85,7 @@ def compare(root,key,base,current,extra,id,cap,IndexReader,pincheck,serial,reque
         readers=[by_rev[r]for r in rs];pv=[proof(r)for r in readers]
         for b,a in zip(readers,readers[1:]):need(a.m['statement_history_projection']['accepted_parent_snapshot_sha256']==b.pin['snapshot_sha256'],'E_STALE','exact accepted parent snapshot differs')
         need(len({p['profile']for p in pv})==1,'E_SCOPE','no implicit profile transition in selected accepted history')
+        if dependency_definition_id is not None:return dependency_impact(readers,pv,base,current,dependency_definition_id,cap,metrics)
         if graph_edit_revision is not None:return movemeta.compare_readers(readers,base,current,graph_edit_revision,cap,metrics)
         if signature_port_id is not None:return signaturemeta.compare_readers(readers,base,current,signature_port_id,cap,metrics,serial)
         if copy_history:return copymeta.compare_readers(readers,base,current,id,cap,metrics,serial)
@@ -174,4 +175,61 @@ def compare_anchor(readers,pv,base,current,req,cap,metrics,serial):
         if why:conflicts.append({'program':r.pin,'reasons':why})
     result={'ok':True,'schema':'bind-authenticated-statement-impact-v1','base_program':base,'current_program':current,'selected_block_id':req['block_id'],'request_sha256':sha(req),'operation':req['op'],'original_anchor':old,'status':'observed_statement_source_conflict'if conflicts else'no_observed_statement_source_conflict_in_exact_cached_history','first_conflict_program':conflicts[0]['program']if conflicts else None,'history_checks':rows,'conflicts':conflicts,'metrics':metrics,'complete_source_canonical_bytes_if_read_all_selected_revisions':sum(r.m['source_canonical_bytes']for r in readers),'scope':IMPACT_SCOPE,'freshness':'exact_explicit_cached_pins_only_current_head_not_checked','behavior_status':'unknown_requires_original_preview_token_complete_planner_independent_gate_and_CAS','authorization_granted':False,'committed':False}
     need(len(canon(result))+1<=cap,'E_BUDGET','bounded exact statement source impact receipt')
+    return result
+
+
+DEPENDENCY_SCOPE='exact_accepted_history_explicit_static_call_paths_only_not_runtime_or_reproposal_or_equivalence'
+
+def dependency_impact(readers,pv,base,current,selected,cap,metrics):
+    """Bounded reverse source-call witnesses to each actually changed DefID.
+    The existing compare() owns accepted ancestry; all rows use its verified
+    per-record HMAC lookup, no second source or permission decision.
+    """
+    from collections import deque
+    need(isinstance(selected,str) and selected in readers[0].ids,'E_NOT_FOUND','exact initial selected DefID required')
+    need(all(set(p['definition_fingerprints'])==r.ids for p,r in zip(pv,readers)),'E_PIN','exact definition fingerprint directory differs')
+    budget={'incoming_records_read':0,'incoming_reference_rows_examined':0,'max_incoming_records':256,'max_incoming_reference_rows':10000}
+    seen={}
+    def incoming(rd,f):
+        k=(rd.pin['snapshot_sha256'],f)
+        if k in seen:return seen[k]
+        if budget['incoming_records_read']>=budget['max_incoming_records']:return None
+        rows=rd.get('in',f);budget['incoming_records_read']+=1
+        if budget['incoming_reference_rows_examined']+len(rows)>budget['max_incoming_reference_rows']:return None
+        budget['incoming_reference_rows_examined']+=len(rows)
+        need(all(x['target']==f and x['target_status']=='present_source' and x['owner']in rd.ids for x in rows),'E_CACHE','exact incoming reference directory mismatch')
+        seen[k]=rows;return rows
+    def path(rd,changed):
+        if selected not in rd.ids or changed not in rd.ids:return {'status':'definition_absent_at_exact_pin','path':[]}
+        if selected==changed:return {'status':'selected_definition_itself','path':[]}
+        q=deque([changed]);visited={changed};paths={changed:[]};excluded=0
+        while q:
+            f=q.popleft();rows=incoming(rd,f)
+            if rows is None:return {'status':'UNKNOWN_bounded_read_limit','path':[],'visited_definitions':len(visited)}
+            for x in rows:
+                if x['relation']!='call':excluded+=1;continue
+                owner=x['owner']
+                if owner in visited:continue
+                witness={'caller':owner,'callee':f,'reference_node_id':x['reference_node_id'],'node_fingerprint':x['node_fingerprint'],'original_reference_sha256':sha(x)}
+                steps=[witness]+paths[f]
+                if owner==selected:return {'status':'observed_explicit_static_call_path','path':steps,'visited_definitions':len(visited)}
+                visited.add(owner);paths[owner]=steps;q.append(owner)
+        return {'status':'no_path_in_complete_explicit_static_call_reverse_scan_not_runtime_absence','path':[],'visited_definitions':len(visited),'excluded_noncall_reference_count':excluded}
+    rows=[]
+    for j in range(1,len(readers)):
+        a,b=readers[j-1],readers[j];pa,pb=pv[j-1],pv[j];before,after=pa['definition_fingerprints'],pb['definition_fingerprints']
+        changed=sorted(f for f in before.keys()|after.keys() if before.get(f)!=after.get(f))
+        need(len(changed)<=32,'E_RESOURCE','too many changed definitions for bounded dependency advisory; select nearer accepted history')
+        facts=[]
+        for f in changed:
+            facts.append({'definition_id':f,'before_sha256':before.get(f),'after_sha256':after.get(f),'before_path':path(a,f),'after_path':path(b,f)})
+        rows.append({'base_program':a.pin,'current_program':b.pin,'selected_owner_unchanged':selected in before and before.get(selected)==after.get(selected),
+                     'approved_spec_unchanged':pa['approved_spec_sha256']==pb['approved_spec_sha256'],'original_engine_pins_unchanged':pa['original_engine_pins_sha256']==pb['original_engine_pins_sha256'],
+                     'declared_project_envelope_unchanged':pa['declared_project_envelope_sha256']==pb['declared_project_envelope_sha256'],
+                     'checked_ir_sha256_before':a.m['standard_projection']['checked_ir_sha256'],'checked_ir_sha256_after':b.m['standard_projection']['checked_ir_sha256'],
+                     'changed_definitions':facts})
+    result={'ok':True,'schema':'bind-authenticated-dependency-impact-v1','base_program':base,'current_program':current,'selected_definition_id':selected,
+            'history_checks':rows,'metrics':metrics,'read_budget':budget,'scope':DEPENDENCY_SCOPE,'freshness':'exact_explicit_cached_pins_only_current_head_not_checked',
+            'behavior_status':'UNKNOWN_requires_original_independent_gate_and_full_planner_CAS','authorization_granted':False,'committed':False}
+    need(len(canon(result))+1<=cap,'E_BUDGET','bounded dependency history receipt; select nearer revisions or larger output budget')
     return result
