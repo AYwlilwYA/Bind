@@ -1,42 +1,28 @@
 # Bind
 
-**最新原创源码预览：V65 / 冻结语言标准 Bind 0.1。** [零基础图形练习、源码构建、当前能力与限制](v24/docs/V65-SOURCE-PREVIEW.zh-CN.md)。此版可从公开源码构建精确历史核心并安装纯值入门子集；不含完整安装包或原生 kit。
+**一门面向 AI 和人的对象图语言。** 当前实现 V66，统一冻结语言标准 Bind 0.1。函数、端口、调用各有稳定身份；改函数签名时不会自动猜新参数，原独立业务门禁通过后才能更新。
 
-**第一次使用请先运行一个真正的程序。** 实测 Debian Linux x86-64（WSL 尚未独立验证），先按 [工具链准备](v24/docs/SOURCE-TOOLCHAIN.zh-CN.md)核对确切 GCC/G++ 与 zlib。
+## 第一次使用：从零运行一个程序
+
+实测 Debian Linux x86-64（WSL、Windows、macOS 未独立验证）。按[工具链准备](v24/docs/SOURCE-TOOLCHAIN.zh-CN.md)核对原 GCC/G++、zlib，再在本源码仓库终端依次运行：
 
 ```sh
-python3 v24/install-pure-starter-v65.py "$HOME/bind-learn" --pure-libraries
+python3 v24/install-pure-starter-v66.py "$HOME/bind-learn" --pure-libraries
+B="$HOME/bind-learn/bind-public-cli-release-v24-next/bind"
+"$B" new-project --standard bind-0.1 --template hello --describe
+"$B" new-project --standard bind-0.1 --template hello --directory "$HOME/hello-bind" --demo-policy hello-exact-v1
+cd "$HOME/hello-bind"
+"$B" run --standard bind-0.1 --workspace workspace.json --pin pin.json --args-file input.json
 ```
 
-[零基础安装与 Hello/Add/Graph](v24/docs/PURE-SOURCE-STARTER-V65.zh-CN.md) · [实际标准库四个练习](v24/docs/PURE-LIBRARY-STARTER-V64.zh-CN.md) · [标准库目录](v24/bind-v82-library-catalog/标准库目录.zh-CN.md)。可另加 `--native-scalars` 或 `--cpp-projects`，分别学习[真正限定原生 ELF](v24/docs/NATIVE-SOURCE-STARTER-V65.zh-CN.md)及[C++20 多文件往返](v24/docs/CPP-SOURCE-STARTER-V65.zh-CN.md)。默认不是完整 native kit，普通库不授予宿主权限。**V65 新增图形私有函数和独立目标工作台，同时实际完整/精简工具链可使用普通文件工程；源码入门范围仍是纯值。详见 [文件工程入门](v24/docs/V65-FILE-WORKFLOW.zh-CN.md)。**
+看到 `hello bind` 就成功。若已有目录，换一个新名字；describe 只展示独立合成演示规则，明确接受该练习才建真实工程。重新开终端需重新设置 B。无需手写 JSON 语言源码。[完整入门：Hello、Add、Graph、源安装与操作](v24/docs/PURE-SOURCE-STARTER-V66.zh-CN.md)。
 
-## 中文新手入口（第一次使用 Bind）
+## 下一步：看图、编辑、自己的库、输出程序
 
-没学过编程，也可以先从实际运行第一个程序开始。
-
-- [独立入门工具包：获取渠道、校验和直接运行](v24/docs/STARTER-KIT.zh-CN.md)
-- [从零开始：安装、运行、看懂和编辑第一个程序](v24/docs/START-HERE.zh-CN.md)
-- [语言入门：数据、函数、分支、循环、库与兼容](v24/docs/LANGUAGE-GUIDE.zh-CN.md)
-- [操作手册：按任务查找命令](v24/docs/OPERATIONS.zh-CN.md)
-- [给 AI 开发者的操作指南](v24/docs/AI-GUIDE.md)
-- [机器可查询语言能力字典（V26/V27 基础，附 V28 明确新增能力）](v24/docs/reference/README.zh-CN.md)
-- [V31 新手实际操作（完整 kit）](v24/docs/START-HERE-V31.md)
-- [V31 开发：多出口、精确局部读、真实因果、标准库](v24/docs/V31-OPERATIONS.zh-CN.md)
-- [原14项目标逐项核对的 V31 地图](v24/docs/GOAL-MAP-V31.zh-CN.md)
-- [V30 新手实际操作（完整 kit）](v24/docs/START-HERE-V30.md)
-- [V30 开发：持久集合、稀疏索引、目标修复和C++反译](v24/docs/V30-OPERATIONS.zh-CN.md)
-- [V29 新手实际操作（完整 kit）](v24/docs/START-HERE-V29.md)
-- [V29 操作：命名编译、局部图、跨包签名、C++ 导入](v24/docs/V29-OPERATIONS.zh-CN.md)
-- [V28 新手三步操作（完整 kit）](v24/docs/START-HERE-V28.md)
-- [V28 稳定节点：图形编辑与局部查询](v24/docs/NODE-WORKSPACE.zh-CN.md)
-- [V28 语言优先项进展与实测限制](v24/docs/P0-LANGUAGE-PROGRESS.zh-CN.md)
-- [配套可运行示例](v24/docs/examples)
-
-**直接使用与源码预览不同。** 推荐新手先用上方公开源码纯值入门安装器（不需历史更新链）；需要完整 native 时使用验证过的独立 Linux/WSL Starter 或完整 kit。[获取渠道与校验](v24/docs/STARTER-KIT.zh-CN.md)：本仓库当前尚无公开二进制 Release 附件，已有维护者提供的入门包可直接解压运行。本 GitHub 仓库是源码预览；只需上方安装器即可获得限定纯值解释/Studio，其他精确运行时和目标编译配置仍需相应 kit。请按教程选择，不要使用下方历史 V1.1 快速开始作为当前入门。
-
-## Start here
-
-The [Chinese beginner guide](v24/docs/START-HERE.zh-CN.md) explains installation and the first runnable program. The current V65 source preview is [documented here](v24/docs/V65-SOURCE-PREVIEW.zh-CN.md); it is not a complete installed runtime kit.
+- [图形练习与语言说明](v24/docs/PURE-SOURCE-STARTER-V66.zh-CN.md)：运行 Graph 后启动本机 Studio，默认静态预览、真实小提交需明确授权及复核；不会自动批准业务。
+- [普通标准库四个真实练习](v24/docs/PURE-LIBRARY-STARTER-V64.zh-CN.md) · [库目录](v24/bind-v82-library-catalog/标准库目录.zh-CN.md) · [自己的本地库与精确升级](v24/bind-v89-project-library/README.zh-CN.md)。自家库统一工作流需相应精确完整或精简工具链。
+- 可选 `--native-scalars` [限定真实 ELF](v24/docs/NATIVE-SOURCE-STARTER-V66.zh-CN.md)、`--cpp-projects` [受限 C++20 多文件往返](v24/docs/CPP-SOURCE-STARTER-V66.zh-CN.md)、`--java-target` [实际 Java JAR](v24/docs/JAVA-SOURCE-STARTER-V66.zh-CN.md)。Java 仅受检普通标量与实际 OpenJDK21 模块，classfile52，不承诺 Java8/Android。
+- [独立文件工程](v24/docs/V65-FILE-WORKFLOW.zh-CN.md) · [当前能力与边界](v24/docs/V66-SOURCE-PREVIEW.zh-CN.md) · [完整或精简工具链获取/校验](v24/docs/STARTER-KIT.zh-CN.md)。本仓库是**原创源码预览**，目前无公开二进制 Release 附件；源入门不是完整历史安装，也不包含独立文件/目标观察宿主组件或完整 native kit。所有原 pin 与独立门禁保持。
 
 **An AI-native object-graph programming language for semantic constraints and native compilation.**
 
@@ -85,3 +71,27 @@ See [native result report](native/RESULT.md), [native tools](native/docs/TOOLS-V
 ## License
 
 Bind is distributed under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE). This is a source-available license with MIT-style permissions for non-excluded parties and explicit exclusions for parties defined in the license. It is not OSI-approved open source. See the [original frozen license text](https://github.com/the-shop/mitnc/blob/v1.1/versions/MITNC-1.0/LICENSE).
+
+
+## 历史版本与参考资料
+
+以下历史文档保留原版本的操作与边界，不作为当前安装入口。
+
+- [独立入门工具包：获取渠道、校验和直接运行](v24/docs/STARTER-KIT.zh-CN.md)
+- [从零开始：安装、运行、看懂和编辑第一个程序](v24/docs/START-HERE.zh-CN.md)
+- [语言入门：数据、函数、分支、循环、库与兼容](v24/docs/LANGUAGE-GUIDE.zh-CN.md)
+- [操作手册：按任务查找命令](v24/docs/OPERATIONS.zh-CN.md)
+- [给 AI 开发者的操作指南](v24/docs/AI-GUIDE.md)
+- [机器可查询语言能力字典（V26/V27 基础，附 V28 明确新增能力）](v24/docs/reference/README.zh-CN.md)
+- [V31 新手实际操作（完整 kit）](v24/docs/START-HERE-V31.md)
+- [V31 开发：多出口、精确局部读、真实因果、标准库](v24/docs/V31-OPERATIONS.zh-CN.md)
+- [原14项目标逐项核对的 V31 地图](v24/docs/GOAL-MAP-V31.zh-CN.md)
+- [V30 新手实际操作（完整 kit）](v24/docs/START-HERE-V30.md)
+- [V30 开发：持久集合、稀疏索引、目标修复和C++反译](v24/docs/V30-OPERATIONS.zh-CN.md)
+- [V29 新手实际操作（完整 kit）](v24/docs/START-HERE-V29.md)
+- [V29 操作：命名编译、局部图、跨包签名、C++ 导入](v24/docs/V29-OPERATIONS.zh-CN.md)
+- [V28 新手三步操作（完整 kit）](v24/docs/START-HERE-V28.md)
+- [V28 稳定节点：图形编辑与局部查询](v24/docs/NODE-WORKSPACE.zh-CN.md)
+- [V28 语言优先项进展与实测限制](v24/docs/P0-LANGUAGE-PROGRESS.zh-CN.md)
+- [配套可运行示例](v24/docs/examples)
+

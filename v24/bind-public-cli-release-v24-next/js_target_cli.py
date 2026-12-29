@@ -15,11 +15,21 @@ def register(subs,default_core):
     q.add_argument('--pin',type=Path,help='optional exact immutable source ProgramPin')
     q.add_argument('--core',type=Path,default=default_core)
     q.add_argument('--core-sha256')
-    q.add_argument('--target',choices=('js','c'),required=True)
+    q.add_argument('--target',choices=('js','c','java'),required=True)
+    q.add_argument('--standard',choices=('bind-0.1',),help='Java target canonical source preflight; not business approval')
+    q.add_argument('--java-package',help='explicit Java package')
+    q.add_argument('--java-class',help='explicit Java public class')
+    q.add_argument('--java-export',action='append',default=[],help='repeat alias=exact exported DefID')
+    q.set_defaults(target_default_core=default_core)
     q.add_argument('--output','-o',type=Path,required=True)
     q.add_argument('--manifest',type=Path,help='new derived artifact and source identity map (default OUTPUT.manifest.json)')
 
 def invoke(args,*,read_json,canon,file_pin,pin_validate,core_identity,publish_files,need):
+    if args.target=='java':
+        need(hashlib.sha256((Path(__file__).resolve().parent/'java_target_cli.py').read_bytes()).hexdigest()=='6eda53df158ec4a9e48423a5cd7cd01b1cc9c51c11c061149cce2fd0eae50082','E_ENGINE','exact Java target CLI differs')
+        import java_target_cli
+        return java_target_cli.invoke(args,read_json=read_json,canon=canon,file_pin=file_pin,pin_validate=pin_validate,core_identity=core_identity,publish_files=publish_files,need=need)
+    need(not args.standard and not args.java_package and not args.java_class and not args.java_export,'E_INPUT','Java target options require explicit --target java')
     if args.target=='c':
         import c_target_cli
         return c_target_cli.invoke(args,read_json=read_json,canon=canon,file_pin=file_pin,pin_validate=pin_validate,core_identity=core_identity,publish_files=publish_files,need=need)

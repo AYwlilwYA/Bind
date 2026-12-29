@@ -1513,6 +1513,10 @@ def main():
         need(rawsha(HERE/'project_file_recipe.py')=='d428db609c818fd898e5d278aec7ebda7e45fe3bd44e4eef35edb41188fe2faa','E_ENGINE','exact project file recipe adapter differs')
         import project_file_recipe
         return project_file_recipe.invoke(args,root=ROOT,cli=HERE/'bind')
+    if args.command=='project' and args.project_action=='library':
+        need(rawsha(HERE/'project_library_workflow.py')=='852b97e7f0263f516cf0b0a0508a945353493963a7c74789d10646273c3f2ea3','E_ENGINE','exact project library workflow adapter differs')
+        import project_library_workflow
+        return project_library_workflow.invoke(args,root=ROOT,cli=HERE/'bind')
     import standard_capabilities
     capability_discovery=standard_capabilities.is_discovery(args)
     if capability_discovery:

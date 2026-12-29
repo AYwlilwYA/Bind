@@ -49,6 +49,7 @@ def register_compare(subs):
  p.add_argument('--port-id',help='Exact stable PortID for --static-signature-history')
  p.add_argument('--copy-history',action='store_true',help='Exact original accepted copy provenance history only')
  p.add_argument('--definition-history',action='store_true',help='Exact stable definition accepted history only')
+ p.add_argument('--all-root-dependency-impact',action='store_true',help='One bounded authenticated reverse-call pass routes every approved ordinary root for recheck; not an approval transfer')
  p.add_argument('--dependency-impact',action='store_true',help='Bounded explicit static dependency paths over exact accepted history; not an edit or authorization')
  p.add_argument('--definition-id',help='Exact stable qualified DefID for --definition-history')
  p.add_argument('--statement-impact',action='store_true',help='Exact original statement request read-set history (not planner or approval)')
@@ -58,7 +59,9 @@ def register_compare(subs):
 
 def compare_impact(a,*,entry,release,cli_sha):
  if not 4096<=a.max_bytes<=65536 or len(a.history_pin)>15:return fail('E_INPUT','Bounded output and at most 15 exact intervening pins')
- if a.dependency_impact:
+ if a.all_root_dependency_impact:
+  if any((a.dependency_impact,a.definition_id,a.graph_edit_history,a.graph_edit_revision,a.static_signature_history,a.port_id,a.copy_history,a.definition_history,a.statement_history,a.statement_impact,a.request_file,a.node_id,a.history_pin)):return fail('E_INPUT','All-root impact requires only exact adjacent accepted pins')
+ elif a.dependency_impact:
   if not a.definition_id or any((a.graph_edit_history,a.graph_edit_revision,a.static_signature_history,a.port_id,a.copy_history,a.definition_history,a.statement_history,a.statement_impact,a.request_file,a.node_id)):return fail('E_INPUT','Choose exact one DefID for dependency impact')
  elif a.graph_edit_history:
   if not a.graph_edit_revision or any((a.static_signature_history,a.port_id,a.copy_history,a.definition_history,a.statement_history,a.statement_impact,a.definition_id,a.request_file,a.node_id,a.history_pin)):return fail('E_INPUT','Choose one adjacent graph edit revision history')
@@ -67,11 +70,14 @@ def compare_impact(a,*,entry,release,cli_sha):
   if not a.port_id or any((a.copy_history,a.definition_history,a.statement_history,a.statement_impact,a.definition_id,a.request_file,a.node_id,a.history_pin)):return fail('E_INPUT','Choose exact one adjacent static signature PortID history')
  elif a.port_id:return fail('E_INPUT','--port-id requires --static-signature-history')
  elif not ((a.copy_history and a.node_id is not None and not a.definition_history and not a.statement_history and not a.statement_impact and a.definition_id is None and a.request_file is None)or(not a.copy_history and ((a.definition_history and a.definition_id is not None and not a.statement_impact and not a.statement_history and a.node_id is None and a.request_file is None)or(not a.definition_history and a.definition_id is None and ((a.statement_impact and a.request_file is not None and a.node_id is None and not a.statement_history)or(not a.statement_impact and a.node_id is not None and a.request_file is None)))))):return fail('E_INPUT','Choose exact copy, definition, statement history or existing NodeID mode')
- entry=Path(entry).resolve();helper=entry.parent/'graph_index_v34.py';manifest=entry.parent/'PACK-MANIFEST.json'
+ entry=Path(entry).resolve();helper=entry.parent/('standard_root_goal_impact.py' if a.all_root_dependency_impact else 'graph_index_v34.py');manifest=entry.parent/'PACK-MANIFEST.json'
  try:
   if manifest.is_symlink()or manifest.stat().st_size>64*1024*1024 or helper.is_symlink():raise ValueError()
   m=json.loads(manifest.read_bytes());rel=str(helper.relative_to(entry.parent.parent));rec=m['files'][rel]
   if helper.stat().st_size!=rec['bytes']or hashlib.sha256(helper.read_bytes()).hexdigest()!=rec['sha256']:raise ValueError()
+  if a.all_root_dependency_impact:
+   index=entry.parent/'graph_index_v34.py';ir=m['files'][str(index.relative_to(entry.parent.parent))]
+   if index.is_symlink()or index.stat().st_size!=ir['bytes']or hashlib.sha256(index.read_bytes()).hexdigest()!=ir['sha256']:raise ValueError()
  except (OSError,ValueError,KeyError,TypeError):return fail('E_ENGINE','Exact installed authenticated index helper unavailable')
  try:
   supplied=[]
@@ -85,9 +91,10 @@ def compare_impact(a,*,entry,release,cli_sha):
      raw=f.read(65537)
      if len(raw)>65536:raise ValueError()
     supplied.append(json.loads(raw));f=Path(td)/(str(i)+'.json');f.write_bytes(raw);out.append(f)
-   args=[sys.executable,str(helper),'compare-impact','--cache-dir',str(a.index_cache),'--base-pin',str(out[0]),'--pin',str(out[1]),'--max-bytes',str(a.max_bytes)]
+   args=[sys.executable,str(helper),*([]if a.all_root_dependency_impact else ['compare-impact']),'--cache-dir',str(a.index_cache),'--base-pin',str(out[0]),'--pin',str(out[1]),'--max-bytes',str(a.max_bytes)]
    request=None
-   if a.dependency_impact:args+=['--dependency-impact','--definition-id',a.definition_id]
+   if a.all_root_dependency_impact:pass
+   elif a.dependency_impact:args+=['--dependency-impact','--definition-id',a.definition_id]
    elif a.graph_edit_history:args+=['--graph-edit-history','--graph-edit-revision',a.graph_edit_revision]
    elif a.static_signature_history:args+=['--static-signature-history','--port-id',a.port_id]
    elif a.statement_impact:
@@ -108,8 +115,8 @@ def compare_impact(a,*,entry,release,cli_sha):
  if not isinstance(x,dict):return fail('E_ENGINE','Malformed exact history compare result')
  if rc or not x.get('ok'):return fail(x.get('code','E_ENGINE'),'Authenticated exact history comparison refused; no partial fallback')
  m=x.get('metrics',{})
- expected_schema='bind-authenticated-dependency-impact-v1'if a.dependency_impact else 'bind-authenticated-graph-edit-history-v1'if a.graph_edit_history else'bind-authenticated-static-signature-history-v1'if a.static_signature_history else'bind-authenticated-copy-history-v1'if a.copy_history else'bind-authenticated-definition-history-v1'if a.definition_history else'bind-authenticated-statement-impact-v1'if a.statement_impact else'bind-authenticated-statement-history-v1'if a.statement_history else'bind-authenticated-owner-impact-v1'
- selected=x.get('selected_definition_id')==a.definition_id if a.dependency_impact else x.get('selected_graph_edit_revision')==a.graph_edit_revision if a.graph_edit_history else x.get('selected_port_id')==a.port_id if a.static_signature_history else(isinstance(request,dict)and x.get('selected_block_id')==request.get('block_id') and x.get('request_sha256')==hashlib.sha256(wire(request)).hexdigest()) if a.statement_impact else x.get('selected_definition_id')==a.definition_id if a.definition_history else x.get('selected_node_id')==a.node_id
+ expected_schema='bind-authenticated-all-root-impact-v1'if a.all_root_dependency_impact else 'bind-authenticated-dependency-impact-v1'if a.dependency_impact else 'bind-authenticated-graph-edit-history-v1'if a.graph_edit_history else'bind-authenticated-static-signature-history-v1'if a.static_signature_history else'bind-authenticated-copy-history-v1'if a.copy_history else'bind-authenticated-definition-history-v1'if a.definition_history else'bind-authenticated-statement-impact-v1'if a.statement_impact else'bind-authenticated-statement-history-v1'if a.statement_history else'bind-authenticated-owner-impact-v1'
+ selected=x.get('original_root_abi_and_case_scope_unchanged') is True if a.all_root_dependency_impact else x.get('selected_definition_id')==a.definition_id if a.dependency_impact else x.get('selected_graph_edit_revision')==a.graph_edit_revision if a.graph_edit_history else x.get('selected_port_id')==a.port_id if a.static_signature_history else(isinstance(request,dict)and x.get('selected_block_id')==request.get('block_id') and x.get('request_sha256')==hashlib.sha256(wire(request)).hexdigest()) if a.statement_impact else x.get('selected_definition_id')==a.definition_id if a.definition_history else x.get('selected_node_id')==a.node_id
  if x.get('schema')!=expected_schema or x.get('base_program')!=supplied[0]or x.get('current_program')!=supplied[1]or not selected or x.get('authorization_granted') is not False or x.get('committed')is not False or m.get('source_bytes_read')!=0 or m.get('semantic_full_scans')!=0:return fail('E_ENGINE','Unexpected authenticated local history output/scope')
  x.update(release=release,cli_sha256=cli_sha)
  if len(wire(x))+1>a.max_bytes:return fail('E_BUDGET','Exact authenticated history receipt exceeds output budget')
