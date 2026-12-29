@@ -1,0 +1,173 @@
+--- a/src/value_ops.cpp
++++ b/src/value_ops.cpp
+@@ -50,7 +50,11 @@
+ ValueSize complete_witness_size(const TypeSpec&);
+ Json inspect_type_witness(const TypeSpec&);
+ bool keyed(const Value& v){return v.kind()==K::Record||v.kind()==K::Map;}
+-const Value::Record& keyed_values(const Value& v){return v.kind()==K::Map?v.as_map():v.as_record();}
++size_t keyed_size(const Value& v){return v.kind()==K::Map?v.as_map().size():v.as_record().size();}
++const Value* keyed_find(const Value& v,const std::string& k){
++    if(v.kind()==K::Map)return v.as_map().find_value(k);
++    const auto& r=v.as_record();auto i=r.find(k);return i==r.end()?nullptr:&i->second;
++}
+ 
+ ValueSize measure(const Value& v,Memo& memo,size_t level) {
+     require(level<=MAX_VALUE_DEPTH,"E_RESOURCE","value depth limit");
+@@ -85,11 +89,18 @@
+         const auto witness=sum_witness_size(v);
+         out.nodes+=witness.nodes;out.bytes+=witness.bytes;bounded(out);
+         child(v.sum_payload());
++    } else if(v.kind()==K::Map){
++        // Every node caches exact logical occurrence metrics, including
++        // key bytes and nested payloads, computed on trusted construction.
++        // Physical sharing must never discount user-visible resource caps.
++        const auto witness=complete_witness_size(v.map_type());out.nodes+=witness.nodes;out.bytes+=witness.bytes;bounded(out);
++        const auto& values=v.as_map();
++        require(values.size()<MAX_VALUE_NODES,"E_RESOURCE","keyed collection length limit");
++        const auto entries=values.cached_entries_size();
++        out.nodes+=entries.nodes;out.bytes+=entries.bytes;out.depth=entries.depth;
++        require(level+out.depth<=MAX_VALUE_DEPTH,"E_RESOURCE","value depth limit");bounded(out);
+     } else {
+-        if(v.kind()==K::Map){
+-            const auto witness=complete_witness_size(v.map_type());out.nodes+=witness.nodes;out.bytes+=witness.bytes;bounded(out);
+-        }
+-        const auto& values=keyed_values(v);
++        const auto& values=v.as_record();
+         require(values.size()<MAX_VALUE_NODES,"E_RESOURCE","keyed collection length limit");
+         for(auto& [k,x]:values) {
+             unicode_length(k);out.bytes+=k.size()+8;bounded(out);child(x);
+@@ -913,6 +924,27 @@
+ }
+ 
+ ValueSize measure_value(const Value& v){ Memo memo;return measure(v,memo,0); }
++Value Value::map(Record values,std::shared_ptr<const TypeSpec> witness){
++    if(!witness||witness->kind!=TypeSpec::Kind::Map)
++        throw std::runtime_error("E_TYPE: expected complete homogeneous map witness");
++    detail::PersistentMap tree(std::move(values),[](const std::string& k,const Value& v){
++        unicode_length(k);return measure_value(v);
++    });
++    return Value(MapPtr{std::shared_ptr<const detail::MapStorage>(new detail::MapStorage(std::move(tree),std::move(witness)),
++        [](detail::MapStorage* p) noexcept { detail::release_container(p); })});
++}
++Value Value::map_put(std::string key,Value value) const{
++    unicode_length(key);
++    auto tree=as_map().set(key,value,measure_value(value));
++    return Value(MapPtr{std::shared_ptr<const detail::MapStorage>(new detail::MapStorage(std::move(tree),map_type_handle()),
++        [](detail::MapStorage* p) noexcept { detail::release_container(p); })});
++}
++Value Value::map_drop(const std::string& key) const{
++    if(!as_map().contains(key))return *this;
++    auto tree=as_map().drop(key);
++    return Value(MapPtr{std::shared_ptr<const detail::MapStorage>(new detail::MapStorage(std::move(tree),map_type_handle()),
++        [](detail::MapStorage* p) noexcept { detail::release_container(p); })});
++}
+ void validate_value(const Value& v){(void)measure_value(v);}
+ // Host arguments/responses may contain session handles. Validate identity
+ // even when their declared type is "any"; JSON itself cannot create a Ref.
+@@ -1157,15 +1189,12 @@
+         // it and attach nested values only if a trusted constructor
+         // supplied a compatible but not-yet-witnessed child.
+         auto witness=v.map_type_handle(),child=child_handle(witness,0);
+-        std::optional<Value::Record> copy;
++        Value result=v;
+         for(auto& [k,old]:v.as_map()){
+             auto x=attach_impl(old,child,heap,depth+1,projected);
+-            if(attachment_changed(old,x)){
+-                if(!copy)copy=v.as_map();
+-                copy->insert_or_assign(k,std::move(x));
+-            }
++            if(attachment_changed(old,x))result=result.map_put(k,std::move(x));
+         }
+-        return copy?Value::map(std::move(*copy),std::move(witness)):v;
++        return result;
+     }
+     // No implicit Record -> Map conversion or heap alias write.
+     return v;
+@@ -1227,7 +1256,7 @@
+     case Prim::Len:
+         arity(a,1);
+         if(a[0].kind()==K::List)return Value::i64(checked_narrow(a[0].as_list().size()));
+-        if(keyed(a[0]))return Value::i64(checked_narrow(keyed_values(a[0]).size()));
++        if(keyed(a[0]))return Value::i64(checked_narrow(keyed_size(a[0])));
+         if(a[0].kind()==K::Text)return Value::i64(checked_narrow(unicode_length(a[0].as_text())));
+         fail("E_TYPE","len expects collection/text");
+     case Prim::Get:{
+@@ -1235,9 +1264,9 @@
+         if(keyed(a[0])) {
+             const bool map=a[0].kind()==K::Map;
+             require(a[1].kind()==K::Text,map?"E_TYPE":"E_BOUNDS",map?"expected text map key":"missing record field");
+-            const auto& values=keyed_values(a[0]);auto it=values.find(a[1].as_text());
+-            domain_require(it!=values.end(),FailureDomain::Bounds,"E_BOUNDS",map?"missing map key":"missing record field");
+-            return it->second;
++            const auto* value=keyed_find(a[0],a[1].as_text());
++            domain_require(value!=nullptr,FailureDomain::Bounds,"E_BOUNDS",map?"missing map key":"missing record field");
++            return *value;
+         }
+         require(a[0].kind()==K::List&&a[1].kind()==K::I64,"E_BOUNDS","invalid collection index");
+         auto i=a[1].as_i64();
+@@ -1267,35 +1296,38 @@
+     }
+     case Prim::Keys:{
+         arity(a,1);require(keyed(a[0]),"E_TYPE","keys expects record/map");
+-        const auto& record=keyed_values(a[0]);
+-        ValueSize size{1,8,record.empty()?size_t(0):size_t(1)};
+-        for(auto& [k,_]:record){unicode_length(k);++size.nodes;size.bytes+=k.size()+8;bounded(size);}
+-        Value::List result;result.reserve(record.size());
+-        for(auto& [k,_]:record)result.push_back(Value::text(k));
++        const auto n=keyed_size(a[0]);
++        ValueSize size{1,8,n?size_t(1):size_t(0)};
++        Value::List result;result.reserve(n);
++        auto enumerate=[&](const auto& entries){
++            for(auto& [k,_]:entries){unicode_length(k);++size.nodes;size.bytes+=k.size()+8;bounded(size);}
++            for(auto& [k,_]:entries)result.push_back(Value::text(k));
++        };
++        if(a[0].kind()==K::Map)enumerate(a[0].as_map());else enumerate(a[0].as_record());
+         if(a[0].kind()==K::Map){TypeSpec t=scalar(T::List);t.items.push_back(scalar(T::Text));return make_list_value(t,std::move(result),heap);}
+         return Value::list(std::move(result));
+     }
+     case Prim::Has:{
+         arity(a,2);require(keyed(a[0])&&a[1].kind()==K::Text,"E_TYPE","has expects record/map and text key");
+-        return boolean(keyed_values(a[0]).contains(a[1].as_text()));
++        return boolean(keyed_find(a[0],a[1].as_text())!=nullptr);
+     }
+     case Prim::Put:{
+         arity(a,3);
+         const auto old=measure_value(a[0]);
+         if(keyed(a[0])){
+             auto& k=text(a[1]);unicode_length(k);
+-            const bool map=a[0].kind()==K::Map;const auto& entries=keyed_values(a[0]);
++            const bool map=a[0].kind()==K::Map;
+             auto witness=map?a[0].map_type_handle():TypeHandle{};
+             auto value=witness?admit_with_handle(a[2],child_handle(witness,0),heap):a[2];
+-            auto replacement=measure_value(value);auto it=entries.find(k);
++            auto replacement=measure_value(value);const auto* prior=keyed_find(a[0],k);
+             ValueSize removed{};size_t key_bytes=0;
+-            if(it!=entries.end())removed=measure_value(it->second);
++            if(prior)removed=measure_value(*prior);
+             else key_bytes=k.size()+8;
+             bounded({old.nodes-removed.nodes+replacement.nodes,
+                      old.bytes-removed.bytes+replacement.bytes+key_bytes,
+                      std::max(old.depth,replacement.depth+1)});
+-            auto result=entries;result.insert_or_assign(k,std::move(value));
+-            if(map)return Value::map(std::move(result),std::move(witness));
++            if(map)return a[0].map_put(k,std::move(value));
++            auto result=a[0].as_record();result.insert_or_assign(k,std::move(value));
+             return Value::record(std::move(result));
+         }
+         require(a[0].kind()==K::List&&a[1].kind()==K::I64,"E_TYPE","put expects record/map text or list/i64");
+@@ -1310,11 +1342,11 @@
+     }
+     case Prim::DropKey:{
+         arity(a,2);require(keyed(a[0]),"E_TYPE","drop_key expects record/map");
+-        auto& k=text(a[1]);const auto& entries=keyed_values(a[0]);
++        auto& k=text(a[1]);
++        if(a[0].kind()==K::Map)return a[0].map_drop(k);
++        const auto& entries=a[0].as_record();
+         if(!entries.contains(k))return a[0];
+-        auto result=entries;result.erase(k);
+-        if(a[0].kind()==K::Map)return Value::map(std::move(result),a[0].map_type_handle());
+-        return Value::record(std::move(result));
++        auto result=entries;result.erase(k);return Value::record(std::move(result));
+     }
+     case Prim::IsI64:arity(a,1);return boolean(a[0].kind()==K::I64);
+     case Prim::IsBool:arity(a,1);return boolean(a[0].kind()==K::Bool);

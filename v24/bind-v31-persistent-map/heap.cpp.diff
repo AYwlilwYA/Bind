@@ -1,0 +1,17 @@
+--- a/src/heap.cpp
++++ b/src/heap.cpp
+@@ -76,9 +76,11 @@
+             if(seen.insert(v->container_identity()).second){if(work)work->charge(1);pending.push_back(&v->sum_payload());}
+         } else if(v->kind()==ValueKind::Record||v->kind()==ValueKind::Map) {
+             if(seen.insert(v->container_identity()).second){
+-                const auto& values=v->kind()==ValueKind::Map?v->as_map():v->as_record();
+-                if(work)work->charge(values.size());
+-                for(const auto& [key,child]:values)pending.push_back(&child);
++                auto collect=[&](const auto& values){
++                    if(work)work->charge(values.size());
++                    for(const auto& [key,child]:values)pending.push_back(&child);
++                };
++                if(v->kind()==ValueKind::Map)collect(v->as_map());else collect(v->as_record());
+             }
+         }
+     }

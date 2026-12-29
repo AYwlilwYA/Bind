@@ -1,0 +1,215 @@
+--- a/include/value.hpp
++++ b/include/value.hpp
+@@ -1,5 +1,9 @@
+ #pragma once
+ #include <cstdint>
++#include <cstddef>
++#include <algorithm>
++#include <atomic>
++#include <string_view>
+ #include "integer_width.hpp"
+ #include <bit>
+ #include <map>
+@@ -27,6 +31,8 @@
+     bool operator==(const FixedInt&) const = default;
+ };
+ enum class ValueKind { Unit, I64, Bool, Text, List, Record, Ref, FixedInt, Sum, Map };
++// Exact logical occurrence count, unchanged resource semantics.
++struct ValueSize { size_t nodes=0,bytes=0,depth=0; };
+ 
+ // TypeSpec belongs to the same value model; Sum storage owns a complete
+ // immutable type witness, not a mutable JSON tag or only the active payload.
+@@ -51,6 +57,8 @@
+ };
+ struct ListStorage;
+ struct RecordStorage;
++struct MapStorage;
++class PersistentMap;
+ struct SumStorage;
+ 
+ // Intrusive deletion queue: each final-reference deleter schedules its node.
+@@ -108,7 +116,9 @@
+     const std::shared_ptr<const TypeSpec>& list_type_handle() const;
+     const std::shared_ptr<const TypeSpec>& map_type_handle() const;
+     const TypeSpec& map_type() const;
+-    const Record& as_map() const;
++    const detail::PersistentMap& as_map() const;
++    Value map_put(std::string key,Value value) const;
++    Value map_drop(const std::string& key) const;
+     static Value record(Record values);
+     static Value sum(std::shared_ptr<const TypeSpec> type,std::string case_id,Value payload);
+     const TypeSpec& sum_type() const;
+@@ -134,9 +144,9 @@
+     using TextPtr = std::shared_ptr<const std::string>;
+     using ListPtr = std::shared_ptr<const detail::ListStorage>;
+     using RecordPtr = std::shared_ptr<const detail::RecordStorage>;
+-    // A separate semantic kind, reusing exactly the same immutable keyed
+-    // storage. The one-pointer wrapper avoids an ambiguous variant type.
+-    struct MapPtr { RecordPtr ptr; };
++    // Map keeps its semantic variant ordinal but has a persistent tree
++    // representation. Every C++ consumer is rebuilt in this version.
++    struct MapPtr { std::shared_ptr<const detail::MapStorage> ptr; };
+     using SumPtr = std::shared_ptr<const detail::SumStorage>;
+     using Storage = std::variant<std::monostate, std::int64_t, bool, TextPtr, ListPtr, RecordPtr, Ref, FixedInt, SumPtr, MapPtr>;
+     Storage data_;
+@@ -156,9 +166,112 @@
+ };
+ struct RecordStorage final : Container {
+     Value::Record values;
++    explicit RecordStorage(Value::Record v): values(std::move(v)) {}
++};
++// Persistent AVL: immutable nodes share untouched subtrees. The cached
++// size measures logical occurrences (not physical distinct nodes). The
++// only constructor inputs for payload sizes come from measure_value in
++// value_ops.cpp; never from user data or a wire certificate.
++class PersistentMap {
++    struct Node;
++    using Ptr=std::shared_ptr<const Node>;
++    struct Node {
++        std::pair<const std::string,Value> entry;
++        ValueSize payload,total;
++        Ptr left,right;
++        size_t count,height;
++        Node(std::string k,Value v,ValueSize m,Ptr l,Ptr r)
++         :entry(std::move(k),std::move(v)),payload(m),left(std::move(l)),right(std::move(r)),
++          count(1+size(left)+size(right)),height(1+std::max(h(left),h(right))){
++            const auto a=summary(left),b=summary(right);
++            total={a.nodes+b.nodes+payload.nodes,a.bytes+b.bytes+entry.first.size()+8+payload.bytes,
++                   std::max({a.depth,b.depth,payload.depth+1})};
++            ++allocations;
++        }
++    };
++    Ptr root;
++    // Count actual successfully constructed physical tree slots. Diagnostic
++    // only: no user-visible state, no change to VM budgets.
++    inline static std::atomic<uint64_t> allocations{0};
++    static size_t size(const Ptr& p){return p?p->count:0;}
++    static size_t h(const Ptr& p){return p?p->height:0;}
++    static ValueSize summary(const Ptr& p){return p?p->total:ValueSize{};}
++    static Ptr node(std::string k,Value v,ValueSize m,Ptr l={},Ptr r={}){
++        return std::make_shared<const Node>(std::move(k),std::move(v),m,std::move(l),std::move(r));
++    }
++    static Ptr clone(const Ptr& p,Ptr l,Ptr r){return node(p->entry.first,p->entry.second,p->payload,std::move(l),std::move(r));}
++    static Ptr rotate_left(const Ptr& p){auto q=p->right;return clone(q,clone(p,p->left,q->left),q->right);}
++    static Ptr rotate_right(const Ptr& p){auto q=p->left;return clone(q,q->left,clone(p,q->right,p->right));}
++    static Ptr balance(Ptr p){
++        auto hl=h(p->left),hr=h(p->right);
++        if(hl>hr+1){if(h(p->left->right)>h(p->left->left))p=clone(p,rotate_left(p->left),p->right);return rotate_right(p);}
++        if(hr>hl+1){if(h(p->right->left)>h(p->right->right))p=clone(p,p->left,rotate_right(p->right));return rotate_left(p);}
++        return p;
++    }
++    static Ptr insert(const Ptr& p,const std::string& k,const Value& v,ValueSize m){
++        if(!p)return node(k,v,m);
++        if(k<p->entry.first)return balance(clone(p,insert(p->left,k,v,m),p->right));
++        if(p->entry.first<k)return balance(clone(p,p->left,insert(p->right,k,v,m)));
++        return node(k,v,m,p->left,p->right);
++    }
++    static Ptr erase(const Ptr& p,const std::string& k){
++        if(!p)return p;
++        if(k<p->entry.first){auto l=erase(p->left,k);return l==p->left?p:balance(clone(p,l,p->right));}
++        if(p->entry.first<k){auto r=erase(p->right,k);return r==p->right?p:balance(clone(p,p->left,r));}
++        if(!p->left)return p->right;
++        if(!p->right)return p->left;
++        auto q=p->right;while(q->left)q=q->left;
++        return balance(clone(q,p->left,erase(p->right,q->entry.first)));
++    }
++    template<class It,class Measure>static Ptr build(It& it,size_t n,Measure& measure){
++        if(!n)return {};
++        auto left=build(it,n/2,measure);
++        auto key=it->first;auto payload=measure(key,it->second);Value value=std::move(it->second);++it;
++        auto right=build(it,n-n/2-1,measure);
++        return node(std::move(key),std::move(value),payload,std::move(left),std::move(right));
++    }
++    explicit PersistentMap(Ptr p):root(std::move(p)){}
++public:
++    PersistentMap()=default;
++    template<class Measure>explicit PersistentMap(Value::Record values,Measure measure){
++        auto it=values.begin();root=build(it,values.size(),measure);
++    }
++    size_t size()const noexcept{return size(root);}
++    bool empty()const noexcept{return !root;}
++    size_t height()const noexcept{return h(root);}
++    ValueSize cached_entries_size()const noexcept{return summary(root);}
++    static uint64_t allocated_slots() noexcept{return allocations.load();}
++    const Value* find_value(std::string_view key)const noexcept{
++        auto p=root.get();while(p){
++            if(key<p->entry.first)p=p->left.get();
++            else if(p->entry.first<key)p=p->right.get();
++            else return &p->entry.second;
++        }return nullptr;
++    }
++    bool contains(std::string_view key)const noexcept{return find_value(key)!=nullptr;}
++    PersistentMap set(const std::string& k,const Value& v,ValueSize m)const{return PersistentMap(insert(root,k,v,m));}
++    PersistentMap drop(const std::string& k)const{return PersistentMap(erase(root,k));}
++    class const_iterator{
++        std::vector<const Node*> path;
++        void descend(const Node* p){while(p){path.push_back(p);p=p->left.get();}}
++    public:
++        const_iterator()=default;
++        explicit const_iterator(const Node* p){descend(p);}
++        const auto& operator*()const{return path.back()->entry;}
++        const auto* operator->()const{return &path.back()->entry;}
++        const_iterator& operator++(){auto p=path.back();path.pop_back();descend(p->right.get());return *this;}
++        bool operator==(const const_iterator& other)const{
++            if(path.empty()||other.path.empty())return path.empty()==other.path.empty();
++            return path.back()==other.path.back();
++        }
++    };
++    const_iterator begin()const{return const_iterator(root.get());}
++    const_iterator end()const{return {};}
++};
++struct MapStorage final : Container {
++    PersistentMap values;
+     std::shared_ptr<const TypeSpec> map_witness;
+-    explicit RecordStorage(Value::Record v,std::shared_ptr<const TypeSpec> t={})
+-        : values(std::move(v)),map_witness(std::move(t)) {}
++    MapStorage(PersistentMap v,std::shared_ptr<const TypeSpec> t):values(std::move(v)),map_witness(std::move(t)){}
+ };
+ struct SumStorage final : Container {
+     std::shared_ptr<const TypeSpec> type;
+@@ -179,17 +292,11 @@
+     return Value(RecordPtr(new detail::RecordStorage(std::move(values)),
+                         [](detail::RecordStorage* p) noexcept { detail::release_container(p); }));
+ }
+-inline Value Value::map(Record values,std::shared_ptr<const TypeSpec> witness) {
+-    if(!witness||witness->kind!=TypeSpec::Kind::Map)
+-        throw std::runtime_error("E_TYPE: expected complete homogeneous map witness");
+-    return Value(MapPtr{RecordPtr(new detail::RecordStorage(std::move(values),std::move(witness)),
+-                          [](detail::RecordStorage* p) noexcept { detail::release_container(p); })});
+-}
+ inline const TypeSpec* Value::list_type_witness() const { return get<ListPtr>("list")->witness.get(); }
+ inline const std::shared_ptr<const TypeSpec>& Value::list_type_handle() const { return get<ListPtr>("list")->witness; }
+ inline const std::shared_ptr<const TypeSpec>& Value::map_type_handle() const { return get<MapPtr>("map").ptr->map_witness; }
+ inline const TypeSpec& Value::map_type() const { return *get<MapPtr>("map").ptr->map_witness; }
+-inline const Value::Record& Value::as_map() const { return get<MapPtr>("map").ptr->values; }
++inline const detail::PersistentMap& Value::as_map() const { return get<MapPtr>("map").ptr->values; }
+ inline Value Value::sum(std::shared_ptr<const TypeSpec> type,std::string case_id,Value payload) {
+     if(!type||type->kind!=TypeSpec::Kind::Sum)
+         throw std::runtime_error("E_TYPE: expected complete finite sum witness");
+@@ -238,13 +345,21 @@
+             for (std::size_t i=0;i<x.size();++i) pending.emplace_back(&x[i],&y[i]);
+             break;
+         }
+-        case ValueKind::Map:
++        case ValueKind::Map: {
++            if (left->container_identity()==right->container_identity()) break;
++            if(left->map_type()!=right->map_type())return false;
++            const auto& x=left->as_map();const auto& y=right->as_map();
++            if(x.size()!=y.size())return false;
++            auto j=y.begin();
++            for(auto i=x.begin();i!=x.end();++i,++j){
++                if(i->first!=j->first)return false;
++                pending.emplace_back(&i->second,&j->second);
++            }
++            break;
++        }
+         case ValueKind::Record: {
+             if (left->container_identity()==right->container_identity()) break;
+-            const bool map=left->kind()==ValueKind::Map;
+-            if(map&&left->map_type()!=right->map_type())return false;
+-            const auto& x=map?left->as_map():left->as_record();
+-            const auto& y=map?right->as_map():right->as_record();
++            const auto& x=left->as_record();const auto& y=right->as_record();
+             if (x.size()!=y.size()) return false;
+             auto j=y.begin();
+             for (auto i=x.begin();i!=x.end();++i,++j) {

@@ -10,6 +10,8 @@
 - [操作手册：按任务查找命令](v24/docs/OPERATIONS.zh-CN.md)
 - [给 AI 开发者的操作指南](v24/docs/AI-GUIDE.md)
 - [机器可查询语言能力字典（V26/V27 基础，附 V28 明确新增能力）](v24/docs/reference/README.zh-CN.md)
+- [V29 新手实际操作（完整 kit）](v24/docs/START-HERE-V29.md)
+- [V29 操作：命名编译、局部图、跨包签名、C++ 导入](v24/docs/V29-OPERATIONS.zh-CN.md)
 - [V28 新手三步操作（完整 kit）](v24/docs/START-HERE-V28.md)
 - [V28 稳定节点：图形编辑与局部查询](v24/docs/NODE-WORKSPACE.zh-CN.md)
 - [V28 语言优先项进展与实测限制](v24/docs/P0-LANGUAGE-PROGRESS.zh-CN.md)
@@ -19,7 +21,7 @@
 
 ## Start here
 
-The [Chinese beginner guide](v24/docs/START-HERE.zh-CN.md) explains installation and the first runnable program. The current V28 source preview is [documented here](v24/README.md); it is not a complete installed historical kit.
+The [Chinese beginner guide](v24/docs/START-HERE.zh-CN.md) explains installation and the first runnable program. The current V29 source preview is [documented here](v24/README.md); it is not a complete installed historical kit.
 
 **An AI-native object-graph programming language for semantic constraints and native compilation.**
 
@@ -33,9 +35,9 @@ Bind represents a program as structured definitions, stable references, typed po
 - **Business constraints**: a separately supplied validation policy can reject a structurally valid change before publication.
 - **Host capabilities**: typed C ABI providers and callbacks are explicitly granted; library compatibility is separate from program semantics.
 
-## Latest development source preview: V28
+## Latest development source preview: V29
 
-The [V28 incremental source preview](v24/README.md) extends V27 with stable NodeID workspace operations, constrained signature migration, Studio node/text views, and unified static product projection plus lexical loop exits. It is not the full historical V28 runtime kit; exact-pinned optional profiles require separately installed verified artifacts. The original V1.1 quickstart below is unchanged.
+The [V29 incremental source preview](v24/README.md) adds persistent immutable Map, named pure-value profiles, authenticated local graph-index queries, stable scoped bundle edits and signatures, bounded C++ inbound and scalar function extraction. It is not the full historical V29 runtime kit; exact-pinned optional profiles require separately installed verified artifacts. The original V1.1 quickstart below is unchanged.
 
 ## Historical initial implementation: V1.1 (experimental)
 

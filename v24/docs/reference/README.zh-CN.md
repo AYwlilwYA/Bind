@@ -1,5 +1,7 @@
 # Bind 语言能力查询（V26 语言 + V27 纯值原生）
 
+**V29 增量能力：** [updates-v29.json](updates-v29.json) 记录实际交付的命名 profile、持久 Map、认证派生索引、声明自有包的签名、受限提取与 C++ 语义导入。基础字典和V28补充仍保留版本区分。
+
 **V28 增量能力：** [updates-v28.json](updates-v28.json) 是实际交付的明确补充，包含 node-edit-v1、break/continue、精确常量记录字段与可选统一纯值原生 profile。下文原 V26/V27 字典保持原版本语义；请勿把 V28 可选核心冒称旧默认。
 
 [返回新手指南](../START-HERE.zh-CN.md) · [给 AI 的开发操作](../AI-GUIDE.md)。GitHub 源码预览内可直接查询字典与例子；这里的 selfcheck 需要独立安装对应记录的 V27 完整开发 kit，不是旧 V26 入门包或任意重编核心。字典区分默认核心、显式替代核心与 V27 纯值原生，不等于所有 profile 都在当前源码预览可运行。

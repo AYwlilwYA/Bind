@@ -1,0 +1,1 @@
+{"defs":{"main":{"body":[{"op":"end","value":{"args":[{"id":"stock","op":"ref"},{"op":"const","value":"z"},{"op":"const","value":"not i64"}],"name":"put","op":"prim"}}],"params":{"stock":{"map":"i64"}},"returns":{"map":"i64"}}},"entry":"main","schema":1}

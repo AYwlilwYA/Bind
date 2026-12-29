@@ -29,18 +29,20 @@ def bounded(p):
 
 def register(sub,core):
     p=sub.add_parser('translate-language',help='explicit checked Python/C subset ↔ Bind, official AST TypeScript subset → Bind')
-    p.add_argument('--from',dest='from_language',required=True,choices=('bind','python','c','typescript'))
+    p.add_argument('--from',dest='from_language',required=True,choices=('bind','python','c','typescript','cpp'))
     p.add_argument('--to',dest='to_language',required=True,choices=('bind','python','c'))
     p.add_argument('--source',required=True,type=Path,help='existing source or exact Bind source file, not a workspace edit')
     dest=p.add_mutually_exclusive_group(required=True)
     dest.add_argument('--output','-o',type=Path,help='new output file; never overwrite')
     dest.add_argument('--apply-to',type=Path,help='explicit ordinary Bind file CAS (requires exact file pin and map SHA; never workspace commit)')
-    p.add_argument('--profile',choices=(*COMP,'c-fixed32-multi','c-fixed32-const-data-multi','c-fixed32-mutable-data-multi','c-fixed-width','c-fixed-width-multi','typescript-checked-i64-sdk','typescript-number-f64'),help='explicit source profile; C defaults to legacy i64, fixed32 requires flag or exact typed32 map; TypeScript requires checked-i64 SDK or number-f64 profile')
+    p.add_argument('--profile',choices=(*COMP,'c-fixed32-multi','c-fixed32-const-data-multi','c-fixed32-mutable-data-multi','c-fixed-width','c-fixed-width-multi','typescript-checked-i64-sdk','typescript-number-f64','cpp-gcc14-closed'),help='explicit source profile; C defaults to legacy i64, fixed32 requires flag or exact typed32 map; TypeScript requires checked-i64 SDK or number-f64 profile')
     p.add_argument('--c-abi',choices=('lp64-signed-char','lp64-unsigned-char'),help='exact ABI for explicit c-fixed-width only')
     p.add_argument('--identity-map',type=Path,help='exact multi-TU identity map on derived project export')
     p.add_argument('--expect-map-sha256',help='canonical projection-map hash, mandatory for apply-to')
     p.add_argument('--entry',help='explicit stable entry DefID (import direction only)')
     p.add_argument('--map',type=Path,help='input identity map on legacy import; output map on export or TypeScript AST import (default OUTPUT.map.json)')
+    p.add_argument('--cpp-namespace',help='explicit stable namespace for closed GCC C++ import')
+    p.add_argument('--cpp-entry-symbol',help='exact actual GCC mangled entry symbol for closed C++ import')
     p.add_argument('--typescript-dir',type=Path,help='optional prepared official TypeScript 5.9.3 directory; otherwise exact bundled offline dependency')
     p.add_argument('--notes',type=Path,help='existing display notes on export')
     p.add_argument('--notes-out',type=Path,help='new source notes on import (default OUTPUT.notes.json)')
@@ -200,6 +202,10 @@ def invoke_multitu(a,*,core_identity,core_call,file_pin,pin_validate,read_json,p
                 'authority_scope':'new_checked_source_candidate_not_workspace_commit' if inbound else 'derived_multitu_text_projection_not_second_authority','translation_evidence':notes},0
     except mod.Error as e:return {**e.data(),'published':False,'profile_selection':a.profile},1
 def invoke(a,*,core_identity,core_call,file_pin,pin_validate,read_json,parse,publish_files):
+    if a.from_language=='cpp' or a.profile=='cpp-gcc14-closed':
+        import cpp_executable_cli
+        return cpp_executable_cli.invoke(a,root=R,bounded=bounded,need=need,canon=canon,parse=parse,file_pin=file_pin,core_identity=core_identity,core_call=core_call,publish_files=publish_files)
+    need(getattr(a,'cpp_namespace',None) is None and getattr(a,'cpp_entry_symbol',None) is None,'E_INPUT','C++ options only apply to explicit C++ import')
     if a.from_language=='typescript' or a.profile in ('typescript-checked-i64-sdk','typescript-number-f64'):
         import ts_ast_translation
         return ts_ast_translation.invoke(a,bounded=bounded,need=need,canon=canon,parse=parse,read_json=read_json,file_pin=file_pin,core_identity=core_identity,core_call=core_call,publish_files=publish_files)

@@ -1,0 +1,100 @@
+{
+  "schema": "bind-language-capability-supplement-v1",
+  "release": "V29",
+  "inherited_reference": [
+    "capabilities.json",
+    "updates-v28.json"
+  ],
+  "authority": "one_authoritative_program_object",
+  "profiles": {
+    "pure-advanced-v30": {
+      "selector": "--language-profile pure-advanced-v30",
+      "core_sha256": "626cea87e5b4e6993f08cc2ea5333e09c0e456908c582dc85ceea7b965cef72c",
+      "backends": [
+        "check",
+        "vm",
+        "independent_checked_ir",
+        "x86_64_shared_native_executable"
+      ],
+      "default": false,
+      "scope": "ordinary schema1 pure synchronous no declared guard, no host, no workspace override"
+    },
+    "pure-persistent-v31": {
+      "selector": "--language-profile pure-persistent-v31",
+      "core_sha256": "cba78d0a71328c3b036f55ec5f647837f3e7ffa0106c34f4de973444561e5c0e",
+      "backends": [
+        "check",
+        "vm",
+        "independent_checked_ir",
+        "x86_64_shared_native_executable"
+      ],
+      "default": false,
+      "scope": "same pure ordinary profile plus persistent immutable homogeneous Map; original logical limits; no persistent List/Record claim"
+    },
+    "bundle-node-edit-v1": {
+      "selector": "--edit-profile bundle-node-edit-v1",
+      "scope": "explicit new owned bundle workspace with stable operation identity; locked packages not edited; old Project gate and CAS"
+    },
+    "bundle-node-signature-v1": {
+      "selector": "--edit-profile bundle-node-signature-v1",
+      "scope": "new explicit owned bundle, stable direct call identity and explicit append-only PortID migration with constant default value; actual caller ownership required; protected boundary requires reapproval"
+    }
+  },
+  "operations": {
+    "graph_index": {
+      "entry": "python3 graph_index.py build|query",
+      "scope": "local authenticated exact ProgramPin caches of explicit source relationships only; no current head, runtime or business proof",
+      "request_example": {
+        "relation": "context",
+        "select": "main",
+        "max_bytes": 8192,
+        "limit": 10
+      },
+      "errors": [
+        "E_CACHE",
+        "E_CACHE_MISS"
+      ],
+      "private_cache_and_key": true
+    },
+    "bundle_signature_anchor": {
+      "entry": "bind query --workspace CONFIG --pin PIN --request",
+      "request_example": {
+        "relation": "signature-anchor",
+        "definition_id": "stock@1::Move",
+        "max_bytes": 4096
+      },
+      "scope": "exact eligible bundle-node-signature-v1 workspace, stable qualified definition or call node identity"
+    },
+    "bundle_add_port": {
+      "entry": "bind preview/commit",
+      "request_shape": {
+        "op": "add_port",
+        "definition_id": "<actual qualified DefID>",
+        "expected_definition_sha": "<actual anchor digest>",
+        "port": "memo",
+        "type": "i64",
+        "default_literal": 7
+      },
+      "scope": "explicit value, owned actual callers, old ordered edges unchanged, new edge appended; no guessed values or old approval edits"
+    },
+    "extract_function": {
+      "entry": "bind extract-function preview/commit",
+      "request_op": "extract_contiguous_pure_root_bindings_v1",
+      "scope": "ordinary node-edit-v1 exact contiguous 2..32 pure scalar root bindings, explicit proven live-ins/unique live-out; same original selected NodeIDs move; no generic/aggregate/branch/effectful claim"
+    },
+    "cpp_import": {
+      "entry": "bind translate-language --from cpp --to bind --profile cpp-gcc14-closed --cpp-namespace billing --cpp-entry-symbol _ZN7billing5quoteEi --source INPUT --output NEW",
+      "scope": "bounded closed compiler-checked C++20 signed i32/i64/bool free function expressions/control flow, actual compiler symbols/overloads/concrete template instances; output checked candidate, no workspace commit, foreign ABI or reverse general C++",
+      "typed_argument": "actual PortID; exact core typed literal with type and bits_hex for fixed-width values"
+    }
+  },
+  "not_claimed": [
+    "complete C++ translation",
+    "persistent List/Record",
+    "general module semantic checking",
+    "large-production performance",
+    "automatic approval or unseen dynamic caller guesses",
+    "host/Float/async named pure profile",
+    "native browser/desktop visual acceptance"
+  ]
+}

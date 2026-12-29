@@ -4,6 +4,10 @@
 
 先完成 START-HERE.zh-CN.md 的入门。以下以完整 V26 工具包为例；在安装根目录设置 B 指向实际版本 bind，D 指向本说明和 examples 的目录。
 
+## V29 新增实际操作
+
+[命名纯值编译、精确局部索引、显式跨包签名与 C++ typed PortID 导入](V29-OPERATIONS.zh-CN.md)。原有默认工作区 pin 保持不变。
+
 ## V28 新工作区：操作稳定节点
 
 [新手稳定节点练习](NODE-WORKSPACE.zh-CN.md)介绍显式创建 node-edit-v1 工作区、图形选择、精确 pin 和局部 NodeID 查询，借助现有门禁安全插入、替换、删除节点。旧工作区不自动迁移。

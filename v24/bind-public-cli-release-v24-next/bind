@@ -23,7 +23,9 @@ import constraint_view_v5
 import library_lock
 import goal_diff
 import project_onboarding
+import language_profile
 import node_fork
+import node_extract
 import package_resolution
 import package_distribution
 import js_target_cli
@@ -124,14 +126,15 @@ def exact_config(path):
     need(isinstance(c,dict) and c.get('schema')=='bind-public-workspace-v1','E_INPUT','trusted local workspace config required')
     common={'schema','kind','database','store_id','writable','frozen_head_sha256'}
     k=c.get('kind')
-    if k=='relationship':allowed=common|{'policy','approved_spec_sha256','edit_profile','editor_sha256'};required=allowed-{'frozen_head_sha256','edit_profile','editor_sha256'}
+    if k=='relationship':allowed=common|{'policy','approved_spec_sha256','edit_profile','editor_sha256','editable_packages'};required=allowed-{'frozen_head_sha256','edit_profile','editor_sha256','editable_packages'}
     elif k=='flat':allowed=common|{'policy','approved_spec_sha256','core','core_sha256','edit_profile','source_profile'};required=allowed-{'frozen_head_sha256','edit_profile','source_profile'}
     elif k=='compact':allowed=common|{'cases','cases_sha256','runner','compiler_ir','origin_linker_ir'};required=allowed-{'frozen_head_sha256'}
     else:raise Error('E_SCOPE','unsupported existing authority profile')
     need(required<=set(c)<=allowed and type(c['writable']) is bool and isinstance(c['store_id'],str) and bool(c['store_id']),'E_INPUT','invalid workspace host config')
-    if 'edit_profile'in c:need(c['edit_profile'] in (('bundle-expr-v1','bundle-semantic-v1') if k=='relationship' else ('semantic-edit-v1','node-edit-v1')),'E_INPUT','unknown exact editor profile')
+    if 'edit_profile'in c:need(c['edit_profile'] in (('bundle-expr-v1','bundle-semantic-v1','bundle-node-edit-v1','bundle-node-signature-v1') if k=='relationship' else ('semantic-edit-v1','node-edit-v1')),'E_INPUT','unknown exact editor profile')
     if k=='relationship':
-        need(('editor_sha256'in c)==(c.get('edit_profile') in ('bundle-expr-v1','bundle-semantic-v1')),'E_PIN','explicit bundle editor/profile pin required together')
+        need(('editor_sha256'in c)==(c.get('edit_profile') in ('bundle-expr-v1','bundle-semantic-v1','bundle-node-edit-v1','bundle-node-signature-v1')),'E_PIN','explicit bundle editor/profile pin required together')
+        need(('editable_packages'in c)==(c.get('edit_profile') in ('bundle-node-edit-v1','bundle-node-signature-v1')),'E_PIN','explicit owned package scope required for bundle node editor')
         if 'editor_sha256'in c:need(isinstance(c['editor_sha256'],str)and re.fullmatch(r'[0-9a-f]{64}',c['editor_sha256']),'E_PIN','invalid editor SHA')
     if 'source_profile'in c:need(c['source_profile'] in ('typed32-v1','composed-v1') and 'edit_profile' not in c,'E_PENDING','unadmitted source/editor profile combination')
     need(not(c['writable'] and c.get('frozen_head_sha256')),'E_READONLY','frozen authority cannot be writable')
@@ -226,7 +229,7 @@ class Workspace:
         self.frozen=config.get('frozen_head_sha256')
         if self.kind=='relationship':
             A,P,self.edit_plan=get_project()
-            self.bundle_expr=None;self.bundle_semantic=config.get('edit_profile')=='bundle-semantic-v1'
+            self.bundle_expr=None;self.bundle_semantic=config.get('edit_profile')in ('bundle-semantic-v1','bundle-node-edit-v1','bundle-node-signature-v1')
             if config.get('edit_profile')=='bundle-expr-v1':
                 need(rawsha(HERE/'bundle_expr_adapter.py')==config['editor_sha256'],'E_ENGINE','bundle expression editor bytes differ before import')
                 import bundle_expr_adapter
@@ -234,8 +237,13 @@ class Workspace:
                 self.bundle_expr=bundle_expr_adapter
             policy=P(read_json(config['policy']))
             if self.bundle_semantic:
-                from bundle_semantic_profile import Authority
-                self.impl=Authority(config['database'],policy,expected_store_id=config['store_id'],expected_approved_sha256=config['approved_spec_sha256'],expected_frozen_head_sha256=self.frozen,allow_write=write,editor_sha256=config['editor_sha256'])
+                extra={}
+                if config.get('edit_profile') in ('bundle-node-edit-v1','bundle-node-signature-v1'):
+                    if config.get('edit_profile')=='bundle-node-signature-v1':from bundle_node_signature_profile import Authority
+                    else:from bundle_node_profile import Authority
+                    extra={'editable_packages':config['editable_packages']}
+                else:from bundle_semantic_profile import Authority
+                self.impl=Authority(config['database'],policy,expected_store_id=config['store_id'],expected_approved_sha256=config['approved_spec_sha256'],expected_frozen_head_sha256=self.frozen,allow_write=write,editor_sha256=config['editor_sha256'],**extra)
             else:
                 self.impl=A(config['database'],policy,expected_store_id=config['store_id'],
                             expected_approved_sha256=config['approved_spec_sha256'],
@@ -414,7 +422,8 @@ def parser():
     init.add_argument('--from-workspace',type=Path);init.add_argument('--from-pin',type=Path)
     init.add_argument('--approved-spec-sha256',required=True)
     init.add_argument('--core-sha256')
-    init.add_argument('--edit-profile',choices=('expression-v1','semantic-edit-v1','bundle-semantic-v1','node-edit-v1'),default='expression-v1',help='explicit editor profile; no migration of old snapshots')
+    init.add_argument('--edit-profile',choices=('expression-v1','semantic-edit-v1','bundle-semantic-v1','node-edit-v1','bundle-node-edit-v1','bundle-node-signature-v1'),default='expression-v1',help='explicit editor profile; no migration of old snapshots')
+    init.add_argument('--editable-package',action='append',help='explicit owned package@version; only explicit new bundle node profiles')
     init.add_argument('--source-profile',choices=('ordinary-v1','typed32-v1','composed-v1'),default='ordinary-v1',help='explicit source admission; composed ordinary roles/data/constraints/semantic editor')
     for cmd in ('query','read','preview','commit','check','run','compile'):
         q=subs.add_parser(cmd)
@@ -452,16 +461,17 @@ def parser():
             q.add_argument('--preview-token',required=True);q.add_argument('--rebase-disjoint',action='store_true')
         if cmd in ('check','run','compile'):
             q.set_defaults(core_explicit=False)
+            q.add_argument('--language-profile',choices=tuple(language_profile.PROFILES),help='明确选择普通纯值高级语言核心及匹配原生kit；不改变现有默认/工作区')
             q.add_argument('--core',type=Path,default=CORE_DEFAULT,action=_ExplicitCore)
             q.add_argument('--core-sha256',help='required trusted pin for alternate core executable')
             if cmd!='compile':q.add_argument('--entry')
             q.add_argument('--root',help='workspace accepted checked root (entry may be an included DefID)')
             q.add_argument('--checked-evidence',type=Path,help='existing exact checked evidence folder, relationship authority only')
         if cmd=='compile':
-            q.add_argument('--target',choices=('i386','x86_64','amd64'),required=True)
+            q.add_argument('--target',choices=('i386','x86_64','amd64'),help='普通compile必选；pure-advanced-v30默认x86_64')
             q.add_argument('--output','-o',type=Path,required=True,help='new ELF object or standalone executable')
             q.add_argument('--manifest',type=Path,help='new ABI/identity sidecar (default OUTPUT.manifest.json)')
-            q.add_argument('--emit',choices=('object','executable','shared-native-executable'),default='object',
+            q.add_argument('--emit',choices=('object','executable','shared-native-executable'),default=None,
                            help='object/default or old executable ABI; explicit shared-native-executable is Linux AMD64 PIE, named JSON, runtime budget/grants')
             q.add_argument('--executable-fuel',type=int,help='explicit positive u32 executable instruction fuel (default 1000000)')
             q.add_argument('--native-max-frames',type=int,help='opt in to standalone bounded recursive ABI, explicit 1..65536 frames')
@@ -490,6 +500,7 @@ def parser():
     annotation_store.register(subs)
     signature_draft.register(subs)
     project_onboarding.register(subs)
+    node_extract.register(subs)
     node_fork.register(subs)
     package_resolution.register(subs)
     package_distribution.register(subs)
@@ -730,6 +741,7 @@ def compile_direct(args,program,source,ws,work):
     if rc or not x['ok']:
         return {'ok':False,'code':x.get('code','E_COMPILE'),'error':x.get('message','actual translation rejected'),
                 'program':program,'core':x},1
+    language_profile.require_ir(args,x,need)
     if not ws:
         ir=x.get('ir')
         need(x.get('checked_ir_serializable') is True and isinstance(ir,dict) and sha(ir)==x.get('checked_ir_sha256'),'E_TARGET_UNSUPPORTED','actual core did not emit serializable checked IR')
@@ -748,6 +760,9 @@ def compile_direct(args,program,source,ws,work):
         elif engine_hash=='6ae0b530a80da3f3430b6d68617c186e6ff4de1cef54ceb513ae597a8dda1515':
             helper=ROOT/'bind-native-v27-type-next/shared_native_compile.py'
             expected_helper='a787fcd8f90c70342fc10779df4962e5699c005963c6e70e6945d31a72e5907c'
+        elif engine_hash=='cba78d0a71328c3b036f55ec5f647837f3e7ffa0106c34f4de973444561e5c0e':
+            helper=ROOT/'bind-native-v31-persistent-map-next/shared_native_compile.py'
+            expected_helper='804ad27e1be7645240d9d824e82052709d0f54cec7c736fb47c827c938ea36e6'
         elif engine_hash=='82389505f5b022a9dcfb98950114385f9d32bc0fa4daca5a301d06305468dc6e':
             helper=ROOT/'bind-native-v18-trace-next/shared_native_compile.py'
             expected_helper='6a265e538925f3b931c1e05d76668707449102ceb1a1e6aee9ce77098d1564b5'
@@ -1103,6 +1118,8 @@ def composed_source_query(ws,program,source,req,auth,gate,context_options=None):
 
 def main():
     args=parser().parse_args()
+    language_profile.configure(args,ROOT,rawsha,need)
+    if args.command=="extract-function":return node_extract.invoke(args,Workspace,exact_config,read_json,request_value)
     if args.command=='node-fork':return node_fork.invoke(args,Workspace=Workspace,exact_config=exact_config,read_json=read_json,get_flat_project=get_flat_project,canon=canon,sha=sha,need=need,publish_files=publish_files)
     if args.command=='new-project':return project_onboarding.invoke(args,cli=HERE/'bind',core=CORE_DEFAULT,core_sha=CORE_DEFAULT_SHA256,canon=canon,need=need,publish_files=publish_files)
     if args.command=='package-pack':return package_distribution.pack(args,read_json,HERE/'bind',publish_files)
@@ -1125,6 +1142,21 @@ def main():
         # host invocation. Source proposes no policy. New identity only.
         need(not os.path.lexists(args.workspace) and not os.path.lexists(args.database) and args.workspace.resolve()!=args.database.resolve() and args.workspace.parent.is_dir() and args.database.parent.is_dir(),'E_OUTPUT','distinct new workspace/config paths required; no overwrite')
         policy_doc=read_json(args.policy)
+        if args.edit_profile in ('bundle-node-edit-v1','bundle-node-signature-v1'):
+            need(args.source is not None and args.core is None and args.core_sha256 is None and args.from_workspace is None and args.from_pin is None and args.source_profile=='ordinary-v1' and args.editable_package,'E_INPUT','new bundle node workspace requires ordinary --source + explicit owned --editable-package, no old migration/core override')
+            get_project()
+            from relations import Policies
+            from bundle_node_profile import editable
+            if args.edit_profile=='bundle-node-signature-v1':from bundle_node_signature_profile import new_project,editor_sha
+            else:from bundle_node_profile import new_project,editor_sha
+            from authority import program_pin
+            policy=Policies(policy_doc);need(policy.hash==args.approved_spec_sha256,'E_POLICY','exact independent approved policy pin required')
+            scope=editable(args.editable_package)
+            snapshot=new_project(args.database,policy,scope,read_json(args.source));program=program_pin(snapshot)
+            config={'schema':'bind-public-workspace-v1','kind':'relationship','database':str(args.database.resolve()),'store_id':program['store_id'],'writable':True,'policy':str(args.policy.resolve()),'approved_spec_sha256':policy.hash,'edit_profile':args.edit_profile,'editor_sha256':editor_sha(),'editable_packages':scope}
+            with args.workspace.open('xb') as f:f.write(canon(config)+b'\n')
+            return {'ok':True,'status':'initialized','program':program,'workspace_config':str(args.workspace),'gate':snapshot['gate']},0
+        need(not args.editable_package,'E_INPUT','owned package scope only supported by explicit bundle node profiles')
         if args.edit_profile=='bundle-semantic-v1':
             need(args.from_workspace is not None and args.from_pin is not None and args.source is None and args.core is None and args.core_sha256 is None and args.source_profile=='ordinary-v1','E_INPUT','bundle editor requires verified --from-workspace + --from-pin, no source/core substitution')
             old=Workspace(exact_config(args.from_workspace))
@@ -1189,6 +1221,14 @@ def main():
             if supplied is not None:pin_validate(supplied,program)
         if args.command in ('query','read'):
             req=request_value(args) if args.command=='query' else {'select':args.id,'relation':'self','expand':True,'max_bytes':args.max_bytes}
+            if args.command=='query' and isinstance(req,dict) and req.get('relation') in ('node','node-list','signature-anchor') and ws and ws.kind=='relationship':
+                need(ws.c.get('edit_profile') in ('bundle-node-edit-v1','bundle-node-signature-v1'),'E_SCOPE','stable nodes require explicit new bundle node profile')
+                need(req['relation']!='signature-anchor' or ws.c.get('edit_profile')=='bundle-node-signature-v1','E_SCOPE','signature anchor requires explicit new signature profile')
+                need(args.pin is not None,'E_PIN','stable node query requires explicit exact pin')
+                need(not any((args.context_goal_store,args.root,args.checked_evidence,args.flow_output,args.diagram_output,args.analysis_output,args.branch_evidence,args.branch_evidence_sha256,args.trace_evidence,args.trace_evidence_sha256,args.evidence_dir,args.approved_target,args.approved_target_sha256,args.target_case,args.target_occurrence,args.causal_evidence,args.core,args.core_sha256,args.connection_gate,args.repair_roles,args.repair_roles_sha256)),'E_QUERY','stable nodes use no unrelated query options')
+                if ws.c.get('edit_profile')=='bundle-node-signature-v1':from bundle_node_signature_profile import query
+                else:from bundle_node_profile import query
+                return query(ws.read(program,args.historical),req),0
             if args.command=='query':
                 need(not args.context_goal_store or (isinstance(req,dict) and req.get('relation')=='context'),'E_QUERY','context goal store requires relation=context')
                 if isinstance(req,dict) and req.get('relation') in ('node','node-list'):
@@ -1297,11 +1337,17 @@ def main():
         temp_dir=None if args.command=='compile' and args.emit=='shared-native-executable' else HERE
         with tempfile.TemporaryDirectory(prefix='bind-public-',dir=temp_dir) as tmp:
             work=Path(tmp);(work/'checked').mkdir()
+            profile_meta=None
+            if getattr(args,'language_profile',None):
+                admitted,arc=language_profile.preflight(args,program,source,ws,work,invoke_core,need)
+                if arc or args.command=='check':return admitted,arc
+                profile_meta=admitted['language_profile']
             if args.command=='compile':
                 need(not ws or ws.kind!='flat','E_PENDING','native constrained IR profile not admitted')
                 result,rc=compile_direct(args,program,source,ws,work)
             else:result,rc=invoke_core(args,program,source,ws,work)
             if library_evidence:result['library_input']=library_evidence
+            if profile_meta is not None:language_profile.attach(args,result,profile_meta,need)
             return result,rc
     finally:
         if ws:ws.close()
