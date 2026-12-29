@@ -22,6 +22,10 @@ add 是一个共享函数，不是五份复制品。即使五个地方调用它�
 
 ## 2. 安装（选择一种）
 
+### A0. 如果有独立 Starter 入门包，先用它（推荐）
+
+[独立入门包的获取渠道、校验与运行说明](STARTER-KIT.zh-CN.md)。已有维护者提供的 V26 Starter 可直接解压，无需逐个安装旧版本。GitHub 目前尚无公开预编译附件；没有 Starter 的访客可以按下方 B 从源码编译。入门包完整教程随包提供，请勿混用下文共享原生完整 kit 的命令。
+
 ### A. 想直接使用完整工具：推荐完整的 Linux / WSL 开发包
 
 在 Windows 上可以使用 WSL 的 Linux 终端。本版完整包是 Linux x86-64 试验版本，不是 Windows 原生桌面安装器或 Android APK。你应有准确的上一版本安装目录和新版更新包。把更新包解压到新目录，再执行里面的更新程序：
@@ -44,7 +48,7 @@ $B --help
 
 ### B. 想从 GitHub 自己编译源码预览
 
-这是公开源码预览，不含完整历史二进制和所有精确运行时配置。需要 Linux、GCC/G++ 14、GNU Make、Python3 及 README 列出的 zlib/OpenSSL 开发环境。新手优先选择 A。
+这是公开源码预览，不含完整历史二进制和所有精确运行时配置。需要 Linux、GCC/G++ 14、GNU Make、Python3 及 README 列出的 zlib/OpenSSL 开发环境。新手已有 Starter 就选 A0；确需完整 kit 才采用 A。
 
 ~~~sh
 git clone https://github.com/AYwlilwYA/Bind.git

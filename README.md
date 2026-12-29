@@ -4,6 +4,7 @@
 
 没学过编程，也可以先从实际运行第一个程序开始。
 
+- [独立入门工具包：获取渠道、校验和直接运行](v24/docs/STARTER-KIT.zh-CN.md)
 - [从零开始：安装、运行、看懂和编辑第一个程序](v24/docs/START-HERE.zh-CN.md)
 - [语言入门：数据、函数、分支、循环、库与兼容](v24/docs/LANGUAGE-GUIDE.zh-CN.md)
 - [操作手册：按任务查找命令](v24/docs/OPERATIONS.zh-CN.md)
@@ -11,7 +12,7 @@
 - [机器可查询语言能力字典（V26 语言 / V27 纯值原生 profile）](v24/docs/reference/README.zh-CN.md)
 - [配套可运行示例](v24/docs/examples)
 
-**直接使用与源码预览不同。** 推荐新手使用已验证完整 Linux/WSL 开发包；本 GitHub 仓库是源码预览，需要自行编译，且某些精确运行时、Studio 和目标编译配置仍需要完整 kit。请按教程选择，不要使用下方历史 V1.1 快速开始作为当前入门。
+**直接使用与源码预览不同。** 推荐新手先用独立 Linux/WSL Starter（无需历史更新链）。[获取渠道与校验](v24/docs/STARTER-KIT.zh-CN.md)：本仓库当前尚无公开二进制 Release 附件，已有维护者提供的入门包可直接解压运行。本 GitHub 仓库是源码预览，需要自行编译，某些精确运行时、Studio 和目标编译配置仍需要相应 kit。请按教程选择，不要使用下方历史 V1.1 快速开始作为当前入门。
 
 ## Start here
 
