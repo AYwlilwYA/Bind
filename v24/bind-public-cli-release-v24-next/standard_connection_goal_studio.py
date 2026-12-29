@@ -4,6 +4,8 @@ No browser supplied source/goal paths or candidates; no approval or commit.
 import hashlib,json,re,secrets,subprocess,tempfile,sys
 from pathlib import Path
 PROFILE='standard-0.1-workbench-direct-control-clipboard'
+GRAPH='standard-0.1-workbench-direct-graph-move'
+GRAPH_WORKFLOW_SHA='80d90e132180055274a4d1d5848c30e7985d4602406fc55da6120a6f5785add8'
 SCHEMA='bind.standard-connection-goal-repair-v1'
 WORKFLOW_SHA='c613b5603fe00da07c49315a844069a0992b008d2593bbce8c1001310d68a88f'
 class Workbench:
@@ -13,7 +15,11 @@ class Workbench:
         pp=getattr(args,'connection_goal_pin',None)
         u.need(bool(specs)==bool(pp),'必须同时固定任务和当前程序Pin','E_INPUT')
         if not specs:return
-        u.need(s.workspace and s.workspace_kind=='flat' and s.workspace_edit_profile==PROFILE and s.historical_pin is None and not s.navigation_only and not s.allow_goal_edit and not args.allow_commit and not args.allow_run,'仅明确原控制剪贴板当前纯权威，不授予执行或提交权限','E_SCOPE')
+        graph=s.workspace_edit_profile==GRAPH
+        u.need(s.workspace and s.workspace_kind=='flat' and s.workspace_edit_profile in (PROFILE,GRAPH) and s.historical_pin is None and not s.navigation_only and not s.allow_goal_edit and not args.allow_commit and not args.allow_run and (not graph or not getattr(args,'allow_graph_commit',False)),'仅明确原控制剪贴板或普通图当前纯权威，目标修复只读','E_SCOPE')
+        self.graph=graph;self.workflow_sha=GRAPH_WORKFLOW_SHA if graph else WORKFLOW_SHA
+        self.workflow_file=Path(__file__).resolve().parent/('standard_ordinary_connection_goal_repair.py'if graph else'standard_connection_goal_repair.py')
+        self.command='standard-ordinary-connection-goal-repair'if graph else'standard-connection-goal-repair'
         u.need(1<=len(specs)<=4,'最多四项明确本机修复任务','E_RESOURCE');self.pin=u.read_json(Path(pp),4096);u.pin_exact(self.pin)
         for i,(label,path,h) in enumerate(specs):
             p=Path(path).resolve();u.need(isinstance(label,str)and 0<len(label)<=128 and re.fullmatch('[0-9a-f]{64}',h)and p.is_file()and p.stat().st_size<=262144 and u.rawsha(p)==h,'精确本机任务SHA','E_PIN')
@@ -30,20 +36,20 @@ class Workbench:
         return [{'id':i,'label':t['label'],'node_id':t['request']['node_id'],'cases':len(t['request']['goals'])}for i,t in self.tasks.items()] if p==self.pin else []
     def verify(self,p,t):
         u=self.u;u.need(self.enabled() and p==self.pin,'任务仅固定当前原接受版本','E_STALE')
-        u.need(u.rawsha(u.cli)==u.cli_sha and u.rawsha(Path(__file__).resolve().parent/'standard_connection_goal_repair.py')==WORKFLOW_SHA,'精确原公开CLI/目标工具版本','E_ENGINE')
+        u.need(u.rawsha(u.cli)==u.cli_sha and u.rawsha(self.workflow_file)==self.workflow_sha,'精确原公开CLI/目标工具版本','E_ENGINE')
         u.need(u.rawsha(t['path'])==t['sha'] and all(u.rawsha(Path(g))==h for g,h in t['stores'].items()),'本机任务或独立批准原库改变','E_STALE')
         v=self.s.cli('check',p);u.need(v['program']==p,'真实当前版本已变化','E_STALE');return v
     def run(self,p,t):
         u=self.u;self.images={};before=self.verify(p,t);req=t['request']
         with tempfile.TemporaryDirectory(prefix='bind-connection-goal-ui-')as tmp:
             root=Path(tmp);pin=root/'pin.json';pin.write_bytes(u.canonical(p));out=root/'actual'
-            cmd=[str(u.cli),'standard-connection-goal-repair','--workspace',str(self.s.args.workspace),'--pin',str(pin),'--request',str(t['path']),'--request-sha256',t['sha'],'--output',str(out),'--trace-limit','4096']
+            cmd=[str(u.cli),self.command,'--workspace',str(self.s.args.workspace),'--pin',str(pin),'--request',str(t['path']),'--request-sha256',t['sha'],'--output',str(out),'--trace-limit','4096']
             try:z=subprocess.run(cmd,capture_output=True,timeout=180)
             except subprocess.TimeoutExpired:raise u.error('E_TIMEOUT','实际目标对照超时，未知')
             u.need(len(z.stdout)<=16*1024*1024,'原真实报告超限','E_RESOURCE')
             x=u.parse_json(z.stdout)
             if not(z.returncode==0 and x.get('ok')):raise u.error(x.get('code','E_CLI'),'原目标工具拒绝；请对照本机已固定任务和独立批准')
-            u.need(x['program']==p and x['schema']=='bind.standard-connection-goal-repair-report-v1' and x['connection_workflow_sha256']==WORKFLOW_SHA and x['publication']=='NOT_PUBLISHED'and x['accepted_transport']['standard_source_sha256']==p['source_sha256'] and x['accepted_transport']['actual_checked_ir_sha256']==before['core']['checked_ir_sha256'],'真实目标报告不匹配当前程序','E_PIN')
+            u.need(x['program']==p and x['schema']=='bind.standard-connection-goal-repair-report-v1' and x['connection_workflow_sha256']==self.workflow_sha and (not self.graph or x.get('authority_profile')==GRAPH and x.get('approval_granted')is False) and x['publication']=='NOT_PUBLISHED'and x['accepted_transport']['standard_source_sha256']==p['source_sha256'] and x['accepted_transport']['actual_checked_ir_sha256']==before['core']['checked_ir_sha256'],'真实目标报告不匹配当前程序','E_PIN')
             u.need(set(x['approved_goal_pins'])=={g['id']for g in req['goals']}and all(x['approved_goal_pins'][g['id']]['raw_goal_store_sha256']==t['stores'][g['store']]for g in req['goals']),'原独立目标身份不符','E_PIN')
             self.verify(p,t)
             proposal=x['proposal'];u.need((x['status']=='VERIFIED_STANDARD_UNIQUE_CONNECTION_REPAIR_DRAFT')==(proposal is not None),'明确唯一提案或UNKNOWN','E_EVIDENCE')

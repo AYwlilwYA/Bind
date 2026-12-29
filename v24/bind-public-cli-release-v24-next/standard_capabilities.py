@@ -247,7 +247,9 @@ def current(a,w,s,pin,q,query,sha,need):
     else:add('native_compile',ABSENT,'当前公开原生入口未注册。')
     direct=component('standard_direct_large') or component('direct_port_project')
     regular_base=profile in (se.DIRECT,se.DIRECT_LARGE,se.STATEMENT,se.DEFINITION,se.DEFINITION_MIGRATION,se.CLIPBOARD,se.CONTROL_CLIPBOARD,se.SIGNATURE_LIFECYCLE,se.GRAPH_MOVE,se.PROJECT_CLIPBOARD)
-    if direct and (regular_base or multi or profile in (se.LOCKED_DIRECT,se.LOCK_REVISION)) or file:
+    if profile==getattr(se,'ROLE_CONTROL',None) and component('role_control_profile'):
+        add('leaf_edit',GATE,'明确同一 nominal role-control 权威的稳定表达式叶替换；原预览、静态检查、独立 Gate 与 CAS，结构/签名/角色声明生命周期未开放。'+(' 历史或只读选择不能提交。'if not head_edit else''),component('role_control_profile'),'standard_replace_leaf_v1',('NodeID','old node sha','explicit leaf replacement','preview token'))
+    elif direct and (regular_base or multi or profile in (se.LOCKED_DIRECT,se.LOCK_REVISION)) or file:
         add('leaf_edit',GATE,'现有精确节点及原指纹；编辑必须由原预览、检查、独立 Gate 和 CAS 接受。'+(' 历史或只读选择不能提交。'if not head_edit else''),direct or component('standard_file_project'),'standard_replace_leaf_v1',('NodeID','old node sha','explicit replacement','preview token'))
     else:add('leaf_edit',ABSENT,'此范围未独立确认一般叶改写入口；不得猜权限。')
     if direct and regular_base:

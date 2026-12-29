@@ -8,6 +8,7 @@ STANDARD='bind-0.1'
 INTERNAL='standard-0.1-workbench'
 DIRECT='standard-0.1-workbench-direct'
 DIRECT_LARGE='standard-0.1-workbench-direct-large'
+ROLE_CONTROL='standard-0.1-workbench-direct-role-control'
 MULTI='standard-0.1-workbench-direct-multi-entry'
 MULTI_EXPORTED='standard-0.1-workbench-direct-multi-entry-exported'
 MULTI_EDIT='standard-0.1-workbench-direct-multi-entry-edit'
@@ -39,7 +40,7 @@ RESULT_CLOSED='standard-0.1-workbench-direct-callable-result-closed'
 RESULT_ENCODING='direct-declared-callable-result-v1'
 RESULT_LIFECYCLE='standard-0.1-workbench-direct-callable-result-lifecycle'
 RESULT_PORT_LIFECYCLE='standard-0.1-workbench-direct-callable-result-port-lifecycle'
-DIRECT_IMPLEMENTATIONS=(DIRECT,DIRECT_LARGE,MULTI,MULTI_EXPORTED,MULTI_EDIT,STATEMENT,DEFINITION,DEFINITION_MIGRATION,CLIPBOARD,CONTROL_CLIPBOARD,SIGNATURE_LIFECYCLE,GRAPH_MOVE,PROJECT_CLIPBOARD,VIRTUAL,LOCKED_DIRECT,CALLABLE,CLOSED,ATOMIC,RESULT,RESULT_CLOSED,LOCK_REVISION,RESULT_LIFECYCLE,RESULT_PORT_LIFECYCLE)
+DIRECT_IMPLEMENTATIONS=(DIRECT,DIRECT_LARGE,ROLE_CONTROL,MULTI,MULTI_EXPORTED,MULTI_EDIT,STATEMENT,DEFINITION,DEFINITION_MIGRATION,CLIPBOARD,CONTROL_CLIPBOARD,SIGNATURE_LIFECYCLE,GRAPH_MOVE,PROJECT_CLIPBOARD,VIRTUAL,LOCKED_DIRECT,CALLABLE,CLOSED,ATOMIC,RESULT,RESULT_CLOSED,LOCK_REVISION,RESULT_LIFECYCLE,RESULT_PORT_LIFECYCLE)
 INTERNALS=(INTERNAL,*DIRECT_IMPLEMENTATIONS)
 DIRECT_ENCODING='direct-static-v1'
 INVOKE_ENCODING='named-callable-compat-v1'
@@ -65,6 +66,7 @@ def source_implementation(source,need):
     return INTERNAL
 
 def standard_meta(implementation=INTERNAL):
+    if implementation==ROLE_CONTROL:return {'id':STANDARD,'normative_sha256':NORMATIVE_SHA256,'status':'partial_implementation_of_frozen_standard','port_encoding':DIRECT_ENCODING,'invoke_encoding':INVOKE_ENCODING,'actual_checked_ir_schemas':[5],'implementation_scope':'explicit new complete nominal-role direct-static source, pure once/keep and exact automatic i64/bool local rebinding, one scalar root, stable leaf edit and original independent case Gate/native','not_yet_conforming':['mixed role/ordinary or host/async/atomic/callable scopes, role/container rebinding, structural/signature/role lifecycle edits, old store migration, complete proof of all inputs']}
     if implementation==MULTI_EDIT:return {**standard_meta(MULTI_EXPORTED),'implementation_scope':'all original independently approved exported roots; explicit pure ordinary private signature and same-owner movement, display-only reorder with unchanged actual per-root ABI/IR, original all-root Gate; role-scoped signature/move not admitted'}
     if implementation==MULTI_EXPORTED:return {'id':STANDARD,'normative_sha256':NORMATIVE_SHA256,'status':'partial_implementation_of_frozen_standard','port_encoding':DIRECT_ENCODING,'invoke_encoding':INVOKE_ENCODING,'implementation_scope':'multiple explicit independently approved original exported scalar roots including exact module ownership; one canonical source and Gate, separate actual checked IR and schema1/4/5 native image per root','not_yet_conforming':['mixed schema single image; arbitrary dynamic host/async, general editor coverage, universal proof']}
     if implementation==MULTI:return {'id':STANDARD,'normative_sha256':NORMATIVE_SHA256,'status':'partial_implementation_of_frozen_standard','port_encoding':DIRECT_ENCODING,'invoke_encoding':INVOKE_ENCODING,'implementation_scope':'multiple explicit independently approved original exported scalar roots, one canonical source and Gate, separate derived IR per root','not_yet_conforming':['mixed schema single image; arbitrary dynamic host/async, general editor coverage, universal proof']}
@@ -87,6 +89,13 @@ def standard_meta(implementation=INTERNAL):
                 ('virtual case runtime only; no native activation and no proof of all inputs' if virtual else 'schema4 current scalar carrier has fixed entry/fuel and no native step receipt; complex platforms and proof of all business inputs')]}
 
 def configure_init(args,root,rawsha,need,read_json,get_flat_project=None):
+    if getattr(args,'role_control',False):
+        need(getattr(args,'standard',None)==STANDARD and getattr(args,'source',None) is not None and args.from_workspace is None and args.from_pin is None and not any(getattr(args,k,None) for k in ('package','package_entry','library_dir','library_lock','core','core_sha256','editable_package')) and not any(getattr(args,k,False)for k in ('multi_entry_editor','statement_editor','definition_editor','definition_migration','clipboard_editor','control_clipboard_editor','signature_lifecycle_editor','graph_move_editor','project_clipboard_editor','library_upgrades')),'E_INPUT','explicit new canonical Bind 0.1 role-control scope only; no migration, lock or stacked scope')
+        need(args.edit_profile=='expression-v1'and args.source_profile=='ordinary-v1','E_INPUT','exact standard source scope')
+        policy=read_json(args.policy);source=read_json(args.source)
+        need(source_implementation(source,need)==DIRECT_LARGE and source.get('role_scope')and isinstance(policy,dict)and 'execution'not in policy,'E_SCOPE','exact direct-static complete nominal roles and independent ordinary case policy')
+        core=Path(root)/CORE_REL;need(core.is_file()and rawsha(core)==CORE_SHA,'E_ENGINE','exact installed role-control core unavailable')
+        args.edit_profile=ROLE_CONTROL;args.core=core;args.core_sha256=CORE_SHA;return
     if getattr(args,'multi_entry_editor',False):
         need(not any(getattr(args,k,False)for k in ('clipboard_editor','control_clipboard_editor','signature_lifecycle_editor','graph_move_editor','project_clipboard_editor','statement_editor','definition_editor','definition_migration','library_upgrades')),'E_INPUT','explicit independent multi-root engineering scope cannot stack older single-root scopes')
         need(getattr(args,'standard',None)==STANDARD and getattr(args,'source',None) is not None and getattr(args,'from_workspace',None)is None
@@ -262,6 +271,7 @@ def describe(args,*,Workspace,exact_config,read_json,sha,need):
         elif c['edit_profile']==MULTI_EXPORTED:from standard_multi_entry_exported import query
         elif c['edit_profile']==MULTI_EDIT:from standard_multi_edit import query
         elif c['edit_profile']==MULTI:from standard_multi_entry import query
+        elif c['edit_profile']==ROLE_CONTROL:from role_control_profile import query
         elif c['edit_profile']==DIRECT_LARGE:from standard_direct_large import query
         elif c['edit_profile']==DIRECT:from direct_port_project import query
         else:from unified_project_profile import query
@@ -290,6 +300,7 @@ def preflight(args,*,root,cli,read_json,rawsha,sha,canon,file_pin,get_flat_proje
     The derived lower transport is bounded and ephemeral; it is never a
     second persisted or editable source.
     """
+    if getattr(args,'role_control',False) and args.command=='check':need(getattr(args,'standard',None)==STANDARD and getattr(args,'source',None) is not None,'E_INPUT','--role-control check is explicit new canonical source preflight only')
     if args.command!='check'or not getattr(args,'standard',None)or not getattr(args,'source',None):return None
     import json,os,stat,subprocess,tempfile
     need(args.standard==STANDARD and not args.workspace and not args.package and not args.pin and not args.historical
@@ -302,8 +313,13 @@ def preflight(args,*,root,cli,read_json,rawsha,sha,canon,file_pin,get_flat_proje
     digest=rawsha(args.source);s=read_json(args.source);need(rawsha(args.source)==digest,'E_STALE','Canonical source changed during read')
     need(not s.get('constraints'),'E_SCOPE','guarded source requires explicit independently approved execution policy and accepted workspace; no implicit state admission')
     implementation=source_implementation(s,need)
+    if getattr(args,'role_control',False):
+        need(implementation==DIRECT_LARGE and s.get('role_scope'),'E_SCOPE','explicit direct-static role-control source');implementation=ROLE_CONTROL
     get_flat_project(implementation)  # same real loader/import as accepted init
-    if implementation==RESULT:
+    if implementation==ROLE_CONTROL:
+        from role_control_profile import model
+        wire,transport,*_=model(s)
+    elif implementation==RESULT:
         from standard_large_project import views,locs,lower
         from standard_direct_result import wire_from_direct
         wire,_,_=wire_from_direct(s)
@@ -323,7 +339,9 @@ def preflight(args,*,root,cli,read_json,rawsha,sha,canon,file_pin,get_flat_proje
         from unified_project_profile import views,locs,lower
         wire=s
     from typed_bundle_profile import eligibility
-    orig,defs=views(wire);locs(wire,orig,defs);transport=lower(wire);rootdef,_=eligibility(transport);tsha=sha(transport)
+    if implementation!=ROLE_CONTROL:
+        orig,defs=views(wire);locs(wire,orig,defs);transport=lower(wire)
+    rootdef,_=eligibility(transport);tsha=sha(transport)
     with tempfile.TemporaryDirectory(prefix='bind-standard-preflight-')as d:
         p=Path(d)/'transport.json';p.write_bytes(canon(transport))
         try:
