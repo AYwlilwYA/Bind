@@ -1,8 +1,8 @@
-# Bind V26 incremental source preview
+# Bind V27 incremental source preview
 
 **New to Bind? [独立入门包及获取渠道](docs/STARTER-KIT.zh-CN.md) · [中文新手从零开始](docs/START-HERE.zh-CN.md) · [语言指南](docs/LANGUAGE-GUIDE.zh-CN.md) · [操作手册](docs/OPERATIONS.zh-CN.md) · [AI指南](docs/AI-GUIDE.md).**
 
-This source tree reuses the V24 source-preview directory name for compatibility; it now carries the V26 increment. V24 and V25 previews remain in earlier Git commits. This is not the full historical V26 runtime/evidence kit or a production release. The repository's original MITNC-1.0 license remains in effect for original Bind work. Vendored pycparser is under its own accompanying license.
+This source tree reuses the V24 source-preview directory name for compatibility; it now carries the V27 increment. V24–V26 previews remain in earlier Git commits. This is not the full historical V27 runtime/evidence kit or a production release. The repository's original MITNC-1.0 license remains in effect for original Bind work. Vendored pycparser is under its own accompanying license.
 
 ## Build and smoke test (Linux AMD64)
 
@@ -13,6 +13,28 @@ Requires GCC/G++ 14, GNU Make, Python 3, zlib development files (static libz.a),
     python3 smoke_v25.py
 
 The original ordinary core source is unchanged from the V24 preview. The source build has its own actual SHA256 and is intentionally not substituted for the historical default binary pin. The initial smoke test validates ordinary interpretation (28) and direct fixed-width ELF wraparound (0). The V25 smoke checks local exact automatic package-lock creation, Unicode percent encoding, three-way typed map merge, a synthetic multi-cause maintenance example, and bounded Python range/map import, native Python projection and actual Bind interpretation. These run on the independently built core; no historical installation required.
+
+## V27 additions: new project, compact text, local distribution, interop
+
+The V27 preview keeps the beginner guides and separately usable V26 Starter instructions. For an actual installed V27 kit, [beginner project creation](docs/BEGINNER-NEW-PROJECT.md) uses the new-project command without writing JSON first. The machine capability reference lives at [docs/reference](docs/reference/README.zh-CN.md).
+
+    python3 smoke_v27.py
+
+This source-only smoke describes the hello template, checks an exact read-only compact structural text roundtrip and inspects synthetic C++ overload declarations using G++ 14.2's actual semantic dumps. The C++ tool is declaration/observed symbol mapping, not general C++ behavior translation, callbacks or execution.
+
+With the separately installed exact stable core at its original default pin:
+
+    python3 smoke_v27.py --exact-core-tests
+
+This creates fresh beginner hello and add projects, shows and modifies a compact local text view through the original independent demo policy (wrong subtraction rejected, revision advances only after the correct edit), checks local package pack/install and ordinary generic immutable update. It requires a matching core; the source build with a different digest is not silently substituted for the historical exact pin.
+
+For TypeScript import, this source preview includes the original adapter and checked SDK, not the third-party npm archive. Supply a separately prepared official TypeScript 5.9.3 package directory (verified actual compiler/lib hashes); no automatic downloads:
+
+    python3 smoke_v27.py --typescript-dir /path/to/verified/typescript/package
+
+The smoke translates an explicit checked-i64 SDK example and actually runs the new candidate. See [interop notes](bind-public-cli-release-v24-next/INTEROP-TYPESCRIPT.md). The separate TypeScript number/f64 interpretation profile requires its exact alternate Float core, not the default core or V27 native. C++ semantic inspection is similarly bounded and never grants FFI.
+
+V27 also carries source and exact dependency manifest for the new invariant-type pure-value shared-native target. Using the existing V26 alternate type core with its original precise digest, the full V27 runtime kit emits true AMD64 machine code, including supported nested generic product/Sum/Map cases. This repository does not redistribute those historical compiled dependencies; use the verified full kit for that optional profile. The existing independently source-built core and earlier direct ELF smoke remain available. No claims of native Float, guarded/async/foreign execution in the new pure-value profile. Actual larger-project maintenance remains scoped; no third-party project changes or private evidence are included here.
 
 ## V26 additions and public reproducibility
 
@@ -62,10 +84,10 @@ Automatic derived signature migration and finite data-leaf correction sources ar
 
 This creates new synthetic Project databases only, runs the old independent gate and verifies wrong and stale updates are rejected, never modifies historical or user workspaces. It needs the exact earlier guard-core (41cdf8...) in the installed V24 tree. The derived signature script exercises the actual shared body/call migration, not an unrestricted higher-order transform.
 
-The full historical runtime objects/binaries, earlier verifier binaries, alternate Float/JVM/C++ core kits, legacy Std2 compatibility package and provider evidence, and private projects or approved workspaces are not distributed here. The documented Std2 compatibility probe requires the exact old package/core. Optional exact-pin routes may correctly refuse rather than silently weaken a pin. The public source preview does not claim the full V26 integrated package profiles are reproducible from this repository alone.
+The full historical runtime objects/binaries, earlier verifier binaries, alternate Float/JVM/C++ core kits, legacy Std2 compatibility package and provider evidence, and private projects or approved workspaces are not distributed here. The documented Std2 compatibility probe requires the exact old package/core. Optional exact-pin routes may correctly refuse rather than silently weaken a pin. The public source preview does not claim the full V27 integrated package profiles are reproducible from this repository alone.
 
 ## Progress
 
-See the unchanged project goal definitions in [LANGUAGE-GOALS.md](bind-selfhost-v2/docs/LANGUAGE-GOALS.md), the current [V26 goal map](bind-public-cli-release-v24-next/GOAL-STATUS.md) and [V26 notes](bind-public-cli-release-v24-next/RELEASE-V26.md). Goal-map evidence describes the full frozen development checkpoint, not proof that every profile is runnable in this smaller source preview.
+See the unchanged project goal definitions in [LANGUAGE-GOALS.md](bind-selfhost-v2/docs/LANGUAGE-GOALS.md), the current [V27 goal map](bind-public-cli-release-v24-next/GOAL-STATUS.md) and [V27 notes](bind-public-cli-release-v24-next/RELEASE-V27.md). Goal-map evidence describes the full frozen development checkpoint, not proof that every profile is runnable in this smaller source preview.
 
 Neither self-hosting nor a Linux kernel port is the project's final objective. All fourteen language goals are partial.

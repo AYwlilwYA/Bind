@@ -4,6 +4,22 @@
 
 先完成 START-HERE.zh-CN.md 的入门。以下以完整 V26 工具包为例；在安装根目录设置 B 指向实际版本 bind，D 指向本说明和 examples 的目录。
 
+## V27 的新建项目与紧凑局部阅读
+
+已安装 V27 完整工具时，无需手写 JSON：
+
+    $B new-project --template hello --directory ./my-hello
+    $B run --source ./my-hello/main.bind.json
+    $B new-project --template add --describe
+
+[完整新手流程](BEGINNER-NEW-PROJECT.md)包括显式接受练习规则和新建可编辑 Project。
+
+AI 或人只读一个稳定定义，不必扫描整份中型 JSON：
+
+    $B text view --source "$D/examples/add.bind.json" --definition add
+
+更改紧凑文本须实际工作区、当前 ProgramPin、准确预览 token，只有原独立门禁通过才提交。文本仅为结构投影，不是另一份权威源码。节点 locator 目前是版本绑定的相对路径与摘要，[稳定 NodeID 是下一步设计](NODE-IDENTITY-DESIGN.zh-CN.md)，不应冒称已完成。
+
 ## 日常开发与调试
 
 | 我想做 | 实际入口 |

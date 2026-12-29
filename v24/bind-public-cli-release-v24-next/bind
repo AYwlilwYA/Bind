@@ -18,9 +18,12 @@ import constraint_view
 import constraint_view_v5
 import library_lock
 import goal_diff
+import project_onboarding
 import package_resolution
+import package_distribution
 import js_target_cli
 import language_translation
+import text_projection_cli
 import c_declaration_cli
 import goal_operations
 import flow_view
@@ -465,6 +468,7 @@ def parser():
             for n in ('cells','post','cancel'):q.add_argument('--'+n)
         if cmd in ('run','query'):flow_evidence.register(q,cmd)
     language_translation.register(subs,CORE_DEFAULT)
+    text_projection_cli.register(subs)
     c_declaration_cli.register(subs)
     goal_operations.register(subs)
     goal_diff.register(subs)
@@ -475,7 +479,9 @@ def parser():
     durable_worker.register(subs)
     annotation_store.register(subs)
     signature_draft.register(subs)
+    project_onboarding.register(subs)
     package_resolution.register(subs)
+    package_distribution.register(subs)
     js_target_cli.register(subs,CORE_DEFAULT)
     return p
 
@@ -725,6 +731,9 @@ def compile_direct(args,program,source,ws,work):
         if engine_hash==CORE_DEFAULT_SHA256:
             helper=ROOT/'bind-native-v19-gc-resource-next/shared_native_compile.py'
             expected_helper='aca478f5bfe962a700dc7596745abe34729aa6dfccd3274620139e27c2db15f1'
+        elif engine_hash=='6ae0b530a80da3f3430b6d68617c186e6ff4de1cef54ceb513ae597a8dda1515':
+            helper=ROOT/'bind-native-v27-type-next/shared_native_compile.py'
+            expected_helper='a787fcd8f90c70342fc10779df4962e5699c005963c6e70e6945d31a72e5907c'
         elif engine_hash=='82389505f5b022a9dcfb98950114385f9d32bc0fa4daca5a301d06305468dc6e':
             helper=ROOT/'bind-native-v18-trace-next/shared_native_compile.py'
             expected_helper='6a265e538925f3b931c1e05d76668707449102ceb1a1e6aee9ce77098d1564b5'
@@ -1080,10 +1089,14 @@ def composed_source_query(ws,program,source,req,auth,gate,context_options=None):
 
 def main():
     args=parser().parse_args()
+    if args.command=='new-project':return project_onboarding.invoke(args,cli=HERE/'bind',core=CORE_DEFAULT,core_sha=CORE_DEFAULT_SHA256,canon=canon,need=need,publish_files=publish_files)
+    if args.command=='package-pack':return package_distribution.pack(args,read_json,HERE/'bind',publish_files)
+    if args.command=='package-install':return package_distribution.install(args,HERE/'bind')
     if args.command=='package-lock':return package_resolution.invoke(args,read_json,HERE/'bind')
     if args.command=='compile-target':return js_target_cli.invoke(args,read_json=read_json,canon=canon,file_pin=file_pin,pin_validate=pin_validate,core_identity=core_identity,publish_files=publish_files,need=need)
     if args.command=='signature':return signature_draft.invoke(args,Workspace,exact_config,read_json,request_value)
     if args.command=='inspect-c-declaration':return c_declaration_cli.invoke(args,parse=parse,canon=canon,publish_files=publish_files,need=need)
+    if args.command=='text':return text_projection_cli.execute(args,Workspace,exact_config,read_json,file_pin,pin_validate,canon,sha,publish_files,need)
     if args.command=='notes':return annotation_store.invoke(args,Workspace,exact_config,read_json,request_value)
     if args.command=='goal-diff':return goal_diff.invoke(args,read_json)
     if args.command=='goal':return goal_operations.invoke(args,read_json)

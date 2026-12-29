@@ -4,6 +4,16 @@
 
 **如果从没学过编程，从这里开始。** 不需要先学编译器、AST、IR、哈希或 JSON。先学会打开项目、输入值、运行和修改，再了解程序内部。Bind 目前是实验性语言，会明确提示未支持的功能，不是所有语言代码都能转换。
 
+## 我已经安装 V27：三步创建第一个项目
+
+在 V27 安装根终端：
+~~~sh
+B=./bind-public-cli-release-v27-next/bind
+$B new-project --template hello --directory "$HOME/my-hello"
+$B run --source "$HOME/my-hello/main.bind.json"
+~~~
+输出 core.value 为 hello bind。练习加法和真正可编辑示例见 [BEGINNER-NEW-PROJECT.md](BEGINNER-NEW-PROJECT.md)。下文保留 V26 Starter、源码预览和通用概念；V27使用实际版本目录。
+
 ## 1. Bind 是什么？
 
 你交给电脑一张能执行的图。图里有三种最重要的信息：

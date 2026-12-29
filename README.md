@@ -16,7 +16,7 @@
 
 ## Start here
 
-The [Chinese beginner guide](v24/docs/START-HERE.zh-CN.md) explains installation and the first runnable program. The current source preview is [documented here](v24/README.md); it is not a complete installed historical kit.
+The [Chinese beginner guide](v24/docs/START-HERE.zh-CN.md) explains installation and the first runnable program. The current V27 source preview is [documented here](v24/README.md); it is not a complete installed historical kit.
 
 **An AI-native object-graph programming language for semantic constraints and native compilation.**
 
@@ -30,9 +30,9 @@ Bind represents a program as structured definitions, stable references, typed po
 - **Business constraints**: a separately supplied validation policy can reject a structurally valid change before publication.
 - **Host capabilities**: typed C ABI providers and callbacks are explicitly granted; library compatibility is separate from program semantics.
 
-## Latest development source preview: V26
+## Latest development source preview: V27
 
-The [V26 incremental source preview](v24/README.md) extends the independently built V24 core and V25 command with closed Sum/Map JavaScript and scalar C target generation, C declaration inspection, actual goal-diff, derived signature Studio editing, and a separately buildable invariant-join type increment. It is not the full historical V26 runtime kit; exact-pinned optional profiles require separately installed verified artifacts. The original V1.1 quickstart below is unchanged.
+The [V27 incremental source preview](v24/README.md) extends the existing verified sources with beginner project creation, compact local text projection, local package distribution, semantic TypeScript/C++ interoperability sources, and the explicit pure-value invariant-type native target adapter. It is not the full historical V27 runtime kit; exact-pinned optional profiles require separately installed verified artifacts. The original V1.1 quickstart below is unchanged.
 
 ## Historical initial implementation: V1.1 (experimental)
 

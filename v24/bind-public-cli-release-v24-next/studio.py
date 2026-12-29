@@ -10,7 +10,7 @@ from projection import body_projection,name,typ
 H=Path(__file__).resolve().parent;R=H.parent;B=H/'bind'
 MAX_BODY=128*1024;MAX_QUERY=8192;ASSETS=H/'static'
 STATIC_FILES={'/':('index.html','text/html; charset=utf-8'),'/app.js':('app.js','text/javascript; charset=utf-8'),'/style.css':('style.css','text/css; charset=utf-8')}
-CORE_CLI_SHA='195ae8ec75d5cbe77f6529b3760b5d2745ee995c8b3e21628c20746837139025'
+CORE_CLI_SHA='48bd0237b6c5e558504af3f6c50f2db964a972d2f9c3728462094deb8f5ec812'
 PIN_KEYS={'store_id','revision','snapshot_sha256','source_sha256','source_schema'}
 class LanguageError(ValueError):
     def __init__(self,code,message,data=None):super().__init__(message);self.code=code;self.data=data
