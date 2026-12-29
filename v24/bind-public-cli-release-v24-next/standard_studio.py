@@ -28,14 +28,26 @@ class Workbench:
     def can_edit(self):
         self.u.need(self.s.workspace_edit_profile not in (STATEMENT,DEFINITION,CLIPBOARD,CONTROL_CLIPBOARD,PROJECT_CLIPBOARD,SIGNATURE_LIFECYCLE,GRAPH_MOVE,MULTI_EDIT),'语句/定义工作台仅明确原静态预览；提交请使用原CLI','E_READONLY')
         self.u.need(self.enabled() and not self.s.navigation_only and self.s.historical_pin is None,'标准历史/只读视图不能修改','E_READONLY')
-    def q(self,pin,rel,**kw):return self.s.query(pin,{'relation':rel,'max_bytes':65536,**kw})
+    def q(self,pin,rel,**kw):
+        local=getattr(self.s,'ordinary_cache',None)
+        if local is not None and local.enabled:
+            from standard_ordinary_cached_graph_studio import LOCAL
+            local.initialize(pin)
+            if rel in LOCAL:return local.local_query(pin,rel,kw)
+            # Unsupported relation remains the existing full authoritative read;
+            # a configured stale/bad local session never silently falls back.
+            local.check(pin);local.note_original_full_query();x=self.s.query(pin,{'relation':rel,'max_bytes':65536,**kw});local.check(pin);return x
+        return self.s.query(pin,{'relation':rel,'max_bytes':65536,**kw})
     def editable_definition(self,pin,f):
         if self.s.workspace_edit_profile==LOCKED:
             d=self.q(pin,'standard-workbench-definition',definition_id=f)
             self.u.need(d.get('locked_dependency')is False,'固定依赖只读，不能在应用工作区改写库；升级需明确独立事务','E_READONLY')
     def session(self):
         selected=self.s.historical_pin;cache_session=None
-        if self.s.workspace_edit_profile==MULTI_EDIT and self.s.affected_goal_ui.enabled():
+        if getattr(self.s,'ordinary_cache',None) is not None and self.s.ordinary_cache.enabled:
+            pin=self.s.ordinary_cache.current;checked=self.s.ordinary_cache.session()
+            q=checked['project'];nav=checked['navigation'];g=checked['gate_evidence'];cache_session=checked['cache_session']
+        elif self.s.workspace_edit_profile==MULTI_EDIT and self.s.affected_goal_ui.enabled():
             pin=self.s.affected_goal_ui.current;self.u.pin_exact(pin)
             checked=self.s.affected_goal_ui.warm.session(pin)
             q=checked['project'];nav=checked['navigation'];g=checked['gate_evidence'];cache_session=checked['cache_session']
@@ -97,6 +109,10 @@ class Workbench:
     def invoke(self,pin,body):
         self.u.need(self.enabled(),'仅标准工作区','E_SCOPE');self.u.pin_exact(pin)
         a=body.get('action')
+        if getattr(self.s,'ordinary_cache',None) is not None and self.s.ordinary_cache.enabled:
+            from standard_ordinary_cached_graph_studio import ACTIONS
+            self.s.ordinary_cache.initialize(pin)
+            if a in ACTIONS:return self.s.ordinary_cache.dispatch(self,pin,body)
         if a in ('affected-goal-impact','affected-goal-review'):
             return self.s.affected_goal_ui.invoke(pin,body)
         if self.s.workspace_edit_profile==MULTI_EDIT:

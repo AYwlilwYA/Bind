@@ -136,6 +136,12 @@ def query(s,req):
         m=g['multi_entry'];roots={f:e['checked_ir_sha256']for f,e in m['entries'].items()};need(m['primary'] in roots and m['entries'][m['primary']]['checked_ir_sha256']==g['checked']['checked_ir_sha256'],'E_PIN','original root Gate directory')
         ev={'ok':True,'program':pin(s),'approved_policy_sha256':g['spec_sha'],'checked_ir_sha256':g['checked']['checked_ir_sha256'],'transport_source_sha256':g['transport_source_sha256'],'cases':[{'id':c['id'],'entry':c['entry'],'steps':c['actual'].get('steps'),'same_value':c['actual_sha256']==c['expected_sha256']}for c in g['cases']],'evidence_kind':'stored_actual_independent_case_executions_not_branch_trace_or_all_input_proof'}
         out.update(project=meta,gate_evidence=ev,entry=m['primary'],roots=roots,stored_gate_sha256=sha(g),engine_pins_sha256=sha(s['engine_pins']))
+    elif rel=='standard-ordinary-workbench-session':
+        need(implementation=='standard-0.1-workbench-direct-graph-move' and not src['types'] and not src['role_scope'] and set(req)<={'relation','max_bytes'},'E_SCOPE','exact current role-free ordinary GraphMove authority only')
+        g=s['gate'];need(g['status']=='tested'and g['program_sha']==sha(src)and g['transport_source_sha256']==meta['transport_source_sha256'],'E_PIN','exact original accepted Gate and source')
+        entry=src['entry']['package']+'@'+src['entry']['version']+'::'+src['entry']['def']
+        ev={'ok':True,'program':pin(s),'approved_policy_sha256':g['spec_sha'],'checked_ir_sha256':g['checked']['checked_ir_sha256'],'transport_source_sha256':g['transport_source_sha256'],'cases':[{'id':c['id'],'entry':c['entry'],'steps':c['actual'].get('steps'),'same_value':c['actual_sha256']==c['expected_sha256']}for c in g['cases']],'evidence_kind':'stored_actual_independent_case_executions_not_branch_trace_or_all_input_proof'}
+        out.update(project=meta,gate_evidence=ev,entry=entry,stored_gate_sha256=sha(g),engine_pins_sha256=sha(s['engine_pins']),canonical_port_declarations_sha256=sha({f:n['ports']for f,n in sorted(defs.items())}))
     elif rel=='standard-workbench-navigation':
         need(set(req)<={'relation','max_bytes','offset','limit'}and type(req.get('offset',0))is int and type(req.get('limit',48))is int,'E_QUERY','exact navigation page')
         rows=[{'kind':'definition','id':f,'package':orig[f]['package'],'version':orig[f]['version'],'module':orig[f]['module'],'role_scoped':f in src['role_scope'],'locked_dependency':is_locked(f)}for f in sorted(defs)]

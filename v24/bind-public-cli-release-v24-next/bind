@@ -2013,8 +2013,9 @@ def main():
             # once for generic input and again for the workbench projection.
             if args.command=='query':
                 local_request=request_value(args)
-                if isinstance(local_request,dict)and local_request.get('relation')=='standard-workbench-session':
-                    need(supplied is not None and not historic and ws.kind=='flat' and ws.c.get('edit_profile')=='standard-0.1-workbench-direct-multi-entry-edit','E_SCOPE','exact current ordinary multi-entry accepted Studio session only')
+                if isinstance(local_request,dict)and local_request.get('relation')in ('standard-workbench-session','standard-ordinary-workbench-session'):
+                    wanted='standard-0.1-workbench-direct-graph-move' if local_request['relation']=='standard-ordinary-workbench-session' else 'standard-0.1-workbench-direct-multi-entry-edit'
+                    need(supplied is not None and not historic and ws.kind=='flat' and ws.c.get('edit_profile')==wanted,'E_SCOPE','exact current accepted Studio session for the declared ordinary scope only')
                     need(not any((args.context_goal_store,args.root,args.checked_evidence,args.flow_output,args.diagram_output,args.analysis_output,args.branch_evidence,args.branch_evidence_sha256,args.trace_evidence,args.trace_evidence_sha256,args.evidence_dir,args.approved_target,args.approved_target_sha256,args.target_case,args.target_occurrence,args.causal_evidence,args.causal_evidence_sha256,args.core,args.core_sha256,args.connection_gate,args.repair_roles,args.repair_roles_sha256)),'E_QUERY','exact current Studio session uses no unrelated query options')
                     from standard_view_query import query as session_query
                     return session_query(ws.read(program,False),local_request),0

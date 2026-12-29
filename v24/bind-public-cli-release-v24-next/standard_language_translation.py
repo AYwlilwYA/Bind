@@ -100,7 +100,7 @@ def invoke(a,*,root,bounded,need,canon,parse,legacy,core_identity,file_pin,pin_v
  need(a.output and not any((a.apply_to,a.pin,a.notes,a.notes_out,a.runtime_out,a.cpp_base_source,a.java_base_source,a.c_callback_base_source,a.c_struct_base_source)),'E_INPUT','standard translation outputs new candidates/derived projections only, no old authority or unrelated override')
  need(a.c_abi is None,'E_FOREIGN_ABI','use only explicit --source-abi in standard translation')
  if a.profile=='python-keyword-result-project-v1':
-  need(h((Path(__file__).resolve().parent/'python_keyword_cli.py').read_bytes())=='23b0fd4d6081fa419ceefd374af34d8e61c023e584a4560ea5b6756eb457bb78','E_ENGINE','exact CPython keyword result adapter differs')
+  need(h((Path(__file__).resolve().parent/'python_keyword_cli.py').read_bytes())=='5bde9928546ae1249a80f1515d5d2d2abb0a4b13bc4d49f2bcc15a8b8014d7f2','E_ENGINE','exact CPython keyword result adapter differs')
   import python_keyword_cli
   return python_keyword_cli.invoke(a,root=root,bounded=bounded,need=need,canon=canon,parse=parse,preflight=preflight,publish_files=publish_files)
  if a.profile=='python-closed-result-project-v1':
@@ -160,7 +160,7 @@ def invoke(a,*,root,bounded,need,canon,parse,legacy,core_identity,file_pin,pin_v
   import cpp_template_cli
   return cpp_template_cli.invoke(a,root=root,bounded=bounded,need=need,canon=canon,parse=parse,preflight=preflight,publish_files=publish_files)
  if a.profile=='cpp-libclang19-pod-project-v1':
-  need(h((Path(__file__).resolve().parent/'cpp_project_cli.py').read_bytes())=='1180033ea8730d8276b334524b39471f7667cc2163619be8d9d96ee200ce3650','E_ENGINE','exact C++ POD source-set adapter differs')
+  need(h((Path(__file__).resolve().parent/'cpp_project_cli.py').read_bytes())=='b92c42663516703ea0229f02b55cc1ce76d18c8a9b3922a1c98111d9f14a4bf9','E_ENGINE','exact C++ POD source-set adapter differs')
   import cpp_project_cli
   return cpp_project_cli.invoke(a,root=root,bounded=bounded,need=need,canon=canon,parse=parse,preflight=preflight,publish_files=publish_files)
  if a.profile=='cpp-libclang19-pod-value':
