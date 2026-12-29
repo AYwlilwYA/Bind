@@ -1,0 +1,28 @@
+--- a/src/load_v5.cpp
++++ b/src/load_v5.cpp
+@@ -632,7 +632,24 @@
+  case Prim::Has:case Prim::DropKey:allow(is(0,T::Any)||is(0,T::Record)||is(0,T::Map),"record/map required");expect(1,S);out.type=op==Prim::Has?B:is(0,T::Map)?args[0].type:any;break;
+  case Prim::Put:
+   collection(false);
+-  if(is(0,T::Record))expect(1,S);
++  if(is(0,T::Record)){
++   expect(1,S);
++   // Match source semantics from actual direct literal stack provenance.
++   // A Load/branch-derived key is deliberately not an exact witness.
++   if(args[1].literal>=0){
++    const auto& key=f.code[size_t(args[1].literal)].literal;
++    if(key.is_text()&&!key.as_text().empty()&&key.as_text().size()<=4096){
++     auto replacement=pool.at(args[0].type).key;
++     auto it=std::lower_bound(replacement.children.begin(),replacement.children.end(),key.as_text(),[](const auto& v,const auto& k){return v.first<k;});
++     if(it!=replacement.children.end()&&it->first==key.as_text())it->second=args[2].type;
++     else replacement.children.insert(it,{key.as_text(),args[2].type});
++     if(replacement.children.size()<=4096){
++      out.type=pool.make(std::move(replacement),p);
++      pool.collections=true; // exact typed product witness
++     }
++    }
++   }
++  }
+   else if(is(0,T::Map)){expect(1,S);expect(2,pool.at(args[0].type).key.children[0].second);out.type=args[0].type;}
+   else if(is(0,T::List)){expect(1,I);expect(2,pool.at(args[0].type).key.children[0].second);out.type=args[0].type;}
+   break;

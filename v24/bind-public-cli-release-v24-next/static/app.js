@@ -536,7 +536,7 @@ async function selectFunction(id){resetWire();const d=await post('/api/definitio
  resetWire();renderFlow(d.flow);renderConstraints(d);renderExpressionForm();await renderSemanticInspector(d);renderAnnotationNotes(d.notes,d.definition);renderGenericForm(d);renderSignatureForm(d);$('preview-delta').disabled=readOnlyNav()||!ui.session.workspace||!d.display||!d.display.ports.length;
  text('edit-notice',readOnlyNav()?'仅源导航或历史：此会话没有发布权限。':ui.session.workspace_kind==='flat'?'普通源权威：精确表达式编辑，独立批准规则保持不变；候选静态检查后还需运行验收。':ui.session.workspace?(ui.session.allow_commit?'已由本机配置授权此工作区提交；仅明确确认后实际重新验收。':'只读工作区：真实预览，不允许提交。'):'普通源文件只读；工作区批准事务才能提交。');feedback('已展开同一真实共享定义，未修改程序。',true);
 }
-async function refresh(){const s=await api('/api/session');ui.session=s;ui.token=s.token;ui.pin=s.program;ui.defs=s.navigation.rows;ui.next=s.navigation.next_offset;ui.callBack=[];ui.modulePage=0;ui.functionPage=0;ui.filter='';$('definition-filter').value='';clearPreview();text('revision',String(s.program.revision));text('verification',s.historical?'固定历史修订（只读）':s.navigation_only?'源关系导航（未生成检查流）':s.workspace?'固定权威工作区':'固定源内容');text('verifier-version',s.program.source_sha256.slice(0,16)+'…');renderTarget(s.target);renderGoal(s.goal);renderFrame(s.frame_condition_view);renderWorkbench(s.evidence_workbench);initChanges(s);if(s.navigation.total<=200&&ui.next!==null)await readNextPage();ui.module=moduleId(ui.defs.find(r=>r.id===s.entry)||ui.defs[0]||{});renderNavigation();$('entry-open').disabled=!s.entry;show('back-call',false);
+async function refresh(){const s=await api('/api/session');ui.session=s;ui.token=s.token;ui.pin=s.program;ui.defs=s.navigation.rows;ui.next=s.navigation.next_offset;ui.callBack=[];ui.modulePage=0;ui.functionPage=0;ui.filter='';$('definition-filter').value='';clearPreview();text('revision',String(s.program.revision));show('run-panel',s.allow_run===true);show('run-budget-label',!s.run_fixed_budget);text('run-entry',(s.entry?'入口：'+s.entry:'入口由权威程序决定')+(s.run_fixed_budget?'；使用此工作区已支持的固定运行配置。':''));text('run-status','尚未运行此版本');text('run-result','');text('run-value','');text('verification',s.historical?'固定历史修订（只读）':s.navigation_only?'源关系导航（未生成检查流）':s.workspace?'固定权威工作区':'固定源内容');text('verifier-version',s.program.source_sha256.slice(0,16)+'…');renderTarget(s.target);renderGoal(s.goal);renderFrame(s.frame_condition_view);renderWorkbench(s.evidence_workbench);initChanges(s);if(s.navigation.total<=200&&ui.next!==null)await readNextPage();ui.module=moduleId(ui.defs.find(r=>r.id===s.entry)||ui.defs[0]||{});renderNavigation();$('entry-open').disabled=!s.entry;show('back-call',false);
  const first=s.entry||ui.defs.find(x=>x.kind==='definition')?.id;if(first)await selectFunction(first);else {text('function-title','没有可展开源定义');feedback('源没有可读定义。');}}
 async function previewDelta(){renderFramePreview(null);const d=ui.current;if(!d?.display)return;const form={pin:ui.pin,definition_id:ui.fn,fingerprint:d.definition.fingerprint,port_id:$('new-port').value,type_from:$('type-from').value,default_json:$('default-literal').value};const x=await post('/api/preview',form);renderFramePreview(x.frame_preview);ui.preview={form,token:x.preview.preview_token};const p=x.preview;let i=p.impact||p;
  text('preview-summary',`真实预览，尚未验收：${i.changed_definitions?.length??'？'} 个变更定义；${i.direct_call_migrations?.length??'？'} 个调用迁移；${i.reverse_dependency_closure?.length??'？'} 个影响定义。独立约束需要重新验证。`);text('preview-detail',x.preview_json||JSON.stringify(p,null,2));show('preview-detail',true);show('commit-delta',ui.session.allow_commit===true);feedback('已生成未提交的真实影响计划。',true);}
@@ -752,4 +752,17 @@ $('definition-jump').addEventListener('click',()=>action(jumpExact));
 $('references-in').addEventListener('click',()=>action(()=>openReferences('incoming')));
 $('references-out').addEventListener('click',()=>action(()=>openReferences('outgoing')));
 $('wire-cancel').addEventListener('click',()=>action(async()=>{clearPreview();resetWire();feedback('连接选择已取消；源没有变化。',true);}));
+async function executeCurrent(){
+ if(!ui.session?.allow_run)return;
+ const budget=ui.session.run_fixed_budget?null:Number($('run-budget').value);
+ if(budget!==null&&(!Number.isInteger(budget)||budget<1||budget>200000))throw Error('运行预算须为1至200000。');
+ text('run-status','正在实际运行固定版本 '+ui.pin.revision+'…');text('run-result','');text('run-value','');
+ try {
+   const x=await post('/api/run',{pin:ui.pin,args_json:$('run-args').value,budget});
+   if(JSON.stringify(x.program)!==JSON.stringify(ui.pin))throw Error('执行版本与当前页面不一致。');
+   text('run-status',x.ok?'运行命令成功'+(x.steps==null?'':' · '+x.steps+' 步')+'。业务目标尚须独立检查。':'运行未成功：详见真实 CLI 错误。');
+   text('run-value',x.value_json??'（无成功返回值）');text('run-result',x.result_json); // raw exact server JSON, never parse into Number
+ } catch(e){text('run-status','运行请求被拒绝：'+e.message);throw e;}
+}
+$('run-current').addEventListener('click',()=>action(executeCurrent));
 action(refresh);

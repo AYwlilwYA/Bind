@@ -1,0 +1,351 @@
+{
+  "exports": [
+    "percent.encode_bytes",
+    "percent.encode_text",
+    "percent.decode_bytes",
+    "percent.decode_text"
+  ],
+  "id": "PercentApp",
+  "modules": {
+    "main": {
+      "defs": {
+        "percent.decode_bytes": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "port": "value",
+                    "value": {
+                      "id": "value",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "limit",
+                    "value": {
+                      "id": "limit",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "percent.decode_bytes",
+                  "package": "Bind.Percent",
+                  "version": "1"
+                }
+              }
+            }
+          ],
+          "params": {
+            "limit": "i64",
+            "value": "text"
+          },
+          "returns": {
+            "sum": {
+              "Error": {
+                "sum": {
+                  "IncompleteEscape": {
+                    "record": {
+                      "offset": "i64"
+                    }
+                  },
+                  "InvalidByte": {
+                    "record": {
+                      "offset": "i64",
+                      "value": "i64"
+                    }
+                  },
+                  "InvalidHex": {
+                    "record": {
+                      "offset": "i64",
+                      "value": "i64"
+                    }
+                  },
+                  "InvalidLimit": {
+                    "record": {
+                      "limit": "i64"
+                    }
+                  },
+                  "InvalidLiteral": {
+                    "record": {
+                      "offset": "i64",
+                      "value": "i64"
+                    }
+                  },
+                  "TooLarge": {
+                    "record": {
+                      "actual": "i64",
+                      "limit": "i64"
+                    }
+                  }
+                }
+              },
+              "Ok": {
+                "list": "i64"
+              }
+            }
+          }
+        },
+        "percent.decode_text": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "port": "value",
+                    "value": {
+                      "id": "value",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "limit",
+                    "value": {
+                      "id": "limit",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "percent.decode_text",
+                  "package": "Bind.Percent",
+                  "version": "1"
+                }
+              }
+            }
+          ],
+          "params": {
+            "limit": "i64",
+            "value": "text"
+          },
+          "returns": {
+            "sum": {
+              "Error": {
+                "sum": {
+                  "Percent": {
+                    "sum": {
+                      "IncompleteEscape": {
+                        "record": {
+                          "offset": "i64"
+                        }
+                      },
+                      "InvalidByte": {
+                        "record": {
+                          "offset": "i64",
+                          "value": "i64"
+                        }
+                      },
+                      "InvalidHex": {
+                        "record": {
+                          "offset": "i64",
+                          "value": "i64"
+                        }
+                      },
+                      "InvalidLimit": {
+                        "record": {
+                          "limit": "i64"
+                        }
+                      },
+                      "InvalidLiteral": {
+                        "record": {
+                          "offset": "i64",
+                          "value": "i64"
+                        }
+                      },
+                      "TooLarge": {
+                        "record": {
+                          "actual": "i64",
+                          "limit": "i64"
+                        }
+                      }
+                    }
+                  },
+                  "Utf8": {
+                    "sum": {
+                      "ByteOutOfRange": {
+                        "record": {
+                          "offset": "i64",
+                          "value": "i64"
+                        }
+                      },
+                      "InvalidUtf8": {
+                        "record": {
+                          "offset": "i64"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "Ok": "text"
+            }
+          }
+        },
+        "percent.encode_bytes": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "port": "bytes",
+                    "value": {
+                      "id": "bytes",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "limit",
+                    "value": {
+                      "id": "limit",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "percent.encode_bytes",
+                  "package": "Bind.Percent",
+                  "version": "1"
+                }
+              }
+            }
+          ],
+          "params": {
+            "bytes": {
+              "list": "i64"
+            },
+            "limit": "i64"
+          },
+          "returns": {
+            "sum": {
+              "Error": {
+                "sum": {
+                  "IncompleteEscape": {
+                    "record": {
+                      "offset": "i64"
+                    }
+                  },
+                  "InvalidByte": {
+                    "record": {
+                      "offset": "i64",
+                      "value": "i64"
+                    }
+                  },
+                  "InvalidHex": {
+                    "record": {
+                      "offset": "i64",
+                      "value": "i64"
+                    }
+                  },
+                  "InvalidLimit": {
+                    "record": {
+                      "limit": "i64"
+                    }
+                  },
+                  "InvalidLiteral": {
+                    "record": {
+                      "offset": "i64",
+                      "value": "i64"
+                    }
+                  },
+                  "TooLarge": {
+                    "record": {
+                      "actual": "i64",
+                      "limit": "i64"
+                    }
+                  }
+                }
+              },
+              "Ok": "text"
+            }
+          }
+        },
+        "percent.encode_text": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "port": "value",
+                    "value": {
+                      "id": "value",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "limit",
+                    "value": {
+                      "id": "limit",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "percent.encode_text",
+                  "package": "Bind.Percent",
+                  "version": "1"
+                }
+              }
+            }
+          ],
+          "params": {
+            "limit": "i64",
+            "value": "text"
+          },
+          "returns": {
+            "sum": {
+              "Error": {
+                "sum": {
+                  "IncompleteEscape": {
+                    "record": {
+                      "offset": "i64"
+                    }
+                  },
+                  "InvalidByte": {
+                    "record": {
+                      "offset": "i64",
+                      "value": "i64"
+                    }
+                  },
+                  "InvalidHex": {
+                    "record": {
+                      "offset": "i64",
+                      "value": "i64"
+                    }
+                  },
+                  "InvalidLimit": {
+                    "record": {
+                      "limit": "i64"
+                    }
+                  },
+                  "InvalidLiteral": {
+                    "record": {
+                      "offset": "i64",
+                      "value": "i64"
+                    }
+                  },
+                  "TooLarge": {
+                    "record": {
+                      "actual": "i64",
+                      "limit": "i64"
+                    }
+                  }
+                }
+              },
+              "Ok": "text"
+            }
+          }
+        }
+      }
+    }
+  },
+  "version": "1"
+}

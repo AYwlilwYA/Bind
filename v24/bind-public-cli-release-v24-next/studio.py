@@ -10,7 +10,7 @@ from projection import body_projection,name,typ
 H=Path(__file__).resolve().parent;R=H.parent;B=H/'bind'
 MAX_BODY=128*1024;MAX_QUERY=8192;ASSETS=H/'static'
 STATIC_FILES={'/':('index.html','text/html; charset=utf-8'),'/app.js':('app.js','text/javascript; charset=utf-8'),'/style.css':('style.css','text/css; charset=utf-8')}
-CORE_CLI_SHA='0a2c5285dae535a947a146534156c0aa2ea8fd83270184d969c39f32729cbdf7'
+CORE_CLI_SHA='ba8f324775c186f15700a4ce9a0456d83758cd391521f4529e320ba21f5954d5'
 PIN_KEYS={'store_id','revision','snapshot_sha256','source_sha256','source_schema'}
 class LanguageError(ValueError):
     def __init__(self,code,message,data=None):super().__init__(message);self.code=code;self.data=data
@@ -50,7 +50,7 @@ def editable_expressions(obj):
 
 class Studio:
     def __init__(self,args):
-        self.args=args;self.lock=threading.BoundedSemaphore(1);self.workspace=args.workspace is not None
+        self.args=args;self.allow_run=bool(getattr(args,'allow_run',False));self.lock=threading.BoundedSemaphore(1);self.workspace=args.workspace is not None
         self.loc=['--workspace',str(args.workspace.resolve())] if self.workspace else ['--source',str(args.source.resolve())]
         cfg=read_json(args.workspace)if self.workspace else {}
         self.workspace_kind=cfg.get('kind');self.workspace_edit_profile='composed-semantic-edit-v1' if cfg.get('source_profile')=='composed-v1' else cfg.get('edit_profile')
@@ -135,6 +135,40 @@ class Studio:
                 return x
             if pin is not None and command!='commit':_require(canonical(x.get('program'))==canonical(pin),'CLI ProgramPin 不一致','E_PIN')
             return x
+    def run_current(self,pin,body):
+        # Execution is opt-in, bounded, local and denied all host grants.
+        # Input remains original JSON text until Python validates it; the
+        # browser's Number representation never rounds integer arguments.
+        _require(self.allow_run and not self.navigation_only,'本机未授权运行程序','E_READONLY')
+        _require(set(body)=={'pin','args_json','budget'},'运行请求仅允许参数和预算')
+        raw=body['args_json'];budget=body['budget']
+        _require(isinstance(raw,str) and len(raw.encode())<=32768,'需要有界原始参数JSON','E_RESOURCE')
+        data=parse_json(raw)
+        _require(isinstance(data,dict),'参数必须是按端口名称提供的JSON对象')
+        fixed=self.workspace and self.workspace_kind=='flat'
+        _require(budget is None if fixed else type(budget)is int and 1<=budget<=200000,'此入口需使用固定预算或1至200000范围','E_RESOURCE')
+        # No entry or path selection, no host grants, no native invocation
+        # or persistent external resource. Always run the authoritative entry.
+        # A stale request must fail even before actual run.
+        actual=self.navigation(pin)['program']
+        _require(canonical(actual)==canonical(pin),'程序版本已变化','E_STALE')
+        with tempfile.TemporaryDirectory(prefix='studio-run-',dir=H) as d:
+            ap=Path(d)/'args.json';ap.write_bytes(canonical(data))
+            extra=('--args-file',ap) if fixed else ('--args-file',ap,'--budget',budget,'--max-frames',256)
+            if not self.workspace:extra+=('--heap-objects',4096)
+            response=self.cli('run',pin,extra=extra,fail=False)
+        # Preserve lossless transport as text. Errors are actual CLI results
+        # and never reported as an independent business approval.
+        if response.get('program') is not None:
+            _require(canonical(response['program'])==canonical(pin),'执行ProgramPin不一致','E_PIN')
+        elif not response.get('ok'):
+            # Generic CLI refusals can omit a pin; no result is attributed.
+            return {'ok':False,'program':pin,'result_json':safe_text(response),'scope':'cli_refusal_no_execution_pin'}
+        else:raise LanguageError('E_PIN','执行没有ProgramPin')
+        core=response.get('core',{})
+        return {'ok':response.get('ok') is True,'program':pin,'result_json':safe_text(response),
+                'value_json':safe_text(core['value']) if 'value'in core and core.get('ok') else None,
+                'steps':core.get('steps'),'runtime_status':core.get('status'),'scope':'entry_run_default_deny_host_no_commit'}
     def query(self,pin,req,fail=True):return self.cli('query',pin,req,fail=fail)
     def notes(self,pin,action,body):
         _require(self.notes_enabled and self.workspace,'本机会话未启用持久便签','E_READONLY')
@@ -273,7 +307,7 @@ class Studio:
             if cr.get('ok'):entry=cr['core'].get('entry')
         goal=self.goal_head()if self.goal_store else None
         self.frame_last=self.frame_state(pin,goal)
-        result={'ok':True,'program':pin,'navigation':nav,'flow':flow,'entry':entry,'target':self.target(pin,flow),'workspace':self.workspace,'workspace_kind':self.workspace_kind,'workspace_edit_profile':self.workspace_edit_profile,'allow_commit':self.allow_commit,'goal':goal,'allow_goal_edit':self.allow_goal_edit,'navigation_only':self.navigation_only,'historical':self.historical_pin is not None,'compare_pins':self.compare_pins,'frame_condition_view':self.frame_last,'notes_enabled':self.notes_enabled,'allow_note_edit':self.allow_note_edit,'signature_draft_enabled':self.signature_enabled()}
+        result={'ok':True,'program':pin,'navigation':nav,'flow':flow,'entry':entry,'target':self.target(pin,flow),'workspace':self.workspace,'workspace_kind':self.workspace_kind,'workspace_edit_profile':self.workspace_edit_profile,'allow_commit':self.allow_commit,'goal':goal,'allow_goal_edit':self.allow_goal_edit,'navigation_only':self.navigation_only,'historical':self.historical_pin is not None,'compare_pins':self.compare_pins,'frame_condition_view':self.frame_last,'notes_enabled':self.notes_enabled,'allow_note_edit':self.allow_note_edit,'signature_draft_enabled':self.signature_enabled(),'allow_run':self.allow_run and not self.navigation_only,'run_fixed_budget':self.workspace and self.workspace_kind=='flat'}
         if self.evidence_workbench is not None and self.evidence_workbench.active():result['evidence_workbench']=self.evidence_workbench.session(pin,goal,self.frame_last)
         return result
     def definition(self,pin,fid):
@@ -604,7 +638,7 @@ class _Handler(BaseHTTPRequestHandler):
         if not self._authorized(write=True):return
         try:
             url=self._target();_require(not url.query,'不接受动态路径')
-            if url.path not in ('/api/navigation','/api/definition','/api/positions','/api/position','/api/references','/api/changes','/api/preview','/api/commit','/api/goal-view','/api/goal-draft','/api/goal-role','/api/goal-edit','/api/explore-guided','/api/evidence-locate','/api/repair-diagnose','/api/notes-list','/api/notes-history','/api/notes-mutate','/api/signature-draft','/api/signature-preview','/api/signature-commit'):
+            if url.path not in ('/api/run','/api/navigation','/api/definition','/api/positions','/api/position','/api/references','/api/changes','/api/preview','/api/commit','/api/goal-view','/api/goal-draft','/api/goal-role','/api/goal-edit','/api/explore-guided','/api/evidence-locate','/api/repair-diagnose','/api/notes-list','/api/notes-history','/api/notes-mutate','/api/signature-draft','/api/signature-preview','/api/signature-commit'):
                 self._error(404,'E_ROUTE','unknown route');return
             types=self.headers.get_all('Content-Type',[]);lengths=self.headers.get_all('Content-Length',[])
             _require(types==['application/json'] and not self.headers.get_all('Transfer-Encoding',[]) and not self.headers.get_all('Content-Encoding',[]),'仅application/json，无编码传输')
@@ -618,7 +652,8 @@ class _Handler(BaseHTTPRequestHandler):
                 self._reply(200,x);return
             pin=body.get('pin');pin_exact(pin)
             with s.lock:
-                if url.path=='/api/navigation':
+                if url.path=='/api/run':x=s.run_current(pin,body)
+                elif url.path=='/api/navigation':
                     _require(set(body)=={'pin','offset'} and type(body['offset'])is int and body['offset']>=0,'无效分页')
                     x=s.navigation(pin,body['offset'])
                 elif url.path=='/api/definition':
@@ -650,7 +685,7 @@ class _Handler(BaseHTTPRequestHandler):
 
 def parser():
     p=argparse.ArgumentParser(description=__doc__);m=p.add_mutually_exclusive_group(required=True);m.add_argument('--source',type=Path);m.add_argument('--workspace',type=Path)
-    p.add_argument('--compare-pins',type=Path,help='local JSON list of exact earlier ProgramPins to compare with selected snapshot');p.add_argument('--navigation-only',action='store_true',help='read only source hierarchy and reference relations, no flow materialization');p.add_argument('--historical-pin',type=Path,help='local exact read-only ProgramPin file');p.add_argument('--port',type=int,default=0);p.add_argument('--checked-evidence',type=Path);p.add_argument('--allow-commit',action='store_true')
+    p.add_argument('--allow-run',action='store_true',help='allow bounded authoritative entry execution; no host grants or commit');p.add_argument('--compare-pins',type=Path,help='local JSON list of exact earlier ProgramPins to compare with selected snapshot');p.add_argument('--navigation-only',action='store_true',help='read only source hierarchy and reference relations, no flow materialization');p.add_argument('--historical-pin',type=Path,help='local exact read-only ProgramPin file');p.add_argument('--port',type=int,default=0);p.add_argument('--checked-evidence',type=Path);p.add_argument('--allow-commit',action='store_true')
     p.add_argument('--branch-evidence',type=Path);p.add_argument('--branch-sha256');p.add_argument('--trace-evidence',type=Path);p.add_argument('--trace-sha256');p.add_argument('--target-report',type=Path);p.add_argument('--target-sha256');p.add_argument('--goal-store',type=Path);p.add_argument('--frame-observation',nargs=3,action='append',metavar=('DIR','MANIFEST_SHA','PROGRAM_PIN_FILE'),help='local pinned recorded frame evidence (up to four)');p.add_argument('--allow-goal-edit',action='store_true');p.add_argument('--goal-edit-profile',choices=('existing','ordinary','runtime-leaf','frame'),default='existing',help='explicit local goal draft profile; existing selects exact current document, no approval')
     p.add_argument('--notes',action='store_true',help='read actual workspace metadata annotations; no program mutation');p.add_argument('--allow-note-edit',action='store_true',help='explicit local permission for independent annotation changes, not program commit or approval')
     p.add_argument('--guided-domain',type=Path);p.add_argument('--guided-domain-sha256');p.add_argument('--guided-pin',type=Path)

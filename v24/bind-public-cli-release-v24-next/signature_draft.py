@@ -24,7 +24,7 @@ def raw(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def components(sem):
     from relations import Project
     from flat_edit_profile import SemanticFlatProfile
-    return {'signature_adapter_sha256':raw(Path(__file__).resolve()),'semantic_editor_sha256':raw(Path(sem.__file__).resolve()),'semantic_profile_sha256':raw(sys.modules[SemanticFlatProfile.__module__].__file__),'project_cas_sha256':raw(sys.modules[Project.__module__].__file__)}
+    return {'signature_adapter_sha256':raw(Path(__file__).resolve()),'signature_derive_sha256':raw(Path(__file__).resolve().with_name('signature_derive.py')),'semantic_editor_sha256':raw(Path(sem.__file__).resolve()),'semantic_profile_sha256':raw(sys.modules[SemanticFlatProfile.__module__].__file__),'project_cas_sha256':raw(sys.modules[Project.__module__].__file__)}
 
 def checked_expression(x):
     # Syntactic closed ordinary value subset, not an inferred all-input proof.
@@ -65,7 +65,8 @@ def family(source,sem,fid):
 def create_draft(source,ident,pin,request,sem):
     need(sha(source)==pin['source_sha256'],'E_PIN','signature draft source differs from ProgramPin')
     ident=sem.ensure_registry(source,ident)
-    need(exact(request,{'definition_id','expected_definition_sha','port_id','type','display_order','body_edit'}),'E_EDIT','exact signature draft request required')
+    base_keys={'definition_id','expected_definition_sha','port_id','type','display_order','body_edit'}
+    need(exact(request,base_keys)or exact(request,base_keys|{'derivation'}),'E_EDIT','exact signature draft request required')
     fid=request['definition_id'];port=request['port_id'];need(named(fid)and named(port)and fid in source['defs'],'E_REFERENCE','exact existing DefID/new PortID required')
     fn=source['defs'][fid];need(h(request['expected_definition_sha'])and sha(fn)==request['expected_definition_sha'],'E_STALE','target definition fingerprint differs')
     need(port not in fn['params'],'E_PORT','new PortID already declared')
@@ -88,7 +89,7 @@ def create_draft(source,ident,pin,request,sem):
         key={'program':pin,'definition_id':fid,'owner':owner,'relative_path':path,'old_node_sha':sha(n)}
         sites.append({'site_id':sha(key),'owner':owner,'relative_path':path,'old_node_sha':sha(n),'old_evaluation_order':ports,
                       'old_edges':[{'port_id':e['port'],'declared_type':fn['params'][e['port']],'value_sha256':sha(e['value']),'value':copy.deepcopy(e['value'])}for e in args],
-                      'new_slot':{'port_id':port,'declared_type':copy.deepcopy(request['type']),'status':'unbound','evaluation_position':'after_existing_edges'}})
+                      'new_slot':{'port_id':port,'declared_type':copy.deepcopy(request['type']),'status':'derived_unchecked'if 'derivation'in request else 'unbound','evaluation_position':'after_existing_edges'}})
     sites.sort(key=lambda x:route_key(x['owner'],x['relative_path']))
     need(len({s['site_id']for s in sites})==len(sites),'E_REFERENCE','ambiguous actual call-site identity')
     if body is not None:
@@ -97,17 +98,25 @@ def create_draft(source,ident,pin,request,sem):
             if row['owner']==fid:
                 rp=row['relative_path']
                 need(bp[:len(rp)]!=rp and rp[:len(bp)]!=bp,'E_CONFLICT','optional target body edit overlaps a migrated call; separate exact edit required')
+    if 'derivation'in request:
+        from signature_derive import validate
+        validate(source,request,sites,blockers)
     draft={'schema':'bind.signature-draft-v1','program':copy.deepcopy(pin),'request':copy.deepcopy(request),'old_display_order':old_display,'new_display_order':copy.deepcopy(order),
-           'status':'blocked_unknown_references'if blockers else 'awaiting_explicit_bindings',
+           'status':'blocked_unknown_references'if blockers else 'derived_ready_unchecked'if 'derivation'in request else 'awaiting_explicit_bindings',
            'sites':sites,'blockers':blockers,'identity_registry_sha256':sha(ident),'components':components(sem),
            'scope':'draft_metadata_only_no_candidate_source_no_check_or_publication',
-           'evaluation_rule':'old ordered argument edges stay in place; explicit new value evaluated once after all old edges, not by display order'}
+           'evaluation_rule':'old eager edge values captured once in original order; new derivation reads captures after old edges, never display order'if 'derivation'in request else 'old ordered argument edges stay in place; explicit new value evaluated once after all old edges, not by display order'}
     need(len(canon(draft))<=MAX_BYTES,'E_RESOURCE','full exact signature draft exceeds limit, no partial coverage')
     return draft
 
 def binding_state(draft,doc):
     dsha=sha(draft)
     need(exact(doc,{'schema','draft_sha256','bindings'})and doc['schema']=='bind.signature-bindings-v1'and doc['draft_sha256']==dsha and isinstance(doc['bindings'],list)and len(doc['bindings'])<=MAX_SITES,'E_STALE','bindings must select this exact draft')
+    if 'derivation'in draft['request']:
+        need(not doc['bindings'],'E_EDIT','derived draft forbids caller overrides; authorize one exact old-port derivation')
+        return {'draft_sha256':dsha,'bound_site_ids':[s['site_id']for s in draft['sites']]if not draft['blockers']else [],
+                'unbound_site_ids':[]if not draft['blockers']else [s['site_id']for s in draft['sites']],
+                'status':'blocked_unknown_references'if draft['blockers']else 'bindings_complete_unchecked'},[]
     sites={s['site_id']:s for s in draft['sites']};by={}
     for row in doc['bindings']:
         need(exact(row,{'site_id','owner','relative_path','old_node_sha','value'})and h(row['site_id']),'E_EDIT','exact explicit per-site binding required')
@@ -125,6 +134,9 @@ def complete_plan(source,ident,draft,complete,sem):
     need(exact(complete,{'op','draft_sha256','site_bindings','request','components'})and complete['op']=='signature_add_bound_v1'and complete['draft_sha256']==sha(draft)and complete['request']==draft['request']and complete['components']==draft['components'],'E_EDIT','complete exact signature operation differs')
     st,rows=binding_state(draft,{'schema':'bind.signature-bindings-v1','draft_sha256':sha(draft),'bindings':complete['site_bindings']})
     need(st['status']=='bindings_complete_unchecked','E_PENDING','unresolved signature draft cannot construct or publish a candidate')
+    if 'derivation'in draft['request']:
+        from signature_derive import lower
+        return lower(source,ident,draft,sem)
     req=draft['request'];fid=req['definition_id'];port=req['port_id'];out=copy.deepcopy(source)
     out['defs'][fid]['params'][port]=copy.deepcopy(req['type'])
     by={r['site_id']:r for r in rows}

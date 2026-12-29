@@ -1,0 +1,2983 @@
+{
+  "exports": [
+    "percent.encode_bytes",
+    "percent.encode_text",
+    "percent.decode_bytes",
+    "percent.decode_text"
+  ],
+  "id": "Bind.Percent",
+  "modules": {
+    "percent": {
+      "defs": {
+        "hex.digit": {
+          "body": [
+            {
+              "body": [
+                {
+                  "op": "end",
+                  "value": {
+                    "args": [
+                      {
+                        "id": "value",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": 48
+                      }
+                    ],
+                    "name": "add",
+                    "op": "prim"
+                  }
+                }
+              ],
+              "cond": {
+                "args": [
+                  {
+                    "id": "value",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": 10
+                  }
+                ],
+                "name": "lt",
+                "op": "prim"
+              },
+              "else": [],
+              "mode": "once",
+              "op": "activate"
+            },
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "id": "value",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": 55
+                  }
+                ],
+                "name": "add",
+                "op": "prim"
+              }
+            }
+          ],
+          "params": {
+            "value": "i64"
+          },
+          "returns": "i64"
+        },
+        "hex.value": {
+          "body": [
+            {
+              "body": [
+                {
+                  "op": "end",
+                  "value": {
+                    "args": [
+                      {
+                        "id": "value",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": 48
+                      }
+                    ],
+                    "name": "sub",
+                    "op": "prim"
+                  }
+                }
+              ],
+              "cond": {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "id": "value",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": 48
+                      }
+                    ],
+                    "name": "ge",
+                    "op": "prim"
+                  },
+                  {
+                    "args": [
+                      {
+                        "id": "value",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": 57
+                      }
+                    ],
+                    "name": "le",
+                    "op": "prim"
+                  }
+                ],
+                "name": "and",
+                "op": "prim"
+              },
+              "else": [],
+              "mode": "once",
+              "op": "activate"
+            },
+            {
+              "body": [
+                {
+                  "op": "end",
+                  "value": {
+                    "args": [
+                      {
+                        "id": "value",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": 55
+                      }
+                    ],
+                    "name": "sub",
+                    "op": "prim"
+                  }
+                }
+              ],
+              "cond": {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "id": "value",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": 65
+                      }
+                    ],
+                    "name": "ge",
+                    "op": "prim"
+                  },
+                  {
+                    "args": [
+                      {
+                        "id": "value",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": 70
+                      }
+                    ],
+                    "name": "le",
+                    "op": "prim"
+                  }
+                ],
+                "name": "and",
+                "op": "prim"
+              },
+              "else": [],
+              "mode": "once",
+              "op": "activate"
+            },
+            {
+              "body": [
+                {
+                  "op": "end",
+                  "value": {
+                    "args": [
+                      {
+                        "id": "value",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": 87
+                      }
+                    ],
+                    "name": "sub",
+                    "op": "prim"
+                  }
+                }
+              ],
+              "cond": {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "id": "value",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": 97
+                      }
+                    ],
+                    "name": "ge",
+                    "op": "prim"
+                  },
+                  {
+                    "args": [
+                      {
+                        "id": "value",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": 102
+                      }
+                    ],
+                    "name": "le",
+                    "op": "prim"
+                  }
+                ],
+                "name": "and",
+                "op": "prim"
+              },
+              "else": [],
+              "mode": "once",
+              "op": "activate"
+            },
+            {
+              "op": "end",
+              "value": {
+                "op": "const",
+                "value": -1
+              }
+            }
+          ],
+          "params": {
+            "value": "i64"
+          },
+          "returns": "i64"
+        },
+        "percent.decode_bytes": {
+          "body": [
+            {
+              "op": "bind",
+              "target": "bytes",
+              "value": {
+                "args": [
+                  {
+                    "id": "value",
+                    "op": "ref"
+                  }
+                ],
+                "name": "text_bytes",
+                "op": "prim"
+              }
+            },
+            {
+              "op": "bind",
+              "target": "n",
+              "value": {
+                "args": [
+                  {
+                    "id": "bytes",
+                    "op": "ref"
+                  }
+                ],
+                "name": "len",
+                "op": "prim"
+              }
+            },
+            {
+              "body": [
+                {
+                  "op": "end",
+                  "value": {
+                    "case": "Error",
+                    "op": "variant",
+                    "type": {
+                      "sum": {
+                        "Error": {
+                          "sum": {
+                            "IncompleteEscape": {
+                              "record": {
+                                "offset": "i64"
+                              }
+                            },
+                            "InvalidByte": {
+                              "record": {
+                                "offset": "i64",
+                                "value": "i64"
+                              }
+                            },
+                            "InvalidHex": {
+                              "record": {
+                                "offset": "i64",
+                                "value": "i64"
+                              }
+                            },
+                            "InvalidLimit": {
+                              "record": {
+                                "limit": "i64"
+                              }
+                            },
+                            "InvalidLiteral": {
+                              "record": {
+                                "offset": "i64",
+                                "value": "i64"
+                              }
+                            },
+                            "TooLarge": {
+                              "record": {
+                                "actual": "i64",
+                                "limit": "i64"
+                              }
+                            }
+                          }
+                        },
+                        "Ok": {
+                          "list": "i64"
+                        }
+                      }
+                    },
+                    "value": {
+                      "case": "InvalidLimit",
+                      "op": "variant",
+                      "type": {
+                        "sum": {
+                          "IncompleteEscape": {
+                            "record": {
+                              "offset": "i64"
+                            }
+                          },
+                          "InvalidByte": {
+                            "record": {
+                              "offset": "i64",
+                              "value": "i64"
+                            }
+                          },
+                          "InvalidHex": {
+                            "record": {
+                              "offset": "i64",
+                              "value": "i64"
+                            }
+                          },
+                          "InvalidLimit": {
+                            "record": {
+                              "limit": "i64"
+                            }
+                          },
+                          "InvalidLiteral": {
+                            "record": {
+                              "offset": "i64",
+                              "value": "i64"
+                            }
+                          },
+                          "TooLarge": {
+                            "record": {
+                              "actual": "i64",
+                              "limit": "i64"
+                            }
+                          }
+                        }
+                      },
+                      "value": {
+                        "fields": {
+                          "limit": {
+                            "id": "limit",
+                            "op": "ref"
+                          }
+                        },
+                        "op": "record"
+                      }
+                    }
+                  }
+                }
+              ],
+              "cond": {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "id": "limit",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": 0
+                      }
+                    ],
+                    "name": "lt",
+                    "op": "prim"
+                  },
+                  {
+                    "args": [
+                      {
+                        "id": "limit",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": 4096
+                      }
+                    ],
+                    "name": "gt",
+                    "op": "prim"
+                  }
+                ],
+                "name": "or",
+                "op": "prim"
+              },
+              "else": [],
+              "mode": "once",
+              "op": "activate"
+            },
+            {
+              "body": [
+                {
+                  "op": "end",
+                  "value": {
+                    "case": "Error",
+                    "op": "variant",
+                    "type": {
+                      "sum": {
+                        "Error": {
+                          "sum": {
+                            "IncompleteEscape": {
+                              "record": {
+                                "offset": "i64"
+                              }
+                            },
+                            "InvalidByte": {
+                              "record": {
+                                "offset": "i64",
+                                "value": "i64"
+                              }
+                            },
+                            "InvalidHex": {
+                              "record": {
+                                "offset": "i64",
+                                "value": "i64"
+                              }
+                            },
+                            "InvalidLimit": {
+                              "record": {
+                                "limit": "i64"
+                              }
+                            },
+                            "InvalidLiteral": {
+                              "record": {
+                                "offset": "i64",
+                                "value": "i64"
+                              }
+                            },
+                            "TooLarge": {
+                              "record": {
+                                "actual": "i64",
+                                "limit": "i64"
+                              }
+                            }
+                          }
+                        },
+                        "Ok": {
+                          "list": "i64"
+                        }
+                      }
+                    },
+                    "value": {
+                      "case": "TooLarge",
+                      "op": "variant",
+                      "type": {
+                        "sum": {
+                          "IncompleteEscape": {
+                            "record": {
+                              "offset": "i64"
+                            }
+                          },
+                          "InvalidByte": {
+                            "record": {
+                              "offset": "i64",
+                              "value": "i64"
+                            }
+                          },
+                          "InvalidHex": {
+                            "record": {
+                              "offset": "i64",
+                              "value": "i64"
+                            }
+                          },
+                          "InvalidLimit": {
+                            "record": {
+                              "limit": "i64"
+                            }
+                          },
+                          "InvalidLiteral": {
+                            "record": {
+                              "offset": "i64",
+                              "value": "i64"
+                            }
+                          },
+                          "TooLarge": {
+                            "record": {
+                              "actual": "i64",
+                              "limit": "i64"
+                            }
+                          }
+                        }
+                      },
+                      "value": {
+                        "fields": {
+                          "actual": {
+                            "id": "n",
+                            "op": "ref"
+                          },
+                          "limit": {
+                            "id": "limit",
+                            "op": "ref"
+                          }
+                        },
+                        "op": "record"
+                      }
+                    }
+                  }
+                }
+              ],
+              "cond": {
+                "args": [
+                  {
+                    "id": "n",
+                    "op": "ref"
+                  },
+                  {
+                    "id": "limit",
+                    "op": "ref"
+                  }
+                ],
+                "name": "gt",
+                "op": "prim"
+              },
+              "else": [],
+              "mode": "once",
+              "op": "activate"
+            },
+            {
+              "op": "bind",
+              "target": "i",
+              "value": {
+                "op": "const",
+                "value": 0
+              }
+            },
+            {
+              "op": "bind",
+              "target": "out",
+              "value": {
+                "op": "const",
+                "value": []
+              }
+            },
+            {
+              "body": [
+                {
+                  "op": "bind",
+                  "target": "x",
+                  "value": {
+                    "args": [
+                      {
+                        "id": "bytes",
+                        "op": "ref"
+                      },
+                      {
+                        "id": "i",
+                        "op": "ref"
+                      }
+                    ],
+                    "name": "get",
+                    "op": "prim"
+                  }
+                },
+                {
+                  "body": [
+                    {
+                      "body": [
+                        {
+                          "op": "end",
+                          "value": {
+                            "case": "Error",
+                            "op": "variant",
+                            "type": {
+                              "sum": {
+                                "Error": {
+                                  "sum": {
+                                    "IncompleteEscape": {
+                                      "record": {
+                                        "offset": "i64"
+                                      }
+                                    },
+                                    "InvalidByte": {
+                                      "record": {
+                                        "offset": "i64",
+                                        "value": "i64"
+                                      }
+                                    },
+                                    "InvalidHex": {
+                                      "record": {
+                                        "offset": "i64",
+                                        "value": "i64"
+                                      }
+                                    },
+                                    "InvalidLimit": {
+                                      "record": {
+                                        "limit": "i64"
+                                      }
+                                    },
+                                    "InvalidLiteral": {
+                                      "record": {
+                                        "offset": "i64",
+                                        "value": "i64"
+                                      }
+                                    },
+                                    "TooLarge": {
+                                      "record": {
+                                        "actual": "i64",
+                                        "limit": "i64"
+                                      }
+                                    }
+                                  }
+                                },
+                                "Ok": {
+                                  "list": "i64"
+                                }
+                              }
+                            },
+                            "value": {
+                              "case": "IncompleteEscape",
+                              "op": "variant",
+                              "type": {
+                                "sum": {
+                                  "IncompleteEscape": {
+                                    "record": {
+                                      "offset": "i64"
+                                    }
+                                  },
+                                  "InvalidByte": {
+                                    "record": {
+                                      "offset": "i64",
+                                      "value": "i64"
+                                    }
+                                  },
+                                  "InvalidHex": {
+                                    "record": {
+                                      "offset": "i64",
+                                      "value": "i64"
+                                    }
+                                  },
+                                  "InvalidLimit": {
+                                    "record": {
+                                      "limit": "i64"
+                                    }
+                                  },
+                                  "InvalidLiteral": {
+                                    "record": {
+                                      "offset": "i64",
+                                      "value": "i64"
+                                    }
+                                  },
+                                  "TooLarge": {
+                                    "record": {
+                                      "actual": "i64",
+                                      "limit": "i64"
+                                    }
+                                  }
+                                }
+                              },
+                              "value": {
+                                "fields": {
+                                  "offset": {
+                                    "id": "i",
+                                    "op": "ref"
+                                  }
+                                },
+                                "op": "record"
+                              }
+                            }
+                          }
+                        }
+                      ],
+                      "cond": {
+                        "args": [
+                          {
+                            "args": [
+                              {
+                                "id": "i",
+                                "op": "ref"
+                              },
+                              {
+                                "op": "const",
+                                "value": 2
+                              }
+                            ],
+                            "name": "add",
+                            "op": "prim"
+                          },
+                          {
+                            "id": "n",
+                            "op": "ref"
+                          }
+                        ],
+                        "name": "ge",
+                        "op": "prim"
+                      },
+                      "else": [],
+                      "mode": "once",
+                      "op": "activate"
+                    },
+                    {
+                      "op": "bind",
+                      "target": "j",
+                      "value": {
+                        "args": [
+                          {
+                            "id": "i",
+                            "op": "ref"
+                          },
+                          {
+                            "op": "const",
+                            "value": 1
+                          }
+                        ],
+                        "name": "add",
+                        "op": "prim"
+                      }
+                    },
+                    {
+                      "op": "bind",
+                      "target": "k",
+                      "value": {
+                        "args": [
+                          {
+                            "id": "i",
+                            "op": "ref"
+                          },
+                          {
+                            "op": "const",
+                            "value": 2
+                          }
+                        ],
+                        "name": "add",
+                        "op": "prim"
+                      }
+                    },
+                    {
+                      "op": "bind",
+                      "target": "a",
+                      "value": {
+                        "args": [
+                          {
+                            "id": "bytes",
+                            "op": "ref"
+                          },
+                          {
+                            "id": "j",
+                            "op": "ref"
+                          }
+                        ],
+                        "name": "get",
+                        "op": "prim"
+                      }
+                    },
+                    {
+                      "op": "bind",
+                      "target": "b",
+                      "value": {
+                        "args": [
+                          {
+                            "id": "bytes",
+                            "op": "ref"
+                          },
+                          {
+                            "id": "k",
+                            "op": "ref"
+                          }
+                        ],
+                        "name": "get",
+                        "op": "prim"
+                      }
+                    },
+                    {
+                      "op": "bind",
+                      "target": "h",
+                      "value": {
+                        "args": [
+                          {
+                            "port": "value",
+                            "value": {
+                              "id": "a",
+                              "op": "ref"
+                            }
+                          }
+                        ],
+                        "op": "call",
+                        "target": "hex.value"
+                      }
+                    },
+                    {
+                      "op": "bind",
+                      "target": "l",
+                      "value": {
+                        "args": [
+                          {
+                            "port": "value",
+                            "value": {
+                              "id": "b",
+                              "op": "ref"
+                            }
+                          }
+                        ],
+                        "op": "call",
+                        "target": "hex.value"
+                      }
+                    },
+                    {
+                      "body": [
+                        {
+                          "op": "end",
+                          "value": {
+                            "case": "Error",
+                            "op": "variant",
+                            "type": {
+                              "sum": {
+                                "Error": {
+                                  "sum": {
+                                    "IncompleteEscape": {
+                                      "record": {
+                                        "offset": "i64"
+                                      }
+                                    },
+                                    "InvalidByte": {
+                                      "record": {
+                                        "offset": "i64",
+                                        "value": "i64"
+                                      }
+                                    },
+                                    "InvalidHex": {
+                                      "record": {
+                                        "offset": "i64",
+                                        "value": "i64"
+                                      }
+                                    },
+                                    "InvalidLimit": {
+                                      "record": {
+                                        "limit": "i64"
+                                      }
+                                    },
+                                    "InvalidLiteral": {
+                                      "record": {
+                                        "offset": "i64",
+                                        "value": "i64"
+                                      }
+                                    },
+                                    "TooLarge": {
+                                      "record": {
+                                        "actual": "i64",
+                                        "limit": "i64"
+                                      }
+                                    }
+                                  }
+                                },
+                                "Ok": {
+                                  "list": "i64"
+                                }
+                              }
+                            },
+                            "value": {
+                              "case": "InvalidHex",
+                              "op": "variant",
+                              "type": {
+                                "sum": {
+                                  "IncompleteEscape": {
+                                    "record": {
+                                      "offset": "i64"
+                                    }
+                                  },
+                                  "InvalidByte": {
+                                    "record": {
+                                      "offset": "i64",
+                                      "value": "i64"
+                                    }
+                                  },
+                                  "InvalidHex": {
+                                    "record": {
+                                      "offset": "i64",
+                                      "value": "i64"
+                                    }
+                                  },
+                                  "InvalidLimit": {
+                                    "record": {
+                                      "limit": "i64"
+                                    }
+                                  },
+                                  "InvalidLiteral": {
+                                    "record": {
+                                      "offset": "i64",
+                                      "value": "i64"
+                                    }
+                                  },
+                                  "TooLarge": {
+                                    "record": {
+                                      "actual": "i64",
+                                      "limit": "i64"
+                                    }
+                                  }
+                                }
+                              },
+                              "value": {
+                                "fields": {
+                                  "offset": {
+                                    "id": "j",
+                                    "op": "ref"
+                                  },
+                                  "value": {
+                                    "id": "a",
+                                    "op": "ref"
+                                  }
+                                },
+                                "op": "record"
+                              }
+                            }
+                          }
+                        }
+                      ],
+                      "cond": {
+                        "args": [
+                          {
+                            "id": "h",
+                            "op": "ref"
+                          },
+                          {
+                            "op": "const",
+                            "value": 0
+                          }
+                        ],
+                        "name": "lt",
+                        "op": "prim"
+                      },
+                      "else": [],
+                      "mode": "once",
+                      "op": "activate"
+                    },
+                    {
+                      "body": [
+                        {
+                          "op": "end",
+                          "value": {
+                            "case": "Error",
+                            "op": "variant",
+                            "type": {
+                              "sum": {
+                                "Error": {
+                                  "sum": {
+                                    "IncompleteEscape": {
+                                      "record": {
+                                        "offset": "i64"
+                                      }
+                                    },
+                                    "InvalidByte": {
+                                      "record": {
+                                        "offset": "i64",
+                                        "value": "i64"
+                                      }
+                                    },
+                                    "InvalidHex": {
+                                      "record": {
+                                        "offset": "i64",
+                                        "value": "i64"
+                                      }
+                                    },
+                                    "InvalidLimit": {
+                                      "record": {
+                                        "limit": "i64"
+                                      }
+                                    },
+                                    "InvalidLiteral": {
+                                      "record": {
+                                        "offset": "i64",
+                                        "value": "i64"
+                                      }
+                                    },
+                                    "TooLarge": {
+                                      "record": {
+                                        "actual": "i64",
+                                        "limit": "i64"
+                                      }
+                                    }
+                                  }
+                                },
+                                "Ok": {
+                                  "list": "i64"
+                                }
+                              }
+                            },
+                            "value": {
+                              "case": "InvalidHex",
+                              "op": "variant",
+                              "type": {
+                                "sum": {
+                                  "IncompleteEscape": {
+                                    "record": {
+                                      "offset": "i64"
+                                    }
+                                  },
+                                  "InvalidByte": {
+                                    "record": {
+                                      "offset": "i64",
+                                      "value": "i64"
+                                    }
+                                  },
+                                  "InvalidHex": {
+                                    "record": {
+                                      "offset": "i64",
+                                      "value": "i64"
+                                    }
+                                  },
+                                  "InvalidLimit": {
+                                    "record": {
+                                      "limit": "i64"
+                                    }
+                                  },
+                                  "InvalidLiteral": {
+                                    "record": {
+                                      "offset": "i64",
+                                      "value": "i64"
+                                    }
+                                  },
+                                  "TooLarge": {
+                                    "record": {
+                                      "actual": "i64",
+                                      "limit": "i64"
+                                    }
+                                  }
+                                }
+                              },
+                              "value": {
+                                "fields": {
+                                  "offset": {
+                                    "id": "k",
+                                    "op": "ref"
+                                  },
+                                  "value": {
+                                    "id": "b",
+                                    "op": "ref"
+                                  }
+                                },
+                                "op": "record"
+                              }
+                            }
+                          }
+                        }
+                      ],
+                      "cond": {
+                        "args": [
+                          {
+                            "id": "l",
+                            "op": "ref"
+                          },
+                          {
+                            "op": "const",
+                            "value": 0
+                          }
+                        ],
+                        "name": "lt",
+                        "op": "prim"
+                      },
+                      "else": [],
+                      "mode": "once",
+                      "op": "activate"
+                    },
+                    {
+                      "op": "bind",
+                      "target": "out",
+                      "value": {
+                        "args": [
+                          {
+                            "id": "out",
+                            "op": "ref"
+                          },
+                          {
+                            "args": [
+                              {
+                                "args": [
+                                  {
+                                    "id": "h",
+                                    "op": "ref"
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": 16
+                                  }
+                                ],
+                                "name": "mul",
+                                "op": "prim"
+                              },
+                              {
+                                "id": "l",
+                                "op": "ref"
+                              }
+                            ],
+                            "name": "add",
+                            "op": "prim"
+                          }
+                        ],
+                        "name": "append",
+                        "op": "prim"
+                      }
+                    },
+                    {
+                      "op": "bind",
+                      "target": "i",
+                      "value": {
+                        "args": [
+                          {
+                            "id": "i",
+                            "op": "ref"
+                          },
+                          {
+                            "op": "const",
+                            "value": 3
+                          }
+                        ],
+                        "name": "add",
+                        "op": "prim"
+                      }
+                    }
+                  ],
+                  "cond": {
+                    "args": [
+                      {
+                        "id": "x",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": 37
+                      }
+                    ],
+                    "name": "eq",
+                    "op": "prim"
+                  },
+                  "else": [
+                    {
+                      "body": [
+                        {
+                          "op": "end",
+                          "value": {
+                            "case": "Error",
+                            "op": "variant",
+                            "type": {
+                              "sum": {
+                                "Error": {
+                                  "sum": {
+                                    "IncompleteEscape": {
+                                      "record": {
+                                        "offset": "i64"
+                                      }
+                                    },
+                                    "InvalidByte": {
+                                      "record": {
+                                        "offset": "i64",
+                                        "value": "i64"
+                                      }
+                                    },
+                                    "InvalidHex": {
+                                      "record": {
+                                        "offset": "i64",
+                                        "value": "i64"
+                                      }
+                                    },
+                                    "InvalidLimit": {
+                                      "record": {
+                                        "limit": "i64"
+                                      }
+                                    },
+                                    "InvalidLiteral": {
+                                      "record": {
+                                        "offset": "i64",
+                                        "value": "i64"
+                                      }
+                                    },
+                                    "TooLarge": {
+                                      "record": {
+                                        "actual": "i64",
+                                        "limit": "i64"
+                                      }
+                                    }
+                                  }
+                                },
+                                "Ok": {
+                                  "list": "i64"
+                                }
+                              }
+                            },
+                            "value": {
+                              "case": "InvalidLiteral",
+                              "op": "variant",
+                              "type": {
+                                "sum": {
+                                  "IncompleteEscape": {
+                                    "record": {
+                                      "offset": "i64"
+                                    }
+                                  },
+                                  "InvalidByte": {
+                                    "record": {
+                                      "offset": "i64",
+                                      "value": "i64"
+                                    }
+                                  },
+                                  "InvalidHex": {
+                                    "record": {
+                                      "offset": "i64",
+                                      "value": "i64"
+                                    }
+                                  },
+                                  "InvalidLimit": {
+                                    "record": {
+                                      "limit": "i64"
+                                    }
+                                  },
+                                  "InvalidLiteral": {
+                                    "record": {
+                                      "offset": "i64",
+                                      "value": "i64"
+                                    }
+                                  },
+                                  "TooLarge": {
+                                    "record": {
+                                      "actual": "i64",
+                                      "limit": "i64"
+                                    }
+                                  }
+                                }
+                              },
+                              "value": {
+                                "fields": {
+                                  "offset": {
+                                    "id": "i",
+                                    "op": "ref"
+                                  },
+                                  "value": {
+                                    "id": "x",
+                                    "op": "ref"
+                                  }
+                                },
+                                "op": "record"
+                              }
+                            }
+                          }
+                        }
+                      ],
+                      "cond": {
+                        "args": [
+                          {
+                            "args": [
+                              {
+                                "port": "value",
+                                "value": {
+                                  "id": "x",
+                                  "op": "ref"
+                                }
+                              }
+                            ],
+                            "op": "call",
+                            "target": "unreserved"
+                          }
+                        ],
+                        "name": "not",
+                        "op": "prim"
+                      },
+                      "else": [],
+                      "mode": "once",
+                      "op": "activate"
+                    },
+                    {
+                      "op": "bind",
+                      "target": "out",
+                      "value": {
+                        "args": [
+                          {
+                            "id": "out",
+                            "op": "ref"
+                          },
+                          {
+                            "id": "x",
+                            "op": "ref"
+                          }
+                        ],
+                        "name": "append",
+                        "op": "prim"
+                      }
+                    },
+                    {
+                      "op": "bind",
+                      "target": "i",
+                      "value": {
+                        "args": [
+                          {
+                            "id": "i",
+                            "op": "ref"
+                          },
+                          {
+                            "op": "const",
+                            "value": 1
+                          }
+                        ],
+                        "name": "add",
+                        "op": "prim"
+                      }
+                    }
+                  ],
+                  "mode": "once",
+                  "op": "activate"
+                }
+              ],
+              "cond": {
+                "args": [
+                  {
+                    "id": "i",
+                    "op": "ref"
+                  },
+                  {
+                    "id": "n",
+                    "op": "ref"
+                  }
+                ],
+                "name": "lt",
+                "op": "prim"
+              },
+              "else": [],
+              "mode": "keep",
+              "op": "activate"
+            },
+            {
+              "op": "end",
+              "value": {
+                "case": "Ok",
+                "op": "variant",
+                "type": {
+                  "sum": {
+                    "Error": {
+                      "sum": {
+                        "IncompleteEscape": {
+                          "record": {
+                            "offset": "i64"
+                          }
+                        },
+                        "InvalidByte": {
+                          "record": {
+                            "offset": "i64",
+                            "value": "i64"
+                          }
+                        },
+                        "InvalidHex": {
+                          "record": {
+                            "offset": "i64",
+                            "value": "i64"
+                          }
+                        },
+                        "InvalidLimit": {
+                          "record": {
+                            "limit": "i64"
+                          }
+                        },
+                        "InvalidLiteral": {
+                          "record": {
+                            "offset": "i64",
+                            "value": "i64"
+                          }
+                        },
+                        "TooLarge": {
+                          "record": {
+                            "actual": "i64",
+                            "limit": "i64"
+                          }
+                        }
+                      }
+                    },
+                    "Ok": {
+                      "list": "i64"
+                    }
+                  }
+                },
+                "value": {
+                  "id": "out",
+                  "op": "ref"
+                }
+              }
+            }
+          ],
+          "params": {
+            "limit": "i64",
+            "value": "text"
+          },
+          "returns": {
+            "sum": {
+              "Error": {
+                "sum": {
+                  "IncompleteEscape": {
+                    "record": {
+                      "offset": "i64"
+                    }
+                  },
+                  "InvalidByte": {
+                    "record": {
+                      "offset": "i64",
+                      "value": "i64"
+                    }
+                  },
+                  "InvalidHex": {
+                    "record": {
+                      "offset": "i64",
+                      "value": "i64"
+                    }
+                  },
+                  "InvalidLimit": {
+                    "record": {
+                      "limit": "i64"
+                    }
+                  },
+                  "InvalidLiteral": {
+                    "record": {
+                      "offset": "i64",
+                      "value": "i64"
+                    }
+                  },
+                  "TooLarge": {
+                    "record": {
+                      "actual": "i64",
+                      "limit": "i64"
+                    }
+                  }
+                }
+              },
+              "Ok": {
+                "list": "i64"
+              }
+            }
+          }
+        },
+        "percent.decode_text": {
+          "body": [
+            {
+              "cases": {
+                "Error": {
+                  "bind": "e",
+                  "body": [
+                    {
+                      "op": "end",
+                      "value": {
+                        "case": "Error",
+                        "op": "variant",
+                        "type": {
+                          "sum": {
+                            "Error": {
+                              "sum": {
+                                "Percent": {
+                                  "sum": {
+                                    "IncompleteEscape": {
+                                      "record": {
+                                        "offset": "i64"
+                                      }
+                                    },
+                                    "InvalidByte": {
+                                      "record": {
+                                        "offset": "i64",
+                                        "value": "i64"
+                                      }
+                                    },
+                                    "InvalidHex": {
+                                      "record": {
+                                        "offset": "i64",
+                                        "value": "i64"
+                                      }
+                                    },
+                                    "InvalidLimit": {
+                                      "record": {
+                                        "limit": "i64"
+                                      }
+                                    },
+                                    "InvalidLiteral": {
+                                      "record": {
+                                        "offset": "i64",
+                                        "value": "i64"
+                                      }
+                                    },
+                                    "TooLarge": {
+                                      "record": {
+                                        "actual": "i64",
+                                        "limit": "i64"
+                                      }
+                                    }
+                                  }
+                                },
+                                "Utf8": {
+                                  "sum": {
+                                    "ByteOutOfRange": {
+                                      "record": {
+                                        "offset": "i64",
+                                        "value": "i64"
+                                      }
+                                    },
+                                    "InvalidUtf8": {
+                                      "record": {
+                                        "offset": "i64"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "Ok": "text"
+                          }
+                        },
+                        "value": {
+                          "case": "Percent",
+                          "op": "variant",
+                          "type": {
+                            "sum": {
+                              "Percent": {
+                                "sum": {
+                                  "IncompleteEscape": {
+                                    "record": {
+                                      "offset": "i64"
+                                    }
+                                  },
+                                  "InvalidByte": {
+                                    "record": {
+                                      "offset": "i64",
+                                      "value": "i64"
+                                    }
+                                  },
+                                  "InvalidHex": {
+                                    "record": {
+                                      "offset": "i64",
+                                      "value": "i64"
+                                    }
+                                  },
+                                  "InvalidLimit": {
+                                    "record": {
+                                      "limit": "i64"
+                                    }
+                                  },
+                                  "InvalidLiteral": {
+                                    "record": {
+                                      "offset": "i64",
+                                      "value": "i64"
+                                    }
+                                  },
+                                  "TooLarge": {
+                                    "record": {
+                                      "actual": "i64",
+                                      "limit": "i64"
+                                    }
+                                  }
+                                }
+                              },
+                              "Utf8": {
+                                "sum": {
+                                  "ByteOutOfRange": {
+                                    "record": {
+                                      "offset": "i64",
+                                      "value": "i64"
+                                    }
+                                  },
+                                  "InvalidUtf8": {
+                                    "record": {
+                                      "offset": "i64"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "value": {
+                            "id": "e",
+                            "op": "ref"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "Ok": {
+                  "bind": "v",
+                  "body": [
+                    {
+                      "cases": {
+                        "Error": {
+                          "bind": "ue",
+                          "body": [
+                            {
+                              "op": "end",
+                              "value": {
+                                "case": "Error",
+                                "op": "variant",
+                                "type": {
+                                  "sum": {
+                                    "Error": {
+                                      "sum": {
+                                        "Percent": {
+                                          "sum": {
+                                            "IncompleteEscape": {
+                                              "record": {
+                                                "offset": "i64"
+                                              }
+                                            },
+                                            "InvalidByte": {
+                                              "record": {
+                                                "offset": "i64",
+                                                "value": "i64"
+                                              }
+                                            },
+                                            "InvalidHex": {
+                                              "record": {
+                                                "offset": "i64",
+                                                "value": "i64"
+                                              }
+                                            },
+                                            "InvalidLimit": {
+                                              "record": {
+                                                "limit": "i64"
+                                              }
+                                            },
+                                            "InvalidLiteral": {
+                                              "record": {
+                                                "offset": "i64",
+                                                "value": "i64"
+                                              }
+                                            },
+                                            "TooLarge": {
+                                              "record": {
+                                                "actual": "i64",
+                                                "limit": "i64"
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "Utf8": {
+                                          "sum": {
+                                            "ByteOutOfRange": {
+                                              "record": {
+                                                "offset": "i64",
+                                                "value": "i64"
+                                              }
+                                            },
+                                            "InvalidUtf8": {
+                                              "record": {
+                                                "offset": "i64"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "Ok": "text"
+                                  }
+                                },
+                                "value": {
+                                  "case": "Utf8",
+                                  "op": "variant",
+                                  "type": {
+                                    "sum": {
+                                      "Percent": {
+                                        "sum": {
+                                          "IncompleteEscape": {
+                                            "record": {
+                                              "offset": "i64"
+                                            }
+                                          },
+                                          "InvalidByte": {
+                                            "record": {
+                                              "offset": "i64",
+                                              "value": "i64"
+                                            }
+                                          },
+                                          "InvalidHex": {
+                                            "record": {
+                                              "offset": "i64",
+                                              "value": "i64"
+                                            }
+                                          },
+                                          "InvalidLimit": {
+                                            "record": {
+                                              "limit": "i64"
+                                            }
+                                          },
+                                          "InvalidLiteral": {
+                                            "record": {
+                                              "offset": "i64",
+                                              "value": "i64"
+                                            }
+                                          },
+                                          "TooLarge": {
+                                            "record": {
+                                              "actual": "i64",
+                                              "limit": "i64"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "Utf8": {
+                                        "sum": {
+                                          "ByteOutOfRange": {
+                                            "record": {
+                                              "offset": "i64",
+                                              "value": "i64"
+                                            }
+                                          },
+                                          "InvalidUtf8": {
+                                            "record": {
+                                              "offset": "i64"
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "value": {
+                                    "id": "ue",
+                                    "op": "ref"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "Ok": {
+                          "bind": "uv",
+                          "body": [
+                            {
+                              "op": "end",
+                              "value": {
+                                "case": "Ok",
+                                "op": "variant",
+                                "type": {
+                                  "sum": {
+                                    "Error": {
+                                      "sum": {
+                                        "Percent": {
+                                          "sum": {
+                                            "IncompleteEscape": {
+                                              "record": {
+                                                "offset": "i64"
+                                              }
+                                            },
+                                            "InvalidByte": {
+                                              "record": {
+                                                "offset": "i64",
+                                                "value": "i64"
+                                              }
+                                            },
+                                            "InvalidHex": {
+                                              "record": {
+                                                "offset": "i64",
+                                                "value": "i64"
+                                              }
+                                            },
+                                            "InvalidLimit": {
+                                              "record": {
+                                                "limit": "i64"
+                                              }
+                                            },
+                                            "InvalidLiteral": {
+                                              "record": {
+                                                "offset": "i64",
+                                                "value": "i64"
+                                              }
+                                            },
+                                            "TooLarge": {
+                                              "record": {
+                                                "actual": "i64",
+                                                "limit": "i64"
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "Utf8": {
+                                          "sum": {
+                                            "ByteOutOfRange": {
+                                              "record": {
+                                                "offset": "i64",
+                                                "value": "i64"
+                                              }
+                                            },
+                                            "InvalidUtf8": {
+                                              "record": {
+                                                "offset": "i64"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "Ok": "text"
+                                  }
+                                },
+                                "value": {
+                                  "id": "uv",
+                                  "op": "ref"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "op": "match",
+                      "value": {
+                        "args": [
+                          {
+                            "port": "bytes",
+                            "value": {
+                              "id": "v",
+                              "op": "ref"
+                            }
+                          }
+                        ],
+                        "op": "call",
+                        "target": {
+                          "def": "bytes.decode_utf8",
+                          "package": "Bind.Std",
+                          "version": "9"
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "op": "match",
+              "value": {
+                "args": [
+                  {
+                    "port": "value",
+                    "value": {
+                      "id": "value",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "limit",
+                    "value": {
+                      "id": "limit",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": "percent.decode_bytes"
+              }
+            }
+          ],
+          "params": {
+            "limit": "i64",
+            "value": "text"
+          },
+          "returns": {
+            "sum": {
+              "Error": {
+                "sum": {
+                  "Percent": {
+                    "sum": {
+                      "IncompleteEscape": {
+                        "record": {
+                          "offset": "i64"
+                        }
+                      },
+                      "InvalidByte": {
+                        "record": {
+                          "offset": "i64",
+                          "value": "i64"
+                        }
+                      },
+                      "InvalidHex": {
+                        "record": {
+                          "offset": "i64",
+                          "value": "i64"
+                        }
+                      },
+                      "InvalidLimit": {
+                        "record": {
+                          "limit": "i64"
+                        }
+                      },
+                      "InvalidLiteral": {
+                        "record": {
+                          "offset": "i64",
+                          "value": "i64"
+                        }
+                      },
+                      "TooLarge": {
+                        "record": {
+                          "actual": "i64",
+                          "limit": "i64"
+                        }
+                      }
+                    }
+                  },
+                  "Utf8": {
+                    "sum": {
+                      "ByteOutOfRange": {
+                        "record": {
+                          "offset": "i64",
+                          "value": "i64"
+                        }
+                      },
+                      "InvalidUtf8": {
+                        "record": {
+                          "offset": "i64"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "Ok": "text"
+            }
+          }
+        },
+        "percent.encode_bytes": {
+          "body": [
+            {
+              "op": "bind",
+              "target": "n",
+              "value": {
+                "args": [
+                  {
+                    "id": "bytes",
+                    "op": "ref"
+                  }
+                ],
+                "name": "len",
+                "op": "prim"
+              }
+            },
+            {
+              "body": [
+                {
+                  "op": "end",
+                  "value": {
+                    "case": "Error",
+                    "op": "variant",
+                    "type": {
+                      "sum": {
+                        "Error": {
+                          "sum": {
+                            "IncompleteEscape": {
+                              "record": {
+                                "offset": "i64"
+                              }
+                            },
+                            "InvalidByte": {
+                              "record": {
+                                "offset": "i64",
+                                "value": "i64"
+                              }
+                            },
+                            "InvalidHex": {
+                              "record": {
+                                "offset": "i64",
+                                "value": "i64"
+                              }
+                            },
+                            "InvalidLimit": {
+                              "record": {
+                                "limit": "i64"
+                              }
+                            },
+                            "InvalidLiteral": {
+                              "record": {
+                                "offset": "i64",
+                                "value": "i64"
+                              }
+                            },
+                            "TooLarge": {
+                              "record": {
+                                "actual": "i64",
+                                "limit": "i64"
+                              }
+                            }
+                          }
+                        },
+                        "Ok": "text"
+                      }
+                    },
+                    "value": {
+                      "case": "InvalidLimit",
+                      "op": "variant",
+                      "type": {
+                        "sum": {
+                          "IncompleteEscape": {
+                            "record": {
+                              "offset": "i64"
+                            }
+                          },
+                          "InvalidByte": {
+                            "record": {
+                              "offset": "i64",
+                              "value": "i64"
+                            }
+                          },
+                          "InvalidHex": {
+                            "record": {
+                              "offset": "i64",
+                              "value": "i64"
+                            }
+                          },
+                          "InvalidLimit": {
+                            "record": {
+                              "limit": "i64"
+                            }
+                          },
+                          "InvalidLiteral": {
+                            "record": {
+                              "offset": "i64",
+                              "value": "i64"
+                            }
+                          },
+                          "TooLarge": {
+                            "record": {
+                              "actual": "i64",
+                              "limit": "i64"
+                            }
+                          }
+                        }
+                      },
+                      "value": {
+                        "fields": {
+                          "limit": {
+                            "id": "limit",
+                            "op": "ref"
+                          }
+                        },
+                        "op": "record"
+                      }
+                    }
+                  }
+                }
+              ],
+              "cond": {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "id": "limit",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": 0
+                      }
+                    ],
+                    "name": "lt",
+                    "op": "prim"
+                  },
+                  {
+                    "args": [
+                      {
+                        "id": "limit",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": 4096
+                      }
+                    ],
+                    "name": "gt",
+                    "op": "prim"
+                  }
+                ],
+                "name": "or",
+                "op": "prim"
+              },
+              "else": [],
+              "mode": "once",
+              "op": "activate"
+            },
+            {
+              "body": [
+                {
+                  "op": "end",
+                  "value": {
+                    "case": "Error",
+                    "op": "variant",
+                    "type": {
+                      "sum": {
+                        "Error": {
+                          "sum": {
+                            "IncompleteEscape": {
+                              "record": {
+                                "offset": "i64"
+                              }
+                            },
+                            "InvalidByte": {
+                              "record": {
+                                "offset": "i64",
+                                "value": "i64"
+                              }
+                            },
+                            "InvalidHex": {
+                              "record": {
+                                "offset": "i64",
+                                "value": "i64"
+                              }
+                            },
+                            "InvalidLimit": {
+                              "record": {
+                                "limit": "i64"
+                              }
+                            },
+                            "InvalidLiteral": {
+                              "record": {
+                                "offset": "i64",
+                                "value": "i64"
+                              }
+                            },
+                            "TooLarge": {
+                              "record": {
+                                "actual": "i64",
+                                "limit": "i64"
+                              }
+                            }
+                          }
+                        },
+                        "Ok": "text"
+                      }
+                    },
+                    "value": {
+                      "case": "TooLarge",
+                      "op": "variant",
+                      "type": {
+                        "sum": {
+                          "IncompleteEscape": {
+                            "record": {
+                              "offset": "i64"
+                            }
+                          },
+                          "InvalidByte": {
+                            "record": {
+                              "offset": "i64",
+                              "value": "i64"
+                            }
+                          },
+                          "InvalidHex": {
+                            "record": {
+                              "offset": "i64",
+                              "value": "i64"
+                            }
+                          },
+                          "InvalidLimit": {
+                            "record": {
+                              "limit": "i64"
+                            }
+                          },
+                          "InvalidLiteral": {
+                            "record": {
+                              "offset": "i64",
+                              "value": "i64"
+                            }
+                          },
+                          "TooLarge": {
+                            "record": {
+                              "actual": "i64",
+                              "limit": "i64"
+                            }
+                          }
+                        }
+                      },
+                      "value": {
+                        "fields": {
+                          "actual": {
+                            "id": "n",
+                            "op": "ref"
+                          },
+                          "limit": {
+                            "id": "limit",
+                            "op": "ref"
+                          }
+                        },
+                        "op": "record"
+                      }
+                    }
+                  }
+                }
+              ],
+              "cond": {
+                "args": [
+                  {
+                    "id": "n",
+                    "op": "ref"
+                  },
+                  {
+                    "id": "limit",
+                    "op": "ref"
+                  }
+                ],
+                "name": "gt",
+                "op": "prim"
+              },
+              "else": [],
+              "mode": "once",
+              "op": "activate"
+            },
+            {
+              "op": "bind",
+              "target": "i",
+              "value": {
+                "op": "const",
+                "value": 0
+              }
+            },
+            {
+              "op": "bind",
+              "target": "out",
+              "value": {
+                "op": "const",
+                "value": []
+              }
+            },
+            {
+              "body": [
+                {
+                  "op": "bind",
+                  "target": "x",
+                  "value": {
+                    "args": [
+                      {
+                        "id": "bytes",
+                        "op": "ref"
+                      },
+                      {
+                        "id": "i",
+                        "op": "ref"
+                      }
+                    ],
+                    "name": "get",
+                    "op": "prim"
+                  }
+                },
+                {
+                  "body": [
+                    {
+                      "op": "end",
+                      "value": {
+                        "case": "Error",
+                        "op": "variant",
+                        "type": {
+                          "sum": {
+                            "Error": {
+                              "sum": {
+                                "IncompleteEscape": {
+                                  "record": {
+                                    "offset": "i64"
+                                  }
+                                },
+                                "InvalidByte": {
+                                  "record": {
+                                    "offset": "i64",
+                                    "value": "i64"
+                                  }
+                                },
+                                "InvalidHex": {
+                                  "record": {
+                                    "offset": "i64",
+                                    "value": "i64"
+                                  }
+                                },
+                                "InvalidLimit": {
+                                  "record": {
+                                    "limit": "i64"
+                                  }
+                                },
+                                "InvalidLiteral": {
+                                  "record": {
+                                    "offset": "i64",
+                                    "value": "i64"
+                                  }
+                                },
+                                "TooLarge": {
+                                  "record": {
+                                    "actual": "i64",
+                                    "limit": "i64"
+                                  }
+                                }
+                              }
+                            },
+                            "Ok": "text"
+                          }
+                        },
+                        "value": {
+                          "case": "InvalidByte",
+                          "op": "variant",
+                          "type": {
+                            "sum": {
+                              "IncompleteEscape": {
+                                "record": {
+                                  "offset": "i64"
+                                }
+                              },
+                              "InvalidByte": {
+                                "record": {
+                                  "offset": "i64",
+                                  "value": "i64"
+                                }
+                              },
+                              "InvalidHex": {
+                                "record": {
+                                  "offset": "i64",
+                                  "value": "i64"
+                                }
+                              },
+                              "InvalidLimit": {
+                                "record": {
+                                  "limit": "i64"
+                                }
+                              },
+                              "InvalidLiteral": {
+                                "record": {
+                                  "offset": "i64",
+                                  "value": "i64"
+                                }
+                              },
+                              "TooLarge": {
+                                "record": {
+                                  "actual": "i64",
+                                  "limit": "i64"
+                                }
+                              }
+                            }
+                          },
+                          "value": {
+                            "fields": {
+                              "offset": {
+                                "id": "i",
+                                "op": "ref"
+                              },
+                              "value": {
+                                "id": "x",
+                                "op": "ref"
+                              }
+                            },
+                            "op": "record"
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "cond": {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "id": "x",
+                            "op": "ref"
+                          },
+                          {
+                            "op": "const",
+                            "value": 0
+                          }
+                        ],
+                        "name": "lt",
+                        "op": "prim"
+                      },
+                      {
+                        "args": [
+                          {
+                            "id": "x",
+                            "op": "ref"
+                          },
+                          {
+                            "op": "const",
+                            "value": 255
+                          }
+                        ],
+                        "name": "gt",
+                        "op": "prim"
+                      }
+                    ],
+                    "name": "or",
+                    "op": "prim"
+                  },
+                  "else": [],
+                  "mode": "once",
+                  "op": "activate"
+                },
+                {
+                  "body": [
+                    {
+                      "op": "bind",
+                      "target": "out",
+                      "value": {
+                        "args": [
+                          {
+                            "id": "out",
+                            "op": "ref"
+                          },
+                          {
+                            "id": "x",
+                            "op": "ref"
+                          }
+                        ],
+                        "name": "append",
+                        "op": "prim"
+                      }
+                    }
+                  ],
+                  "cond": {
+                    "args": [
+                      {
+                        "port": "value",
+                        "value": {
+                          "id": "x",
+                          "op": "ref"
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": "unreserved"
+                  },
+                  "else": [
+                    {
+                      "op": "bind",
+                      "target": "out",
+                      "value": {
+                        "args": [
+                          {
+                            "id": "out",
+                            "op": "ref"
+                          },
+                          {
+                            "op": "const",
+                            "value": 37
+                          }
+                        ],
+                        "name": "append",
+                        "op": "prim"
+                      }
+                    },
+                    {
+                      "op": "bind",
+                      "target": "out",
+                      "value": {
+                        "args": [
+                          {
+                            "id": "out",
+                            "op": "ref"
+                          },
+                          {
+                            "args": [
+                              {
+                                "port": "value",
+                                "value": {
+                                  "args": [
+                                    {
+                                      "id": "x",
+                                      "op": "ref"
+                                    },
+                                    {
+                                      "op": "const",
+                                      "value": 16
+                                    }
+                                  ],
+                                  "name": "div",
+                                  "op": "prim"
+                                }
+                              }
+                            ],
+                            "op": "call",
+                            "target": "hex.digit"
+                          }
+                        ],
+                        "name": "append",
+                        "op": "prim"
+                      }
+                    },
+                    {
+                      "op": "bind",
+                      "target": "out",
+                      "value": {
+                        "args": [
+                          {
+                            "id": "out",
+                            "op": "ref"
+                          },
+                          {
+                            "args": [
+                              {
+                                "port": "value",
+                                "value": {
+                                  "args": [
+                                    {
+                                      "id": "x",
+                                      "op": "ref"
+                                    },
+                                    {
+                                      "op": "const",
+                                      "value": 16
+                                    }
+                                  ],
+                                  "name": "mod",
+                                  "op": "prim"
+                                }
+                              }
+                            ],
+                            "op": "call",
+                            "target": "hex.digit"
+                          }
+                        ],
+                        "name": "append",
+                        "op": "prim"
+                      }
+                    }
+                  ],
+                  "mode": "once",
+                  "op": "activate"
+                },
+                {
+                  "op": "bind",
+                  "target": "i",
+                  "value": {
+                    "args": [
+                      {
+                        "id": "i",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": 1
+                      }
+                    ],
+                    "name": "add",
+                    "op": "prim"
+                  }
+                }
+              ],
+              "cond": {
+                "args": [
+                  {
+                    "id": "i",
+                    "op": "ref"
+                  },
+                  {
+                    "id": "n",
+                    "op": "ref"
+                  }
+                ],
+                "name": "lt",
+                "op": "prim"
+              },
+              "else": [],
+              "mode": "keep",
+              "op": "activate"
+            },
+            {
+              "op": "end",
+              "value": {
+                "case": "Ok",
+                "op": "variant",
+                "type": {
+                  "sum": {
+                    "Error": {
+                      "sum": {
+                        "IncompleteEscape": {
+                          "record": {
+                            "offset": "i64"
+                          }
+                        },
+                        "InvalidByte": {
+                          "record": {
+                            "offset": "i64",
+                            "value": "i64"
+                          }
+                        },
+                        "InvalidHex": {
+                          "record": {
+                            "offset": "i64",
+                            "value": "i64"
+                          }
+                        },
+                        "InvalidLimit": {
+                          "record": {
+                            "limit": "i64"
+                          }
+                        },
+                        "InvalidLiteral": {
+                          "record": {
+                            "offset": "i64",
+                            "value": "i64"
+                          }
+                        },
+                        "TooLarge": {
+                          "record": {
+                            "actual": "i64",
+                            "limit": "i64"
+                          }
+                        }
+                      }
+                    },
+                    "Ok": "text"
+                  }
+                },
+                "value": {
+                  "args": [
+                    {
+                      "id": "out",
+                      "op": "ref"
+                    }
+                  ],
+                  "name": "bytes_text",
+                  "op": "prim"
+                }
+              }
+            }
+          ],
+          "params": {
+            "bytes": {
+              "list": "i64"
+            },
+            "limit": "i64"
+          },
+          "returns": {
+            "sum": {
+              "Error": {
+                "sum": {
+                  "IncompleteEscape": {
+                    "record": {
+                      "offset": "i64"
+                    }
+                  },
+                  "InvalidByte": {
+                    "record": {
+                      "offset": "i64",
+                      "value": "i64"
+                    }
+                  },
+                  "InvalidHex": {
+                    "record": {
+                      "offset": "i64",
+                      "value": "i64"
+                    }
+                  },
+                  "InvalidLimit": {
+                    "record": {
+                      "limit": "i64"
+                    }
+                  },
+                  "InvalidLiteral": {
+                    "record": {
+                      "offset": "i64",
+                      "value": "i64"
+                    }
+                  },
+                  "TooLarge": {
+                    "record": {
+                      "actual": "i64",
+                      "limit": "i64"
+                    }
+                  }
+                }
+              },
+              "Ok": "text"
+            }
+          }
+        },
+        "percent.encode_text": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "port": "bytes",
+                    "value": {
+                      "args": [
+                        {
+                          "id": "value",
+                          "op": "ref"
+                        }
+                      ],
+                      "name": "text_bytes",
+                      "op": "prim"
+                    }
+                  },
+                  {
+                    "port": "limit",
+                    "value": {
+                      "id": "limit",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": "percent.encode_bytes"
+              }
+            }
+          ],
+          "params": {
+            "limit": "i64",
+            "value": "text"
+          },
+          "returns": {
+            "sum": {
+              "Error": {
+                "sum": {
+                  "IncompleteEscape": {
+                    "record": {
+                      "offset": "i64"
+                    }
+                  },
+                  "InvalidByte": {
+                    "record": {
+                      "offset": "i64",
+                      "value": "i64"
+                    }
+                  },
+                  "InvalidHex": {
+                    "record": {
+                      "offset": "i64",
+                      "value": "i64"
+                    }
+                  },
+                  "InvalidLimit": {
+                    "record": {
+                      "limit": "i64"
+                    }
+                  },
+                  "InvalidLiteral": {
+                    "record": {
+                      "offset": "i64",
+                      "value": "i64"
+                    }
+                  },
+                  "TooLarge": {
+                    "record": {
+                      "actual": "i64",
+                      "limit": "i64"
+                    }
+                  }
+                }
+              },
+              "Ok": "text"
+            }
+          }
+        },
+        "unreserved": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "args": [
+                              {
+                                "args": [
+                                  {
+                                    "args": [
+                                      {
+                                        "args": [
+                                          {
+                                            "args": [
+                                              {
+                                                "id": "value",
+                                                "op": "ref"
+                                              },
+                                              {
+                                                "op": "const",
+                                                "value": 65
+                                              }
+                                            ],
+                                            "name": "ge",
+                                            "op": "prim"
+                                          },
+                                          {
+                                            "args": [
+                                              {
+                                                "id": "value",
+                                                "op": "ref"
+                                              },
+                                              {
+                                                "op": "const",
+                                                "value": 90
+                                              }
+                                            ],
+                                            "name": "le",
+                                            "op": "prim"
+                                          }
+                                        ],
+                                        "name": "and",
+                                        "op": "prim"
+                                      },
+                                      {
+                                        "args": [
+                                          {
+                                            "args": [
+                                              {
+                                                "id": "value",
+                                                "op": "ref"
+                                              },
+                                              {
+                                                "op": "const",
+                                                "value": 97
+                                              }
+                                            ],
+                                            "name": "ge",
+                                            "op": "prim"
+                                          },
+                                          {
+                                            "args": [
+                                              {
+                                                "id": "value",
+                                                "op": "ref"
+                                              },
+                                              {
+                                                "op": "const",
+                                                "value": 122
+                                              }
+                                            ],
+                                            "name": "le",
+                                            "op": "prim"
+                                          }
+                                        ],
+                                        "name": "and",
+                                        "op": "prim"
+                                      }
+                                    ],
+                                    "name": "or",
+                                    "op": "prim"
+                                  },
+                                  {
+                                    "args": [
+                                      {
+                                        "args": [
+                                          {
+                                            "id": "value",
+                                            "op": "ref"
+                                          },
+                                          {
+                                            "op": "const",
+                                            "value": 48
+                                          }
+                                        ],
+                                        "name": "ge",
+                                        "op": "prim"
+                                      },
+                                      {
+                                        "args": [
+                                          {
+                                            "id": "value",
+                                            "op": "ref"
+                                          },
+                                          {
+                                            "op": "const",
+                                            "value": 57
+                                          }
+                                        ],
+                                        "name": "le",
+                                        "op": "prim"
+                                      }
+                                    ],
+                                    "name": "and",
+                                    "op": "prim"
+                                  }
+                                ],
+                                "name": "or",
+                                "op": "prim"
+                              },
+                              {
+                                "args": [
+                                  {
+                                    "id": "value",
+                                    "op": "ref"
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": 45
+                                  }
+                                ],
+                                "name": "eq",
+                                "op": "prim"
+                              }
+                            ],
+                            "name": "or",
+                            "op": "prim"
+                          },
+                          {
+                            "args": [
+                              {
+                                "id": "value",
+                                "op": "ref"
+                              },
+                              {
+                                "op": "const",
+                                "value": 46
+                              }
+                            ],
+                            "name": "eq",
+                            "op": "prim"
+                          }
+                        ],
+                        "name": "or",
+                        "op": "prim"
+                      },
+                      {
+                        "args": [
+                          {
+                            "id": "value",
+                            "op": "ref"
+                          },
+                          {
+                            "op": "const",
+                            "value": 95
+                          }
+                        ],
+                        "name": "eq",
+                        "op": "prim"
+                      }
+                    ],
+                    "name": "or",
+                    "op": "prim"
+                  },
+                  {
+                    "args": [
+                      {
+                        "id": "value",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": 126
+                      }
+                    ],
+                    "name": "eq",
+                    "op": "prim"
+                  }
+                ],
+                "name": "or",
+                "op": "prim"
+              }
+            }
+          ],
+          "params": {
+            "value": "i64"
+          },
+          "returns": "bool"
+        }
+      }
+    }
+  },
+  "version": "1"
+}

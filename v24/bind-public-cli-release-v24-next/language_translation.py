@@ -7,13 +7,15 @@ import hashlib,importlib.util,os,stat,sys,tempfile,subprocess,fcntl
 from experiments.object_view import Error,need,canon,sha
 H=Path(__file__).resolve().parent;R=H.parent
 COMP={
+ 'python-map':('python-bidir-map','7272ebd68519dcfd081148cc399e6eed3ab8f8e8afac38a507904d11445e0960','bind_checked_map_py.py','b5b514458454916a12e18f76f18a286beea48dd9a1ccfa609fa910317c0c0db0','import_py','export_py'),
+ 'python-range':('python-bidir-range','41cde8d29f1a64461c27b4408eb9b69ca1e6fa7d15d87117ab8c21fa1fad0d42','bind_checked_py.py','474758e2ca7b8927ae4b80857da00a4b860ee5e64949a99f946f7007e49c1d2b','import_py','export_py'),
  'python-value-collections':('python-bidir-value-collections','e1f0eb35307cf97280bd21785aa2ba9fd490a554bb3442c8034aafc8b428ce7f','bind_checked_py.py','474758e2ca7b8927ae4b80857da00a4b860ee5e64949a99f946f7007e49c1d2b','import_py','export_py'),
  'python-collections':('python-bidir-collections','23450ccd0a66142b60386f715040816459eb88c5c4b39e48c2cd75d3106a4a15','bind_checked_py.py','474758e2ca7b8927ae4b80857da00a4b860ee5e64949a99f946f7007e49c1d2b','import_py','export_py'),
  'c-i64':('c-bidir','9e95d8192e807fac3a721426c2249bdc735a06b1fb1073e3c6ac690ca12d19bd','bind_checked.h','26fd576b37f906544c67513a789c54c98d6a7eeec74ba0cee6d7c0c2c082aa79','import_c','export_c'),
  'c-fixed32':('c-bidir-typed32','f292800ea7f819ff93ec35f51f637d3472c3295afa184d213a9f9fd5450787ee','bind_checked32.h','55d0aec794ae864c14f50724a52f962e3024739a4f99354940b4e0f41a3d16ad','import_c','export_c')}
-MAP_PROFILE={'bind-python-value-projection-v3':'python-value-collections','bind-python-projection-v2':'python-collections','bind-c-projection-v1':'c-i64','bind-c-fixed32-projection-v1':'c-fixed32'}
-PROFILE_LANG={'python-value-collections':'python','python-collections':'python','c-i64':'c','c-fixed32':'c'}
-PROFILE_RECEIPT={'python-value-collections':'explicit_bounded_i64_python_list_enumerate_unique_local_builder','python-collections':'pure_typed_i64_bool_homogeneous_list_python','c-i64':'pure_typed_i64_bool_C11_scalar','c-fixed32':'c11-fixed32-int-unsigned-twos-complement-v1'}
+MAP_PROFILE={'bind-python-map-projection-v5':'python-map','bind-python-range-projection-v4':'python-range','bind-python-value-projection-v3':'python-value-collections','bind-python-projection-v2':'python-collections','bind-c-projection-v1':'c-i64','bind-c-fixed32-projection-v1':'c-fixed32'}
+PROFILE_LANG={'python-map':'python','python-range':'python','python-value-collections':'python','python-collections':'python','c-i64':'c','c-fixed32':'c'}
+PROFILE_RECEIPT={'python-map':'bounded_python_readonly_typed_text_keyed_maps','python-range':'bounded_i64_python_range_unit_steps_value_collections','python-value-collections':'explicit_bounded_i64_python_list_enumerate_unique_local_builder','python-collections':'pure_typed_i64_bool_homogeneous_list_python','c-i64':'pure_typed_i64_bool_C11_scalar','c-fixed32':'c11-fixed32-int-unsigned-twos-complement-v1'}
 MAX_INPUT=4*1024*1024
 
 def rawsha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -251,7 +253,7 @@ def invoke(a,*,core_identity,core_call,file_pin,pin_validate,read_json,parse,pub
     mod.BIN=core
     input_map_sha=sha(mapping) if mapping is not None else None;input_notes_sha=None
     need(a.expect_map_sha256 is None or (inbound and input_map_sha==a.expect_map_sha256),'E_MAP','projection map canonical SHA differs')
-    if profile=='python-value-collections' and mapping is not None:
+    if profile in ('python-value-collections','python-range','python-map') and mapping is not None:
         need(a.expect_map_sha256==input_map_sha,'E_MAP','explicit prior projection map SHA required for bounded Python profile')
     applying=a.apply_to is not None
     if applying:

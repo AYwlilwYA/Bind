@@ -37,6 +37,17 @@
       <p class="notice">下面是同一真实程序对象的中文展示，不是另一份代码。缩进表示分支和循环，颜色区分操作。运行记录与静态推导单独标注。</p>
       <div id="flow-entry"></div><div id="flow-nodes" class="program-blocks"></div>
       <p id="flow-coverage" class="muted"></p>
+      <section id="run-panel" class="evidence hidden" aria-label="运行实际程序">
+        <h3>▶ 运行入口</h3>
+        <p class="notice">只运行当前精确程序版本的入口，不执行草案，不授予外部系统权限。运行成功不等于业务规则已验收。</p>
+        <p id="run-entry" class="muted"></p>
+        <label>按输入端口提供 JSON 参数<textarea id="run-args" rows="4" maxlength="32768">{}</textarea></label>
+        <label id="run-budget-label">步数预算（1–200000）<input id="run-budget" type="number" min="1" max="200000" value="50000"></label>
+        <button id="run-current" class="primary">运行当前版本</button>
+        <p id="run-status" role="status" aria-live="polite"></p>
+        <strong>返回值</strong><pre id="run-value"></pre>
+        <details><summary>实际 CLI 返回（精确数字、错误和版本）</summary><pre id="run-result"></pre></details>
+      </section>
       <section class="evidence references" aria-label="真实引用和可能修改影响"><h3>引用 / 可能影响范围</h3><div class="actions"><button id="references-in" class="secondary">查直接调用者与上游</button><button id="references-out" class="secondary">查引用对象</button></div><div id="reference-scope" class="muted">未展开</div><div id="references-root"></div></section>
       <section id="changes-panel" class="evidence changes hidden" aria-label="真实版本变更比较">
         <h3>版本变更 / 影响 / 冲突</h3><p id="changes-summary" class="notice"></p>

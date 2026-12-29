@@ -227,6 +227,11 @@ def invoke(args,Workspace,exact_config,read_json,request_value,pin_validate,file
          and bool(args.approved_target)==bool(args.approved_target_sha256),'E_PIN','supplied evidence requires exact host pin')
     need(args.phase=='diagnose' or not(args.observed_flow or args.prior_recovery_proof or args.approved_target),'E_INPUT','observational evidence only in diagnosis')
     need(args.phase=='commit' or not(args.tested or args.tested_sha256),'E_INPUT','tested receipt only for explicit commit')
+    if args.phase=='diagnose' and request.get('op')=='search_data_leaf':
+        from value_repair import invoke as value_search
+        need(args.source is not None,'E_SCOPE','value repair only in immutable file view')
+        source=read_json(args.source);program=pin_validate(read_json(args.pin),file_pin(source))
+        return value_search(args,program,source,request,read_json)
     if args.phase=='diagnose' and request.get('op')=='search_comparison_operator':
         from comparison_repair import invoke as comparison_search
         need(args.source is not None,'E_SCOPE','comparison repair only in immutable file view')

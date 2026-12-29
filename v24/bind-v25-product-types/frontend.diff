@@ -1,0 +1,29 @@
+--- a/src/frontend.cpp
++++ b/src/frontend.cpp
+@@ -969,7 +969,25 @@
+             case Prim::Put:
+                 need(types[0]==Any||kind(types[0],"record")||kind(types[0],"list")||kind(types[0],"map"),"E_TYPE","put requires record/list/map",p);
+                 if(kind(types[0],"map")){same(types[1],Text,p);same(types[2],types[0].at("map"),p);result=types[0];}
+-                if(kind(types[0],"record"))same(types[1],Text,p);
++                if(kind(types[0],"record")){
++                    same(types[1],Text,p);
++                    // A direct known field update produces a new product value,
++                    // not an in-place mutation. Derive the exact resulting shape.
++                    // Dynamic keys retain the old unknown result.
++                    if(args[1].at("op")==Json("const")){
++                        const auto& key=args[1].at("value");
++                        if(key.is_text()&&!key.as_text().empty()&&key.as_text().size()<=4096){
++                            auto fields=types[0].at("record").as_object();
++                            fields.insert_or_assign(key.as_text(),types[2]);
++                            if(fields.size()<=4096){
++                                result=record_t(std::move(fields));
++                                // Exact collection witnesses require the typed
++                                // checked-IR transport, never legacy schema1.
++                                out.extended_collections=true;
++                            }
++                        }
++                    }
++                }
+                 if(kind(types[0],"list")){same(types[1],I64,p);same(types[2],types[0].at("list"),p);result=types[0];}
+                 break;
+             case Prim::Slice:

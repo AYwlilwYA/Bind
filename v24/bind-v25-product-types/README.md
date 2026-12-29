@@ -1,0 +1,19 @@
+# V25: product shape inference on immutable static field update
+Small language-core improvement on exact V24 core 5ffbc426… (old remains untouched and default). No extra syntax or VM primitive. For ordinary typed product record operation put(record, const field, replacement), derive the new product shape recursively: replace field descriptor with replacement value type or insert a new field descriptor; all other fields remain exactly unchanged. The old record value is immutable. Dynamic field result stays unknown, homogeneous Map is still distinct, and incomplete value stays incomplete; no granting nominal identity by scalar layout. Direct literal requires nonempty key at most 4096 bytes and result at most 4096 fields. Wider shapes preserve old unknown. Existing frontend and independent IR CFG verifier implement same rule with independent literal stack provenance. Exact collection mode forces typed schema5, not legacy schema1.
+
+Initial alternate core serialized plain record case as schema1 and the legacy checker accepted an intentionally wrong return-field descriptor. Retained preliminary negative finding, NOT verified release. Final build requires schema5 for new precision and rejects both wrong role and wrong ordinary record forged IR. Prior core and legacy wire semantics are not silently rewritten. Final alternate core is bind-core-record-product-final SHA e54523a44e8ecdb712c60a74c501f434b73e3352eb79432cd215bd27093e0a66. Initial executable bind-core-record-product is NOT release component.
+
+Actual fixtures:
+- V24 cannot infer generic T after direct product update. Final role replacement: old Money(42), new UserID(42), count7, 28 steps identical independent transport; wrong return role despite equal payload E_TYPE; forged IR Money return E_IR.
+- Extend product extra=123 while old Money unchanged; generic field extraction, 21 steps, both actual runs equal.
+- Plain product (no sum) field extension, 20 steps, explicit schema5, forged extra:text fails E_IR. Old core cannot infer T.
+- Generic transform<T,U> receives record{item:T,tag:i64} and new:U, returns record{item:U,tag:i64}. Same stable definition called twice (i64→bool and bool→text), actual output {first:{item:true,tag:1},second:{item:"hello",tag:2}}, source/IR 22 steps equal. Direct compositional type transformation, no overload or new runtime op.
+- Dynamic key fails generic inference E_TYPE, not guessed.
+- Existing legacy expenses source, U64_MAX signature, typed Map impact translation, inventory prefix unchanged input, checked IR digests, steps and output across old and final cores.
+- Actual source trace on one ordinary product example has four events; not general graph/Studio acceptance. Native and external effect composition not verified for new profile; use interpreter. Exact old default continues available. Do not substitute new core in old APIs tightly pinning V24.
+
+Build: two modified TUs src/frontend.cpp and src/load_v5.cpp compiled g++14 -std=c++20 -O1 -g0 -Wall -Wextra -Werror; every reused V24 link object and libz exact byte hash verified against V24 runtime kit build.json. frontend.diff and load_v5.diff apply against exact base source in V24 Bind-V19-Owned-GC-Java-Native-Resource-Merged-Source-Preflight.zip. frontend.o, load_v5.o, finalized ELF and evidence/final-* deliverable. Existing public CLI already admits explicitly pinned alternate core, no CLI patch required.
+
+    bind run --source PATH/fixtures/generic-transform.json --core PATH/bind-core-record-product-final --core-sha256 e54523a44e8ecdb712c60a74c501f434b73e3352eb79432cd215bd27093e0a66
+
+For independent IR use exact canonical digest of fixtures/final-generic-transform.ir.json with bind-core-record-product-final check-ir/run-ir --expect-ir-sha SHA --revision 1. No public pushes, no authority or old ProgramID changes. Language progress in one compositional type rule, not full nominal type system / all generic constraints / native support.

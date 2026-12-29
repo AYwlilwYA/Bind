@@ -1,0 +1,434 @@
+{
+  "exports": [
+    "merge_numbers",
+    "merge_config",
+    "merge_roles"
+  ],
+  "id": "MergeApp",
+  "modules": {
+    "main": {
+      "defs": {
+        "merge_config": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "port": "base",
+                    "value": {
+                      "id": "base",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "left",
+                    "value": {
+                      "id": "left",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "right",
+                    "value": {
+                      "id": "right",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "limit",
+                    "value": {
+                      "id": "limit",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "merge.three_way",
+                  "package": "Bind.Merge",
+                  "version": "1"
+                }
+              }
+            }
+          ],
+          "params": {
+            "base": {
+              "map": {
+                "record": {
+                  "enabled": "bool",
+                  "threshold": {
+                    "sum": {
+                      "Limit": "i64",
+                      "Unset": "unit"
+                    }
+                  }
+                }
+              }
+            },
+            "left": {
+              "map": {
+                "record": {
+                  "enabled": "bool",
+                  "threshold": {
+                    "sum": {
+                      "Limit": "i64",
+                      "Unset": "unit"
+                    }
+                  }
+                }
+              }
+            },
+            "limit": "i64",
+            "right": {
+              "map": {
+                "record": {
+                  "enabled": "bool",
+                  "threshold": {
+                    "sum": {
+                      "Limit": "i64",
+                      "Unset": "unit"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "returns": {
+            "sum": {
+              "Error": {
+                "sum": {
+                  "Conflict": {
+                    "list": {
+                      "record": {
+                        "base": {
+                          "sum": {
+                            "None": "unit",
+                            "Some": {
+                              "record": {
+                                "enabled": "bool",
+                                "threshold": {
+                                  "sum": {
+                                    "Limit": "i64",
+                                    "Unset": "unit"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "key": "text",
+                        "left": {
+                          "sum": {
+                            "None": "unit",
+                            "Some": {
+                              "record": {
+                                "enabled": "bool",
+                                "threshold": {
+                                  "sum": {
+                                    "Limit": "i64",
+                                    "Unset": "unit"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "right": {
+                          "sum": {
+                            "None": "unit",
+                            "Some": {
+                              "record": {
+                                "enabled": "bool",
+                                "threshold": {
+                                  "sum": {
+                                    "Limit": "i64",
+                                    "Unset": "unit"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "InvalidLimit": "i64",
+                  "TooManyEntries": {
+                    "record": {
+                      "limit": "i64",
+                      "total": "i64"
+                    }
+                  }
+                }
+              },
+              "Ok": {
+                "map": {
+                  "record": {
+                    "enabled": "bool",
+                    "threshold": {
+                      "sum": {
+                        "Limit": "i64",
+                        "Unset": "unit"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "merge_numbers": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "port": "base",
+                    "value": {
+                      "id": "base",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "left",
+                    "value": {
+                      "id": "left",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "right",
+                    "value": {
+                      "id": "right",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "limit",
+                    "value": {
+                      "id": "limit",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "merge.three_way",
+                  "package": "Bind.Merge",
+                  "version": "1"
+                }
+              }
+            }
+          ],
+          "params": {
+            "base": {
+              "map": "i64"
+            },
+            "left": {
+              "map": "i64"
+            },
+            "limit": "i64",
+            "right": {
+              "map": "i64"
+            }
+          },
+          "returns": {
+            "sum": {
+              "Error": {
+                "sum": {
+                  "Conflict": {
+                    "list": {
+                      "record": {
+                        "base": {
+                          "sum": {
+                            "None": "unit",
+                            "Some": "i64"
+                          }
+                        },
+                        "key": "text",
+                        "left": {
+                          "sum": {
+                            "None": "unit",
+                            "Some": "i64"
+                          }
+                        },
+                        "right": {
+                          "sum": {
+                            "None": "unit",
+                            "Some": "i64"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "InvalidLimit": "i64",
+                  "TooManyEntries": {
+                    "record": {
+                      "limit": "i64",
+                      "total": "i64"
+                    }
+                  }
+                }
+              },
+              "Ok": {
+                "map": "i64"
+              }
+            }
+          }
+        },
+        "merge_roles": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "args": [
+                  {
+                    "port": "base",
+                    "value": {
+                      "id": "base",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "left",
+                    "value": {
+                      "id": "left",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "right",
+                    "value": {
+                      "id": "right",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "limit",
+                    "value": {
+                      "id": "limit",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "merge.three_way",
+                  "package": "Bind.Merge",
+                  "version": "1"
+                }
+              }
+            }
+          ],
+          "params": {
+            "base": {
+              "map": {
+                "sum": {
+                  "Absent": "unit",
+                  "Active": {
+                    "map": "text"
+                  }
+                }
+              }
+            },
+            "left": {
+              "map": {
+                "sum": {
+                  "Absent": "unit",
+                  "Active": {
+                    "map": "text"
+                  }
+                }
+              }
+            },
+            "limit": "i64",
+            "right": {
+              "map": {
+                "sum": {
+                  "Absent": "unit",
+                  "Active": {
+                    "map": "text"
+                  }
+                }
+              }
+            }
+          },
+          "returns": {
+            "sum": {
+              "Error": {
+                "sum": {
+                  "Conflict": {
+                    "list": {
+                      "record": {
+                        "base": {
+                          "sum": {
+                            "None": "unit",
+                            "Some": {
+                              "sum": {
+                                "Absent": "unit",
+                                "Active": {
+                                  "map": "text"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "key": "text",
+                        "left": {
+                          "sum": {
+                            "None": "unit",
+                            "Some": {
+                              "sum": {
+                                "Absent": "unit",
+                                "Active": {
+                                  "map": "text"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "right": {
+                          "sum": {
+                            "None": "unit",
+                            "Some": {
+                              "sum": {
+                                "Absent": "unit",
+                                "Active": {
+                                  "map": "text"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "InvalidLimit": "i64",
+                  "TooManyEntries": {
+                    "record": {
+                      "limit": "i64",
+                      "total": "i64"
+                    }
+                  }
+                }
+              },
+              "Ok": {
+                "map": {
+                  "sum": {
+                    "Absent": "unit",
+                    "Active": {
+                      "map": "text"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "version": "1"
+}

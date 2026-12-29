@@ -1,0 +1,1646 @@
+{
+  "exports": [
+    "merge.three_way"
+  ],
+  "id": "Bind.Merge",
+  "modules": {
+    "merge": {
+      "defs": {
+        "decide": {
+          "body": [
+            {
+              "body": [
+                {
+                  "op": "end",
+                  "value": {
+                    "case": "Choose",
+                    "op": "variant",
+                    "type": {
+                      "sum": {
+                        "Choose": {
+                          "sum": {
+                            "None": "unit",
+                            "Some": "T"
+                          }
+                        },
+                        "Conflict": {
+                          "record": {
+                            "base": {
+                              "sum": {
+                                "None": "unit",
+                                "Some": "T"
+                              }
+                            },
+                            "key": "text",
+                            "left": {
+                              "sum": {
+                                "None": "unit",
+                                "Some": "T"
+                              }
+                            },
+                            "right": {
+                              "sum": {
+                                "None": "unit",
+                                "Some": "T"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "value": {
+                      "id": "left",
+                      "op": "ref"
+                    }
+                  }
+                }
+              ],
+              "cond": {
+                "args": [
+                  {
+                    "port": "a",
+                    "value": {
+                      "id": "left",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "b",
+                    "value": {
+                      "id": "right",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": "option_equal"
+              },
+              "else": [],
+              "mode": "once",
+              "op": "activate"
+            },
+            {
+              "body": [
+                {
+                  "op": "end",
+                  "value": {
+                    "case": "Choose",
+                    "op": "variant",
+                    "type": {
+                      "sum": {
+                        "Choose": {
+                          "sum": {
+                            "None": "unit",
+                            "Some": "T"
+                          }
+                        },
+                        "Conflict": {
+                          "record": {
+                            "base": {
+                              "sum": {
+                                "None": "unit",
+                                "Some": "T"
+                              }
+                            },
+                            "key": "text",
+                            "left": {
+                              "sum": {
+                                "None": "unit",
+                                "Some": "T"
+                              }
+                            },
+                            "right": {
+                              "sum": {
+                                "None": "unit",
+                                "Some": "T"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "value": {
+                      "id": "right",
+                      "op": "ref"
+                    }
+                  }
+                }
+              ],
+              "cond": {
+                "args": [
+                  {
+                    "port": "a",
+                    "value": {
+                      "id": "base",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "b",
+                    "value": {
+                      "id": "left",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": "option_equal"
+              },
+              "else": [],
+              "mode": "once",
+              "op": "activate"
+            },
+            {
+              "body": [
+                {
+                  "op": "end",
+                  "value": {
+                    "case": "Choose",
+                    "op": "variant",
+                    "type": {
+                      "sum": {
+                        "Choose": {
+                          "sum": {
+                            "None": "unit",
+                            "Some": "T"
+                          }
+                        },
+                        "Conflict": {
+                          "record": {
+                            "base": {
+                              "sum": {
+                                "None": "unit",
+                                "Some": "T"
+                              }
+                            },
+                            "key": "text",
+                            "left": {
+                              "sum": {
+                                "None": "unit",
+                                "Some": "T"
+                              }
+                            },
+                            "right": {
+                              "sum": {
+                                "None": "unit",
+                                "Some": "T"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "value": {
+                      "id": "left",
+                      "op": "ref"
+                    }
+                  }
+                }
+              ],
+              "cond": {
+                "args": [
+                  {
+                    "port": "a",
+                    "value": {
+                      "id": "base",
+                      "op": "ref"
+                    }
+                  },
+                  {
+                    "port": "b",
+                    "value": {
+                      "id": "right",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": "option_equal"
+              },
+              "else": [],
+              "mode": "once",
+              "op": "activate"
+            },
+            {
+              "op": "end",
+              "value": {
+                "case": "Conflict",
+                "op": "variant",
+                "type": {
+                  "sum": {
+                    "Choose": {
+                      "sum": {
+                        "None": "unit",
+                        "Some": "T"
+                      }
+                    },
+                    "Conflict": {
+                      "record": {
+                        "base": {
+                          "sum": {
+                            "None": "unit",
+                            "Some": "T"
+                          }
+                        },
+                        "key": "text",
+                        "left": {
+                          "sum": {
+                            "None": "unit",
+                            "Some": "T"
+                          }
+                        },
+                        "right": {
+                          "sum": {
+                            "None": "unit",
+                            "Some": "T"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "value": {
+                  "fields": {
+                    "base": {
+                      "id": "base",
+                      "op": "ref"
+                    },
+                    "key": {
+                      "id": "key",
+                      "op": "ref"
+                    },
+                    "left": {
+                      "id": "left",
+                      "op": "ref"
+                    },
+                    "right": {
+                      "id": "right",
+                      "op": "ref"
+                    }
+                  },
+                  "op": "record"
+                }
+              }
+            }
+          ],
+          "params": {
+            "base": {
+              "sum": {
+                "None": "unit",
+                "Some": "T"
+              }
+            },
+            "key": "text",
+            "left": {
+              "sum": {
+                "None": "unit",
+                "Some": "T"
+              }
+            },
+            "right": {
+              "sum": {
+                "None": "unit",
+                "Some": "T"
+              }
+            }
+          },
+          "returns": {
+            "sum": {
+              "Choose": {
+                "sum": {
+                  "None": "unit",
+                  "Some": "T"
+                }
+              },
+              "Conflict": {
+                "record": {
+                  "base": {
+                    "sum": {
+                      "None": "unit",
+                      "Some": "T"
+                    }
+                  },
+                  "key": "text",
+                  "left": {
+                    "sum": {
+                      "None": "unit",
+                      "Some": "T"
+                    }
+                  },
+                  "right": {
+                    "sum": {
+                      "None": "unit",
+                      "Some": "T"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "type_params": [
+            "T"
+          ]
+        },
+        "empty_seen": {
+          "body": [
+            {
+              "op": "end",
+              "value": {
+                "fields": {},
+                "op": "record"
+              }
+            }
+          ],
+          "params": {},
+          "returns": {
+            "map": "bool"
+          }
+        },
+        "lookup": {
+          "body": [
+            {
+              "body": [
+                {
+                  "op": "end",
+                  "value": {
+                    "case": "Some",
+                    "op": "variant",
+                    "type": {
+                      "sum": {
+                        "None": "unit",
+                        "Some": "T"
+                      }
+                    },
+                    "value": {
+                      "args": [
+                        {
+                          "id": "values",
+                          "op": "ref"
+                        },
+                        {
+                          "id": "key",
+                          "op": "ref"
+                        }
+                      ],
+                      "name": "get",
+                      "op": "prim"
+                    }
+                  }
+                }
+              ],
+              "cond": {
+                "args": [
+                  {
+                    "id": "values",
+                    "op": "ref"
+                  },
+                  {
+                    "id": "key",
+                    "op": "ref"
+                  }
+                ],
+                "name": "has",
+                "op": "prim"
+              },
+              "else": [],
+              "mode": "once",
+              "op": "activate"
+            },
+            {
+              "op": "end",
+              "value": {
+                "case": "None",
+                "op": "variant",
+                "type": {
+                  "sum": {
+                    "None": "unit",
+                    "Some": "T"
+                  }
+                },
+                "value": {
+                  "op": "const",
+                  "value": null
+                }
+              }
+            }
+          ],
+          "params": {
+            "key": "text",
+            "values": {
+              "map": "T"
+            }
+          },
+          "returns": {
+            "sum": {
+              "None": "unit",
+              "Some": "T"
+            }
+          },
+          "type_params": [
+            "T"
+          ]
+        },
+        "merge.three_way": {
+          "body": [
+            {
+              "op": "bind",
+              "target": "total",
+              "value": {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "id": "base",
+                        "op": "ref"
+                      }
+                    ],
+                    "name": "len",
+                    "op": "prim"
+                  },
+                  {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "id": "left",
+                            "op": "ref"
+                          }
+                        ],
+                        "name": "len",
+                        "op": "prim"
+                      },
+                      {
+                        "args": [
+                          {
+                            "id": "right",
+                            "op": "ref"
+                          }
+                        ],
+                        "name": "len",
+                        "op": "prim"
+                      }
+                    ],
+                    "name": "add",
+                    "op": "prim"
+                  }
+                ],
+                "name": "add",
+                "op": "prim"
+              }
+            },
+            {
+              "body": [
+                {
+                  "op": "end",
+                  "value": {
+                    "case": "Error",
+                    "op": "variant",
+                    "type": {
+                      "sum": {
+                        "Error": {
+                          "sum": {
+                            "Conflict": {
+                              "list": {
+                                "record": {
+                                  "base": {
+                                    "sum": {
+                                      "None": "unit",
+                                      "Some": "T"
+                                    }
+                                  },
+                                  "key": "text",
+                                  "left": {
+                                    "sum": {
+                                      "None": "unit",
+                                      "Some": "T"
+                                    }
+                                  },
+                                  "right": {
+                                    "sum": {
+                                      "None": "unit",
+                                      "Some": "T"
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "InvalidLimit": "i64",
+                            "TooManyEntries": {
+                              "record": {
+                                "limit": "i64",
+                                "total": "i64"
+                              }
+                            }
+                          }
+                        },
+                        "Ok": {
+                          "map": "T"
+                        }
+                      }
+                    },
+                    "value": {
+                      "case": "InvalidLimit",
+                      "op": "variant",
+                      "type": {
+                        "sum": {
+                          "Conflict": {
+                            "list": {
+                              "record": {
+                                "base": {
+                                  "sum": {
+                                    "None": "unit",
+                                    "Some": "T"
+                                  }
+                                },
+                                "key": "text",
+                                "left": {
+                                  "sum": {
+                                    "None": "unit",
+                                    "Some": "T"
+                                  }
+                                },
+                                "right": {
+                                  "sum": {
+                                    "None": "unit",
+                                    "Some": "T"
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "InvalidLimit": "i64",
+                          "TooManyEntries": {
+                            "record": {
+                              "limit": "i64",
+                              "total": "i64"
+                            }
+                          }
+                        }
+                      },
+                      "value": {
+                        "id": "limit",
+                        "op": "ref"
+                      }
+                    }
+                  }
+                }
+              ],
+              "cond": {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "id": "limit",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": 0
+                      }
+                    ],
+                    "name": "lt",
+                    "op": "prim"
+                  },
+                  {
+                    "args": [
+                      {
+                        "id": "limit",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": 4096
+                      }
+                    ],
+                    "name": "gt",
+                    "op": "prim"
+                  }
+                ],
+                "name": "or",
+                "op": "prim"
+              },
+              "else": [],
+              "mode": "once",
+              "op": "activate"
+            },
+            {
+              "body": [
+                {
+                  "op": "end",
+                  "value": {
+                    "case": "Error",
+                    "op": "variant",
+                    "type": {
+                      "sum": {
+                        "Error": {
+                          "sum": {
+                            "Conflict": {
+                              "list": {
+                                "record": {
+                                  "base": {
+                                    "sum": {
+                                      "None": "unit",
+                                      "Some": "T"
+                                    }
+                                  },
+                                  "key": "text",
+                                  "left": {
+                                    "sum": {
+                                      "None": "unit",
+                                      "Some": "T"
+                                    }
+                                  },
+                                  "right": {
+                                    "sum": {
+                                      "None": "unit",
+                                      "Some": "T"
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "InvalidLimit": "i64",
+                            "TooManyEntries": {
+                              "record": {
+                                "limit": "i64",
+                                "total": "i64"
+                              }
+                            }
+                          }
+                        },
+                        "Ok": {
+                          "map": "T"
+                        }
+                      }
+                    },
+                    "value": {
+                      "case": "TooManyEntries",
+                      "op": "variant",
+                      "type": {
+                        "sum": {
+                          "Conflict": {
+                            "list": {
+                              "record": {
+                                "base": {
+                                  "sum": {
+                                    "None": "unit",
+                                    "Some": "T"
+                                  }
+                                },
+                                "key": "text",
+                                "left": {
+                                  "sum": {
+                                    "None": "unit",
+                                    "Some": "T"
+                                  }
+                                },
+                                "right": {
+                                  "sum": {
+                                    "None": "unit",
+                                    "Some": "T"
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "InvalidLimit": "i64",
+                          "TooManyEntries": {
+                            "record": {
+                              "limit": "i64",
+                              "total": "i64"
+                            }
+                          }
+                        }
+                      },
+                      "value": {
+                        "fields": {
+                          "limit": {
+                            "id": "limit",
+                            "op": "ref"
+                          },
+                          "total": {
+                            "id": "total",
+                            "op": "ref"
+                          }
+                        },
+                        "op": "record"
+                      }
+                    }
+                  }
+                }
+              ],
+              "cond": {
+                "args": [
+                  {
+                    "id": "total",
+                    "op": "ref"
+                  },
+                  {
+                    "id": "limit",
+                    "op": "ref"
+                  }
+                ],
+                "name": "gt",
+                "op": "prim"
+              },
+              "else": [],
+              "mode": "once",
+              "op": "activate"
+            },
+            {
+              "op": "bind",
+              "target": "out",
+              "value": {
+                "id": "base",
+                "op": "ref"
+              }
+            },
+            {
+              "op": "bind",
+              "target": "seen",
+              "value": {
+                "args": [],
+                "op": "call",
+                "target": "empty_seen"
+              }
+            },
+            {
+              "op": "bind",
+              "target": "conflicts",
+              "value": {
+                "op": "const",
+                "value": []
+              }
+            },
+            {
+              "op": "bind",
+              "target": "keys",
+              "value": {
+                "args": [
+                  {
+                    "id": "base",
+                    "op": "ref"
+                  }
+                ],
+                "name": "keys",
+                "op": "prim"
+              }
+            },
+            {
+              "op": "bind",
+              "target": "lk",
+              "value": {
+                "args": [
+                  {
+                    "id": "left",
+                    "op": "ref"
+                  }
+                ],
+                "name": "keys",
+                "op": "prim"
+              }
+            },
+            {
+              "op": "bind",
+              "target": "rk",
+              "value": {
+                "args": [
+                  {
+                    "id": "right",
+                    "op": "ref"
+                  }
+                ],
+                "name": "keys",
+                "op": "prim"
+              }
+            },
+            {
+              "op": "bind",
+              "target": "i",
+              "value": {
+                "op": "const",
+                "value": 0
+              }
+            },
+            {
+              "body": [
+                {
+                  "op": "bind",
+                  "target": "keys",
+                  "value": {
+                    "args": [
+                      {
+                        "id": "keys",
+                        "op": "ref"
+                      },
+                      {
+                        "args": [
+                          {
+                            "id": "lk",
+                            "op": "ref"
+                          },
+                          {
+                            "id": "i",
+                            "op": "ref"
+                          }
+                        ],
+                        "name": "get",
+                        "op": "prim"
+                      }
+                    ],
+                    "name": "append",
+                    "op": "prim"
+                  }
+                },
+                {
+                  "op": "bind",
+                  "target": "i",
+                  "value": {
+                    "args": [
+                      {
+                        "id": "i",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": 1
+                      }
+                    ],
+                    "name": "add",
+                    "op": "prim"
+                  }
+                }
+              ],
+              "cond": {
+                "args": [
+                  {
+                    "id": "i",
+                    "op": "ref"
+                  },
+                  {
+                    "args": [
+                      {
+                        "id": "lk",
+                        "op": "ref"
+                      }
+                    ],
+                    "name": "len",
+                    "op": "prim"
+                  }
+                ],
+                "name": "lt",
+                "op": "prim"
+              },
+              "else": [],
+              "mode": "keep",
+              "op": "activate"
+            },
+            {
+              "op": "bind",
+              "target": "i",
+              "value": {
+                "op": "const",
+                "value": 0
+              }
+            },
+            {
+              "body": [
+                {
+                  "op": "bind",
+                  "target": "keys",
+                  "value": {
+                    "args": [
+                      {
+                        "id": "keys",
+                        "op": "ref"
+                      },
+                      {
+                        "args": [
+                          {
+                            "id": "rk",
+                            "op": "ref"
+                          },
+                          {
+                            "id": "i",
+                            "op": "ref"
+                          }
+                        ],
+                        "name": "get",
+                        "op": "prim"
+                      }
+                    ],
+                    "name": "append",
+                    "op": "prim"
+                  }
+                },
+                {
+                  "op": "bind",
+                  "target": "i",
+                  "value": {
+                    "args": [
+                      {
+                        "id": "i",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": 1
+                      }
+                    ],
+                    "name": "add",
+                    "op": "prim"
+                  }
+                }
+              ],
+              "cond": {
+                "args": [
+                  {
+                    "id": "i",
+                    "op": "ref"
+                  },
+                  {
+                    "args": [
+                      {
+                        "id": "rk",
+                        "op": "ref"
+                      }
+                    ],
+                    "name": "len",
+                    "op": "prim"
+                  }
+                ],
+                "name": "lt",
+                "op": "prim"
+              },
+              "else": [],
+              "mode": "keep",
+              "op": "activate"
+            },
+            {
+              "op": "bind",
+              "target": "i",
+              "value": {
+                "op": "const",
+                "value": 0
+              }
+            },
+            {
+              "body": [
+                {
+                  "op": "bind",
+                  "target": "key",
+                  "value": {
+                    "args": [
+                      {
+                        "id": "keys",
+                        "op": "ref"
+                      },
+                      {
+                        "id": "i",
+                        "op": "ref"
+                      }
+                    ],
+                    "name": "get",
+                    "op": "prim"
+                  }
+                },
+                {
+                  "body": [
+                    {
+                      "op": "bind",
+                      "target": "seen",
+                      "value": {
+                        "args": [
+                          {
+                            "id": "seen",
+                            "op": "ref"
+                          },
+                          {
+                            "id": "key",
+                            "op": "ref"
+                          },
+                          {
+                            "op": "const",
+                            "value": true
+                          }
+                        ],
+                        "name": "put",
+                        "op": "prim"
+                      }
+                    },
+                    {
+                      "cases": {
+                        "Choose": {
+                          "bind": "selected",
+                          "body": [
+                            {
+                              "cases": {
+                                "None": {
+                                  "body": [
+                                    {
+                                      "body": [
+                                        {
+                                          "op": "bind",
+                                          "target": "out",
+                                          "value": {
+                                            "args": [
+                                              {
+                                                "id": "out",
+                                                "op": "ref"
+                                              },
+                                              {
+                                                "id": "key",
+                                                "op": "ref"
+                                              }
+                                            ],
+                                            "name": "drop_key",
+                                            "op": "prim"
+                                          }
+                                        }
+                                      ],
+                                      "cond": {
+                                        "args": [
+                                          {
+                                            "id": "out",
+                                            "op": "ref"
+                                          },
+                                          {
+                                            "id": "key",
+                                            "op": "ref"
+                                          }
+                                        ],
+                                        "name": "has",
+                                        "op": "prim"
+                                      },
+                                      "else": [],
+                                      "mode": "once",
+                                      "op": "activate"
+                                    }
+                                  ]
+                                },
+                                "Some": {
+                                  "bind": "selected_value",
+                                  "body": [
+                                    {
+                                      "op": "bind",
+                                      "target": "out",
+                                      "value": {
+                                        "args": [
+                                          {
+                                            "id": "out",
+                                            "op": "ref"
+                                          },
+                                          {
+                                            "id": "key",
+                                            "op": "ref"
+                                          },
+                                          {
+                                            "id": "selected_value",
+                                            "op": "ref"
+                                          }
+                                        ],
+                                        "name": "put",
+                                        "op": "prim"
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              "op": "match",
+                              "value": {
+                                "id": "selected",
+                                "op": "ref"
+                              }
+                            }
+                          ]
+                        },
+                        "Conflict": {
+                          "bind": "conflict",
+                          "body": [
+                            {
+                              "op": "bind",
+                              "target": "conflicts",
+                              "value": {
+                                "args": [
+                                  {
+                                    "id": "conflicts",
+                                    "op": "ref"
+                                  },
+                                  {
+                                    "id": "conflict",
+                                    "op": "ref"
+                                  }
+                                ],
+                                "name": "append",
+                                "op": "prim"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "op": "match",
+                      "value": {
+                        "args": [
+                          {
+                            "port": "key",
+                            "value": {
+                              "id": "key",
+                              "op": "ref"
+                            }
+                          },
+                          {
+                            "port": "base",
+                            "value": {
+                              "args": [
+                                {
+                                  "port": "values",
+                                  "value": {
+                                    "id": "base",
+                                    "op": "ref"
+                                  }
+                                },
+                                {
+                                  "port": "key",
+                                  "value": {
+                                    "id": "key",
+                                    "op": "ref"
+                                  }
+                                }
+                              ],
+                              "op": "call",
+                              "target": "lookup"
+                            }
+                          },
+                          {
+                            "port": "left",
+                            "value": {
+                              "args": [
+                                {
+                                  "port": "values",
+                                  "value": {
+                                    "id": "left",
+                                    "op": "ref"
+                                  }
+                                },
+                                {
+                                  "port": "key",
+                                  "value": {
+                                    "id": "key",
+                                    "op": "ref"
+                                  }
+                                }
+                              ],
+                              "op": "call",
+                              "target": "lookup"
+                            }
+                          },
+                          {
+                            "port": "right",
+                            "value": {
+                              "args": [
+                                {
+                                  "port": "values",
+                                  "value": {
+                                    "id": "right",
+                                    "op": "ref"
+                                  }
+                                },
+                                {
+                                  "port": "key",
+                                  "value": {
+                                    "id": "key",
+                                    "op": "ref"
+                                  }
+                                }
+                              ],
+                              "op": "call",
+                              "target": "lookup"
+                            }
+                          }
+                        ],
+                        "op": "call",
+                        "target": "decide"
+                      }
+                    }
+                  ],
+                  "cond": {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "id": "seen",
+                            "op": "ref"
+                          },
+                          {
+                            "id": "key",
+                            "op": "ref"
+                          }
+                        ],
+                        "name": "has",
+                        "op": "prim"
+                      }
+                    ],
+                    "name": "not",
+                    "op": "prim"
+                  },
+                  "else": [],
+                  "mode": "once",
+                  "op": "activate"
+                },
+                {
+                  "op": "bind",
+                  "target": "i",
+                  "value": {
+                    "args": [
+                      {
+                        "id": "i",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": 1
+                      }
+                    ],
+                    "name": "add",
+                    "op": "prim"
+                  }
+                }
+              ],
+              "cond": {
+                "args": [
+                  {
+                    "id": "i",
+                    "op": "ref"
+                  },
+                  {
+                    "args": [
+                      {
+                        "id": "keys",
+                        "op": "ref"
+                      }
+                    ],
+                    "name": "len",
+                    "op": "prim"
+                  }
+                ],
+                "name": "lt",
+                "op": "prim"
+              },
+              "else": [],
+              "mode": "keep",
+              "op": "activate"
+            },
+            {
+              "body": [
+                {
+                  "op": "end",
+                  "value": {
+                    "case": "Error",
+                    "op": "variant",
+                    "type": {
+                      "sum": {
+                        "Error": {
+                          "sum": {
+                            "Conflict": {
+                              "list": {
+                                "record": {
+                                  "base": {
+                                    "sum": {
+                                      "None": "unit",
+                                      "Some": "T"
+                                    }
+                                  },
+                                  "key": "text",
+                                  "left": {
+                                    "sum": {
+                                      "None": "unit",
+                                      "Some": "T"
+                                    }
+                                  },
+                                  "right": {
+                                    "sum": {
+                                      "None": "unit",
+                                      "Some": "T"
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "InvalidLimit": "i64",
+                            "TooManyEntries": {
+                              "record": {
+                                "limit": "i64",
+                                "total": "i64"
+                              }
+                            }
+                          }
+                        },
+                        "Ok": {
+                          "map": "T"
+                        }
+                      }
+                    },
+                    "value": {
+                      "case": "Conflict",
+                      "op": "variant",
+                      "type": {
+                        "sum": {
+                          "Conflict": {
+                            "list": {
+                              "record": {
+                                "base": {
+                                  "sum": {
+                                    "None": "unit",
+                                    "Some": "T"
+                                  }
+                                },
+                                "key": "text",
+                                "left": {
+                                  "sum": {
+                                    "None": "unit",
+                                    "Some": "T"
+                                  }
+                                },
+                                "right": {
+                                  "sum": {
+                                    "None": "unit",
+                                    "Some": "T"
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "InvalidLimit": "i64",
+                          "TooManyEntries": {
+                            "record": {
+                              "limit": "i64",
+                              "total": "i64"
+                            }
+                          }
+                        }
+                      },
+                      "value": {
+                        "id": "conflicts",
+                        "op": "ref"
+                      }
+                    }
+                  }
+                }
+              ],
+              "cond": {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "id": "conflicts",
+                        "op": "ref"
+                      }
+                    ],
+                    "name": "len",
+                    "op": "prim"
+                  },
+                  {
+                    "op": "const",
+                    "value": 0
+                  }
+                ],
+                "name": "gt",
+                "op": "prim"
+              },
+              "else": [],
+              "mode": "once",
+              "op": "activate"
+            },
+            {
+              "op": "end",
+              "value": {
+                "case": "Ok",
+                "op": "variant",
+                "type": {
+                  "sum": {
+                    "Error": {
+                      "sum": {
+                        "Conflict": {
+                          "list": {
+                            "record": {
+                              "base": {
+                                "sum": {
+                                  "None": "unit",
+                                  "Some": "T"
+                                }
+                              },
+                              "key": "text",
+                              "left": {
+                                "sum": {
+                                  "None": "unit",
+                                  "Some": "T"
+                                }
+                              },
+                              "right": {
+                                "sum": {
+                                  "None": "unit",
+                                  "Some": "T"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "InvalidLimit": "i64",
+                        "TooManyEntries": {
+                          "record": {
+                            "limit": "i64",
+                            "total": "i64"
+                          }
+                        }
+                      }
+                    },
+                    "Ok": {
+                      "map": "T"
+                    }
+                  }
+                },
+                "value": {
+                  "id": "out",
+                  "op": "ref"
+                }
+              }
+            }
+          ],
+          "params": {
+            "base": {
+              "map": "T"
+            },
+            "left": {
+              "map": "T"
+            },
+            "limit": "i64",
+            "right": {
+              "map": "T"
+            }
+          },
+          "returns": {
+            "sum": {
+              "Error": {
+                "sum": {
+                  "Conflict": {
+                    "list": {
+                      "record": {
+                        "base": {
+                          "sum": {
+                            "None": "unit",
+                            "Some": "T"
+                          }
+                        },
+                        "key": "text",
+                        "left": {
+                          "sum": {
+                            "None": "unit",
+                            "Some": "T"
+                          }
+                        },
+                        "right": {
+                          "sum": {
+                            "None": "unit",
+                            "Some": "T"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "InvalidLimit": "i64",
+                  "TooManyEntries": {
+                    "record": {
+                      "limit": "i64",
+                      "total": "i64"
+                    }
+                  }
+                }
+              },
+              "Ok": {
+                "map": "T"
+              }
+            }
+          },
+          "type_params": [
+            "T"
+          ]
+        },
+        "option_equal": {
+          "body": [
+            {
+              "cases": {
+                "None": {
+                  "body": [
+                    {
+                      "cases": {
+                        "None": {
+                          "body": [
+                            {
+                              "op": "end",
+                              "value": {
+                                "op": "const",
+                                "value": true
+                              }
+                            }
+                          ]
+                        },
+                        "Some": {
+                          "bind": "bv0",
+                          "body": [
+                            {
+                              "op": "end",
+                              "value": {
+                                "op": "const",
+                                "value": false
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "op": "match",
+                      "value": {
+                        "id": "b",
+                        "op": "ref"
+                      }
+                    }
+                  ]
+                },
+                "Some": {
+                  "bind": "av",
+                  "body": [
+                    {
+                      "cases": {
+                        "None": {
+                          "body": [
+                            {
+                              "op": "end",
+                              "value": {
+                                "op": "const",
+                                "value": false
+                              }
+                            }
+                          ]
+                        },
+                        "Some": {
+                          "bind": "bv1",
+                          "body": [
+                            {
+                              "op": "end",
+                              "value": {
+                                "args": [
+                                  {
+                                    "id": "av",
+                                    "op": "ref"
+                                  },
+                                  {
+                                    "id": "bv1",
+                                    "op": "ref"
+                                  }
+                                ],
+                                "name": "eq",
+                                "op": "prim"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "op": "match",
+                      "value": {
+                        "id": "b",
+                        "op": "ref"
+                      }
+                    }
+                  ]
+                }
+              },
+              "op": "match",
+              "value": {
+                "id": "a",
+                "op": "ref"
+              }
+            }
+          ],
+          "params": {
+            "a": {
+              "sum": {
+                "None": "unit",
+                "Some": "T"
+              }
+            },
+            "b": {
+              "sum": {
+                "None": "unit",
+                "Some": "T"
+              }
+            }
+          },
+          "returns": "bool",
+          "type_params": [
+            "T"
+          ]
+        }
+      }
+    }
+  },
+  "version": "1"
+}

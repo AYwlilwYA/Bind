@@ -17,6 +17,8 @@ from experiments.connection_gate import ConnectionGate
 import constraint_view
 import constraint_view_v5
 import library_lock
+import package_resolution
+import js_target_cli
 import language_translation
 import goal_operations
 import flow_view
@@ -469,6 +471,8 @@ def parser():
     durable_worker.register(subs)
     annotation_store.register(subs)
     signature_draft.register(subs)
+    package_resolution.register(subs)
+    js_target_cli.register(subs,CORE_DEFAULT)
     return p
 
 def core_identity(args):
@@ -1072,6 +1076,8 @@ def composed_source_query(ws,program,source,req,auth,gate,context_options=None):
 
 def main():
     args=parser().parse_args()
+    if args.command=='package-lock':return package_resolution.invoke(args,read_json,HERE/'bind')
+    if args.command=='compile-target':return js_target_cli.invoke(args,read_json=read_json,canon=canon,file_pin=file_pin,pin_validate=pin_validate,core_identity=core_identity,publish_files=publish_files,need=need)
     if args.command=='signature':return signature_draft.invoke(args,Workspace,exact_config,read_json,request_value)
     if args.command=='notes':return annotation_store.invoke(args,Workspace,exact_config,read_json,request_value)
     if args.command=='goal':return goal_operations.invoke(args,read_json)

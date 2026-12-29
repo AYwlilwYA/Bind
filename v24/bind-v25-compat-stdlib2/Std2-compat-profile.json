@@ -1,0 +1,26 @@
+{
+  "schema": "bind-explicit-compat-profile-v1",
+  "id": "Bind.Std@2-inventory-vm",
+  "version": 1,
+  "invocation": "explicit public CLI --core and --core-sha256; never fallback",
+  "core": {
+    "path_relative_to_release_root": "bind-native-v5-runtime-kit/shared/bind-core",
+    "sha256": "da6ad8bf3ccb7d6b021fe4af7f005092600bc550bca74cf6526c373f26ceeb9a"
+  },
+  "verified_app": {
+    "package": "bind-stdlib-collections-v2/examples/InventoryReport@1.json",
+    "raw_sha256": "f0d8cd473a89914813120ecbdb65d0bcf12b4a42ce4ade36ee98502e63e7f987",
+    "entry": "report",
+    "library_dir": "bind-stdlib-collections-v2/stdlib",
+    "lock": "bind-stdlib-collections-v2/examples/collections.lock.json",
+    "lock_raw_sha256": "e236ea83cbc4428be0a82987c66cf19abff66b500772830e0a7e636905b16a60",
+    "stdlib_raw_sha256": "2af0f67c9421405c1afe8fc6300605cab31a1713ccb997df76c260e4f3edb0cf",
+    "args": "bind-stdlib-collections-v2/examples/args.json",
+    "args_raw_sha256": "7ff1f31ab914f6dbab21c4dbbde756e93f8a102c377a3a7eed0b40ee11f830d2"
+  },
+  "execution_scope": "ordinary source checked then independently verified IR; VM only",
+  "native_v24": "unsupported matched runtime kit; no artifact",
+  "host_grants": [],
+  "automatic_downgrade": false,
+  "business_approval": false
+}
