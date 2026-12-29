@@ -1,0 +1,1 @@
+{"packages":[{"id":"Bind.Std","sha256":"0e2c2add94c217565bd6d29af1b2d7380b558c4f107f7fb78ae292b960a161d9","version":"9"},{"id":"Bind.Unicode.Scalar","sha256":"237ee21fe5ffba76de9390348d0d75b78a097063009dea8d36d18455ec3728dc","version":"1"}],"schema":"bind-library-lock-v1"}

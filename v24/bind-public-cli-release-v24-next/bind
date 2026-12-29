@@ -715,6 +715,8 @@ def parser():
     standard_connection_goal_repair.register(subs)
     import standard_ordinary_connection_goal_repair
     standard_ordinary_connection_goal_repair.register(subs)
+    import standard_multi_connection_goal_repair
+    standard_multi_connection_goal_repair.register(subs)
     import standard_branch_coverage
     standard_branch_coverage.register(subs)
     import standard_multi_goal_workflow
@@ -1855,6 +1857,9 @@ def main():
     if args.command=='standard-ordinary-connection-goal-repair':
         import standard_ordinary_connection_goal_repair
         return standard_ordinary_connection_goal_repair.invoke(args,Workspace,exact_config,read_json,HERE/'bind')
+    if args.command=='standard-multi-connection-goal-repair':
+        import standard_multi_connection_goal_repair
+        return standard_multi_connection_goal_repair.invoke(args,Workspace,exact_config,read_json,HERE/'bind')
     if args.command=='standard-connection-goal-repair':
         import standard_connection_goal_repair
         return standard_connection_goal_repair.invoke(args,Workspace,exact_config,read_json,HERE/'bind')

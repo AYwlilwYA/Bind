@@ -81,8 +81,8 @@ def stage_meta(files,legacy_output,parse):
   for suffix,k in (('.notes.json','notes'),('.map.json','map'),('.lock.json','lock'),('.bundle.json','bundle')):
    if p.name==legacy_output.name+suffix:out[k]=parse(b)
  return out
-def preflight(path,canonical,parse,canon,need,root,allow_historical=False):
- cmd=[str(Path(__file__).resolve().parent/'bind'),'check','--standard',PROFILE,'--source',str(path)]
+def preflight(path,canonical,parse,canon,need,root,allow_historical=False,role_control=False):
+ cmd=[str(Path(__file__).resolve().parent/'bind'),'check','--standard',PROFILE,'--source',str(path)]+(['--role-control']if role_control else [])
  # Use the actual current public CLI in this module's own directory. A
  # later release directory can differ; never guess via a historical path.
  try:p=subprocess.run(cmd,capture_output=True,timeout=180)
@@ -100,7 +100,7 @@ def invoke(a,*,root,bounded,need,canon,parse,legacy,core_identity,file_pin,pin_v
  need(a.output and not any((a.apply_to,a.pin,a.notes,a.notes_out,a.runtime_out,a.cpp_base_source,a.java_base_source,a.c_callback_base_source,a.c_struct_base_source)),'E_INPUT','standard translation outputs new candidates/derived projections only, no old authority or unrelated override')
  need(a.c_abi is None,'E_FOREIGN_ABI','use only explicit --source-abi in standard translation')
  if a.profile=='python-keyword-result-project-v1':
-  need(h((Path(__file__).resolve().parent/'python_keyword_cli.py').read_bytes())=='5bde9928546ae1249a80f1515d5d2d2abb0a4b13bc4d49f2bcc15a8b8014d7f2','E_ENGINE','exact CPython keyword result adapter differs')
+  need(h((Path(__file__).resolve().parent/'python_keyword_cli.py').read_bytes())=='90923e8494aa9e0af9e635d84ef2c0153b23ec3f498adb9959accdef247f3271','E_ENGINE','exact CPython keyword result adapter differs')
   import python_keyword_cli
   return python_keyword_cli.invoke(a,root=root,bounded=bounded,need=need,canon=canon,parse=parse,preflight=preflight,publish_files=publish_files)
  if a.profile=='python-closed-result-project-v1':
@@ -160,7 +160,7 @@ def invoke(a,*,root,bounded,need,canon,parse,legacy,core_identity,file_pin,pin_v
   import cpp_template_cli
   return cpp_template_cli.invoke(a,root=root,bounded=bounded,need=need,canon=canon,parse=parse,preflight=preflight,publish_files=publish_files)
  if a.profile=='cpp-libclang19-pod-project-v1':
-  need(h((Path(__file__).resolve().parent/'cpp_project_cli.py').read_bytes())=='b92c42663516703ea0229f02b55cc1ce76d18c8a9b3922a1c98111d9f14a4bf9','E_ENGINE','exact C++ POD source-set adapter differs')
+  need(h((Path(__file__).resolve().parent/'cpp_project_cli.py').read_bytes())=='4ecd17d03b9e5171fd9f2c897fe5229c00ceae6330b727474b866f656729b70e','E_ENGINE','exact C++ POD source-set adapter differs')
   import cpp_project_cli
   return cpp_project_cli.invoke(a,root=root,bounded=bounded,need=need,canon=canon,parse=parse,preflight=preflight,publish_files=publish_files)
  if a.profile=='cpp-libclang19-pod-value':
