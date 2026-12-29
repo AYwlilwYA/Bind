@@ -11,7 +11,7 @@ def register(subs):
  for s in ('source','workspace','package','index-cache'):g.add_argument('--'+s,type=Path)
  p.add_argument('--capabilities',action='store_true',help='Same exact standard capability card; workspace and ProgramPin only')
  p.add_argument('--historical',action='store_true',help='Only with --capabilities: exact historical accepted pin')
- p.add_argument('--index-relation',choices=('self','incoming','outgoing','context','role-record','role-field','callable-interface','closed-callable-target','atomic-constraint','atomic-guard-refs','callable-signature-impact','port-history','lock-package','lock-revision','lock-port-history','statement-block','statement-node-history','definition-history','copy-target-origin','copy-source-history','copy-audit-history','cross-copy-target-origin','cross-copy-source-history','cross-copy-audit-history','static-port-retirement','static-port-addition','graph-edit-event','graph-node-move-history','graph-port-display-history'),help='One exact derived local index relation, no source graph read')
+ p.add_argument('--index-relation',choices=('self','incoming','outgoing','context','compact-context','node','role-record','role-field','callable-interface','closed-callable-target','atomic-constraint','atomic-guard-refs','callable-signature-impact','port-history','lock-package','lock-revision','lock-port-history','statement-block','statement-node-history','definition-history','copy-target-origin','copy-source-history','copy-audit-history','cross-copy-target-origin','cross-copy-source-history','cross-copy-audit-history','static-port-retirement','static-port-addition','graph-edit-event','graph-node-move-history','graph-port-display-history'),help='One exact derived local index relation, no source graph read')
  p.add_argument('--role-id',help='Exact original RoleID in existing role index')
  p.add_argument('--field-id',help='Exact original FieldID in existing role index')
  p.add_argument('--owner-port-id',help='Exact owning PortID of a declared callable interface')
@@ -20,7 +20,8 @@ def register(subs):
  p.add_argument('--lock-revision',help='Exact accepted lock-upgrade revision number (not arbitrary version)')
  p.add_argument('--port-id',help='Exact static or callable interface PortID for one accepted live/retired declaration')
  p.add_argument('--block-id',help='Exact original BlockID in statement editor profile')
- p.add_argument('--node-id',help='Exact original NodeID or BlockID for statement/copy history')
+ p.add_argument('--node-id',help='Exact original NodeID for local detail or NodeID/BlockID for history')
+ p.add_argument('--node-sha256',help='Required with node detail: exact fingerprint from same-pin compact-context row')
  p.add_argument('--graph-edit-revision',help='Exact accepted original graph edit revision')
  p.add_argument('--cross-source-coordinate',help='Exact foreign StoreID:snapshot SHA:NodeID from accepted cross audit')
  p.add_argument('--copy-audit-sha',help='Exact original clipboard audit digest')
@@ -143,11 +144,16 @@ def indexed(a,*,entry,release,cli_sha):
  role_mode=rel in ('role-record','role-field')
  owner_port=getattr(a,'owner_port_id',None);owner_return=getattr(a,'owner_return_def_id',None);port_id=getattr(a,'port_id',None);package_coord=getattr(a,'package_coordinate',None);lock_revision=getattr(a,'lock_revision',None);constraint_id=getattr(a,'constraint_id',None)
  block_id=getattr(a,'block_id',None);node_id=getattr(a,'node_id',None);copy_audit=getattr(a,'copy_audit_sha',None);cross_source=getattr(a,'cross_source_coordinate',None);graph_rev=getattr(a,'graph_edit_revision',None)
- if (block_id and rel!='statement-block')or(node_id and rel not in ('statement-node-history','copy-target-origin','copy-source-history','cross-copy-target-origin','graph-node-move-history'))or(copy_audit and rel not in ('copy-audit-history','cross-copy-audit-history'))or(cross_source and rel!='cross-copy-source-history')or(graph_rev and rel!='graph-edit-event'):return fail('E_INPUT','Exact selector must match statement relation')
+ node_sha=getattr(a,'node_sha256',None);node_mode=rel=='node'
+ if node_sha is not None and not node_mode:return fail('E_INPUT','--node-sha256 requires node index relation')
+ if (block_id and rel!='statement-block')or(node_id and rel not in ('node','statement-node-history','copy-target-origin','copy-source-history','cross-copy-target-origin','graph-node-move-history'))or(copy_audit and rel not in ('copy-audit-history','cross-copy-audit-history'))or(cross_source and rel!='cross-copy-source-history')or(graph_rev and rel!='graph-edit-event'):return fail('E_INPUT','Exact selector must match statement relation')
  special_mode=rel in ('callable-interface','closed-callable-target','atomic-constraint','atomic-guard-refs','callable-signature-impact','port-history','lock-package','lock-revision','lock-port-history','statement-block','statement-node-history','definition-history','copy-target-origin','copy-source-history','copy-audit-history','cross-copy-target-origin','cross-copy-source-history','cross-copy-audit-history','static-port-retirement','static-port-addition','graph-edit-event','graph-node-move-history','graph-port-display-history')
  if not a.pin or any((a.package_entry,a.library_lock,a.library_dir,a.references,a.nodes)):
   return fail('E_INPUT','Cached inspection requires an explicit exact --pin and one selected original identity; choose one --index-relation')
- if special_mode:
+ if node_mode:
+  if any((a.definition,role_id,field_id,owner_port,owner_return,constraint_id,port_id,package_coord,lock_revision,block_id,copy_audit,cross_source,graph_rev,a.offset,a.index_context_sha256))or not node_id or not isinstance(node_sha,str)or len(node_sha)!=64 or any(c not in '0123456789abcdef' for c in node_sha):return fail('E_INPUT','Exact --node-id and --node-sha256 from same-pin summary; no paging or alternate selector')
+  selected=node_id;select_key='node_id'
+ elif special_mode:
   if role_id or field_id or (port_id and rel not in ('port-history','lock-port-history','static-port-retirement','static-port-addition','graph-port-display-history'))or (package_coord and rel!='lock-package')or(lock_revision and rel!='lock-revision'):return fail('E_INPUT','Use only exact selector for chosen special standard relation')
   if rel=='graph-edit-event':
    if a.definition or owner_port or owner_return or constraint_id or node_id or block_id or copy_audit or not graph_rev:return fail('E_INPUT','Use exact --graph-edit-revision')
@@ -207,7 +213,7 @@ def indexed(a,*,entry,release,cli_sha):
   m=json.loads(manifest.read_bytes());helper_rel=str(helper.relative_to(entry.parent.parent));rec=m['files'][helper_rel]
   if helper.stat().st_size!=rec['bytes'] or hashlib.sha256(helper.read_bytes()).hexdigest()!=rec['sha256']:raise ValueError()
  except (OSError,ValueError,KeyError,TypeError):return fail('E_ENGINE','Exact installed authenticated graph-index helper unavailable')
- req={'relation':rel,select_key:selected,'offset':a.offset,'limit':a.limit,'max_bytes':a.max_bytes}
+ req={'relation':rel,select_key:selected,'max_bytes':max(2048,a.max_bytes-1024),'expand':True,'include_target_signature':True} if node_mode else {'relation':rel,select_key:selected,'offset':a.offset,'limit':a.limit,'max_bytes':a.max_bytes}
  if ctx is not None:req['expected_index_context_sha256']=ctx
  # Capture only the supplied bounded ProgramPin once; never read a project
  # graph, current head, cache key or raw posting. Existing index owns pin
@@ -228,6 +234,14 @@ def indexed(a,*,entry,release,cli_sha):
  if not isinstance(x,dict):return fail('E_ENGINE','Malformed index result')
  if rc or not x.get('ok'):return fail(x.get('code','E_ENGINE'),'Authenticated cache query refused; no fallback or partial result')
  q=x.get('query',{});actual=q.get('index_context_sha256')
+ if node_mode:
+  row=x.get('node');metrics=q.get('metrics',{})
+  if x.get('program')!=supplied_pin or q.get('relation')!='node' or q.get('freshness')!='exact_explicit_cached_pin_only_current_head_not_checked' or not isinstance(row,dict)or row.get('node_id')!=selected or metrics.get('source_bytes_read')!=0 or metrics.get('semantic_full_scans')!=0:return fail('E_ENGINE','Unexpected exact local node result; no fallback')
+  if row.get('node_sha')!=node_sha:return fail('E_STALE','Exact same-pin node fingerprint differs')
+  if 'value' in row and hashlib.sha256(wire(row['value'])).hexdigest()!=node_sha:return fail('E_ENGINE','Expanded local value identity differs')
+  result={'ok':True,'schema':'bind-project-inspect-index-node-v1','release':release,'cli_sha256':cli_sha,'program':supplied_pin,'scope':'Exact authenticated local source node at immutable pin; not current head or business approval; no source scan','max_bytes':a.max_bytes,'query':q,'node':row}
+  if len(wire(result))+1>a.max_bytes:return fail('E_BUDGET','Exact local node result exceeds requested budget')
+  return result,0
  if not isinstance(actual,str) or len(actual)!=64 or (ctx is not None and actual!=ctx):
   return fail('E_STALE','Exact index context differs')
  if q.get('relation')!=rel or q.get('selection')!=selected or q.get('freshness')!='exact_explicit_cached_pin_only_current_head_not_checked' or x.get('program')!=supplied_pin:
@@ -236,7 +250,7 @@ def indexed(a,*,entry,release,cli_sha):
  if metrics.get('source_bytes_read')!=0 or metrics.get('semantic_full_scans')!=0:return fail('E_ENGINE','Index did not substantiate zero source scans')
  result={'ok':True,'schema':'bind-project-inspect-index-v1','release':release,'cli_sha256':cli_sha,'program':x['program'],'scope':'Authenticated immutable cached pin only; current head and business constraints are NOT checked; no source or cache build requested; no library lock authority inferred.','max_bytes':a.max_bytes,'query':dict(q)}
  rows=result['query']['rows'];original_next=q.get('next_offset');result['query']['wrapper_omitted_rows']=0
- result['query']['reference_scope']='stored_checked_or_declared_special_metadata_not_runtime_dispatch_or_causality'if special_mode else 'exact_original_role_identity_postings'if role_mode else'unknown_not_proof_of_absence' if rel!='self' and q.get('explicit_relation_count') is None else 'explicit_source_references_only_not_dynamic_call_completeness' if rel!='self' else 'local_signature_card_only'
+ result['query']['reference_scope']='exact_explicit_one_hop_source_references_no_transitive_or_dynamic_dispatch_claim' if rel=='compact-context' else 'stored_checked_or_declared_special_metadata_not_runtime_dispatch_or_causality'if special_mode else 'exact_original_role_identity_postings'if role_mode else'unknown_not_proof_of_absence' if rel!='self' and q.get('explicit_relation_count') is None else 'explicit_source_references_only_not_dynamic_call_completeness' if rel!='self' else 'local_signature_card_only'
  while len(wire(result))+1>a.max_bytes and rows:
   rows.pop();result['query']['wrapper_omitted_rows']+=1;result['query']['next_offset']=a.offset+len(rows)
  if len(wire(result))+1>a.max_bytes:return fail('E_BUDGET','Exact authenticated identity/coverage receipt exceeds output budget')
@@ -249,7 +263,7 @@ def invoke(a,*,entry,release,cli_sha):
  if not 2048<=a.max_bytes<=65536 or not 1<=a.limit<=8 or a.offset<0 or len(a.definition)>4 or len(set(a.definition))!=len(a.definition):
   return fail('E_INPUT','Budget 2048–65536, page limit 1–8, nonnegative offset, at most four unique exact definitions')
  if a.index_cache:return indexed(a,entry=entry,release=release,cli_sha=cli_sha)
- if a.index_relation or a.index_context_sha256 or getattr(a,'role_id',None)or getattr(a,'field_id',None)or getattr(a,'owner_port_id',None)or getattr(a,'owner_return_def_id',None)or getattr(a,'port_id',None)or getattr(a,'package_coordinate',None)or getattr(a,'lock_revision',None)or getattr(a,'constraint_id',None)or getattr(a,'block_id',None)or getattr(a,'node_id',None)or getattr(a,'copy_audit_sha',None)or getattr(a,'cross_source_coordinate',None)or getattr(a,'graph_edit_revision',None):return fail('E_INPUT','Index context/relation requires --index-cache')
+ if a.index_relation or a.index_context_sha256 or getattr(a,'role_id',None)or getattr(a,'field_id',None)or getattr(a,'owner_port_id',None)or getattr(a,'owner_return_def_id',None)or getattr(a,'port_id',None)or getattr(a,'package_coordinate',None)or getattr(a,'lock_revision',None)or getattr(a,'constraint_id',None)or getattr(a,'block_id',None)or getattr(a,'node_id',None)or getattr(a,'copy_audit_sha',None)or getattr(a,'cross_source_coordinate',None)or getattr(a,'graph_edit_revision',None)or getattr(a,'node_sha256',None):return fail('E_INPUT','Index context/relation requires --index-cache')
  if a.pin and not a.workspace:return fail('E_INPUT','--pin is workspace-only')
  if a.package:
   if not (a.package_entry and a.library_lock and a.library_dir):return fail('E_PIN','Package inspection requires exact entry, local library directory and existing lock')

@@ -27,6 +27,7 @@ ROUTES={
  'cpp-gcc14-closed':('cpp','c++20',('lp64',)),
  'cpp-gcc14-control':('cpp','c++20',('lp64',)),
  'cpp-libclang19-enum-value':('cpp','c++20',('lp64',)),
+ 'cpp-libclang19-role-template-project-v1':('cpp','c++20',('lp64',)),
  'cpp-libclang19-template-project-v1':('cpp','c++20',('lp64',)),
  'cpp-libclang19-pod-project-v1':('cpp','c++20',('lp64',)),
  'cpp-libclang19-pod-value':('cpp','c++20',('lp64',)),
@@ -135,6 +136,10 @@ def invoke(a,*,root,bounded,need,canon,parse,legacy,core_identity,file_pin,pin_v
   need(h((Path(__file__).resolve().parent/'cpp_enum_cli.py').read_bytes())=='543b2bd115a5a3ed866d9d585b26604b29a93fcd52b39f21887cb85cd091c956','E_ENGINE','exact C++ scoped enum adapter differs')
   import cpp_enum_cli
   return cpp_enum_cli.invoke(a,root=root,bounded=bounded,need=need,canon=canon,parse=parse,preflight=preflight,publish_files=publish_files)
+ if a.profile=='cpp-libclang19-role-template-project-v1':
+  need(h((Path(__file__).resolve().parent/'cpp_role_template_cli.py').read_bytes())=='5bf4782459f90269f638f75ee3778cbadf6e5fa5e0376d9ad9569211684566c6','E_ENGINE','exact C++ POD template source-set adapter differs')
+  import cpp_role_template_cli
+  return cpp_role_template_cli.invoke(a,root=root,bounded=bounded,need=need,canon=canon,parse=parse,preflight=preflight,publish_files=publish_files)
  if a.profile=='cpp-libclang19-template-project-v1':
   need(h((Path(__file__).resolve().parent/'cpp_template_cli.py').read_bytes())=='f47c2fa47dde939d7ef6c541b339af4825b13bcfd64dffbec3587cecadc45c20','E_ENGINE','exact C++ template source-set adapter differs')
   import cpp_template_cli

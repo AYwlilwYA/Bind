@@ -1,8 +1,8 @@
 # Bind
 
-**最新原创源码预览：V60 / 冻结语言标准 Bind 0.1。** [零基础图形练习、源码构建、当前能力与限制](v24/docs/V60-SOURCE-PREVIEW.zh-CN.md)。此版可从公开源码构建精确历史核心并安装纯值入门子集；不含完整安装包或原生 kit。
+**最新原创源码预览：V61 / 冻结语言标准 Bind 0.1。** [零基础图形练习、源码构建、当前能力与限制](v24/docs/V61-SOURCE-PREVIEW.zh-CN.md)。此版可从公开源码构建精确历史核心并安装纯值入门子集；不含完整安装包或原生 kit。
 
-**第一次使用请先看 [从公开源码安装并运行第一个 Bind 程序](v24/docs/PURE-SOURCE-STARTER-V60.zh-CN.md)。** 实测 Debian Linux x86-64（WSL 须相同工具链、尚未独立验证），需准确 GCC/G++ 14.2.0-19 与 zlib 开发库，构建成功后可直接运行 Hello、Add、Graph 并打开 Studio。另有 [真正原生入门：可选混合标量后端](v24/docs/NATIVE-SOURCE-STARTER-V60.zh-CN.md)，从源构建并生成实际 ELF，并可运行 [17条独立业务规则的包裹计费例子](v24/docs/NATIVE-PARCEL-FEE.zh-CN.md)。仍不含完整 native kit。首次准备编译器可先看 [系统工具准备和预检](v24/docs/SOURCE-TOOLCHAIN.zh-CN.md)。
+**第一次使用请先看 [从公开源码安装并运行第一个 Bind 程序](v24/docs/PURE-SOURCE-STARTER-V61.zh-CN.md)。** 实测 Debian Linux x86-64（WSL 须相同工具链、尚未独立验证），需准确 GCC/G++ 14.2.0-19 与 zlib 开发库，构建成功后可直接运行 Hello、Add、Graph 并打开 Studio。另有 [真正原生入门：可选混合标量后端](v24/docs/NATIVE-SOURCE-STARTER-V61.zh-CN.md)，从源构建并生成实际 ELF，并可运行 [17条独立业务规则的包裹计费例子](v24/docs/NATIVE-PARCEL-FEE.zh-CN.md)。另可选 [普通 C++20 多文件往返](v24/docs/CPP-SOURCE-STARTER-V61.zh-CN.md)，独立执行两例。仍不含完整 native kit。首次准备编译器可先看 [系统工具准备和预检](v24/docs/SOURCE-TOOLCHAIN.zh-CN.md)。
 
 ## 中文新手入口（第一次使用 Bind）
 
@@ -30,7 +30,7 @@
 
 ## Start here
 
-The [Chinese beginner guide](v24/docs/START-HERE.zh-CN.md) explains installation and the first runnable program. The current V60 source preview is [documented here](v24/docs/V60-SOURCE-PREVIEW.zh-CN.md); it is not a complete installed runtime kit.
+The [Chinese beginner guide](v24/docs/START-HERE.zh-CN.md) explains installation and the first runnable program. The current V61 source preview is [documented here](v24/docs/V61-SOURCE-PREVIEW.zh-CN.md); it is not a complete installed runtime kit.
 
 **An AI-native object-graph programming language for semantic constraints and native compilation.**
 

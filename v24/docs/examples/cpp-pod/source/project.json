@@ -1,0 +1,9 @@
+{
+  "schema": "bind-cpp-pod-project-v1",
+  "header": "pricing.hpp",
+  "files": {
+    "checkout.cpp": "da8de26e4fb8be8232b8af061ec7b980711579d1ca6217365b1c70518c0acf05",
+    "model.cpp": "4389a4d8fea208c14bf8ae8656475345bcea78bc9cfd27c48d929b2750f9c1fa",
+    "pricing.hpp": "299a06695f2875797ef083754ffd3eba9683961ce1964c93d36685d35607eefe"
+  }
+}

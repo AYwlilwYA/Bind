@@ -1,0 +1,9 @@
+{
+  "schema": "bind-cpp-template-project-v1",
+  "header": "pricing.hpp",
+  "files": {
+    "pricing.hpp": "8af6b139ea117b79df7dc795d353914f275af2ecf8147e051f03d84655f806b8",
+    "quote.cpp": "1a2d412bef93e3bd92c1882b1c6b2dc33e48429a156e9cb899e615ca800b088b",
+    "rules.cpp": "4f6bde235307021fdcdf8ec5b5d9a9ea32f0bdb4863b3a235c40d91404c245f8"
+  }
+}

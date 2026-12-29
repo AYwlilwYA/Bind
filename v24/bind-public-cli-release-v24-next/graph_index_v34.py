@@ -27,6 +27,7 @@ import copy_provenance_index
 import cross_copy_provenance_index as crossmeta
 import static_signature_index as signaturemeta
 import graph_move_history_index as movemeta
+import compact_context_index as compactmeta
 from query_object_view import Error,need,canon,sha,locate,at
 
 def load_cli():
@@ -85,7 +86,7 @@ def engines():
     for name in ('nominal_role_profile','composed_role_profile'):
         p=HERE/(name+'.py')
         if p.is_file():result[name+'_sha256']=rawsha(p)
-    for name in ('standard_context_adapter','context_graph_runtime','direct_port_project','unified_project_profile','standard_direct_large','standard_large_project','standard_bundle_nodes','standard_semantic_nodes','standard_pure_transport','standard_direct_virtual','standard_virtual_project','standard_virtual_execution','standard_locked_project','standard_locked_import','library_lock','standard_special_metadata','standard_direct_callable','callable_interface_source','standard_closed_callable','closed_callable_execution','standard_atomic_direct','standard_atomic_execution','standard_direct_result','callable_result_source','standard_closed_result','closed_result_execution','callable_signature_lifecycle','standard_callable_lifecycle','standard_callable_port_lifecycle','callable_port_lifecycle_v60','standard_direct_lifecycle_wire','callable_lifecycle_source','standard_closed_lifecycle_runtime','closed_lifecycle_execution','standard_lock_metadata','standard_upgrade_project','standard_lock_upgrade','owner_impact_index','statement_history_index','standard_statement_project','definition_lifecycle_index','standard_definition_project','standard_existing_definition_project','copy_provenance_index','standard_clipboard_project','standard_control_clipboard_project','standard_project_clipboard','cross_copy_provenance_index','standard_signature_lifecycle','static_signature_index','standard_graph_move','graph_move_history_index','standard_multi_edit','standard_multi_entry_exported','standard_multi_entry','multi_entry_history_index'):
+    for name in ('standard_context_adapter','context_graph_runtime','direct_port_project','unified_project_profile','standard_direct_large','standard_large_project','standard_bundle_nodes','standard_semantic_nodes','standard_pure_transport','standard_direct_virtual','standard_virtual_project','standard_virtual_execution','standard_locked_project','standard_locked_import','library_lock','standard_special_metadata','standard_direct_callable','callable_interface_source','standard_closed_callable','closed_callable_execution','standard_atomic_direct','standard_atomic_execution','standard_direct_result','callable_result_source','standard_closed_result','closed_result_execution','callable_signature_lifecycle','standard_callable_lifecycle','standard_callable_port_lifecycle','callable_port_lifecycle_v60','standard_direct_lifecycle_wire','callable_lifecycle_source','standard_closed_lifecycle_runtime','closed_lifecycle_execution','standard_lock_metadata','standard_upgrade_project','standard_lock_upgrade','owner_impact_index','statement_history_index','standard_statement_project','definition_lifecycle_index','standard_definition_project','standard_existing_definition_project','copy_provenance_index','standard_clipboard_project','standard_control_clipboard_project','standard_project_clipboard','cross_copy_provenance_index','standard_signature_lifecycle','static_signature_index','standard_graph_move','graph_move_history_index','standard_multi_edit','standard_multi_entry_exported','standard_multi_entry','multi_entry_history_index','compact_context_index'):
         p=HERE/(name+'.py')
         if p.is_file():result[name+'_sha256']=rawsha(p)
     return result
@@ -476,6 +477,18 @@ def build(a):
                 if not base.has(k,q) or canon(base.get(k,q))!=canon(value):writes.append((k,q,value))
             m['overlay']={'base_pin':old,'base_manifest_sha256':sha(base.m),'overrides':[[k,q]for k,q,_ in writes],'depth':base.depth+1}
         else:writes=records
+        # Supplementary compact records are signed at the exact current
+        # token and written directly, including on sparse overlays. They do
+        # not inherit from a parent or alter the original full directory.
+        compact=[];compact_size=0;compact_status='not_admitted_nonstandard'
+        if standard_scope:
+            compact_status='unavailable_bound'
+            if len(raw)<=8*1024*1024 and len(records)<=120000:
+                try:
+                    compact,compact_size=compactmeta.build_records(m,e,t,key,signature,inbound,outbound,cards,MAX_RECORDS-len(records)-1)
+                    compact_status='prepared'
+                except Error as exc:
+                    if exc.code!='E_RESOURCE':raise
         if metrics is not None:stats['base_authenticated_payload_bytes']=metrics['authenticated_payload_bytes']
         stats.update(storage_mode='authenticated_sparse_overlay'if can_overlay else 'full_checkpoint',logical_record_count=len(records),changed_records_written=len(writes),inherited_records=len(records)-len(writes),chain_depth=m['overlay']['depth']if can_overlay else 0)
         # Actual bytes written to fresh SQLite image, not physical filesystem
@@ -494,6 +507,20 @@ def build(a):
                 put('manifest','root',m)
                 for k,q,v in writes:put(k,q,v)
                 c.commit()
+                # Preserve the original checkpoint's room before appending
+                # bounded optional projection. A full old build is not
+                # rejected solely for an oversized compact supplement.
+                if compact and Path(tmp).stat().st_size+3*compact_size+4*1024*1024<=MAX_INDEX:
+                    before_logical=logical
+                    for k,q,v in compact:put(k,q,v)
+                    c.commit()
+                    if Path(tmp).stat().st_size>MAX_INDEX:
+                        c.executemany('DELETE FROM records WHERE kind=? AND id=?',[(k,q)for k,q,_ in compact]);c.commit();c.execute('VACUUM')
+                        logical=before_logical;compact=[];compact_status='unavailable_bound'
+                    else:compact_status='built_exact_projection'
+                else:
+                    compact=[];compact_status='unavailable_bound'if compact_status=='prepared'else compact_status
+
             finally:c.close()
             need(Path(tmp).stat().st_size<=MAX_INDEX,'E_RESOURCE','derived cache index size limit')
             with open(tmp,'rb')as f:os.fsync(f.fileno())
@@ -506,7 +533,7 @@ def build(a):
             try:os.fsync(dirfd)
             finally:os.close(dirfd)
         finally:os.unlink(tmp)
-        return {'ok':True,'status':status,'program':pin,'manifest':m,**stats,'source_canonical_bytes_verified':len(raw),'index_bytes':path.stat().st_size,'candidate_index_bytes_written':candidate_bytes,'records_written':1+len(writes),'logical_payload_bytes_written':logical}
+        return {'ok':True,'status':status,'program':pin,'manifest':m,**stats,'source_canonical_bytes_verified':len(raw),'index_bytes':path.stat().st_size,'candidate_index_bytes_written':candidate_bytes,'records_written':1+len(writes)+len(compact),'logical_payload_bytes_written':logical,'compact_projection_status':compact_status,'compact_records_written':len(compact),'compact_logical_payload_bytes_written':compact_size if compact else 0}
     finally:
         if base:base.close()
 
@@ -698,6 +725,7 @@ def special_read(root,key,pin,r):
 
 def query(a):
     root=cache_root(a.cache_dir,False);key=keyfile(root,False);pin=pincheck(read_small(a.pin));r=read_small(a.request_file)if a.request_file else parse_small(a.request)
+    if isinstance(r,dict)and r.get('relation')=='compact-context':return compactmeta.query(root,key,pin,r,engines,token,connect_ro,verified,hexhash,MAX_DEFS)
     if isinstance(r,dict)and r.get('relation') in (*standard_adapter.special.RELATIONS,'statement-block','statement-node-history','definition-history','copy-target-origin','copy-source-history','copy-audit-history',*crossmeta.RELATIONS,*signaturemeta.RELATIONS,*movemeta.RELATIONS):return special_read(root,key,pin,r)
     if isinstance(r,dict)and r.get('relation') in ('role-record','role-field'):return role_read(root,key,pin,r)
     if isinstance(r,dict)and r.get('relation') in ('signature','definition','node','node-list','anchor','call'):return local_read(root,key,pin,r)
