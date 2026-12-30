@@ -22,6 +22,10 @@ bind --help 的独立实际对照由25744字符降为535字符；完整旧帮助
 
 [查看、修改、预览、提交](v24/bind-v117-source-local-text-edit/README.md)：实际从原本地冷文本工程进入同一 Store，变更一个稳定节点，原 Gate3 通过 r2。同一原依赖锁、原规则及类型保持，成功新 Pin 和 head_program 一致。任意多结构文本仍未支持。
 
+## 本地源码工程的桌面 IDE
+
+[原生桌面附加入口及中文操作说明](v24/bind-v121-source-local-desktop/README.zh-CN.md)：与同一 V121 CLI 和冻结 Bind 0.1 配合，真实无界面控制器已完成双库工程读取、错误拒绝、正确 Gate/CAS 提交及实际运行。未验收 Tk 窗口绘制与点击；不覆盖原官方桌面入口。
+
 ## AI 编辑少看无关输出
 
 [精简回执](v24/bind-v116-compact-receipt/README.md) 可将同一真实两库原回执投影从 213,080 → 2,262 字节、226,619 → 3,396 字节；另存原完整证据、准确新 Pin 与原执行门禁。输出字节数不是 Token。

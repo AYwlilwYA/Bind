@@ -1,0 +1,127 @@
+{
+  "addon_entry": "v24/bind-v121-source-local-desktop/desktop_ide.py",
+  "addon_invocation_requires": [
+    "--source-local",
+    "--bind",
+    "v24/bind-public-cli-release-v121-next/bind"
+  ],
+  "addon_sources": [
+    {
+      "bytes": 54322,
+      "mode": "0o755",
+      "path": "v24/bind-v121-source-local-desktop/desktop_ide.py",
+      "sha256": "1b93c649948828e4dc4aece3d950c021e1e4b430567b46a82d6cfe8c61df0d70"
+    },
+    {
+      "bytes": 28154,
+      "mode": "0o644",
+      "path": "v24/bind-v121-source-local-desktop/desktop_source_local.py",
+      "sha256": "f8df0e08e90f26da1500b13fbc91642da66155959d74128c2527022f7c92dfa6"
+    }
+  ],
+  "base_source_commit": "0fec4075ef22144966ff32296b9af59fceb07b0e",
+  "base_source_lock": {
+    "path": "v24/SOURCE-LOCK-V121.json",
+    "selected_original_sources": 1702,
+    "sha256": "6623fc565e2949537ca2b3c4779a18329af8cb1fe48393dca0701a9ca966435b"
+  },
+  "base_tree": "139383dc7d15cc7d2b6c5b94d4ea32633f2d7163",
+  "language_standard": "bind-0.1",
+  "original_cli": "v24/bind-public-cli-release-v121-next/bind",
+  "original_official_desktop_unchanged": "v24/bind-public-cli-release-v121-next/desktop_ide.py",
+  "original_source_dependencies": [
+    {
+      "bytes": 294849,
+      "installed_relative_path": "bind-public-cli-release-v121-next/bind",
+      "mode": "0o755",
+      "public_path": "v24/bind-public-cli-release-v121-next/bind",
+      "sha256": "6ac60256d4a277190a12c6cb39ac86f6fe34fae2b4002c71d0d31ee782d99ce6"
+    },
+    {
+      "bytes": 53926,
+      "installed_relative_path": "bind-public-cli-release-v121-next/desktop_ide.py",
+      "mode": "0o755",
+      "public_path": "v24/bind-public-cli-release-v121-next/desktop_ide.py",
+      "sha256": "7ca596397a957d59054d42cf686cef1856b32b4e89cb9f4cece1de0693269037"
+    },
+    {
+      "bytes": 24716,
+      "installed_relative_path": "bind-public-cli-release-v121-next/source_local_workspace.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v121-next/source_local_workspace.py",
+      "sha256": "cc64c591dddd749a1d35e4833a0fbbaf0b75d2e062b34d0cb9bb1ca628b2139a"
+    },
+    {
+      "bytes": 6400,
+      "installed_relative_path": "bind-public-cli-release-v121-next/source_local_text_edit.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v121-next/source_local_text_edit.py",
+      "sha256": "82516b139fcb17e85bd2f14f5dea392a184a548c1cd8f5fdb2f4516c901ea6f7"
+    },
+    {
+      "bytes": 11948,
+      "installed_relative_path": "bind-public-cli-release-v121-next/source_local_text.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v121-next/source_local_text.py",
+      "sha256": "85d8da8ecbcb75883fafd1f3e40bd1d6d8b9c824dea24b2505a664c5c85743a7"
+    },
+    {
+      "bytes": 10587,
+      "installed_relative_path": "bind-public-cli-release-v121-next/source_local_locked.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v121-next/source_local_locked.py",
+      "sha256": "874e319637bd6705273df9684c06b203b9d0adf434728cf45327c0ac4cd4c9f8"
+    },
+    {
+      "bytes": 9921,
+      "installed_relative_path": "bind-public-cli-release-v121-next/source_core_build.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v121-next/source_core_build.py",
+      "sha256": "79d783401d9fefd4dca8d6dda2c3e823edb119bc0b2e598a0365ccd82d7cbfa6"
+    },
+    {
+      "bytes": 13390,
+      "installed_relative_path": "bind-public-cli-release-v121-next/SOURCE-CORE-INPUTS.json",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v121-next/SOURCE-CORE-INPUTS.json",
+      "sha256": "374457c92d398ad8accf878bcebd2e0ad9c4c4e7f6ce3e3e36815e2e20f36ef5"
+    },
+    {
+      "bytes": 17303,
+      "installed_relative_path": "bind-public-cli-release-v121-next/standard_structural_text.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v121-next/standard_structural_text.py",
+      "sha256": "80ae6460ad17483fbb7729dba1c8fb34959616cbd1f20b6c3c37da80655eec41"
+    },
+    {
+      "bytes": 17383,
+      "installed_relative_path": "bind-public-cli-release-v121-next/standard_text_leaf_edit.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v121-next/standard_text_leaf_edit.py",
+      "sha256": "19dc302994ac9b0595145c8bade496d2cde92a7e08fff3cdf143c6fe3121a6bb"
+    },
+    {
+      "bytes": 17561,
+      "installed_relative_path": "bind-public-cli-release-v121-next/text_compact_receipt.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v121-next/text_compact_receipt.py",
+      "sha256": "2774406cd3ef8288490981c7b85bcfe612474c64a2dbfb7517723f27c59ed32d"
+    },
+    {
+      "bytes": 17770,
+      "installed_relative_path": "bind-public-cli-release-v121-next/cli_receipt_help.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v121-next/cli_receipt_help.py",
+      "sha256": "3befbee0027b56ea443a6b9636f7b74cfa40f73d444d20de62e2131a3757da12"
+    },
+    {
+      "bytes": 62791,
+      "installed_relative_path": "bind-public-cli-release-v121-next/project_quickstart.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v121-next/project_quickstart.py",
+      "sha256": "cf3369dd81cfa18eee2d4be68a9c64055093008912d124d339d17e629ab39c02"
+    }
+  ],
+  "schema": "bind.v121.native-source-local-desktop-addon-v1",
+  "scope": "source-only addon, exact existing V121 CLI/local-source routes; no duplicated base source tree, no new profile/core/installed kit or authority; assessed headless original two-library controller workflow, not actual Tk display"
+}
