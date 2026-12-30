@@ -4,7 +4,7 @@ All execution, source identity, independent policy and acceptance are original
 local Bind CLI operations. No persisted project model or guessed scope.
 """
 from __future__ import annotations
-import argparse,hashlib,json,os,re,stat,subprocess,sys,tempfile,uuid,threading,queue
+import argparse,hashlib,json,os,re,stat,subprocess,sys,tempfile,uuid,threading,queue,copy
 from pathlib import Path
 
 STANDARD='bind-0.1'
@@ -75,7 +75,7 @@ class DesktopController:
     """Headless testable UI controller; all authority calls remain original CLI."""
     def __init__(self,bind:Path):
         self.bind=Path(bind).resolve(strict=True);need(self.bind.is_file()and os.access(self.bind,os.X_OK),'E_INSTALL','需要已安装的本机 Bind CLI')
-        self.root=self.bind.parent.parent;self.directory=None;self.pin_path=None;self.pin=None;self.cap=None;self.nav=None;self.current_definition=None;self.view=None;self.pending=None;self.edit_enabled=False;self.stale=False
+        self.root=self.bind.parent.parent;self.directory=None;self.pin_path=None;self.pin=None;self.cap=None;self.nav=None;self.current_definition=None;self.view=None;self.pending=None;self.edit_enabled=False;self.stale=False;self.clipboard=None
         self.info=self._call(None,'project','doctor',allow_stale=False)
         need(Path(self.info.get('current_cli','')).resolve()==self.bind,'E_INSTALL','不是当前精确安装 CLI')
     def _call(self,cwd,*args,allow_stale=True):
@@ -88,7 +88,7 @@ class DesktopController:
         if z.returncode or x.get('ok')is not True:
             code=str(x.get('code','E_ENGINE'))
             if allow_stale and code in ('E_STALE','E_PIN_PUBLISH_AFTER_COMMIT'):
-                self.stale=True;self.pending=None;self.edit_enabled=False
+                self.stale=True;self.pending=None;self.edit_enabled=False;self.clipboard=None
             raise IDEError(code,str(x.get('error',x.get('message','原 CLI 拒绝'))),x)
         return x
     def _outside(self,path):
@@ -129,7 +129,7 @@ class DesktopController:
         p=safe_pin(read_json(pp));cap=self._call(d,'project','doctor','--workspace',d/'workspace.json','--pin',pp,allow_stale=False)
         need(cap.get('program')==p and cap['capabilities']['capability_query_read_only']is True and cap['capabilities']['authorization_granted']is False,'E_PIN','原已接受能力与精确版本不符')
         nav=self._query_at(d,pp,p,{'relation':'standard-workbench-navigation','offset':0,'limit':48,'max_bytes':65536},allow_stale=False)
-        self.directory=d;self.pin_path=pp;self.pin=p;self.cap=cap['capabilities'];self.nav=nav;self.pending=None;self.edit_enabled=False;self.stale=False;self.current_definition=None;self.view=None
+        self.directory=d;self.pin_path=pp;self.pin=p;self.cap=cap['capabilities'];self.nav=nav;self.pending=None;self.edit_enabled=False;self.stale=False;self.current_definition=None;self.view=None;self.clipboard=None
         return nav
     def current_pin(self,confirmed):
         need(self.directory is not None and confirmed is True,'E_APPROVAL','明确读取实际当前版本并保存到新的 Pin 文件')
@@ -224,6 +224,62 @@ class DesktopController:
         need(a['definition_id']==self.current_definition and a['node_sha']==r['node_sha'] and canonical(a['value'])==canonical(r['value']),'E_STALE','原调用身份已变化')
         v=a['value'];need(isinstance(v,dict) and v.get('op')=='call' and type(v.get('target'))is str,'E_SCOPE','只展开明确静态DefID调用')
         return self.definition(v['target'])
+    def copy_expression(self,node_id):
+        """Original same-Store, same ProgramPin typed expression graph template."""
+        self._edit();self.pending=None;self.clipboard=None
+        need(self.features('local_graph_clipboard'),'E_SCOPE','当前原图工程无同工程剪贴板能力')
+        need(self.view is not None,'E_REFERENCE','先选当前实际表达式')
+        rows=[r for r in self.view['nodes'] if r['node_id']==node_id]
+        need(len(rows)==1 and rows[0]['kind']=='expr','E_SCOPE','只复制实际表达式子树')
+        r=rows[0];a=self.query({'relation':'node','node_id':node_id})['node']
+        need(a['kind']=='expr' and a['definition_id']==self.current_definition and a['node_sha']==r['node_sha'] and canonical(a['value'])==canonical(r['value']),'E_STALE','原表达式变化，请重读')
+        sel={'kind':'expression','node_id':node_id};x=self.query({'relation':'standard-copy-graph','selection':sel});t=x['template']
+        need(t['schema']=='bind-graph-control-clipboard-template-v2' and t['source_program']==self.pin and t['selection']==sel and t['source_definition_id']==self.current_definition and t['kind']=='expression' and sha(t)==x['template_sha256'],'E_PIN','原剪贴板来源/指纹不符')
+        need(len(t['nodes'])>0 and len(t['nodes'])<=256,'E_BUDGET','桌面子树超出原有界范围')
+        self.clipboard={'template':copy.deepcopy(t),'template_sha256':x['template_sha256']}
+        return copy.deepcopy(self.clipboard)
+    def paste_destination(self,block_id):
+        self._edit();self.pending=None
+        need(self.clipboard is not None,'E_PENDING','先 Ctrl+C 复制实际表达式')
+        t=self.clipboard['template'];need(t['source_program']==self.pin and t['schema']=='bind-graph-control-clipboard-template-v2' and sha(t)==self.clipboard['template_sha256'],'E_STALE','剪贴板不是当前精确模板，重新复制')
+        need(not t['unknown_external'],'E_PENDING','外部局部引用类型/身份未知，不猜值')
+        need(self.view is not None,'E_SCOPE','选择实际目标函数和块')
+        rows=[r for r in self.view['nodes'] if r['node_id']==block_id]
+        need(len(rows)==1 and rows[0]['kind']=='block','E_SCOPE','选择实际目标操作组 BlockID')
+        b=self.query({'relation':'standard-block','block_id':block_id})
+        need(b['definition_id']==self.current_definition and b['block_sha256']==rows[0]['node_sha'] and b['path']==rows[0]['path'],'E_STALE','原目标块变化')
+        ids=[z['statement_id'] for z in b['statements']]
+        gaps=[{'index':i,'previous_statement_id':ids[i-1]if i else None,'next_statement_id':ids[i]if i<len(ids)else None}for i in range(len(ids)+1)]
+        meta=self.view['meta'];need(meta['locked_dependency']is False and meta['role_scoped']is False,'E_SCOPE','只粘贴到现自有普通定义')
+        need(all(v['type'] in ('i64','bool','text') for v in t['external_values']),'E_SCOPE','桌面剪贴板外部值只支持明确标量')
+        ports=[{'id':v['port_identity'],'name':v['name'],'type':v['type']}for v in meta['ports']]
+        return {'program':self.pin.copy(),'template_sha256':self.clipboard['template_sha256'],'block_id':block_id,'definition_id':b['definition_id'],'block_sha256':b['block_sha256'],'gaps':gaps,'external_values':copy.deepcopy(t['external_values']),'destination_ports':ports,'static_targets':copy.deepcopy(t['static_targets'])}
+    def preview_paste(self,offered,gap,bindings):
+        self._edit();self.pending=None
+        need(isinstance(offered,dict) and offered.get('program')==self.pin,'E_STALE','旧目标草案，重新读取')
+        cur=self.paste_destination(offered['block_id']);need(cur==offered,'E_STALE','剪贴板或原目标邻接变化')
+        need(type(gap)is int and 0<=gap<len(cur['gaps']),'E_INPUT','明确选择真实目标间隙')
+        fields={v['source_port_id']:v for v in cur['external_values']};need(type(bindings)is dict and set(bindings)==set(fields),'E_PENDING','每个原外部正式端口都须明确补线')
+        external=[]
+        for sid,v in fields.items():
+            z=bindings[sid];need(type(z)is dict and set(z)=={'mode','value'},'E_PENDING','明确端口或字面值')
+            if z['mode']=='port':
+                need(any(x['id']==z['value'] and x['type']==v['type'] for x in cur['destination_ports']),'E_SCOPE','目标端口未确认或类型不一致')
+                expr={'op':'ref','id':z['value']}
+            elif z['mode']=='literal':expr={'op':'const','value':typed_value(v['type'],z['value'])}
+            else:raise IDEError('E_PENDING','明确端口或字面值')
+            external.append({'source_port_id':sid,'value':expr})
+        dest={'block_id':cur['block_id'],'old_block_sha':cur['block_sha256'],**{k:v for k,v in cur['gaps'][gap].items()if k!='index'}}
+        t=self.clipboard['template'];design={'template':copy.deepcopy(t),'template_sha256':cur['template_sha256'],'destination':dest,'external_bindings':external}
+        x=self.query({'relation':'standard-paste-graph-draft','design':design});d=x['draft']
+        need(d['schema']=='bind-graph-control-clipboard-paste-draft-v2' and d['program']==self.pin and d['design']==design and sha(d)==x['draft_sha256'],'E_PIN','原粘贴草案身份不符')
+        req={'op':'standard_paste_graph_v1','design':design,'draft_sha256':x['draft_sha256']}
+        v=self._preview(req);c=v['change'];a=c['audit']
+        need(c['operation']=='paste_graph' and a['approval_copied']is False and a['template_sha256']==cur['template_sha256'] and a['source_program']==self.pin and a['destination']==dest,'E_PIN','原粘贴候选/来源不符')
+        source_ids={z['source_node_id'] for z in t['nodes']};old={z['source_node_id'] for z in a['node_mapping']};new=[z['new_node_id'] for z in a['node_mapping']]
+        need(old==source_ids and len(new)==len(old)==len(set(new)) and not (set(new)&source_ids) and set(new)<=set(a['allocated_node_ids']) and a['expression_result_binding'] is not None,'E_PIN','原新节点身份/表达式绑定异常')
+        self.pending={'request':req,'preview':v}
+        return {'candidate_revision':v['candidate_revision'],'candidate_source_sha256':v['candidate_source_sha256'],'audit':copy.deepcopy(a),'original_gate_pending':True,'approval_unchanged':True}
     def commit(self,confirmed):
         self._edit();need(confirmed is True and self.pending is not None,'E_APPROVAL','请先复核此精确预览并单独确认提交');p=self.pending;self.pending=None;v=self._preview(p['request']);old=p['preview']
         if not all(v[k]==old[k]for k in ('preview_token','candidate_source_sha256','approved_spec_sha256','candidate_revision')):
@@ -277,8 +333,8 @@ class DesktopWindow:
         self.status=tk.StringVar(value='默认只读 · 选择练习或打开已接受工程');ttk.Label(root,textvariable=self.status,wraplength=1000,padding=8).pack(fill='x')
         pane=ttk.Panedwindow(root,orient='horizontal');pane.pack(fill='both',expand=True,padx=8,pady=4)
         left=ttk.Frame(pane);pane.add(left,weight=1);ttk.Label(left,text='实际函数目录（分页）').pack(anchor='w');self.functions=tk.Listbox(left,exportselection=False,width=38);self.functions.pack(fill='both',expand=True);self.functions.bind('<<ListboxSelect>>',lambda e:self.perform(self.choose_function));ttk.Button(left,text='更多函数',command=lambda:self.perform(self.next_functions)).pack(fill='x');self.fids=[]
-        mid=ttk.Frame(pane);pane.add(mid,weight=3);self.title=tk.StringVar(value='选一个函数');ttk.Label(mid,textvariable=self.title,wraplength=640).pack(fill='x');ttk.Label(mid,text='图中连线仅表示规范源结构包含，不是推测的数据流。').pack(anchor='w');cf=ttk.Frame(mid);cf.pack(fill='both',expand=True);self.canvas=tk.Canvas(cf,background='#f5f8fb',highlightthickness=0,width=580);sb=ttk.Scrollbar(cf,orient='vertical',command=self.canvas.yview);self.canvas.configure(yscrollcommand=sb.set);self.canvas.pack(side='left',fill='both',expand=True);sb.pack(side='right',fill='y');ttk.Button(mid,text='更多操作节点',command=lambda:self.perform(self.next_nodes)).pack(fill='x')
-        detail=ttk.Frame(pane);pane.add(detail,weight=2);ttk.Label(detail,text='实际节点 / 参数 / 结果').pack(anchor='w');self.details=tk.Text(detail,height=19,width=37,wrap='word',state='disabled');self.details.pack(fill='both',expand=True);ttk.Button(detail,text='预览同类型常量修改',command=lambda:self.perform(self.preview)).pack(fill='x');ttk.Button(detail,text='新建函数并连接选中叶',command=lambda:self.perform(self.new_function)).pack(fill='x');ttk.Button(detail,text='展开真实调用函数',command=lambda:self.perform(self.expand)).pack(fill='x');ttk.Button(detail,text='确认原门禁提交',command=lambda:self.perform(self.commit)).pack(fill='x')
+        mid=ttk.Frame(pane);pane.add(mid,weight=3);self.title=tk.StringVar(value='选一个函数');ttk.Label(mid,textvariable=self.title,wraplength=640).pack(fill='x');ttk.Label(mid,text='图中连线仅表示规范源结构包含，不是推测的数据流。').pack(anchor='w');cf=ttk.Frame(mid);cf.pack(fill='both',expand=True);self.canvas=tk.Canvas(cf,background='#f5f8fb',highlightthickness=0,width=580);sb=ttk.Scrollbar(cf,orient='vertical',command=self.canvas.yview);self.canvas.configure(yscrollcommand=sb.set,takefocus=True);self.canvas.bind('<Control-c>',lambda e:self.clip_key(self.copy_graph));self.canvas.bind('<Control-v>',lambda e:self.clip_key(self.paste_graph));self.canvas.pack(side='left',fill='both',expand=True);sb.pack(side='right',fill='y');ttk.Button(mid,text='更多操作节点',command=lambda:self.perform(self.next_nodes)).pack(fill='x')
+        detail=ttk.Frame(pane);pane.add(detail,weight=2);ttk.Label(detail,text='实际节点 / 参数 / 结果').pack(anchor='w');self.details=tk.Text(detail,height=19,width=37,wrap='word',state='disabled');self.details.pack(fill='both',expand=True);ttk.Button(detail,text='预览同类型常量修改',command=lambda:self.perform(self.preview)).pack(fill='x');ttk.Button(detail,text='新建函数并连接选中叶',command=lambda:self.perform(self.new_function)).pack(fill='x');ttk.Button(detail,text='展开真实调用函数',command=lambda:self.perform(self.expand)).pack(fill='x');ttk.Button(detail,text='复制表达式 Ctrl+C',command=lambda:self.perform(self.copy_graph)).pack(fill='x');ttk.Button(detail,text='粘贴到操作组 Ctrl+V',command=lambda:self.perform(self.paste_graph)).pack(fill='x');ttk.Button(detail,text='确认原门禁提交',command=lambda:self.perform(self.commit)).pack(fill='x')
     def close_window(self):
         if self.worker.busy:
             self.msg.showinfo('请等待原操作','正在执行原 Bind 操作，不能关闭并假定提交已取消。等待实际回执后再关闭。',parent=self.root);return
@@ -362,7 +418,7 @@ class DesktopWindow:
             self.canvas.create_rectangle(x,y,x+360,y+40,fill=color,outline='#7691ac',tags=(tag,));self.canvas.create_text(x+8,y+20,anchor='w',text=n['node_id']+'  '+n['label'],width=345,tags=(tag,));self.canvas.tag_bind(tag,'<Button-1>',lambda e,n=n:self.perform(lambda:self.select_node(n)))
         self.canvas.configure(scrollregion=(0,0,620,max(300,len(ordered)*54+40)));self.notice(self.project_status())
     def select_node(self,n):
-        self.c.pending=None;self.selected=n;v=n['value'];text=n['node_id']+' · '+n['label']+'\n实际位置：'+' / '.join(map(str,n['path']))+'\n节点身份：'+n['node_sha'];
+        self.c.pending=None;self.canvas.focus_set();self.selected=n;v=n['value'];text=n['node_id']+' · '+n['label']+'\n实际位置：'+' / '.join(map(str,n['path']))+'\n节点身份：'+n['node_sha'];
         if isinstance(v,dict)and v.get('op')=='call':text+='\n实际调用目标：'+str(v.get('target'))+'\n有序实参 PortID：'+', '.join(str(q.get('port_id'))for q in v.get('args',[]))
         self.output(text);self.notice(self.project_status())
     def run_program(self):
@@ -429,6 +485,39 @@ class DesktopWindow:
     def expand(self):
         need(self.selected is not None,'E_REFERENCE','选择实际调用节点')
         self.render(self.c.expand_call(self.selected['node_id']))
+    def clip_key(self,operation):
+        # Only focus on graph canvas consumes Ctrl+C/V. Text widgets retain
+        # native text clipboard; no global system clipboard or cross-project transfer.
+        if self.root.focus_get()==self.canvas:
+            self.perform(operation);return 'break'
+    def copy_graph(self):
+        need(self.selected is not None,'E_REFERENCE','选择实际表达式子树')
+        q=self.c.copy_expression(self.selected['node_id']);t=q['template']
+        self.output('已复制原表达式 · 当前精确版本 '+str(t['source_program']['revision'])+'\n来源 '+t['source_definition_id']+'\n真实节点 '+str(len(t['nodes']))+'\n需明确补线：'+', '.join(v['name']+' ['+v['source_port_id']+']'for v in t['external_values'])+'\n原图未改；选择目标操作组，再 Ctrl+V。')
+        self.notice('本会话图形剪贴板，无新授权')
+    def paste_graph(self):
+        self.c.pending=None
+        need(self.selected is not None and self.selected['kind']=='block','E_REFERENCE','选择实际目标操作组（BlockID）')
+        d=self.c.paste_destination(self.selected['node_id'])
+        lines=['明确选择粘贴间隙；表达式将新建局部绑定（不是替换旧值）：']
+        lines += [str(v['index'])+'：'+str(v['previous_statement_id']or'块开始')+' → '+str(v['next_statement_id']or'块末尾')for v in d['gaps']]
+        idx=self.ask.askinteger('粘贴到真实间隙','\n'.join(lines),minvalue=0,maxvalue=len(d['gaps'])-1,parent=self.root)
+        if idx is None:return
+        values={}
+        for v in d['external_values']:
+            opts={str(i+1):x for i,x in enumerate([x for x in d['destination_ports']if x['type']==v['type']])}
+            question=v['name']+' ['+v['source_port_id']+']：明确补线（'+v['type']+'）\n0：字面值\n'+'\n'.join(k+'：'+x['name']+' ['+x['id']+']'for k,x in opts.items())
+            choice=self.ask.askstring('外部连接',question,parent=self.root)
+            if choice is None:return
+            need(choice=='0' or choice in opts,'E_PENDING','明确选择来源')
+            if choice=='0':
+                val=self.ask.askstring('字面值','明确填写 '+v['type']+' 值',parent=self.root)
+                if val is None:return
+                values[v['source_port_id']]={'mode':'literal','value':val}
+            else:values[v['source_port_id']]={'mode':'port','value':opts[choice]['id']}
+        z=self.c.preview_paste(d,idx,values);a=z['audit'];r=a['expression_result_binding']
+        self.output('待确认实际粘贴草案\n新局部绑定：'+r['new_name']+' ['+r['new_binding_node_id']+']\n原 → 新节点：\n'+'\n'.join(v['source_node_id']+' → '+v['new_node_id'] for v in a['node_mapping'])+'\n原正式端口全部明确补线；共享函数身份不复制。\n原批准不复制，完整 Gate 尚未运行。')
+        self.notice('仅静态粘贴预览，未提交')
     def commit(self):
         if self.msg.askyesno('确认原门禁提交','仅提交刚才精确预览；原独立规则全部通过才更新，否则原版本不动。确认？',parent=self.root):
             c=self.c
@@ -438,7 +527,7 @@ class DesktopWindow:
                     # Timeout/transport/unknown receipt cannot establish whether
                     # original CAS accepted. Block retry until explicit re-open.
                     if not isinstance(e,IDEError) or e.code in ('E_RESOURCE','E_ENGINE','E_GATE','E_PIN','E_VIEW_AFTER_CREATE'):
-                        c.stale=True;c.edit_enabled=False;c.pending=None
+                        c.stale=True;c.edit_enabled=False;c.pending=None;c.clipboard=None
                     raise
             def finish(x):
                 self.show_nav();self.notice('原门禁通过，新版本已接受；保存到新 Pin。旧 Pin 保留。')

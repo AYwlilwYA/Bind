@@ -1,0 +1,1 @@
+{"defines":{},"entry":"summary","files":["words.h","words.c","report.c"],"include_dirs":[],"project_id":"WordReport","schema":"bind-c-gcc14-reachable-ssa-project-v1","units":[{"id":"words","path":"words.c"},{"id":"report","path":"report.c"}]}

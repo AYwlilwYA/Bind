@@ -3,10 +3,10 @@ from pathlib import Path
 import hashlib,os,sys,tempfile
 import direct_translation_candidate as direct
 from normalize_translation_candidate import NORMATIVE_SHA
-PINS={'clang_meta.py': '48e73315a01c91d9784a01d1e4214d7207b354f3157f8e45c3052858d41a4697', 'structured_switch.py': '3610dd715da49be28cae516f4bba91481c8245fdc3b37e84cca7745cd94022c7'}
+PINS={'clang_meta.py': '48e73315a01c91d9784a01d1e4214d7207b354f3157f8e45c3052858d41a4697', 'structured_switch.py': 'e506128d672399275f6dcbbed87867a50d0247c43c5758c5df74b239d803634c'}
 def h(b):return hashlib.sha256(b).hexdigest()
 def invoke(a,*,root,bounded,need,canon,parse,preflight,publish_files):
- component=root/'bind-c-structured-switch-project-v81'
+ component=root/'bind-c-structured-control-project-v102'
  for n,s in PINS.items():need((component/n).is_file()and h((component/n).read_bytes())==s,'E_ENGINE','exact C switch source-set frontend differs')
  need(not any(n.removesuffix('.py')in sys.modules for n in PINS),'E_ENGINE','fresh isolated official C frontend')
  sys.path.insert(0,str(component));import structured_switch as I

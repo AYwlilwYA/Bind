@@ -720,6 +720,8 @@ def parser():
     standard_ordinary_connection_goal_repair.register(subs)
     import standard_structured_root_goal_repair
     standard_structured_root_goal_repair.register(subs)
+    import standard_locked_typed_goal_review
+    standard_locked_typed_goal_review.register(subs)
     import standard_multi_connection_goal_repair
     standard_multi_connection_goal_repair.register(subs)
     import standard_branch_coverage
@@ -1868,6 +1870,9 @@ def main():
     if args.command=='standard-branch-coverage':
         import standard_branch_coverage
         return standard_branch_coverage.invoke(args,Workspace,exact_config,read_json,HERE/'bind')
+    if args.command=='standard-locked-typed-goal-review':
+        import standard_locked_typed_goal_review
+        return standard_locked_typed_goal_review.invoke(args,Workspace,exact_config,read_json,HERE/'bind')
     if args.command=='standard-structured-root-goal-repair':
         import standard_structured_root_goal_repair
         return standard_structured_root_goal_repair.invoke(args,Workspace,exact_config,read_json,HERE/'bind')

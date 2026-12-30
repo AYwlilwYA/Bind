@@ -1,0 +1,8 @@
+"kind","po","sku","status","ordered_grams","received_grams","receipt_count","actual_cents","expected_cents","variance_cents","receipt"
+"order","P-1","A","EXACT","1000","1000","2","200","200","0",""
+"order","P-2","B","PARTIAL","3000","1000","1","50","50","0",""
+"order","P-3","C","OVER","4","6","1","2","2","0",""
+"order","P-4","A","OPEN","1000","0","0","0","0","0",""
+"issue","P-1","A","PRICE_MISMATCH","","","","","","","R-2"
+"issue","NO","B","UNKNOWN_PO","","","","","","","R-5"
+"issue","P-3","A","SKU_MISMATCH","","","","","","","R-6"

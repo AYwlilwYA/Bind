@@ -21,6 +21,8 @@ def register(subs):
             p.add_argument('--node-path',help='exact current definition-relative semantic locator JSON (not permanent NodeID)')
             p.add_argument('--expected-node-sha',help='optional exact node fingerprint; requires node path')
             p.add_argument('--show-map',action='store_true',help='show all aliases available from this pin')
+            p.add_argument('--node-id',help='exact original standard stable NodeID (read-only)')
+            p.add_argument('--max-bytes',type=int,help='bounded ordinary standard structural text response; default 65536')
         else:p.add_argument('--text-file',type=Path,required=True)
         if op=='commit':p.add_argument('--preview-token',required=True)
 def read_text(p,need):
@@ -31,7 +33,7 @@ def read_text(p,need):
         need(len(b)<=4*1024*1024,'E_RESOURCE','text view exceeds limit');return b.decode('utf-8')
     finally:os.close(fd)
 def execute(args,Workspace,exact_config,read_json,file_pin,pin_validate,canon,sha,publish_files,need):
-    op=args.text_command;ws=None
+    op=args.text_command;ws=None;snapshot=None
     try:
         if getattr(args,'source',None):
             s=read_json(args.source);pin=file_pin(s)
@@ -43,8 +45,15 @@ def execute(args,Workspace,exact_config,read_json,file_pin,pin_validate,canon,sh
                 need(c.get('edit_profile')=='semantic-edit-v1','E_SCOPE','text edits require existing semantic-edit-v1 Project, no migration')
             ws=Workspace(c,write=op=='commit')
             pin=read_json(args.pin) if args.pin else ws.head_pin()
-            s=ws.read(pin)['source']
+            snapshot=ws.read(pin);s=snapshot['source']
         need(sha(s)==pin['source_sha256'],'E_PIN','source authority differs')
+        if isinstance(s,dict) and s.get('schema')=='bind-standard-bundle-v0.1':
+            need(snapshot is not None and op=='view','E_SCOPE','standard structural text is a read-only accepted ProgramPin projection, no textual roundtrip/edit or source alias')
+            renderer=Path(__file__).resolve().parent/'standard_structural_text.py'
+            need(renderer.is_file() and not renderer.is_symlink() and hashlib.sha256(renderer.read_bytes()).hexdigest()=='80ae6460ad17483fbb7729dba1c8fb34959616cbd1f20b6c3c37da80655eec41','E_ENGINE','exact current standard structural renderer differs')
+            import standard_structural_text
+            return standard_structural_text.execute(args,snapshot,pin,publish_files)
+        if op=='view':need(args.node_id is None and args.max_bytes is None,'E_SCOPE','stable NodeID/bounded response options require accepted standard direct structural projection')
         x=view.Projection(s);definition=args.definition
         if op=='view':
             node=None

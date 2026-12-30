@@ -1,0 +1,1 @@
+{"case":"Ok","value":[{"name":"release.bin","result":{"case":"Ok","value":{"case":"Matched","value":null}}},{"name":"metadata.txt","result":{"case":"Ok","value":{"case":"Matched","value":null}}},{"name":"empty.dat","result":{"case":"Ok","value":{"case":"Matched","value":null}}}]}

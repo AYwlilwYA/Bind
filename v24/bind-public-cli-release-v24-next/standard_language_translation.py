@@ -100,7 +100,7 @@ def invoke(a,*,root,bounded,need,canon,parse,legacy,core_identity,file_pin,pin_v
  need(a.output and not any((a.apply_to,a.pin,a.notes,a.notes_out,a.runtime_out,a.cpp_base_source,a.java_base_source,a.c_callback_base_source,a.c_struct_base_source)),'E_INPUT','standard translation outputs new candidates/derived projections only, no old authority or unrelated override')
  need(a.c_abi is None,'E_FOREIGN_ABI','use only explicit --source-abi in standard translation')
  if a.profile=='python-keyword-result-project-v1':
-  need(h((Path(__file__).resolve().parent/'python_keyword_cli.py').read_bytes())=='90923e8494aa9e0af9e635d84ef2c0153b23ec3f498adb9959accdef247f3271','E_ENGINE','exact CPython keyword result adapter differs')
+  need(h((Path(__file__).resolve().parent/'python_keyword_cli.py').read_bytes())=='5385463844c2d1a53c14328a65438240f72b1f01ec6b1a650e9166a85ac759ec','E_ENGINE','exact CPython keyword result adapter differs')
   import python_keyword_cli
   return python_keyword_cli.invoke(a,root=root,bounded=bounded,need=need,canon=canon,parse=parse,preflight=preflight,publish_files=publish_files)
  if a.profile=='python-closed-result-project-v1':
@@ -108,7 +108,7 @@ def invoke(a,*,root,bounded,need,canon,parse,legacy,core_identity,file_pin,pin_v
   import python_result_cli
   return python_result_cli.invoke(a,root=root,bounded=bounded,need=need,canon=canon,parse=parse,preflight=preflight,publish_files=publish_files)
  if a.profile=='c-lp64-structured-switch-project-v1':
-  need(h((Path(__file__).resolve().parent/'c_structured_switch_cli.py').read_bytes())=='b47a80aa1221163ddf30943473c0fae73abda49c0369dc9e6254ef12d1310b06','E_ENGINE','exact C structured switch source-set adapter differs')
+  need(h((Path(__file__).resolve().parent/'c_structured_switch_cli.py').read_bytes())=='3c1f5589eaf4d6c47abc54c03c7e84c96bbd99de97765860efe2af7715986da2','E_ENGINE','exact C structured switch source-set adapter differs')
   import c_structured_switch_cli
   return c_structured_switch_cli.invoke(a,root=root,bounded=bounded,need=need,canon=canon,parse=parse,preflight=preflight,publish_files=publish_files)
  if a.profile=='c-lp64-closed-callback-project-v1':

@@ -1,0 +1,1 @@
+{"defines":{},"entry":"run","files":["memory.h","memory.c","run.c"],"include_dirs":[],"project_id":"AliasDemo","schema":"bind-c-gcc14-byte-memory-project-v1","units":[{"id":"Memory","path":"memory.c"},{"id":"Run","path":"run.c"}]}
