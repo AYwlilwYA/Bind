@@ -16,7 +16,7 @@ bind --help 的独立实际对照由25744字符降为535字符；完整旧帮助
 
 [源码本地构建与普通多库开发](v24/bind-v115-source-local/README.md)：已实际从97份精确已审查公开源使用本机 GCC14.2 重新构建独立核心，真实 Binary + Varint 普通锁定项目原Gate3及同Store r2叶改原Gate3。用户 GCC12.2 未在本环境测试。当前源码本地入口仍采用独立显式引擎身份，不替换旧官方 Pin；新 [本地源码文本冷启动](v24/bind-v116-source-local-text/README.md) 实测真实两库程序直接从文本与独立规则建起，不写程序/规则/锁 JSON 或手算审核摘要。
 
-[本版源码及实测范围](v24/docs/V122-SOURCE-PREVIEW.zh-CN.md) · [14项原目标与当前状态](v24/bind-v120-docs/GOAL-MAP-V120.zh-CN.md) · [原冻结标准](v24/bind-v120-docs/BIND-0.1-STANDARD.zh-CN.md) · [当前CLI源码](v24/bind-public-cli-release-v122-next/) · [精确源清单](v24/SOURCE-LOCK-V122.json)。
+[本版源码及实测范围](v24/docs/V122-SOURCE-PREVIEW.zh-CN.md) · [V122 十四项目标最新状态](v24/docs/GOAL-MAP-V122.zh-CN.md) · [原目标历史状态](v24/bind-v120-docs/GOAL-MAP-V120.zh-CN.md) · [原冻结标准](v24/bind-v120-docs/BIND-0.1-STANDARD.zh-CN.md) · [当前CLI源码](v24/bind-public-cli-release-v122-next/) · [精确源清单](v24/SOURCE-LOCK-V122.json)。
 
 ## 本地源码核心直接编辑文字
 
