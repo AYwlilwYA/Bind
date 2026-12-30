@@ -22,6 +22,8 @@
 
 [V142 真实图形工作台入门与复制粘贴](v24/bind-v142-real-browser-graph-clipboard/README-GUI.zh-CN.md)：在原独立源码投影和当前真实 V142 工具链中，均以真实 Chromium 沙箱与 CSP 实际 Ctrl+C/V、端口绑定、复核/确认原 Gate4 得到 r2，再显式删除经 Gate4 得 r3 恢复原源码；旧22身份完好、新4退休，20次真实页面请求无错误。非通用 Ctrl+Z 或任意系统剪贴板。
 
+[闭合两函数 C 聚合循环双向研究](v24/bind-c-closed-aggregate-call-loop-research/README.zh-CN.md)：真实 GCC14/Clang19 从改动后的 C 重新导入新图，两个直接调用完整按值聚合结果传递；原/改各123组 C、UBSan C、VM、独立IR值/错误完全一致，39组实际行为变化，五个实际编译负例拒绝。公开包装未重新运行；非任意 C/原生ABI/Linux，不假定已纳入 V142 当前安装。
+
 [中型库存/订单应用与普通锁定规则演进](v24/bind-locked-inventory-epoch-research/README.zh-CN.md)：6模块12定义、真实96→128库存与128订单；独立研究原 Gate18 三代 r1→r2→r3（54项完整值），5304稳定节点、锁、历史及旧批准保留，源/独立IR一致。不会自动批准真实需求、写实际库存或迁移旧工程；源码附加研究，不是当前 V142 正式安装能力。
 
 ## 从零开始，不手写程序 JSON

@@ -914,6 +914,23 @@
         "Exact original verified V136 source projection and explicit separately reviewed new rule file, exact original preview, independent complete original Gate and atomic CAS."
       ],
       "task": "中型库存订单同一稳定图持续演进两次独立业务需求"
+    },
+    {
+      "availability": "actual_bounded_source_research_public_wrapper_not_replayed",
+      "docs": [
+        "v24/bind-c-closed-aggregate-call-loop-research/README.zh-CN.md",
+        "v24/bind-c-closed-aggregate-call-loop-research/DEPENDENCY-SCOPE.json"
+      ],
+      "evidence": "Actual independent pre-frozen 123 inputs original and edited, four actual routes normal C/UBSan C/Bind VM/checked IR full value/error equality, 39 actual behavior changes, fresh exact official GCC14+Clang19 AST/SSA new graph, five actual compiled rejection controls (four valid compiler metadata/unsupported importer, one Clang type refusal).",
+      "id": "closed_aggregate_call_loop_c_research",
+      "limits": [
+        "Exact bounded by-value aggregate natural-loop selected direct call topology, no general pointers/ABI/native/Linux, no C fuel/timing equivalence, no old identity migration; public wrapper not freshly replayed, not installed in current physical."
+      ],
+      "next_readonly_query": null,
+      "requirements": [
+        "Exact original verified V130 scoped checked tools, exact GCC14/cc1/libclang19/Python and system header identities; trusted isolated own fixture, no prior map/IR inputs to importer, no authorization."
+      ],
+      "task": "真实C两个直接函数调用、聚合返回和自然循环经编译器重新导入Bind"
     }
   ],
   "schema": "bind.current-capability-routes.navigation-v1",
@@ -939,7 +956,8 @@
       "V140 bounded natural-loop aggregate C roundtrip source addon",
       "V142 scoped real-browser graph clipboard source addon",
       "V142 scoped source-local automatic catalogue and current browser graph clipboard integration",
-      "Actual isolated medium inventory locked scalar rule epoch research source addon"
+      "Actual isolated medium inventory locked scalar rule epoch research source addon",
+      "Actual two direct C calls with by-value natural loop aggregate replay source addon"
     ],
     "core_source_revision": "V122",
     "last_delivered_verified_physical": "V136",

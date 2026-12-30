@@ -34,6 +34,8 @@
 
 | 中型库存/订单计划与独立规则改变 | 独立研究源码，旧V136普通锁定项目，已验证三代各原Gate18 | [应用与规则演进](v24/bind-locked-inventory-epoch-research/README.zh-CN.md)，不假设已装入V142、无真实库存写入或旧迁移 |
 
+| C 闭合两直接调用＋自然循环、聚合值双向转换 | 独立自有研究源码，原 exact V130 检查工具和官方 GCC14/libclang19 | [当前真实246输入×4路线](v24/bind-c-closed-aggregate-call-loop-research/README.zh-CN.md)，公开包装未重跑，不是通用 C/ABI/当前安装 |
+
 ## 有已核验工具包时：只需先问三个问题
 
 在已有真实工具包根目录，`BIND` 指实际 CLI 入口绝对路径。先按该包自己的说明执行完整身份校验，再执行：
