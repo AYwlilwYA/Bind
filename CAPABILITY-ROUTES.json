@@ -71,7 +71,7 @@
       "update"
     ]
   },
-  "current_goal_status_doc": "v24/docs/GOAL-PROGRESS-V138-V139.zh-CN.md",
+  "current_goal_status_doc": "v24/docs/GOAL-PROGRESS-V140.zh-CN.md",
   "current_verified_physical": {
     "actual_file_count_including_six_wrappers": 6985,
     "automatic_authority_migration": false,
@@ -111,11 +111,11 @@
   "goal_status_doc": "v24/docs/GOAL-MAP-V130.zh-CN.md",
   "language_standard": "bind-0.1",
   "latest_source_addon": {
-    "docs": "v24/bind-v139-aggregate-c-roundtrip/README.zh-CN.md",
+    "docs": "v24/bind-v140-aggregate-loop-c-roundtrip/README.zh-CN.md",
     "included_in_latest_verified_physical": false,
     "language_standard_unchanged": true,
-    "revision": "V139",
-    "source": "v24/bind-v139-aggregate-c-roundtrip/lower.py"
+    "revision": "V140",
+    "source": "v24/bind-v140-aggregate-loop-c-roundtrip/lower.py"
   },
   "prior_source_addon_v134": {
     "docs": "v24/bind-v134-table-alignment-library-catalog/README.zh-CN.md",
@@ -137,6 +137,13 @@
     "language_standard_unchanged": true,
     "revision": "V137",
     "source": "v24/bind-v137-derived-c-value-target/emit_c_value.py"
+  },
+  "prior_source_addon_v139": {
+    "docs": "v24/bind-v139-aggregate-c-roundtrip/README.zh-CN.md",
+    "included_in_latest_verified_physical": false,
+    "language_standard_unchanged": true,
+    "revision": "V139",
+    "source": "v24/bind-v139-aggregate-c-roundtrip/lower.py"
   },
   "prior_verified_checkpoint_v132": {
     "automatic_authority_migration": false,
@@ -825,6 +832,23 @@
         "Actual complete exact V136 tooling and original97 source, genuine local compiler/runtime, new local attestation explicitly trusted, readable independent rules and original Gate/CAS."
       ],
       "task": "在真实 GCC/G++12.2 从源码建立自己的新双库工程"
+    },
+    {
+      "availability": "actual_source_only_bounded_single_natural_loop_roundtrip",
+      "docs": [
+        "v24/bind-v140-aggregate-loop-c-roundtrip/README.zh-CN.md",
+        "v24/bind-v140-aggregate-loop-c-roundtrip/DEPENDENCY-SCOPE.json"
+      ],
+      "evidence": "Actual official GCC14/Clang19 40 blocks/42 edges, genuine phi/aggregate memory; original and actual add→sub edited C each149 cases match actual new Bind Source VM and IR with pre-frozen full independent model; 40 changes, counts99/21/29 vs89/21/39, exact full suffix and error precedence. Fresh source subset regenerates C and both7 check artifacts exactly, not fresh 298 execution.",
+      "id": "aggregate_loop_c_roundtrip_v140",
+      "limits": [
+        "One proven initialized by-value natural loop over u8 list n≤16385, max-list test count0/1/2; signed i64 count and checked index/arith/put/increment; no arbitrary C, ABI/native/full V137/fuel equality or Linux."
+      ],
+      "next_readonly_query": null,
+      "requirements": [
+        "Exact V130 trusted original check tools, actual pinned GCC14 and libclang19; fresh C/header actual official metadata, no former graph/map restoration."
+      ],
+      "task": "真实 C 自然循环编辑后重新导入完整聚合值图"
     }
   ],
   "schema": "bind.current-capability-routes.navigation-v1",
@@ -846,7 +870,8 @@
       "V137 derived C value target",
       "V136 automatic exact catalogue cold text",
       "V138 bounded diagnostic path synthesis source addon",
-      "V139 bounded aggregate C roundtrip source addon"
+      "V139 bounded aggregate C roundtrip source addon",
+      "V140 bounded natural-loop aggregate C roundtrip source addon"
     ],
     "core_source_revision": "V122",
     "last_delivered_verified_physical": "V136",
