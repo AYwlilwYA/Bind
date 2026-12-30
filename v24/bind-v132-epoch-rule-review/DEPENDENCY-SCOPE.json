@@ -1,0 +1,35 @@
+{
+  "active_cli_sha256": "ac80df3452fe62408397502ee5885a3a1bc10fa05b6517178e8bc8e8ce737f94",
+  "base_source": "v24/bind-v130-ordinary-readable-run/cli_payload/project_quickstart.py",
+  "base_source_sha256": "1413211674cf21afaa10c6441bac13c75846df34fc68e78030ba69828b4b733f",
+  "checkpoint": {
+    "archive_bytes": 6039618,
+    "archive_sha256": "b09d7493b7bf52d1374536020d5b1c7cb45637a6861e980c66fc2cc9932a2173",
+    "explicit_pair_only": true,
+    "original_adjacent_tool_unchanged": true,
+    "public_archive_included": false,
+    "script": "scoped_checkpoint_v130_to_v132.py",
+    "script_sha256": "6424c19ac1ecace90d76eb9301968112d85ae9ad070694f85d16ca8032726815"
+  },
+  "new_modules": {
+    "project_epoch_rules_review.py": "30f9a843374e4541c76840ca06cb3e9152a5f2262970f5e18e988ba0c49b1e4e",
+    "project_quickstart.py": "9ce25befe9ffd9fcefb713ddc9929dcc35a4640a35d001e62d4db69efae068a6"
+  },
+  "old_transition_review_sha256": "73a1db0f9c4f5db375a83d1acce3420d2095655d856f4d0d428639fe0ae9648a",
+  "physical_base": {
+    "formal_sha256": "239b248965c64292cf624890ca628ee443d3dc32ab7379c795aeb877133a0921",
+    "receipt_sha256": "2b3e422b382dff85fa8171176ffd1a1cf0d5afb34491c64b29404867e1883c2a",
+    "release": 130,
+    "scope_sha256": "652a0a9cb48105719390183a9e16bd5872f82321bf09b36f4e703f88c70ed5eb"
+  },
+  "physical_target": {
+    "formal_sha256": "b34302d0a9ff305b492de4b1e861e38f6ca6838849dc4267422bb419f5081985",
+    "receipt_sha256": "b82ef4147d28fe22d93e1bdcdcb7d61ad6a7a9dc03ba8fbbb682049736550d12",
+    "release": 132,
+    "scope_sha256": "8671a2c045010b77be065901cc988d883eb5dc6f57208839d2b9f4dd1dc6011d",
+    "selected_files": 5901
+  },
+  "schema": "bind-v132-epoch-rule-review-source-addon-v1",
+  "scope": "Original same frozen Bind, current exact trusted local epoch read-only review, original ordinary gate/CAS; actual final physical candidate validated in finite independent research. No arbitrary adapter or production approval/automatic migration.",
+  "standard": "bind-0.1"
+}

@@ -1,6 +1,6 @@
-# 今天该用哪个 Bind？（V130 当前物理工具及 V131 源码附加能力，标准 Bind 0.1）
+# 今天该用哪个 Bind？（V132 当前物理工具及 V133 源码附加能力，标准 Bind 0.1）
 
-**有正式工具包时首次开发优先使用已收到、核验的 V130 当前范围工具包。** V116 原安装与入口仍可独立使用。GitHub 基础 CLI 源码为 V122，V130 累计七模块与 V127 目标模块已经在新的真实物理安装中验收。仍是一种冻结语言 Bind 0.1，不是旧工程自动迁移或公开二进制下载。[当前物理验收、证据和限制](v24/docs/V130-PHYSICAL-CHECKPOINT.zh-CN.md)。
+**新工程优先采用已收到并核验的 V132 当前范围工具包；V130 原完整包仍可独立使用。** 已验证由精确 V130 全新解压、应用约 6 MB [V132 独立 checkpoint](v24/bind-v132-epoch-rule-review/README.zh-CN.md)，原安装不覆盖。新普通规则时期审阅已真实通过。GitHub 基础 CLI 源码 V122，V130/V132 的物理工具链与独立 V131/V133 源码附加能力分开；没有把旧工程 locator 自动迁移。仍是冻结 Bind 0.1。
 
 | 你想做什么 | 先用哪个入口 | 接下来读哪里 |
 |---|---|---|
@@ -16,6 +16,8 @@
 | 将满足有限逐路径证明的无环图生成 C，再导入 | V126 独立脚本；原精确 V116/V37、V123 admission 与 V125 结构解码；不需要旧 origin 白名单 | [无环反向说明](v24/bind-v126-readonly-acyclic-reverse/README.zh-CN.md)，最大32可达块、最多一条件分支，非任意 C/循环 |
 | 普通已接受锁定纯值工程使用可读输入 | V130 实际安装的原顶层 run --args-text；实际仅原 V37 当前默认单入口 | [V130 普通可读参数](v24/bind-v130-ordinary-readable-run/README.zh-CN.md)。实际安装的 project run 委托已通过，旧 JSON 与本机源码路线保留 |
 | 原仓库真实 C UTF-8／小端读取及闭合跨函数导入 | V131 独立限定源工具，原精确 V116 物理 scope/正式清单与固定 GCC14/系统头锁；不随 V130 实物自动提供 | [V131 固定来源实测](v24/bind-v131-fixed-repo-readonly-codec/README.zh-CN.md)，四路线1509例一致，不含原 decoder 的结构体输出写入或任意 C |
+| 已有规则时期工程，需要独立审阅新规则 | V132 当前精确 `project rules --previous-workspace … --previous-pin … --policy …` | [实际新规则审阅](v24/bind-v132-epoch-rule-review/README.zh-CN.md)，实际只读比较、原 Gate/CAS，正确和错误预期的审阅不等于批准 |
+| 两份库存快照或订单表按复合键对齐 | V133 `Bind.Table.Alignment@1` 源码包，明确新依赖目录和精确锁（暂未纳入正式库目录） | [实际库存对账](v24/bind-v133-stdlib-table-alignment/README.zh-CN.md)，两侧重复完整拒绝、保留原行号与顺序，无宿主写入 |
 
 ## 有已核验工具包时：只需先问三个问题
 
@@ -49,3 +51,5 @@
 本导航基于 V129 附加能力已公开时的仓库状态：main `b265ebc4a84ca73855028a9bde73a806c97b2bd1` / tree `191150f1707badfa5ead1fb016b7d0edf2022445`，再附 V130 普通可读运行的实际源码投影路线。这是导航更新的历史基准，不是之后发布本导航的 Git HEAD。
 
 后续实物状态已更新：V130 当前范围独立安装已交付并实际核验，见[新验收说明](v24/docs/V130-PHYSICAL-CHECKPOINT.zh-CN.md)。上面的源码快照仍是历史导航依据。
+
+后续 V132 真正独立 checkpoint 已实际完成，V133 普通库仍为源码附加包；参见更新的[真实项目目标进展](v24/docs/GOAL-PROGRESS-V132-V133.zh-CN.md)。

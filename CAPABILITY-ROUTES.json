@@ -71,18 +71,22 @@
       "update"
     ]
   },
+  "current_goal_status_doc": "v24/docs/GOAL-PROGRESS-V132-V133.zh-CN.md",
   "current_verified_physical": {
-    "archive_sha256": "ae285f978b00a46374e93978be59ad49f9c0d8d3a5a27633a7c499bbcff0faa8",
     "automatic_authority_migration": false,
-    "docs": "v24/docs/V130-PHYSICAL-CHECKPOINT.zh-CN.md",
-    "fresh_extraction_checked": true,
-    "note": "Current verified scoped physical status supersedes older availability notes only in named bounded routes; exact Pin/actual capability remains authority.",
+    "base_release": "V130",
+    "checkpoint_archive_bytes": 6039618,
+    "checkpoint_archive_sha256": "b09d7493b7bf52d1374536020d5b1c7cb45637a6861e980c66fc2cc9932a2173",
+    "docs": "v24/bind-v132-epoch-rule-review/README.zh-CN.md",
+    "formal_sha256": "b34302d0a9ff305b492de4b1e861e38f6ca6838849dc4267422bb419f5081985",
+    "fresh_extraction_and_actual_atomic_update_from_V130": true,
+    "note": "Current verified scoped physical V132 fixes rules review; V130 actual route evidence remains historical verified and not relabeled as V132 complete regression.",
     "old_full_history_payload_verified": false,
     "platform": "Linux x86-64 exact current scoped checkpoint",
     "public_binary_download": false,
-    "public_source_base": "7f4ea45be2d64513a74ab4ad91e7726124d2a5d4",
-    "release": "V130",
-    "selected_files": 5374,
+    "release": "V132",
+    "scope_sha256": "8671a2c045010b77be065901cc988d883eb5dc6f57208839d2b9f4dd1dc6011d",
+    "selected_files": 5901,
     "standard": "bind-0.1"
   },
   "edit_authority": {
@@ -104,12 +108,25 @@
   "goal_status_doc": "v24/docs/GOAL-MAP-V130.zh-CN.md",
   "language_standard": "bind-0.1",
   "latest_source_addon": {
-    "docs": "v24/bind-v131-fixed-repo-readonly-codec/README.zh-CN.md",
+    "docs": "v24/bind-v133-stdlib-table-alignment/README.zh-CN.md",
     "included_in_latest_verified_physical": false,
     "language_standard_unchanged": true,
-    "revision": "V131",
-    "sha256": "efc6c89d57c3d902d645e963d49cd6cbff6c2079d22ec7c3535b3e28e78de1ac",
-    "source": "v24/bind-v131-fixed-repo-readonly-codec/fixed_codec.py"
+    "revision": "V133",
+    "source": "v24/bind-v133-stdlib-table-alignment/library/Bind.Table.Alignment@1.json"
+  },
+  "prior_verified_standalone": {
+    "archive_sha256": "ae285f978b00a46374e93978be59ad49f9c0d8d3a5a27633a7c499bbcff0faa8",
+    "automatic_authority_migration": false,
+    "docs": "v24/docs/V130-PHYSICAL-CHECKPOINT.zh-CN.md",
+    "fresh_extraction_checked": true,
+    "note": "Current verified scoped physical status supersedes older availability notes only in named bounded routes; exact Pin/actual capability remains authority.",
+    "old_full_history_payload_verified": false,
+    "platform": "Linux x86-64 exact current scoped checkpoint",
+    "public_binary_download": false,
+    "public_source_base": "7f4ea45be2d64513a74ab4ad91e7726124d2a5d4",
+    "release": "V130",
+    "selected_files": 5374,
+    "standard": "bind-0.1"
   },
   "routes": [
     {
@@ -576,6 +593,59 @@
         "Exact original public provider and two existing own headers; exact V116 scoped 4121 members plus formal/scope identity, V37 core, V137 independent batch and fixed GCC14/cc1, exact system-header lock. New external output path."
       ],
       "task": "原仓库真实C静态UTF-8/小端算法及闭合跨函数导入同一Bind图"
+    },
+    {
+      "availability": "verified_v132_current_scoped_physical_bounded_epoch",
+      "docs": [
+        "v24/bind-v132-epoch-rule-review/README.zh-CN.md",
+        "v24/bind-v132-epoch-rule-review/DEPENDENCY-SCOPE.json"
+      ],
+      "evidence": "Actual full V132 synthetic Gate3→4→5; correct/wrong review digests exact independent original, wrong E_VALIDATOR, correct Gate5/CAS, original history. Seven CLI negatives.",
+      "example_argv": [
+        "{BIND}",
+        "project",
+        "rules",
+        "--policy",
+        "{NEW_INDEPENDENT_RULES}",
+        "--previous-workspace",
+        "{EXACT_EPOCH_LOCATOR}",
+        "--previous-pin",
+        "{EXACT_CURRENT_PIN}"
+      ],
+      "id": "ordinary_epoch_rules_review_v132",
+      "limits": [
+        "Read-only comparison does not execute candidate, approve policy, or modify DB. Schema-valid wrong expected may receive a comparison; original explicit transition and full Gate/CAS mandatory. New actual CLI evidence for current fresh-batch adapter only."
+      ],
+      "next_readonly_query": [
+        "{BIND}",
+        "project",
+        "guide",
+        "--route",
+        "project/rules",
+        "--limit",
+        "8"
+      ],
+      "requirements": [
+        "Verified exact current V132 install; explicit original current epoch locator/Pin, original policy-transition permission, independently authored new policy. No old path migration."
+      ],
+      "task": "当前规则时期切换前审阅真实新旧独立规则"
+    },
+    {
+      "availability": "actual_ordinary_pure_library_addon_not_current_catalog_installed",
+      "docs": [
+        "v24/bind-v133-stdlib-table-alignment/README.zh-CN.md",
+        "v24/bind-v133-stdlib-table-alignment/DEPENDENCY-SCOPE.json"
+      ],
+      "evidence": "41 actual source/independent IR values and steps equal; original fresh Gate8 accepted separate synthetic, medium96/128 yields144 rows and quantity delta −1852; prior physical unchanged.",
+      "id": "table_alignment_v133",
+      "limits": [
+        "Two sides max128 rows, compound key width1..4, positive per-side unique row ID, components nonempty <=128 UTF-8 bytes. Duplicate/invalid returns both diagnostics; deterministic matching not first duplicate, not database index; no host/data updates. Not current formal catalog entry or native test."
+      ],
+      "next_readonly_query": null,
+      "requirements": [
+        "Existing exact V130 physical CLI/core, separate reviewed four original library dependencies plus new library/lock and explicit package entry. No overwrite/host access."
+      ],
+      "task": "复合键双快照稳定对齐与库存数量变化"
     }
   ],
   "schema": "bind.current-capability-routes.navigation-v1",
