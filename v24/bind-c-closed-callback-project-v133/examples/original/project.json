@@ -1,0 +1,1 @@
+{"files":{"order.c":"451f4526d5570673b464816a98c7b8644f7a86a7ae7b4886489dcbcd3c72b174","rank.c":"25d8c3b7132a542dc18af32118bd62ac1d213bc8aeebf918ad2fb21aa07ac79b","sort_api.h":"bb67433c8d944e1a4c906c0dbc00b94017efed542b5c07f8a2c3f611b2642547"},"header":"sort_api.h","schema":"bind-c-closed-callback-project-v1","targets":["ascending","descending"]}
