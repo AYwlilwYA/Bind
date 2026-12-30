@@ -1,6 +1,8 @@
-# 今天该用哪个 Bind？（V142 当前已验收工具、V135–V140 独立源工具，标准 Bind 0.1）
+# 今天该用哪个 Bind？（V143 当前已验收工具、V135–V140 独立源工具，标准 Bind 0.1）
 
-**V142 当前真实工具链已验收[本机自动准备双库、真实图形小提交](v24/docs/V142-PHYSICAL-CHECKPOINT.zh-CN.md)；V136→V142 [约6.6 MB独立更新源码及说明](v24/bind-v142-scoped-checkpoint/README.zh-CN.md) 已从原V130完整ZIP顺序重建实测；旧 V136 保留。**
+**V143 当前正式范围已验收[类型化 match、普通锁定业务规则演进及本机/图形工具复验](v24/docs/V143-PHYSICAL-CHECKPOINT.zh-CN.md)。V142→V143 增量待实际更新验证；已实测 V136→V142 用户原更新不变。**
+
+**V142 历史真实工具链已验收[本机自动准备双库、真实图形小提交](v24/docs/V142-PHYSICAL-CHECKPOINT.zh-CN.md)；V136→V142 [约6.6 MB独立更新源码及说明](v24/bind-v142-scoped-checkpoint/README.zh-CN.md) 已从原V130完整ZIP顺序重建实测；旧 V136 保留。**
 
 **V136 历史真实安装已验收自动库准备与文本维护；从 V134 的[独立约6 MB增量更新](v24/bind-v136-scoped-checkpoint/README.zh-CN.md)全链实际验证；本仓库提供增量源码而不公开完整安装包；V134 工具链仍可从精确 V132 独立增量更新验证（[约6 MB更新源码与说明](v24/bind-v134-table-alignment-library-catalog/CHECKPOINT-V132-V134.zh-CN.md)；本仓库不提供完整物理包或公开二进制）。V130 原完整包仍可独立使用。** 已验证由精确 V130 全新解压、应用约 6 MB [V132 独立 checkpoint](v24/bind-v132-epoch-rule-review/README.zh-CN.md)，原安装不覆盖。新普通规则时期审阅已真实通过。GitHub 基础 CLI 源码 V122，V130/V132/V134 的物理工具链与独立 V131 源码附加能力分开；没有把旧工程 locator 自动迁移。仍是冻结 Bind 0.1。
 
@@ -30,11 +32,13 @@
 
 | 已生成的真实 C 列表更新循环做 checked add→sub 后再导入 | V140 独立源 addon，精确 V130、GCC14、libclang19 | [298真实 C/VM/IR、40变化](v24/bind-v140-aggregate-loop-c-roundtrip/README.zh-CN.md)，单自然循环有界值，不是任意循环/ABI |
 
-| 图形工作台用键盘复制粘贴并真正小提交 | 当前已验收 V142，两个 JS 修正及真实浏览器操作（旧 V136 原物理不覆盖） | [真实浏览器操作入门](v24/bind-v142-real-browser-graph-clipboard/README-GUI.zh-CN.md)，原Gate4/CAS与显式删除逆向，不是通用撤销 |
+| 图形工作台用键盘复制粘贴并真正小提交 | 当前已验收 V143，两个 JS 修正及真实浏览器操作（旧 V136 原物理不覆盖） | [真实浏览器操作入门](v24/bind-v142-real-browser-graph-clipboard/README-GUI.zh-CN.md)，原Gate4/CAS与显式删除逆向，不是通用撤销 |
 
-| 中型库存/订单计划与独立规则改变 | 独立研究源码，旧V136普通锁定项目，已验证三代各原Gate18 | [应用与规则演进](v24/bind-locked-inventory-epoch-research/README.zh-CN.md)，不假设已装入V142、无真实库存写入或旧迁移 |
+| 中型库存/订单计划与独立规则改变 | V143 独立当前工具链，普通锁定纯值工程独立规则演进；历史研究源也独立保留 | [应用与规则演进](v24/bind-locked-inventory-epoch-research/README.zh-CN.md)，当前 V143 同类新研究实际三代各 Gate18；无真实库存写入或旧迁移 |
 
 | C 闭合两直接调用＋自然循环、聚合值双向转换 | 独立自有研究源码，原 exact V130 检查工具和官方 GCC14/libclang19 | [当前真实246输入×4路线](v24/bind-c-closed-aggregate-call-loop-research/README.zh-CN.md)，公开包装未重跑，不是通用 C/ABI/当前安装 |
+
+| 从短文本写类型化 match 并处理中间结果 | V143 当前普通以及 source-local 自动多库创建，原完整独立 Gate、稳定小提交 | [V143 真实从零入口](v24/bind-v143-docs/START-HERE-V143.zh-CN.md)，已有有限显式 match 支持，不是任意结构编辑或多文本文件建项目 |
 
 ## 有已核验工具包时：只需先问三个问题
 

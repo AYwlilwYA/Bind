@@ -73,25 +73,20 @@
   },
   "current_goal_status_doc": "v24/docs/GOAL-MAP-V140.zh-CN.md",
   "current_verified_physical": {
-    "actual_file_count_including_six_wrappers": 7513,
+    "actual_file_count_including_six_wrappers": 8047,
     "automatic_authority_migration": false,
-    "base_release": "V136",
-    "checkpoint_archive_bytes": 6600007,
-    "checkpoint_archive_sha256": "9bf59128c615037039d7a92d149d9f76c5c44a69dd5e30f8890efff6ea9ca9a4",
-    "checkpoint_docs": "v24/bind-v142-scoped-checkpoint/README.zh-CN.md",
-    "checkpoint_helper_sha256": "871079f1d1d03bc11842e154cb5828998e8c2267a7a87e6bb570982377a0f0cd",
-    "checkpoint_update_from_V136_status": "actual_full_chain_verified",
-    "docs": "v24/docs/V142-PHYSICAL-CHECKPOINT.zh-CN.md",
-    "formal_sha256": "b6183c2d05697dd3f7c928eb76d4d38a70d5d081e8461bb2149aec1659a18549",
-    "fresh_extraction_and_actual_atomic_update_from_V136": true,
-    "last_delivered_verified_physical": "V136",
+    "base_release": "V142",
+    "checkpoint_update_from_V142_status": "pending_actual_update",
+    "docs": "v24/docs/V143-PHYSICAL-CHECKPOINT.zh-CN.md",
+    "formal_sha256": "80bc98e1ce7e2c5f1149595ef834ae1720e243ff0c18ce88a367282b3337dbd3",
+    "last_independently_verified_user_checkpoint": "V142",
     "old_full_history_payload_verified": false,
     "platform": "Linux x86-64 exact current scoped install",
     "public_binary_download": false,
-    "receipt_sha256": "397050088fb8304709de6d04b917a0f5ff4d999a792c1768c02978d1b6a71943",
-    "release": "V142",
-    "scope_sha256": "71b6eae6364ba552df2d8b0de75cd7391e078f3cbeb8c0cc95378e98e854cf7a",
-    "selected_files": 7507,
+    "receipt_sha256": "3f7687b1d29d260a0f7f2da0941b413803e9837410ea553e66c10ccde8bcde76",
+    "release": "V143",
+    "scope_sha256": "d1f2b3b35a01e72af0fd4c70b98c8395df19d3e025866437aa488ad7852663cf",
+    "selected_files": 8041,
     "standard": "bind-0.1"
   },
   "edit_authority": {
@@ -113,11 +108,11 @@
   "goal_status_doc": "v24/docs/GOAL-MAP-V130.zh-CN.md",
   "language_standard": "bind-0.1",
   "latest_source_addon": {
-    "docs": "v24/bind-v142-docs/START-HERE-V142.zh-CN.md",
+    "docs": "v24/bind-v143-docs/START-HERE-V143.zh-CN.md",
     "included_in_latest_verified_physical": true,
     "language_standard_unchanged": true,
-    "revision": "V142",
-    "source": "v24/bind-public-cli-release-v142-next/bind"
+    "revision": "V143",
+    "source": "v24/bind-public-cli-release-v143-next/bind"
   },
   "prior_source_addon_v134": {
     "docs": "v24/bind-v134-table-alignment-library-catalog/README.zh-CN.md",
@@ -900,14 +895,15 @@
       "task": "本机源码工程从文本与独立规则自动准备精确双库"
     },
     {
-      "availability": "actual_isolated_source_projection_not_installed",
+      "availability": "actual_current_V143_locked_pure_scalar_epoch_and_old_source_research",
       "docs": [
-        "v24/bind-locked-inventory-epoch-research/README.zh-CN.md"
+        "v24/bind-locked-inventory-epoch-research/README.zh-CN.md",
+        "v24/bind-v143-docs/START-HERE-V143.zh-CN.md"
       ],
-      "evidence": "6 modules/909 operations; 18-case original Gates at r1/r2/r3 (54 complete values), independent frozen Python/SQLite oracle and source/checked IR current runs exact; one scalar edit per epoch, 5304 stable IDs, original policy approval and immutable lock retained; old locator/Pin refused.",
+      "evidence": "Historical V136 isolated projection and new real current V143 distinct medium Store: original Gate18×3 and 54 stored complete business values exact to pre-frozen expectations; stable5304, original lock/approval/engine; current small/medium source and independent checked IR per revision exact. Old opted-in original read-only review paths separately tested.",
       "id": "inventory_locked_epoch_research",
       "limits": [
-        "Original trusted pure locked single-scalar epoch scope only; not installed in V142, no native host writes, real inventory mutation, arbitrary policy or all-program migration."
+        "Exact plain locked pure single-scalar epoch with explicit new rule revision; no production migration, host/native write, general structural grants or same-policy commit. Not 54 fresh independent IR reruns."
       ],
       "next_readonly_query": null,
       "requirements": [
@@ -931,6 +927,29 @@
         "Exact original verified V130 scoped checked tools, exact GCC14/cc1/libclang19/Python and system header identities; trusted isolated own fixture, no prior map/IR inputs to importer, no authorization."
       ],
       "task": "真实C两个直接函数调用、聚合返回和自然循环经编译器重新导入Bind"
+    },
+    {
+      "availability": "actual_current_scoped_V143",
+      "docs": [
+        "v24/bind-v143-docs/START-HERE-V143.zh-CN.md",
+        "v24/docs/V143-PHYSICAL-CHECKPOINT.zh-CN.md"
+      ],
+      "evidence": "Two real fresh ordinary and attested GCC12.2 local Stores, each original Gate6 r1 and normal Gate6 stable-leaf CAS r2, 24 actual source/independent IR pairs and stable1461 IDs each, wrong business/stale refused, automatically exact Interval and Ordered without manual lock/dir. Earlier detached original checker actual 16 rejection controls; current six workflow refusals distinct.",
+      "id": "fresh_text_match_v143",
+      "limits": [
+        "Exact supported cold syntax and finite typed Sum match, stable single scalar edit only; no general arbitrary match mutation, multi-file cold start, migration, auto policy approval, native/host or universal compiler."
+      ],
+      "next_readonly_query": [
+        "{BIND}",
+        "project",
+        "guide",
+        "--topic",
+        "start"
+      ],
+      "requirements": [
+        "Exact verified current V143, actual independent rules approval and returned preview/review, original Gate/CAS; source local real build attestation separately explicit."
+      ],
+      "task": "普通已安装及本机源码自动双库从短文本创建类型化 match"
     }
   ],
   "schema": "bind.current-capability-routes.navigation-v1",
@@ -957,7 +976,8 @@
       "V142 scoped real-browser graph clipboard source addon",
       "V142 scoped source-local automatic catalogue and current browser graph clipboard integration",
       "Actual isolated medium inventory locked scalar rule epoch research source addon",
-      "Actual two direct C calls with by-value natural loop aggregate replay source addon"
+      "Actual two direct C calls with by-value natural loop aggregate replay source addon",
+      "V143 current typed cold match and exact ordinary locked scalar epoch adapter"
     ],
     "core_source_revision": "V122",
     "last_delivered_verified_physical": "V136",

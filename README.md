@@ -1,6 +1,6 @@
 # Bind
 
-**面向 AI 和人的对象图语言。统一冻结标准 Bind 0.1；基础 CLI 源码 V122，最新源码附加能力 V142，最新实际验收的独立 Linux x86-64 当前范围 V142（从精确 V136 的独立约6.6 MB 增量已实际全链验证；仓库仅发布更新器源码）。**
+**面向 AI 和人的对象图语言。统一冻结标准 Bind 0.1；基础 CLI 源码 V122，最新源码及独立 Linux x86-64 当前实物范围 V143（V136→V142 约6.6 MB增量全链实测，V142→V143 增量仍待实际更新验证；仓库仅发布源码）。**
 
 [原十四项目标当前进展图](v24/docs/GOAL-MAP-V140.zh-CN.md) · [今天该用哪个工具？](CURRENT-TOOLS.md) · [AI 能力路线](CAPABILITY-ROUTES.json) · [V130 独立物理工具链验收](v24/docs/V130-PHYSICAL-CHECKPOINT.zh-CN.md) · [V132 规则审阅与独立增量更新](v24/bind-v132-epoch-rule-review/README.zh-CN.md)
 
@@ -24,9 +24,11 @@
 
 [闭合两函数 C 聚合循环双向研究](v24/bind-c-closed-aggregate-call-loop-research/README.zh-CN.md)：真实 GCC14/Clang19 从改动后的 C 重新导入新图，两个直接调用完整按值聚合结果传递；原/改各123组 C、UBSan C、VM、独立IR值/错误完全一致，39组实际行为变化，五个实际编译负例拒绝。公开包装未重新运行；非任意 C/原生ABI/Linux，不假定已纳入 V142 当前安装。
 
-[中型库存/订单应用与普通锁定规则演进](v24/bind-locked-inventory-epoch-research/README.zh-CN.md)：6模块12定义、真实96→128库存与128订单；独立研究原 Gate18 三代 r1→r2→r3（54项完整值），5304稳定节点、锁、历史及旧批准保留，源/独立IR一致。不会自动批准真实需求、写实际库存或迁移旧工程；源码附加研究，不是当前 V142 正式安装能力。
+[中型库存/订单应用与普通锁定规则演进](v24/bind-locked-inventory-epoch-research/README.zh-CN.md)：6模块12定义、真实96→128库存与128订单；独立研究原 Gate18 三代 r1→r2→r3（54项完整值），5304稳定节点、锁、历史及旧批准保留，源/独立IR一致。不会自动批准真实需求、写实际库存或迁移旧工程；旧独立源码研究已在 V143 当前精确工具链完成新的独立三代实际验证，适用明确的普通锁定纯值单常量范围。
 
 ## 从零开始，不手写程序 JSON
+
+**[V143：从文字直接定义类型化 match、独立业务规则演进](v24/bind-v143-docs/START-HERE-V143.zh-CN.md)**：普通已安装与 GCC12.2 本机源码两个自动依赖工程均真实 Gate6 创建与编辑（共24原规则案例、24组实际源/独立IR，1461稳定身份各保留），独立中型库存订单工程真实三代 Gate18/CAS、5304节点和原历史保留。同时在同一工具链复验两本机自动双库和真实浏览器图形 Gate4 小提交及逆向。原标准不变；这是有限实际范围，不代表任意 match、业务规则或完整生态。[当前验收范围](v24/docs/V143-PHYSICAL-CHECKPOINT.zh-CN.md)。
 
 **[V142 本机源码与普通开发的统一入口](v24/bind-v142-docs/START-HERE-V142.zh-CN.md)**：两个真实 GCC12.2 本机源码双库工程，从空目录写短文本及独立规则，省去库目录、lock 和程序 JSON；每个原 Gate6 创建及同 Store Gate6 编辑，分别保留1458与580稳定节点，24次可读运行、24组独立 source/IR、10项实际拒绝核对。规则文件实际在 policy 输出后替换时 E_STALE，未接受新头或 Pin。不是任意源码预览自动目录、用户整机 ABI 或旧项目迁移。[当前确切验收范围](v24/docs/V142-PHYSICAL-CHECKPOINT.zh-CN.md) · [V136→V142 真实更新源码及说明](v24/bind-v142-scoped-checkpoint/README.zh-CN.md)。
 
