@@ -413,6 +413,46 @@
       ],
       "same_existing_cli_command": "project source-local run",
       "task": "已有本机源码工程：直接填写可读运行参数"
+    },
+    {
+      "after_projection_query": [
+        "{BIND}",
+        "project",
+        "guide",
+        "--route",
+        "project/source-local/adopt-authoring",
+        "--limit",
+        "8"
+      ],
+      "availability": "tested_isolated_authoring_and_exact_cumulative_source_smoke_not_formal_install",
+      "docs": [
+        "v24/bind-v129-source-local-statement-authoring/README.zh-CN.md",
+        "v24/bind-v129-source-local-statement-authoring/DEPENDENCY-SCOPE.json",
+        "v24/bind-v128-source-local-readable-args/README.zh-CN.md"
+      ],
+      "evidence": "Independent fresh A/B/C actual full Gate3 on r1/r2/r3; wrong guard E_VALIDATOR, 1458 original IDs retained +7, old actual reader/history exact. Separate exact cumulative six-file smoke 6/6 read/guide/old JSON + text r3 same actual amount8/Ok10 steps589, old cap E_STALE; no new adoption, Gate, edit, CAS, Store or native.",
+      "id": "source_local_statement_authoring_v129",
+      "limits": [
+        "Trusted-local forgeable descriptor only; not authenticated ACL/signature/independent business approval. Only one unanchored two-line top-level equality guard with explicit i64 values before an existing statement; old no-cap leaf path unchanged. Original Gate/CAS mandatory; use exact accepted Pin only, current head changes stale descriptor. V128 --args-text and --args-file retained. No generic structural/edit/native/host/IDE claim."
+      ],
+      "next_readonly_query": null,
+      "owner_explicit_tool_selection_argv": [
+        "{BIND}",
+        "project",
+        "source-local",
+        "adopt-authoring",
+        "--locator",
+        "{ORIGINAL_LOCAL_LOCATOR}",
+        "--local-pin",
+        "{CURRENT_LOCAL_PIN}",
+        "--output",
+        "{NEW_AUTHORING_LOCATOR}",
+        "--approve-statement-authoring"
+      ],
+      "requirements": [
+        "Separate complete exact cumulative six-module source projection plus original actual local built core and genuine local locator/current Pin. Exact app-owned existing i64 formal/return and original stable rendered text. Deliberate local owner tool selection before actual original preview/review/commit."
+      ],
+      "task": "已有本机源码工程明确新增一个顶层i64等值提前返回"
     }
   ],
   "schema": "bind.current-capability-routes.navigation-v1",
@@ -423,12 +463,13 @@
       "V125 reverse C",
       "V126 independently proved acyclic reverse C",
       "V127 explicit finite coverage on same ordinary goal diagnose CLI",
-      "V128 source-local readable runtime input coordinated five-module projection"
+      "V128 source-local readable runtime input coordinated five-module projection",
+      "V129 cumulative V128 plus limited source-local statement authoring"
     ],
     "core_source_revision": "V122",
     "last_delivered_verified_physical": "V116",
-    "main": "65a0d9aeb0a1b9da8c414f76b1a330b2ac85d49c",
-    "note": "prior published V127 base plus V128 actual additive CLI source projection, not full integrated install or later navigation HEAD",
-    "tree": "2c680ee2d4e3f726d3842ba1bb4daa1269956558"
+    "main": "b2c3e43d946fbc0c50bce4bd18c04300b47a4264",
+    "note": "prior public V128 basis plus V129 actual cumulative smoke and separate actual authoring A/B/C; not complete formal installation or later navigation HEAD",
+    "tree": "9dae082e2a6f02118e41b9915974f89212557b4f"
   }
 }

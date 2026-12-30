@@ -1,6 +1,6 @@
 # Bind
 
-**面向 AI 和人的对象图语言。统一冻结标准 Bind 0.1；当前核心 CLI 源码 V122，最新源码附加能力 V128，最后已完整验收交付的实物工具包 V116。**
+**面向 AI 和人的对象图语言。统一冻结标准 Bind 0.1；当前核心 CLI 源码 V122，最新源码附加能力 V129，最后已完整验收交付的实物工具包 V116。**
 
 [今天该用哪个工具？](CURRENT-TOOLS.md) · [AI 能力路线](CAPABILITY-ROUTES.json)
 
@@ -91,3 +91,7 @@ python3 v24/verify-v122-source.py
 ## 本地源码工程直接用可读运行参数（V128）
 
 [可读输入操作说明](v24/bind-v128-source-local-readable-args/README.zh-CN.md)：同一个 `project source-local run` 增加 `--args-text`，输入如 `args(items=[], subtotal=0)`，不执行表达式，仍由原图确认参数名与类型。真实双库3组旧/新运行完全一致，21项异常拒绝通过。旧 JSON 接口不改；需要真实独立源码投影，非正式新安装。
+
+## 本地源码工程有限结构编辑（V129）
+
+[累计源码与明确编辑工具说明](v24/bind-v129-source-local-statement-authoring/README.zh-CN.md)：同一双库合成 Store 正确条件插入通过原完整 Gate/CAS，错误候选被拒，1458旧身份保留+7新身份，旧读取器核验三代。累计版实测保留 V128 可读参数与 JSON。仅限明确当前 Pin 的可信本地编辑工具选择及一个顶层条件返回；非新权限系统、完整任意结构编辑或正式安装。
