@@ -76,9 +76,14 @@
     "actual_file_count_including_six_wrappers": 7513,
     "automatic_authority_migration": false,
     "base_release": "V136",
-    "checkpoint_update_from_V136_status": "pending_full_chain_actual",
+    "checkpoint_archive_bytes": 6600007,
+    "checkpoint_archive_sha256": "9bf59128c615037039d7a92d149d9f76c5c44a69dd5e30f8890efff6ea9ca9a4",
+    "checkpoint_docs": "v24/bind-v142-scoped-checkpoint/README.zh-CN.md",
+    "checkpoint_helper_sha256": "871079f1d1d03bc11842e154cb5828998e8c2267a7a87e6bb570982377a0f0cd",
+    "checkpoint_update_from_V136_status": "actual_full_chain_verified",
     "docs": "v24/docs/V142-PHYSICAL-CHECKPOINT.zh-CN.md",
     "formal_sha256": "b6183c2d05697dd3f7c928eb76d4d38a70d5d081e8461bb2149aec1659a18549",
+    "fresh_extraction_and_actual_atomic_update_from_V136": true,
     "last_delivered_verified_physical": "V136",
     "old_full_history_payload_verified": false,
     "platform": "Linux x86-64 exact current scoped install",
@@ -893,6 +898,22 @@
         "Current verified V142, exact source-local build attestation and independently reviewed rules with original actual returned token."
       ],
       "task": "本机源码工程从文本与独立规则自动准备精确双库"
+    },
+    {
+      "availability": "actual_isolated_source_projection_not_installed",
+      "docs": [
+        "v24/bind-locked-inventory-epoch-research/README.zh-CN.md"
+      ],
+      "evidence": "6 modules/909 operations; 18-case original Gates at r1/r2/r3 (54 complete values), independent frozen Python/SQLite oracle and source/checked IR current runs exact; one scalar edit per epoch, 5304 stable IDs, original policy approval and immutable lock retained; old locator/Pin refused.",
+      "id": "inventory_locked_epoch_research",
+      "limits": [
+        "Original trusted pure locked single-scalar epoch scope only; not installed in V142, no native host writes, real inventory mutation, arbitrary policy or all-program migration."
+      ],
+      "next_readonly_query": null,
+      "requirements": [
+        "Exact original verified V136 source projection and explicit separately reviewed new rule file, exact original preview, independent complete original Gate and atomic CAS."
+      ],
+      "task": "中型库存订单同一稳定图持续演进两次独立业务需求"
     }
   ],
   "schema": "bind.current-capability-routes.navigation-v1",
@@ -917,7 +938,8 @@
       "V139 bounded aggregate C roundtrip source addon",
       "V140 bounded natural-loop aggregate C roundtrip source addon",
       "V142 scoped real-browser graph clipboard source addon",
-      "V142 scoped source-local automatic catalogue and current browser graph clipboard integration"
+      "V142 scoped source-local automatic catalogue and current browser graph clipboard integration",
+      "Actual isolated medium inventory locked scalar rule epoch research source addon"
     ],
     "core_source_revision": "V122",
     "last_delivered_verified_physical": "V136",

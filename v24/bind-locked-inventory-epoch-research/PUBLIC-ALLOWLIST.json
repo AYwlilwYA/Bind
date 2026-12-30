@@ -1,0 +1,102 @@
+{
+  "excluded": [
+    "all accepted database/WAL/SHM",
+    "ProgramPin/StoreID/locators",
+    "actual independent policy files/digests or approval",
+    "review or preview tokens/requests from accepted authority",
+    "checked IR/actual Gate/receipt files",
+    "all private research inputs/expected generated artifacts",
+    "any third-party data or credentials/signing keys",
+    "physical toolkit, executable, native core or any binary"
+  ],
+  "generated_reference_source_is_unapproved": true,
+  "known_private_identity_digest_path_scan": "PASS",
+  "members": [
+    {
+      "mode": 420,
+      "path": "LICENSE",
+      "sha256": "15725ab27c839e1879e8f5d3dfe37d3b4b68998d204c4ba6460b57f128957a1a",
+      "size": 5180
+    },
+    {
+      "mode": 420,
+      "path": "README.zh-CN.md",
+      "sha256": "e53ae330183cdc686caf07d662ead48248417524a831e2d1d300c25ca534af66",
+      "size": 13635
+    },
+    {
+      "mode": 420,
+      "path": "SOURCE-ORIGIN.json",
+      "sha256": "f83c5e358805ba65c09163b93089f12c37b9000d3019c2635c00e5dd32abbb96",
+      "size": 3466
+    },
+    {
+      "mode": 420,
+      "path": "cli/project_epoch_rules_review.py",
+      "sha256": "31c94f53135f36ce8045d22945c05a90811f91ec997319a97dc801556e3611be",
+      "size": 9759
+    },
+    {
+      "mode": 420,
+      "path": "cli/project_epoch_rules_review.py.patch",
+      "sha256": "966ec9960e5603cbf182c6186f42a4ab40a7320a9df86dd89d2e74e37a3fd66e",
+      "size": 1307
+    },
+    {
+      "mode": 420,
+      "path": "cli/project_policy_epoch_locked.py",
+      "sha256": "633162d6fd791da4599d9145e911855b243bf8e0a1fbaf145a1d7353e0873944",
+      "size": 40611
+    },
+    {
+      "mode": 420,
+      "path": "cli/project_quickstart.py",
+      "sha256": "4f46d987075dccb4e6bf44b859eb36c0d3820761582e0f884ac3e2d5eacb6f1c",
+      "size": 67860
+    },
+    {
+      "mode": 420,
+      "path": "cli/project_quickstart.py.patch",
+      "sha256": "a573c38e38784343e6d5bffc8d7b145227ae595582b2824ead09858c40371964",
+      "size": 9620
+    },
+    {
+      "mode": 420,
+      "path": "example/CONTRACT.md",
+      "sha256": "4af3c95041d62f7373c6041a2131b324284292160f5a5eca73e23c2b081a20f6",
+      "size": 2376
+    },
+    {
+      "mode": 420,
+      "path": "example/DEPENDENCIES.json",
+      "sha256": "c78434a6a555af627f707195904617516001e3c1dd4821a0f427886474c45e69",
+      "size": 658
+    },
+    {
+      "mode": 420,
+      "path": "example/Example.InventoryOrderPlanning@1.json",
+      "sha256": "8bd7dc0617e5a1c2db3e6e4c2c12d2a0d266db481ddd8da663d748d70c3ffe38",
+      "size": 54069
+    },
+    {
+      "mode": 420,
+      "path": "example/InventoryOrderPlanning.lock.json",
+      "sha256": "60b899bd89378a87e958793eed9edabe782eafc4b1fde44d015618f7ad130191",
+      "size": 630
+    },
+    {
+      "mode": 420,
+      "path": "example/author_graph.py",
+      "sha256": "4278931d739c68fa7c3f4421313ff5f0dfb6115daa8620289c73276b140bd071",
+      "size": 10628
+    },
+    {
+      "mode": 420,
+      "path": "example/reference.py",
+      "sha256": "f7e309a3bc1a309fe965b85c2426671770a8ac46641cefe7c92a94994765b27c",
+      "size": 6371
+    }
+  ],
+  "scope": "source-only, own authored application/reference/docs + exact reviewed original-project CLI source and exact original license; not installed, no publication performed",
+  "static_ast_parse_only": true
+}

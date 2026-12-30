@@ -1,0 +1,20 @@
+--- a/project_epoch_rules_review.py
++++ b/project_epoch_rules_review.py
+@@ -36,7 +36,7 @@
+     need(canon(loc)==canon(detected) and loc.get('schema')==SCHEMA,
+          'E_STALE','explicit epoch locator changed during dispatch')
+     which=loc.get('epoch_adapter_sha256')
+-    need(which in (q.EPOCH_INTERVAL_SHA,q.EPOCH_V2_SHA,q.EPOCH_SCALAR_SHA,q.EPOCH_BATCH_SHA),
++    need(which in (q.EPOCH_INTERVAL_SHA,q.EPOCH_V2_SHA,q.EPOCH_SCALAR_SHA,q.EPOCH_BATCH_SHA,q.EPOCH_LOCKED_SHA),
+          'E_SCOPE','explicit current supported epoch adapter required; old recovery locator is not promoted')
+     # Capture exact allowlisted original adapter before dispatch. The
+     # original bootstrap/load_locator validates its schema, exact core,
+@@ -44,7 +44,7 @@
+     names={q.EPOCH_INTERVAL_SHA:'project_policy_epoch_ordinary.py',
+            q.EPOCH_V2_SHA:'project_policy_epoch_structural_v2.py',
+            q.EPOCH_SCALAR_SHA:'project_policy_epoch_scalar_formal.py',
+-           q.EPOCH_BATCH_SHA:'project_policy_epoch_fresh_batch.py'}
++           q.EPOCH_BATCH_SHA:'project_policy_epoch_fresh_batch.py',q.EPOCH_LOCKED_SHA:'project_policy_epoch_locked.py'}
+     mp=pathlib.Path(result['current_cli']).absolute().parent/names[which]
+     raw=add(mp,256*1024)
+     need(hashlib.sha256(raw).hexdigest()==which and

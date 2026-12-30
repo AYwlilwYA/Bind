@@ -1,6 +1,6 @@
 # Bind
 
-**面向 AI 和人的对象图语言。统一冻结标准 Bind 0.1；基础 CLI 源码 V122，最新源码附加能力 V142，最新实际验收的独立 Linux x86-64 当前范围 V142（此前已交付 V136，V136→V142 独立更新仍待全链实测；仓库仅发布源码）。**
+**面向 AI 和人的对象图语言。统一冻结标准 Bind 0.1；基础 CLI 源码 V122，最新源码附加能力 V142，最新实际验收的独立 Linux x86-64 当前范围 V142（从精确 V136 的独立约6.6 MB 增量已实际全链验证；仓库仅发布更新器源码）。**
 
 [原十四项目标当前进展图](v24/docs/GOAL-MAP-V140.zh-CN.md) · [今天该用哪个工具？](CURRENT-TOOLS.md) · [AI 能力路线](CAPABILITY-ROUTES.json) · [V130 独立物理工具链验收](v24/docs/V130-PHYSICAL-CHECKPOINT.zh-CN.md) · [V132 规则审阅与独立增量更新](v24/bind-v132-epoch-rule-review/README.zh-CN.md)
 
@@ -22,9 +22,11 @@
 
 [V142 真实图形工作台入门与复制粘贴](v24/bind-v142-real-browser-graph-clipboard/README-GUI.zh-CN.md)：在原独立源码投影和当前真实 V142 工具链中，均以真实 Chromium 沙箱与 CSP 实际 Ctrl+C/V、端口绑定、复核/确认原 Gate4 得到 r2，再显式删除经 Gate4 得 r3 恢复原源码；旧22身份完好、新4退休，20次真实页面请求无错误。非通用 Ctrl+Z 或任意系统剪贴板。
 
+[中型库存/订单应用与普通锁定规则演进](v24/bind-locked-inventory-epoch-research/README.zh-CN.md)：6模块12定义、真实96→128库存与128订单；独立研究原 Gate18 三代 r1→r2→r3（54项完整值），5304稳定节点、锁、历史及旧批准保留，源/独立IR一致。不会自动批准真实需求、写实际库存或迁移旧工程；源码附加研究，不是当前 V142 正式安装能力。
+
 ## 从零开始，不手写程序 JSON
 
-**[V142 本机源码与普通开发的统一入口](v24/bind-v142-docs/START-HERE-V142.zh-CN.md)**：两个真实 GCC12.2 本机源码双库工程，从空目录写短文本及独立规则，省去库目录、lock 和程序 JSON；每个原 Gate6 创建及同 Store Gate6 编辑，分别保留1458与580稳定节点，24次可读运行、24组独立 source/IR、10项实际拒绝核对。规则文件实际在 policy 输出后替换时 E_STALE，未接受新头或 Pin。不是任意源码预览自动目录、用户整机 ABI 或旧项目迁移。[当前确切验收范围](v24/docs/V142-PHYSICAL-CHECKPOINT.zh-CN.md)。
+**[V142 本机源码与普通开发的统一入口](v24/bind-v142-docs/START-HERE-V142.zh-CN.md)**：两个真实 GCC12.2 本机源码双库工程，从空目录写短文本及独立规则，省去库目录、lock 和程序 JSON；每个原 Gate6 创建及同 Store Gate6 编辑，分别保留1458与580稳定节点，24次可读运行、24组独立 source/IR、10项实际拒绝核对。规则文件实际在 policy 输出后替换时 E_STALE，未接受新头或 Pin。不是任意源码预览自动目录、用户整机 ABI 或旧项目迁移。[当前确切验收范围](v24/docs/V142-PHYSICAL-CHECKPOINT.zh-CN.md) · [V136→V142 真实更新源码及说明](v24/bind-v142-scoped-checkpoint/README.zh-CN.md)。
 
 **[V136 从短文本开始的真实双库工程](v24/bind-public-cli-release-v136-next/RELEASE-V136.md)**：写出精确 `use(...)` 与独立可读规则，普通 `project plan --text-source ... --rules-text ... --review ...` 自动生成准确依赖锁与库准备阶段，不再手工建库目录或传锁文件。原审阅 token、原 Gate6、原 Pin 字段保持；同 Store 编辑真实第二次 Gate6，580身份保留，26个实际拒绝对照。[V134→V136 独立约6 MB更新源码及说明](v24/bind-v136-scoped-checkpoint/README.zh-CN.md)。
 

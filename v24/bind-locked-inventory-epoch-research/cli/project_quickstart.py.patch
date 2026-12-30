@@ -1,0 +1,89 @@
+--- a/project_quickstart.py
++++ b/project_quickstart.py
+@@ -85,6 +85,7 @@
+   local.add_argument('--'+flag,required=True)
+  local.add_argument('--allow-ordinary-edit',action='store_true',help='Explicit first interval-aware epoch authoring; existing prior epoch locators must be explicitly adopted')
+  local.add_argument('--structural-draft-sha256',help='Explicit exact checked v2 structural draft raw SHA; required for independent policy transition using v2 request only')
++ local.add_argument('--preview-token',help='Exact original locked scalar proposal preview token; only locked ordinary policy epoch transition')
+  local=q.add_parser('policy-epoch-adopt',help='Explicit exact current old epoch Pin to new interval-aware locator; no DB write or policy migration')
+  local.add_argument('--locator',type=Path,required=True)
+  local.add_argument('--pin',type=Path,required=True)
+@@ -395,15 +396,18 @@
+ EPOCH_V2_SHA='91a6dce18ed3945ba315111ff5135b6e79a408c7c8c0adfcddbb8eb80a9e7193'
+ EPOCH_SCALAR_SHA='7219e694f25f4b45851ead9399cb3887a879823ea22be373a3af64eb90124c23'
+ EPOCH_BATCH_SHA='224e0e3967a879e88ef94c99784c24cb3cbb38f2b332bb9b17d5c4007d5b9a21'
++EPOCH_LOCKED_SHA='633162d6fd791da4599d9145e911855b243bf8e0a1fbaf145a1d7353e0873944'
+ EPOCH_LOCATOR_SCHEMA='bind-standard-policy-epoch-locator-v1'
++def plain_locked_epoch_locator(loc,root):
++ return (type(loc)is dict and set(loc)=={'schema','kind','database','store_id','writable','policy','approved_spec_sha256','core','core_sha256','edit_profile'} and loc.get('schema')=='bind-public-workspace-v1' and loc.get('kind')=='flat' and loc.get('edit_profile')=='standard-0.1-workbench-direct-large-locked' and loc.get('writable') is True and loc.get('core_sha256')=='72505742891ee17969691164a8c8d711dd17690e85184164daa7f55d9fc9f6c8' and loc.get('core')==str(Path(root)/'bind-v37-flow-fix/bind-core-flow-fix'))
+ def locator_document(path):
+  p=Path(__file__).resolve().parent/'project_policy_transition_review.py'
+  if not p.is_file()or p.is_symlink()or digest(p)!='73a1db0f9c4f5db375a83d1acce3420d2095655d856f4d0d428639fe0ae9648a':raise ValueError('Exact explicit locator reader differs')
+  from project_policy_transition_review import capture,parse,need
+  value=parse(capture(Path(path).absolute(),65536)[0]);need(type(value)is dict,'E_INPUT','explicit exact locator object required');return value
+ def epoch_module(which):
+- p=Path(__file__).resolve().parent/('project_policy_epochs.py' if which==EPOCH_V114_SHA else 'project_policy_epoch_structural_v2.py' if which==EPOCH_V2_SHA else 'project_policy_epoch_scalar_formal.py' if which==EPOCH_SCALAR_SHA else 'project_policy_epoch_fresh_batch.py' if which==EPOCH_BATCH_SHA else 'project_policy_epoch_ordinary.py')
+- if which not in (EPOCH_V114_SHA,EPOCH_INTERVAL_SHA,EPOCH_V2_SHA,EPOCH_SCALAR_SHA,EPOCH_BATCH_SHA) or not p.is_file()or p.is_symlink()or digest(p)!=which:raise ValueError('Exact independent policy epoch adapter differs')
++ p=Path(__file__).resolve().parent/('project_policy_epochs.py' if which==EPOCH_V114_SHA else 'project_policy_epoch_structural_v2.py' if which==EPOCH_V2_SHA else 'project_policy_epoch_scalar_formal.py' if which==EPOCH_SCALAR_SHA else 'project_policy_epoch_fresh_batch.py' if which==EPOCH_BATCH_SHA else 'project_policy_epoch_locked.py' if which==EPOCH_LOCKED_SHA else 'project_policy_epoch_ordinary.py')
++ if which not in (EPOCH_V114_SHA,EPOCH_INTERVAL_SHA,EPOCH_V2_SHA,EPOCH_SCALAR_SHA,EPOCH_BATCH_SHA,EPOCH_LOCKED_SHA) or not p.is_file()or p.is_symlink()or digest(p)!=which:raise ValueError('Exact independent policy epoch adapter differs')
+  if which==EPOCH_V114_SHA:
+   import project_policy_epochs
+   return project_policy_epochs
+@@ -416,13 +420,16 @@
+  if which==EPOCH_BATCH_SHA:
+   import project_policy_epoch_fresh_batch
+   return project_policy_epoch_fresh_batch
++ if which==EPOCH_LOCKED_SHA:
++  import project_policy_epoch_locked
++  return project_policy_epoch_locked
+  import project_policy_epoch_ordinary
+  return project_policy_epoch_ordinary
+ 
+ def epoch_route(which,method,a,result,**kwargs):
+- if which not in (EPOCH_V2_SHA,EPOCH_SCALAR_SHA,EPOCH_BATCH_SHA):return getattr(epoch_module(which),method)(a,result,**kwargs)
++ if which not in (EPOCH_V2_SHA,EPOCH_SCALAR_SHA,EPOCH_BATCH_SHA,EPOCH_LOCKED_SHA):return getattr(epoch_module(which),method)(a,result,**kwargs)
+  from project_policy_transition_review import capture,need
+- path=Path(__file__).resolve().parent/('project_policy_epoch_structural_v2.py' if which==EPOCH_V2_SHA else 'project_policy_epoch_scalar_formal.py' if which==EPOCH_SCALAR_SHA else 'project_policy_epoch_fresh_batch.py');raw=capture(path);need(hashlib.sha256(raw[0]).hexdigest()==which and stat.S_IMODE(raw[1][2])==0o644,'E_ENGINE','exact installed v2 adapter bytes/mode required')
++ path=Path(__file__).resolve().parent/('project_policy_epoch_structural_v2.py' if which==EPOCH_V2_SHA else 'project_policy_epoch_scalar_formal.py' if which==EPOCH_SCALAR_SHA else 'project_policy_epoch_locked.py' if which==EPOCH_LOCKED_SHA else 'project_policy_epoch_fresh_batch.py');raw=capture(path);need(hashlib.sha256(raw[0]).hexdigest()==which and stat.S_IMODE(raw[1][2])==0o644,'E_ENGINE','exact installed v2 adapter bytes/mode required')
+  module=epoch_module(which);need(Path(module.__file__).absolute()==path and capture(path)==raw,'E_ENGINE','exact dispatched v2 adapter file identity required')
+  return getattr(module,method)(a,result,adapter=(path,raw,which),**kwargs)
+ 
+@@ -457,7 +464,8 @@
+    try:loc=locator_document(a.locator)
+    except (OSError,ValueError,TypeError,KeyError)as e:return fail(getattr(e,'code','E_INPUT'),str(e))
+    if loc.get('schema')==EPOCH_LOCATOR_SCHEMA:
+-    if loc.get('epoch_adapter_sha256') not in (EPOCH_INTERVAL_SHA,EPOCH_V2_SHA,EPOCH_SCALAR_SHA,EPOCH_BATCH_SHA):return fail('E_SCOPE','Old epoch locator requires explicit policy-epoch-adopt; recovery reader remains separate')
++    if loc.get('epoch_adapter_sha256') not in (EPOCH_INTERVAL_SHA,EPOCH_V2_SHA,EPOCH_SCALAR_SHA,EPOCH_BATCH_SHA,EPOCH_LOCKED_SHA):return fail('E_SCOPE','Old epoch locator requires explicit policy-epoch-adopt; recovery reader remains separate')
++    if loc.get('epoch_adapter_sha256')==EPOCH_LOCKED_SHA and a.project_action=='commit':return fail('E_SCOPE','Locked epoch currently supports rule transition, read/run/preview only; same-policy commit not admitted')
+     if getattr(a,'next_pin',None) is not None:return fail('E_INPUT','Epoch commit needs --next-locator-directory, not --next-pin')
+     if a.project_action=='commit' and a.next_locator_directory is None:return fail('E_OUTPUT','Epoch commit requires a new explicit --next-locator-directory')
+     import sqlite3
+@@ -493,9 +501,10 @@
+    if loc.get('schema')==EPOCH_LOCATOR_SCHEMA:
+     which=loc.get('epoch_adapter_sha256')
+     if a.allow_ordinary_edit:return fail('E_SCOPE','Do not change an existing epoch permission during transition; explicit adoption required')
+-   elif loc.get('schema')=='bind-public-workspace-v1':which=EPOCH_V2_SHA if a.structural_draft_sha256 is not None else EPOCH_INTERVAL_SHA if a.allow_ordinary_edit else EPOCH_V114_SHA
++   elif loc.get('schema')=='bind-public-workspace-v1':which=EPOCH_LOCKED_SHA if plain_locked_epoch_locator(loc,result['root']) else EPOCH_V2_SHA if a.structural_draft_sha256 is not None else EPOCH_INTERVAL_SHA if a.allow_ordinary_edit else EPOCH_V114_SHA
+    else:return fail('E_SCOPE','Exact original ordinary or existing epoch locator required')
+    if a.structural_draft_sha256 is not None and which not in (EPOCH_V2_SHA,EPOCH_SCALAR_SHA,EPOCH_BATCH_SHA):return fail('E_SCOPE','Explicit v2 structural epoch adapter requires authenticated adoption; no implicit upgrade')
++   if getattr(a,'preview_token',None) is not None and which!=EPOCH_LOCKED_SHA:return fail('E_SCOPE','Locked preview token is not accepted on other epoch routes')
+    return epoch_route(which,'transition',a,result,Workspace=Workspace,exact_config=exact_config,publish_files=publish_files)
+   except sqlite3.Error as e:return fail('E_STORE',str(e))
+   except (OSError,ValueError,TypeError,KeyError)as e:return fail(getattr(e,'code','E_POLICY'),str(e))
+@@ -531,12 +540,15 @@
+    import sqlite3
+    try:
+     raw=project_policy_transition_review.capture(adapter,256*1024)
+-    expected='30f9a843374e4541c76840ca06cb3e9152a5f2262970f5e18e988ba0c49b1e4e'
++    expected='31c94f53135f36ce8045d22945c05a90811f91ec997319a97dc801556e3611be'
+     if hashlib.sha256(raw[0]).hexdigest()!=expected or stat.S_IMODE(raw[1][2])!=0o644:return fail('E_ENGINE','Exact epoch rules review adapter differs')
+     import project_epoch_rules_review
+     if Path(project_epoch_rules_review.__file__).absolute()!=adapter or project_policy_transition_review.capture(adapter)!=raw:return fail('E_ENGINE','Exact dispatched epoch review adapter identity differs')
+     return project_epoch_rules_review.invoke(a,result,q=sys.modules[__name__],detected=loc,adapter_self=(adapter,raw,expected))
+    except sqlite3.Error as e:return fail('E_STORE',str(e))
++   except (OSError,ValueError,TypeError,KeyError)as e:return fail(getattr(e,'code','E_POLICY'),str(e))
++  if plain_locked_epoch_locator(loc,result['root']):
++   try:return epoch_route(EPOCH_LOCKED_SHA,'initial_review',a,result,Workspace=Workspace,exact_config=exact_config,read_json=read_json)
+    except (OSError,ValueError,TypeError,KeyError)as e:return fail(getattr(e,'code','E_POLICY'),str(e))
+   try:return project_policy_transition_review.invoke(a,result,Workspace=Workspace,exact_config=exact_config,read_json=read_json)
+   except (OSError,ValueError,TypeError,KeyError)as e:return fail(getattr(e,'code','E_POLICY'),str(e))
