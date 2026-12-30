@@ -1,27 +1,31 @@
 # Bind
 
-**一门面向 AI 和人的对象图语言。当前实现 V103，统一冻结语言标准 Bind 0.1。**
+**一门面向 AI 和人的对象图语言。当前实现 V104，统一冻结语言标准 Bind 0.1。**
 
-Bind 的程序主体是带稳定身份的对象图，而不是必须反复重写的文本文件。函数、端口和调用保持明确关系；原独立业务规则和版本检查均通过才接受修改。
+Bind 的程序主体是带稳定身份的对象图，不是必须反复重写的文本文件。函数、端口和调用保持明确关系；原独立业务规则和版本检查通过后才接受修改。
 
-## 最新 V103
-- [最新源码及使用范围](v24/docs/V103-SOURCE-PREVIEW.zh-CN.md) · [编译器与编辑器](v24/bind-public-cli-release-v103-next/)
-- [冻结规范](v24/bind-v103-docs/BIND-0.1-STANDARD.zh-CN.md) · [十四个原目标](v24/bind-v103-docs/LANGUAGE-GOALS.md)
-- [具体浮点闭包原生](v24/bind-v103-closed-float-native-candidate/README.zh-CN.md) · [C do-while](v24/bind-c-structured-control-project-v126/README.md) · [Python 循环](v24/bind-python-keyword-project-v125/README.md)
-- [统一业务诊断](v24/bind-v135-unified-multi-data-goal/MULTI-DATA-GOAL-DIAGNOSE.zh-CN.md) · [原子编辑草案](v24/bind-v131-atomic-leaf-draft/README.md)
-- [当前公开源码校验清单](v24/SOURCE-LOCK-V103.json)
+## 最新 V104
+- [最新源码及使用范围](v24/docs/V104-SOURCE-PREVIEW.zh-CN.md) · [编译器与编辑器](v24/bind-public-cli-release-v104-next/)
+- [冻结规范](v24/bind-v104-docs/BIND-0.1-STANDARD.zh-CN.md) · [十四个原目标](v24/bind-v104-docs/LANGUAGE-GOALS.md) · [当前进展](v24/bind-v104-docs/GOAL-MAP-V104.zh-CN.md)
+- [认证只读图浏览](v24/bind-v133-atomic-session/STUDIO.zh-CN.md) · [局部流程预测](v24/bind-v136-multi-data-prefix-coverage/MULTI-DATA-PREFIX-COVERAGE.zh-CN.md)
+- [Python while 转换](v24/bind-python-keyword-project-v127/README.md) · [文本行差异标准库](v24/bind-v104-stdlib-line-diff/README.zh-CN.md)
+- [当前公开源码校验清单](v24/SOURCE-LOCK-V104.json)
 
-V103 已实际验证具体 Float32/Float64 闭包直接 AMD64、三入口独立诊断、受限 C 循环双向、89 个可查询普通库坐标及真实四点原子修改。本仓库是原创源码预览，不是完整历史运行工具包；无编译后二进制、原业务审批、私有数据库或用户项目。
+V104 独立局部查询对照从约115秒降至认证首次约4.6秒、已开会话约66毫秒，查询输出相同；不代表原业务提交或整个图形编辑过程的耗时。原权威草案另有约9.54%的实测改善。局部流程明确保留未知；普通库目录已有90个坐标。完整日常工具链和全平台仍在开发。
 
-## 初次运行语言
+## 第一次从源码运行
 
-保留历史 [V80 已验证源码入门](v24/docs/PURE-SOURCE-STARTER-V80.zh-CN.md)。
-从源码构建准确的解释核心和有限示例，不是 V103 全部能力。新 V103 完整所需的自有闭包源码及构建锁已公开，完整源码冷重建仍待验证；不要因此假称所有原生、兼容和图形入口已独立安装。
+**已独立从公开源码冷构建的有限 V103 原生 Starter：** [详细安装与第一个原生程序](v24/docs/CLOSED-FLOAT-SOURCE-STARTER-V103.zh-CN.md)。真实冷建40个对象，两套核心链接及独立运行通过。范围限于具体闭合 Float 原生示例，并非完整 V104 日常工具链。
 
-检查最新公开源码：python3 v24/verify-v103-source.py
-历史入门：python3 v24/install-pure-starter-v80.py NEW_DIRECTORY
+历史 [V80 已验证源码入门](v24/docs/PURE-SOURCE-STARTER-V80.zh-CN.md) 仍保留。
+
+```sh
+python3 v24/verify-v104-source.py
+```
 
 [系统工具链要求](v24/docs/SOURCE-TOOLCHAIN.zh-CN.md)。Linux x86-64；新目录，不覆盖旧工程。
+
+本仓库是原创源码预览，不包含原业务审批、私有数据库、用户工程及预编译运行时。
 
 ## License
 

@@ -1,0 +1,89 @@
+# 从零写第一个 Bind 程序（Bind 0.1 / V104）
+
+假设你完全没有编程基础。先跑两个小练习，再根据需要打开具体教程。只写普通 Bind 程序，不必学习内部 JSON、节点哈希、机器码或其他语言。安装还没有弄好时，先返回[安装首页](../START-HERE.zh-CN.md)。以下是在 Linux x86-64 的真实命令。
+
+## 第一次开发：显示一句话
+
+**程序**是一组让计算机完成的操作。第一个程序只产生一句文字。
+
+在安装根目录打开终端，一次粘贴一行：
+
+```sh
+export KIT="$PWD"
+export BIND="$KIT/bind-public-cli-release-v104-next/bind"
+python3 verify-scoped-kit.py
+"$BIND" project doctor
+"$BIND" project new --standard bind-0.1 --template hello --describe
+```
+
+最后一行会向你展示这个练习的独立业务规则，而不是替你决定业务。确认这个练习就是要显示 hello bind 后，继续：
+
+```sh
+"$BIND" project new --standard bind-0.1 --template hello --directory "$HOME/bind-hello-v104" --demo-policy hello-exact-v1
+cd "$HOME/bind-hello-v104"
+"$BIND" project run
+```
+
+现在你已创建并运行第一个真正的程序。结果字段里出现 `hello bind`。如果已有同名目录，先换个不同的目录名；不能覆盖原工程。
+
+## 现在写一个可修改的程序
+
+下一个练习是把两个数字相加。这里的 **函数** 就像一个已定义的功能盒子：输入 a、b，返回两者的和。**参数**是这个盒子的输入；**变量**可以绑定保存一个值；**类型**限定这个值是什么（例如整数或文字）。图上的连接代表值如何传进下一个操作，而不是复制一份函数代码。
+
+```sh
+"$BIND" project new --standard bind-0.1 --template graph --describe
+"$BIND" project new --standard bind-0.1 --template graph --directory "$HOME/bind-graph-v104" --demo-policy graph-four-cases-v1
+cd "$HOME/bind-graph-v104"
+"$BIND" project run --args '{"a":2,"b":3}'
+```
+
+结果是5。最后一行只提供输入数据，不要求你用 JSON 写程序。
+
+接着试着把同一程序编译成可以独立执行的文件：
+
+```sh
+"$BIND" project compile --output add.elf
+./add.elf --args '{"a":2,"b":3}'
+```
+
+得到相同结果5。解释运行和编译执行使用同一程序权威；编译产物不是第二份源码。只有原独立检查通过且原生工具确切支持才会生成。
+
+## 打开图、看函数、修改内容
+
+```sh
+python3 "$(dirname "$BIND")/studio.py" --workspace workspace.json
+```
+
+复制终端打印的本机网页地址，在浏览器打开。先只读查看 add 函数、输入和返回。展开调用会回到同一函数定义，而不是复制函数本体。
+
+如果你要修改**自己的这个练习**，按 Ctrl+C 停止服务器，使用相同命令加上 `--allow-graph-commit`。只有实际界面允许的积木才可以修改。选择待修改节点，再点预览。确认你确实希望改变的内容，并阅读原业务规则结果；通过原独立门禁和版本比较交换（CAS）才接受新版本。错误类型、未接参数、旧版本或不满足原业务规则均会拒绝，不会覆盖旧版本。
+
+为什么需要业务规则？例如「输入购物金额，输出总价正确」。仅仅数据是整数不代表价格正确。原规则必须独立于实现；工具不能为了让程序通过就代改规则。
+
+## 下一步按需求选择
+
+- **修改参数与共享函数**：[一处定义和三个调用点](../bind-v129-multisite-capture/README.md)，新增参数由业务负责人明确给值，系统同步实际关系。
+- **不手写旧指纹**：[多点草案](../bind-v131-atomic-leaf-draft/README.md)自动读取真实原值和身份，明确填写新的值，再按独立规则确认。
+- **图形批量编辑**：[实际2–8处整数积木](../bind-v103-batch-studio/README.zh-CN.md)，逐一选择、填新值和预览，不能自动批准。
+- **多处协调改动**：[四处原子小提交](../bind-v130-atomic-leaf-batch/example/README.md)，当只改生产方或消费方会违反原业务规则时，将确切关联修改一起验收。
+- **做真实图形浮点编辑**：[从零创建校准例，试一次错误及一次合法修改](../bind-v102-float-commit-studio/START-HERE.zh-CN.md)。
+- **多入口实例**：[三入口真实样例诊断](../bind-v135-unified-multi-data-goal/START-HERE.zh-CN.md)选择原已批准结果标签样例，未验证的路径仍未知。
+- **核对程序是否真的按业务流程运行**：[统一诊断入口](../bind-v134-unified-goal-repair/START-HERE.zh-CN.md)。只用已接受的工程和真实当前版本，案例/规则必须独立明确。未知就是未知，修复只是草案。
+- **把自己的库加入实际项目**：使用 `bind project library find` 查询普通已安装库；[EnvText纯配置文本解析](../bind-v102-stdlib-envtext/README.zh-CN.md) 和 [Base64URL](../bind-v101-stdlib-base64url/README.zh-CN.md) 可先练习。库不自动授予文件、网络或系统权限。
+- **二进制记录**：[DelimiterStream](../bind-v103-stdlib-delimiter-stream/README.zh-CN.md)按明确分隔符跨分块恢复记录，不访问宿主。
+- **兼容现有代码**：[C do…while](../bind-c-structured-control-project-v126/README.md)、[Python 循环控制](../bind-python-keyword-project-v125/README.md)、[C字节变换](../bind-v124-c-byte-transform/README.md)。明确支持的外语 AST 子集，先转换成 Bind 图，再检查、修改和输出兼容产物。
+- **具体高阶原生执行**：[Float闭包独立编译例](../bind-v103-closed-float-native-candidate/README.zh-CN.md)，使用明确的实际候选和验证输入，生成实际ELF。
+- **处理实际文件**、**大型工程维护**、实际原生底层对象、Java/C++ 等高级能力：见[进阶操作索引](OPERATIONS-V104.zh-CN.md)。
+
+在任意项目里，可以运行 `"$BIND" project guide --topic graph`、`--topic library`、`--topic goal` 或 `--topic interop` 获取当前精确命令及能力边界。AI 也应先用这个入口和原 per-Pin 能力卡，不要盲目翻整份源码或猜接口。
+
+本版仍是持续开发中的语言。完整多平台工具链、任意外语转换、一般混合语义、普遍自动业务证明和大型 IDE 尚未全部完成。你可以查看[实际本版边界](../bind-public-cli-release-v104-next/RELEASE-V104.md)，不要把设计稿或测试数当成成熟度。
+
+### 更大的图：先浏览，再决定是否修改
+本版候选增加经过原版本完整认证的只读导航。它只是让同一个图的目录、稳定节点和字段局部读取更快。编辑仍需要原业务规则通过、原版本正确；缓存失效时需显式重新选择当前版本，不能自动将旧草案发布。
+
+### 比较两份文本，不直接改文件
+本地普通库 `Bind.Text.LineDiff@1` 提供有限的最短行插入/删除及严格核对后应用。它只返回新文本或明确拒绝，不会帮你写磁盘。操作例见[LineDiff](../bind-v104-stdlib-line-diff/README.zh-CN.md)。
+
+### 兼容普通 Python 循环和实际局部流程
+[Python while 转换](../bind-python-keyword-project-v127/README.md)只支持已经说明并实测的闭合语义；惯常动态Python功能并非全部可转换。[可证局部数据路径](../bind-v136-multi-data-prefix-coverage/MULTI-DATA-PREFIX-COVERAGE.zh-CN.md)以原批准具体样例为依据，未确定的之后路线标为UNKNOWN，不替你确定业务。
