@@ -9,3 +9,5 @@ G11/G12：V139 真实已检查图生成普通 C 后明确修改 checked add→su
 V138/V139 只公开独立自有源码及依赖说明，未纳入目前独立物理 V136 工具包；不公开私有工程、审批、IR/生成图或二进制。其余原目标沿用前序实证和清楚缺口，不以测试次数或版本数折算成熟度。
 
 [V138 诊断路径自动合成](../bind-v138-diagnostic-path-synthesis/README.zh-CN.md) · [V139 双向值转换](../bind-v139-aggregate-c-roundtrip/README.zh-CN.md)。
+
+G09/G10/G13：真实官方 GCC/G++12.2.0 在 Debian13.7 宿主成功重建原97源，原三个独立 source/IR探针与错误目标拒绝。V136 原本机源码路线真实两库、六规则 Gate6 r1→r2与1458旧身份，12组运行和独立IR完全一致，旧 Pin/错误业务真实拒绝。不是用户完整OS或正式核心迁移；本机模式仍需选择库目录、自动锁。[GCC12.2 入门](../bind-v115-source-local/GCC12-SOURCE-LOCAL.zh-CN.md)。

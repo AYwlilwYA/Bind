@@ -804,6 +804,27 @@
         "Exact V130 trusted original check tools, actual GCC14 and libclang19 headers/toolchain pins, fresh separately selected paths and verified source recipe. No production or Store."
       ],
       "task": "真实生成 C 的 checked 算术编辑重新导回新 Bind 图"
+    },
+    {
+      "availability": "actual_V136_source_local_real_gcc12_2_hosted_Debian13",
+      "docs": [
+        "v24/bind-v115-source-local/GCC12-SOURCE-LOCAL.zh-CN.md"
+      ],
+      "evidence": "Official Debian 12.2.0-14+deb12u1 verified isolated tools on Debian13.7 host build original97 exact source, 3 original source/IR probes and one missing target rejection; actual V136 fresh Interval/Ordered source-local text Gate6 twice same Store stable1458, 12 readable and12 separately paired Source/IR results/steps exact, old stale and wrong business E_VALIDATOR. Original core/installation unchanged.",
+      "id": "gcc12_2_source_local_verified",
+      "limits": [
+        "Not complete user machine or Debian12 ABI. Explicit selected exact library directory in source-local mode, auto library lock; no original installed locator/policy/Pin/engine migration, no native test."
+      ],
+      "next_readonly_query": [
+        "{BIND}",
+        "project",
+        "source-local",
+        "--help"
+      ],
+      "requirements": [
+        "Actual complete exact V136 tooling and original97 source, genuine local compiler/runtime, new local attestation explicitly trusted, readable independent rules and original Gate/CAS."
+      ],
+      "task": "在真实 GCC/G++12.2 从源码建立自己的新双库工程"
     }
   ],
   "schema": "bind.current-capability-routes.navigation-v1",

@@ -30,7 +30,7 @@
 
 bind --help 的独立实际对照由25744字符降为535字符；完整旧帮助可用 bind --help-full，原直接子命令及分组导航保留。源码预览无安装清单时，bind project guide 提供实际命令帮助，不谎称安装/运行；损坏清单严格拒绝。
 
-[源码本地构建与普通多库开发](v24/bind-v115-source-local/README.md)：已实际从97份精确已审查公开源使用本机 GCC14.2 重新构建独立核心，真实 Binary + Varint 普通锁定项目原Gate3及同Store r2叶改原Gate3。用户 GCC12.2 未在本环境测试。当前源码本地入口仍采用独立显式引擎身份，不替换旧官方 Pin；新 [本地源码文本冷启动](v24/bind-v116-source-local-text/README.md) 实测真实两库程序直接从文本与独立规则建起，不写程序/规则/锁 JSON 或手算审核摘要。
+[源码本地构建与普通多库开发](v24/bind-v115-source-local/README.md)：已实际从97份精确已审查公开源使用本机 GCC14.2 重新构建独立核心，真实 Binary + Varint 普通锁定项目原Gate3及同Store r2叶改原Gate3。[GCC12.2 真实本机源码构建及双库完整流程](v24/bind-v115-source-local/GCC12-SOURCE-LOCAL.zh-CN.md) 已实际验证：官方12.2.0 编译器在 Debian13.7 宿主，原97源构建、2次Gate6、1458身份与12组 source/IR 一致；非用户整个OS或原正式核心替换。当前源码本地入口仍采用独立显式引擎身份，不替换旧官方 Pin；新 [本地源码文本冷启动](v24/bind-v116-source-local-text/README.md) 实测真实两库程序直接从文本与独立规则建起，不写程序/规则/锁 JSON 或手算审核摘要。
 
 [本版源码及实测范围](v24/docs/V122-SOURCE-PREVIEW.zh-CN.md) · [V130 十四项目标状态](v24/docs/GOAL-MAP-V130.zh-CN.md) · [V122 历史目标状态](v24/docs/GOAL-MAP-V122.zh-CN.md) · [原目标历史状态](v24/bind-v120-docs/GOAL-MAP-V120.zh-CN.md) · [原冻结标准](v24/bind-v120-docs/BIND-0.1-STANDARD.zh-CN.md) · [当前CLI源码](v24/bind-public-cli-release-v122-next/) · [精确源清单](v24/SOURCE-LOCK-V122.json)。
 
@@ -66,7 +66,7 @@ bind --help 的独立实际对照由25744字符降为535字符；完整旧帮助
 
 [局部按值整数参数的批量编辑](v24/bind-v121-scalar-formal/README.md)：原冻结标准不变；解决真实 233 定义项目第二轮入口条件插入时的保守拒绝；必须由原程序及实际独立 IR 证明局部按值绑定。同一真实 233 定义工程已接受两轮 8＋9 个函数改动，独立 Gate192/224/256 通过，原历史及稳定身份保持。每轮 2,779 组实际外部源码/独立 IR 结果一致；完整门禁约 259/279 秒，仍需降低开销。
 
-[已用 GCC 12.2 编出核心，怎样接入本地源码工作区](v24/bind-v121-gcc12-source-local/README.zh-CN.md)：按本地可信编译工具链重建核对既有产物；本环境仅实际测试 GCC14.2，不声明 GCC12.2 已通过。
+[已用 GCC 12.2 编出核心，怎样接入本地源码工作区](v24/bind-v121-gcc12-source-local/README.zh-CN.md)：按本地可信编译工具链重建核对既有产物；[真实 GCC12.2 后续实测](v24/bind-v115-source-local/GCC12-SOURCE-LOCAL.zh-CN.md) 已通过指定宿主、原构建和两库工程流程，非用户本机整个环境。
 
 ## 完整业务门禁批量验证
 
