@@ -1,0 +1,1 @@
+{"schema":"bind-c-gcc14-readonly-span-candidate-v1","project_id":"SpanExample","unit_id":"Transform","source":"transform.c","entry":"transform","contract":{"table":"table","data":"data","length":"length","seed":"seed","table_extent":256,"max_data_length":4096}}

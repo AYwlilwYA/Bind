@@ -1,0 +1,275 @@
+{
+  "direct_pinned_prior_sources": [
+    {
+      "bytes": 9280,
+      "installed_relative_path": "bind-c-gcc14-byte-memory/memory_ingest.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-c-gcc14-byte-memory/memory_ingest.py",
+      "sha256": "4e93f3245bb86d38ed473da01af1f2ec56379f9dcba525ea38a9d85dd2716a0e",
+      "verification": "exact_v122_selected_source_inventory"
+    },
+    {
+      "bytes": 27979,
+      "installed_relative_path": "bind-c-gcc14-byte-memory/memory_ssa.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-c-gcc14-byte-memory/memory_ssa.py",
+      "sha256": "cc5ad4ce3ef468c3ead8a9000068bbba691df224f3288f4abd954aa462afe0a6",
+      "verification": "exact_v122_selected_source_inventory"
+    },
+    {
+      "bytes": 16220,
+      "installed_relative_path": "bind-c-gcc14-byte-memory/scalar-dependency/ssa_bridge.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-c-gcc14-byte-memory/scalar-dependency/ssa_bridge.py",
+      "sha256": "95a40d43e8f5c52e60b3ed1d807ebb28132ad43dc5744d5478da90057f3da053",
+      "verification": "exact_v122_selected_source_inventory"
+    },
+    {
+      "bytes": 760,
+      "installed_relative_path": "bind-c-gcc14-byte-memory/scalar_base.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-c-gcc14-byte-memory/scalar_base.py",
+      "sha256": "460d67a93376cbcfacd0dc98b4967c03f5516be67daa17c1ccc25ad044634200",
+      "verification": "exact_v122_selected_source_inventory"
+    },
+    {
+      "bytes": 13228,
+      "installed_relative_path": "bind-freestanding-i386-probe/src/i386.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-freestanding-i386-probe/src/i386.py",
+      "sha256": "ffcccc3fc779c729c2b44d8ceef1d0eb38bed7f0937ad5858883b92a2ac0fd36",
+      "verification": "exact_v122_selected_source_inventory"
+    },
+    {
+      "bytes": 7615,
+      "installed_relative_path": "bind-public-cli-release-v122-next/direct_translation_candidate.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v122-next/direct_translation_candidate.py",
+      "sha256": "1378c7c0149a4f1781533c9b468ab185611653cff2f4728b3a9b7745dd8dc769",
+      "verification": "exact_v122_selected_source_inventory"
+    },
+    {
+      "bytes": 8783,
+      "installed_relative_path": "bind-public-cli-release-v122-next/normalize_translation_candidate.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v122-next/normalize_translation_candidate.py",
+      "sha256": "b3f3f75e4a2f5e8dbadacc9f0335735098c647c2abf20fc6efaa1ed014c28dd9",
+      "verification": "exact_v122_selected_source_inventory"
+    },
+    {
+      "bytes": 3457,
+      "installed_relative_path": "bind-public-cli-release-v122-next/standard_bundle_nodes.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v122-next/standard_bundle_nodes.py",
+      "sha256": "64d4dac83c8a11438666f7174a74e1655f1946e088c3319b3ccf0e2e06dde9f9",
+      "verification": "exact_v122_selected_source_inventory"
+    },
+    {
+      "bytes": 21420,
+      "installed_relative_path": "bind-public-cli-release-v122-next/standard_direct_large.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v122-next/standard_direct_large.py",
+      "sha256": "2cd8e8ccbeb450fc5507bad493c531cadbbaacde67ecbd85c42b8db574bb0d08",
+      "verification": "exact_v122_selected_source_inventory"
+    },
+    {
+      "bytes": 28518,
+      "installed_relative_path": "bind-public-cli-release-v122-next/standard_large_project.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v122-next/standard_large_project.py",
+      "sha256": "8313dd3fe0b03535e23ed60cfecf8d9e7e023bb624f6d8be8a1fe4fd667644ae",
+      "verification": "exact_v122_selected_source_inventory"
+    },
+    {
+      "bytes": 5770,
+      "installed_relative_path": "bind-public-cli-release-v122-next/standard_semantic_nodes.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v122-next/standard_semantic_nodes.py",
+      "sha256": "4fb2c2ad4e7f5f5d18c95469705245e2a4f24524fd0f3b2fb4e96d2c5098e4c8",
+      "verification": "exact_v122_selected_source_inventory"
+    },
+    {
+      "bytes": 11131,
+      "installed_relative_path": "bind-v93-freestanding-width-object/freestanding_admission.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-v93-freestanding-width-object/freestanding_admission.py",
+      "sha256": "286d5dc1a060a715063eed297c270114f581f0801db396882333ff59aa99ca80",
+      "verification": "exact_v122_selected_source_inventory"
+    },
+    {
+      "bytes": 14401,
+      "installed_relative_path": "bind-v93-freestanding-width-object/freestanding_emit.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-v93-freestanding-width-object/freestanding_emit.py",
+      "sha256": "e237cf72d0530c4a516d47df864f263b4cfe12e075ccedf1dbf935afdbda9f1a",
+      "verification": "exact_v122_selected_source_inventory"
+    }
+  ],
+  "historical_pinned_prior_sources": [
+    {
+      "bytes": 6265,
+      "git_blob": "28cb249ffd1add5477a79b21dbec0e0dd69716e0",
+      "installed_relative_path": "bind-freestanding-i386-probe/src/x86_64.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-freestanding-i386-probe/src/x86_64.py",
+      "sha256": "6af03c903554228d817ad7d3786aef247036f3a6e537dc4b852b426d8283f2ec",
+      "verification": "exact_old_pinned_physical_source_and_current_public_tree_path_and_blob_verified"
+    },
+    {
+      "bytes": 13140,
+      "git_blob": "ba7715eeb9d42351ede6c3a26b18447bfcb0e9a4",
+      "installed_relative_path": "bind-machine-core-probe/src/typed32.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-machine-core-probe/src/typed32.py",
+      "sha256": "e3d8ec6bb8be68d019ad63a8c61dd63402fe4e6b70059b6bed120a97f03e078d",
+      "verification": "exact_old_pinned_physical_source_and_current_public_tree_path_and_blob_verified"
+    },
+    {
+      "bytes": 10353,
+      "git_blob": "dd9bf0cdd809bbdf68740687d7035aaf8306cd6e",
+      "installed_relative_path": "bind-machine-core-probe/src/x86_operands.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-machine-core-probe/src/x86_operands.py",
+      "sha256": "cc96121bc70eb8f06240171fa992c355c42fa83c7321d79043ac7fb8e630df65",
+      "verification": "exact_old_pinned_physical_source_and_current_public_tree_path_and_blob_verified"
+    },
+    {
+      "bytes": 10695,
+      "git_blob": "872b3947bb25f2f2cb01a09a1421e511f362cf28",
+      "installed_relative_path": "bind-native-mixed-next/src/mixed_admission.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-native-mixed-next/src/mixed_admission.py",
+      "sha256": "79cdfaad72f00de888b1988261c5e07437b34d3b2c6058a84f8cd70c8558c41b",
+      "verification": "exact_old_pinned_physical_source_and_current_public_tree_path_and_blob_verified"
+    },
+    {
+      "bytes": 4597,
+      "git_blob": "39dac173fa2600e9868027b510e7928a2afacd7e",
+      "installed_relative_path": "bind-native-mixed-next/src/mixed_numeric.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-native-mixed-next/src/mixed_numeric.py",
+      "sha256": "2dcd4a0f0f0fd932dfc39a6d63100c157950aacfcf8cb25e2e28fc189007afa2",
+      "verification": "exact_old_pinned_physical_source_and_current_public_tree_path_and_blob_verified"
+    },
+    {
+      "bytes": 774,
+      "git_blob": "36a2523e9339c30b773f971d015bffb53152504a",
+      "installed_relative_path": "bind-native-scalar-next/src/abi64.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-native-scalar-next/src/abi64.py",
+      "sha256": "fffb9c49c142ecba5aa7650dc68ea01f7fd50b3931f66d9385673527aa3a9d3a",
+      "verification": "exact_old_pinned_physical_source_and_current_public_tree_path_and_blob_verified"
+    },
+    {
+      "bytes": 8048,
+      "git_blob": "f1271cb0d2ea9715b1459dce069d2a8eb3667471",
+      "installed_relative_path": "bind-native-scalar-next/src/direct_typed.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-native-scalar-next/src/direct_typed.py",
+      "sha256": "63236e0aabc3b3eee78b541b00a8744dd4ca941be7b64b7524567a96be000581",
+      "verification": "exact_old_pinned_physical_source_and_current_public_tree_path_and_blob_verified"
+    },
+    {
+      "bytes": 10024,
+      "git_blob": "d8820576de8b8474ec5cf5b94703334dba4cc272",
+      "installed_relative_path": "bind-native-scalar-next/src/typed_admission.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-native-scalar-next/src/typed_admission.py",
+      "sha256": "3115520015d2a3645f603b60ebb25515cb535f3cf34dd1fb7e56e0cf8d8f67bb",
+      "verification": "exact_old_pinned_physical_source_and_current_public_tree_path_and_blob_verified"
+    }
+  ],
+  "language_standard": "bind-0.1",
+  "prior_inventory_sha256": "01ddde28633796f07bb1884af30f35b26978bb6940bcd84ce961b329bf2196ae",
+  "prior_selected_constructor_support_sources": [
+    {
+      "bytes": 15346,
+      "installed_relative_path": "bind-flat-authority-next/src/flat_profile.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-flat-authority-next/src/flat_profile.py",
+      "sha256": "ac79f4650d95bccec609c90bd89d10d7b4afe37db6f7bbc3277c443273e65137"
+    },
+    {
+      "bytes": 23858,
+      "installed_relative_path": "bind-flat-authority-next/src/relations.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-flat-authority-next/src/relations.py",
+      "sha256": "c5d28742efef77624942a6c10c791b1588b9f2be536bc94711af8d71677a09ae"
+    },
+    {
+      "bytes": 16596,
+      "installed_relative_path": "bind-object-model-unify/experiments/object_view.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-object-model-unify/experiments/object_view.py",
+      "sha256": "9f1cbc7d029493edec53f93208052bc21d947b7399b9a1d794f3eea8f8881b4c"
+    },
+    {
+      "bytes": 19787,
+      "installed_relative_path": "bind-object-model-v30-next/query_object_view.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-object-model-v30-next/query_object_view.py",
+      "sha256": "9709ee35dbdf40c98eff0481c73d9d3cd27a6ec255b8e92c9c917fc127aa7681"
+    },
+    {
+      "bytes": 11998,
+      "installed_relative_path": "bind-program-authority-bridge/src/constraint_approval.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-program-authority-bridge/src/constraint_approval.py",
+      "sha256": "5d1199fc3d98d792d3d652d84ea38a9977c9adab3eb313a460b5cf546a2ce17c"
+    },
+    {
+      "bytes": 26661,
+      "installed_relative_path": "bind-public-cli-release-v122-next/composed_role_profile.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v122-next/composed_role_profile.py",
+      "sha256": "b2a14ae15eaca126976d65270cf8c1b687cf0f83075db08fba07cbed28ac4ee1"
+    },
+    {
+      "bytes": 15590,
+      "installed_relative_path": "bind-public-cli-release-v122-next/role_workbench_profile.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v122-next/role_workbench_profile.py",
+      "sha256": "2e8d856efa3629e8bffa6a7fc68651320766f648a357f9e017a8ff940c0eea50"
+    },
+    {
+      "bytes": 11853,
+      "installed_relative_path": "bind-public-cli-release-v122-next/shared_role_lifecycle.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v122-next/shared_role_lifecycle.py",
+      "sha256": "cd05e9abb8970b5590a3a755a9cf4c72959a43d0a37939c9ef550c5cebd9a18a"
+    },
+    {
+      "bytes": 2053,
+      "installed_relative_path": "bind-public-cli-release-v122-next/standard_pure_transport.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v122-next/standard_pure_transport.py",
+      "sha256": "8e8d5f959965af26a1fe03d1a9872adaacb769e13717694b40ff5c9093904e86"
+    },
+    {
+      "bytes": 21904,
+      "installed_relative_path": "bind-public-cli-release-v122-next/typed_bundle_node_profile.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v122-next/typed_bundle_node_profile.py",
+      "sha256": "8de28cebade8c805ca6f050ab1b527b96a6248c7c82133c9da6ada846ade1714"
+    }
+  ],
+  "runtime_requirements_not_supplied": [
+    {
+      "physical_path": "/usr/bin/x86_64-linux-gnu-gcc-14",
+      "sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f"
+    },
+    {
+      "physical_path": "/usr/libexec/gcc/x86_64-linux-gnu/14/cc1",
+      "sha256": "02675980109a4a5496cddf67d5286de57942759edc830deaa525e36f9a2a0291"
+    },
+    {
+      "installed_relative_path": "bind-v37-flow-fix/bind-core-flow-fix",
+      "sha256": "72505742891ee17969691164a8c8d711dd17690e85184164daa7f55d9fc9f6c8"
+    },
+    {
+      "description": "complete original verified installed ordinary bind CLI and runtime/checker closure; V122 selected source inventory is not a physical install or standalone build proof"
+    }
+  ],
+  "schema": "bind.v123.readonly-span5.dependencies-v1",
+  "scope": "standalone additive source; current historical public paths and blobs verified; no compiled component, vendor code or third-party test project; not a complete physical runtime closure"
+}
