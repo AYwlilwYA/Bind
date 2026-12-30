@@ -1,0 +1,3607 @@
+{
+  "current_cli_and_sample": [
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 5021,
+      "git_blob": "c68cd818d92e0aa1b469a0df1af47042a639c5a7",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/BIND-0.1-STANDARD.zh-CN.md",
+      "sha256": "a89f4c878f649afe7d8a2b0b69dcefcc20fb57cb742d03e8f2c5e71884244bd3"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 212,
+      "git_blob": "ef30dcf76f4030fb6e52fdabfe8abada59ed4bf3",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/GOAL-STATUS.md",
+      "sha256": "d87dd8701603d239320bbf7f9599ed057cf10d88c55789c2180c39f2a5fdb84a"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 4268,
+      "git_blob": "5d3d9b2ca9e8923069d7df1d42999888dcb4ea06",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/INTEROP-TYPESCRIPT.md",
+      "sha256": "d1cc342f63c4f7621726ee4db12690347fbc3c2bb9eb2c70fe5cfe692bde3ed6"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 2811,
+      "git_blob": "29852324760e02beaee9b952aaecc2bfa3662c49",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/INTEROP.md",
+      "sha256": "929690a7242a60f1d0d6f1df0a420b88e7d8c77ef938822a0a1c983a0e9201fd"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 234,
+      "git_blob": "07bb31ecf1853d076b456070dc1176cfc698ead2",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/PACK-START.md",
+      "sha256": "4fdbe17d5821ae90766e80a9d389054da539d1a4dd328638ceddd75078384443"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 50691,
+      "git_blob": "064458761edaef71b3491085eed8488915f659fd",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/PROJECT-GUIDE-FACTS.json",
+      "sha256": "09063af2dd65b11512cdc8e4d906f23f2190297558c5ace4c6a0f43d4b082972"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 336,
+      "git_blob": "677fb89377ab3066366c894e1537418570ad231c",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/README.md",
+      "sha256": "ec99d0e830be4dec90a0196d982d13cf11f21aa6aa61d57a6d6e5644e8c9054f"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 3168,
+      "git_blob": "52e812ae8d7c285fc2cf5f4d57a1703033c4e8e4",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/RELEASE-V103.md",
+      "sha256": "00da3f8ff9e2f1a6fc5ff14c1d7551edce3a7c326978ab021ed2d458e554e508"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 3202,
+      "git_blob": "fcf5b25a7a73a838f4b51fcb5c13cdc555b71184",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/RELEASE-V104.md",
+      "sha256": "69b408464b3100576d1414021de5d548955e9719b8d83b0746c0885e91be3126"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 4026,
+      "git_blob": "800a8a3c0814e68aefbcc2a5bd9a6d656190afd4",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/RELEASE-V105.md",
+      "sha256": "a39f536db1a3d7324ac9f75abe9c470fad6c2fc3aad15242002f7188f814f3a8"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 20229,
+      "git_blob": "861c8acf63f4eb49e79808be7c774be0955ed5bb",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/annotation_store.py",
+      "sha256": "a6056b2fbc7c51a4c6dab2226443d626b1b34c1cf69e10cad96c1bd96e16591a"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 6800,
+      "git_blob": "96a32353ea4b621de7b6c83b7d8cf728f77ed326",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/approved_catalog_view.py",
+      "sha256": "2cb364f6c8ce4f11c8dba90e3bbaeefe1693db697e3988d99525fff424003688"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 6971,
+      "git_blob": "8b75fe9b4bb9b637cd76072f70ad96caba868733",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/approved_input_view.py",
+      "sha256": "33ed7b630d76d53884aacc603a2804283d20cc77e419415d411a5b1974567b99"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 9217,
+      "git_blob": "32d9303b3ee16309ce5542a77a2b055a2d600467",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/approved_input_witness.py",
+      "sha256": "15721a34469efa12f4c7f0631d0ed3d2dd83284bd52216869fb66f7377bec229"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 15800,
+      "git_blob": "a8abbab6efeeefb49318e140b4e20b9e37a9fe02",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/approved_symbolic_coverage.py",
+      "sha256": "d0e3a16beeadbe1ea840cb30307bd428f049ee01a0f769a96356274c8b232a30"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 15715,
+      "git_blob": "b607cf03bd1c527b5e625caad75a8417394d5273",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/approved_threshold_repair.py",
+      "sha256": "824f7456b4f1ad9dc804a409ce538422755adf95d77e244e1e31aade88f81bc8"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 2874,
+      "git_blob": "2a083514310606897b1786677d9ce7c84c418f27",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/atomic_leaf_batch.py",
+      "sha256": "afc6eca381dfbec08112c355009926f83d9c78458b3382029f9f47bfb1ad33fe"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 9743,
+      "git_blob": "3dee455049c77f443271f85a3cbbb40f4e0237a0",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/atomic_serial_prediction.py",
+      "sha256": "0ead802de318f7dc6520c266f03433edc50c252f4520f40da37d55b7a36185f2"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 280125,
+      "git_blob": "1b17f8125eb495f7b36a47fb0e7023acdbf5401c",
+      "mode": "0o755",
+      "public_path": "v24/bind-public-cli-release-v105-next/bind",
+      "sha256": "b0e0e9f80c5146438d5c55e798882227ff16e3e7efe0648481226309fd8bacf8"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 17342,
+      "git_blob": "2a84e2f8b49015c2320b055966ee7b4cf64bd863",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/branch_witness.py",
+      "sha256": "0161d9b83e5cbbc4de04e126e2a56ac4234d3827c715944e65f6b971e21ab4dd"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 11988,
+      "git_blob": "d641827bc924e3c08fde7a81a64fa4ae6da489c3",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/branch_witness_view.py",
+      "sha256": "2780c4f5dda3b4037c554ddf273e8b70af4f02b8bddf00260a6d2d7bd48a3d47"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 4672,
+      "git_blob": "cd6037767848f71e6689d914b6ddf1db851da09f",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/bundle_expr_adapter.py",
+      "sha256": "ae05a975ff7b555ab654a16c6e17177ba7621a2312058696b4334fcc675a2e82"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 6951,
+      "git_blob": "ddda06ae6629a981d3ef85719a77fe7f09559de9",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/bundle_node_algorithms.py",
+      "sha256": "4b633ebec239beea97252963559830e095352d894927abc2824d934bb7bcf1d2"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 17752,
+      "git_blob": "ce12c5d4e668677a6704f664c4dbde1f5af065a3",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/bundle_node_profile.py",
+      "sha256": "3c045144a6722d740b51a3bd34dc28f4688df35c2739b799c0ac91bd8057d24a"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 17462,
+      "git_blob": "e0c9c82db95631e324bfeef5d71ed8d36cab5ffe",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/bundle_node_signature_profile.py",
+      "sha256": "c3fbf8caaccff74553db94f574991664b78538d555f169ac66f03dd5490968eb"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 14401,
+      "git_blob": "5679f1501d5dcde58d7c1d5ad992ced731cb9c56",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/bundle_semantic_profile.py",
+      "sha256": "7372412130a8aeb91f3be8acef620078f4392d06c4a492087fb4f562d1a3653a"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 2274,
+      "git_blob": "b29780722c332831a47ce475538d01912d571c5f",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/c_byte_transform_cli.py",
+      "sha256": "6845334cfa242c9b239efe3b4d951bb46e5bd11cfe1efd7911b4b4c080b88259"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 6393,
+      "git_blob": "192e3b81fc0cafb75394712f2b76357788b3aa68",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/c_callback_cli.py",
+      "sha256": "610cd27ed558f1341274815cf6003e9ecf2b370295a4ecc7f1c893bbe0e1eabb"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 6361,
+      "git_blob": "d73b170610c3fdd22faf07a23d73f72fc4989346",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/c_closed_callback_project_cli.py",
+      "sha256": "f17b3a6606053d0fb1158ed3b20bb8d7be2710065f4432cf374be08b29c6f1de"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 5557,
+      "git_blob": "6355c4ccd44af1b1fd63705f67d3386de2e8187b",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/c_declaration_cli.py",
+      "sha256": "996e8d0f63adc110dc1197154d4441143aea9303b38012f0f84e4edb7f3bdf20"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 15634,
+      "git_blob": "fedf6b23c54e6c5f6187a33383294057923aead8",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/c_editable_projection_cli.py",
+      "sha256": "96a460c4fea9f1a2b50e9e9de9a0f304d20e6b23eb320aafc94f9f7532118ae9"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 6033,
+      "git_blob": "b3f0b8f3c0c38d81e9ab9f3b87968f9dc6eb0a56",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/c_embedded_array_cli.py",
+      "sha256": "1d7ce2c49cee78bda62f85b406fcf17ccdc63e0b3c1879efd8487c2e8cc69ab8"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 9070,
+      "git_blob": "dc09b3af1d7e15bca3e5abdf7c4c4f8274d57fc2",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/c_gcc_byte_memory_standard_cli.py",
+      "sha256": "fa6bda2c733bf8b6e10757cebf6cf3041dae9d829aa8cb07e0babf7acf0a11fd"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 9370,
+      "git_blob": "2ebcb53ca7fa3edd228423ec6da71dcd7bd51faa",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/c_gcc_reachable_cli.py",
+      "sha256": "fdfb43837e07a16bd58147e6f4040a450f7a44d837670d12888603af5d031ddb"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 7576,
+      "git_blob": "3cbbd88eb4c8ef70117efd94606ae41b97aaf236",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/c_gcc_ssa_cli.py",
+      "sha256": "2f2e45252bb3eb6f17065cc4e9b68d7e6ca7e713a4e01dc4a6fd47fcaaa8facc"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 3155,
+      "git_blob": "e1d3b8409c24e994ee41c8d915f18c988c711896",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/c_library_cli.py",
+      "sha256": "10aa19dfe32deb16e22dbbd069a0eb7cfb7979aa6f988ba915d78c2811f9b466"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 15754,
+      "git_blob": "bfcaac521034dfde4cdb378165e5cf7509fb746f",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/c_library_zlib_v87.py",
+      "sha256": "417b92ea9b79f4c8508dd229160fc56c7d3a29333ab585c80e47c81d563ebc63"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 6023,
+      "git_blob": "f6d0ce3229313245db2dca54e8ba8d6d856959f2",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/c_struct_cli.py",
+      "sha256": "70134a7f47094f251eee11a1d8bf4d366c102eeeccc901f1f30c543aedad8ae5"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 6151,
+      "git_blob": "b6d815f2774a4ef9990d10ea4de77859a7024401",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/c_structured_switch_cli.py",
+      "sha256": "2dd49b0f473cfd31bb6e3254947b7b46295a1ecd4119232070faed7beb8e1f6a"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 7115,
+      "git_blob": "615cedc669c1d431548b67cbdc67bfa4e48ec696",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/c_target_cli.py",
+      "sha256": "2fc6dd10c9f29f33cde3781ba93d3d0c24139ec385193e8feccd1bb4aeb17394"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 13062,
+      "git_blob": "34f94d8c3b2ad6ec213113b1769ef3a0a1001f9b",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/cabi_target_cli.py",
+      "sha256": "2f810dbfd9627292db52818d4ba7be28dd9608cec0e31480b6a232931b181828"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 16373,
+      "git_blob": "17566e30b35f768dcdb681524837a68aa8a8c05a",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/call_flow_evidence.py",
+      "sha256": "14733febac403e748ebbed71499412bc2f2366e786f5fd74b2d40d319c150abf"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 8399,
+      "git_blob": "d955ad4fdd872c192f930a95ea48fb6eb907e613",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/call_flow_repair_profile.py",
+      "sha256": "9fe8edb3ea94e8aed990bec25efc90f3842dbacf921bcd02c2254e0c8a065f62"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 7256,
+      "git_blob": "4eb779862f1bc707c01d01081ce5b64d1d07f338",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/callable_interface_source.py",
+      "sha256": "74ef3504f58937c8c4f1cab62dacc69d196f37614da3c39be6a1a41d488b7021"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 9304,
+      "git_blob": "7dac0e0cff8114d560bfcdbae04fa49ff4acb9a0",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/callable_lifecycle_source.py",
+      "sha256": "7da32df94c990015c9e97a5e2c255c0175a30ad1a40f77a0d3fc47615db298e0"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 22657,
+      "git_blob": "0cf525938e6432042b93380fc02428b225f88ca7",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/callable_port_lifecycle_v60.py",
+      "sha256": "63498b7e671797a8b3eb2405c7d4e444dd987cf2c456779df10c5ffefeca55b2"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 8237,
+      "git_blob": "1b6257793dfdaff1dd607fbcb972d22d8ffabcd2",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/callable_result_source.py",
+      "sha256": "ba69324f9dbfba92e4dda4019547b92af69cbc260ce7c92ab7bd2ee49df00d79"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 10527,
+      "git_blob": "2e4f7eecdd1aa965f7a4a26950d94b6913c74d33",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/callable_signature_lifecycle.py",
+      "sha256": "855375679b477f0bdc7cc2bd5d593efa859c4b20c5a809f26ba4f75343f21649"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 9051,
+      "git_blob": "1d41c9e129f4345d2fd287111bc99ca9f2baf885",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/callable_small_submit.py",
+      "sha256": "08c66c5f92eb46608e2b3363a034821ec44e404aa6d716b84e7170db7dc6518a"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 19308,
+      "git_blob": "7434d20131cc39effa3953b9f78acdfb075b0384",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/causal_repair.py",
+      "sha256": "d74c11436e411ce2472bcdd6ce741a978dcaf4fe1bcb8f9e2a2b37965f074eb8"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 28324,
+      "git_blob": "2400338ba0d1914994a5dcf110802f6cc7592f9e",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/change_view.py",
+      "sha256": "9822edf4768a6241b6dfb6cd06983614a4bbd893bd7f7d7a5f55cc27221a4534"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 18886,
+      "git_blob": "29d3258553f65b6d382b2826b7ec8c7496e96f2c",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/closed_callable_execution.py",
+      "sha256": "6561ebf4900d00033aa84b64c680d54e15aa8b98d0a9a62f6b6e56bc7d064895"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 13853,
+      "git_blob": "b062d700c14da1a61955f932787b0099ce0e41e5",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/closed_capture_retirement.py",
+      "sha256": "11255316079629c04571c5f8d849cd1814301c600cab4bf6d50784ac24c2d63a"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 7087,
+      "git_blob": "aecf44be10717aeb49290e2666fe724e64c503ec",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/closed_capture_retirement_cli.py",
+      "sha256": "93481a86a9e48b2dbc106af024b93feca1c8a17ddf261e9e5254745fff451b8d"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 16552,
+      "git_blob": "64dbdf79e3e0941b85c5ebb092cb700a18ea6ad4",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/closed_capture_retirement_native.py",
+      "sha256": "3c29a2a8a574002e7071863093e45e8f93c0ff1775d8773e466fa3d38a6de737"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 13253,
+      "git_blob": "a7cca3f6d3c4bd5d4dae58e1c3aaa14441be2d69",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/closed_capture_signature.py",
+      "sha256": "cbd3e7d9ecf2499f73cd48405e3a9e29cffe758af98fcc95ca95e3704dea891d"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 6668,
+      "git_blob": "5ff1366ceb250ef11d13c46728dc1285d7b0d75e",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/closed_capture_signature_cli.py",
+      "sha256": "d8d985532357df1f40c44096188fd5f3dd1a3feb4304447eb22a56c338d1f8a2"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 16550,
+      "git_blob": "3673b467d19bce3605e9630a201d5fcaa5226b7f",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/closed_capture_signature_native.py",
+      "sha256": "55d5f3cf50831ddc2befcb0a902d834f7b23dff292e2273b68c57ce83ed502ff"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 10933,
+      "git_blob": "3b4ea7ab2faac13cb81bccd6b2a22b2a57f351ab",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/closed_lifecycle_execution.py",
+      "sha256": "a6e18029f77438bdb74c7a0999e342846cf14b4a0975229b04f773cd7926edfe"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 10797,
+      "git_blob": "4535e2b638c182ef6efd3b956033a966b557cf09",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/closed_result_execution.py",
+      "sha256": "28d40865c7e964de53f7f579fcb0697e26ac0656c30c79a2a9132d8f3ab7a470"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 12212,
+      "git_blob": "380556c94af262725c903f76cfcf833469d6c40c",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/collections_domain.py",
+      "sha256": "9f5d27390384d41775cbdbca345925bba545c1aa5a15624caaf30f2107a79795"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 10677,
+      "git_blob": "320f00a76f109e8fc617a34d246b5d3c40a3b357",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/compact_context_index.py",
+      "sha256": "2b29a980b97b1f1a58dfa596b9e6b647c7c4273565230d81300385293e78f8c0"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 18631,
+      "git_blob": "8d0d1dc6de7c5ba384dae786b2df409ade18fe16",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/comparison_repair.py",
+      "sha256": "bb8f1eaf5ff103bdb0620ed0eb427ec6361d201532182f20aa8b4594c067d197"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 11402,
+      "git_blob": "a3d4cccea74346283bc831a4683d459b88d8743b",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/composed_context.py",
+      "sha256": "a4b75ed27e154f3ac46c418db3a26871b1a19124ad979af704b10b81d7c227bf"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 26661,
+      "git_blob": "83cad587454fbe8944023efd2501d6297be7501c",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/composed_role_profile.py",
+      "sha256": "b2a14ae15eaca126976d65270cf8c1b687cf0f83075db08fba07cbed28ac4ee1"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 9423,
+      "git_blob": "d6a3cd29cdcafd129fa9972ac0a75b3f09c89b80",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/constraint_view.py",
+      "sha256": "d2f29d213c5d30abb0b7cab70e1ee6386616d06ba04481438388b0e09ae767b2"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 7527,
+      "git_blob": "ac83f27c270b52da20d63b8e7600f216949d93f2",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/constraint_view_v5.py",
+      "sha256": "1638820bafa5d6df6c5453428afe71617dcd0030009bf7ad34fc4540ccf671fd"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 8404,
+      "git_blob": "129363f615ff8da051e3666394732215ee16515c",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/context_graph_runtime.py",
+      "sha256": "57549bd6ad9967f118f30c71d155cd023d40b1039a26b39de7c9f4ab3edfe465"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 2353,
+      "git_blob": "e2d8939b8b42b5e944ab7b8b4072dddb033f967d",
+      "mode": "0o755",
+      "public_path": "v24/bind-public-cli-release-v105-next/context_session.py",
+      "sha256": "02dbe0b05365e35f8c2ec34d528c93cc58ee089378a11a764a2a88bd617b410f"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 25979,
+      "git_blob": "36c5fd981ef53278519cbfb8918882c9c66f7322",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/context_view.py",
+      "sha256": "0ff63ac4ab7142cfde13a925a2e943196bfe888590727c4bd7ef4fc701a2c87d"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 22970,
+      "git_blob": "75786a1786fe80130a07ac0928df99fbe2d21ec2",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/copy_provenance_index.py",
+      "sha256": "b12d79878eba57882fedccdc4cda01239b3dcbdcfe543983f1868ada8dfcae98"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 5764,
+      "git_blob": "e822cb293aa3238249f54992a1444051f338173c",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/cpp_enum_cli.py",
+      "sha256": "543b2bd115a5a3ed866d9d585b26604b29a93fcd52b39f21887cb85cd091c956"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 4929,
+      "git_blob": "48d3e52baf3a917640370a0051ca0ab96fa453e7",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/cpp_executable_cli.py",
+      "sha256": "9de0c27e14bd8ffb743748b92955183452cb5d5d81e8fa0a2bc7be7aa6e9f9c0"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 6104,
+      "git_blob": "d4c8afabc0da951c87a70a736a3a21b0420af10f",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/cpp_library_binding.py",
+      "sha256": "e2d2d3bcb5c360ca0d2c61c64501f0818ebc5d5dfea4873fca3b72c1b469f19d"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 5668,
+      "git_blob": "f91092eafae2148e2767fe773259d29f335f2761",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/cpp_pod_cli.py",
+      "sha256": "706509e862174653cc42f211454f26445f43a43c1fc7dd63a4adf2b0926b1ff9"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 7668,
+      "git_blob": "d987b919caf820c90a02c2180d80ef1c7f844e87",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/cpp_project_cli.py",
+      "sha256": "0089a014dbf9026c2698876888603beb2f16cae3b537eb1a302120a884ee6252"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 5964,
+      "git_blob": "43fb8cca736abb746f1538c75d0713d372969fe5",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/cpp_projection_cli.py",
+      "sha256": "41816cff30288e6fd39d2910408401b97d5dc65621a56df133216118c5621b51"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 6370,
+      "git_blob": "4b7cf1f9fd2067e99372eae6840e2aecd88994c7",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/cpp_role_template_cli.py",
+      "sha256": "5bf4782459f90269f638f75ee3778cbadf6e5fa5e0376d9ad9569211684566c6"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 6360,
+      "git_blob": "3fd134d7263214ffa98ab64140e8cf17d0824805",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/cpp_template_cli.py",
+      "sha256": "fca1465faa090bfcddbc1b7ed8d576113b2a6dc8fc046db8a30df98b50e0b532"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 11209,
+      "git_blob": "3ee15496c99f70f2f79a899b9e54ce3a6fdd5dba",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/cross_copy_provenance_index.py",
+      "sha256": "b7be71a1d6abc289e0913b2d16543498161853b3a06c0b07cc50899c8e66fdbd"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 18793,
+      "git_blob": "2c164a63c0223179033a81d5887b0ee7c14c1a24",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/definition_lifecycle_index.py",
+      "sha256": "6e996418b97e0fbdcd08f3b6a097d17af03bbbadbaf021d86afecb6335a51f50"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 53926,
+      "git_blob": "edd9769644c2598d2b7b85206e2248d9090a728a",
+      "mode": "0o755",
+      "public_path": "v24/bind-public-cli-release-v105-next/desktop_ide.py",
+      "sha256": "7ca596397a957d59054d42cf686cef1856b32b4e89cb9f4cece1de0693269037"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 21149,
+      "git_blob": "44bb17c16ccbeda7dc76de1a36ab3a31bed8d5da",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/direct_port_project.py",
+      "sha256": "f48dc0f7c95cad7bd543673372eb91dbf3feb27c4d8b0b703fa0ad96284de0a5"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 7615,
+      "git_blob": "f07045b551024fff7e5a31093f48d185b6b50b08",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/direct_translation_candidate.py",
+      "sha256": "1378c7c0149a4f1781533c9b468ab185611653cff2f4728b3a9b7745dd8dc769"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 15019,
+      "git_blob": "7bfae8f8e8391b94f741fd2ac0500d62e18fc39d",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/durable_claim.py",
+      "sha256": "2e9e6d4df611a20adeaf495f705a903bc02966e233a61a99dcb4004e571ee7c2"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 23159,
+      "git_blob": "2e4797e1968b817c0397ee86505a6e459ff02db9",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/durable_observations.py",
+      "sha256": "b346f517d632ee27b6fc12e458e1f59c3cf1d1613130ef8a0a603e788b92a1f9"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 12866,
+      "git_blob": "39c6e95791e5e0431ea93135358ca88e2bdf4445",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/durable_worker.py",
+      "sha256": "712c91fcec994486a1c2614f518e192d6567c39a9f4c10d07b6544bd439f6015"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 9917,
+      "git_blob": "703ef6a7c33de8c0b42ba32a49f03acee02c181a",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/durable_worker_v2.py",
+      "sha256": "0773abf970cc1f9a05c1b35558088ff61efb1cb83cfda69cdbe253095b7f4a1f"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 37864,
+      "git_blob": "8ae748fa8874c965f172941f86bcfeb9da37f216",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/finite_exploration.py",
+      "sha256": "be82367a557fab14217a2be42067fe51c21b8d5fbbf3acd34c235a38cfe64cb5"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 3235,
+      "git_blob": "1520830ba2ce237556bc554174fe0cf4bbda7da8",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/flat_edit_profile.py",
+      "sha256": "94cc035d3bad3fe399140049c98ed3ce8291ba0ffe22518fd9173cc21469df5f"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 8887,
+      "git_blob": "0f1b9631454242f6be7c05f520bf9052494b67fd",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/flow_analysis.py",
+      "sha256": "fcbd03f62887cc75fba8b171d1a958a7b6ba87a0b36e719098fa9a145b310b18"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 8813,
+      "git_blob": "e1e34af0eb04b82fe07c5e52858db58145cd3d67",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/flow_diagram.py",
+      "sha256": "4b36382cbb34f2b1baf659732d54c4e24b1ffad4f19c0483295ef3aba5651fa5"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 38538,
+      "git_blob": "7ff32877edded68364baf72e793eec0169fc6f72",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/flow_evidence.py",
+      "sha256": "e23c99fcbc955b58de97416bb69a7d2c184413d67d505975134fff533d2aa98f"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 10206,
+      "git_blob": "8e6bb1b34ad7facb2641332b45facc3528adf06e",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/flow_trace.py",
+      "sha256": "8652b5d6ffe37c49e04e4d0175abfd2e6701819361e21a5cd6cf57f9cf40c84b"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 27672,
+      "git_blob": "3e0728a3177dd48567ab5ad1f9c6db4cfb31531a",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/flow_view.py",
+      "sha256": "f329d14c82ccf56e3f7b4afd990ff0047f35257a5e3291c1007f6a845648de0d"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 13005,
+      "git_blob": "10954cdca7e550889377b45cdf1aa71f0a94ee49",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/frame_condition.py",
+      "sha256": "788142ebd00eae8a656e5008a0a776ccb30c6edda9d3bc79d9e8e070923d5712"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 17508,
+      "git_blob": "bda77852426816f0a4e961adbcd12697ced0d81f",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/frame_repair.py",
+      "sha256": "ba056bd475ddade8ba0bb2d46e8f78320d76885b239f21e0953b493e86936f80"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 22402,
+      "git_blob": "c8160a8789b840b2dd90dca65abb95b05f413590",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/goal_alignment_view.py",
+      "sha256": "fda59730d33e6b4a4ab6ab65dd5922ed1a1540aa3e862c29966ad35685767488"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 9029,
+      "git_blob": "4964ab5bc682511c4882a2b5b974b544c5e2b050",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/goal_causal_leaf.py",
+      "sha256": "d13da7148e5103edd894c2c7256efb0e3fc66b3bb55606c3ad3c127cf6b1eb7e"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 12366,
+      "git_blob": "f3abeef4f2718c10d7bf25cbdb9c57c7061391ef",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/goal_diff.py",
+      "sha256": "dde50c7e07097e803d1dfe685a5640ddf2a6f9323a67333cda0300e3826038b8"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 8541,
+      "git_blob": "1f712a0cdc49f44e9df6410474f44afbb2b1d930",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/goal_leaf_profile.py",
+      "sha256": "54cdc51fe7298b7c6d03a4934b6d892e2535e802809c74271839cb6184ae6e08"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 8922,
+      "git_blob": "bc2e545f810375c5616d02afe26f45a62aedcacd",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/goal_operations.py",
+      "sha256": "6fdd4a99ce5bde2d2c06519bbe9842497c47ff8b0650ddfb9f64787a94bf764f"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 19197,
+      "git_blob": "54b8a4619d6814e0cb17d7711fa1afcdda6d6aca",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/goal_trace_alignment.py",
+      "sha256": "b61a5ce6bd78f60b811346bd701d3c6ad2c370289cc2ed20d1af021c61de74f4"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 20637,
+      "git_blob": "45903127edc83f5458ada4c8ccab19fd18f0198a",
+      "mode": "0o755",
+      "public_path": "v24/bind-public-cli-release-v105-next/graph_index.py",
+      "sha256": "1b9072aa925cbc2574dfbb2a9d404a542589baec7478045ec49ce074bd70e49d"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 25573,
+      "git_blob": "46bdef0cab61f0d9eba85b3aced98f900058132f",
+      "mode": "0o755",
+      "public_path": "v24/bind-public-cli-release-v105-next/graph_index_v33.py",
+      "sha256": "67c9e8913a3004ab3726324c8eb8cc21ece20ea003912f6cbaa4cccf5da90956"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 72810,
+      "git_blob": "410e492713ad8b809022b50b7944f03b8c15b8ad",
+      "mode": "0o755",
+      "public_path": "v24/bind-public-cli-release-v105-next/graph_index_v34.py",
+      "sha256": "ddf905bba318af14411ea26bc084e80cb69d548159c3140d94098ff2bdf1b53b"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 13952,
+      "git_blob": "22c55a3772925b2887a77fb55373a6bc65f19f68",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/graph_move_history_index.py",
+      "sha256": "23a9051b128002103dae6a7038eb25bbd6050638ca1af43eab67ad4441189fa8"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 19541,
+      "git_blob": "922850c1278b5df58d912c2366d739e873ac8e91",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/guided_interactions.py",
+      "sha256": "b7ac7c817908cabeb31b5f744212d8541dd7901ff170240a7c642e89a3448467"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 17668,
+      "git_blob": "c7fc5aa329f45158efbe579a5961bc1485119fda",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/guided_search.py",
+      "sha256": "9a6ebc0c077860ff2ad13df6b315086838c51a28d6be27e6d68a637ac73b9861"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 11565,
+      "git_blob": "f69b51f4be05276ea2e628fedb61fc015e6c52a7",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/ide.py",
+      "sha256": "8b77d5d820617c90395b93c62db4cd98ab75da4094fdea67c69153ef98b55351"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 3975,
+      "git_blob": "f709285cc01be3876de562f4c82984c4de713b9a",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/ide_welcome.html",
+      "sha256": "1549afe851837ce0dd406dbc208921664a7d8abd79e95845a5ac5f3eaa3ed86e"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 27197,
+      "git_blob": "40cfaf22ab567491dce7095040a2696a833bad25",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/ide_welcome.py",
+      "sha256": "776d906ada22edad64d44fd5624e85a43fb552aa347f3dadd30bca93ca4b0a91"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 9067,
+      "git_blob": "204325a65e1648f8b566df69fe77738646ee16ed",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/inspect_compatibility_binding.py",
+      "sha256": "b9fbb16d6fb2cf618b1c0ec21e82b2d8899d2976d5c261b763c2b185d4da6d7c"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 19066,
+      "git_blob": "ed6c533dc654439ee28435aa25d66dc91654455e",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/interaction_repair.py",
+      "sha256": "67aec0d1e64a98e3256dfe92ef9e8ca62a6f95844abbcaf13e80b4b3d97cd8d3"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 12267,
+      "git_blob": "045604f26cde6a7104e18bf0ae974669e223aee5",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/interval_diagnosis.py",
+      "sha256": "4f419ca6f41ba036e55ceb489c09556cef4a3156584e39f983824e339f85a76c"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 22199,
+      "git_blob": "2b3ff66d0eac61e5859d6c87d01df2263b2d5e6d",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/interval_search.py",
+      "sha256": "4849f8e146079e02efe6af99536c4395fb71e19da5fef3aff36f40c4312bef41"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 6455,
+      "git_blob": "f2e21b2545836f7a00fc50f840b82a9e3caa89b3",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/java_adt_cli.py",
+      "sha256": "dce037ff8cbbd8f8e116b79f3864a921d90a493c00e2dce869dfb9a8be5e11a2"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 8439,
+      "git_blob": "938dcfab0e9a7edff21d64938d6c24ae458a5a0a",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/java_arrays_cli.py",
+      "sha256": "bb762318805448d06d7f5326ca828dc89ab07224f501eb7d0a9684eb03f14b2e"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 8258,
+      "git_blob": "fb4e751bc01d6d8c41ec6276d5dba5f25510a91c",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/java_composition_cli.py",
+      "sha256": "fd155ea4dec8aa288ab7a2bf5fcd297f2d2c8991db33684f79e01e6d2a28c3ee"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 8712,
+      "git_blob": "37994e83362c2ac59034d7d178945c5a29e4f5fa",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/java_exceptions_cli.py",
+      "sha256": "0d96e65005f612f4614e6d20eba547cd211ca4566f245c62e7961089d1fc61c8"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 17096,
+      "git_blob": "2b542d97110c39e5d7fc86f88881141c95cf3d62",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/java_library_cli.py",
+      "sha256": "c918a3230086d96d4254b0adeb2955030124f4378ee33de8c28d46028551d376"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 6357,
+      "git_blob": "011d7a8c8f1f38ccca36275592a1ff1ab4c33089",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/java_managed_cli.py",
+      "sha256": "8316243f6ce570048b78279fe863e262a46a4e597b01a34626deacdddd0cadfb"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 6645,
+      "git_blob": "ee1749194daa982eda5d5f28aeae2115c44cadde",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/java_object_cli.py",
+      "sha256": "94cfa3716724d237158376ea122f8a687ec7b484b0a350fac64b6a705f9d20fc"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 6589,
+      "git_blob": "e9f5ea2b85fa964d4e9f1f143f1b447c1974ead3",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/java_ownership_cli.py",
+      "sha256": "a8b07755fa800e253dd9dbf973764eecc8100dbe4f20f36710ee8cc6fca49eba"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 5900,
+      "git_blob": "c3dfc198ce13980a48515de54defc96a319b13e4",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/java_record_cli.py",
+      "sha256": "aae7c4ec69d97a9e9d9305dcda4e8c71c404bb5e072417269b6937ca411b1a3f"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 7653,
+      "git_blob": "2053542ef50852b5c32d5061713aa3edb4e6bedc",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/java_record_project_cli.py",
+      "sha256": "cadc4e6f4a6ad82594ebed9f9262f6382882b644b2fd92ab8af99073c07ca0df"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 6489,
+      "git_blob": "b6f4179cfbbb77f0898b272e09c2c3c21d7c50da",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/java_role_sum_cli.py",
+      "sha256": "c821dbe2905080de4f6f2b783949a4358d358016d1f167323ab68307f9794b5b"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 6641,
+      "git_blob": "205a59ef674b7821f6c948f3030b8d72165e7c35",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/java_static_cli.py",
+      "sha256": "dd67fea5a5ae9fd5bc13a30e6a8b9ef068c482e64683bd27c255d99ec2f588ec"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 8847,
+      "git_blob": "9ec70b52b8c88fbe70c46f51c5e79e634fd84474",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/java_sum_exceptions_cli.py",
+      "sha256": "0688bff249d420da9f6485b765e59e399b38ce9785cd1e1f8b7842e10c9c63ef"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 14443,
+      "git_blob": "362bb9369abc4da3bac04ec62c5a6698e179de5d",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/java_target_cli.py",
+      "sha256": "6eda53df158ec4a9e48423a5cd7cd01b1cc9c51c11c061149cce2fd0eae50082"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 13968,
+      "git_blob": "58aeb1fb3551f72f475333870656491caa1dfa11",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/js_target_backend/compile_target.py",
+      "sha256": "cc7ccc16776511de0e3b996976869d53e1b37fff40cb01767bf9bd020d694ff4"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 9450,
+      "git_blob": "1472f8ea1d3a1d30a7cbb40f19d11833ce8a32f7",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/js_target_cli.py",
+      "sha256": "e9c4d54c1238571e0df0f77a2b4ba47ffe7a4c87882a47133ae963e14698fb77"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 9067,
+      "git_blob": "3f35846068aef8491e0ea67aa007d7b2f369835b",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/language_profile.py",
+      "sha256": "8f80a20b7a2b1380995e1759066fa8a51390ecdb2a463b49b8e3453b6deeaac1"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 38742,
+      "git_blob": "1d6e1e0a3c57a563aaa805d7a72347d93dc39418",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/language_translation.py",
+      "sha256": "72e920dae20723785d4502aed81010239e11c3e1f2087b495d0dff046c3e51ef"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 18374,
+      "git_blob": "e0c8046cd6d16bcda38d229dc13a362455686f74",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/large_native_cli.py",
+      "sha256": "12afc8a3fa750265ae484e31af9cdb4660ed001b46eb8ac9ebcdc7d65fe9d695"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 22783,
+      "git_blob": "d9d9a84567be3268fb401753477eac57ae9f82a3",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/large_workspace_native.py",
+      "sha256": "52b195de64c60a919067a1b35dfa705615c9e14ee8b12a1f0fd86b5da89f588f"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 15477,
+      "git_blob": "4b9c97296bd1aad65e5bc84b70b11c48baaef065",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/legacy_schema1_cli.py",
+      "sha256": "da812ef731cf3039554dae540686a5cd8c02bd1a28ba757e8fa054367f0622ab"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 5166,
+      "git_blob": "b34410724d08ea2b96ed9d0743aacd28429ac6a7",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/library_lock.py",
+      "sha256": "79dcd6a149814b855eb46c9e5e814bd1f61d165296469449f70014a28274459b"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 16532,
+      "git_blob": "f7a25fab01dde18d5c4a3c4b540c989b986f6f5f",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/local_closed_editor_native.py",
+      "sha256": "9e49f75daac9e635a60fa6362b222c871fb7ded3098bbf9c57d44669a5de28bb"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 16114,
+      "git_blob": "f5e5da29dec57f52cccda4080ad70a2a67b02a0e",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/local_closed_native.py",
+      "sha256": "7dc493d42910cc85c0d277afba6dfefaecebf5c4406ef17ac978c5350f0d9ceb"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 11578,
+      "git_blob": "16510d84cc4bd3489400a79ad2d2036be7e0399e",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/locked_local_submit.py",
+      "sha256": "a12ed239568335739b007ceb295b8aa9c370e379dd8912e2834eaa404c908101"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 5098,
+      "git_blob": "a007a62679d9e237ba17b66ff75a83baaf947dd7",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/multi_entry_history_index.py",
+      "sha256": "1b7a4e5ec46dac1f9be7d7b856623b67c62dfc153b6532ff17521d9f26cdc4ac"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 3466,
+      "git_blob": "6fbbda1defcf962c0f07a2b82935cd35797c3a88",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/native-kit-members.json",
+      "sha256": "b0a10530204d73b4a17fdadd98f77e2540fb4b2c0068bf9c1c9b0edb3bcc9109"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 16473,
+      "git_blob": "019e7f5533c0f93c153c85d62c5db2d501ae6b78",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/native_cabi_target_cli.py",
+      "sha256": "a0b1ec98e838081c99b30183c782bc81cabbd2306e2feba9841accbb06413f50"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 12120,
+      "git_blob": "ac86975dc85128f1e1d94b0b92efb87cfe6061e5",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/native_observation.py",
+      "sha256": "df1eda1acd2862136cdaf25d6dced8b61f286e389d1737b90db2df095800747e"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 10911,
+      "git_blob": "99aafe389f59cb4fe388a3779af6c0c82f6dd86c",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/node_definition.py",
+      "sha256": "8e881a8f8228680ba8adae30312c09d4eda4c0e601176780a2e95115a2d70651"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 11464,
+      "git_blob": "56ad60616d5b0489f3f4f25cdca607cadc1c8ef3",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/node_edit_profile.py",
+      "sha256": "61c4cbc8ab7c8c026d1d1e234d48b56cfdcc2765c23a307a6ce89530a4a3aa17"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 14386,
+      "git_blob": "a6aecf4665d14355deb981824db3d65f5899ff5e",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/node_extract.py",
+      "sha256": "6a55a4dc4dbab4dd6e2f4050fb32b0fc82de69a7cf11979fe942eaa24e31fdee"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 6944,
+      "git_blob": "ce1da8f41432d5f9a6ab822c16d0d6f10bb73cd0",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/node_fork.py",
+      "sha256": "ad18e72250db1bd352504548b3348a01002b78180598f13e6363928f9f308c60"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 23449,
+      "git_blob": "cb9041027fe19a9fb551c17619d564f3120de39d",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/node_goal_repair.py",
+      "sha256": "c19b5458959092330a366e45c49a3b4fba0c2866936cdb59e5e1660987d98983"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 12174,
+      "git_blob": "ca58a7ff28c76d8639a1c67bf2d41df1954aa0dc",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/node_signature.py",
+      "sha256": "5ece5e864b2a9cdcde9488fef17453101f256a6b3e370d673826abbd2bc0830d"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 17707,
+      "git_blob": "d34904d910cee9c8ae0d19eef1ea7c545d35ef58",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/nominal_role_profile.py",
+      "sha256": "459c924293a2160654b445dce818da4054e600f1fb4e35d4cc0360eaa51a617f"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 8783,
+      "git_blob": "6082d1981c67717112ba979ed9a732fdd25b3455",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/normalize_translation_candidate.py",
+      "sha256": "b3f3f75e4a2f5e8dbadacc9f0335735098c647c2abf20fc6efaa1ed014c28dd9"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 1694,
+      "git_blob": "efa1dbbd260c80e8b71e8afd9840f944a4e2f6ba",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/observation_io.py",
+      "sha256": "37123235f05bc6c9cb2a08f10597da48cdc41c84f0086c52aa5664aeb8101a97"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 33456,
+      "git_blob": "2c3cbdbc95146cde2b0f01df950c617f405f5381",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/observed_alignment.py",
+      "sha256": "2281e48a98bb41386515ca44c2decb76f11946c89b603242f33a7d08b8969661"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 17302,
+      "git_blob": "4696aec9d2f2957295cc0c6bab4351f4e03ce47c",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/observed_workbench.py",
+      "sha256": "64d3d0746dbf649d4f7dd60f3fc2c2118d27d35d732272c2f406d205cc0c2f88"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 3879,
+      "git_blob": "e623cea22fb6206a741c4f5c7ac41b62954da8ce",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/occurrence_graph.py",
+      "sha256": "a8f0f913702f00bdec818676014603e474539d6c8e90e5b07859d4dc80f79c35"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 14532,
+      "git_blob": "94864f43e9519a13e917f8e7aebf59bf879c3563",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/ordinary_closed_proof.py",
+      "sha256": "9b6b7c3769a276a87b68e757cd29bac2817a34d14bba07109839cc3321664a3c"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 6632,
+      "git_blob": "5d5f9b5fcc9aefced7a5afce29bbf23d56d5d232",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/ordinary_observations.py",
+      "sha256": "892803848997c11980d346c63fa136747a3fe4ab1bde72d777572c824f9a5d9d"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 8595,
+      "git_blob": "6d5b0a0288ba807a2b6c8651caec148d063d139c",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/owner_impact_index.py",
+      "sha256": "8670f14eeaec86ea418ea568c8964366e65ae65893ba30046b677515eb0c94f9"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 14524,
+      "git_blob": "37fda9ce21b3157dbb8c328a224672823546e19f",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/package_distribution.py",
+      "sha256": "46fbe58bc828d53ace5ca1ef15375d66f49d8d3b79bce35c5dec078a2739f8d1"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 8031,
+      "git_blob": "562afdd776e5af73bd11fed39e9e9ee8ab7de4a9",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/package_resolution.py",
+      "sha256": "38781a7ec112a9452c6c0af4eea642f323f4765f9c9a474f776efb865be62b4c"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 17064,
+      "git_blob": "8e0052c1ed6752a5a8c2de37e9056c6e01fd01f7",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/persistent_large_runner.py",
+      "sha256": "47564744690395ac24e0faf15df322610060b3bea8080ce103593e2f5212d370"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 10361,
+      "git_blob": "598359150ac5310dd35c1608b9c80c172594e11c",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/predict_collections.py",
+      "sha256": "660c973daed2a0d83a148692f64b547591f3aaf60e2611da9827fedcab376da8"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 21004,
+      "git_blob": "71cf8b777ae498574d5ae0536885f61e0ad823c5",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/product_cabi_target_cli.py",
+      "sha256": "672afb4ce8224dd12a98b3536cfa87b461ee856bea60ac4c285aaf4be76a5d65"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 13710,
+      "git_blob": "62f9f3c05c1f45162fa1bd4c180b6bf1dd827524",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/project_borrowed_object.py",
+      "sha256": "c10a21f15573a84c7ddd4ce9d63f79501c25d2ab58275e4aac0f758583a9f5eb"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 15336,
+      "git_blob": "6bdacb710d00dd101952c1011605363db55950b7",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/project_borrowed_view_object.py",
+      "sha256": "1ce9d39a86cd85b340a7a04034cdf671d988e8691208e30e3aeff7528ee7f5a7"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 15079,
+      "git_blob": "2c49d25146e075f3653cdc526649773f2c0d72f6",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/project_byte_output_object.py",
+      "sha256": "3d9b2ade379f313bce42c22e3025437f4d9cc9f8c9b0e524ab7c8d54b0f4716b"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 15330,
+      "git_blob": "b7bd5e1b06ba497422f23fe16d614d19cf6fca32",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/project_context_pack.py",
+      "sha256": "092bb21e9bc1897beec524131afd6d8764f2c9960652b067bc6e77150ee7a87b"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 14391,
+      "git_blob": "885b09db6d5bb623eaa2900fc7324899fdce5952",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/project_file_recipe.py",
+      "sha256": "d428db609c818fd898e5d278aec7ebda7e45fe3bd44e4eef35edb41188fe2faa"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 14356,
+      "git_blob": "83d5f7a554b103d9307aac34c31745c64c0ef9fc",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/project_freestanding.py",
+      "sha256": "77fd5cde19862bb030b3ab04d00bf038423c5fdd864b8e74228cf0029baff73f"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 33880,
+      "git_blob": "8d34e3c066546452e04d51b8a2a97018f13234c8",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/project_inspect.py",
+      "sha256": "f6b4d816b9799aebd683f238f9104eee769a4632c64c8b4c3fa465aadf57c10f"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 10224,
+      "git_blob": "800c7859f7c6e3dc7bf299f10d9d1487f5b56259",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/project_invoice_practice.py",
+      "sha256": "51691be5064072589d388b76f8931a9bb135ca8c443495d07f7a2181fcae278c"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 29649,
+      "git_blob": "87fb1d60a3495ac0cd789a83f760b19ce538f473",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/project_library_workflow.py",
+      "sha256": "e35978164140c68f3c6ae90fa9da9c8429c8abecf44680852f441c3f94ef4b4a"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 8568,
+      "git_blob": "aa89fcc0cdb4c04ad5ae840da683afcdcf6f1a8e",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/project_local_install.py",
+      "sha256": "3da9a756f51ed09cf6e085b186cb3c11649e03f022c69a48dc6133ab9a77a1a5"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 20472,
+      "git_blob": "872f71c1ac627e75f9a2a94f7e30c5b484707460",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/project_onboarding.py",
+      "sha256": "408c3705c53daf6f47d16d16cec01ff7b3eb193c2941b7b5f7674b11ea3283c5"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 46018,
+      "git_blob": "0e02b06c4e4ba9a9554ce9fe62b87ff319d77abe",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/project_quickstart.py",
+      "sha256": "9f5db6265bdcec9f02f6018c5399fa562f3a499596185d8a4b4a7b194ce1f6ac"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 9518,
+      "git_blob": "408ed2eaafdc02db5523aa4c74e6861b5d2cf4b3",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/project_receiving_template.py",
+      "sha256": "ed75d0db9e47726f7e72e665bf20e1f87213e259a02cc629c30f191258c06895"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 9818,
+      "git_blob": "000b43c16e5317bac5d5d7765e6b8fe30f68da1c",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/project_stdin_terminal.py",
+      "sha256": "f5abfc14265e6e06db4cd51fa94e5d5bec46f1123a15297868ac1b7df1963e5a"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 8788,
+      "git_blob": "600ea89be62df50fd7c6c7b6f3e9077e11f24249",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/project_terminal.py",
+      "sha256": "55c69c19f053f889208cf028ea19bf562b2de1b2268d2d3c0fef028c061aa6f2"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 39057,
+      "git_blob": "1f4ab0175cbbf4711892eedb1eaa725fa9580bfa",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/project_workflow_guide.py",
+      "sha256": "bcc64a7c2199e2340a703fb9b99bdc86dfafb139b20c32b3efc0378639a8a995"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 10803,
+      "git_blob": "6f7d75ea5749686e8f71638f288cf956caf25081",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/projection.py",
+      "sha256": "6365033f05a496a9a0f5259c4a6f07b5fc1265cf4d8684e5bec1b55c1812a728"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 6002,
+      "git_blob": "1efb1960225b1c152be801378adc9ac488dd0eaf",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/python_keyword_cli.py",
+      "sha256": "d4beb07bc9f26d67422894bd41c7dc2429a33eb638bc83186452357fbd56b351"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 5984,
+      "git_blob": "1bf98a7e7996669276b0e5c2113e008ce6b52384",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/python_result_cli.py",
+      "sha256": "4604ce4bb67c6a2c22360733737e252d071eb56bfa9a736801d5523fac0e151b"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 3250,
+      "git_blob": "5f9ea9512d41f904a00cdc5f3a1a03c6069f4d2d",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/reference_index.py",
+      "sha256": "83b52a22a25fef22c74540e123bc886e036e8c9a5c18530f78c4426e82b3b323"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 24677,
+      "git_blob": "c988ab0d578ad35467f9ae886256755c9039e240",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/repair_operations.py",
+      "sha256": "b07ba49724c37be5a8468d8745aca89cbcad729814611cf5d3698a49c02ddc02"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 10886,
+      "git_blob": "94d9bbf6384ead9a84de315ae5408f6ae18e0907",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/repair_planner.py",
+      "sha256": "5cbd1a056a9742277e855cc8aa48e92b5716568cb48ef77588ce1c3f1be22dbe"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 6037,
+      "git_blob": "28309536483e0ae884f16209fd90fc44b00caf92",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/repair_relation_adapter.py",
+      "sha256": "08782e2742016e0a173dc24db70f5f1813719fbff25592b12c907843a7d23648"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 9655,
+      "git_blob": "1a38e8fcb42dda2690e49baa82c66d60abe5147e",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/repair_workbench.py",
+      "sha256": "3fb608a41af237fa881c70c98347a63058af8954f616bfe15153e363d7afa0f6"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 5853,
+      "git_blob": "96bc7f9dd38a4b75abe5de4ae464886a50719d63",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/role_control.py",
+      "sha256": "df093ec85ea58c14c894cc95583d3a4151f7d8c68d37a6f2de438e88172c48bd"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 12625,
+      "git_blob": "1140ae73a71a69aee0c15d01d92172cdd672fb49",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/role_control_profile.py",
+      "sha256": "25d0b5a75cf30f8905ac8d2ecd08b402a81266764ec700938ea5685555adda0a"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 13137,
+      "git_blob": "3788b5beeee576dec4776ff25b71e50a6f532875",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/role_index_adapter.py",
+      "sha256": "7514a2833b26aef4d5e7b2950f04d9fa9f54861bc9edd7fe96ca6d124373b16c"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 17839,
+      "git_blob": "9e232285bbb335015e4b94fec98e5a4f1767f44a",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/role_refinement.py",
+      "sha256": "b1b9f8ffb744a1577a51ced701cac2eb175c695a06cded65a637c553df41397b"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 15590,
+      "git_blob": "e802bea8b9ab7a1c2d68de18c9bb89b1c786835d",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/role_workbench_profile.py",
+      "sha256": "2e8d856efa3629e8bffa6a7fc68651320766f648a357f9e017a8ff940c0eea50"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 23846,
+      "git_blob": "e0c45c708c4c2b4dc61375aab131dd3c72871e69",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/rule_coverage_gap.py",
+      "sha256": "4eaffe2790db362dee0ad9736d5c19450c908e9687f63bafee4b134041b1b625"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 9309,
+      "git_blob": "137c6683353d1cecb25d18a2f79e8d23363ed57a",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/schema5_trace_view.py",
+      "sha256": "c6e307275f0fc076e2fb0848013347f976a8c051ccde264b6f6fae3b9bdf1ff7"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 11348,
+      "git_blob": "2a4133d931db78ec4dee997b7812a53caab940cb",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/semantic_edit.py",
+      "sha256": "c8dcadd4c8ea391dca68a423ee019952a419495f97c2a99de43cf670a6d07ab7"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 10393,
+      "git_blob": "361e5056efd0cd22a50b90ffef3d981c6297ddbf",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/semantic_edit_next.py",
+      "sha256": "53b9c9936c6468a0e88311985ebb8ff7d6c60315ad87f45851b9a43c8d20a3dc"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 9350,
+      "git_blob": "932227ed97d0b16b37ca5d13380209762bdff542",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/serialized_guard_profile.py",
+      "sha256": "40fe407a5341abde2f2960caf1068560af8fd0a1d044acae9306b96a7a2ec7a5"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 16375,
+      "git_blob": "6110bdba4365ee9d3f206012bccd2af2261266a8",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/shape_search.py",
+      "sha256": "f6f6f5f44854c637bbf2bda12ebb7e0a05a2a92e1453d6334a347d8cae14e85d"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 11853,
+      "git_blob": "16bc0353ab12335bc39e8d4957dde66fdcac5b67",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/shared_role_lifecycle.py",
+      "sha256": "cd05e9abb8970b5590a3a755a9cf4c72959a43d0a37939c9ef550c5cebd9a18a"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 11606,
+      "git_blob": "385fa2267062b9b5bf6298ea0ebcc4de4c726625",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/signature_derive.py",
+      "sha256": "c48e6e7cca6ff78ca02af2382b1327ba4663a09ce075bc89574aa22f27427df0"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 20905,
+      "git_blob": "23b44d63e24b0a90b7d69d75c72166f609cb72ce",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/signature_draft.py",
+      "sha256": "563d106664d1573e8912a1bc83aeb4d6e915cc1c6d33c699ffcac7d16ed13fab"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 17277,
+      "git_blob": "be0698d450b29e5db945a189ff9575d7f508c760",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/source_native_cabi_target_cli.py",
+      "sha256": "d3902538d33dd72c679cf892adf7bccedb170ff0ae30e464097824545432b74c"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 12412,
+      "git_blob": "c4ab37a797094e8799e7c968a4d1c523111ac9c5",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/sqlite_library_backend.py",
+      "sha256": "7ff556fd5804ceeb5538aaba6c30b96074450b2243672db39230c86a6e0c7668"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 23519,
+      "git_blob": "df53f9381fca92257b2c886c0e592c83aa25b30d",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_accepted_data_studio.py",
+      "sha256": "6ec13f6b358977c62f8f5f970f3ef696ba1f9e11bad48d1252eb728f7ea009cb"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 17095,
+      "git_blob": "9789cab439ddd1dd47d0bc9b6bfc6bf3e36285d3",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_affected_goal_review.py",
+      "sha256": "8a1ac3b37e74ed345bb37d36fa92c493fe73f451f3846b41d79a151cc46cca82"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 9880,
+      "git_blob": "12a6ff2cc7ee495083ddf9c61e594684140f42c1",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_affected_goal_studio.py",
+      "sha256": "493b11ca9ad2cc962dd9d60a96986601448c3f8429ea167c2608bb8bf638a1e4"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 14678,
+      "git_blob": "147827e727b96aa757cf8601a7ace78706a6f603",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_atomic_direct.py",
+      "sha256": "5d8f9aed6195975454eafcf2a0fbabbf14d4c5412852a456896ee0ea9ed3ea1c"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 24905,
+      "git_blob": "76d9d9bffefbee9b831019c536c4445d6911a6e1",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_atomic_execution.py",
+      "sha256": "cd2cea9723bf8f12a64068dd210024c0e3948d836d17634b3f40d0b483925002"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 17330,
+      "git_blob": "67503bef4c590d9c1c3c22f672600f6d50c86aa4",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_atomic_goal_workflow.py",
+      "sha256": "659ccb6e4f01f2bd80131c02836674b8d241f870dad7d685cef367cecf7e5b0d"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 7318,
+      "git_blob": "94041f4050035de0251adebcfe09ce82dff76298",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_atomic_leaf_batch_commit_studio.py",
+      "sha256": "2a06bae76c11be963cef7afaab173797e980c16ffd4410ce67c670423e817cf8"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 9731,
+      "git_blob": "2af79eb6344c80e1112bdac46e0514a6044fe9c4",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_atomic_leaf_batch_draft.py",
+      "sha256": "87557fca1efe2ebd93e1a848db8a4d701864cef1499b03b98ce77f9c2262da41"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 2481,
+      "git_blob": "c1d63a1d32a7e2a5cbed9f7c0cbb4094a3ee7c85",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_atomic_leaf_batch_project.py",
+      "sha256": "aaf2b81fec50d918aa4ed1c6617642d1ff4ecb4ad1aa386bf7f79abf333bb781"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 15636,
+      "git_blob": "b98c65543e1cdd6cc834ab953b6de13098dd89d3",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_atomic_leaf_batch_session.py",
+      "sha256": "0b38c2b88e7dbc682f288c2a77922342729fce2c3e07a014444e886f5332edfd"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 13755,
+      "git_blob": "899301e405dcd7fdf5f77d9f52c479565ee27bb1",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_atomic_leaf_batch_studio.py",
+      "sha256": "271c01ac69919153627ea5882702e21443651c7c0f093dacbe5b30f43b92f82c"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 16941,
+      "git_blob": "f8de09873c0090bfc4dc170060891631b65c44c6",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_branch_coverage.py",
+      "sha256": "83ce93d960444efdfddd0d6814804ced6af21c3b9a6cdb2c2586d5530fc1698a"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 3457,
+      "git_blob": "900c4e71d853edbdcffb49362a6c48c3d8b11fe2",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_bundle_nodes.py",
+      "sha256": "64d4dac83c8a11438666f7174a74e1655f1946e088c3319b3ccf0e2e06dde9f9"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 12944,
+      "git_blob": "6f4a8c29edb94829980df456b4fc2bf123358223",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_cached_graph_studio.py",
+      "sha256": "49b174037cbbec824d4b5696cd7cf434077bab5c868806705b590211b5b2486c"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 2472,
+      "git_blob": "7ce57f60841d2ce5e6bb7a642899f3686a5307b2",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_callable_lifecycle.py",
+      "sha256": "a8981163647dcfc5da34761e14cda030ac98951deddbdd7f8af6cbf24b8c663e"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 3467,
+      "git_blob": "bf19f78a535c13dbe73b870af5c82c204e9cb9b8",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_callable_port_lifecycle.py",
+      "sha256": "8a31f4ee7748c7d4062d1e1d1213b692056405cf627d929f147d38c5fbedc5c0"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 48068,
+      "git_blob": "f469a794515ef8dd7d6a472e345a14869f45d41c",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_capabilities.py",
+      "sha256": "c673d8364e6a14be3d02f9048e022e76b33d31edaf33f125dd3a49323d531b8d"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 9030,
+      "git_blob": "80176567e3ab52981eeed728f6eb43bed7b8dff0",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_checked_generic_concrete.py",
+      "sha256": "da14d09ab510fd984f4a7c8f39ca368360e4c8d79aa8e25918dc38e65ed0c913"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 22597,
+      "git_blob": "5c80499e02e5c911202cfa2229ea99e2a50255a2",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_clipboard_project.py",
+      "sha256": "1ed2a2b492de419aeba5d8c3a34cc20de821f8fad7fdd95249edcb539b04d0cb"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 5150,
+      "git_blob": "218d9c9d6e9c9c38c9aa6cf958ff85ec1893d220",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_clipboard_studio.py",
+      "sha256": "fe32083b3c88254cf4ad5c282ca8d8984ca2a172c8c3664f4dee6ca292210ce3"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 2708,
+      "git_blob": "6f68b96692807c31157c32f4795630898b58b86b",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_closed_callable.py",
+      "sha256": "3fd27d128a0e4231b3bcb147b32550bc2f7c38f0a1829ce86d18dc2f511bdbfd"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 6308,
+      "git_blob": "eb9c5d9d73511e371a62fe92e7f01bca40c0746a",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_closed_capture_retirement_project.py",
+      "sha256": "08425122e9b92a3846c59129105647089ed5943ca4a0000e068526a275023505"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 3862,
+      "git_blob": "ddc0826ffaa3f21e28cda3c04c098ba3f8056455",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_closed_capture_signature_project.py",
+      "sha256": "346292b3d90a10238ea70562dcdaad0eab908eaa05101269034d349147f07b94"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 15722,
+      "git_blob": "5788a275a87f18e8bd08c4c729fa11c0703bb036",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_closed_float_native_source.py",
+      "sha256": "fbf18c1caac005e652d4501ca5a16020c334226bb57c16e493910f6c43342810"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 7924,
+      "git_blob": "a5c65d48d989d8aaa030043ffa971a9ae4990825",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_closed_float_source.py",
+      "sha256": "1bfc7e7fbee4c219f6a08ac9b802477d6dddcef79fe323020da483f202120d6f"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 2832,
+      "git_blob": "152e607d307291bd3b7afdfbe9fdcb5da99adfe5",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_closed_lifecycle_runtime.py",
+      "sha256": "84c60299d18294fa07be673d2e9d5c630ed446d4d739f1e30620370aa71fc917"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 2810,
+      "git_blob": "2aebd18e972938ee541297fc9b63564d063ad632",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_closed_result.py",
+      "sha256": "35b5d3c3b32e2aefbcd1bb8078fdb64e5f366cef4cd06b16d0d5803d718d6b77"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 9278,
+      "git_blob": "0f13ad9936010e8931962ca1ec643771f9ed7cf0",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_closed_scalar_commit_studio.py",
+      "sha256": "e3232fa65fd764a755ba002778ae45608d6d14eea6c52ef63461991eb7db12dd"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 9647,
+      "git_blob": "8d9000399b4d7ee2febe36f37f54c78d0c3f93cd",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_closed_scalar_studio.py",
+      "sha256": "04e5f827c9501edbae3efab2bb4cef3a06a04d60f7911d1592dc2a1030f26d8e"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 19870,
+      "git_blob": "038a507f863121c98e1f6e96e40aa4143d9ce1ec",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_connection_goal_context.py",
+      "sha256": "73a07ec24e5a2861f2f81fe56114219ddd7a9bb07e47b0f6fdcd111507e9f634"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 12014,
+      "git_blob": "3856682ff656935e69e642ec9db0d2b44c3275ab",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_connection_goal_repair.py",
+      "sha256": "c613b5603fe00da07c49315a844069a0992b008d2593bbce8c1001310d68a88f"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 10154,
+      "git_blob": "d51063d268926adcc8e8b8d836720938951cad90",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_connection_goal_studio.py",
+      "sha256": "e4a37610b4a89dccad8d3af8bcc384a49be03e74ffc69965308c13df15ce578e"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 30054,
+      "git_blob": "01836d928d7cee8a04b22332748196a2938d18b2",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_context_adapter.py",
+      "sha256": "1ac65d5fd71ce9ebc92b7d3b86b12c2d9c667d089b9a2dfbdee5c3d97dd99143"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 25169,
+      "git_blob": "08375406353995959629a73b6707bac6026144ab",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_control_clipboard_project.py",
+      "sha256": "2b19ae194a1acba0bdc0da963832dd9e3a95c2fd89babba6c2d441f800f5e07e"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 15551,
+      "git_blob": "bf9b613bc5db18ac123f2f576043f438864ea109",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_definition_clone_project.py",
+      "sha256": "ba4530668518443552b5c6a1bd6bdf0a4100e43774dd45be8456d350b8aaf878"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 2611,
+      "git_blob": "470fb7757d0d8538db1fd1decc6c1f6d92ef74ff",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_definition_clone_studio.py",
+      "sha256": "f041dfcbe685216f525abe66ba8132a0dad2a0850f0825466eb6f048581f2921"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 2053,
+      "git_blob": "7341c91078c20913ef2ccd578c0a878dccc68d5c",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_definition_move_studio.py",
+      "sha256": "5696216a2387382f90e1905661d6994b26200da7853175219d29f3237d9bb1ce"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 17115,
+      "git_blob": "22f386a72fef26118beb13a0dc9e8221b72c8fd2",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_definition_project.py",
+      "sha256": "36953f3c615b35971af3a9a5e9c60b2ee1561d8710e8f51fcb21d033b46d5a88"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 7849,
+      "git_blob": "61d89e917a167808f6559ada285ec3054cde14e3",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_definition_studio.py",
+      "sha256": "becd9cb890c3697a2483437a5995c48d78ba2b1340261676afe43358c767c02f"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 16860,
+      "git_blob": "17df9b2f464282ac916d8a31aeeaf1c0bb511105",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_direct_callable.py",
+      "sha256": "661bd297f4d80fe67b1aaca7b5b20bbef166ed6644ec7699755426ce3f5457a5"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 21420,
+      "git_blob": "235f42d2f0e5f0b828f9e1eafafbe3b19084d283",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_direct_large.py",
+      "sha256": "2cd8e8ccbeb450fc5507bad493c531cadbbaacde67ecbd85c42b8db574bb0d08"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 18460,
+      "git_blob": "c68f3ee933599729483812575d53d9b1bda77549",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_direct_lifecycle_wire.py",
+      "sha256": "9b35703b59313d10c25ac1c4658e96339cd7612c71f27d981788452b67e997a8"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 18442,
+      "git_blob": "4ea3cc2dd0010b2895968fd4528207c32658f12d",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_direct_result.py",
+      "sha256": "dbc1682989c4657051370638f0b8d76fb2919529729356c9fafddac0a0623128"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 21548,
+      "git_blob": "6e48653d58b4685c5df65f0c039cfe12be62d88d",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_direct_virtual.py",
+      "sha256": "3977e571c46dfa1fa01a68c4cfb5cfce58e3d72de131f8254e640b8d930cd8a9"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 63092,
+      "git_blob": "7dfb419538834ce5da7366e7241afd53a80a3622",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_entry.py",
+      "sha256": "f8dc5c50deb4930ad167f1624d23d234c70b03179a0e9753fcd43bd80f506c37"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 15134,
+      "git_blob": "b34e6f7067d13a6f6f21fc4a76404d0d049bff6c",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_existing_definition_project.py",
+      "sha256": "26be3628ef4d4e17d7311b7969b20c13dd8e6d4bb8b445e182cfeb4dbd9a5dcc"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 14018,
+      "git_blob": "f7b5fb812bfe88c2436e50d18d19ac292005e752",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_file_entry.py",
+      "sha256": "d8c62ad44b26c80829e3d526c08f23df3b23addef375effb17969a5f1400c19f"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 16211,
+      "git_blob": "98710a76c53bd874d08eb63960197ac3b2137e2e",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_file_project.py",
+      "sha256": "de789ac0c70433f5fd1a2c06a12e93e7713d6860050445e5784dbce1c6df97d3"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 6963,
+      "git_blob": "7d9067a9ed6b9c823af1dfecf1fb83497d7066dd",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_file_source.py",
+      "sha256": "a7f635d02fd906a54b01dfdca693c7ecde51e9ab589a8be592cda6563a6fcf01"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 5518,
+      "git_blob": "0f78bd1d45b11d87d28c210f070505323470e038",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_float_editor_native.py",
+      "sha256": "96f638ed8cf84535519c9fa8d4a2d3fbc9447173ecdcaaa452ea6d4c6737cc29"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 10526,
+      "git_blob": "bf08cd22c75940f8cc242f5a67a786d4dd927bca",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_float_editor_project.py",
+      "sha256": "e0a089e1f5eb179d330ded4cfcd06149919980d2efaba2a6457f83514fecb97a"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 7555,
+      "git_blob": "19d35087d0e9ab0c47bda6dd2fadb4d6699027e7",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_float_literal_commit_studio.py",
+      "sha256": "16284daa561a0d7d8cff4a29137e74e841fd8ee614f18135cc3487036f64c8c1"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 11810,
+      "git_blob": "7be0124802c8e61677d3435e332da729cc84466a",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_float_literal_studio.py",
+      "sha256": "12f998e66151cbbbe8fc91d4e4806a15efc26a1a3bdac22a589b7473cbd53c7c"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 5450,
+      "git_blob": "14fd25113d379c37abb14e6b462febc03b7afc38",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_float_native.py",
+      "sha256": "f875b660fcb0e838a6793a2348a5087720f53457b61f06ce003ff9d2e3b9fafb"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 17715,
+      "git_blob": "090ea8c002385d8072865fed03b451ac74e0e7c9",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_float_project.py",
+      "sha256": "f0ca24b11225c4e5632b19e04d9a80bcf916ad11a39d02c858416a7bea1416d1"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 19789,
+      "git_blob": "1c8880c7caca3e71407eeb0b2117b5ca13caa802",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_goal_diagnose.py",
+      "sha256": "a96fe8e565ee6d5127771dd605380bfa33de7cfc8c6f3c5fc4a47ebc1111e323"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 8040,
+      "git_blob": "28970def1fb038c39dc4c67bcb31dd631dbc6fcf",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_goal_repair_workbench.py",
+      "sha256": "3064923ac7a7fbcc75958bfe7d1ab2b659c1c9553a86826c0c749ff8cf984dfd"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 8695,
+      "git_blob": "7166a3144e37fee9fe0f4f906eb2c5fd1a8093dd",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_goal_revision_review.py",
+      "sha256": "20e0050673d90f98abe5e539240993c066e1ccd7216a6e9f5048b4a90e63f3ed"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 15840,
+      "git_blob": "b319e7713cfacd178b6e2cd67b5e0b7011fe7820",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_goal_studio.py",
+      "sha256": "98174e80ad454830f9361019848f64806e7bdeb7eee3521f3f2a0af4adfd8b77"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 11909,
+      "git_blob": "a98b4cee408d83246d314f267c498acae39efd8f",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_goal_wizard.html",
+      "sha256": "a987391911ff69d3810524c4e16efa54be426db24cc035abca8c4c7d0dda1f2a"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 28467,
+      "git_blob": "4037e98fd16b69a100241cf5930daef804e8b9ee",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_goal_wizard.py",
+      "sha256": "d7de9d0ae15b8f9aa48fe530fdc3d1752cdb8ca67d65b66acac3ac93bdfb5be7"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 5357,
+      "git_blob": "16895fe4f8040c05aa40f98bb61a4136f3c3df65",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_goal_wizard_server.py",
+      "sha256": "20e1e7080aae92e03b6e907cca768c31d63c5897fb72af1ca01c174f4051b43d"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 15558,
+      "git_blob": "af2e207ed30f2853e5cd891247495878a1c54499",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_goal_workflow.py",
+      "sha256": "07c365c179799afc969834e2c8f370245214ba9f5afd5cbd7f4cb8fd95cfb087"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 12938,
+      "git_blob": "b74544b8e4348c3b6fd4253862bc5f6d09fe92af",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_graph_commit_studio.py",
+      "sha256": "8a91475f19a97a51fe28fa44358de5e048b2bbd2646a33792696fb593e69865a"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 15792,
+      "git_blob": "0fb66810b52889852a8f2499504651584dd3640c",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_graph_goal_studio.py",
+      "sha256": "05fca890a2c915301a0209b630ae3775fa4d8a7028477ce3eb3e771fa95d6b83"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 14593,
+      "git_blob": "18eee85a6289c4a6056c0e4717af4c5772e7575a",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_graph_move.py",
+      "sha256": "78dee46c59695f84357e0f16b302e08522b10c11cd0fd780e2adc92da300c433"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 2682,
+      "git_blob": "9f27ac96801a6e737eca166b8a29dc34a179b3fd",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_graph_move_studio.py",
+      "sha256": "1bf63394293a84db45b0665157d5cceba30cf7245d00b20435790f03958fc1b9"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 9800,
+      "git_blob": "b82d7fffe43e2009097562aba9b6d1394fdfbd3b",
+      "mode": "0o600",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_graph_reproposal.py",
+      "sha256": "c69c593b11c5eb96c1dec564e6e7908e5ee914aad7d406fca3e60daa8103832a"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 6238,
+      "git_blob": "b97b089de23f15cdf401b690b5c9337e2eeed4d5",
+      "mode": "0o600",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_graph_reproposal_studio.py",
+      "sha256": "90e0191d3845daaa7046eec02a8adcc4ef173b3a0a0040070231712c2e71a24f"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 3709,
+      "git_blob": "ef490a252297d80f770b1ebeae1018946b0e37d9",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_graph_scalar_observer.py",
+      "sha256": "a894f1096bbae2294b9da0726ccfb4ec48a367f2c288b537d9066e974360de80"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 4996,
+      "git_blob": "760abe6c49f9a62ff7aa625547242feb2a389bb8",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_graph_variable_studio.py",
+      "sha256": "b6688c95a5c7fa32fdfaf3cc83bc2b62294edf7a151ec4d1b3f4b1102b455fb4"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 8413,
+      "git_blob": "60c9198386b04a7cc80701e18ca81691c110cf7e",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_guided_call_studio.py",
+      "sha256": "90c21aae76ca7e68a0b04a1dad9166467fbdebaa2f0c2b69c57c4ef75e8e248c"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 24581,
+      "git_blob": "d74620daa0b9773bc3554739b2ded2da6fa24012",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_history_dispatch.py",
+      "sha256": "b6db650a81693db7dd6bf15d5501f530cec7d357b7451fd8327276176c6a4f5f"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 9940,
+      "git_blob": "9707cdfa1212c4cbcc5b2a96967f72812ffb2ebf",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_history_studio.py",
+      "sha256": "90c935c3da6ff0de747e1d884a8d8099a5d1821f3758e7d23da50ac489daa75f"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 34641,
+      "git_blob": "dc1c255f876491c92aeca55766c1b2b99cff057d",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_language_translation.py",
+      "sha256": "df0881d08e85897a80143d0c68532f9ecb691967f04d3c58e32635448702c5ac"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 28518,
+      "git_blob": "3329740eae7f53ebd04fd7653e18539af518cd89",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_large_project.py",
+      "sha256": "8313dd3fe0b03535e23ed60cfecf8d9e7e023bb624f6d8be8a1fe4fd667644ae"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 11963,
+      "git_blob": "a9e38b0021f758a38d9fb189618fd9c1ef20c603",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_link_boundary_workflow.py",
+      "sha256": "d87ae6d96d30d0411c242c9a40f407371a80f10a185d1e33ae8dfdf705163a32"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 15778,
+      "git_blob": "e76bfcdd7cf30b8d8b9c974c2a45d30f78e5e8ec",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_local_closed_capture_repair.py",
+      "sha256": "baf15794f883cd43a2c07a0c5c8bf9c583f85f79bf27d37336890c182affe1a9"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 27306,
+      "git_blob": "d53afb0fbb7eface23ccf21aee5111eff001ffc8",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_local_closed_catalog_coverage.py",
+      "sha256": "a22aa4a5e107a00f3f440a8bd89c668c46ae699b0063c5fdd54c770482d52270"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 11127,
+      "git_blob": "f1063d948d4ba39b9ee3bc78a924fd7f102c465b",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_local_closed_editor.py",
+      "sha256": "538dce828506d65d040d5f5f193f4150d91f30556da888f76ef441d00ded8aa1"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 23348,
+      "git_blob": "228cce660aaaa41c56bc029d22705a4f577e12da",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_local_closed_observed_flow.py",
+      "sha256": "5a32a6adb8a234e262bd898be5766e84a3b25955bc7ffdf76fa5cf066289e010"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 14995,
+      "git_blob": "c619e113ddb662f74328d2646b66b42458d3548f",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_local_closed_project.py",
+      "sha256": "91cd230cd952ee3b99957985c90938ba1dad082a11ac872c744f077beabbe9f4"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 24862,
+      "git_blob": "826b26b3b9c175f46198e2c347ee3562294e4c89",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_local_closed_revision_flow.py",
+      "sha256": "c98ddc90352ac7c08089313e61fa06ec0933398b6af08b6f93bf4514c4f584e4"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 10537,
+      "git_blob": "cda55d2f59834b3e6be868384d530e8b441f77af",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_lock_metadata.py",
+      "sha256": "175c44a50801d2f366db527d421df789dbb0e15fb283aee6756758556fc3a546"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 9845,
+      "git_blob": "ab5a8081414af036947dc69efe3a7171c48739b8",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_lock_upgrade.py",
+      "sha256": "e3342f162a146714df982263ac6d3d76a2c7e0066a7e08a37d343d09b17d4942"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 9701,
+      "git_blob": "bc7354c49f8734f4e61731aeaffc055b54ab1dcc",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_locked_auto_dual_guard.py",
+      "sha256": "2a0a619985d039ebd203568d7949be6ec77b24d43e51029dc63f528223fe8614"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 12214,
+      "git_blob": "4267630b6c6039f42e168d3b55df8c9f53d3a3c5",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_locked_branch_goal_review.py",
+      "sha256": "ebd96b69d7df8b8403f9d9a53aa917ba0ff9adcbf549696a7b125faaacc0cfee"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 28246,
+      "git_blob": "83106b1afee5e93e240ed00528acb91725de3f4b",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_locked_catalog_classification.py",
+      "sha256": "1d675f38b2a25b66834858e39fcaaf3ac1322802af05158f5439e5d6820dc485"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 11766,
+      "git_blob": "e168e65b2c9e648ccf925c8eaf7c9462a40d8fd3",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_locked_clipboard_studio.py",
+      "sha256": "715fe280271a880eb7dbd833b7b2d7339fa5a1c7b81c965b4674f2dfb058a400"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 11939,
+      "git_blob": "744caee0c298de9c5a5ba39c161d45091e0ccacb",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_locked_current_guard_repair.py",
+      "sha256": "a5371916c2b7680ef1a0afa75cfa793e8abc6592cd61f6917c7d3b874344152a"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 6822,
+      "git_blob": "376df021429a89395a1efbe14420b290354318b0",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_locked_definition_clone_project.py",
+      "sha256": "17baf2471b94b8d99580b567d6e35ea14773ad22374bc24b7fb21e0f3d98da16"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 11156,
+      "git_blob": "65b7be406273d5ff79e8c763e4663e32c18cfe2b",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_locked_definition_move_project.py",
+      "sha256": "96d61e15ab4ffe75acc8453c3ebfe7280895e20d4ac6f90906980e187677cd29"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 9121,
+      "git_blob": "8591db1ebd42a186666629e972a51911ce895c2d",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_locked_display_reproposal.py",
+      "sha256": "d611496b6b7fa316d1f577d669174fce4a2ad7f4ebf2bb346d75ddbe10011f52"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 22539,
+      "git_blob": "93f2a39e03909b252bbdf98db37a3cd747ab6160",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_locked_dual_guard_alignment.py",
+      "sha256": "691e455ebaa863ac6002f0ebd6bfd937b372cec34b7f156b670aaf13b912ca8b"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 21589,
+      "git_blob": "49bc23d30a788ee69f6b7bb3fb2241afd6f1dd4a",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_locked_dual_guard_repair.py",
+      "sha256": "2187b38ed45be085066f4ce753fe1f356c9cf86d8a713094848004774f8cd52d"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 10044,
+      "git_blob": "3f08f6235cca59e8d1a450c0f0910120ff53151e",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_locked_expression_clipboard.py",
+      "sha256": "68b3bdb646378b13635cc4d74bac3e658eb61a3db553c0e7ca6febeea4454be3"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 5769,
+      "git_blob": "374032e240ff7f0e789bd14e3742b039d730fcf3",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_locked_import.py",
+      "sha256": "c19bc2ba0e3bb6c943b57aece4a1692dc287c3545c491e390d4c88f6453cb213"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 21419,
+      "git_blob": "027ab811c6ea842a0366918066c3ea5609e61a51",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_locked_local_branch_witness.py",
+      "sha256": "114c04b1612ba72792d1b40ef397728d072a8b8c2e864b5e1a2512ac23cda3b7"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 13265,
+      "git_blob": "fa9631abefb99dc13d49a42a08506b3e990291d5",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_locked_local_guard_repair.py",
+      "sha256": "a63068366e20744aed076b2d6e8b8bfac422f7f51dc5be41fc14680971aacce4"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 20794,
+      "git_blob": "3b521bdd61fd34a2bebdecca7f416739397d3d68",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_locked_observed_connection_repair.py",
+      "sha256": "9e1b187fbbb3439ff79bb73a77df03ba9133cdb26af91ab420391b92c5af1a56"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 16905,
+      "git_blob": "01a272a4c5cc49db0d377aa601ea46fe0d068e00",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_locked_paired_connection_diagnosis.py",
+      "sha256": "940ba44f483fc7e7da1c130bfc6a6b337cf85ae0382ef6ade15b1e3e68178a0a"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 3119,
+      "git_blob": "2b3683ed5b18e9927b35c62663a4bef00428ac1f",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_locked_project.py",
+      "sha256": "bfb2f9a0907f3fa77e043e1e068c33dfefd40c3952e6e456a039df54d394c14d"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 15634,
+      "git_blob": "f1f9d8b6ade7543a200a6e8567fbbbae0eee0373",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_locked_rule_coverage_gap.py",
+      "sha256": "1a756ccf3314b4019aba5adf1f1921ac81c14eb7c9be8ec542e5e47a170da0bf"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 11505,
+      "git_blob": "a7d751ff945a8cf01cfa9e24f71b6039bf901ca1",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_locked_signature_session.py",
+      "sha256": "2047285962013f03f52bc0824dd344fdb4817bf59a492c5950f3cbf952d4c45e"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 17451,
+      "git_blob": "9766dca6b495fde00f5b58064d9920e995c27de7",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_locked_structured_rule_witness.py",
+      "sha256": "6a2c06b16fddf6aa825b4f576f91e0e9701cd1bbe4014e98b08ebea443e9bd18"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 16869,
+      "git_blob": "58f926ce59142f405c531ba0acfd14014bdfa804",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_locked_typed_goal_review.py",
+      "sha256": "02fd15bcc091e115b2888bdc410bcffa4d2cbd1a515744998b25ef801fe03213"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 11917,
+      "git_blob": "8a971b2b5518145552016009be2d15bb08bd138a",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_locked_workflow_goal_repair.py",
+      "sha256": "df5df2ae41dc3e1e1fb5822aca34fb6a1253440e24dd0fec17189b5bd62fed67"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 19201,
+      "git_blob": "54aeaebb42c5fbec61432df116d0ccbf02cd996d",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_locked_workflow_goal_review.py",
+      "sha256": "56e6ab6274c0f81d364ad990bc9fafab52e1a556c87592cadbfcd4207c959e21"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 5599,
+      "git_blob": "07cd552459f1a624f3df6aa21f0e88cfd1cc7a09",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_mother_small_submit.py",
+      "sha256": "8fbbd2679784fe4e782f79ae4dd026f753f7aa140f84a5a17257447e21c313d3"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 11276,
+      "git_blob": "5bb1cd7131cfae35944df342851e2e0fd650b433",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_multi_connection_goal_repair.py",
+      "sha256": "c11b86774b897224c5b312ea3d22601bcee08a359f98e323aba1a83e1f6ea03a"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 3663,
+      "git_blob": "6554c7716903a96e77cfe07ac56f13c0334dddeb",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_multi_data_cli.py",
+      "sha256": "2d73e4d95a6766a5c7a3d13b1f8d6bbc9b25360429ce40fff1a18398fa193448"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 6912,
+      "git_blob": "bb24e36258ba1da9bb520c9755d0bc0b2147afc4",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_multi_data_generic_witness.py",
+      "sha256": "678330a9bd52b4da2ed06d65880e1a2a71acb74c2471b3a0305f8e48d6488f92"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 16399,
+      "git_blob": "6b7540c01debeee3b5007a81019d1f0673398fc7",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_multi_data_prefix_coverage.py",
+      "sha256": "92fe54acb36f15b23d1becf7e9488a66e25f2e222d347f228fe9626b67afd228"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 9595,
+      "git_blob": "614b70931460be898920efaf86356f58851c6da5",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_multi_data_project.py",
+      "sha256": "a2d4fcb8298351304d8ca9f6b4e02fdf9fba285368551c8c3b3f30163709a995"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 18381,
+      "git_blob": "8664360004874fda5fe1bfe72e7dd0cff730bc82",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_multi_data_root_flow.py",
+      "sha256": "643130507e36b8dba9d30db01cd776e28c24f9eedb415a1c664b97c3c2efd10a"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 6784,
+      "git_blob": "00db2d91696f94f7c94689282c1a50fd3f0090c3",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_multi_edit.py",
+      "sha256": "0fd1df51c9e329c959f3fdbb0d44be3ca4681a2f6cb53c46f37176c2937344d3"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 8543,
+      "git_blob": "cc6696afc0cf56fdc59f763f0c1fa4d6fb26f088",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_multi_entry.py",
+      "sha256": "654fa8bd6ccfda298c3fb021bbd5ed28dee09bc07d75fc26f976cf6f25b740ae"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 8633,
+      "git_blob": "b6d4047aa9bee749b36da227731b5ee6d32eecae",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_multi_entry_cli.py",
+      "sha256": "b23b4c3fbcdb252def67e55bc9be31e1fa0a48afb60f5ab8239929d314a0854b"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 8054,
+      "git_blob": "7f896e49878601c24d8fe5e6322d35136efcc08f",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_multi_entry_exported.py",
+      "sha256": "bf0034a08b561b0d14522809fc9302a9d9f13f9f9967081a6bf3ce74428f302e"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 9148,
+      "git_blob": "572e261c9864978dcb8f425e20271186ab0536cb",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_multi_entry_exported_cli.py",
+      "sha256": "af139b260b40728d7d6d98032ab16df0ec0025b2d30bdc31a1fbfe510f2e0931"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 9732,
+      "git_blob": "c77b6107944368f59ab9936116095111f37d75c3",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_multi_goal_workbench.html",
+      "sha256": "6676ab75b74e0e7f874c35d1ce8662e4ba3db939cc6f242cebad48719327ed41"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 23648,
+      "git_blob": "3a77e65cf1d1482433e97627c8e6950e4017458f",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_multi_goal_workbench.py",
+      "sha256": "b8f76633b4f2723ae9dd754f46d9cba82618f308c2d4c27a6d8a582fedbd3d19"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 26369,
+      "git_blob": "a5004d3d4ead43792aa4cc23807b521281ff0eb5",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_multi_goal_workflow.py",
+      "sha256": "8af73aa8e210009b3c91f629ddc48947f1b31ce79581b3007a5ec7d951d6b322"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 19854,
+      "git_blob": "c7a0330cd516af541cc79aff42713e9431add29a",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_multi_image.py",
+      "sha256": "8e6fe3f2be9ee513fea4e6dee247760ce4b90ff700069d72ae100957ed41ca29"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 50475,
+      "git_blob": "1a82ed8e08347d981760a3ef65576315b02b5669",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_multi_image_driver.cpp",
+      "sha256": "7e55d41aa89ddc6f2f709d0c149e82a0a1d73e62e6deb88c35331b65c1dd99a1"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 12114,
+      "git_blob": "ed0a73ef7b8adacc2126c2a3f5740c5dad3aa322",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_multi_image_linker.py",
+      "sha256": "fdedd0a1208af3092ecbde4d392176c39b94f8d762f2a1a5351cfd94c17f0f58"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 50437,
+      "git_blob": "c882392b8734c19c7cbf1108f1932114830882bc",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_multi_image_wire1_driver.cpp",
+      "sha256": "46a74b63e6162c113e685f245a5a34db84c83175ec1d7b850483404a5860aefb"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 9788,
+      "git_blob": "f70903703962f4c6e673459bac5681330d2cee26",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_multi_image_wire1_linker.py",
+      "sha256": "06c4bf963b2e3d7d8100bd389fc580006f15849aa4c3fb75f391627188854204"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 15315,
+      "git_blob": "e528b66d5d67d857d80bfaf354ca23a7307fe1cf",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_multi_image_wire4_linker.py",
+      "sha256": "9ce93c3971d1fa6e4919f09568ad7dba982229d7d997aaae00cf3b087b8a522c"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 16281,
+      "git_blob": "fcb7a5edbd3019f51dac4b21b20d2bc5d58cd797",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_multi_threshold_goal_repair.py",
+      "sha256": "6d2912ea69cdb8d27badee49660096d3befbde52cf32c9b51b40e1445a1feb42"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 7421,
+      "git_blob": "832e59fde8ceb2b24b7dd93bc4cd6441f64a1bdb",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_native_legacy.py",
+      "sha256": "eb3b081512c112308b627fcce85573945aadab498fe96cd21aa548ca430b73a9"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 16461,
+      "git_blob": "399baa51c613f404543a1fdb6d9bfa3a8d1e852e",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_nested_float_native_source.py",
+      "sha256": "22d86318e2b803cf53cfd496c66b081a39f6db12715f73bbbcc1ae53546a0a31"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 11471,
+      "git_blob": "ae75c912f9fa9c3d18bef00b9930242f667e7b0a",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_new_project.py",
+      "sha256": "180f5dd56dacf3b53756af1dc617f6f14503b80b847bc557701e076f764b361a"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 19450,
+      "git_blob": "254fe018599a6af60ee7821baacd5c1c346a74f5",
+      "mode": "0o600",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_ordinary_cached_graph_studio.py",
+      "sha256": "e7d8acc21cac289be544c202c27ed14918df95f3f70dabf757eb53b58b052ea0"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 7713,
+      "git_blob": "17484dc5e132113eea2ca26ba010c21bd1f5e51b",
+      "mode": "0o600",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_ordinary_connection_goal_repair.py",
+      "sha256": "80d90e132180055274a4d1d5848c30e7985d4602406fc55da6120a6f5785add8"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 2801,
+      "git_blob": "e05bd695742b3c921af8e604e52dce6dbdb8e3b4",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_ordinary_goal_scope.py",
+      "sha256": "7bd3fd6a95f71eeef5f737cf5a98b46693ccbe29b32962a9e2d245c07f2bac97"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 14252,
+      "git_blob": "c26c6715c3bddaec0b7a58e89a229764c2042d92",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_pair_entry.py",
+      "sha256": "eb933d530dc64c83d4a53b096238c8263cd49db20b88c9e83cba65fe379703b0"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 21679,
+      "git_blob": "25da725f54680e0a1e38f278576648721f9d32dd",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_project_clipboard.py",
+      "sha256": "8bf8ee8376a3ed83397a6612a53e6bb666a0c0b4605ca045ffd5fc2edad1af8e"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 10070,
+      "git_blob": "4ebf0f5f1edacd5ac3746b7b6c7f4f9f847bc2c5",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_project_clipboard_studio.py",
+      "sha256": "cd0f793cabc28d5f24c2c8396cc5463e3d8e7eecee5e3d2b262028f1b3ba5e0e"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 2053,
+      "git_blob": "2c853033f205311cd064186d875091f7f4d4765a",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_pure_transport.py",
+      "sha256": "8e8d5f959965af26a1fe03d1a9872adaacb769e13717694b40ff5c9093904e86"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 13429,
+      "git_blob": "6c5915322e8039a78191c90ae5d4e4d04a53cfcc",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_role_goal_workbench_adapter.py",
+      "sha256": "87013234772665492bdadb483c92e8c7b1f8453e9a1385141942f7c2dd4fd116"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 24268,
+      "git_blob": "47f9254b8762e2df8547f1228e71186ac303ef66",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_role_goal_workflow.py",
+      "sha256": "0af20f98ae779296ee1a3ac1248b1ba97a0bdfa57656026098967f07d9c4c1b2"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 6573,
+      "git_blob": "2e4b9416ab046777e4e31b9c5429bd09fe0bb3af",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_root_goal_impact.py",
+      "sha256": "27528c596f980a4053ebe7ad7a0af3fb94dbeee9193c7e027b681628f7637c64"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 12062,
+      "git_blob": "f3824883fc03a84e1e879f6dc081508aa7f64e4b",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_scope_studio.py",
+      "sha256": "adad7c9dfb65a494f1f446250f238f527285db34895f3603c8e5d618c7d289d4"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 21845,
+      "git_blob": "6a1c58634ab1936ec8591e660b0944e81abab1a9",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_scope_view.py",
+      "sha256": "7d84f0f45e4db711d9c52ae2ba467dc8da93eb3c6119d3cc289681cf026898b5"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 5770,
+      "git_blob": "2451d94b409bf979fc218a9cc18a05a54696c290",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_semantic_nodes.py",
+      "sha256": "4fb2c2ad4e7f5f5d18c95469705245e2a4f24524fd0f3b2fb4e96d2c5098e4c8"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 13643,
+      "git_blob": "f3ee74c4ca891ecad425513056efcc6ad16298c4",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_signature_lifecycle.py",
+      "sha256": "5052a1b241ab12e7d79e1f3c8acd749f17c0dd2cc264cd88a33bbbf4e64fb5c2"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 2777,
+      "git_blob": "29e131115bef121b88c79b3ca41ffc0c328e4fcc",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_signature_studio.py",
+      "sha256": "19340026fa547673d0cd07d28a071d05b38331e27952123a43f280901d013f07"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 16269,
+      "git_blob": "51e41a1ca23970fba92600436ce29740ab1b61b3",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_source_set_translation.py",
+      "sha256": "4029e791cf5e0993e4b9c68401e0d981151d5388edc287d08c733d6c2657a74d"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 27607,
+      "git_blob": "fdd1a9369a239e7601852564468208c8e83cf36a",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_special_metadata.py",
+      "sha256": "30fb1b5c76a7b1f98f0f98cbc1b31da499ae5b06d10596567f22b7e17161a868"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 8164,
+      "git_blob": "bcf0a061c190c5a807d166e76c4336294e525464",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_statement_project.py",
+      "sha256": "91582ac7dba4257077942bce860122c33b7c15f4b56914a10ce7a1406d4778ba"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 3908,
+      "git_blob": "342eb59741e6a8a479aa30b9ac111f244cdcfeaf",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_statement_studio.py",
+      "sha256": "13affb16de91b81a74d89e2898ce5d39f3381da76e7c7339c7a6138abfa3382e"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 17303,
+      "git_blob": "d22aa2f94e3612805bfa1e49a66f9430d7ae109b",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_structural_text.py",
+      "sha256": "80ae6460ad17483fbb7729dba1c8fb34959616cbd1f20b6c3c37da80655eec41"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 2671,
+      "git_blob": "8dbd098645f9381cad33ba7bf4234750aa7b49b5",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_structure_labels.py",
+      "sha256": "4874253662c9b65c3ab440971cf3dcf96d0b791677f671ff4560846ef07b83f3"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 14743,
+      "git_blob": "297b6d089158bc720eae29b289a9f6019ec2f794",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_structured_root_goal_repair.py",
+      "sha256": "5a6adc4d821e2b0dea56c053801288ce782dd5abf05eab1facd6c4268af3fd45"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 30920,
+      "git_blob": "86275426bbfe32e35133fe640c3ba3a8c0841779",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_studio.py",
+      "sha256": "e7a291064c2a8ddaefc7107d72273d4600eb7bfed19b9668ac502a5351038262"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 11333,
+      "git_blob": "e8fb519175df05a6cf2521a484f141432a675b60",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_test_workspace.py",
+      "sha256": "3fbb2702a1065bc779e3c0626951776ffd206e26e66d4a5ff9185a5a4a2f85f3"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 7113,
+      "git_blob": "86823e24d819e84c85f8eeb3b555fffa75802882",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_typed_literal_fork.py",
+      "sha256": "b497123a1956f45055d7cdbd62eda30c6486891a58080306f1b5ad33560db07f"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 5903,
+      "git_blob": "59bd05889753ab9d650fad53080ff7500c536e3a",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_typed_literal_project.py",
+      "sha256": "054b1426028fcee3b2a7331f6c6ab242fd129319b8ee0aa4fcd6ff9f73f9a3f5"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 7586,
+      "git_blob": "8127fe88aa63711aa882508486a032f72d6fb308",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_typed_signature_project.py",
+      "sha256": "ba5493771e3452654515fe13f3df22870db03cf31da5d7f3db04536e42ae656b"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 11101,
+      "git_blob": "0265f41f402b4b380162aaf8e786340ce98489b2",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_upgrade_project.py",
+      "sha256": "6fceb10f1fb52e5023c9cadd450de2b191845f1199b6ea86375fd32532d74bb3"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 20570,
+      "git_blob": "17aae29d67085ec3274794b3a3d98d948a94869f",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_view_query.py",
+      "sha256": "1b1d1ca44b88d4f8969e0a66850ac02cf2a58f4176fdd07e3106255651e70bec"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 11179,
+      "git_blob": "dc99c23f6da5ca8df185bdc4521778535efcd3cf",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_virtual_counterexample.py",
+      "sha256": "641ab12eb524ba3943b9a92bfd504fd92a76573e16d7b54e2d9e91477e578f3f"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 17975,
+      "git_blob": "b5f1b26818a3f60aaa9e32fb361f309ef0a9a131",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_virtual_execution.py",
+      "sha256": "7b82d0240ce2dd20dd874d50f0e5506474aa24f94e2aee9022954bbf72802aed"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 28570,
+      "git_blob": "340c6cf7738d5763e7888bdf1fd34a854a8d3076",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/standard_virtual_project.py",
+      "sha256": "db8a8550fe4cb7be1665c5a6585eb539e336445bc2c81680002fb05aea1b9bb6"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 21391,
+      "git_blob": "f7f9f3d7083b2afe4bf544a236d9bae6278cff8b",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/statement_history_index.py",
+      "sha256": "b58c8b99535a66576a359b48662527e59fd35ef7d503882db5a3d1a525b82a50"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 5760,
+      "git_blob": "557e74a071c0eafbb9834fc70fd569397a461ae8",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/statement_small_submit.py",
+      "sha256": "c35758c8f87d4a3fb6d6ba3a8ced06fdd839d85e81142b98a7f8f1253278ef3a"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 113062,
+      "git_blob": "1a4a02f48a32dfc8d40a89bd53afd859c42bd6f7",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/static/app.js",
+      "sha256": "613df80a7dd286395f322a089d472190a821e8f1fe379a4fdc2faa9d214aa945"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 10610,
+      "git_blob": "b97653831cb9bfc58f39a6963233bb1f6f8e83eb",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/static/approved-catalog-view.js",
+      "sha256": "c7a8a24a5f897b5f452ec0de2f0fd3fcbe58bc9559779ecd30165b19753e44d6"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 5812,
+      "git_blob": "e237e018bde5ed26ff5ac32d90f996b187c2f298",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/static/approved-input-view.js",
+      "sha256": "8d80716dc98149f4dbb0545b32f7c986285dbafd09c665af2ce9e2362a53cf79"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 14363,
+      "git_blob": "b7837f1466f6898c9d09dc0383184d12ab2d942c",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/static/branch-witness-view.js",
+      "sha256": "6a9cfc3cd17979275582cb7076aa151cb0c4b95ad76569b2da8c735f11a01878"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 85197,
+      "git_blob": "144d2cbea6417e860f20432d872c245fc86b01f0",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/static/index.html",
+      "sha256": "277ac4bc48f057c806d3daa5376341cd270bb697a6befeda7ae469bcf003b74d"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 15361,
+      "git_blob": "fb21b47a4b0311e1bba30e3fde6de34290b9c933",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/static/node-builder.js",
+      "sha256": "ff2e11c338ffd07fcb814f0dab20f96ef6d28471c5fd9a931dae8e0abd4e5aaa"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 14051,
+      "git_blob": "1c9d87d77ed5dac5c231c96e0331bf6a8c8f35f3",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/static/node-signature-view.js",
+      "sha256": "ed34cdba6f8a440da8bac3833f761257f88386a7a983de08a3e10d84d4668cba"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 5334,
+      "git_blob": "1405d4c7b1c4766329f50de12fb336bb407f4400",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/static/node-view.js",
+      "sha256": "12db313992cc5912d0618dc2dcf88a937db38ef2f656ce6a469d171bf1068ab1"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 3630,
+      "git_blob": "472a0d333b539cbf50159f1678fbbc8cc408cfd5",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/static/port-order-view.js",
+      "sha256": "0ec649b3928f40e0f265cdb101e42d9d65947093862ed8f19404d757d9544ae0"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 6509,
+      "git_blob": "d5a6bbc6aa69325007bea24ebe71b65c948a32e4",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/static/record-field-view.js",
+      "sha256": "609e2f63a0e05c7233a759a56c4e4aab17a88f08745c883b4db3f272f162d717"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 7955,
+      "git_blob": "96d2573e5107e90b92317abad7ffe03b33063a32",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/static/repair-workbench.js",
+      "sha256": "d03ec1092f64c42a305cf32750083b886fe4bad221a81c5684d85438f1d87107"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 6851,
+      "git_blob": "1d958517a5966991ee59432662d0a098986c7e9f",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/static/shared-role-view.js",
+      "sha256": "dde2b6c4d6ec49dca67d10bf554b4cccc71a945fcbb16679e11b4978392bb947"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 8910,
+      "git_blob": "dcdbd1c98ebdbf57b7ca8a1134a5054906d00f13",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/static/standard-goal-workbench.js",
+      "sha256": "e92554e4b8dc7cfd6e1321bf4f74a7756c9b201443da6ddb8ac7eacb5b24d39b"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 54301,
+      "git_blob": "5471adc9734fafdd91f2fe240b6c294bf0f4b4c1",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/static/standard-scope-view.js",
+      "sha256": "fcd5ad2b51d7d323416c13f3c59c8f367121588688c6e96975652bc20ae36b07"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 117759,
+      "git_blob": "fc0c91f12beaf4093477c11f703dcf3a955a29aa",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/static/standard-workbench.js",
+      "sha256": "1373b8cb5b9ecf9ceec4f0d9cff2b6231b8fb06679f1f14330d6d80008277c3d"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 15166,
+      "git_blob": "dac41e82d94d94bb723bf430f7b6e177cbd62b2e",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/static/style.css",
+      "sha256": "d166a17dfc00d09100be95a9a6d04622faff0e018fb7cc5631fe70e34080b9ba"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 3457,
+      "git_blob": "2286651f7d1fdff16f6a444348174feb75fb6384",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/static/text-view.js",
+      "sha256": "4bf41b4d6e6ff3ca731cf7b6af319bec6157e542bbb24d8b8177d2b09f8afeec"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 8338,
+      "git_blob": "89f8547135c7b8aeeb7fa838f6c30c0c071f4ccd",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/static/typed-control-view.js",
+      "sha256": "7324ed0cd60e9167eb2b0bed3cebf85bf005e1f832011b4069904ddea9eec8d7"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 6070,
+      "git_blob": "af667ac59e9501c4615e9a00d935ec24bc1573ae",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/static/typed-node-view.js",
+      "sha256": "f67c83118004e6e328f57e92eac89aab4c9ebcd109c4f9398f523fdb90109d22"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 13220,
+      "git_blob": "46179c0177b3f22bee722ca8030da6848caed039",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/static/typed-pattern-view.js",
+      "sha256": "736328222be5dcc1379a3825b9e89de4d93485d0feeaa60b0684988b781146c0"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 5369,
+      "git_blob": "de20e98c4cec8e1fad63c14aad8ccc56c2d21a1c",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/static/typed-signature-delete-view.js",
+      "sha256": "e7da491be7a33345a2167399d4016a7aceb4d7edd20a2a10db6c81233138a956"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 5836,
+      "git_blob": "2c366543747170436f9461f70f017554fd11b7e9",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/static/typed-signature-view.js",
+      "sha256": "4a15a7d218c4b768752959a45a342180f590debd36d2333cc1aa9bdf87af3806"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 15381,
+      "git_blob": "1a06545e7b6cacf205554723f35b3a44e5bbdbef",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/static/typed-symbolic-view.js",
+      "sha256": "5cf39888046e6861551897bf9368858d218dae021c2f3b57eea0e4e0395500e4"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 13697,
+      "git_blob": "a633699d8a74855f61b1d9692ef201844c4aee88",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/static_signature_index.py",
+      "sha256": "dfce6d62351a4f4724a509eec1c2edacc81b9bbc8cab8e876fed1f7960d5208a"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 11668,
+      "git_blob": "2ee7b3e17cdfe9a944b2aae6504585d8ee765a73",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/structural_goal_repair.py",
+      "sha256": "58a359e39bff6b5e1b57a18158e7cdf5f9511ec2c424e4219f614880ccddf46c"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 139604,
+      "git_blob": "63cb624cee50f929873d29f3cc1916ef96e529d0",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/studio.py",
+      "sha256": "9b9618639e645b11d85dd9524cd1f53ea9e7d458503588afdd4bbfd5ebc2812e"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 25722,
+      "git_blob": "3a8770b56d2362db27521f7296fcccdff047e2f5",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/studio_evidence.py",
+      "sha256": "1a2c55b3424b071447ac0140ef692b58d944eb9ed0eeb94750329b7e1beb134c"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 13222,
+      "git_blob": "6b6319347dc39e7b3f14063109c55749534f0606",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/studio_goal_edit.py",
+      "sha256": "5a64fce28daa23e91962df67c0ba3ce02880fca3124f6b64db125f9fc240fe4c"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 9877,
+      "git_blob": "3e7c95bcbbeece942d664ab284d74b9c21d3d417",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/studio_interaction_view.py",
+      "sha256": "327ffb5fadeb956cb163ea8e70068def63135f627569d8bf8276f7e7762eb386"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 1649,
+      "git_blob": "fc821b47eca6d4ba92b9d37e7ab859a97d4ec5fe",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/studio_node_signature.py",
+      "sha256": "eccba4e3c49533a67107aeaec7db4d727e7465512074a79f75e86c0536b2c510"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 5676,
+      "git_blob": "8432f5493688c25b05b415b6f15ee7f6bd9f6a1e",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/studio_typed_nodes.py",
+      "sha256": "a201bb98027f2128c385433aa257743c9717e6186de13dc6da781f8e0d51ff6c"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 1319,
+      "git_blob": "eb3f54bbdbfb8a7bfcba2b3f8d2db22fbb89e004",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/studio_typed_signature.py",
+      "sha256": "fa422001c29cc26aaae90f5c49008c0ed26aefbd5714fe559184450d57ebb024"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 6210,
+      "git_blob": "cd335b16a21fcd18de887c02f9ea6b47762fcf3b",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/test_cli.py",
+      "sha256": "66502bb74cd8af0eb0a314092bc770c5f49f00da0f566fbe37d6f8e4166610af"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 21479,
+      "git_blob": "f1c05cef34ee9f0864811a1d32a1288011cf2b2a",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/text_projection.py",
+      "sha256": "56715ea957217f40624fdba927c42cdca2b9e19fad4e0e6a2fe97a699cc84bd7"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 18060,
+      "git_blob": "6ecf2c1efd6b7b5ac7c6c8d119fe7b8c3952f4a8",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/text_projection_cli.py",
+      "sha256": "d2786ea10e6c0aada95091c59dd41da376c149e003500312eec139318151416d"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 8374,
+      "git_blob": "3e562d25cc1d11cba7d59d49466b30bbfd616f8b",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/ts_ast_translation.py",
+      "sha256": "10a854b42f3f7ccb4dbc3ac6509acd84be4a34ddeb478b629141f9030b985581"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 8190,
+      "git_blob": "6aacd0e4bb3920de45ec05b5d083e47058336b29",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/ts_generic_project_cli.py",
+      "sha256": "4b37aca000100372ba3e078be5d2dc9dbb817ba75d38267419a699db4c815e17"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 8156,
+      "git_blob": "9eb41f3aa4bb2f2f6aa8a60dedd219ac7bffa5e4",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/ts_readonly_project_cli.py",
+      "sha256": "c864dd81e29d9c9a8a6ba4748a6f5bd5a2c4179c4700405396946a01c262513c"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 8211,
+      "git_blob": "239bd638979e7e50848b1b268927a26c63a80e07",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/ts_sum_project_cli.py",
+      "sha256": "aaf4b87ca5b151a196528b91aed86165ec82b03cbbec034e3d875017d63553cc"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 21904,
+      "git_blob": "027da85a97e1b7795d7d5fbdf318cc3e8293f3d7",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/typed_bundle_node_profile.py",
+      "sha256": "8de28cebade8c805ca6f050ab1b527b96a6248c7c82133c9da6ada846ade1714"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 12508,
+      "git_blob": "a2aeaf14942922a14cec50e9daebb455ced7d72f",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/typed_bundle_port_profile.py",
+      "sha256": "9ddca82ceaff96f29d5f120928ae5783f9785cf53a61e29f99c112ee536b3000"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 11251,
+      "git_blob": "1333d2c8161afe00bf824dfdce3b53b29e5a6f29",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/typed_bundle_profile.py",
+      "sha256": "3214767dae7849b7681659bda7ac974a562a55f523d66a630f51f50c33beaf94"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 19024,
+      "git_blob": "afa546fc3ed943f5f1a85f2153bd57784b29966c",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/typed_bundle_record_lifecycle.py",
+      "sha256": "948b98b727dce628c975bbd52078d1ddd7079f6a6e32119231a8a0320ae98245"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 13580,
+      "git_blob": "e89277df9c42b37481cdd558a3176601f42b2ac7",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/typed_bundle_record_profile.py",
+      "sha256": "ab7cb9cdbe4ec1d1986898d86dfb6f07d4a0668b0dc94757154adcd19dfec2d2"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 19400,
+      "git_blob": "7804906ce5d49dc912dc1f4ddd69b859bc3b6167",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/typed_case_witness.py",
+      "sha256": "56add74964003554977a33a7961b039a8aa8366c7ba2aa25656f25fcf0ae4d88"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 8902,
+      "git_blob": "7b85575a5021975f918455434c444db23856fc50",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/typed_control_view.py",
+      "sha256": "a2c5377674f321683b261e353e9e21b1fd8808c0b791b7ab36e32f7c4576e702"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 12617,
+      "git_blob": "6886488eb87354b4f2efd692c863ace60458af35",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/typed_control_witness.py",
+      "sha256": "13ead50a33a2c0d8e170f4381e0491d3bc0f6d5ede613853efe13a3c3c2817f0"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 10056,
+      "git_blob": "4008dda41053c4d1dcdadd143a183795e69d28d9",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/typed_goal_alignment.py",
+      "sha256": "1c39da80d18a2b97ac2d8f2a697e740cc45ad3cfd69d43045dc030874434ae50"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 14157,
+      "git_blob": "ef1eec32f1d4e024566a1cb0daf4f04b5961ad81",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/typed_goal_diagram.py",
+      "sha256": "4e97b524ba0d4dd0c95a980e83105bc1cab6ddd1a73537b50d70ec339388846b"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 4538,
+      "git_blob": "12182224ae577a86eef06547110040ec483df605",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/typed_goal_profile.py",
+      "sha256": "66a6f386066e0cb313325bffaee5bbae642d5ef73735218bba3ab1e501b80853"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 8751,
+      "git_blob": "fe9fe26f3eac3e2ef0b8a8932a701509e7ac2133",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/typed_index_adapter.py",
+      "sha256": "8bd01e49c4246b0934d928e116d08bd0058eb2354d6379adf3650494138e14f5"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 18742,
+      "git_blob": "3b165ec19a45c3c20262a91331872a3b6230149d",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/typed_match_evidence.py",
+      "sha256": "efe46f33bb1e429c1f21d1aff7bcbf5ab34215695b874b8d3b9cabd3765ad286"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 3542,
+      "git_blob": "9355f7d59c71165b4329bb9a3107c61a07c71247",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/typed_match_observer.py",
+      "sha256": "b9b09a4bdc2a0a1213ebadd7417b2d57440a8c482fd8d0c2e55d4af52c4d9be6"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 16685,
+      "git_blob": "e7a4079574ca0db52347ae4374182de223ffd69f",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/typed_node_goal_repair.py",
+      "sha256": "97b542793f3e6319eed07a3d8db4fb02c53da77922972bff4fa550f39d3976fd"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 17973,
+      "git_blob": "ebde4d1987a8f5147e0df90bce11b366d633285f",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/typed_node_profile.py",
+      "sha256": "3236523acac5eb729739e24f84de1733ef043185e14b6b08adf470c49b223944"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 11880,
+      "git_blob": "98006d8cd55b7456fbc22563e9028e8b415387fa",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/typed_pattern_view.py",
+      "sha256": "51ad665cfa661556a36dedfb1ec94eab71eddc06efd2e50f81b581626cc12026"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 14158,
+      "git_blob": "66a54c3d24940e3dd8e487e54598421e59d27fe1",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/typed_pattern_workbench.py",
+      "sha256": "edb446af477ed6b6b2fdb5a0f73fbc741ff4c35bf15f9e704db5305151e8287c"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 17272,
+      "git_blob": "6d0043c59b8ae3d53fc7e721b3bb4272d1bb97c1",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/typed_port_profile.py",
+      "sha256": "7b3aa4c71125b225d577a47a5f9c58fa9881561deca42df910bdc56e8d84dd1c"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 10741,
+      "git_blob": "6e00f4494637d00349f6ed0c25a0de7f835532d0",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/typed_repair_preview.py",
+      "sha256": "28ff6ef49b54a59d8057cb30d37eadae7e473d20ae7f1ac99c2e5bde9cf21919"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 13134,
+      "git_blob": "be2286e6ce1a65883825851f5b5ba4becff1ca63",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/typed_signature.py",
+      "sha256": "e0b0b1c38925369d9109f3b95df3dcbaff0c7fb5c52d8f1c06f57ddf20134904"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 12975,
+      "git_blob": "e2ef0bfb807b9374d94f0eae7ce2776316fcc0d6",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/typed_signature_delete.py",
+      "sha256": "4de57869fed9e76e0e35a2168688f327df0960f0694311fb25e6e710aa6d51f9"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 6365,
+      "git_blob": "a2f24eda2fee8f6144b0cc03291c91ef02c607f1",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/typed_symbolic_view.py",
+      "sha256": "afe43c303f42c792f3c096297e3d115ac25edae6823e803b7f76244de1cd5dba"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 21060,
+      "git_blob": "c3ab1f42e336e17605574594669c7e2b56b14f8c",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/typed_symbolic_witness.py",
+      "sha256": "cbd8504484c86051b20a6540a0172f66377fc75591ae3f307d8a6d6e524915f3"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 11679,
+      "git_blob": "9ef8293d142a467b7ae71152135eb2f5eeec3c68",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/typescript_sdk_cli.py",
+      "sha256": "d0fa4bb9976c726e587b49c170cdc2d0cabdc2b83b317b3961055894a6cd758a"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 27604,
+      "git_blob": "0c6f6f41500fe8d2ed1f4a1fd2b101461ab311d2",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/unified_project_profile.py",
+      "sha256": "50b42e14bc609a314920a8effcfd173597c756b0fb74e0310ef183ea59189b6c"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 8280,
+      "git_blob": "42a7285b1e5a00d820d5dc31446909f91f5e4fbe",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/value_repair.py",
+      "sha256": "78c64a10b9b322781fb87652153266496221cb8dfe4d111666a99c7fa8e5fde2"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 557,
+      "git_blob": "1e1cc2c44defe3d6ca8049f0ac64d09146daefc7",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/verify_pack.py",
+      "sha256": "69ca693d6c3e75c60d932fb06bdda2da8f888c98cff8bab5b0b32d11b0cf4a0e"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 10319,
+      "git_blob": "790bc16956b7d407862413df9358605b4e944e26",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v105-next/workspace_native.py",
+      "sha256": "2818abafab84631dd7044e7ec5a0e347b83d412a572029d708f062961667b34a"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 220,
+      "git_blob": "17bde2334cea54979e14ccfe4ae05ebc069ebec3",
+      "mode": "0o644",
+      "public_path": "v24/bind-v105-nested-float-native-candidate/example/args.json",
+      "sha256": "08f386ea8a8db91bf20042e9b49b63193ca3bf84f12d735af0313eafa16287b5"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 2721,
+      "git_blob": "7aaf8b55f0771b57e953b4fa4e57e333f7f080ac",
+      "mode": "0o644",
+      "public_path": "v24/bind-v105-nested-float-native-candidate/example/canonical-source.json",
+      "sha256": "dcd756c167f19cb238a2ce8906db9381f2f5e58039deac81635afad183e89cc4"
+    },
+    {
+      "actual_delta_git_blob_verified": true,
+      "bytes": 65,
+      "git_blob": "0098e0408e0c163502a48ba155d5d4e000ccf93b",
+      "mode": "0o644",
+      "public_path": "v24/bind-v105-nested-float-native-candidate/example/expected.json",
+      "sha256": "34feb5fb67475ec0afd3d0ebfc4add46530856b74f09e849247c05f05e5ff689"
+    }
+  ],
+  "prior_local_cold_V103_inherited_sources": [
+    {
+      "bytes": 2286,
+      "mode": "0o644",
+      "public_path": "v24/bind-c-library-catalog-v88/reviewed_catalog.json",
+      "sha256": "c8ad842b6800f58738ee24b74f4416c3143fc9754fff51c7d00a62ceb5bb54b0"
+    },
+    {
+      "bytes": 15346,
+      "mode": "0o644",
+      "public_path": "v24/bind-flat-authority-next/src/flat_profile.py",
+      "sha256": "ac79f4650d95bccec609c90bd89d10d7b4afe37db6f7bbc3277c443273e65137"
+    },
+    {
+      "bytes": 23858,
+      "mode": "0o644",
+      "public_path": "v24/bind-flat-authority-next/src/relations.py",
+      "sha256": "c5d28742efef77624942a6c10c791b1588b9f2be536bc94711af8d71677a09ae"
+    },
+    {
+      "bytes": 21112,
+      "mode": "0o644",
+      "public_path": "v24/bind-object-model-unify/bundle_store.py",
+      "sha256": "f770dccc7e4148e2283978a59629b6e3bb347e5cf419e37fa72435fe846deb6a"
+    },
+    {
+      "bytes": 2829,
+      "mode": "0o644",
+      "public_path": "v24/bind-object-model-unify/experiments/connection_gate.py",
+      "sha256": "44e9ac62b71f966970e1f2a4a9d63ae4d8cea0723252e07f26439e2ea2f33245"
+    },
+    {
+      "bytes": 16596,
+      "mode": "0o644",
+      "public_path": "v24/bind-object-model-unify/experiments/object_view.py",
+      "sha256": "9f1cbc7d029493edec53f93208052bc21d947b7399b9a1d794f3eea8f8881b4c"
+    },
+    {
+      "bytes": 19787,
+      "mode": "0o644",
+      "public_path": "v24/bind-object-model-v30-next/query_object_view.py",
+      "sha256": "9709ee35dbdf40c98eff0481c73d9d3cd27a6ec255b8e92c9c917fc127aa7681"
+    },
+    {
+      "bytes": 12238,
+      "mode": "0o644",
+      "public_path": "v24/bind-program-authority-bridge/src/authority.py",
+      "sha256": "70f72e747df350a74ab7e3bfacc8f38c8690170ae9b145efa4d14133eaafe9ff"
+    },
+    {
+      "bytes": 11998,
+      "mode": "0o644",
+      "public_path": "v24/bind-program-authority-bridge/src/constraint_approval.py",
+      "sha256": "5d1199fc3d98d792d3d652d84ea38a9977c9adab3eb313a460b5cf546a2ce17c"
+    }
+  ],
+  "published_source_commit": "8c2a7456ace2e2d869df75adbcaee164e8679f2e",
+  "schema": "bind-v105-incremental-closed-float-starter-source-lock-v1",
+  "source_lock_sha256": "241902166dee240e3dc5a96968ff50ce63f1ecd6337fb96d22d7b61c07a11679"
+}

@@ -1,0 +1,445 @@
+{
+  "compilation_policy": "reuse only already locally cold-built exact V103 unchanged objects; fresh independent load_v5 both, core_main both, C vm and D driver",
+  "core_rebuild": {
+    "C": {
+      "core_sha256": "563ff41844d4f40df152a84b639a98de06ee7d7dc472b2df9b144f7c474db051",
+      "fresh_tus": [
+        "core_main",
+        "load_v5",
+        "vm"
+      ],
+      "ordered_link_objects": [
+        {
+          "name": "core_main.o",
+          "sha256": "ea08cfc96127df4c22629b8241b94eccba59a5e9ee27bf3690521843acdc06ce"
+        },
+        {
+          "name": "c_provider.o",
+          "sha256": "f7e9531db584c0f67135babff166078770df807c164312c59c92da2aa469293c"
+        },
+        {
+          "name": "digest.o",
+          "sha256": "5c0c2a9fa5096488ffd5db7e54eb552cc07541919cea27d7abe4d1d7772dc5b2"
+        },
+        {
+          "name": "event_bridge.o",
+          "sha256": "33d852e0c24be66d2646810285a45ef271c281d1e13d60f36efa8d9ad3f857dc"
+        },
+        {
+          "name": "event_provider.o",
+          "sha256": "caf2278db42e9b61c4d1956b8ab4ea7e1c704d342241acf8cc8bd840e248d785"
+        },
+        {
+          "name": "ffi.o",
+          "sha256": "083acf562b62a6b71625b65118315f4e1be784b6afd2b61519560dfd45583878"
+        },
+        {
+          "name": "frontend.o",
+          "sha256": "edc252040dada62fd85212a738df45ce0c502e2ccd11ee4f35cb0f97e833ee34"
+        },
+        {
+          "name": "heap.o",
+          "sha256": "b07a3a4308ec16e57fae7c8a7960b404129187315c4207f2fed8ae54a4f442ed"
+        },
+        {
+          "name": "json.o",
+          "sha256": "294f78c8c0a4163fbdee08d69277d054d89099ce07373efca89a266531c0edc1"
+        },
+        {
+          "name": "linker.o",
+          "sha256": "1b619ae6f0db5a9d87a982cffbf0885ff2ccb722407e35d68c775aa9e9844ee1"
+        },
+        {
+          "name": "scheduler.o",
+          "sha256": "8f2b149a9b0fb54db065d7a9a1d84a1e8dfeae8e54191841bca6763777334e61"
+        },
+        {
+          "name": "selfhost_ir.o",
+          "sha256": "dcc902893027152a742789d81dcb74d09b6e59364480e0b0a94d7d3747113a2f"
+        },
+        {
+          "name": "stdlib_cpp_provider.o",
+          "sha256": "ab4331ba5b6a61d53f8a5eb5bdfb44f80c8e3e612d930c9f591b075b8c928724"
+        },
+        {
+          "name": "stdlib_host.o",
+          "sha256": "8c118782afc774f8f0e9aea104a1e753f8b9786e9d887be22421b7d4d63807c8"
+        },
+        {
+          "name": "value_ops.o",
+          "sha256": "77f70c878f7f39820de3db4399013667727efa96947a86db32227dfe0ed9a50e"
+        },
+        {
+          "name": "vm.o",
+          "sha256": "1c2e3745c55f438384de740a8aa424101a99985b7eeb077c8fda695246b3017f"
+        },
+        {
+          "name": "provider.o",
+          "sha256": "633d367ba3a639f5db29bb89185b26861a471fb7ee304449a5067c8bac856074"
+        },
+        {
+          "name": "java_provider.o",
+          "sha256": "ceaa9b194b5245ef68661c818d4a2c02bc93c3c088aaa49b8da5e535914b529a"
+        },
+        {
+          "name": "digest_bridge.o",
+          "sha256": "6b646ff4806a2d43e3bce44fcd299a180d0f3627a37df41f9f993aa8687a5ea9"
+        },
+        {
+          "name": "load_v5.o",
+          "sha256": "f00ce8d12cdb4b7be65342921979ce63d107639f88b99b1357c2e2a4874ee78e"
+        },
+        {
+          "name": "emit_v5.o",
+          "sha256": "f9c3710debd487de2bedca4f7fe93bdb3d90374693e20b6c4c23649744384709"
+        },
+        {
+          "name": "sqlite_provider.o",
+          "sha256": "4c220e8fd0ea8a28f9efb1b964aa6c30231a6037426235c924b576dc0c480bab"
+        },
+        {
+          "name": "sqlite_manifest.o",
+          "sha256": "a742eaa8662d2aa6d1f2b47a617032ed8fe9a38ebd19e60d3ed882b874cf7716"
+        },
+        {
+          "name": "jvm_objects_provider.o",
+          "sha256": "ee2f84a116047ebe1e506eb016cc1af2a5856ba6c6dbb23e340acf4d82824ac8"
+        },
+        {
+          "name": "float_numeric.o",
+          "sha256": "29d633458e15a71341983df1846059ba04ba0f78138369f337ad305aaa93e48d"
+        },
+        {
+          "name": "libz.a",
+          "sha256": "7818da3ec35f602c6f3ea5b0e574a208bb3e492a247e9c2fa994ee539d3c5069"
+        }
+      ],
+      "preprocessor_dependency_hashes": {
+        "core_main": {
+          "changed": [],
+          "new_sha256": "43a313874b0c75b994e4ed2d5da9a63e29ea91e7b33768e9fd3d6529625e0384",
+          "old_sha256": "43a313874b0c75b994e4ed2d5da9a63e29ea91e7b33768e9fd3d6529625e0384"
+        },
+        "digest": {
+          "changed": [],
+          "new_sha256": "4d5c0e64c1ba2f73cd1afd2653fd1b8c4c7c35bc697000ff8ed403550315adfa",
+          "old_sha256": "4d5c0e64c1ba2f73cd1afd2653fd1b8c4c7c35bc697000ff8ed403550315adfa"
+        },
+        "digest_bridge": {
+          "changed": [],
+          "new_sha256": "e364a810803cad5ad05872e5b3243a82322fd8f5476e3e75dfa0859adc5ea1b3",
+          "old_sha256": "e364a810803cad5ad05872e5b3243a82322fd8f5476e3e75dfa0859adc5ea1b3"
+        },
+        "emit_v5": {
+          "changed": [],
+          "new_sha256": "3144075da7e423951e1b84cbb05400dc4524d9f81b4ed3443d434fef67d8c732",
+          "old_sha256": "3144075da7e423951e1b84cbb05400dc4524d9f81b4ed3443d434fef67d8c732"
+        },
+        "event_bridge": {
+          "changed": [],
+          "new_sha256": "f787ef4efcfb41fdef675cc2883d139149dcfba1e61b078de815bf9648ac2ee6",
+          "old_sha256": "f787ef4efcfb41fdef675cc2883d139149dcfba1e61b078de815bf9648ac2ee6"
+        },
+        "ffi": {
+          "changed": [],
+          "new_sha256": "2f6083a9d2e263854029ba31fa1caa59714840b70d8fd84dce99c2153bf9a2e8",
+          "old_sha256": "2f6083a9d2e263854029ba31fa1caa59714840b70d8fd84dce99c2153bf9a2e8"
+        },
+        "float_numeric": {
+          "changed": [],
+          "new_sha256": "fbe1112d238c010d1070a4a6f7a92fa9ca0d3fa5817cfa590f5526c50d618fbe",
+          "old_sha256": "fbe1112d238c010d1070a4a6f7a92fa9ca0d3fa5817cfa590f5526c50d618fbe"
+        },
+        "frontend": {
+          "changed": [],
+          "new_sha256": "7cc6221543e9e45b8801099636cc8171e597c23dd6c66522389bc16becf09333",
+          "old_sha256": "7cc6221543e9e45b8801099636cc8171e597c23dd6c66522389bc16becf09333"
+        },
+        "heap": {
+          "changed": [],
+          "new_sha256": "ee9389e3774f62b4a3b4e39a8ccd3c4e7fb489aa2553effd5dfcc58faee3e33c",
+          "old_sha256": "ee9389e3774f62b4a3b4e39a8ccd3c4e7fb489aa2553effd5dfcc58faee3e33c"
+        },
+        "host_driver": {
+          "changed": [],
+          "new_sha256": "83f19a797b22b958b3788fa77bf2f9a5e6ca3e5f053141d125bfb6bf0e2a9eb8",
+          "old_sha256": "83f19a797b22b958b3788fa77bf2f9a5e6ca3e5f053141d125bfb6bf0e2a9eb8"
+        },
+        "java_provider": {
+          "changed": [],
+          "new_sha256": "384948810da8d233eb703e1684679cc833929d85a438555e26a1f51430ea8309",
+          "old_sha256": "384948810da8d233eb703e1684679cc833929d85a438555e26a1f51430ea8309"
+        },
+        "json": {
+          "changed": [],
+          "new_sha256": "61e645a76e2f94e295b69ae7c61e5a0f05be416eea9e840f27426a35c6b8ea9f",
+          "old_sha256": "61e645a76e2f94e295b69ae7c61e5a0f05be416eea9e840f27426a35c6b8ea9f"
+        },
+        "linker": {
+          "changed": [],
+          "new_sha256": "8748c90043a9084388cef64af16a3729f093b8e8a35e3d7928fee55566f4b14e",
+          "old_sha256": "8748c90043a9084388cef64af16a3729f093b8e8a35e3d7928fee55566f4b14e"
+        },
+        "load_v5": {
+          "changed": [
+            "src/load_v5.cpp"
+          ],
+          "new_sha256": "f1502026226cedb45a867395b756baee4c4c6fcd234017c49e3f9dc49d3dad28",
+          "old_sha256": "1f3451f95a22dc37200b5e3568133d6df5dc5dfd1b2fd465d2760054854d3191"
+        },
+        "scheduler": {
+          "changed": [],
+          "new_sha256": "4703de589419f1a35739eec4ad1c72361e77ad9573a77d7792a9cdca8b614231",
+          "old_sha256": "4703de589419f1a35739eec4ad1c72361e77ad9573a77d7792a9cdca8b614231"
+        },
+        "selfhost_ir": {
+          "changed": [],
+          "new_sha256": "8d5ba60d5c3c804f89c3ad32288d49f28df329b4ccd263bb4c0a4af6dc88b1a0",
+          "old_sha256": "8d5ba60d5c3c804f89c3ad32288d49f28df329b4ccd263bb4c0a4af6dc88b1a0"
+        },
+        "stdlib_cpp_provider": {
+          "changed": [],
+          "new_sha256": "a37b00fa3192f3b862578e19b6b56cda76bfc2cb649e66fb4b32c03f7dc2e6a7",
+          "old_sha256": "a37b00fa3192f3b862578e19b6b56cda76bfc2cb649e66fb4b32c03f7dc2e6a7"
+        },
+        "value_ops": {
+          "changed": [],
+          "new_sha256": "f1b73d1d8166390faeaccba80fd66fe007ed8276b54c160a388b9e1e89569c13",
+          "old_sha256": "f1b73d1d8166390faeaccba80fd66fe007ed8276b54c160a388b9e1e89569c13"
+        },
+        "vm": {
+          "changed": [],
+          "new_sha256": "c6d393794ce9b7bec3084ab18adf499b9c5ad45bb77a33225bd4fe17a556ed76",
+          "old_sha256": "c6d393794ce9b7bec3084ab18adf499b9c5ad45bb77a33225bd4fe17a556ed76"
+        }
+      }
+    },
+    "D": {
+      "core_sha256": "dd133259c2698513f7028ddf5c2e8675aae47ceea9ce267c50a2eed099f93901",
+      "fresh_tus": [
+        "core_main",
+        "load_v5",
+        "host_driver"
+      ],
+      "ordered_link_objects": [
+        {
+          "name": "core_main.o",
+          "sha256": "ea08cfc96127df4c22629b8241b94eccba59a5e9ee27bf3690521843acdc06ce"
+        },
+        {
+          "name": "c_provider.o",
+          "sha256": "f7e9531db584c0f67135babff166078770df807c164312c59c92da2aa469293c"
+        },
+        {
+          "name": "digest.o",
+          "sha256": "5c0c2a9fa5096488ffd5db7e54eb552cc07541919cea27d7abe4d1d7772dc5b2"
+        },
+        {
+          "name": "event_bridge.o",
+          "sha256": "33d852e0c24be66d2646810285a45ef271c281d1e13d60f36efa8d9ad3f857dc"
+        },
+        {
+          "name": "event_provider.o",
+          "sha256": "caf2278db42e9b61c4d1956b8ab4ea7e1c704d342241acf8cc8bd840e248d785"
+        },
+        {
+          "name": "ffi.o",
+          "sha256": "083acf562b62a6b71625b65118315f4e1be784b6afd2b61519560dfd45583878"
+        },
+        {
+          "name": "frontend.o",
+          "sha256": "edc252040dada62fd85212a738df45ce0c502e2ccd11ee4f35cb0f97e833ee34"
+        },
+        {
+          "name": "heap.o",
+          "sha256": "b07a3a4308ec16e57fae7c8a7960b404129187315c4207f2fed8ae54a4f442ed"
+        },
+        {
+          "name": "json.o",
+          "sha256": "294f78c8c0a4163fbdee08d69277d054d89099ce07373efca89a266531c0edc1"
+        },
+        {
+          "name": "linker.o",
+          "sha256": "1b619ae6f0db5a9d87a982cffbf0885ff2ccb722407e35d68c775aa9e9844ee1"
+        },
+        {
+          "name": "scheduler.o",
+          "sha256": "8f2b149a9b0fb54db065d7a9a1d84a1e8dfeae8e54191841bca6763777334e61"
+        },
+        {
+          "name": "selfhost_ir.o",
+          "sha256": "dcc902893027152a742789d81dcb74d09b6e59364480e0b0a94d7d3747113a2f"
+        },
+        {
+          "name": "stdlib_cpp_provider.o",
+          "sha256": "ab4331ba5b6a61d53f8a5eb5bdfb44f80c8e3e612d930c9f591b075b8c928724"
+        },
+        {
+          "name": "stdlib_host.o",
+          "sha256": "8c118782afc774f8f0e9aea104a1e753f8b9786e9d887be22421b7d4d63807c8"
+        },
+        {
+          "name": "value_ops.o",
+          "sha256": "77f70c878f7f39820de3db4399013667727efa96947a86db32227dfe0ed9a50e"
+        },
+        {
+          "name": "vm.o",
+          "sha256": "c7788f0ce655534e77daedf1010478531020d8269cefd4699b9873531cdf217d"
+        },
+        {
+          "name": "provider.o",
+          "sha256": "633d367ba3a639f5db29bb89185b26861a471fb7ee304449a5067c8bac856074"
+        },
+        {
+          "name": "java_provider.o",
+          "sha256": "ceaa9b194b5245ef68661c818d4a2c02bc93c3c088aaa49b8da5e535914b529a"
+        },
+        {
+          "name": "digest_bridge.o",
+          "sha256": "6b646ff4806a2d43e3bce44fcd299a180d0f3627a37df41f9f993aa8687a5ea9"
+        },
+        {
+          "name": "load_v5.o",
+          "sha256": "f00ce8d12cdb4b7be65342921979ce63d107639f88b99b1357c2e2a4874ee78e"
+        },
+        {
+          "name": "emit_v5.o",
+          "sha256": "f9c3710debd487de2bedca4f7fe93bdb3d90374693e20b6c4c23649744384709"
+        },
+        {
+          "name": "sqlite_provider.o",
+          "sha256": "4c220e8fd0ea8a28f9efb1b964aa6c30231a6037426235c924b576dc0c480bab"
+        },
+        {
+          "name": "sqlite_manifest.o",
+          "sha256": "a742eaa8662d2aa6d1f2b47a617032ed8fe9a38ebd19e60d3ed882b874cf7716"
+        },
+        {
+          "name": "jvm_objects_provider.o",
+          "sha256": "ee2f84a116047ebe1e506eb016cc1af2a5856ba6c6dbb23e340acf4d82824ac8"
+        },
+        {
+          "name": "float_numeric.o",
+          "sha256": "29d633458e15a71341983df1846059ba04ba0f78138369f337ad305aaa93e48d"
+        },
+        {
+          "name": "libz.a",
+          "sha256": "7818da3ec35f602c6f3ea5b0e574a208bb3e492a247e9c2fa994ee539d3c5069"
+        }
+      ],
+      "preprocessor_dependency_hashes": {
+        "core_main": {
+          "changed": [],
+          "new_sha256": "14e78901b6a2cd5dfe9de6ed4cba8c25d5e931516f8de5476c331a982dcfb8c7",
+          "old_sha256": "14e78901b6a2cd5dfe9de6ed4cba8c25d5e931516f8de5476c331a982dcfb8c7"
+        },
+        "digest": {
+          "changed": [],
+          "new_sha256": "4d5c0e64c1ba2f73cd1afd2653fd1b8c4c7c35bc697000ff8ed403550315adfa",
+          "old_sha256": "4d5c0e64c1ba2f73cd1afd2653fd1b8c4c7c35bc697000ff8ed403550315adfa"
+        },
+        "digest_bridge": {
+          "changed": [],
+          "new_sha256": "e364a810803cad5ad05872e5b3243a82322fd8f5476e3e75dfa0859adc5ea1b3",
+          "old_sha256": "e364a810803cad5ad05872e5b3243a82322fd8f5476e3e75dfa0859adc5ea1b3"
+        },
+        "emit_v5": {
+          "changed": [],
+          "new_sha256": "3144075da7e423951e1b84cbb05400dc4524d9f81b4ed3443d434fef67d8c732",
+          "old_sha256": "3144075da7e423951e1b84cbb05400dc4524d9f81b4ed3443d434fef67d8c732"
+        },
+        "event_bridge": {
+          "changed": [],
+          "new_sha256": "d8e8d7fcb28343d033e1ac985fed13d678709edcf0b8c375ddbb79445cfe8ea1",
+          "old_sha256": "d8e8d7fcb28343d033e1ac985fed13d678709edcf0b8c375ddbb79445cfe8ea1"
+        },
+        "ffi": {
+          "changed": [],
+          "new_sha256": "2f6083a9d2e263854029ba31fa1caa59714840b70d8fd84dce99c2153bf9a2e8",
+          "old_sha256": "2f6083a9d2e263854029ba31fa1caa59714840b70d8fd84dce99c2153bf9a2e8"
+        },
+        "float_numeric": {
+          "changed": [],
+          "new_sha256": "fbe1112d238c010d1070a4a6f7a92fa9ca0d3fa5817cfa590f5526c50d618fbe",
+          "old_sha256": "fbe1112d238c010d1070a4a6f7a92fa9ca0d3fa5817cfa590f5526c50d618fbe"
+        },
+        "frontend": {
+          "changed": [],
+          "new_sha256": "7cc6221543e9e45b8801099636cc8171e597c23dd6c66522389bc16becf09333",
+          "old_sha256": "7cc6221543e9e45b8801099636cc8171e597c23dd6c66522389bc16becf09333"
+        },
+        "heap": {
+          "changed": [],
+          "new_sha256": "ee9389e3774f62b4a3b4e39a8ccd3c4e7fb489aa2553effd5dfcc58faee3e33c",
+          "old_sha256": "ee9389e3774f62b4a3b4e39a8ccd3c4e7fb489aa2553effd5dfcc58faee3e33c"
+        },
+        "host_driver": {
+          "changed": [],
+          "new_sha256": "45385a31134fec05ad2804f4a29c2335f77bcdfec86891137b3cf8d96d88dad2",
+          "old_sha256": "45385a31134fec05ad2804f4a29c2335f77bcdfec86891137b3cf8d96d88dad2"
+        },
+        "java_provider": {
+          "changed": [],
+          "new_sha256": "384948810da8d233eb703e1684679cc833929d85a438555e26a1f51430ea8309",
+          "old_sha256": "384948810da8d233eb703e1684679cc833929d85a438555e26a1f51430ea8309"
+        },
+        "json": {
+          "changed": [],
+          "new_sha256": "61e645a76e2f94e295b69ae7c61e5a0f05be416eea9e840f27426a35c6b8ea9f",
+          "old_sha256": "61e645a76e2f94e295b69ae7c61e5a0f05be416eea9e840f27426a35c6b8ea9f"
+        },
+        "linker": {
+          "changed": [],
+          "new_sha256": "8748c90043a9084388cef64af16a3729f093b8e8a35e3d7928fee55566f4b14e",
+          "old_sha256": "8748c90043a9084388cef64af16a3729f093b8e8a35e3d7928fee55566f4b14e"
+        },
+        "load_v5": {
+          "changed": [
+            "src/load_v5.cpp"
+          ],
+          "new_sha256": "f1502026226cedb45a867395b756baee4c4c6fcd234017c49e3f9dc49d3dad28",
+          "old_sha256": "1f3451f95a22dc37200b5e3568133d6df5dc5dfd1b2fd465d2760054854d3191"
+        },
+        "scheduler": {
+          "changed": [],
+          "new_sha256": "d49afaf80d022b42ee9b4db6dfb65275301cff4d739bbba4d954b7855bb08f6d",
+          "old_sha256": "d49afaf80d022b42ee9b4db6dfb65275301cff4d739bbba4d954b7855bb08f6d"
+        },
+        "selfhost_ir": {
+          "changed": [],
+          "new_sha256": "8d5ba60d5c3c804f89c3ad32288d49f28df329b4ccd263bb4c0a4af6dc88b1a0",
+          "old_sha256": "8d5ba60d5c3c804f89c3ad32288d49f28df329b4ccd263bb4c0a4af6dc88b1a0"
+        },
+        "stdlib_cpp_provider": {
+          "changed": [],
+          "new_sha256": "a37b00fa3192f3b862578e19b6b56cda76bfc2cb649e66fb4b32c03f7dc2e6a7",
+          "old_sha256": "a37b00fa3192f3b862578e19b6b56cda76bfc2cb649e66fb4b32c03f7dc2e6a7"
+        },
+        "value_ops": {
+          "changed": [],
+          "new_sha256": "f1b73d1d8166390faeaccba80fd66fe007ed8276b54c160a388b9e1e89569c13",
+          "old_sha256": "f1b73d1d8166390faeaccba80fd66fe007ed8276b54c160a388b9e1e89569c13"
+        },
+        "vm": {
+          "changed": [],
+          "new_sha256": "bda3e86d570bf4a58e8018e7cf32ef5776c14a0ed469edecc5292a479913f474",
+          "old_sha256": "bda3e86d570bf4a58e8018e7cf32ef5776c14a0ed469edecc5292a479913f474"
+        }
+      }
+    }
+  },
+  "new_core_source_manifest": {
+    "C": "ab36047537da6d0386c2f0299078a558fd1be99761d20dd61ec8b906aa893372",
+    "D": "fa359dc1110be3b2b9a2f42996f31b4190caeb4bbd0e7f7eb5b7b79f1ae9855c"
+  },
+  "new_loader_sha256": "f00ce8d12cdb4b7be65342921979ce63d107639f88b99b1357c2e2a4874ee78e",
+  "new_matching_driver_sha256": "26833404d94292452f3f265af7ae156b4155006470485fb0c04e3398605a1d4b",
+  "old_core_source_manifest": {
+    "C": "f11d8b2f0690295235431b2f8088abf8e58a4e33f66f60f52a6023f7770cc01a",
+    "D": "5a32d8f41a63899765b815a3da102d2c800a1d190c788ab351def82bb4c64717"
+  },
+  "previous_runtime_manifest_sha256": "475102626431ea22f87be2be6d2bafab52d41b42541dd2a6a6b653662db0855d",
+  "runtime_manifest_sha256": "32e67b864697540f3537b901914b7b95791203cef562a7aa57cf6ab6d093de0d",
+  "schema": "bind-v105-local-upgrade-rebuild-lock-v1",
+  "toolchain_manifest_sha256": "006d9265e158eac10e25f53b08e40972f52958bc3a86bde40cdca0756d9e9856"
+}

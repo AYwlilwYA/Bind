@@ -1,0 +1,6 @@
+# 具体多入口工程：有限同型参数连接纠错
+现有统一入口：
+    bind standard-goal-diagnose repair --workspace WORKSPACE --pin PIN --repair-request REQUEST --output NEW_DIR
+请求必须来自明确未接受的旧叶子修改和实际稳定 NodeID/old node SHA；使用普通图查询及预览可得到，不允许工具猜一个正确业务角色。新请求 schema 为 bind.standard-multi-data-leaf-repair-v1，包含 original_policy_sha256、bad_request（原 standard_replace_leaf_v1，只接受正式参数 ref）、allowed_port_ids（同 owner 两个同型原 PortID）、catalog_case_ids（原独立批准1–3个）、max_static_steps（1–20000）。原 closed capture 纠错请求和原目录仍使用原路由。
+只适用精确 unlocked combined ordinary multi concrete-data 项目；不能编辑原锁依赖、整个非leaf call、跨owner端口、任意表达式或未知动态。两个明确有限候选分别走原 read-only Profile.plan，原 stable leaf/registry/外部根契约保持、原真实各根独立 checker 和泛型 lexical seed 投影；不伪造 accepted snapshot。对选定原独立业务输入，先冻结预测，再真实 source/independent IR 的完整控制、调用、返回、步数和结果核证。业务期待仍来自原规则，不从候选输出生成。只有明确坏候选在选定规则冲突、唯一剩余且没有未知时才调用原完整 Engine.verify 两候选；坏候选原Gate可在首个失败业务case停止，不称其全量执行。只有同一唯一候选原全部33独立 source/IR Gate实际通过，才返回 corrected_detached_request（不包含可重用提交令牌）。原正常新的preview和明确批准/Gate/CAS仍独立，绝不自动提交；若修正草案等于当前已接受源，保持当前，不需提交。
+实际合成组合项目共享 subtract 的右侧normalize引用错误重复指向左，两个独立原根选定强案例都冲突；同型另一候选两根均MATCH。原弱相等区间案例两个候选均MATCH，UNKNOWN; 静态预算、trace截断也UNKNOWN且不生成建议、不跑最终Gate。实际原Gate错误候选首case E_VALIDATOR、正确候选全33 Gate通过（一个独立有限修正），未改变原6权威。第三原根 checked IR不变，不冒称新的独立控制路径或运行时泛型见证。这是受控具体有限纠错，不等于任意程序自动修复。
