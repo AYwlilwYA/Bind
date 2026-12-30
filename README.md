@@ -1,33 +1,33 @@
 # Bind
 
-**面向 AI 与人的对象图语言，当前实现 V111，统一冻结标准 Bind 0.1。**
+**面向 AI 与人的对象图语言，当前实现 V112，统一冻结标准 Bind 0.1。**
 
-程序本体是带稳定身份的对象图。修改一个定义，其他调用仍指向它；类型正确不意味着业务正确。只有独立业务规则、当前版本和原 Gate 都通过才能接受变更。
+程序本体是带稳定身份的对象图。修改一个定义，其他调用仍指向它；类型正确不表示业务正确。原独立业务规则、版本与 Gate 必须通过才接受变更。
 
 ## 现在实际可以做什么？
-- 普通图程序、解释执行、已支持的 Linux x86-64 原生编译；未证明的组合明确拒绝。
-- 同一 `apply<T,U>` 三种具体闭包实际原生，六组源码/独立IR/原生一致。仍不支持任意高阶。
-- Python 官方 AST 双向支持有界 Bool 短路与条件表达式，704 个实际源码/IR案例和1408次CPython一致。
-- 已有 CSV 严格库真实支持单个开头的 Excel UTF-8 BOM；独立参考与操作说明补全，不重复增加库。新 CSV.Contract 普通纯库可声明列类型及范围，完整错误报告，31源码/IR和Gate/native9实际通过。
-- 文件工程的变更前实际业务与资源对照；144行合成项目已有独立批准用例，正确候选和同类型错误候选均真实对照，私有输出不提交。
-- 原固定版本的大工程节点详情，两个真实请求29.822/25.862秒降至5.185/4.532秒，同一A/B字节精确；仍逐次验证原权威，未缓存源值。
-- 保持稳定身份的有限流程错序纠正：原独立目标与实际原Gate，不能区分时不猜，不自动提交。
+- 普通图程序、解释执行、已支持的 Linux x86-64 原生编译，未证明的组合明确拒绝。
+- 同一 `apply_twice<T>` 的四种具体闭包重复调用真实原生，七个独立病例源码/IR/原生一致，严格保留每次舍入与溢出中止次序。
+- 普通 C 局部复合赋值及丢弃结果的自增/减真实双向，624次源/IR和1004次有定义 C 行为独立实测，不把 C 未定义行为当等价程序。
+- CSV 契约检查和跨表复合键完整性组合，96/128行中型输入完整报告重复、歧义、缺失；原 Gate9/原生9实际通过。标准库97项。
+- 同一标准的明确源码兼容查询，逐条真实检查已安装路径，不能从静态检查推断原生执行。
+- 最小额外区分案例：原批准目录中选一个额外复查输入，独立预期核对，未知不自动决定或提交。
+- **真实软件接入**：历史 FixPointCS 三类、233定义的旧图明确一次接入当前 Bind 0.1，独立 checked IR 与历史原图完全一致，一个隔离测试工程通过12项独立旧行为 Gate，15863新稳定节点、341新稳定端口。新跨方法结构更新与新独立目标尚未完成，本轮没有更改 Lerp 或宣称长期整体开发优势。
 
-**尚非成熟通用语言：** 任意高阶原生、多语言和全平台生态、成熟通用IDE、任意自动业务证明及真实大型同Token长期维护优势仍未完成。
+**尚非成熟通用语言：** 通用高阶原生、完整多语言与全平台生态、成熟通用IDE、任意业务证明及真实大型同Token长期维护优势仍未完成。
 
-[十四项目标地图](v24/bind-v111-docs/GOAL-MAP-V111.zh-CN.md) · [从零开始](v24/bind-v111-docs/START-HERE-V111.zh-CN.md)
+[十四项目标与当前状态](v24/bind-v112-docs/GOAL-MAP-V112.zh-CN.md) · [从零开始](v24/bind-v112-docs/START-HERE-V112.zh-CN.md)
 
-## 最新 V111
-- [实际源码范围](v24/docs/V111-SOURCE-PREVIEW.zh-CN.md) · [编译器与编辑器](v24/bind-public-cli-release-v111-next/) · [冻结规范](v24/bind-v111-docs/BIND-0.1-STANDARD.zh-CN.md) · [十四项目标原文](v24/bind-v111-docs/LANGUAGE-GOALS.md) · [源码校验](v24/SOURCE-LOCK-V111.json)
+## 最新 V112
+- [实际源码范围](v24/docs/V112-SOURCE-PREVIEW.zh-CN.md) · [编译器与编辑器](v24/bind-public-cli-release-v112-next/) · [冻结规范](v24/bind-v112-docs/BIND-0.1-STANDARD.zh-CN.md) · [十四项目标原文](v24/bind-v112-docs/LANGUAGE-GOALS.md) · [源码校验](v24/SOURCE-LOCK-V112.json)
 
 ## 第一次从源码运行
 
-实际独立验证的 [V103 冷构建源码 Starter](v24/docs/CLOSED-FLOAT-SOURCE-STARTER-V103.zh-CN.md)；从该本地冷建环境实际重新编译V105原生核心：[V105 有限原生源码增量复现教程](v24/docs/NESTED-FLOAT-INCREMENTAL-SOURCE-STARTER-V105.zh-CN.md)。V111 新候选从确切旧依赖实际增量构建，不是整个 V111 全源码冷安装。
+实际独立验证的 [V103 冷构建源码 Starter](v24/docs/CLOSED-FLOAT-SOURCE-STARTER-V103.zh-CN.md)；从该本地冷建环境真实增量复现V105原生闭包：[V105 有限原生源码增量复现教程](v24/docs/NESTED-FLOAT-INCREMENTAL-SOURCE-STARTER-V105.zh-CN.md)。V112新候选从确切旧依赖增量构建，不是整个V112全量源码冷安装。
 
 ```sh
-python3 v24/verify-v111-source.py
+python3 v24/verify-v112-source.py
 ```
 
 [历史 V80 已验证源码入门](v24/docs/PURE-SOURCE-STARTER-V80.zh-CN.md) · [工具链要求](v24/docs/SOURCE-TOOLCHAIN.zh-CN.md)。新目录，不覆盖旧工程或迁移旧批准。
 
-仅公开原创源、必要构建锁、合成示例和文档，不含用户项目、私有数据库、实际批准或预编译运行时。保留原 [MIT + NO CLAUDE License（MITNC-1.0）](LICENSE)；源码可用，不是 OSI 认证开放源代码许可证。
+仅公开原创源、必要构建锁、合成示例和文档，不含用户项目、第三方实际项目图、私有数据库、实际批准或预编译运行时。保留原 [MIT + NO CLAUDE License（MITNC-1.0）](LICENSE)；源码可用，不是 OSI 认证开放源代码许可证。
