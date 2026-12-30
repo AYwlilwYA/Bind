@@ -1,0 +1,348 @@
+{
+  "authority": "Navigation only. Not runtime discovery, authorization, proof or guarantee; use actual exact Pin/card and accepted head. No automatic command execution. Paths are repo-root relative. Brace placeholders require actual user-selected values.",
+  "common_readonly_navigation": {
+    "actual_workspace_feature": [
+      "{BIND}",
+      "project",
+      "guide",
+      "--workspace",
+      "{WORKSPACE}",
+      "--pin",
+      "{PIN}",
+      "--feature",
+      "{FEATURE}"
+    ],
+    "bounded_output": "default 8192 bytes; --max-bytes 1024..16384; narrow query on E_BUDGET",
+    "doctor": [
+      "{BIND}",
+      "project",
+      "doctor"
+    ],
+    "local_source_help": [
+      "{BIND}",
+      "project",
+      "source-local",
+      "--help"
+    ],
+    "overview": [
+      "{BIND}",
+      "project",
+      "guide"
+    ],
+    "readiness_from_actual_card_fields": [
+      "status",
+      "original_route",
+      "required_explicit_inputs"
+    ],
+    "registered_route_not_permission": true,
+    "route_page": [
+      "{BIND}",
+      "project",
+      "guide",
+      "--route",
+      "{REGISTERED_ROUTE}",
+      "--offset",
+      "{OFFSET}",
+      "--limit",
+      "{LIMIT}"
+    ],
+    "source_only_verification": [
+      "python3",
+      "v24/verify-v122-source.py"
+    ],
+    "source_verify_limit": "V122 selected inventory only, not full physical runtime or subsequent addons",
+    "topic": [
+      "{BIND}",
+      "project",
+      "guide",
+      "--topic",
+      "{TOPIC}"
+    ],
+    "topics": [
+      "start",
+      "terminal",
+      "graph",
+      "native",
+      "library",
+      "file",
+      "interop",
+      "goal",
+      "inspect",
+      "update"
+    ]
+  },
+  "edit_authority": {
+    "legacy_fields": "program/new_program keep original route semantics",
+    "program": "stable original graph only",
+    "source_local_not_official_pin": true,
+    "steps": [
+      "read exact accepted Pin",
+      "explicit permitted draft",
+      "original preview",
+      "independent human review and explicit confirm",
+      "original fresh Gate",
+      "original CAS",
+      "use accepted head_program only with exact corresponding Pin"
+    ],
+    "unconfirmed_head": "do not guess; accepted-but-output-failed use original recovery evidence, never double submit"
+  },
+  "frozen_standard_doc": "v24/bind-v120-docs/BIND-0.1-STANDARD.zh-CN.md",
+  "goal_status_doc": "v24/docs/GOAL-MAP-V122.zh-CN.md",
+  "language_standard": "bind-0.1",
+  "routes": [
+    {
+      "availability": "verified_v116_physical",
+      "docs": [
+        "v24/bind-v150-text-bootstrap/START.zh-CN.md",
+        "v24/bind-v116-docs/START-HERE-V116.zh-CN.md"
+      ],
+      "evidence": "Actual local and two-library new projects with independent Gate3 each.",
+      "id": "beginner_create_run",
+      "limits": [
+        "Actual new independent rules reviewed/explicitly accepted; no approval inferred; use new directory"
+      ],
+      "next_readonly_query": [
+        "{BIND}",
+        "project",
+        "guide",
+        "--topic",
+        "start"
+      ],
+      "requirements": [
+        "Verified original delivered V116 physical package; actual package identity check and project doctor pass"
+      ],
+      "task": "创建/运行自己的程序"
+    },
+    {
+      "availability": "verified_v116_physical",
+      "docs": [
+        "v24/bind-v116-docs/OPERATIONS-V116.zh-CN.md",
+        "v24/bind-v116-compact-receipt/README.md"
+      ],
+      "examples": [
+        "text view",
+        "text preview",
+        "text commit",
+        "--receipt compact",
+        "--full-receipt NEW"
+      ],
+      "id": "ordinary_edit",
+      "limits": [
+        "Same-type supported text edits, graph operation-specific scopes; original preview, review, Gate/CAS; actual accepted head only; no automatic approval or generic arbitrary edits"
+      ],
+      "next_readonly_query": [
+        "{BIND}",
+        "project",
+        "guide",
+        "--workspace",
+        "{WORKSPACE}",
+        "--pin",
+        "{PIN}",
+        "--topic",
+        "graph"
+      ],
+      "requirements": [
+        "Verified original delivered V116 physical package; actual package identity check and project doctor pass",
+        "Actual explicit exact accepted workspace and Pin; permissions separate"
+      ],
+      "task": "已有已接受工程的文字/图编辑"
+    },
+    {
+      "availability": "verified_v116_physical",
+      "docs": [
+        "v24/bind-v150-text-bootstrap/START.zh-CN.md",
+        "v24/bind-v116-docs/OPERATIONS-V116.zh-CN.md"
+      ],
+      "id": "library",
+      "limits": [
+        "Explicit local versions and lock; no automatic latest or host access"
+      ],
+      "next_readonly_query": [
+        "{BIND}",
+        "project",
+        "guide",
+        "--topic",
+        "library"
+      ],
+      "requirements": [
+        "Verified original delivered V116 physical package; actual package identity check and project doctor pass"
+      ],
+      "route_query": [
+        "{BIND}",
+        "project",
+        "guide",
+        "--route",
+        "project/library/prepare",
+        "--limit",
+        "4"
+      ],
+      "task": "查找/使用真实本机库"
+    },
+    {
+      "availability": "tested_historical_local_source_exact_projection",
+      "docs": [
+        "v24/bind-v115-source-local/README.md",
+        "v24/bind-v116-source-local-text/README.md",
+        "v24/bind-v117-source-local-text-edit/README.md",
+        "v24/bind-v118-local-compact/README.md"
+      ],
+      "examples": [
+        "project source-local plan",
+        "project source-local run",
+        "project source-local text preview",
+        "project source-local text commit"
+      ],
+      "id": "source_local",
+      "limits": [
+        "GCC14.2 actual original build; GCC12.2 not actually tested in this environment; V118 actual compact same-type single leaf Gate3/CAS; no arbitrary editing or official Pin replacement"
+      ],
+      "next_readonly_query": [
+        "{BIND}",
+        "project",
+        "source-local",
+        "--help"
+      ],
+      "requirements": [
+        "Exact originally reviewed local-source build/attestation, supported source projection and true local locator/local-pin; not official Store authority"
+      ],
+      "task": "从源码本地构建并继续开发"
+    },
+    {
+      "availability": "tested_headless_v121_source_addon",
+      "docs": [
+        "v24/bind-v121-source-local-desktop/README.zh-CN.md"
+      ],
+      "id": "desktop_source_local",
+      "limits": [
+        "Actual headless controller two-library original Gate/CAS, no real display paint/click acceptance, no native compile/generic graph edit, no official authority transfer"
+      ],
+      "next_readonly_query": null,
+      "read_only_setup_checks": [
+        [
+          "python3",
+          "v24/verify-v121-source.py"
+        ],
+        [
+          "python3",
+          "v24/bind-v121-source-local-desktop/verify-overlay.py"
+        ]
+      ],
+      "requirements": [
+        "Exact originally reviewed local-source build/attestation, supported source projection and true local locator/local-pin; not official Store authority",
+        "Exact V121 source CLI, verify-v121-source.py and desktop verify-overlay; Python3/Tk/display for real window"
+      ],
+      "task": "自己的独立原生 Tk IDE"
+    },
+    {
+      "availability": "verified_v116_physical",
+      "docs": [
+        "v24/bind-v116-docs/OPERATIONS-V116.zh-CN.md"
+      ],
+      "id": "goal_existing",
+      "limits": [
+        "Operation-specific original capability card; UNKNOWN not proof; proposal not acceptance"
+      ],
+      "next_readonly_query": [
+        "{BIND}",
+        "project",
+        "guide",
+        "--topic",
+        "goal"
+      ],
+      "requirements": [
+        "Verified original delivered V116 physical package; actual package identity check and project doctor pass",
+        "Exact original independent goal authority and Pin"
+      ],
+      "task": "既有精确独立业务目标/观察/修复"
+    },
+    {
+      "after_install_query": [
+        "{BIND}",
+        "standard-goal-diagnose",
+        "--help"
+      ],
+      "availability": "source_addon_requires_new_authentic_install_not_shipped",
+      "docs": [
+        "v24/bind-v124-ordinary-goal-diagnose/README.zh-CN.md",
+        "v24/bind-v124-ordinary-goal-diagnose/DEPENDENCY-SCOPE.json"
+      ],
+      "id": "goal_ordinary_v124",
+      "limits": [
+        "Actual ordinary source projection, not full V124 install; checkpointed quiescent trusted GoalStore legacy read not mode=ro; WAL/journal refuse; no automatic recovery/crossDB transaction/new approval; prediction not run; finite repair proposal only"
+      ],
+      "next_readonly_query": null,
+      "requirements": [
+        "Separate authentic new CLI projection integrating both exact modules and formal manifest; original physical core/GoalStore, exact accepted Pin and independent existing target binding; no existing install replacement"
+      ],
+      "task": "新普通单入口工程独立目标诊断/有限纠错"
+    },
+    {
+      "availability": "source_requires_authentic_complete_install_not_shipped",
+      "docs": [
+        "v24/bind-v122-fresh-batch-epoch/README.zh-CN.md",
+        "v24/bind-v122-fresh-batch-epoch/DEPENDENCY-SCOPE.json"
+      ],
+      "id": "fresh_batch_epoch_v122",
+      "limits": [
+        "No cache/automatic approval; actual large original Gate read-only parity; tiny real CAS; not large batch CAS timings or general speed guarantee"
+      ],
+      "next_readonly_query": null,
+      "requirements": [
+        "Actual authentic current manifest/core V19/V37 and independent V137 runner; explicit adapter adoption; original independent rules/actual exact Pin"
+      ],
+      "task": "独立规则时期批量完整门禁"
+    },
+    {
+      "availability": "standalone_exact_toolchain_required",
+      "docs": [
+        "v24/bind-v123-readonly-span5/README.zh-CN.md",
+        "v24/bind-v123-readonly-span5/DEPENDENCY-SCOPE.json"
+      ],
+      "id": "c_span5_v123",
+      "limits": [
+        "Own 105 actual valid C/VM/IR and direct target values/fuel, 16 negative controls; old4 unchanged; no arbitrary pointer/Linux/full install/reordered Port proof"
+      ],
+      "next_readonly_query": null,
+      "requirements": [
+        "Authentic verified physical CLI and original exact V37 checker/native source dependencies; exact GCC14 driver and cc1 for import; actual test used V116"
+      ],
+      "scripts": [
+        "v24/bind-v123-readonly-span5/ssa/import_readonly.py",
+        "v24/bind-v123-readonly-span5/borrowed5/borrowed5_emit.py"
+      ],
+      "task": "C 双只读字节段/直接 AMD64 机器目标"
+    },
+    {
+      "availability": "standalone_exact_v116_toolchain_and_fixtures_required",
+      "docs": [
+        "v24/bind-v125-readonly-span-reverse/README.zh-CN.md",
+        "v24/bind-v125-readonly-span-reverse/DEPENDENCY-SCOPE.json"
+      ],
+      "id": "c_reverse_v125",
+      "limits": [
+        "Actual old and one 33→35 detached graph only, C valid domain, 210 each route; no arbitrary reverse/NodeID migration/trap or fuel equivalence/native/approval/Linux"
+      ],
+      "next_readonly_query": null,
+      "requirements": [
+        "Exact authentic V116 CLI SHA5e40b9e4f93ef6ba10f4f685d9e5c8a3321e8842a9fe69403b06d372f0446bc7, original V37 core, exact V123 admission pair; same reviewed original/current/ origin inputs"
+      ],
+      "scripts": [
+        "v24/bind-v125-readonly-span-reverse/reverse_readonly.py"
+      ],
+      "task": "已核验 Bind 图生成自然 C/再导入"
+    }
+  ],
+  "schema": "bind.current-capability-routes.navigation-v1",
+  "source_snapshot": {
+    "additive_source_components": [
+      "V123 C span5",
+      "V124 ordinary goal diagnose",
+      "V125 reverse C"
+    ],
+    "core_source_revision": "V122",
+    "last_delivered_verified_physical": "V116",
+    "main": "3d1e317899c2d2ae44a822340990c9f3e1d2c09d",
+    "note": "snapshot used to compile navigation, not HEAD of later navigation update",
+    "tree": "8a5fa4742d317e90f023760fcccf57dddd26e22f"
+  }
+}
