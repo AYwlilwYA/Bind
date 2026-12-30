@@ -374,6 +374,45 @@
       ],
       "same_existing_cli_command": "standard-goal-diagnose",
       "task": "普通工程同一目标诊断命令：明确运行有限预测/实际覆盖"
+    },
+    {
+      "after_projection_query": [
+        "{BIND}",
+        "project",
+        "guide",
+        "--route",
+        "project/source-local/run",
+        "--limit",
+        "8"
+      ],
+      "availability": "tested_exact_source_projection_requires_original_local_core_not_formal_install",
+      "docs": [
+        "v24/bind-v128-source-local-readable-args/README.zh-CN.md",
+        "v24/bind-v128-source-local-readable-args/DEPENDENCY-SCOPE.json"
+      ],
+      "evidence": "Actual V117 r2 original JSON/text each three calls same typed value/steps/checked IR/Pin, 21 actual reject controls. No new Store/core/native or authority write.",
+      "example_argv": [
+        "{BIND}",
+        "project",
+        "source-local",
+        "run",
+        "--locator",
+        "{LOCAL_LOCATOR}",
+        "--local-pin",
+        "{EXACT_LOCAL_PIN}",
+        "--args-text",
+        "{READABLE_INPUT_FILE}"
+      ],
+      "id": "source_local_readable_run_v128",
+      "limits": [
+        "Exactly one new --args-text or existing --args-file; only data-only named literals, no Python execution/expressions/calls/host/approval; 1MiB raw and canonical text data, <=256 names, depth<=32, original AST 20000. Source guide actual navigation not installation verification; ordinary project run unchanged."
+      ],
+      "next_readonly_query": null,
+      "requirements": [
+        "Separate exact five-module source projection on V122 base, complete original parser/runtime source dependencies, existing authentic local-source built core attestation, actual explicit accepted local locator and Pin. No ordinary official authority transfer."
+      ],
+      "same_existing_cli_command": "project source-local run",
+      "task": "已有本机源码工程：直接填写可读运行参数"
     }
   ],
   "schema": "bind.current-capability-routes.navigation-v1",
@@ -383,12 +422,13 @@
       "V124 ordinary goal diagnose",
       "V125 reverse C",
       "V126 independently proved acyclic reverse C",
-      "V127 explicit finite coverage on same ordinary goal diagnose CLI"
+      "V127 explicit finite coverage on same ordinary goal diagnose CLI",
+      "V128 source-local readable runtime input coordinated five-module projection"
     ],
     "core_source_revision": "V122",
     "last_delivered_verified_physical": "V116",
-    "main": "c686145f98bcbfee7ea49029ddcd16ef7c8aea9b",
-    "note": "prior public V126 basis plus V127 actual source addon, not later updated navigation HEAD",
-    "tree": "a0d89be02beaf47242176705220a9e12646cc758"
+    "main": "65a0d9aeb0a1b9da8c414f76b1a330b2ac85d49c",
+    "note": "prior published V127 base plus V128 actual additive CLI source projection, not full integrated install or later navigation HEAD",
+    "tree": "2c680ee2d4e3f726d3842ba1bb4daa1269956558"
   }
 }

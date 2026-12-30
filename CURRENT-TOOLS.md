@@ -1,13 +1,13 @@
-# 今天该用哪个 Bind？（V127 源码附加能力，标准 Bind 0.1）
+# 今天该用哪个 Bind？（V128 源码附加能力，标准 Bind 0.1）
 
-**第一次开发就从自己已收到、完整核验的 V116 工具包开始。** GitHub 当前的核心 CLI 源码是 V122，后来新增 V123–V127 五项特定源码附加能力。它们不是新语言版本，也不是可直接替换 V116 的完整安装包。
+**第一次开发就从自己已收到、完整核验的 V116 工具包开始。** GitHub 的基础 CLI 源码是 V122，后来新增 V123–V128 特定源码附加能力；V128 是五个既有本机开发模块的独立源码投影，不是新核心。它们不是新语言版本，也不是可直接替换 V116 的完整安装包。
 
 | 你想做什么 | 先用哪个入口 | 接下来读哪里 |
 |---|---|---|
 | 从零创建、运行自己的程序 | 已核验 V116 工具包的普通 CLI：`project guide --topic start` | [新手文本双库入门](v24/bind-v150-text-bootstrap/START.zh-CN.md)，[零基础练习](v24/bind-v116-docs/START-HERE-V116.zh-CN.md) |
 | 编辑已有工程、找函数/调用者、维护稳定节点 | 原 V116 普通 `text view/preview/commit`，原图形工作台按确切 Pin 打开；不同权限单独授权 | [V116 详细操作](v24/bind-v116-docs/OPERATIONS-V116.zh-CN.md)，[精简回执](v24/bind-v116-compact-receipt/README.md) |
 | 查库、添加库、运行普通多库项目 | `project library find`，`project guide --topic library` | [新手双库](v24/bind-v150-text-bootstrap/START.zh-CN.md)，[实际库用法](v24/bind-v116-docs/OPERATIONS-V116.zh-CN.md) |
-| 只有源码，自己编译原核心并开发 | 原明确本机源码入口 `project source-local`；精确原构建证明，不能用来替换旧官方 Pin | [本地源码构建](v24/bind-v115-source-local/README.md)，[文本冷启动](v24/bind-v116-source-local-text/README.md)，[本地文字编辑 V117](v24/bind-v117-source-local-text-edit/README.md)，[V118 精简回执](v24/bind-v118-local-compact/README.md) |
+| 只有源码，自己编译原核心并开发 | 原明确本机源码入口 `project source-local`；精确原构建证明，不能用来替换旧官方 Pin | [本地源码构建](v24/bind-v115-source-local/README.md)，[文本冷启动](v24/bind-v116-source-local-text/README.md)，[本地文字编辑 V117](v24/bind-v117-source-local-text-edit/README.md)，[V118 精简回执](v24/bind-v118-local-compact/README.md)，[V128 可读运行参数](v24/bind-v128-source-local-readable-args/README.zh-CN.md)（独立精确源码投影的同一 source-local run，非旧官方 Pin） |
 | 想开独立桌面而不是网页 | V121 原生 Tk 附加入口，配原 V121 精确源码 CLI，并选择已接受的本机源码 locator/Pin | [桌面操作](v24/bind-v121-source-local-desktop/README.zh-CN.md)。实际无窗口控制器通过双库修改/原 Gate/CAS；真实 Tk 显示点击尚未验收 |
 | 问独立业务目标是否正确、哪里不符 | 既有 V116 `project guide --topic goal` / 原精确诊断工具；普通诊断 V124 及明确实际覆盖 V127 使用同一普通命令，需真实新 CLI 安装 | [V124 目录/目标对齐/有限纠错](v24/bind-v124-ordinary-goal-diagnose/README.zh-CN.md) · [V127 有限预测与实际覆盖](v24/bind-v127-ordinary-goal-coverage/README.zh-CN.md)，默认不执行，明确选执行才运行；不自动批准、编辑或提交 |
 | 大工程独立业务规则更新并加速全部门禁 | V122 显式采用、规则时期完整批量门禁，**需真实完整的新正式安装与原精确组件，未作为完整安装交付** | [V122 范围及操作](v24/bind-v122-fresh-batch-epoch/README.zh-CN.md) |
@@ -25,7 +25,7 @@
 "$BIND" project guide --topic start
 ```
 
-若医生检查失败，不要改哈希或做原位置覆盖。仅有源码时，guide 可提供指令导航，但并不代表运行时、当前项目或原生编译已具备。可先看[精确 V122 源清单](v24/SOURCE-LOCK-V122.json)和 `python3 v24/verify-v122-source.py`；这只校验该清单的源码身份，**不等于核验完整安装或 V123–127 附加包**。
+若医生检查失败，不要改哈希或做原位置覆盖。仅有源码时，guide 可提供指令导航，但并不代表运行时、当前项目或原生编译已具备。可先看[精确 V122 源清单](v24/SOURCE-LOCK-V122.json)和 `python3 v24/verify-v122-source.py`；这只校验该清单的源码身份，**不等于核验完整安装或 V123–128 附加包**。
 
 ## 给 AI：先问现有程序，不要翻完整源码
 
@@ -44,4 +44,4 @@
 
 语言标准始终是 [Bind 0.1](v24/bind-v120-docs/BIND-0.1-STANDARD.zh-CN.md)。内部能力限制不是语言版本；原图是唯一权威，C 等兼容产物是投影，业务预期来自独立规则。实际支持程度须查原工程、原能力卡和[十四目标状态](v24/docs/GOAL-MAP-V122.zh-CN.md)，不能从注册的命令、源码发布或实验成绩推导任何项目都已支持。
 
-本导航基于 V126 附加能力已公开时的仓库状态：main `c686145f98bcbfee7ea49029ddcd16ef7c8aea9b` / tree `a0d89be02beaf47242176705220a9e12646cc758`，再附 V127 实际验证路线。这是导航更新的历史基准，不是之后发布本导航的 Git HEAD。
+本导航基于 V127 附加能力已公开时的仓库状态：main `65a0d9aeb0a1b9da8c414f76b1a330b2ac85d49c` / tree `2c680ee2d4e3f726d3842ba1bb4daa1269956558`，再附 V128 实际验证路线。这是导航更新的历史基准，不是之后发布本导航的 Git HEAD。
