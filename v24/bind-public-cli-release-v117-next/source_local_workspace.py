@@ -1,0 +1,275 @@
+"""One explicit local source-built development locator, original locked Project authority.
+
+No official config/Pin migration, native/host target, changed dependency or implicit approval.
+"""
+from pathlib import Path
+import argparse,hashlib,json,os
+SCHEMA='bind-local-source-development-locator-v1'
+def register(q):
+ p=q.add_parser('source-local',help='Explicit locally built pure locked project; new authority, no official installation claim')
+ s=p.add_subparsers(dest='source_local_action',required=True)
+ a=s.add_parser('build',help='Actually rebuild reviewed source, independent compatibility probes; no workspace')
+ for v in ('source-root','cc','cxx','directory'):a.add_argument('--'+v,type=Path,required=True)
+ a.add_argument('--expect-existing-core',type=Path)
+ a=s.add_parser('rules',help='Read independently authored policy and canonical digest, no approval');a.add_argument('--policy',type=Path,required=True)
+ import source_local_text
+ source_local_text.register(s)
+ import source_local_text_edit
+ source_local_text_edit.register(s)
+ a=s.add_parser('start',help='New pure locked ordinary project, explicit original Gate from reviewed text or manually supplied exact materials')
+ for v in ('attestation','package','library-dir','library-lock','policy'):a.add_argument('--'+v,type=Path)
+ a.add_argument('--directory',type=Path,required=True)
+ for v in ('attestation-sha256','entry','approved-spec-sha256'):a.add_argument('--'+v)
+ source_local_text.start_options(a)
+ for name in ('read','check','run','query','preview','commit'):
+  a=s.add_parser(name,help='Exact original local-source graph '+name+'; no ordinary installation or cross-authority migration')
+  a.add_argument('--locator',type=Path,required=True);a.add_argument('--local-pin',type=Path,required=name!='read',help='Exact Pin; read-only anchored recovery may omit this')
+  if name=='run':a.add_argument('--args-file',type=Path,required=True)
+  if name in ('query','preview','commit'):a.add_argument('--request-file',type=Path,required=True)
+  if name=='commit':
+   a.add_argument('--preview-token',required=True);a.add_argument('--next-pin',type=Path,required=True)
+RECOVERY='bind-local-source-development-recovery-v1'
+PIN_FIELDS={'store_id','revision','snapshot_sha256','source_sha256','source_schema'}
+FIELDS={'schema','language_standard','local_build_attestation','local_build_attestation_sha256','core_sha256','store_id','approved_spec_sha256','policy_raw_sha256','engine_pins_sha256','program','previous_program','gate_sha256','official_workspace_compatible'}
+def captured_inputs_still_exact(unchanged,rows,reviewed):
+ # A confirmed committed revision is independent from the late state of
+ # the caller's captured draft inputs. Report both truthfully.
+ try:
+  unchanged(rows)
+  if reviewed is not None:reviewed['check_inputs']()
+  return True
+ except Exception:return False
+def invoke(a,*,root,cli,get_flat_project,read_json,pin_validate,need,publish_files,reviewed=None):
+ from source_core_build import build,raw,exact_file,canonical,digest
+ import re
+ action='text-'+a.local_text_action if a.source_local_action=='text' else a.source_local_action;original_error=ValueError;text_error=ValueError
+ try:
+  if action=='plan' or action=='start' and (getattr(a,'review',None) is not None or getattr(a,'review_sha256',None) is not None or getattr(a,'accept_reviewed_rules',False)):
+   q=cli.parent/'source_local_text.py';need(q.is_file() and q.resolve()==q and raw(q)=='85d8da8ecbcb75883fafd1f3e40bd1d6d8b9c824dea24b2505a664c5c85743a7','E_ENGINE','exact source-local text review adapter')
+   import source_local_text
+   return source_local_text.invoke(a,root=root,cli=cli,get_flat_project=get_flat_project,read_json=read_json,pin_validate=pin_validate,need=need,publish_files=publish_files)
+  if action=='start':need(all(getattr(a,k,None)is not None for k in ('attestation','attestation_sha256','package','entry','library_dir','library_lock','policy','approved_spec_sha256')),'E_INPUT','manual exact start requires all original inputs, or explicit reviewed text token')
+  if action=='build':return build(a.source_root,a.cc,a.cxx,a.directory,a.expect_existing_core),0
+  if action=='rules':
+   from project_quickstart import policy_read
+   rules,h=policy_read(a.policy);return {'ok':True,'policy':rules,'policy_sha256':h,'approval_granted':False,'scope':'original read-only policy review; no installation or approval'},0
+  Policy,_,Project,pin,new_project=get_flat_project('standard-0.1-workbench-direct-large-locked')
+  from source_local_locked import LocalProfile,require_scope
+  import standard_direct_large as direct,standard_locked_project as locked,standard_locked_import as formation,library_lock
+  original_error=direct.Error
+  q=cli.parent/'project_policy_transition_review.py';need(raw(q)=='73a1db0f9c4f5db375a83d1acce3420d2095655d856f4d0d428639fe0ae9648a','E_ENGINE','exact original bounded capture and identity helper')
+  from project_policy_transition_review import capture,parse,db_identity
+  issha=lambda x:type(x)is str and re.fullmatch(r'[0-9a-f]{64}',x)is not None
+  bh=lambda b:hashlib.sha256(b).hexdigest()
+  def valid_pin(x,actual=None):
+   need(type(x)is dict and set(x)==PIN_FIELDS and type(x['store_id'])is str and bool(x['store_id']) and type(x['revision'])is int and x['revision']>0 and issha(x['snapshot_sha256'])and issha(x['source_sha256'])and x['source_schema']=='bind-standard-bundle-v0.1','E_PIN','exact typed local ProgramPin')
+   if actual is not None:pin_validate(x,actual)
+   return x
+  def output(p):
+   p=Path(p).absolute();need(p.parent.resolve()==p.parent and p.parent.is_dir() and not os.path.lexists(p) and not p.is_relative_to(root),'E_OUTPUT','new explicit path outside source checkout required');return p
+  def exact_capture(paths):
+   out={}
+   for v in paths:
+    p=exact_file(v);z=capture(p)
+    need(p not in out and all(z[1][:2]!=r[1][:2] for r in out.values()),'E_INPUT','distinct explicit captured files required')
+    out[p]=z
+   return out
+  def unchanged(rows):need(all(capture(p)==z for p,z in rows.items()),'E_STALE','captured local input changed')
+  def inode(db):return db_identity(db)[:3]
+  def core_inputs(path):
+   t=exact_file(path).parent
+   return [t/'attestation.json',t/'compatibility.json',t/'vm.cpp']
+  def add_capture(rows,paths):
+   extra=exact_capture(paths)
+   need(not set(rows)&set(extra)and not ({v[1][:2]for v in rows.values()}&{v[1][:2]for v in extra.values()}),'E_INPUT','distinct original captured inputs required')
+   rows.update(extra)
+  class GuardedPolicy(Policy):
+   guard=None
+   def verify(self):
+    super().verify()
+    if self.guard is not None:self.guard()
+  def config_for(p,pr,profile,s,previous,*,recovery):
+   x=valid_pin(pin(s))
+   return {'schema':RECOVERY if recovery else SCHEMA,'language_standard':'bind-0.1','local_build_attestation':str(p),'local_build_attestation_sha256':profile.engine.pins['local_source_attestation'],'core_sha256':profile.engine.core_sha,'store_id':x['store_id'],'approved_spec_sha256':profile.policy.hash,'policy_raw_sha256':bh(pr[0]),'engine_pins_sha256':digest(profile.engine.pins),'program':x,'previous_program':previous,'gate_sha256':digest(s['gate']),'official_workspace_compatible':False}
+  def confirmed(db,dbnode,policy,profile,staged):
+   # Check actual immutable current OR historical accepted candidate; never
+   # substitute a later head or use candidate evidence as accepted.
+   need(inode(db)==dbnode,'E_STALE','authority DB inode changed')
+   p=Project(db,policy,profile,readonly=True,create=False)
+   try:
+    v=p.db.execute('PRAGMA data_version').fetchone()[0];x=staged['program'];h=p.head(x['store_id']);z=p.historical(x['store_id'],x['revision'],x['snapshot_sha256']);valid_pin(x,pin(z))
+    need(digest(z['gate'])==staged['gate_sha256']and digest(z['engine_pins'])==staged['engine_pins_sha256'],'E_PIN','accepted Gate/engine identity differs')
+    prev=staged['previous_program']
+    if prev is not None:
+     y=p.historical(prev['store_id'],prev['revision'],prev['snapshot_sha256']);valid_pin(prev,pin(y));need(z['parent']==prev['snapshot_sha256'] and x['revision']==prev['revision']+1,'E_PIN','accepted candidate predecessor differs')
+    else:need(z['parent']is None and x['revision']==1,'E_PIN','initial candidate ancestry differs')
+    need(p.db.execute('PRAGMA data_version').fetchone()[0]==v and inode(db)==dbnode and canonical(h)==canonical(p.head(x['store_id'])),'E_STALE','authority changed during actual accepted confirmation')
+    return z,valid_pin(pin(h))
+   finally:p.close()
+  def late_result(error,db,dbnode,policy,profile,staged,recovery,rows):
+   policy.guard=None;profile.before_snapshot=None
+   try:z,h=confirmed(db,dbnode,policy,profile,staged)
+   except Exception:
+    return {'ok':False,'code':'E_LOCAL_COMMIT_UNCONFIRMED','status':'commit_unconfirmed','cause_code':getattr(error,'code','E_OUTPUT'),'error':str(error),'candidate_program_not_accepted_claim':staged['program'],'previous_program':staged['previous_program'],'recovery_locator':str(recovery),'do_not_retry':True},1
+   inputs_ok=captured_inputs_still_exact(unchanged,rows,reviewed)
+   return {'ok':False,'code':'E_ACCEPTED_LOCATOR_NOT_PUBLISHED'if staged['previous_program'] is None else 'E_PIN_PUBLISH_AFTER_COMMIT','status':'accepted_revision_recoverable','cause_code':getattr(error,'code','E_OUTPUT'),'error':str(error),'committed':True,'program':valid_pin(pin(z)),'previous_program':staged['previous_program'],'actual_current_head':h,'current_head_matches':h==staged['program'],'gate_sha256':digest(z['gate']),'recovery_locator':str(recovery),'captured_inputs_still_exact':inputs_ok,'normal_output_publication_complete':False,'do_not_retry':True},1
+  if action=='start':
+   dest=output(a.directory);ap=exact_file(a.package);lf=exact_file(a.library_lock);pp=exact_file(a.policy);at=exact_file(a.attestation)
+   rows=exact_capture([ap,lf,pp,*core_inputs(at)])
+   lock=parse(rows[lf][0]);app=parse(rows[ap][0]);doc=parse(rows[pp][0])
+   policy=GuardedPolicy(doc,a.approved_spec_sha256);profile=LocalProfile(policy,at,a.attestation_sha256)
+   lib=Path(a.library_dir).absolute();need(lib.resolve()==lib and lib.is_dir(),'E_INPUT','exact explicit regular library directory')
+   add_capture(rows,[lib/(r['id']+'@'+r['version']+'.json')for r in library_lock.validate_lock(lock)])
+   src,meta=formation.formation(app,a.entry,lock,lib,direct)
+   require_scope(src);unchanged(rows);profile.initial_lock_provenance=meta
+   if reviewed is not None:
+    reviewed['check_inputs']()
+    need(digest(src)==reviewed['source_sha256'] and policy.hash==reviewed['policy_sha256'] and digest(meta)==reviewed['locked_provenance_sha256'] and digest(profile.engine.pins)==reviewed['engine_pins_sha256'],'E_PIN','original local initial formation differs from reviewed text')
+   dest.mkdir(mode=0o700,exist_ok=False);db=dest/'program.sqlite';stored_policy=dest/'policy.json'
+   publish_files([(stored_policy,canonical(doc)+b'\n')]);add_capture(rows,[stored_policy])
+   staged={};recovery=dest/'initial-recovery.json';dbnode=None
+   def before():
+    unchanged(rows)
+    if reviewed is not None:reviewed['check_inputs']()
+    if dbnode is not None:need(inode(db)==dbnode,'E_STALE','prospective new authority DB identity changed')
+   def stage(s):
+    nonlocal dbnode
+    need(not staged,'E_PIN','single exact initial candidate')
+    dbnode=inode(db);before()
+    if reviewed is not None:
+     need(digest(s['source'])==reviewed['source_sha256'] and s['approved_spec_sha']==reviewed['policy_sha256'] and s['gate']['checked']['checked_ir_sha256']==reviewed['checked_ir_sha256'] and digest(s['engine_pins'])==reviewed['engine_pins_sha256'] and digest(s['relation_report']['library_lock_provenance'])==reviewed['locked_provenance_sha256'],'E_PIN','actual prospective original Gate differs from exact reviewed local text')
+    loc=config_for(at,rows[stored_policy],profile,s,None,recovery=True)
+    publish_files([(recovery,canonical(loc)+b'\n')]);add_capture(rows,[recovery]);need(parse(rows[recovery][0])==loc,'E_PIN','exact prospective recovery locator')
+    staged.update(loc);before()
+   profile.before_snapshot=stage;policy.guard=before
+   try:snap=new_project(db,policy,profile,src)
+   except Exception as e:
+    if not staged:raise
+    return late_result(e,db,dbnode,policy,profile,staged,recovery,rows)
+   policy.guard=None;profile.before_snapshot=None
+   try:
+    before();z,h=confirmed(db,dbnode,policy,profile,staged);need(canonical(z)==canonical(snap),'E_PIN','original accepted snapshot differs')
+    config=config_for(at,rows[stored_policy],profile,z,None,recovery=False)
+    publish_files([(dest/'locator.json',canonical(config)+b'\n'),(dest/'pin.json',canonical(staged['program'])+b'\n')])
+   except Exception as e:return late_result(e,db,dbnode,policy,profile,staged,recovery,rows)
+   return {'ok':True,'status':'local_source_project_initialized','program':staged['program'],'gate':z['gate'],'locator':str(dest/'locator.json'),'pin':str(dest/'pin.json'),'recovery_locator':str(recovery),'native_admitted':False,'host_granted':False,'official_equivalence_claimed':False},0
+  loc=exact_file(a.locator);rows=exact_capture([loc]);d=parse(rows[loc][0])
+  need(type(d)is dict and set(d)==FIELDS and d['schema']in (SCHEMA,RECOVERY)and d['language_standard']=='bind-0.1'and d['official_workspace_compatible']is False and type(d['local_build_attestation'])is str and type(d['store_id'])is str and bool(d['store_id'])and all(issha(d[k])for k in ('local_build_attestation_sha256','core_sha256','approved_spec_sha256','policy_raw_sha256','engine_pins_sha256','gate_sha256')),'E_SCOPE','strict exact local source locator; no official authority')
+  anchored=valid_pin(d['program']);previous=d['previous_program'];need(anchored['store_id']==d['store_id'],'E_PIN','local locator StoreID')
+  if previous is not None:valid_pin(previous);need(previous['store_id']==anchored['store_id']and previous['revision']+1==anchored['revision'],'E_PIN','exact predecessor')
+  recovery=d['schema']==RECOVERY;need(not recovery or action=='read','E_SCOPE','recovery locator permits historical confirmation only')
+  pp=exact_file(loc.parent/'policy.json');at=exact_file(d['local_build_attestation']);pf=exact_file(a.local_pin)if a.local_pin else None
+  need(pf is not None or recovery,'E_PIN','exact separate current Pin required except anchored recovery')
+  add_capture(rows,[pp,*core_inputs(at),*([pf]if pf else [])])
+  doc=parse(rows[pp][0]);need(bh(rows[pp][0])==d['policy_raw_sha256'],'E_PIN','exact raw project policy differs')
+  policy=GuardedPolicy(doc,d['approved_spec_sha256']);profile=LocalProfile(policy,at,d['local_build_attestation_sha256'])
+  need(profile.engine.core_sha==d['core_sha256']and digest(profile.engine.pins)==d['engine_pins_sha256'],'E_PIN','exact original local engine differs')
+  db=exact_file(loc.parent/'program.sqlite');dbnode=inode(db)
+  selected=valid_pin(parse(rows[pf][0]),anchored if recovery else None) if pf else anchored
+  if recovery:
+   z,h=confirmed(db,dbnode,policy,profile,d);unchanged(rows)
+   return {'ok':True,'status':'accepted_revision_confirmed','program':valid_pin(pin(z)),'previous_program':previous,'actual_current_head':h,'current_head_matches':h==anchored,'gate_sha256':digest(z['gate']),'read_only':True},0
+  need(loc.name=='locator.json' and previous is None and anchored['revision']==1,'E_PIN','exact initial normal project locator')
+  text_flow=action.startswith('text-');text_review=None;text_draft=None;text_expected=None;text_review_path=None;text_result=None;text_destination=None;text_out_guard=None;view_guard=None
+  if text_flow:
+   helper=cli.parent/'source_local_text_edit.py';need(raw(helper)=='9e1e2dbcdb1cff536c61b9110194cbb9213adda87c22fb3c9733ffa86f2c4143','E_ENGINE','exact local structural text adapter')
+   import source_local_text_edit as te
+   renderer,leaf=te.load(cli,raw,need);text_error=leaf.TextRefusal
+   add_capture(rows,[cli,helper,cli.parent/'standard_structural_text.py',cli.parent/'standard_text_leaf_edit.py'])
+   if action=='text-view':
+    view_guard=leaf.pin_destination(output(a.output),root)
+   elif action=='text-preview':
+    text_draft=exact_file(a.text_file);add_capture(rows,[text_draft]);text_review_path=output(a.review);view_guard=leaf.pin_destination(text_review_path,root)
+    text_out_guard=leaf.pin_destination(output(a.next_pin),root);need(text_review_path!=text_out_guard[0],'E_OUTPUT','distinct review and next Pin')
+   else:
+    text_review_path=exact_file(a.review);add_capture(rows,[text_review_path]);need(issha(a.review_sha256) and bh(rows[text_review_path][0])==a.review_sha256,'E_PIN','exact reviewed text edit token required')
+    text_expected=parse(rows[text_review_path][0]);need(type(text_expected)is dict and text_expected.get('schema')==te.SCHEMA and text_expected.get('approval_granted')is False and text_expected.get('committed')is False and text_expected.get('cli_sha256')==raw(cli)and text_expected.get('locator')==str(loc) and text_expected.get('local_pin')==str(pf),'E_PIN','exact original local text edit review identity')
+    text_draft=exact_file(text_expected['text_file']);add_capture(rows,[text_draft]);text_out_guard=leaf.pin_destination(output(Path(text_expected['next_pin'])),root)
+    need(list(text_out_guard[1])==text_expected.get('next_pin_parent_identity'),'E_OUTPUT','reviewed next Pin destination identity differs')
+  argpath=exact_file(a.args_file)if action=='run'else None
+  reqpath=exact_file(a.request_file)if action in ('query','preview','commit')else None
+  if argpath:add_capture(rows,[argpath])
+  if reqpath:add_capture(rows,[reqpath])
+  args=parse(rows[argpath][0])if argpath else None;req=parse(rows[reqpath][0])if reqpath else None
+  out=output(a.next_pin)if action=='commit'else text_out_guard[0] if action=='text-commit' else None
+  p=Project(db,policy,profile,readonly=True,create=False)
+  try:
+   # Keep this watcher open BEFORE the first authenticated head read and
+   # through writer CAS. Its data_version detects external commits.
+   v=p.db.execute('PRAGMA data_version').fetchone()[0];initial_identity=db_identity(db)
+   def watch():
+    unchanged(rows);need(inode(db)==dbnode and p.db.execute('PRAGMA data_version').fetchone()[0]==v,'E_STALE','local current authority changed during operation')
+    if text_flow:
+     if view_guard is not None:leaf.pin_destination_guard(view_guard)
+     if text_out_guard is not None:leaf.pin_destination_guard(text_out_guard)
+   policy.guard=watch;watch()
+   snap=p.head(d['store_id']);valid_pin(selected,pin(snap))
+   base=p.historical(anchored['store_id'],anchored['revision'],anchored['snapshot_sha256']);valid_pin(anchored,pin(base));need(digest(base['gate'])==d['gate_sha256'],'E_PIN','initial locator Gate differs')
+   def current_check(x):
+    stored=snap['gate']['checked']
+    fields=('entry','source_sha256','source_kind','source_schema','revision','resolved_graph_sha256','checked_ir_sha256','effect_mask','requires_atomic','may_pause','independent_transport_verified')
+    need(all(k in x and k in stored and canonical(x[k])==canonical(stored[k])for k in fields),'E_PIN','actual checked source/revision/entry/graph/IR/admission differs from accepted Gate')
+   if action=='text-view':result=te.view(renderer,snap,selected,a.definition,a.max_bytes,need)
+   elif action in ('text-preview','text-commit'):
+    need(len(rows[text_draft][0])<=leaf.MAX_TEXT,'E_RESOURCE','bounded reviewed structural text')
+    edited=rows[text_draft][0].decode('utf8');definition=a.definition if action=='text-preview'else text_expected['definition']
+    review_rows={q:v for q,v in rows.items()if q!=text_review_path}
+    text_review,req,prior,candidate=te.derive(leaf,renderer,p,snap,selected,definition,edited,cli,loc,pf,text_draft,review_rows,text_out_guard[0],text_out_guard[1],canonical,digest,need)
+    watch()
+    if action=='text-commit':
+     need(canonical(text_review)==canonical(text_expected),'E_STALE','reviewed text, Pin, inputs or exact original local preview changed')
+     result=None
+    else:result={'ok':True,**text_review,'preview':prior}
+   elif action=='read':result={'ok':True,'program':selected,'source':snap['source'],'gate':snap['gate'],'official_equivalence_claimed':False}
+   elif action=='check':
+    x=profile.engine.prepare(snap['source'],snap['revision']);current_check(x['check']);result={'ok':True,'program':selected,'core':x['check'],'business_approval_changed':False}
+   elif action=='run':
+    x=profile.engine.call(profile.engine.lower(snap['source']),snap['revision'],'run',args=args);current_check(x);result={'ok':True,'program':selected,'core':x,'args_raw_sha256':bh(rows[argpath][0]),'args_sha256':digest(args),'host_granted':False}
+   elif action=='query':
+    need(req.get('relation')in ('standard-project','standard-definition','standard-ports','standard-refs','node','node-list'),'E_SCOPE','local-source graph query only');result=locked.query(snap,req)
+   elif action=='preview':result={'ok':True,'program':selected,'preview':p.preview(d['store_id'],selected['revision'],selected['snapshot_sha256'],req)}
+   else:result=None
+   if action not in ('commit','text-commit'):
+    need(db_identity(db)==initial_identity and canonical(p.head(d['store_id']))==canonical(snap),'E_STALE','current local authority changed');watch()
+    if action=='text-view':
+     payload=result['text'].encode('utf8');need(bh(payload)==result['view_sha256'],'E_PIN','actual structural view raw hash')
+     publish_files([(view_guard[0],payload)])
+     te.verify_published(leaf,view_guard,payload,need)
+     return {**result,'output':str(view_guard[0]),'source_local_read_only':True},0
+    if action=='text-preview':
+     b=canonical(text_review)+b'\n';publish_files([(text_review_path,b)])
+     te.verify_published(leaf,view_guard,b,need);token=bh(b)
+     return {**result,'review_file':str(text_review_path),'review_sha256':token,'commit_command':te.start_command(text_review,text_review_path,token)},0
+    return result,0
+   # Before and INSIDE original CAS, policy.verify invokes this watcher;
+   # original Project.commit, _publish and require_policy are not replaced.
+   need(canonical(p.head(d['store_id']))==canonical(snap),'E_STALE','base changed before writer');watch()
+   staged={};recovery_path=None
+   def stage(s):
+    nonlocal recovery_path
+    watch();need(not staged and s['parent']==selected['snapshot_sha256']and s['revision']==selected['revision']+1,'E_PIN','exact prospective commit ancestry')
+    if action=='text-commit':te.check_snapshot(s,text_review,digest,need)
+    item=config_for(at,rows[pp],profile,s,selected,recovery=True)
+    recovery_path=loc.parent/('commit-recovery-r'+str(s['revision'])+'-'+item['program']['snapshot_sha256']+'.json')
+    publish_files([(recovery_path,canonical(item)+b'\n')]);add_capture(rows,[recovery_path]);need(parse(rows[recovery_path][0])==item,'E_PIN','exact prospective commit recovery locator')
+    staged.update(item);watch()
+   profile.before_snapshot=stage
+   try:
+    w=Project(db,policy,profile,readonly=False,create=False)
+    try:
+     watch();result=w.commit(d['store_id'],selected['revision'],selected['snapshot_sha256'],req,preview_token=text_review['original_preview_token']if action=='text-commit' else a.preview_token)
+    finally:w.close()
+   except Exception as e:
+    if not staged:raise
+    return late_result(e,db,dbnode,policy,profile,staged,recovery_path,rows)
+   policy.guard=None;profile.before_snapshot=None
+   try:
+    unchanged(rows);z,h=confirmed(db,dbnode,policy,profile,staged);need(canonical(z)==canonical(result),'E_PIN','actual committed candidate differs')
+    if action=='text-commit':
+     te.check_snapshot(z,text_review,digest,need);leaf.pin_destination_guard(text_out_guard)
+    publish_files([(out,canonical(staged['program'])+b'\n')])
+    if action=='text-commit':need(raw(out)==bh(canonical(staged['program'])+b'\n') and out.parent.resolve()==out.parent and (out.parent.stat().st_dev,out.parent.stat().st_ino,out.parent.stat().st_mode)==text_out_guard[1],'E_OUTPUT','actual exclusive text Pin bytes or destination differs')
+   except Exception as e:return late_result(e,db,dbnode,policy,profile,staged,recovery_path,rows)
+   return {'ok':True,'status':'committed','committed':True,'previous_program':selected,'program':staged['program'],'actual_current_head':h,'current_head_matches':h==staged['program'],'gate':z['gate'],'next_pin_written':True,'recovery_locator':str(recovery_path),**({'review_file':str(text_review_path),'review_sha256':a.review_sha256,'text_delta':text_review['text_delta'],'next_pin_file':str(out)}if action=='text-commit' else {})},0
+  finally:policy.guard=None;p.close()
+ except (ValueError,OSError,KeyError,TypeError,original_error,text_error)as e:return {'ok':False,'code':getattr(e,'code','E_INPUT'),'error':str(e)},2
