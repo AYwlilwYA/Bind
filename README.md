@@ -24,6 +24,8 @@
 
 [闭合两函数 C 聚合循环双向研究](v24/bind-c-closed-aggregate-call-loop-research/README.zh-CN.md)：真实 GCC14/Clang19 从改动后的 C 重新导入新图，两个直接调用完整按值聚合结果传递；原/改各123组 C、UBSan C、VM、独立IR值/错误完全一致，39组实际行为变化，五个实际编译负例拒绝。公开包装未重新运行；非任意 C/原生ABI/Linux，不假定已纳入 V142 当前安装。
 
+[真实 C 五函数参数帧验证 → Bind](v24/bind-c-statement-args-five-function-research/README.zh-CN.md)：独立合成165例原 C、UBSan C、Bind VM、独立 checked IR 全状态一致，包含75个部分写入失败；另5项域外输入正确拒绝。五个原函数及共享 callee、受限只读 span 和完整记录返回，非任意C/原始ABI/SQLite执行/反向或原生编译。独立研究附加源码，非普通 V144 安装项；可移植包装源码尚未实际重放。
+
 [中型库存/订单应用与普通锁定规则演进](v24/bind-locked-inventory-epoch-research/README.zh-CN.md)：6模块12定义、真实96→128库存与128订单；独立研究原 Gate18 三代 r1→r2→r3（54项完整值），5304稳定节点、锁、历史及旧批准保留，源/独立IR一致。不会自动批准真实需求、写实际库存或迁移旧工程；旧独立源码研究已在 V143 当时精确工具链完成新的独立三代实际验证，适用明确的普通锁定纯值单常量范围。
 
 ## 从零开始，不手写程序 JSON
