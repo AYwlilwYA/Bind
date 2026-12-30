@@ -1,6 +1,6 @@
-# 今天该用哪个 Bind？（V132 当前物理工具及 V133 源码附加能力，标准 Bind 0.1）
+# 今天该用哪个 Bind？（V134 当前实际验证及源码，已有 V132 用户更新，标准 Bind 0.1）
 
-**新工程优先采用已收到并核验的 V132 当前范围工具包；V130 原完整包仍可独立使用。** 已验证由精确 V130 全新解压、应用约 6 MB [V132 独立 checkpoint](v24/bind-v132-epoch-rule-review/README.zh-CN.md)，原安装不覆盖。新普通规则时期审阅已真实通过。GitHub 基础 CLI 源码 V122，V130/V132 的物理工具链与独立 V131/V133 源码附加能力分开；没有把旧工程 locator 自动迁移。仍是冻结 Bind 0.1。
+**已收到 V132 工具包可继续用于新工程；另有实际验收的 V134 当前范围工具链（本仓库提供新增源码，不提供完整物理包或公开二进制）。V130 原完整包仍可独立使用。** 已验证由精确 V130 全新解压、应用约 6 MB [V132 独立 checkpoint](v24/bind-v132-epoch-rule-review/README.zh-CN.md)，原安装不覆盖。新普通规则时期审阅已真实通过。GitHub 基础 CLI 源码 V122，V130/V132/V134 的物理工具链与独立 V131 源码附加能力分开；没有把旧工程 locator 自动迁移。仍是冻结 Bind 0.1。
 
 | 你想做什么 | 先用哪个入口 | 接下来读哪里 |
 |---|---|---|
@@ -10,14 +10,14 @@
 | 只有源码，自己编译原核心并开发 | 原明确本机源码入口 `project source-local`；V130 实物已附97份原构建输入并实际 GCC14.2 自建；精确原构建证明，不能用来替换旧官方 Pin | [本地源码构建](v24/bind-v115-source-local/README.md)，[文本冷启动](v24/bind-v116-source-local-text/README.md)，[本地文字编辑 V117](v24/bind-v117-source-local-text-edit/README.md)，[V118 精简回执](v24/bind-v118-local-compact/README.md)，[V128 可读运行参数](v24/bind-v128-source-local-readable-args/README.zh-CN.md) · [V129 限定新增条件返回](v24/bind-v129-source-local-statement-authoring/README.zh-CN.md)（V130 实物本机入口实际 Gate6，非旧官方 Pin；明确当前Pin选择工具，原独立 Gate/CAS） |
 | 想开独立桌面而不是网页 | V121 原生 Tk 附加入口，配原 V121 精确源码 CLI，并选择已接受的本机源码 locator/Pin | [桌面操作](v24/bind-v121-source-local-desktop/README.zh-CN.md)。实际无窗口控制器通过双库修改/原 Gate/CAS；真实 Tk 显示点击尚未验收 |
 | 问独立业务目标是否正确、哪里不符 | 既有 V116 `project guide --topic goal` / 原精确诊断工具；普通诊断 V124 及明确实际覆盖 V127 使用同一普通命令，实际 V130 新安装已验证有限 typed-match | [V124 目录/目标对齐/有限纠错](v24/bind-v124-ordinary-goal-diagnose/README.zh-CN.md) · [V127 有限预测与实际覆盖](v24/bind-v127-ordinary-goal-coverage/README.zh-CN.md)，默认不执行，明确选执行才运行；不自动批准、编辑或提交 |
-| 大工程独立业务规则更新并加速全部门禁 | V122 显式采用、规则时期完整批量门禁，V130 当前实际物理安装已通过小型3→4→5规则时期 Gate/CAS；不是大型新提交提速证明，普通 rules 的 epoch locator 审阅仍缺 | [V122 范围及操作](v24/bind-v122-fresh-batch-epoch/README.zh-CN.md) |
+| 大工程独立业务规则更新并加速全部门禁 | V122 显式采用、规则时期完整批量门禁，V130 当前实际物理安装已通过小型3→4→5规则时期 Gate/CAS；不是大型新提交提速证明，普通 rules 的 epoch locator 审阅在 V132 已实际验证 | [V122 范围及操作](v24/bind-v122-fresh-batch-epoch/README.zh-CN.md) |
 | 将具体 C 的两段只读字节算法导入 Bind，直接生成机器目标 | V123 独立脚本；原确切已核验工具链（可用实际测试的 V116）及固定 GCC14/cc1，另外需要原独立 V37 核 | [正向 C/AMD64 说明](v24/bind-v123-readonly-span5/README.zh-CN.md) |
 | 将自编图的已核验变更导出可读 C，再导入 | V125 独立脚本；固定原 V116 CLI SHA、原 V37 核和 V123 admission 源模块，附精确合成候选与 origin | [反向 C 说明](v24/bind-v125-readonly-span-reverse/README.zh-CN.md)，目前仅准确的两份自编图，不是任意 C/指针/图 |
 | 将满足有限逐路径证明的无环图生成 C，再导入 | V126 独立脚本；原精确 V116/V37、V123 admission 与 V125 结构解码；不需要旧 origin 白名单 | [无环反向说明](v24/bind-v126-readonly-acyclic-reverse/README.zh-CN.md)，最大32可达块、最多一条件分支，非任意 C/循环 |
 | 普通已接受锁定纯值工程使用可读输入 | V130 实际安装的原顶层 run --args-text；实际仅原 V37 当前默认单入口 | [V130 普通可读参数](v24/bind-v130-ordinary-readable-run/README.zh-CN.md)。实际安装的 project run 委托已通过，旧 JSON 与本机源码路线保留 |
 | 原仓库真实 C UTF-8／小端读取及闭合跨函数导入 | V131 独立限定源工具，原精确 V116 物理 scope/正式清单与固定 GCC14/系统头锁；不随 V130 实物自动提供 | [V131 固定来源实测](v24/bind-v131-fixed-repo-readonly-codec/README.zh-CN.md)，四路线1509例一致，不含原 decoder 的结构体输出写入或任意 C |
 | 已有规则时期工程，需要独立审阅新规则 | V132 当前精确 `project rules --previous-workspace … --previous-pin … --policy …` | [实际新规则审阅](v24/bind-v132-epoch-rule-review/README.zh-CN.md)，实际只读比较、原 Gate/CAS，正确和错误预期的审阅不等于批准 |
-| 两份库存快照或订单表按复合键对齐 | V133 `Bind.Table.Alignment@1` 源码包，明确新依赖目录和精确锁（暂未纳入正式库目录） | [实际库存对账](v24/bind-v133-stdlib-table-alignment/README.zh-CN.md)，两侧重复完整拒绝、保留原行号与顺序，无宿主写入 |
+| 两份库存快照或订单表按复合键对齐 | V134 已验证的普通目录 `project library find Alignment` / `inspect` / `plan` / `prepare` / `run`；V133 原源包与历史证据保持 | [V134 实际目录](v24/bind-v134-table-alignment-library-catalog/README.zh-CN.md) · [库存对账](v24/bind-v133-stdlib-table-alignment/README.zh-CN.md)，两侧重复完整拒绝、保留原行号与顺序，无宿主写入 |
 
 ## 有已核验工具包时：只需先问三个问题
 

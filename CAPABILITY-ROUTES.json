@@ -71,22 +71,18 @@
       "update"
     ]
   },
-  "current_goal_status_doc": "v24/docs/GOAL-PROGRESS-V132-V133.zh-CN.md",
+  "current_goal_status_doc": "v24/docs/GOAL-PROGRESS-V134.zh-CN.md",
   "current_verified_physical": {
     "automatic_authority_migration": false,
-    "base_release": "V130",
-    "checkpoint_archive_bytes": 6039618,
-    "checkpoint_archive_sha256": "b09d7493b7bf52d1374536020d5b1c7cb45637a6861e980c66fc2cc9932a2173",
-    "docs": "v24/bind-v132-epoch-rule-review/README.zh-CN.md",
-    "formal_sha256": "b34302d0a9ff305b492de4b1e861e38f6ca6838849dc4267422bb419f5081985",
-    "fresh_extraction_and_actual_atomic_update_from_V130": true,
-    "note": "Current verified scoped physical V132 fixes rules review; V130 actual route evidence remains historical verified and not relabeled as V132 complete regression.",
+    "docs": "v24/bind-v134-table-alignment-library-catalog/README.zh-CN.md",
+    "formal_sha256": "16ed2034037742ab28b5396ea64411b7260d1e5f1cd0e7c925adba08011a1c47",
+    "note": "Actual independently verified scoped physical install and catalog99; V132 user-delivered checkpoint remains valid; no V134 downloadable binary/install checkpoint claimed.",
     "old_full_history_payload_verified": false,
-    "platform": "Linux x86-64 exact current scoped checkpoint",
+    "platform": "Linux x86-64 exact current scoped install",
     "public_binary_download": false,
-    "release": "V132",
-    "scope_sha256": "8671a2c045010b77be065901cc988d883eb5dc6f57208839d2b9f4dd1dc6011d",
-    "selected_files": 5901,
+    "release": "V134",
+    "scope_sha256": "10ab4fdfc6bb6da04a7e38a9651e1ac4570af21b7000068766d85677f78b40ec",
+    "selected_files": 6449,
     "standard": "bind-0.1"
   },
   "edit_authority": {
@@ -108,11 +104,28 @@
   "goal_status_doc": "v24/docs/GOAL-MAP-V130.zh-CN.md",
   "language_standard": "bind-0.1",
   "latest_source_addon": {
-    "docs": "v24/bind-v133-stdlib-table-alignment/README.zh-CN.md",
-    "included_in_latest_verified_physical": false,
+    "docs": "v24/bind-v134-table-alignment-library-catalog/README.zh-CN.md",
+    "included_in_latest_verified_physical": true,
     "language_standard_unchanged": true,
-    "revision": "V133",
-    "source": "v24/bind-v133-stdlib-table-alignment/library/Bind.Table.Alignment@1.json"
+    "revision": "V134",
+    "source": "v24/bind-v134-table-alignment-library-catalog/source/library_project.py"
+  },
+  "prior_verified_checkpoint_v132": {
+    "automatic_authority_migration": false,
+    "base_release": "V130",
+    "checkpoint_archive_bytes": 6039618,
+    "checkpoint_archive_sha256": "b09d7493b7bf52d1374536020d5b1c7cb45637a6861e980c66fc2cc9932a2173",
+    "docs": "v24/bind-v132-epoch-rule-review/README.zh-CN.md",
+    "formal_sha256": "b34302d0a9ff305b492de4b1e861e38f6ca6838849dc4267422bb419f5081985",
+    "fresh_extraction_and_actual_atomic_update_from_V130": true,
+    "note": "Current verified scoped physical V132 fixes rules review; V130 actual route evidence remains historical verified and not relabeled as V132 complete regression.",
+    "old_full_history_payload_verified": false,
+    "platform": "Linux x86-64 exact current scoped checkpoint",
+    "public_binary_download": false,
+    "release": "V132",
+    "scope_sha256": "8671a2c045010b77be065901cc988d883eb5dc6f57208839d2b9f4dd1dc6011d",
+    "selected_files": 5901,
+    "standard": "bind-0.1"
   },
   "prior_verified_standalone": {
     "archive_sha256": "ae285f978b00a46374e93978be59ad49f9c0d8d3a5a27633a7c499bbcff0faa8",
@@ -631,19 +644,26 @@
       "task": "当前规则时期切换前审阅真实新旧独立规则"
     },
     {
-      "availability": "actual_ordinary_pure_library_addon_not_current_catalog_installed",
+      "availability": "actual_V134_ordinary_catalog_installed_detached_source_and_ir",
       "docs": [
         "v24/bind-v133-stdlib-table-alignment/README.zh-CN.md",
-        "v24/bind-v133-stdlib-table-alignment/DEPENDENCY-SCOPE.json"
+        "v24/bind-v133-stdlib-table-alignment/DEPENDENCY-SCOPE.json",
+        "v24/bind-v134-table-alignment-library-catalog/README.zh-CN.md"
       ],
-      "evidence": "41 actual source/independent IR values and steps equal; original fresh Gate8 accepted separate synthetic, medium96/128 yields144 rows and quantity delta −1852; prior physical unchanged.",
+      "evidence": "41 actual source/independent IR values and steps equal; original fresh Gate8 accepted separate synthetic, medium96/128 yields144 rows and quantity delta −1852; prior physical unchanged. V134 actual catalog 98→99, old98 ordered records exact, 5 catalog-only exact deps; 2 runtime cases Source/IR exact and 7 real negatives; no new accepted Store/Gate/CAS.",
       "id": "table_alignment_v133",
       "limits": [
-        "Two sides max128 rows, compound key width1..4, positive per-side unique row ID, components nonempty <=128 UTF-8 bytes. Duplicate/invalid returns both diagnostics; deterministic matching not first duplicate, not database index; no host/data updates. Not current formal catalog entry or native test."
+        "Two sides max128 rows, compound key width1..4, positive per-side unique row ID, components nonempty <=128 UTF-8 bytes. Duplicate/invalid returns both diagnostics; deterministic matching not first duplicate, not database index; no host/data updates. V134 current formal catalog entry; no native test or new Gate/CAS."
       ],
-      "next_readonly_query": null,
+      "next_readonly_query": [
+        "{BIND}",
+        "project",
+        "library",
+        "find",
+        "Alignment"
+      ],
       "requirements": [
-        "Existing exact V130 physical CLI/core, separate reviewed four original library dependencies plus new library/lock and explicit package entry. No overwrite/host access."
+        "Actual V134 complete verified toolchain for ordinary catalog-only prepare/run; existing V133 detached source path retained for exact V130. No overwrite/host access."
       ],
       "task": "复合键双快照稳定对齐与库存数量变化"
     }
@@ -658,12 +678,16 @@
       "V127 explicit finite coverage on same ordinary goal diagnose CLI",
       "V128 source-local readable runtime input coordinated five-module projection",
       "V129 cumulative V128 plus limited source-local statement authoring",
-      "V130 cumulative V129 plus exact ordinary V37 readable input"
+      "V130 cumulative V129 plus exact ordinary V37 readable input",
+      "V131 fixed C codec import",
+      "V132 independent rule epoch review and exact V130 checkpoint",
+      "V133 compound key alignment",
+      "V134 ordinary library catalog integration"
     ],
     "core_source_revision": "V122",
-    "last_delivered_verified_physical": "V116",
+    "last_delivered_verified_physical": "V132",
     "main": "a633dd19a342e9f7460f368cdeddab5ee5c0f23c",
-    "note": "verified published V130 actual ordinary top-level run source projection, not complete formal installation, project delegate actual or later HEAD; historical source publication baseline; see current_verified_physical for later verified independent current install.",
+    "note": "Historical V130 HEAD retained; later actual V132 checkpoint and V134 scoped install in current_verified_physical.",
     "tree": "4d397c0eb7bf1957be0acf8412171753a068e194"
   }
 }
