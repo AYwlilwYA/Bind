@@ -87,7 +87,7 @@
     "unconfirmed_head": "do not guess; accepted-but-output-failed use original recovery evidence, never double submit"
   },
   "frozen_standard_doc": "v24/bind-v120-docs/BIND-0.1-STANDARD.zh-CN.md",
-  "goal_status_doc": "v24/docs/GOAL-MAP-V122.zh-CN.md",
+  "goal_status_doc": "v24/docs/GOAL-MAP-V130.zh-CN.md",
   "language_standard": "bind-0.1",
   "routes": [
     {
@@ -508,8 +508,8 @@
     ],
     "core_source_revision": "V122",
     "last_delivered_verified_physical": "V116",
-    "main": "b265ebc4a84ca73855028a9bde73a806c97b2bd1",
-    "note": "prior published V129 basis plus V130 actual ordinary top-level run source projection, not complete formal installation, project delegate actual or later HEAD",
-    "tree": "191150f1707badfa5ead1fb016b7d0edf2022445"
+    "main": "a633dd19a342e9f7460f368cdeddab5ee5c0f23c",
+    "note": "verified published V130 actual ordinary top-level run source projection, not complete formal installation, project delegate actual or later HEAD",
+    "tree": "4d397c0eb7bf1957be0acf8412171753a068e194"
   }
 }
