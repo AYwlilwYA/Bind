@@ -1,4 +1,4 @@
-# 今天该用哪个 Bind？（V136 当前实际工具、V135–V140 独立源工具，标准 Bind 0.1）
+# 今天该用哪个 Bind？（V136 当前实际工具、V135–V142 独立源工具，标准 Bind 0.1）
 
 **V136 当前真实安装已验收自动库准备与文本维护；从 V134 的[独立约6 MB增量更新](v24/bind-v136-scoped-checkpoint/README.zh-CN.md)全链实际验证；本仓库提供增量源码而不公开完整安装包；V134 工具链仍可从精确 V132 独立增量更新验证（[约6 MB更新源码与说明](v24/bind-v134-table-alignment-library-catalog/CHECKPOINT-V132-V134.zh-CN.md)；本仓库不提供完整物理包或公开二进制）。V130 原完整包仍可独立使用。** 已验证由精确 V130 全新解压、应用约 6 MB [V132 独立 checkpoint](v24/bind-v132-epoch-rule-review/README.zh-CN.md)，原安装不覆盖。新普通规则时期审阅已真实通过。GitHub 基础 CLI 源码 V122，V130/V132/V134 的物理工具链与独立 V131 源码附加能力分开；没有把旧工程 locator 自动迁移。仍是冻结 Bind 0.1。
 
@@ -27,6 +27,8 @@
 | 已生成的真实 C 做 checked add→sub 后重新导入 Bind | V139 独立源码 addon，精确 V130/官方 GCC14/libclang19 | [154真实 C/VM/IR 与21变化](v24/bind-v139-aggregate-c-roundtrip/README.zh-CN.md)，新图，不恢复旧map；有界无环值语义 |
 
 | 已生成的真实 C 列表更新循环做 checked add→sub 后再导入 | V140 独立源 addon，精确 V130、GCC14、libclang19 | [298真实 C/VM/IR、40变化](v24/bind-v140-aggregate-loop-c-roundtrip/README.zh-CN.md)，单自然循环有界值，不是任意循环/ABI |
+
+| 图形工作台用键盘复制粘贴并真正小提交 | V142 两 JS 的独立真实浏览器源码修正（V136 原物理不覆盖） | [真实浏览器操作入门](v24/bind-v142-real-browser-graph-clipboard/README-GUI.zh-CN.md)，原Gate4/CAS与显式删除逆向，不是通用撤销 |
 
 ## 有已核验工具包时：只需先问三个问题
 

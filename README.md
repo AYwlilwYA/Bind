@@ -1,6 +1,6 @@
 # Bind
 
-**面向 AI 和人的对象图语言。统一冻结标准 Bind 0.1；基础 CLI 源码 V122，最新源码附加能力 V140，最新实际验收的独立 Linux x86-64 当前范围 V136（从 V134 到 V136 的独立约6 MB 更新已实际全链验证，仓库仅提供更新源码）。**
+**面向 AI 和人的对象图语言。统一冻结标准 Bind 0.1；基础 CLI 源码 V122，最新源码附加能力 V142，最新实际验收的独立 Linux x86-64 当前范围 V136（从 V134 到 V136 的独立约6 MB 更新已实际全链验证，仓库仅提供更新源码）。**
 
 [原十四项目标当前进展图](v24/docs/GOAL-MAP-V140.zh-CN.md) · [今天该用哪个工具？](CURRENT-TOOLS.md) · [AI 能力路线](CAPABILITY-ROUTES.json) · [V130 独立物理工具链验收](v24/docs/V130-PHYSICAL-CHECKPOINT.zh-CN.md) · [V132 规则审阅与独立增量更新](v24/bind-v132-epoch-rule-review/README.zh-CN.md)
 
@@ -19,6 +19,8 @@
 [V139 真 C 修改后重新导入 Bind](v24/bind-v139-aggregate-c-roundtrip/README.zh-CN.md)：通过官方 GCC14 AST/SSA、libclang19 重新生成新图（不用旧图或 map），原/改各77真实 C、VM、独立IR完整值一致，21项实际行为变化吻合。受限按值列表与记录、有界无环结构；不是完整 C/原始 ABI/任意 Linux 内核。
 
 [V140 带真实自然循环的 C 编辑回转](v24/bind-v140-aggregate-loop-c-roundtrip/README.zh-CN.md)：官方 GCC14/Clang19 从 C 再导入真实循环，scalar phi 与循环携带列表值由实际编译元数据证明，原/改各149例完整值及错误匹配、40项真实行为变化。仍限该单自然循环值语义形状，非任意 C/原始ABI/完整 Linux。
+
+[V142 真实图形工作台入门与复制粘贴](v24/bind-v142-real-browser-graph-clipboard/README-GUI.zh-CN.md)：在保持真实 Chromium 沙箱和 CSP 的独立源码投影中，实际 Ctrl+C/V、端口绑定、复核/确认原 Gate4 得到 r2，再显式删除经 Gate4 得 r3 恢复原源码；旧22身份完好、新4退休，20次真实页面请求无错误。非通用 Ctrl+Z 或现有 V136 正式物理更新。
 
 ## 从零开始，不手写程序 JSON
 

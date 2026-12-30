@@ -1,0 +1,20 @@
+{
+  "no_CSP_or_auth_change": true,
+  "no_new_authority": true,
+  "note": "Only two exact owned JS assets and guide. Use original sealed predecessor to build separate verified source projection with exact original Studio/CLI and original Gate. Do not overwrite old installed kit or reuse production authority. Actual independent rendered browser and explicit test-only graphical CAS verified in separate projection; not new official installed release.",
+  "schema": "bind.real-browser-graph-clipboard.source-addon-v1",
+  "source_files": [
+    {
+      "new_sha256": "c18b080362515179a709b7e7d2dc61dfe6625c318b629b9f7881ec219865d4e2",
+      "prior_sha256": "3297d56128fc084680db6756b12be12de3a6ec1e5c7f71d8831dc8518f267378",
+      "target": "static/standard-workbench.js"
+    },
+    {
+      "new_sha256": "77ff2669192ac071aad9a62b9d1d799868ab9b5b635c5274e3beb906866a6a63",
+      "prior_sha256": "fcd5ad2b51d7d323416c13f3c59c8f367121588688c6e96975652bc20ae36b07",
+      "target": "static/standard-scope-view.js"
+    }
+  ],
+  "status": "actual_source_projection_research_not_installed",
+  "verified_predecessor": "V136"
+}

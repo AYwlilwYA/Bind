@@ -111,11 +111,11 @@
   "goal_status_doc": "v24/docs/GOAL-MAP-V130.zh-CN.md",
   "language_standard": "bind-0.1",
   "latest_source_addon": {
-    "docs": "v24/bind-v140-aggregate-loop-c-roundtrip/README.zh-CN.md",
+    "docs": "v24/bind-v142-real-browser-graph-clipboard/README-GUI.zh-CN.md",
     "included_in_latest_verified_physical": false,
     "language_standard_unchanged": true,
-    "revision": "V140",
-    "source": "v24/bind-v140-aggregate-loop-c-roundtrip/lower.py"
+    "revision": "V142",
+    "source": "v24/bind-v142-real-browser-graph-clipboard/source/static/standard-workbench.js"
   },
   "prior_source_addon_v134": {
     "docs": "v24/bind-v134-table-alignment-library-catalog/README.zh-CN.md",
@@ -144,6 +144,13 @@
     "language_standard_unchanged": true,
     "revision": "V139",
     "source": "v24/bind-v139-aggregate-c-roundtrip/lower.py"
+  },
+  "prior_source_addon_v140": {
+    "docs": "v24/bind-v140-aggregate-loop-c-roundtrip/README.zh-CN.md",
+    "included_in_latest_verified_physical": false,
+    "language_standard_unchanged": true,
+    "revision": "V140",
+    "source": "v24/bind-v140-aggregate-loop-c-roundtrip/lower.py"
   },
   "prior_verified_checkpoint_v132": {
     "automatic_authority_migration": false,
@@ -849,6 +856,23 @@
         "Exact V130 trusted original check tools, actual pinned GCC14 and libclang19; fresh C/header actual official metadata, no former graph/map restoration."
       ],
       "task": "真实 C 自然循环编辑后重新导入完整聚合值图"
+    },
+    {
+      "availability": "actual_secure_browser_source_projection_not_installed",
+      "docs": [
+        "v24/bind-v142-real-browser-graph-clipboard/README-GUI.zh-CN.md",
+        "v24/bind-v142-real-browser-graph-clipboard/DEPENDENCY-SCOPE.json"
+      ],
+      "evidence": "True Chromium156 sandbox and CSP, 2 corrected JS assets; 6 read-only HTTP200 and 20 keyboard/typed clipboard UI requests HTTP200 no page errors. Original synthetic Gate4 r1→r2 paste and r2→r3 explicit delete, source restored exactly, old22 ids retained,4 fresh retired, old stale token refused.",
+      "id": "real_browser_graph_clipboard_v142",
+      "limits": [
+        "Bounded clipboard in same supported GraphMove workspace; no system-general clipboard, arbitrary graph/drag/drop, universal CtrlZ, full GUI, production or official installed repin."
+      ],
+      "next_readonly_query": null,
+      "requirements": [
+        "Independent verified exact source projection with original Studio/CLI; actual local browser and original explicit graph commit permission, prior independent approved rules, re-review current candidates and keep original history. No V136 installed overwrite."
+      ],
+      "task": "图形工作台真正 Ctrl+C/V 和独立审批小提交"
     }
   ],
   "schema": "bind.current-capability-routes.navigation-v1",
@@ -871,7 +895,8 @@
       "V136 automatic exact catalogue cold text",
       "V138 bounded diagnostic path synthesis source addon",
       "V139 bounded aggregate C roundtrip source addon",
-      "V140 bounded natural-loop aggregate C roundtrip source addon"
+      "V140 bounded natural-loop aggregate C roundtrip source addon",
+      "V142 scoped real-browser graph clipboard source addon"
     ],
     "core_source_revision": "V122",
     "last_delivered_verified_physical": "V136",
