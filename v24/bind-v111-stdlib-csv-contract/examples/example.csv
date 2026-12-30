@@ -1,0 +1,129 @@
+﻿vendor,note,active,quantity,sku,status
+vendor,"备注, ""0""",TRUE,0001,,Unknown
+vendor,,true,2,SKU-1,Hold
+vendor,,false,4,SKU-2,Shipped
+vendor,,true,6,SKU-3,Ready
+vendor,,false,8,SKU-4,Hold
+vendor,,true,10,SKU-5,Shipped
+vendor,,false,12,SKU-6,Ready
+vendor,"备注, ""7""",true,14,SKU-7,Hold
+vendor,,false,16,SKU-8,Shipped
+vendor,,true,18,SKU-9,Ready
+vendor,,false,20,SKU-10,Hold
+vendor,,true,0001,SKU-11,Shipped
+vendor,,false,24,SKU-12,Ready
+vendor,,TRUE,26,SKU-13,Hold
+vendor,"备注, ""14""",false,28,SKU-14,Shipped
+vendor,,true,30,SKU-15,Ready
+vendor,,false,32,SKU-16,Hold
+vendor,,true,100001,SKU-17,Shipped
+vendor,,false,36,SKU-18,Ready
+vendor,,true,38,,Hold
+vendor,,false,40,SKU-20,Shipped
+vendor,"备注, ""21""",true,42,SKU-21,Ready
+vendor,,false,0001,SKU-22,Hold
+vendor,,true,46,SKU-23,Unknown
+vendor,,false,48,SKU-24,Ready
+vendor,,true,50,SKU-25,Hold
+vendor,,TRUE,52,SKU-26,Shipped
+vendor,,true,54,SKU-27,Ready
+vendor,"备注, ""28""",false,56,SKU-28,Hold
+vendor,,true,58,SKU-29,Shipped
+vendor,,false,60,SKU-30,Ready
+vendor,,true,62,SKU-31,Hold
+vendor,,false,64,SKU-32,Shipped
+vendor,,true,0001,SKU-33,Ready
+vendor,,false,100001,SKU-34,Hold
+vendor,"备注, ""35""",true,70,SKU-35,Shipped
+vendor,,false,72,SKU-36,Ready
+vendor,,true,74,SKU-37,Hold
+vendor,,false,76,,Shipped
+vendor,,TRUE,78,SKU-39,Ready
+vendor,,false,80,SKU-40,Hold
+vendor,,true,82,SKU-41,Shipped
+vendor,"备注, ""42""",false,84,SKU-42,Ready
+vendor,,true,86,SKU-43,Hold
+vendor,,false,0001,SKU-44,Shipped
+vendor,,true,90,SKU-45,Ready
+vendor,,false,92,SKU-46,Unknown
+vendor,,true,94,SKU-47,Shipped
+vendor,,false,96,SKU-48,Ready
+vendor,"备注, ""49""",true,98,SKU-49,Hold
+vendor,,false,100,SKU-50,Shipped
+vendor,,true,100001,SKU-51,Ready
+vendor,,TRUE,104,SKU-52,Hold
+vendor,,true,106,SKU-53,Shipped
+vendor,,false,108,SKU-54,Ready
+vendor,,true,0001,SKU-55,Hold
+vendor,"备注, ""56""",false,112,SKU-56,Shipped
+vendor,,true,114,,Ready
+vendor,,false,116,SKU-58,Hold
+vendor,,true,118,SKU-59,Shipped
+vendor,,false,120,SKU-60,Ready
+vendor,,true,122,SKU-61,Hold
+vendor,,false,124,SKU-62,Shipped
+vendor,"备注, ""63""",true,126,SKU-63,Ready
+vendor,,false,128,SKU-64,Hold
+vendor,,TRUE,130,SKU-65,Shipped
+vendor,,false,0001,SKU-66,Ready
+vendor,,true,134,SKU-67,Hold
+vendor,,false,100001,SKU-68,Shipped
+vendor,,true,138,SKU-69,Unknown
+vendor,"备注, ""70""",false,140,SKU-70,Hold
+vendor,,true,142,SKU-71,Shipped
+vendor,,false,144,SKU-72,Ready
+vendor,,true,146,SKU-73,Hold
+vendor,,false,148,SKU-74,Shipped
+vendor,,true,150,SKU-75,Ready
+vendor,,false,152,,Hold
+vendor,"备注, ""77""",true,0001,SKU-77,Shipped
+vendor,,TRUE,156,SKU-78,Ready
+vendor,,true,158,SKU-79,Hold
+vendor,,false,160,SKU-80,Shipped
+vendor,,true,162,SKU-81,Ready
+vendor,,false,164,SKU-82,Hold
+vendor,,true,166,SKU-83,Shipped
+vendor,"备注, ""84""",false,168,SKU-84,Ready
+vendor,,true,100001,SKU-85,Hold
+vendor,,false,172,SKU-86,Shipped
+vendor,,true,174,SKU-87,Ready
+vendor,,false,0001,SKU-88,Hold
+vendor,,true,178,SKU-89,Shipped
+vendor,,false,180,SKU-90,Ready
+vendor,"备注, ""91""",TRUE,182,SKU-91,Hold
+vendor,,false,184,SKU-92,Unknown
+vendor,,true,186,SKU-93,Ready
+vendor,,false,188,SKU-94,Hold
+vendor,,true,190,,Shipped
+vendor,,false,192,SKU-96,Ready
+vendor,,true,194,SKU-97,Hold
+vendor,"备注, ""98""",false,196,SKU-98,Shipped
+vendor,,true,0001,SKU-99,Ready
+vendor,,false,200,SKU-100,Hold
+vendor,,true,202,SKU-101,Shipped
+vendor,,false,100001,SKU-102,Ready
+vendor,,true,206,SKU-103,Hold
+vendor,,TRUE,208,SKU-104,Shipped
+vendor,"备注, ""105""",true,210,SKU-105,Ready
+vendor,,false,212,SKU-106,Hold
+vendor,,true,214,SKU-107,Shipped
+vendor,,false,216,SKU-108,Ready
+vendor,,true,218,SKU-109,Hold
+vendor,,false,0001,SKU-110,Shipped
+vendor,,true,222,SKU-111,Ready
+vendor,"备注, ""112""",false,224,SKU-112,Hold
+vendor,,true,226,SKU-113,Shipped
+vendor,,false,228,,Ready
+vendor,,true,230,SKU-115,Unknown
+vendor,,false,232,SKU-116,Shipped
+vendor,,TRUE,234,SKU-117,Ready
+vendor,,false,236,SKU-118,Hold
+vendor,"备注, ""119""",true,100001,SKU-119,Shipped
+vendor,,false,240,SKU-120,Ready
+vendor,,true,0001,SKU-121,Hold
+vendor,,false,244,SKU-122,Shipped
+vendor,,true,246,SKU-123,Ready
+vendor,,false,248,SKU-124,Hold
+vendor,,true,250,SKU-125,Shipped
+vendor,"备注, ""126""",false,252,SKU-126,Ready
+vendor,,true,254,SKU-127,Hold
