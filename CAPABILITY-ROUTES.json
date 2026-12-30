@@ -453,6 +453,45 @@
         "Separate complete exact cumulative six-module source projection plus original actual local built core and genuine local locator/current Pin. Exact app-owned existing i64 formal/return and original stable rendered text. Deliberate local owner tool selection before actual original preview/review/commit."
       ],
       "task": "已有本机源码工程明确新增一个顶层i64等值提前返回"
+    },
+    {
+      "actual_supported_argv": [
+        "{BIND}",
+        "run",
+        "--standard",
+        "bind-0.1",
+        "--workspace",
+        "{ORIGINAL_WORKSPACE}",
+        "--pin",
+        "{CURRENT_PIN}",
+        "--args-text",
+        "{READABLE_INPUT_FILE}"
+      ],
+      "after_projection_query": [
+        "{BIND}",
+        "project",
+        "guide",
+        "--route",
+        "project/run",
+        "--limit",
+        "8"
+      ],
+      "availability": "tested_exact_ordinary_top_level_run_source_projection_not_formal_install",
+      "docs": [
+        "v24/bind-v130-ordinary-readable-run/README.zh-CN.md",
+        "v24/bind-v130-ordinary-readable-run/DEPENDENCY-SCOPE.json"
+      ],
+      "evidence": "Actual top-level original current r2 JSON stdout byte-identical prior V116, new readable full actual core same value amount8/Ok10 steps585/checked IR/graph/Pin; three actual refusals E_TEXT, original core E_TYPE and historical E_SCOPE; raw authority unchanged. Guide source preview only.",
+      "id": "ordinary_readable_run_v130",
+      "limits": [
+        "Literal data only, same V129 parser bounds, existing JSON legacy unchanged; no historical/stale/other profile/alternate root/core/locator/host/trace/scheduler/budget. Source-only project run delegate registered, not actual installed tested; no full Gate/CAS/store/native/approval or complete install. V128/V129 source-local exact modules retained; no new source-local runtime claim."
+      ],
+      "next_readonly_query": null,
+      "requirements": [
+        "Complete authentic isolated cumulative source projection exact original V37 physical independent core and required witness; original pure unstacked role-free ordinary locked current default single root, explicit accepted Pin, existing independently approved case policy. Original full exact check/actual run."
+      ],
+      "same_existing_cli_command": "run",
+      "task": "原普通已接受锁定纯值工程明确用可读文件输入"
     }
   ],
   "schema": "bind.current-capability-routes.navigation-v1",
@@ -464,12 +503,13 @@
       "V126 independently proved acyclic reverse C",
       "V127 explicit finite coverage on same ordinary goal diagnose CLI",
       "V128 source-local readable runtime input coordinated five-module projection",
-      "V129 cumulative V128 plus limited source-local statement authoring"
+      "V129 cumulative V128 plus limited source-local statement authoring",
+      "V130 cumulative V129 plus exact ordinary V37 readable input"
     ],
     "core_source_revision": "V122",
     "last_delivered_verified_physical": "V116",
-    "main": "b2c3e43d946fbc0c50bce4bd18c04300b47a4264",
-    "note": "prior public V128 basis plus V129 actual cumulative smoke and separate actual authoring A/B/C; not complete formal installation or later navigation HEAD",
-    "tree": "9dae082e2a6f02118e41b9915974f89212557b4f"
+    "main": "b265ebc4a84ca73855028a9bde73a806c97b2bd1",
+    "note": "prior published V129 basis plus V130 actual ordinary top-level run source projection, not complete formal installation, project delegate actual or later HEAD",
+    "tree": "191150f1707badfa5ead1fb016b7d0edf2022445"
   }
 }
