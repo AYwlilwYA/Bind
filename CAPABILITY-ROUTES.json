@@ -75,9 +75,15 @@
   "current_verified_physical": {
     "actual_file_count_including_six_wrappers": 6985,
     "automatic_authority_migration": false,
+    "base_release": "V134",
+    "checkpoint_archive_bytes": 6295302,
+    "checkpoint_archive_sha256": "66dbed8b39c0ad5e552c467b3841e09abadf478a4a2ca5416cf31b53fdb1b7f1",
+    "checkpoint_docs": "v24/bind-v136-scoped-checkpoint/README.zh-CN.md",
+    "checkpoint_helper_sha256": "a6454ab79da75aec673244eb5b9025d85bcde8c700e1900b3f6c27719f051622",
     "docs": "v24/bind-public-cli-release-v136-next/RELEASE-V136.md",
     "formal_sha256": "bfbb94e504a46f4a046fa7242789a5ddb6c556b5d504791a87a198b34d1a7b33",
-    "note": "Actual independently verified V136 scoped install: automatic exact catalogue staging, original full review token, Gate6 twice and 580 stable identities, 26 controls, older routes retained. Latest previously delivered checkpoint is V134; no V136 public binary or migration.",
+    "fresh_extraction_and_actual_atomic_update_from_V134": true,
+    "note": "Actual independent scoped physical V136 from original delivered V130 ZIP freshly extracted then exact V132, V134 and V136 checkpoints. 6985 files original raw SHA/mode/size matched including six wrappers, 7 E_INSTALL controls. No public binary or existing authority migration.",
     "old_full_history_payload_verified": false,
     "platform": "Linux x86-64 exact current scoped install",
     "public_binary_download": false,
@@ -779,7 +785,7 @@
       "V136 automatic exact catalogue cold text"
     ],
     "core_source_revision": "V122",
-    "last_delivered_verified_physical": "V134",
+    "last_delivered_verified_physical": "V136",
     "main": "a633dd19a342e9f7460f368cdeddab5ee5c0f23c",
     "note": "Historical V130 HEAD retained; later actual V132 checkpoint and V134 scoped install in current_verified_physical.",
     "tree": "4d397c0eb7bf1957be0acf8412171753a068e194"
