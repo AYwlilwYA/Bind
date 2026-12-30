@@ -1,6 +1,6 @@
 # 今天该用哪个 Bind？（V143 当前已验收工具、V135–V140 独立源工具，标准 Bind 0.1）
 
-**V143 当前正式范围已验收[类型化 match、普通锁定业务规则演进及本机/图形工具复验](v24/docs/V143-PHYSICAL-CHECKPOINT.zh-CN.md)。V142→V143 增量待实际更新验证；已实测 V136→V142 用户原更新不变。**
+**V143 当前正式范围已验收[类型化 match、普通锁定业务规则演进及本机/图形工具复验](v24/docs/V143-PHYSICAL-CHECKPOINT.zh-CN.md)。V142→V143 [约6.7 MB实际增量更新器及说明](v24/bind-v143-scoped-checkpoint/README.zh-CN.md) 已从精确V142实际直接安装；已实测 V136→V142 用户原更新不变。**
 
 **V142 历史真实工具链已验收[本机自动准备双库、真实图形小提交](v24/docs/V142-PHYSICAL-CHECKPOINT.zh-CN.md)；V136→V142 [约6.6 MB独立更新源码及说明](v24/bind-v142-scoped-checkpoint/README.zh-CN.md) 已从原V130完整ZIP顺序重建实测；旧 V136 保留。**
 

@@ -1,6 +1,6 @@
 # Bind
 
-**面向 AI 和人的对象图语言。统一冻结标准 Bind 0.1；基础 CLI 源码 V122，最新源码及独立 Linux x86-64 当前实物范围 V143（V136→V142 约6.6 MB增量全链实测，V142→V143 增量仍待实际更新验证；仓库仅发布源码）。**
+**面向 AI 和人的对象图语言。统一冻结标准 Bind 0.1；基础 CLI 源码 V122，最新源码及独立 Linux x86-64 当前实物范围 V143（V136→V142 约6.6 MB增量全链实测，V142→V143 约6.7 MB增量已从精确V142实际直接安装并独立核验；仓库仅发布源码）。**
 
 [原十四项目标当前进展图](v24/docs/GOAL-MAP-V140.zh-CN.md) · [今天该用哪个工具？](CURRENT-TOOLS.md) · [AI 能力路线](CAPABILITY-ROUTES.json) · [V130 独立物理工具链验收](v24/docs/V130-PHYSICAL-CHECKPOINT.zh-CN.md) · [V132 规则审阅与独立增量更新](v24/bind-v132-epoch-rule-review/README.zh-CN.md)
 
@@ -28,7 +28,7 @@
 
 ## 从零开始，不手写程序 JSON
 
-**[V143：从文字直接定义类型化 match、独立业务规则演进](v24/bind-v143-docs/START-HERE-V143.zh-CN.md)**：普通已安装与 GCC12.2 本机源码两个自动依赖工程均真实 Gate6 创建与编辑（共24原规则案例、24组实际源/独立IR，1461稳定身份各保留），独立中型库存订单工程真实三代 Gate18/CAS、5304节点和原历史保留。同时在同一工具链复验两本机自动双库和真实浏览器图形 Gate4 小提交及逆向。原标准不变；这是有限实际范围，不代表任意 match、业务规则或完整生态。[当前验收范围](v24/docs/V143-PHYSICAL-CHECKPOINT.zh-CN.md)。
+**[V143：从文字直接定义类型化 match、独立业务规则演进](v24/bind-v143-docs/START-HERE-V143.zh-CN.md)**：普通已安装与 GCC12.2 本机源码两个自动依赖工程均真实 Gate6 创建与编辑（共24原规则案例、24组实际源/独立IR，1461稳定身份各保留），独立中型库存订单工程真实三代 Gate18/CAS、5304节点和原历史保留。同时在同一工具链复验两本机自动双库和真实浏览器图形 Gate4 小提交及逆向。原标准不变；这是有限实际范围，不代表任意 match、业务规则或完整生态。[当前验收范围](v24/docs/V143-PHYSICAL-CHECKPOINT.zh-CN.md) · [V142→V143 实际更新器与说明](v24/bind-v143-scoped-checkpoint/README.zh-CN.md)。
 
 **[V142 本机源码与普通开发的统一入口](v24/bind-v142-docs/START-HERE-V142.zh-CN.md)**：两个真实 GCC12.2 本机源码双库工程，从空目录写短文本及独立规则，省去库目录、lock 和程序 JSON；每个原 Gate6 创建及同 Store Gate6 编辑，分别保留1458与580稳定节点，24次可读运行、24组独立 source/IR、10项实际拒绝核对。规则文件实际在 policy 输出后替换时 E_STALE，未接受新头或 Pin。不是任意源码预览自动目录、用户整机 ABI 或旧项目迁移。[当前确切验收范围](v24/docs/V142-PHYSICAL-CHECKPOINT.zh-CN.md) · [V136→V142 真实更新源码及说明](v24/bind-v142-scoped-checkpoint/README.zh-CN.md)。
 
