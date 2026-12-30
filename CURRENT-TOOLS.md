@@ -1,13 +1,15 @@
-# 今天该用哪个 Bind？（V136 当前实际工具、V135–V142 独立源工具，标准 Bind 0.1）
+# 今天该用哪个 Bind？（V142 当前已验收工具、V135–V140 独立源工具，标准 Bind 0.1）
 
-**V136 当前真实安装已验收自动库准备与文本维护；从 V134 的[独立约6 MB增量更新](v24/bind-v136-scoped-checkpoint/README.zh-CN.md)全链实际验证；本仓库提供增量源码而不公开完整安装包；V134 工具链仍可从精确 V132 独立增量更新验证（[约6 MB更新源码与说明](v24/bind-v134-table-alignment-library-catalog/CHECKPOINT-V132-V134.zh-CN.md)；本仓库不提供完整物理包或公开二进制）。V130 原完整包仍可独立使用。** 已验证由精确 V130 全新解压、应用约 6 MB [V132 独立 checkpoint](v24/bind-v132-epoch-rule-review/README.zh-CN.md)，原安装不覆盖。新普通规则时期审阅已真实通过。GitHub 基础 CLI 源码 V122，V130/V132/V134 的物理工具链与独立 V131 源码附加能力分开；没有把旧工程 locator 自动迁移。仍是冻结 Bind 0.1。
+**V142 当前真实工具链已验收[本机自动准备双库、真实图形小提交](v24/docs/V142-PHYSICAL-CHECKPOINT.zh-CN.md)；V136→V142 独立更新尚待全链实测，已交付 V136 仍可使用。**
+
+**V136 历史真实安装已验收自动库准备与文本维护；从 V134 的[独立约6 MB增量更新](v24/bind-v136-scoped-checkpoint/README.zh-CN.md)全链实际验证；本仓库提供增量源码而不公开完整安装包；V134 工具链仍可从精确 V132 独立增量更新验证（[约6 MB更新源码与说明](v24/bind-v134-table-alignment-library-catalog/CHECKPOINT-V132-V134.zh-CN.md)；本仓库不提供完整物理包或公开二进制）。V130 原完整包仍可独立使用。** 已验证由精确 V130 全新解压、应用约 6 MB [V132 独立 checkpoint](v24/bind-v132-epoch-rule-review/README.zh-CN.md)，原安装不覆盖。新普通规则时期审阅已真实通过。GitHub 基础 CLI 源码 V122，V130/V132/V134 的物理工具链与独立 V131 源码附加能力分开；没有把旧工程 locator 自动迁移。仍是冻结 Bind 0.1。
 
 | 你想做什么 | 先用哪个入口 | 接下来读哪里 |
 |---|---|---|
 | 从零创建、运行自己的程序 | V136 真实普通 `project plan --text-source main.bind --rules-text rules.bind --review review.json`，可自动准备实际精确库 | [V136 从零开始真实双库教程](v24/bind-public-cli-release-v136-next/RELEASE-V136.md)，[零基础练习](v24/bind-v116-docs/START-HERE-V116.zh-CN.md) |
 | 编辑已有工程、找函数/调用者、维护稳定节点 | 当前普通 `text view/preview/commit`（真实 V130 或原 V116），原图形工作台按确切 Pin 打开；不同权限单独授权 | [V116 详细操作](v24/bind-v116-docs/OPERATIONS-V116.zh-CN.md)，[精简回执](v24/bind-v116-compact-receipt/README.md) |
 | 查库、添加库、运行普通多库项目 | `project library find`，`project guide --topic library` | [新手双库](v24/bind-v150-text-bootstrap/START.zh-CN.md)，[实际库用法](v24/bind-v116-docs/OPERATIONS-V116.zh-CN.md) |
-| 只有源码，自己编译原核心并开发 | 原明确本机源码入口 `project source-local`；V130 实物已附97份原构建输入并实际 GCC14.2 自建；V136 也已真实 GCC12.2 重建及双库 Gate/CAS；精确原构建证明，不能用来替换旧官方 Pin | [GCC12.2 真实入门](v24/bind-v115-source-local/GCC12-SOURCE-LOCAL.zh-CN.md)，[本地源码构建](v24/bind-v115-source-local/README.md)，[文本冷启动](v24/bind-v116-source-local-text/README.md)，[本地文字编辑 V117](v24/bind-v117-source-local-text-edit/README.md)，[V118 精简回执](v24/bind-v118-local-compact/README.md)，[V128 可读运行参数](v24/bind-v128-source-local-readable-args/README.zh-CN.md) · [V129 限定新增条件返回](v24/bind-v129-source-local-statement-authoring/README.zh-CN.md)（V130 实物本机入口实际 Gate6，非旧官方 Pin；明确当前Pin选择工具，原独立 Gate/CAS） |
+| 只有源码，自己编译原核心并开发 | 原明确本机源码入口 `project source-local`；V130 实物已附97份原构建输入并实际 GCC14.2 自建；V136 也已真实 GCC12.2 重建及双库 Gate/CAS；当前 V142 本机源码可从精确安装目录自动准备依赖，[实际双库教程](v24/bind-v142-docs/START-HERE-V142.zh-CN.md)；精确原构建证明，不能用来替换旧官方 Pin | [GCC12.2 真实入门](v24/bind-v115-source-local/GCC12-SOURCE-LOCAL.zh-CN.md)，[本地源码构建](v24/bind-v115-source-local/README.md)，[文本冷启动](v24/bind-v116-source-local-text/README.md)，[本地文字编辑 V117](v24/bind-v117-source-local-text-edit/README.md)，[V118 精简回执](v24/bind-v118-local-compact/README.md)，[V128 可读运行参数](v24/bind-v128-source-local-readable-args/README.zh-CN.md) · [V129 限定新增条件返回](v24/bind-v129-source-local-statement-authoring/README.zh-CN.md)（V130 实物本机入口实际 Gate6，非旧官方 Pin；明确当前Pin选择工具，原独立 Gate/CAS） |
 | 想开独立桌面而不是网页 | V121 原生 Tk 附加入口，配原 V121 精确源码 CLI，并选择已接受的本机源码 locator/Pin | [桌面操作](v24/bind-v121-source-local-desktop/README.zh-CN.md)。实际无窗口控制器通过双库修改/原 Gate/CAS；真实 Tk 显示点击尚未验收 |
 | 问独立业务目标是否正确、哪里不符 | 既有 V116 `project guide --topic goal` / 原精确诊断工具；普通诊断 V124 及明确实际覆盖 V127 使用同一普通命令，实际 V130 新安装已验证有限 typed-match | [V124 目录/目标对齐/有限纠错](v24/bind-v124-ordinary-goal-diagnose/README.zh-CN.md) · [V127 有限预测与实际覆盖](v24/bind-v127-ordinary-goal-coverage/README.zh-CN.md)，默认不执行，明确选执行才运行；不自动批准、编辑或提交 |
 | 大工程独立业务规则更新并加速全部门禁 | V122 显式采用、规则时期完整批量门禁，V130 当前实际物理安装已通过小型3→4→5规则时期 Gate/CAS；不是大型新提交提速证明，普通 rules 的 epoch locator 审阅在 V132 已实际验证 | [V122 范围及操作](v24/bind-v122-fresh-batch-epoch/README.zh-CN.md) |
@@ -28,7 +30,7 @@
 
 | 已生成的真实 C 列表更新循环做 checked add→sub 后再导入 | V140 独立源 addon，精确 V130、GCC14、libclang19 | [298真实 C/VM/IR、40变化](v24/bind-v140-aggregate-loop-c-roundtrip/README.zh-CN.md)，单自然循环有界值，不是任意循环/ABI |
 
-| 图形工作台用键盘复制粘贴并真正小提交 | V142 两 JS 的独立真实浏览器源码修正（V136 原物理不覆盖） | [真实浏览器操作入门](v24/bind-v142-real-browser-graph-clipboard/README-GUI.zh-CN.md)，原Gate4/CAS与显式删除逆向，不是通用撤销 |
+| 图形工作台用键盘复制粘贴并真正小提交 | 当前已验收 V142，两个 JS 修正及真实浏览器操作（旧 V136 原物理不覆盖） | [真实浏览器操作入门](v24/bind-v142-real-browser-graph-clipboard/README-GUI.zh-CN.md)，原Gate4/CAS与显式删除逆向，不是通用撤销 |
 
 ## 有已核验工具包时：只需先问三个问题
 

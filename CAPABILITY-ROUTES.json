@@ -73,23 +73,20 @@
   },
   "current_goal_status_doc": "v24/docs/GOAL-MAP-V140.zh-CN.md",
   "current_verified_physical": {
-    "actual_file_count_including_six_wrappers": 6985,
+    "actual_file_count_including_six_wrappers": 7513,
     "automatic_authority_migration": false,
-    "base_release": "V134",
-    "checkpoint_archive_bytes": 6295302,
-    "checkpoint_archive_sha256": "66dbed8b39c0ad5e552c467b3841e09abadf478a4a2ca5416cf31b53fdb1b7f1",
-    "checkpoint_docs": "v24/bind-v136-scoped-checkpoint/README.zh-CN.md",
-    "checkpoint_helper_sha256": "a6454ab79da75aec673244eb5b9025d85bcde8c700e1900b3f6c27719f051622",
-    "docs": "v24/bind-public-cli-release-v136-next/RELEASE-V136.md",
-    "formal_sha256": "bfbb94e504a46f4a046fa7242789a5ddb6c556b5d504791a87a198b34d1a7b33",
-    "fresh_extraction_and_actual_atomic_update_from_V134": true,
-    "note": "Actual independent scoped physical V136 from original delivered V130 ZIP freshly extracted then exact V132, V134 and V136 checkpoints. 6985 files original raw SHA/mode/size matched including six wrappers, 7 E_INSTALL controls. No public binary or existing authority migration.",
+    "base_release": "V136",
+    "checkpoint_update_from_V136_status": "pending_full_chain_actual",
+    "docs": "v24/docs/V142-PHYSICAL-CHECKPOINT.zh-CN.md",
+    "formal_sha256": "b6183c2d05697dd3f7c928eb76d4d38a70d5d081e8461bb2149aec1659a18549",
+    "last_delivered_verified_physical": "V136",
     "old_full_history_payload_verified": false,
     "platform": "Linux x86-64 exact current scoped install",
     "public_binary_download": false,
-    "release": "V136",
-    "scope_sha256": "7824aaf294bac486e03ea58a223b82b81c75b5aba5c3eb80c0414e7738d0b62d",
-    "selected_files": 6979,
+    "receipt_sha256": "397050088fb8304709de6d04b917a0f5ff4d999a792c1768c02978d1b6a71943",
+    "release": "V142",
+    "scope_sha256": "71b6eae6364ba552df2d8b0de75cd7391e078f3cbeb8c0cc95378e98e854cf7a",
+    "selected_files": 7507,
     "standard": "bind-0.1"
   },
   "edit_authority": {
@@ -111,11 +108,11 @@
   "goal_status_doc": "v24/docs/GOAL-MAP-V130.zh-CN.md",
   "language_standard": "bind-0.1",
   "latest_source_addon": {
-    "docs": "v24/bind-v142-real-browser-graph-clipboard/README-GUI.zh-CN.md",
-    "included_in_latest_verified_physical": false,
+    "docs": "v24/bind-v142-docs/START-HERE-V142.zh-CN.md",
+    "included_in_latest_verified_physical": true,
     "language_standard_unchanged": true,
     "revision": "V142",
-    "source": "v24/bind-v142-real-browser-graph-clipboard/source/static/standard-workbench.js"
+    "source": "v24/bind-public-cli-release-v142-next/bind"
   },
   "prior_source_addon_v134": {
     "docs": "v24/bind-v134-table-alignment-library-catalog/README.zh-CN.md",
@@ -858,21 +855,44 @@
       "task": "真实 C 自然循环编辑后重新导入完整聚合值图"
     },
     {
-      "availability": "actual_secure_browser_source_projection_not_installed",
+      "availability": "actual_current_scoped_V142_sandboxed_browser",
       "docs": [
         "v24/bind-v142-real-browser-graph-clipboard/README-GUI.zh-CN.md",
         "v24/bind-v142-real-browser-graph-clipboard/DEPENDENCY-SCOPE.json"
       ],
-      "evidence": "True Chromium156 sandbox and CSP, 2 corrected JS assets; 6 read-only HTTP200 and 20 keyboard/typed clipboard UI requests HTTP200 no page errors. Original synthetic Gate4 r1→r2 paste and r2→r3 explicit delete, source restored exactly, old22 ids retained,4 fresh retired, old stale token refused.",
+      "evidence": "Current V142 exact same verified selected bytes, actual secure Chromium156 20 HTTP200, no pageerrors; original independent Gate4 at three accepted revisions, typed explicit clipboard copy/paste r2 and explicit inverse deletion r3; 22 original live IDs and original source preserved.",
       "id": "real_browser_graph_clipboard_v142",
       "limits": [
-        "Bounded clipboard in same supported GraphMove workspace; no system-general clipboard, arbitrary graph/drag/drop, universal CtrlZ, full GUI, production or official installed repin."
+        "Bounded same supported GraphMove only; no general OS clipboard, arbitrary graph/drag/drop, universal CtrlZ, production authority or full graphical capability."
       ],
       "next_readonly_query": null,
       "requirements": [
-        "Independent verified exact source projection with original Studio/CLI; actual local browser and original explicit graph commit permission, prior independent approved rules, re-review current candidates and keep original history. No V136 installed overwrite."
+        "Actual exact V142 scope, matched receipt, explicit permitted workspace Graph commit and independently reviewed original rules; no migration of old installation."
       ],
       "task": "图形工作台真正 Ctrl+C/V 和独立审批小提交"
+    },
+    {
+      "availability": "actual_current_scoped_V142",
+      "docs": [
+        "v24/bind-v142-docs/START-HERE-V142.zh-CN.md",
+        "v24/docs/V142-PHYSICAL-CHECKPOINT.zh-CN.md"
+      ],
+      "evidence": "Actual genuine GCC12.2 two separate new source-local Stores, each original Gate6 creation and Gate6 stable edit, 1458 and 580 stable IDs; 24 readable/source-independent IR pairs, 10 refusals. Rule change after policy output refused before durable acceptance, no new head/Pin.",
+      "id": "automatic_source_local_catalogue_v142",
+      "limits": [
+        "Exact supported pure catalogue from verified physical manifest only; standalone source preview explicit library-dir; no auto approval, old authority migration, official engine equivalence or host/native."
+      ],
+      "next_readonly_query": [
+        "{BIND}",
+        "project",
+        "guide",
+        "--route",
+        "project/source-local/plan"
+      ],
+      "requirements": [
+        "Current verified V142, exact source-local build attestation and independently reviewed rules with original actual returned token."
+      ],
+      "task": "本机源码工程从文本与独立规则自动准备精确双库"
     }
   ],
   "schema": "bind.current-capability-routes.navigation-v1",
@@ -896,7 +916,8 @@
       "V138 bounded diagnostic path synthesis source addon",
       "V139 bounded aggregate C roundtrip source addon",
       "V140 bounded natural-loop aggregate C roundtrip source addon",
-      "V142 scoped real-browser graph clipboard source addon"
+      "V142 scoped real-browser graph clipboard source addon",
+      "V142 scoped source-local automatic catalogue and current browser graph clipboard integration"
     ],
     "core_source_revision": "V122",
     "last_delivered_verified_physical": "V136",
