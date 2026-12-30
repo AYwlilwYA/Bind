@@ -1,0 +1,552 @@
+"""Current-install entry and beginner project aliases, without a new authority.
+The release manifest and existing new-project command remain the only
+sources of executable identity and program/workspace creation.
+"""
+from __future__ import annotations
+import argparse,ctypes,errno,hashlib,json,os,platform,re,shutil,subprocess,sys,tempfile,stat
+from pathlib import Path
+import project_inspect
+import project_context_pack
+import standard_entry
+
+SCHEMA='bind-beginner-project-v2'
+FOLDER=re.compile(r'bind-public-cli-release-v([0-9]+)-next\Z')
+POLICY={'hello':'hello-exact-v1','add':'add-three-cases-v1'}
+NATIVE_PROFILES=('pure-advanced-v30','pure-persistent-v31','pure-collections-v32','pure-typed-exits-v33','pure-typed-exits-v37')
+UTC_APP='bind-v34-stdlib-utc/fixtures/from_unix_seconds.json'
+UTC_LIBRARY='bind-v34-stdlib-utc/library/Bind.Time.UTC@1.json'
+UTC_EXPECTED_LOCK='bind-v34-stdlib-utc/fixtures/library.lock.json'
+UTC_EXPECTED={'case':'Ok','value':{'year':1969,'month':12,'day':31,'hour':23,'minute':59,'second':59}}
+def fail(code,error,**details):return {'ok':False,'code':code,'error':error,**details},1
+def digest(p):
+ h=hashlib.sha256()
+ with p.open('rb')as f:
+  for x in iter(lambda:f.read(1024*1024),b''):h.update(x)
+ return h.hexdigest()
+def register(subs):
+ p=subs.add_parser('project',help='Verified current entry and beginner project creation')
+ q=p.add_subparsers(dest='project_action',required=True)
+ project_inspect.register(q)
+ project_inspect.register_compare(q)
+ project_context_pack.register(q)
+ standard_entry.register_project(q)
+ import standard_scope_view
+ standard_scope_view.register(q)
+ if digest(Path(__file__).resolve().parent/'project_file_recipe.py')!='f76ef1d587942932e5d4faeb1b6ab565af2b2e77c884216c9fd5d66627bf61e7':raise ValueError('exact file recipe adapter differs')
+ import project_file_recipe
+ project_file_recipe.register(q)
+ if digest(Path(__file__).resolve().parent/'project_library_workflow.py')!='bb6e17844b10d4826510d20fa2b8f8bc6316a0cc826d126eb6755a81fb1ca4b8':raise ValueError('exact library workflow adapter differs')
+ import project_library_workflow
+ project_library_workflow.register(q)
+ g=q.add_parser('guide',help='Small read-only workflow/route index; exact accepted capability only when explicit workspace/Pin supplied')
+ gsel=g.add_mutually_exclusive_group()
+ gsel.add_argument('--topic',dest='guide_topic',choices=('start','terminal','graph','native','library','file','interop','goal','inspect','update'))
+ gsel.add_argument('--route',dest='guide_route',help='Exact actual command path such as project/library/prepare')
+ gsel.add_argument('--feature',dest='guide_feature',help='Single original accepted capability feature ID')
+ g.add_argument('--workspace',dest='guide_workspace',type=Path)
+ g.add_argument('--pin',dest='guide_pin',type=Path)
+ g.add_argument('--historical',dest='guide_historical',action='store_true')
+ g.add_argument('--max-bytes',dest='guide_max_bytes',type=int,default=8192)
+ g.add_argument('--offset',dest='guide_offset',type=int,default=0)
+ g.add_argument('--limit',dest='guide_limit',type=int,default=8)
+ g.set_defaults(_guide_route_tree=subs)
+ doc=q.add_parser('doctor',help='Identify newest complete install, entry and core; no writes by default')
+ doc.add_argument('--workspace',type=Path,help='Exact accepted workspace for read-only capability discovery')
+ doc.add_argument('--pin',type=Path,help='Exact accepted ProgramPin; no implicit head')
+ doc.add_argument('--historical',action='store_true',help='Explicit exact historical accepted pin')
+ doc.add_argument('--test-native',nargs='?',const='pure-typed-exits-v37',choices=NATIVE_PROFILES,help='Explicit temporary pure-native compile and actual run test; no user project or cache writes')
+ n=q.add_parser('new',help='Existing new-project, with explicit optional editable demo')
+ n.add_argument('--template',choices=tuple(POLICY)+('utc','graph','terminal','terminal-stdin','receiving'),required=True)
+ n.add_argument('--standard',choices=('bind-0.1',),help='Use the same frozen standard as new-project')
+ n.add_argument('--demo-policy',choices=('hello-exact-v1','add-three-cases-v1','graph-four-cases-v1','terminal-six-cases-v1','terminal-stdin-nine-cases-v1'),help='Explicit standard practice policy, not production approval')
+ n.add_argument('--directory',type=Path)
+ n.add_argument('--describe',action='store_true')
+ n.add_argument('--editable',action='store_true',help='Create a fresh node-edit-v1 demo workspace instead of an ordinary file')
+ n.add_argument('--accept-example-policy',action='store_true',help='Accept only the displayed synthetic practice cases')
+ local=q.add_parser('rules',help='Review a local independent policy and its exact digest; no approval')
+ local.add_argument('--policy',type=Path,default=Path('policy.json'))
+ local.add_argument('--previous-workspace',type=Path,help='Compare against explicit current accepted finite-policy workspace, read-only')
+ local.add_argument('--previous-pin',type=Path,help='Exact original current ProgramPin paired with --previous-workspace')
+ local.add_argument('--transition-offset',type=int,default=0)
+ local.add_argument('--transition-limit',type=int,default=32)
+ local.add_argument('--expected-transition-sha256')
+ local=q.add_parser('policy-branch',help='Explicit separately approved finite rules + authenticated structural draft into NEW independent graph Store; never rewrites old policy')
+ for flag in ('previous-workspace','previous-pin','policy','draft','directory'):
+  local.add_argument('--'+flag,type=Path,required=True)
+ for flag in ('approved-spec-sha256','policy-raw-sha256','draft-sha256','expected-transition-sha256'):
+  local.add_argument('--'+flag,required=True)
+ local=q.add_parser('plan',help='Read-only exact ordinary pure single-root source admission; no approval or project creation')
+ local.add_argument('--source',type=Path,default=Path('app.bind.json'))
+ local.add_argument('--policy',type=Path,default=Path('policy.json'))
+ local=q.add_parser('start',help='Start a new standard workspace from local source + explicitly approved rules; never overwrite or migrate')
+ local.add_argument('--source',type=Path,default=Path('app.bind.json'))
+ local.add_argument('--policy',type=Path,default=Path('policy.json'))
+ local.add_argument('--approved-spec-sha256',required=True)
+ editor=local.add_mutually_exclusive_group();editor.add_argument('--edit-graph',action='store_true');editor.add_argument('--edit-multi-entry',action='store_true')
+ for cmd,help in (('run','Run the explicit accepted local pin'),('compile','Compile the explicit accepted local pin to a new artifact'),('graph','Read the accepted local graph directory and chosen definitions')):
+  local=q.add_parser(cmd,help=help);local.add_argument('--pin',type=Path,default=Path('pin.json'))
+  if cmd=='run':
+   inputs=local.add_mutually_exclusive_group();inputs.add_argument('--args-file',type=Path);inputs.add_argument('--args');local.add_argument('--entry',help='Explicit accepted entry DefID for a multi-entry project')
+  elif cmd=='compile':
+   local.add_argument('--output',type=Path,required=True);local.add_argument('--manifest',type=Path);local.add_argument('--single-image',action='store_true');local.add_argument('--target',choices=('tool','terminal','terminal-stdin','freestanding-object','freestanding-borrowed-object','freestanding-borrowed-view-object','freestanding-byte-output-object'),default='tool',help='tool retains JSON artifact; terminal and terminal-stdin emit apps; freestanding-object emits checked scalar AMD64 .o; freestanding-borrowed-object emits checked read-only byte-span AMD64 .o; freestanding-borrowed-view-object returns checked read-only byte view AMD64 .o; freestanding-byte-output-object returns bounded generated byte output AMD64 .o (not executable)')
+  else:
+   local.add_argument('--definition',help='Exact DefID for one local source graph');local.add_argument('--max-bytes',type=int,default=65536);local.add_argument('--references',action='store_true',help='Show exact incoming call-site witnesses for selected definition')
+ for cmd in ('preview','commit'):
+  local=q.add_parser(cmd,help='Original exact pinned small-submit '+cmd+'; explicit request'+(' and prior preview token'if cmd=='commit'else''))
+  local.add_argument('--pin',type=Path,default=Path('pin.json'));local.add_argument('--request-file',type=Path,required=True)
+  if cmd=='commit':
+   local.add_argument('--preview-token',required=True)
+   local.add_argument('--next-pin',type=Path,help='Save this exact accepted commit Pin as a NEW file, not a later head; no overwrite')
+ local=q.add_parser('current-pin',help='Explicitly save the actual currently accepted pin as a new file; never overwrite an old pin')
+ local.add_argument('--output',type=Path,required=True)
+ local=q.add_parser('snapshot-source',help='Write a new exact accepted ordinary editable source snapshot for a separately approved new project')
+ local.add_argument('--pin',type=Path,default=Path('pin.json'));local.add_argument('--output',type=Path,required=True)
+def locate(root,cli=None):
+ root=Path(root).resolve()
+ candidates=[]
+ for p in root.iterdir() if root.is_dir() else ():
+  m=FOLDER.fullmatch(p.name)
+  if m and p.is_dir():candidates.append((int(m[1]),p))
+ if not candidates:return fail('E_INSTALL','No complete versioned Bind installation found; do not use a source-only preview as a kit')
+ version,folder=max(candidates,key=lambda x:x[0])
+ if folder.resolve()!=folder:return fail('E_INSTALL','Version directory must be local inside the selected kit')
+ entry=folder/'bind';studio=folder/'studio.py';manifest=folder/'PACK-MANIFEST.json'
+ if cli is not None and Path(cli).resolve()!=entry:
+  return fail('E_VERSION','This is a historical entry. Use the explicitly reported latest installed entry; no automatic fallback.',current_cli=str(entry),running_cli=str(Path(cli).resolve()),release='V'+str(version))
+ if not manifest.is_file() or manifest.is_symlink() or manifest.stat().st_size>64*1024*1024:
+  return fail('E_INSTALL','Newest version has no bounded installation manifest; repair/install it, do not fall back',current_cli=str(entry))
+ try:m=json.loads(manifest.read_bytes());files=m['files']
+ except (ValueError,KeyError,TypeError):return fail('E_INSTALL','Newest package manifest malformed; no fallback',current_cli=str(entry))
+ expected={'entry':entry,'studio_entry':studio}
+ for k,p in expected.items():
+  rel=str(p.relative_to(root))
+  rec=files.get(rel,{})
+  if m.get(k)!=rel or not p.is_file() or p.resolve()!=p or digest(p)!=rec.get('sha256') or p.stat().st_size!=rec.get('bytes'):
+   return fail('E_ENGINE','Newest installed entry or Studio does not match the package manifest; do not use a historical replacement',current_cli=str(entry),failed_path=rel)
+ if not os.access(entry,os.X_OK):return fail('E_INSTALL','Current CLI is not executable',current_cli=str(entry))
+ core=root/'bind-native-v19-gc-resource-runtime-kit/shared/bind-core';ref=m.get('default_core_sha256')
+ if not core.is_file() or core.resolve()!=core or digest(core)!=ref:
+  return fail('E_ENGINE','Exact default core absent or mismatched',current_cli=str(entry))
+ return {'ok':True,'schema':SCHEMA,'release':'V'+str(version),'root':str(root),'current_cli':str(entry),'studio':str(studio),'entry_sha256':digest(entry),'studio_sha256':digest(studio),'default_core_sha256':ref,'scope':'Entry, Studio and default core match the selected installed manifest; not a whole installation or optional profile test.'},0
+def delegation(entry,*args):
+ try:p=subprocess.run([str(entry),*map(str,args)],capture_output=True,text=True,timeout=120,env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1'})
+ except subprocess.TimeoutExpired:return fail('E_RESOURCE','Existing command timed out; no completed beginner result claimed')
+ try:x=json.loads(p.stdout)
+ except ValueError:return fail('E_ENGINE','Existing onboarding command returned no valid JSON')
+ return x,p.returncode
+def verified_pack_file(root,entry,rel):
+ root=Path(root).resolve();p=root/rel
+ m=json.loads((Path(entry).parent/'PACK-MANIFEST.json').read_bytes())
+ rec=m['files'].get(rel,{})
+ if not p.is_file() or p.resolve()!=p or not p.is_relative_to(root) or sha_size_mismatch(p,rec):
+  raise ValueError('Installed reviewed sample/library differs: '+rel)
+ return p
+def sha_size_mismatch(p,rec):
+ return digest(p)!=rec.get('sha256') or p.stat().st_size!=rec.get('bytes')
+def describe_utc(root,entry):
+ try:
+  app=verified_pack_file(root,entry,UTC_APP)
+  lib=verified_pack_file(root,entry,UTC_LIBRARY)
+  lock=verified_pack_file(root,entry,UTC_EXPECTED_LOCK)
+  pins=json.loads(lock.read_bytes())
+  assert pins['schema']=='bind-library-lock-v1' and len(pins['packages'])==1
+  assert pins['packages'][0]['id']=='Bind.Time.UTC' and pins['packages'][0]['version']=='1'
+ except (AssertionError,ValueError,KeyError,OSError,TypeError):
+  return fail('E_ENGINE','Reviewed installed UTC sample/library/pin unavailable; no implicit substitution')
+ return {'ok':True,'template':'utc','files_created':False,'approval_granted':False,'kind':'ordinary_local_package','library':pins['packages'][0],'example':{'entry':'main','args':{'seconds':-1},'expected':UTC_EXPECTED},'scope':'Exact installed local pure example. Lock identifies a package version/content only; no business approval or host grant.'},0
+def exclusive_publish(stage,dest):
+ # Linux renameat2(NO_REPLACE): a concurrent create must not overwrite even
+ # an empty directory. No fallback to replacing rename or a writable copy.
+ libc=ctypes.CDLL(None,use_errno=True);rename=getattr(libc,'renameat2',None)
+ if rename is None:raise OSError(errno.ENOSYS,'exclusive directory publication unavailable')
+ rename.argtypes=[ctypes.c_int,ctypes.c_char_p,ctypes.c_int,ctypes.c_char_p,ctypes.c_uint]
+ rename.restype=ctypes.c_int
+ parent=os.open(dest.parent,os.O_RDONLY|os.O_DIRECTORY|os.O_CLOEXEC|os.O_NOFOLLOW)
+ try:
+  if rename(parent,os.fsencode(stage.name),parent,os.fsencode(dest.name),1)!=0:
+   err=ctypes.get_errno();raise OSError(err,os.strerror(err))
+ finally:os.close(parent)
+def make_utc(a,result):
+ entry=result['current_cli'];root=Path(result['root']);description,rc=describe_utc(root,entry)
+ if rc:return description,rc
+ if a.editable or a.accept_example_policy:return fail('E_SCOPE','UTC is an ordinary package template, not an approved editable workspace')
+ if a.describe:
+  if a.directory:return fail('E_INPUT','--describe makes no files; omit --directory')
+  return description,0
+ if a.directory is None:return fail('E_INPUT','Choose a new directory, or use --describe')
+ dest=Path(a.directory).absolute()
+ if not dest.name or dest.name in ('.','..') or dest.parent.resolve()!=dest.parent or not dest.parent.is_dir() or dest.resolve().is_relative_to(root):
+  return fail('E_OUTPUT','Choose a new ordinary directory outside the exact installed kit')
+ if os.path.lexists(dest):return fail('E_OUTPUT','Project directory already exists; no overwrite')
+ stage=Path(tempfile.mkdtemp(prefix='.bind-utc-project-',dir=dest.parent))
+ try:
+  libdir=stage/'library';libdir.mkdir()
+  shutil.copyfile(verified_pack_file(root,entry,UTC_APP),stage/'main.package.json')
+  lib=verified_pack_file(root,entry,UTC_LIBRARY);shutil.copyfile(lib,libdir/lib.name)
+  expected=json.loads(verified_pack_file(root,entry,UTC_EXPECTED_LOCK).read_bytes())
+  app=stage/'main.package.json';lock=stage/'library.lock.json'
+  args=['--package',app,'--package-entry','main','--library-dir',libdir]
+  x,rc=delegation(entry,'package-lock',*args,'--output',lock)
+  if rc or not x.get('ok'):return x,rc or 1
+  actual=json.loads(lock.read_bytes())
+  if actual!=expected:return fail('E_PIN','Generated package lock does not match exact shipped reviewed coordinate')
+  y,rc=delegation(entry,'run',*args,'--library-lock',lock,'--args','{"seconds":-1}')
+  if rc or not y.get('ok'):return y,rc or 1
+  if y.get('core',{}).get('value')!=UTC_EXPECTED:return fail('E_VALIDATOR','Reviewed UTC application example returned a different value')
+  # No absolute/private install path in the README. Use the current verified
+  # Bind entry, and this project-owned copy of the exact local library.
+  readme='# UTC time example\n\nThis ordinary pure Bind package owns a local copy of the exact Bind.Time.UTC@1. The library.lock.json pins its contents, not authority.\n\nFrom this directory, using the current verified Bind entry as "$B":\n\n    "$B" run --package main.package.json --package-entry main --library-dir library --library-lock library.lock.json --args \'{"seconds":-1}\'\n\nExpected: Ok 1969-12-31 23:59:59 UTC. No business approval or host grant was created. Never change the lock just to silence a version mismatch.\n'
+  (stage/'README.md').write_text(readme,encoding='utf-8')
+  receipt={'schema':SCHEMA,'template':'utc','library':description['library'],'source_sha256':digest(app),'library_lock_sha256':digest(lock),'local_library_sha256':digest(libdir/lib.name),'actual_example_result':UTC_EXPECTED,'approval_granted':False,'host_granted':False}
+  (stage/'project.json').write_text(json.dumps(receipt,sort_keys=True,ensure_ascii=False)+'\n',encoding='utf-8')
+  exclusive_publish(stage,dest)
+  return {'ok':True,'project_quickstart_schema':SCHEMA,'release':result['release'],'current_cli':entry,'directory':str(dest),'kind':'ordinary_local_package','entry':'main','source':str(dest/'main.package.json'),'library_dir':str(dest/'library'),'library_lock':str(dest/'library.lock.json'),**receipt},0
+ except OSError as e:
+  if e.errno in (errno.EEXIST,errno.ENOTEMPTY):return fail('E_OUTPUT','Project directory appeared; concurrent creation not overwritten')
+  if e.errno in (errno.ENOSYS,errno.EOPNOTSUPP,errno.EINVAL):return fail('E_TARGET_UNSUPPORTED','Exclusive new-directory publication unavailable; no replacing fallback')
+  return fail('E_OUTPUT','Unable to prepare or exclusively publish fresh UTC project; no existing project changed')
+ except (ValueError,KeyError,TypeError):return fail('E_PIN','Reviewed template or returned library lock differs')
+ finally:
+  if stage.is_dir():shutil.rmtree(stage)
+def native_test(result,profile):
+ entry=result['current_cli']
+ with tempfile.TemporaryDirectory(prefix='bind-project-doctor-native-') as t:
+  p=Path(t);demo=p/'demo';elf=p/'add.elf';receipt=Path(str(elf)+'.manifest.json')
+  a,rc=delegation(entry,'new-project','--template','add','--directory',demo)
+  if rc or not a.get('ok'):return {'profile':profile,'status':'refused','stage':'ordinary_file_template','code':a.get('code','E_ENGINE'),'error':a.get('error','Template failed')},1
+  q,rc=delegation(entry,'compile','--source',demo/'main.bind.json','--language-profile',profile,'-o',elf)
+  if rc or not q.get('ok'):return {'profile':profile,'status':'refused','stage':'actual_compile','code':q.get('code','E_ENGINE'),'error':q.get('error','Compile failed')},1
+  if not elf.is_file() or not receipt.is_file() or elf.read_bytes()[:6]!=b'\x7fELF\x02\x01':
+   return {'profile':profile,'status':'failed','stage':'actual_artifact','code':'E_ENGINE','error':'Expected actual ELF and construction manifest absent'},1
+  y,rc=delegation(elf,'--args','{"a":2,"b":3}')
+  if rc or not y.get('ok') or y.get('value')!=5:
+   return {'profile':profile,'status':'failed','stage':'actual_run','code':y.get('code','E_VALIDATOR'),'error':'Actual compiled add did not return 5'},1
+  return {'profile':profile,'status':'actual_compile_and_run_pass','native_value':5,'artifact_sha256':digest(elf),'manifest_sha256':digest(receipt),'source_sha256':digest(demo/'main.bind.json'),'scope':'Verified only this temporary ordinary pure file program, not existing constrained workspaces or every feature; temporary outputs removed'},0
+
+LOCAL_ACTIONS=('policy-branch','rules','plan','start','run','compile','graph','preview','commit','current-pin','snapshot-source')
+def policy_read(path):
+ # Match canonical JSON hashing used by original approval module, but never
+ # claim these rules approved or semantically valid from parsing alone.
+ def pairs(xs):
+  d={}
+  for k,v in xs:
+   if k in d:raise ValueError('duplicate JSON key')
+   d[k]=v
+  return d
+ def invalid(x):raise ValueError('nonfinite JSON value')
+ fd=os.open(path,os.O_RDONLY|os.O_CLOEXEC|os.O_NONBLOCK)
+ with os.fdopen(fd,'rb')as f:
+  st=os.fstat(f.fileno())
+  if not stat.S_ISREG(st.st_mode)or st.st_size>8*1024*1024:raise ValueError('expected bounded regular policy JSON')
+  b=f.read(8*1024*1024+1)
+  if len(b)>8*1024*1024:raise ValueError('policy too large')
+ v=json.loads(b,object_pairs_hook=pairs,parse_constant=invalid)
+ if not isinstance(v,dict)or v.get('schema')!='bind-approved-flat-workspace-v1' or not isinstance(v.get('cases'),list):raise ValueError('expected original independent workspace policy')
+ raw=json.dumps(v,sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False).encode()
+ return v,hashlib.sha256(raw).hexdigest()
+
+def new_source_snapshot(path):
+ # This is input capture, not a second persistent authority. The strict
+ # checker and delegated init consume the very same private temporary bytes.
+ def pairs(xs):
+  d={}
+  for k,v in xs:
+   if k in d:raise ValueError('duplicate JSON key')
+   d[k]=v
+  return d
+ def invalid(x):raise ValueError('nonfinite JSON value')
+ fd=os.open(path,os.O_RDONLY|os.O_CLOEXEC|os.O_NONBLOCK)
+ with os.fdopen(fd,'rb')as f:
+  a=os.fstat(f.fileno())
+  if not stat.S_ISREG(a.st_mode)or a.st_size>8*1024*1024:raise ValueError('expected bounded regular canonical source JSON')
+  raw=f.read(8*1024*1024+1);b=os.fstat(f.fileno())
+ def identity(x):return (x.st_dev,x.st_ino,x.st_size,x.st_mtime_ns,x.st_ctime_ns)
+ if len(raw)>8*1024*1024 or identity(a)!=identity(b)or identity(b)!=identity(path.stat()):raise ValueError('source changed during exact input capture')
+ source=json.loads(raw,object_pairs_hook=pairs,parse_constant=invalid)
+ return source,raw
+
+def pure_single_root(source,rules):
+ # Reject unknown execution, constraints, ambiguous roots or callable source.
+ # Does not validate source or grant any scope; exact check/init still required.
+ if not isinstance(source,dict)or source.get('schema')!=standard_entry.SOURCE_SCHEMA or source.get('constraints') or 'execution'in rules:return None
+ if source.get('port_encoding')!=standard_entry.DIRECT_ENCODING or source.get('invoke_encoding')!=standard_entry.INVOKE_ENCODING:return None
+ roles=source.get('role_scope');entry=source.get('entry');cases=rules.get('cases')
+ if not isinstance(roles,list)or not isinstance(entry,dict)or not isinstance(cases,list)or not cases:return None
+ if set(entry)!={'package','version','def'}or not all(isinstance(v,str)and v for v in entry.values()):return None
+ root=entry['package']+'@'+entry['version']+'::'+entry['def']
+ if any(not isinstance(c,dict)or c.get('entry')!=root for c in cases):return None
+ return root
+
+def plan_pure_source(entry,path,source,raw,rules,h):
+ root=pure_single_root(source,rules)
+ if root is None:return fail('E_SCOPE','This read-only plan only covers one ordinary pure direct-static root; use the existing explicit standard workflow for other scopes. No permission or approval inferred.')
+ # The default checker is still authoritative. The only fallback is its exact
+ # known old role/keep refusal, and then the existing strict role-control check.
+ x,rc=delegation(entry,'check','--standard','bind-0.1','--source',path)
+ chosen='ordinary';default_refusal=None
+ if rc or not x.get('ok'):
+  if not (source['role_scope'] and x.get('code')=='E_SCOPE'and x.get('error')=='only existing once activation in role block'):
+   return x,rc or 1
+  default_refusal={'code':x['code'],'error':x['error']}
+  x,rc=delegation(entry,'check','--standard','bind-0.1','--role-control','--source',path)
+  if rc or not x.get('ok'):return {**x,'default_refusal':default_refusal,'approval_granted':False,'workspace_created':False},rc or 1
+  chosen='role_control'
+ c=x.get('core',{});p=x.get('program',{});st=x.get('standard',{})
+ # Never interpret a receipt as a grant or accepted Store. Bind exactly the
+ # canonical source hash, standard, core, entry and actual independent IR.
+ source_sha=hashlib.sha256(json.dumps(source,sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False).encode()).hexdigest()
+ if not(x.get('business_accepted')is False and x.get('workspace_created')is False and p.get('store_id')is None and p.get('snapshot_sha256')is None and p.get('source_sha256')==source_sha and st.get('id')==standard_entry.STANDARD and st.get('normative_sha256')==standard_entry.NORMATIVE_SHA256 and x.get('engine',{}).get('sha256')==standard_entry.CORE_SHA and c.get('entry')==root and type(c.get('effect_mask'))is int and c['effect_mask']==0 and c.get('requires_atomic')is False and c.get('may_pause')is False and c.get('independent_transport_verified')is True and c.get('checked_ir_serializable')is True and isinstance(c.get('checked_ir_sha256'),str)and re.fullmatch(r'[0-9a-f]{64}',c['checked_ir_sha256']) and (chosen!='role_control' or st==standard_entry.standard_meta(standard_entry.ROLE_CONTROL))):
+  return fail('E_ENGINE','Exact read-only pure source preflight evidence differs; no scope selected')
+ if digest(path)!=hashlib.sha256(raw).hexdigest():return fail('E_STALE','Captured canonical source changed during exact preflight')
+ return {'ok':True,'schema':'bind-project-pure-admission-plan-v1','standard':standard_entry.STANDARD,'normative_sha256':standard_entry.NORMATIVE_SHA256,'selection':chosen,'source_sha256':source_sha,'input_bytes_sha256':hashlib.sha256(raw).hexdigest(),'policy_sha256':h,'entry':root,'checked_ir_sha256':c['checked_ir_sha256'],'original_case_count':len(rules['cases']),'default_refusal':default_refusal,'business_accepted':False,'approval_granted':False,'workspace_created':False,'scope':'Read-only exact pure source preflight only; project start repeats admission as needed and the original independent full Gate before accepting a new Store. No host permission, editor promotion or migration.'},0
+
+def save_exact_pin(path,pin):
+ # Same-directory exclusive publish; no replace even if another writer races.
+ if not isinstance(pin,dict)or set(pin)!={'store_id','revision','snapshot_sha256','source_schema','source_sha256'} or not isinstance(pin.get('store_id'),str)or type(pin.get('revision'))is not int:raise ValueError('missing actual accepted ProgramPin')
+ for k in ('snapshot_sha256','source_sha256'):
+  if not isinstance(pin[k],str)or not re.fullmatch(r'[0-9a-f]{64}',pin[k]):raise ValueError('invalid actual ProgramPin digest')
+ return save_new_json(path,pin)
+
+def save_new_json(path,value):
+ path=Path(path).absolute()
+ if not path.parent.is_dir()or os.path.lexists(path):raise FileExistsError(str(path))
+ fd,n=tempfile.mkstemp(prefix='.bind-project-pin-',dir=path.parent);tmp=Path(n)
+ try:
+  with os.fdopen(fd,'wb')as f:
+   f.write(json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False).encode()+b'\n');f.flush();os.fsync(f.fileno())
+  exclusive_publish(tmp,path)
+ finally:
+  if tmp.exists():tmp.unlink()
+
+def terminal_adapter():
+ if digest(Path(__file__).resolve().parent/'project_terminal.py')!='55c69c19f053f889208cf028ea19bf562b2de1b2268d2d3c0fef028c061aa6f2':raise ValueError('exact terminal project adapter differs')
+ import project_terminal
+ return project_terminal
+
+def stdin_terminal_adapter():
+ if digest(Path(__file__).resolve().parent/'project_stdin_terminal.py')!='f5abfc14265e6e06db4cd51fa94e5d5bec46f1123a15297868ac1b7df1963e5a':raise ValueError('exact stdin terminal project adapter differs')
+ import project_stdin_terminal
+ return project_stdin_terminal
+
+def freestanding_adapter():
+ if digest(Path(__file__).resolve().parent/'project_freestanding.py')!='77fd5cde19862bb030b3ab04d00bf038423c5fdd864b8e74228cf0029baff73f':raise ValueError('exact accepted freestanding project adapter differs')
+ import project_freestanding
+ return project_freestanding
+
+def borrowed_adapter():
+ if digest(Path(__file__).resolve().parent/'project_borrowed_object.py')!='c10a21f15573a84c7ddd4ce9d63f79501c25d2ab58275e4aac0f758583a9f5eb':raise ValueError('exact accepted borrowed object project adapter differs')
+ import project_borrowed_object
+ return project_borrowed_object
+
+def borrowed_view_adapter():
+ if digest(Path(__file__).resolve().parent/'project_borrowed_view_object.py')!='1ce9d39a86cd85b340a7a04034cdf671d988e8691208e30e3aeff7528ee7f5a7':raise ValueError('exact accepted borrowed view object project adapter differs')
+ import project_borrowed_view_object
+ return project_borrowed_view_object
+
+def byte_output_adapter():
+ if digest(Path(__file__).resolve().parent/'project_byte_output_object.py')!='3d9b2ade379f313bce42c22e3025437f4d9cc9f8c9b0e524ab7c8d54b0f4716b':raise ValueError('exact accepted byte-output object project adapter differs')
+ import project_byte_output_object
+ return project_byte_output_object
+
+def local_project(a,result,Workspace=None,exact_config=None,read_json=None,publish_files=None):
+ entry=result['current_cli'];cwd=Path.cwd()
+ if cwd.is_relative_to(Path(result['root'])):return fail('E_SCOPE','Use an ordinary project directory outside the installed kit')
+ workspace=cwd/'workspace.json';pin=cwd/'pin.json';db=cwd/'program.sqlite'
+ if a.project_action=='policy-branch':
+  p=Path(__file__).resolve().parent/'project_independent_policy_branch.py'
+  if not p.is_file()or p.is_symlink()or digest(p)!='3050ca7dca4718f601f57233a61f8021b00f2092fecc3978cdae4248d208bf3b':return fail('E_ENGINE','Exact independent authority branch adapter differs')
+  import project_independent_policy_branch
+  try:return project_independent_policy_branch.invoke(a,result,Workspace=Workspace,exact_config=exact_config,read_json=read_json,publish_files=publish_files)
+  except (OSError,ValueError,TypeError,KeyError)as e:return fail(getattr(e,'code','E_POLICY'),str(e))
+ if a.project_action=='rules' and (a.previous_workspace is not None or a.previous_pin is not None or a.transition_offset!=0 or a.transition_limit!=32 or a.expected_transition_sha256 is not None):
+  p=Path(__file__).resolve().parent/'project_policy_transition_review.py'
+  if not p.is_file()or p.is_symlink()or digest(p)!='73a1db0f9c4f5db375a83d1acce3420d2095655d856f4d0d428639fe0ae9648a':return fail('E_ENGINE','Exact independent policy transition review adapter differs')
+  import project_policy_transition_review
+  try:return project_policy_transition_review.invoke(a,result,Workspace=Workspace,exact_config=exact_config,read_json=read_json)
+  except (OSError,ValueError,TypeError,KeyError)as e:return fail(getattr(e,'code','E_POLICY'),str(e))
+ if a.project_action in ('rules','plan','start'):
+  try:rules,h=policy_read(a.policy)
+  except (OSError,ValueError,TypeError)as e:return fail('E_POLICY','Cannot read exact independent policy: '+str(e))
+  if a.project_action=='rules':return {'ok':True,'policy':rules,'policy_sha256':h,'approval_granted':False,'scope':'Read-only policy review; not validation, authorization or execution'},0
+  if a.project_action=='start'and a.approved_spec_sha256!=h:return fail('E_PIN','Explicit policy digest differs from independently supplied rules; review again')
+  if any(os.path.lexists(x)for x in (workspace,db,pin)):return fail('E_OUTPUT','New local project requires absent workspace.json, program.sqlite and pin.json; changed rules require separate explicit new authority')
+  args=['init','--standard','bind-0.1','--workspace',workspace,'--database',db,'--policy',a.policy,'--approved-spec-sha256',h]
+  if getattr(a,'edit_graph',False):args+=['--graph-move-editor']
+  if getattr(a,'edit_multi_entry',False):args+=['--multi-entry-editor']
+  # Preserve explicit old workflows; only a new ordinary role source can
+  # ask the original pure checker for a deterministic compatible execution scope.
+  if a.project_action=='plan' or (not getattr(a,'edit_graph',False)and not getattr(a,'edit_multi_entry',False)and 'execution'not in rules):
+   try:source,raw=new_source_snapshot(a.source)
+   except (OSError,ValueError,TypeError)as e:return fail('E_INPUT','Cannot capture exact canonical source: '+str(e))
+   eligible=pure_single_root(source,rules)
+   if a.project_action=='plan' or (eligible is not None and source['role_scope']):
+    with tempfile.TemporaryDirectory(prefix='bind-new-pure-source-')as td:
+     captured=Path(td)/'source.json';captured.write_bytes(raw)
+     selection,rc=plan_pure_source(entry,captured,source,raw,rules,h)
+     if a.project_action=='plan' or rc:return selection,rc
+     if selection['selection']=='role_control':args+=['--role-control']
+     # Source/policy are checked again by original init. Policy retains its
+     # original path; the captured source never persists as another authority.
+     x,rc=delegation(entry,*args,'--source',captured)
+    if not rc and x.get('ok'):x['pure_admission_plan']=selection
+   elif (eligible is None and isinstance(source,dict)and source.get('schema')==standard_entry.SOURCE_SCHEMA and source.get('port_encoding')==standard_entry.DIRECT_ENCODING and source.get('invoke_encoding')==standard_entry.INVOKE_ENCODING and source.get('role_scope')and not source.get('constraints')):
+    # Preserve old supported multi-root sources, but do not create even a
+    # placeholder database for an already known role-control ambiguity.
+    with tempfile.TemporaryDirectory(prefix='bind-new-pure-source-')as td:
+     captured=Path(td)/'source.json';captured.write_bytes(raw)
+     default,dr=delegation(entry,'check','--standard','bind-0.1','--source',captured)
+     if dr and default.get('code')=='E_SCOPE' and default.get('error')=='only existing once activation in role block':
+      return fail('E_SCOPE','Role-control automatic admission is limited to one exact independently specified ordinary root; no scope guessed, review the project rules.',default_refusal=default,approval_granted=False,workspace_created=False)
+    x,rc=delegation(entry,*args,'--source',a.source)
+   else:x,rc=delegation(entry,*args,'--source',a.source)
+  else:x,rc=delegation(entry,*args,'--source',a.source)
+  if rc or not x.get('ok'):
+   # Do not remove or reinterpret files after original init refusal. Some
+   # original Gate failures leave an unaccepted SQLite placeholder; the
+   # user needs to know why the new-directory guard will refuse a retry.
+   if os.path.lexists(db)and not os.path.lexists(workspace)and not os.path.lexists(pin):
+    return {**x,'local_init_refusal':{'database_path_present':str(db),'workspace_created':False,'pin_file_written':False,'next':'Original init refused. No workspace or Pin was published. The database path remains; use a new local project directory after reviewing the rules. No automatic cleanup or retry.'}},rc or 1
+   return x,rc or 1
+  try:save_exact_pin(pin,x['program'])
+  except (KeyError,ValueError,OSError)as e:return fail('E_OUTPUT','Original init succeeded; pin file was not published, use explicit current-pin to a new file',accepted_program=x.get('program'),accepted_workspace=str(workspace))
+  return {**x,'local_pin_file':str(pin),'local_workspace':str(workspace),'local_workflow':'Original exact independent Gate; same accepted authority'},0
+ if not workspace.is_file():return fail('E_INPUT','No local workspace.json; start an explicitly approved project first')
+ if a.project_action in ('current-pin','snapshot-source'):
+  if a.output.resolve().is_relative_to(Path(result['root'])):return fail('E_OUTPUT','Choose pin output outside the installed kit')
+  if os.path.lexists(a.output):return fail('E_OUTPUT','New output file required; old file preserved')
+  if Workspace is None or exact_config is None:return fail('E_ENGINE','Use the actual Bind CLI for authenticated current accepted pin')
+  from experiments.object_view import need
+  c=exact_config(workspace)
+  need(c.get('kind')=='flat'and c.get('edit_profile')in standard_entry.INTERNALS and c.get('core_sha256')==(standard_entry.ATOMIC_CORE_SHA if c.get('edit_profile')==standard_entry.ATOMIC else standard_entry.CORE_SHA),'E_SCOPE','Exact current standard workspace required; no migration or alternate core')
+  w=Workspace(c,write=False)
+  try:
+   if a.project_action=='snapshot-source':
+    need(read_json is not None and c['edit_profile']in (standard_entry.GRAPH_MOVE,standard_entry.MULTI_EDIT),'E_SCOPE','Source snapshot supported only for exact ordinary graph/multi-entry editing authority; no locked or host scope')
+    actual=read_json(a.pin);snap=w.read(actual)
+    need('library_lock_provenance'not in snap['relation_report'],'E_SCOPE','Locked package source is not a standalone editable export')
+    source=snap['source'];raw=json.dumps(source,sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False).encode()
+    need(hashlib.sha256(raw).hexdigest()==actual['source_sha256'],'E_PIN','Exact original source snapshot digest differs')
+   else:
+    actual=w.head_pin();w.read(actual)
+  finally:w.close()
+  if a.project_action=='snapshot-source':
+   try:save_new_json(a.output,source)
+   except (KeyError,ValueError,OSError):return fail('E_OUTPUT','Exact source snapshot was not published; existing file unchanged')
+   return {'ok':True,'program':actual,'source_file':str(a.output),'source_sha256':actual['source_sha256'],'scope':'Immutable exact accepted source snapshot only; no policy, approval, new authority or identity migration'},0
+  try:save_exact_pin(a.output,actual)
+  except (KeyError,ValueError,OSError):return fail('E_OUTPUT','Exact accepted pin was not published; no existing pin overwritten')
+  return {'ok':True,'program':actual,'pin_file':str(a.output),'scope':'Explicit actual accepted pin; may become historical after a concurrent commit; original operations still verify it'},0
+ if not a.pin.is_file():return fail('E_PIN','Missing explicit accepted local pin; use project current-pin --output NEW then select --pin NEW')
+ if a.project_action=='run':
+  args=['run','--standard','bind-0.1','--workspace',workspace,'--pin',a.pin]
+  if a.entry:args+=['--entry',a.entry]
+  if a.args is not None:args+=['--args',a.args]
+  else:args+=['--args-file',a.args_file or Path('input.json')]
+ elif a.project_action in ('preview','commit'):
+  args=[a.project_action,'--standard','bind-0.1','--workspace',workspace,'--pin',a.pin,'--request-file',a.request_file]
+  if a.project_action=='commit':
+   args+=['--preview-token',a.preview_token]
+   if a.next_pin is not None:
+    dest=a.next_pin.absolute()
+    if os.path.lexists(dest)or not dest.parent.is_dir()or dest.parent.resolve()!=dest.parent or dest.resolve().is_relative_to(Path(result['root'])):return fail('E_OUTPUT','New commit Pin path required outside kit; original commit not requested')
+    x,rc=delegation(entry,*args)
+    if rc or not x.get('ok'):return x,rc or 1
+    if x.get('status')!='committed' or not isinstance(x.get('program'),dict):return fail('E_ENGINE','Original commit response lacked exact committed ProgramPin; no pin published',original_result=x)
+    try:save_exact_pin(dest,x['program'])
+    except (KeyError,ValueError,OSError):
+     # Database publication and a local file are not one transaction.
+     # The original Gate already accepted this exact revision: never
+     # retry, roll back, read a newer head, or overwrite a competing file.
+     return {**x,'ok':False,'code':'E_PIN_PUBLISH_AFTER_COMMIT','error':'Original commit accepted; requested Pin file was NOT created; retain exact returned program, do not retry commit','committed':True,'pin_file_written':False,'requested_pin_file':str(dest)},1
+    return {**x,'committed':True,'pin_file_written':True,'next_pin_file':str(dest),'pin_scope':'Exact result of this accepted commit; later head may differ; no old Pin overwritten'},0
+ elif a.project_action=='compile':
+  if a.target=='terminal':return terminal_adapter().compile(a,result,sys.modules[__name__],workspace)
+  if a.target=='terminal-stdin':return stdin_terminal_adapter().compile(a,result,sys.modules[__name__],workspace)
+  if a.target=='freestanding-byte-output-object':return byte_output_adapter().compile(a,result,sys.modules[__name__],workspace,Workspace=Workspace,exact_config=exact_config,read_json=read_json,publish_files=publish_files)
+  if a.target=='freestanding-borrowed-view-object':return borrowed_view_adapter().compile(a,result,sys.modules[__name__],workspace,Workspace=Workspace,exact_config=exact_config,read_json=read_json,publish_files=publish_files)
+  if a.target=='freestanding-borrowed-object':return borrowed_adapter().compile(a,result,sys.modules[__name__],workspace,Workspace=Workspace,exact_config=exact_config,read_json=read_json,publish_files=publish_files)
+  if a.target=='freestanding-object':return freestanding_adapter().compile(a,result,sys.modules[__name__],workspace,Workspace=Workspace,exact_config=exact_config,read_json=read_json,publish_files=publish_files)
+  args=['compile','--standard','bind-0.1','--workspace',workspace,'--pin',a.pin,'--output',a.output]
+  if a.manifest:args+=['--manifest',a.manifest]
+  if a.single_image:args+=['--single-image']
+ else:
+  if a.references and not a.definition:return fail('E_INPUT','Choose --definition for exact reference query')
+  request={'relation':'standard-refs'if a.references else'standard-definition'if a.definition else'standard-project','max_bytes':a.max_bytes}
+  if a.definition:request['definition_id']=a.definition
+  args=['query','--standard','bind-0.1','--workspace',workspace,'--pin',a.pin,'--request',json.dumps(request,separators=(',',':'))]
+ return delegation(entry,*args)
+
+def invoke(a,*,root,cli=None,Workspace=None,exact_config=None,read_json=None,publish_files=None):
+ result,rc=locate(root,cli)
+ if rc:return result,rc
+ entry=result['current_cli']
+ if a.project_action=='guide':
+  guide=Path(__file__).resolve().parent/'project_workflow_guide.py'
+  if not guide.is_file() or guide.is_symlink() or digest(guide)!='fda0696d0c865fdb32e81d3254a2d011e0fa2df3e12670c0b0057ac76a0a75f4':return fail('E_ENGINE','Exact workflow guide module missing or differs')
+  import project_workflow_guide
+  return project_workflow_guide.invoke(a,result,delegation)
+ if a.project_action in LOCAL_ACTIONS:return local_project(a,result,Workspace,exact_config,read_json,publish_files)
+ from standard_capabilities import is_discovery,original_standard_argv
+ from experiments.object_view import need
+ if is_discovery(a):
+  args=original_standard_argv(a,need)+['--capabilities-only']
+  return delegation(entry,*args)
+ if a.project_action=='inspect':return project_inspect.invoke(a,entry=entry,release=result['release'],cli_sha=result['entry_sha256'])
+ if a.project_action=='compare-impact':return project_inspect.compare_impact(a,entry=entry,release=result['release'],cli_sha=result['entry_sha256'])
+ if a.project_action=='context-pack':return project_context_pack.invoke(a,entry=entry,release=result['release'],cli_sha=result['entry_sha256'])
+ if a.project_action=='doctor':
+  response,rc=delegation(entry,'new-project','--template','add','--describe','--edit-profile','node-edit-v1')
+  if rc or not response.get('ok') or response.get('files_created') or response.get('approval_granted'):
+   return fail('E_ENGINE','Read-only onboarding descriptor failed',current_cli=entry)
+  result.update({'platform':{'system':platform.system(),'machine':platform.machine()},'visible_tools':{k:bool(shutil.which(k))for k in ('python3','node','gcc-14','g++-14','java')},'tool_scope':'Presence only, not exact optional compiler, runtime or JDK verification','ordinary_demo_descriptor':response,'when_to_choose':{'ordinary_file':'new-project then run --source','editable_demo':'new-project --edit-profile node-edit-v1 with explicit demo policy acceptance','ordinary_file_or_locked_pure_package_native':'pure-typed-exits-v37, exact external toolchain still verified on compile','existing_workspace':'retain original accepted profile/core; do not switch to a named pure file profile','typed_workspace':'explicit typed-node-edit-v1 init; typed-port-edit-v1 is a separately initialized authority for persistent PortID and display order when supported. Neither is a new-project template','host_effect':'explicit precise host profile and grants, not pure native'},'known_tested_boundary':'V34 ordinary constrained demonstration workspace native emit refused E_PENDING, retain constraints; do not treat this doctor as proof a later version admits it'})
+  standard_demo,standard_rc=delegation(entry,'new-project','--template','add','--describe','--standard','bind-0.1')
+  if standard_rc or not standard_demo.get('ok') or standard_demo.get('files_created') or standard_demo.get('approval_granted'):
+   return fail('E_ENGINE','Read-only standard onboarding descriptor failed',current_cli=entry)
+  result.update({'standard_demo_descriptor':standard_demo,'recommended_new_project':'new-project --standard bind-0.1 --template add --describe','standard_workspace_workflow':'new-project or init --standard bind-0.1, independent policy, exact ProgramPin; then run/compile/query on the same workspace','legacy_workflows_scope':'The original when_to_choose and ordinary_demo_descriptor are retained for compatibility only, not recommended as another language standard.'})
+  result['unified_standard_discovery']={'id':standard_entry.STANDARD,'normative_sha256':standard_entry.NORMATIVE_SHA256,'accepted_workspace_capability_command':'bind project doctor --workspace WORKSPACE --pin PROGRAM_PIN','same_capability_command':'bind project standard --workspace WORKSPACE --pin PROGRAM_PIN --capabilities-only','internal_engineering_scope_is_not_language_version':True,'no_automatic_migration_or_authorization':True}
+  if getattr(a,'test_native',None):
+   check,nrc=native_test(result,a.test_native);result['native_selfcheck']=check
+   if nrc:result.update(ok=False,code=check['code'],error=check['error']);return result,nrc
+  return result,0
+ if a.template=='receiving':
+  p=Path(__file__).resolve().parent/'project_receiving_template.py'
+  if not p.is_file() or p.is_symlink() or digest(p)!='ed75d0db9e47726f7e72e665bf20e1f87213e259a02cc629c30f191258c06895':return fail('E_ENGINE','Exact receiving practice template missing or differs')
+  import project_receiving_template
+  return project_receiving_template.make(a,result,sys.modules[__name__])
+ if a.template=='terminal':return terminal_adapter().make(a,result,sys.modules[__name__])
+ if a.template=='terminal-stdin':return stdin_terminal_adapter().make(a,result,sys.modules[__name__])
+ if a.standard=='bind-0.1':
+  if a.template=='utc' or a.editable or a.accept_example_policy:return fail('E_INPUT','Choose standard hello/add/graph and explicit --demo-policy; legacy options do not apply')
+  args=['new-project','--standard','bind-0.1','--template',a.template]
+  if a.describe:args+=['--describe']
+  if a.directory is not None:args+=['--directory',a.directory]
+  if a.demo_policy:args+=['--demo-policy',a.demo_policy]
+  return delegation(entry,*args)
+ if a.demo_policy or a.template=='graph':return fail('E_INPUT','Use --standard bind-0.1 for standard graph/demo policy')
+ if a.template=='utc':return make_utc(a,result)
+ if a.describe:
+  if a.directory or a.accept_example_policy:return fail('E_INPUT','--describe is read-only; no directory or approval needed')
+  args=['new-project','--template',a.template,'--describe']
+  if a.editable:args+=['--edit-profile','node-edit-v1']
+  return delegation(entry,*args)
+ if a.directory is None:return fail('E_INPUT','Choose a new project directory, or use --describe')
+ if a.accept_example_policy and not a.editable:return fail('E_INPUT','Only an explicitly editable demo accepts an example policy')
+ if a.editable and not a.accept_example_policy:
+  d,rc=delegation(entry,'new-project','--template',a.template,'--describe','--edit-profile','node-edit-v1')
+  if rc:return d,rc
+  return fail('E_APPROVAL','Review the synthetic practice cases and rerun with --accept-example-policy only if you accept them; no files created',demo=d)
+ args=['new-project','--template',a.template,'--directory',a.directory]
+ if a.editable:args+=['--demo-policy',POLICY[a.template],'--edit-profile','node-edit-v1']
+ x,rc=delegation(entry,*args)
+ if not rc and x.get('ok'):x['project_quickstart_schema']=SCHEMA;x['current_cli']=entry;x['release']=result['release']
+ return x,rc
+def main():
+ p=argparse.ArgumentParser(description=__doc__)
+ p.add_argument('--kit',type=Path,required=True)
+ subs=p.add_subparsers(dest='command',required=True)
+ register(subs)
+ a=p.parse_args()
+ x,rc=invoke(a,root=a.kit)
+ print(json.dumps(x,ensure_ascii=False,sort_keys=True,separators=(',',':')))
+ raise SystemExit(rc)
+if __name__=='__main__':main()
