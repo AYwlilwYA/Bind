@@ -71,6 +71,20 @@
       "update"
     ]
   },
+  "current_verified_physical": {
+    "archive_sha256": "ae285f978b00a46374e93978be59ad49f9c0d8d3a5a27633a7c499bbcff0faa8",
+    "automatic_authority_migration": false,
+    "docs": "v24/docs/V130-PHYSICAL-CHECKPOINT.zh-CN.md",
+    "fresh_extraction_checked": true,
+    "note": "Current verified scoped physical status supersedes older availability notes only in named bounded routes; exact Pin/actual capability remains authority.",
+    "old_full_history_payload_verified": false,
+    "platform": "Linux x86-64 exact current scoped checkpoint",
+    "public_binary_download": false,
+    "public_source_base": "7f4ea45be2d64513a74ab4ad91e7726124d2a5d4",
+    "release": "V130",
+    "selected_files": 5374,
+    "standard": "bind-0.1"
+  },
   "edit_authority": {
     "legacy_fields": "program/new_program keep original route semantics",
     "program": "stable original graph only",
@@ -89,14 +103,24 @@
   "frozen_standard_doc": "v24/bind-v120-docs/BIND-0.1-STANDARD.zh-CN.md",
   "goal_status_doc": "v24/docs/GOAL-MAP-V130.zh-CN.md",
   "language_standard": "bind-0.1",
+  "latest_source_addon": {
+    "docs": "v24/bind-v131-fixed-repo-readonly-codec/README.zh-CN.md",
+    "included_in_latest_verified_physical": false,
+    "language_standard_unchanged": true,
+    "revision": "V131",
+    "sha256": "efc6c89d57c3d902d645e963d49cd6cbff6c2079d22ec7c3535b3e28e78de1ac",
+    "source": "v24/bind-v131-fixed-repo-readonly-codec/fixed_codec.py"
+  },
   "routes": [
     {
-      "availability": "verified_v116_physical",
+      "availability": "verified_v130_current_scoped_physical",
+      "current_physical_docs": "v24/docs/V130-PHYSICAL-CHECKPOINT.zh-CN.md",
       "docs": [
         "v24/bind-v150-text-bootstrap/START.zh-CN.md",
         "v24/bind-v116-docs/START-HERE-V116.zh-CN.md"
       ],
-      "evidence": "Actual local and two-library new projects with independent Gate3 each.",
+      "evidence": "Actual fresh extraction Hello/Text two real library Gate6 and native add graph Gate4.",
+      "historical_availability": "verified_v116_physical",
       "id": "beginner_create_run",
       "limits": [
         "Actual new independent rules reviewed/explicitly accepted; no approval inferred; use new directory"
@@ -109,16 +133,18 @@
         "start"
       ],
       "requirements": [
-        "Verified original delivered V116 physical package; actual package identity check and project doctor pass"
+        "Verified delivered V130 current scoped physical package or original exact V116 physical package; actual package identity check and project doctor pass"
       ],
       "task": "创建/运行自己的程序"
     },
     {
-      "availability": "verified_v116_physical",
+      "availability": "verified_v130_current_scoped_physical",
+      "current_physical_docs": "v24/docs/V130-PHYSICAL-CHECKPOINT.zh-CN.md",
       "docs": [
         "v24/bind-v116-docs/OPERATIONS-V116.zh-CN.md",
         "v24/bind-v116-compact-receipt/README.md"
       ],
+      "evidence": "Actual independent Gate6 text edit r1/r2, stable1458 IDs; old Pin and wrong behavior rejected.",
       "examples": [
         "text view",
         "text preview",
@@ -126,6 +152,7 @@
         "--receipt compact",
         "--full-receipt NEW"
       ],
+      "historical_availability": "verified_v116_physical",
       "id": "ordinary_edit",
       "limits": [
         "Same-type supported text edits, graph operation-specific scopes; original preview, review, Gate/CAS; actual accepted head only; no automatic approval or generic arbitrary edits"
@@ -142,17 +169,20 @@
         "graph"
       ],
       "requirements": [
-        "Verified original delivered V116 physical package; actual package identity check and project doctor pass",
+        "Verified delivered V130 current scoped physical package or original exact V116 physical package; actual package identity check and project doctor pass",
         "Actual explicit exact accepted workspace and Pin; permissions separate"
       ],
       "task": "已有已接受工程的文字/图编辑"
     },
     {
-      "availability": "verified_v116_physical",
+      "availability": "verified_v130_current_scoped_physical",
+      "current_physical_docs": "v24/docs/V130-PHYSICAL-CHECKPOINT.zh-CN.md",
       "docs": [
         "v24/bind-v150-text-bootstrap/START.zh-CN.md",
         "v24/bind-v116-docs/OPERATIONS-V116.zh-CN.md"
       ],
+      "evidence": "Actual fresh ordinary and source-local two real libraries Interval + Ordered; not all library combinations.",
+      "historical_availability": "verified_v116_physical",
       "id": "library",
       "limits": [
         "Explicit local versions and lock; no automatic latest or host access"
@@ -165,7 +195,7 @@
         "library"
       ],
       "requirements": [
-        "Verified original delivered V116 physical package; actual package identity check and project doctor pass"
+        "Verified delivered V130 current scoped physical package or original exact V116 physical package; actual package identity check and project doctor pass"
       ],
       "route_query": [
         "{BIND}",
@@ -179,19 +209,22 @@
       "task": "查找/使用真实本机库"
     },
     {
-      "availability": "tested_historical_local_source_exact_projection",
+      "availability": "verified_v130_bundled_source_local_build_and_development",
+      "current_physical_docs": "v24/docs/V130-PHYSICAL-CHECKPOINT.zh-CN.md",
       "docs": [
         "v24/bind-v115-source-local/README.md",
         "v24/bind-v116-source-local-text/README.md",
         "v24/bind-v117-source-local-text-edit/README.md",
         "v24/bind-v118-local-compact/README.md"
       ],
+      "evidence": "Actual final package internal97 exact input source build GCC14.2, three compatibility probes, same local Store Gate6×3. GCC12.2 not verified.",
       "examples": [
         "project source-local plan",
         "project source-local run",
         "project source-local text preview",
         "project source-local text commit"
       ],
+      "historical_availability": "tested_historical_local_source_exact_projection",
       "id": "source_local",
       "limits": [
         "GCC14.2 actual original build; GCC12.2 not actually tested in this environment; V118 actual compact same-type single leaf Gate3/CAS; no arbitrary editing or official Pin replacement"
@@ -234,10 +267,13 @@
       "task": "自己的独立原生 Tk IDE"
     },
     {
-      "availability": "verified_v116_physical",
+      "availability": "verified_v130_current_scoped_physical",
+      "current_physical_docs": "v24/docs/V130-PHYSICAL-CHECKPOINT.zh-CN.md",
       "docs": [
         "v24/bind-v116-docs/OPERATIONS-V116.zh-CN.md"
       ],
+      "evidence": "Actual prior original goals + fresh combined bounded typed-match coverage.",
+      "historical_availability": "verified_v116_physical",
       "id": "goal_existing",
       "limits": [
         "Operation-specific original capability card; UNKNOWN not proof; proposal not acceptance"
@@ -250,7 +286,7 @@
         "goal"
       ],
       "requirements": [
-        "Verified original delivered V116 physical package; actual package identity check and project doctor pass",
+        "Verified delivered V130 current scoped physical package or original exact V116 physical package; actual package identity check and project doctor pass",
         "Exact original independent goal authority and Pin"
       ],
       "task": "既有精确独立业务目标/观察/修复"
@@ -261,34 +297,42 @@
         "standard-goal-diagnose",
         "--help"
       ],
-      "availability": "source_addon_requires_new_authentic_install_not_shipped",
+      "availability": "verified_v130_current_scoped_physical_limited_goal_pair",
+      "current_physical_docs": "v24/docs/V130-PHYSICAL-CHECKPOINT.zh-CN.md",
       "docs": [
         "v24/bind-v124-ordinary-goal-diagnose/README.zh-CN.md",
         "v24/bind-v124-ordinary-goal-diagnose/DEPENDENCY-SCOPE.json"
       ],
+      "evidence": "V124/V127 current same-command modules on actual integrated install, not universal goal proof.",
+      "historical_availability": "source_addon_requires_new_authentic_install_not_shipped",
       "id": "goal_ordinary_v124",
       "limits": [
-        "Actual ordinary source projection, not full V124 install; checkpointed quiescent trusted GoalStore legacy read not mode=ro; WAL/journal refuse; no automatic recovery/crossDB transaction/new approval; prediction not run; finite repair proposal only"
+        "Exact paired V124/V127 modules in V130 scoped physical; prior V124 standalone source scope not independent full install; checkpointed quiescent trusted GoalStore legacy read not mode=ro; WAL/journal refuse; no automatic recovery/crossDB transaction/new approval; prediction not run; finite repair proposal only"
       ],
       "next_readonly_query": null,
       "requirements": [
-        "Separate authentic new CLI projection integrating both exact modules and formal manifest; original physical core/GoalStore, exact accepted Pin and independent existing target binding; no existing install replacement"
+        "Separate authentic new CLI projection integrating both exact modules and formal manifest; original physical core/GoalStore, exact accepted Pin and independent existing target binding; no existing install replacement",
+        "Verified actual V130 current scoped physical package or exact independently validated original source/physical projection; explicit current scope, no arbitrary core or Pin/locator migration."
       ],
       "task": "新普通单入口工程独立目标诊断/有限纠错"
     },
     {
-      "availability": "source_requires_authentic_complete_install_not_shipped",
+      "availability": "verified_v130_current_scoped_physical_fresh_small_epoch",
+      "current_physical_docs": "v24/docs/V130-PHYSICAL-CHECKPOINT.zh-CN.md",
       "docs": [
         "v24/bind-v122-fresh-batch-epoch/README.zh-CN.md",
         "v24/bind-v122-fresh-batch-epoch/DEPENDENCY-SCOPE.json"
       ],
+      "evidence": "Actual final current Gate3/4/5 original dual fresh batch and CAS, wrong business refused; ordinary rules epoch locator currently E_INPUT, no large new submission speed claim.",
+      "historical_availability": "source_requires_authentic_complete_install_not_shipped",
       "id": "fresh_batch_epoch_v122",
       "limits": [
         "No cache/automatic approval; actual large original Gate read-only parity; tiny real CAS; not large batch CAS timings or general speed guarantee"
       ],
       "next_readonly_query": null,
       "requirements": [
-        "Actual authentic current manifest/core V19/V37 and independent V137 runner; explicit adapter adoption; original independent rules/actual exact Pin"
+        "Actual authentic current manifest/core V19/V37 and independent V137 runner; explicit adapter adoption; original independent rules/actual exact Pin",
+        "Verified actual V130 current scoped physical package or exact independently validated original source/physical projection; explicit current scope, no arbitrary core or Pin/locator migration."
       ],
       "task": "独立规则时期批量完整门禁"
     },
@@ -357,20 +401,23 @@
         "standard-goal-diagnose",
         "--help"
       ],
-      "availability": "source_addon_requires_new_authentic_install_not_shipped",
+      "availability": "verified_v130_current_scoped_physical_bounded_coverage",
+      "current_physical_docs": "v24/docs/V130-PHYSICAL-CHECKPOINT.zh-CN.md",
       "docs": [
         "v24/bind-v127-ordinary-goal-coverage/README.zh-CN.md",
         "v24/bind-v127-ordinary-goal-coverage/DEPENDENCY-SCOPE.json",
         "v24/bind-v124-ordinary-goal-diagnose/README.zh-CN.md"
       ],
-      "evidence": "Actual max0 8/8 old, 37/48 observed; max1 8/8 old plus one actual new witness 147 steps, 40/48 observed, 8 unknown; five reports each byte-exact prior direct original run; no new approval/full Gate/CAS.",
+      "evidence": "Actual final independent two approved cases plus one new unapproved witness 5/7→7/7 finite visit-window objectives.",
+      "historical_availability": "source_addon_requires_new_authentic_install_not_shipped",
       "id": "goal_ordinary_explicit_coverage_v127",
       "limits": [
-        "Original --branch-domain default prints next command only; actual execute requires separate --execute-coverage, no --case/repair, <=8 old approved cases, trace<=640, default0 new search, explicitly max1. Original finite model actual evidence; not full Gate/CAS. New suggested expected:null REQUIRED_NOT_APPROVED. Checkpointed quiescent trusted local independent GoalStore; legacy logical read not SQLite mode=ro, no WAL/journal/recovery/crossDB atomic guarantee. No formal V127 installation proof."
+        "Original --branch-domain default prints next command only; actual execute requires separate --execute-coverage, no --case/repair, <=8 old approved cases, trace<=640, default0 new search, explicitly max1. Original finite model actual evidence; not full Gate/CAS. New suggested expected:null REQUIRED_NOT_APPROVED. Checkpointed quiescent trusted local independent GoalStore; legacy logical read not SQLite mode=ro, no WAL/journal/recovery/crossDB atomic guarantee. V130 paired physical integration independently verified only in stated bounded case."
       ],
       "next_readonly_query": null,
       "requirements": [
-        "Separate authentic verified new active CLI projection exact two-module pair and manifest; original V116 physical runtime/GoalStore/branch tools; exact ordinary single-root GraphMove current Pin; actual independently approved typed-match GoalStore, original origin and explicit reviewed finite domain"
+        "Separate authentic verified new active CLI projection exact two-module pair and manifest; original V116 physical runtime/GoalStore/branch tools; exact ordinary single-root GraphMove current Pin; actual independently approved typed-match GoalStore, original origin and explicit reviewed finite domain",
+        "Verified actual V130 current scoped physical package or exact independently validated original source/physical projection; explicit current scope, no arbitrary core or Pin/locator migration."
       ],
       "same_existing_cli_command": "standard-goal-diagnose",
       "task": "普通工程同一目标诊断命令：明确运行有限预测/实际覆盖"
@@ -385,12 +432,13 @@
         "--limit",
         "8"
       ],
-      "availability": "tested_exact_source_projection_requires_original_local_core_not_formal_install",
+      "availability": "verified_v130_current_scoped_physical_source_local",
+      "current_physical_docs": "v24/docs/V130-PHYSICAL-CHECKPOINT.zh-CN.md",
       "docs": [
         "v24/bind-v128-source-local-readable-args/README.zh-CN.md",
         "v24/bind-v128-source-local-readable-args/DEPENDENCY-SCOPE.json"
       ],
-      "evidence": "Actual V117 r2 original JSON/text each three calls same typed value/steps/checked IR/Pin, 21 actual reject controls. No new Store/core/native or authority write.",
+      "evidence": "Actual final newly built local core and 18 readable runs, no migration of old authority.",
       "example_argv": [
         "{BIND}",
         "project",
@@ -403,13 +451,15 @@
         "--args-text",
         "{READABLE_INPUT_FILE}"
       ],
+      "historical_availability": "tested_exact_source_projection_requires_original_local_core_not_formal_install",
       "id": "source_local_readable_run_v128",
       "limits": [
-        "Exactly one new --args-text or existing --args-file; only data-only named literals, no Python execution/expressions/calls/host/approval; 1MiB raw and canonical text data, <=256 names, depth<=32, original AST 20000. Source guide actual navigation not installation verification; ordinary project run unchanged."
+        "Exactly one new --args-text or existing --args-file; only data-only named literals, no Python execution/expressions/calls/host/approval; 1MiB raw and canonical text data, <=256 names, depth<=32, original AST 20000. Prior V128 source guide was navigation only; current V130 physical verification and ordinary run are separate scoped routes."
       ],
       "next_readonly_query": null,
       "requirements": [
-        "Separate exact five-module source projection on V122 base, complete original parser/runtime source dependencies, existing authentic local-source built core attestation, actual explicit accepted local locator and Pin. No ordinary official authority transfer."
+        "Separate exact five-module source projection on V122 base, complete original parser/runtime source dependencies, existing authentic local-source built core attestation, actual explicit accepted local locator and Pin. No ordinary official authority transfer.",
+        "Verified actual V130 current scoped physical package or exact independently validated original source/physical projection; explicit current scope, no arbitrary core or Pin/locator migration."
       ],
       "same_existing_cli_command": "project source-local run",
       "task": "已有本机源码工程：直接填写可读运行参数"
@@ -424,13 +474,15 @@
         "--limit",
         "8"
       ],
-      "availability": "tested_isolated_authoring_and_exact_cumulative_source_smoke_not_formal_install",
+      "availability": "verified_v130_current_scoped_physical_limited_authoring",
+      "current_physical_docs": "v24/docs/V130-PHYSICAL-CHECKPOINT.zh-CN.md",
       "docs": [
         "v24/bind-v129-source-local-statement-authoring/README.zh-CN.md",
         "v24/bind-v129-source-local-statement-authoring/DEPENDENCY-SCOPE.json",
         "v24/bind-v128-source-local-readable-args/README.zh-CN.md"
       ],
-      "evidence": "Independent fresh A/B/C actual full Gate3 on r1/r2/r3; wrong guard E_VALIDATOR, 1458 original IDs retained +7, old actual reader/history exact. Separate exact cumulative six-file smoke 6/6 read/guide/old JSON + text r3 same actual amount8/Ok10 steps589, old cap E_STALE; no new adoption, Gate, edit, CAS, Store or native.",
+      "evidence": "Actual final package same local Store Gate6 three revisions,1458 stable +7, wrong guard and stale capability refused.",
+      "historical_availability": "tested_isolated_authoring_and_exact_cumulative_source_smoke_not_formal_install",
       "id": "source_local_statement_authoring_v129",
       "limits": [
         "Trusted-local forgeable descriptor only; not authenticated ACL/signature/independent business approval. Only one unanchored two-line top-level equality guard with explicit i64 values before an existing statement; old no-cap leaf path unchanged. Original Gate/CAS mandatory; use exact accepted Pin only, current head changes stale descriptor. V128 --args-text and --args-file retained. No generic structural/edit/native/host/IDE claim."
@@ -450,7 +502,8 @@
         "--approve-statement-authoring"
       ],
       "requirements": [
-        "Separate complete exact cumulative six-module source projection plus original actual local built core and genuine local locator/current Pin. Exact app-owned existing i64 formal/return and original stable rendered text. Deliberate local owner tool selection before actual original preview/review/commit."
+        "Separate complete exact cumulative six-module source projection plus original actual local built core and genuine local locator/current Pin. Exact app-owned existing i64 formal/return and original stable rendered text. Deliberate local owner tool selection before actual original preview/review/commit.",
+        "Verified actual V130 current scoped physical package or exact independently validated original source/physical projection; explicit current scope, no arbitrary core or Pin/locator migration."
       ],
       "task": "已有本机源码工程明确新增一个顶层i64等值提前返回"
     },
@@ -476,22 +529,53 @@
         "--limit",
         "8"
       ],
-      "availability": "tested_exact_ordinary_top_level_run_source_projection_not_formal_install",
+      "availability": "verified_v130_current_scoped_physical_ordinary_run",
+      "current_physical_docs": "v24/docs/V130-PHYSICAL-CHECKPOINT.zh-CN.md",
       "docs": [
         "v24/bind-v130-ordinary-readable-run/README.zh-CN.md",
         "v24/bind-v130-ordinary-readable-run/DEPENDENCY-SCOPE.json"
       ],
-      "evidence": "Actual top-level original current r2 JSON stdout byte-identical prior V116, new readable full actual core same value amount8/Ok10 steps585/checked IR/graph/Pin; three actual refusals E_TEXT, original core E_TYPE and historical E_SCOPE; raw authority unchanged. Guide source preview only.",
+      "evidence": "Actual six candidate1 legacy JSON exact and readable equal, final identical current modules and 3 representative routes incl installed project run delegate exact.",
+      "historical_availability": "tested_exact_ordinary_top_level_run_source_projection_not_formal_install",
       "id": "ordinary_readable_run_v130",
       "limits": [
-        "Literal data only, same V129 parser bounds, existing JSON legacy unchanged; no historical/stale/other profile/alternate root/core/locator/host/trace/scheduler/budget. Source-only project run delegate registered, not actual installed tested; no full Gate/CAS/store/native/approval or complete install. V128/V129 source-local exact modules retained; no new source-local runtime claim."
+        "Literal data only, same V129 parser bounds, existing JSON legacy unchanged; no historical/stale/other profile/alternate root/core/locator/host/trace/scheduler/budget. Current V130 scoped physical ordinary project run delegate actually tested; this run does not rerun full Gate, perform CAS or grant approval. V128/V129 source-local separately actually tested."
       ],
       "next_readonly_query": null,
       "requirements": [
-        "Complete authentic isolated cumulative source projection exact original V37 physical independent core and required witness; original pure unstacked role-free ordinary locked current default single root, explicit accepted Pin, existing independently approved case policy. Original full exact check/actual run."
+        "Complete authentic isolated cumulative source projection exact original V37 physical independent core and required witness; original pure unstacked role-free ordinary locked current default single root, explicit accepted Pin, existing independently approved case policy. Original full exact check/actual run.",
+        "Verified actual V130 current scoped physical package or exact independently validated original source/physical projection; explicit current scope, no arbitrary core or Pin/locator migration."
       ],
       "same_existing_cli_command": "run",
       "task": "原普通已接受锁定纯值工程明确用可读文件输入"
+    },
+    {
+      "availability": "actual_fixed_repository_source_addon_requires_exact_v116_physical",
+      "docs": [
+        "v24/bind-v131-fixed-repo-readonly-codec/README.zh-CN.md",
+        "v24/bind-v131-fixed-repo-readonly-codec/DEPENDENCY-SCOPE.json"
+      ],
+      "evidence": "Actual independent all1509 C GCC/UBSan, Python, Bind source and independent IR results match; UTF8 546, LE229, closed frame734. Eight actual disposable publication controls; latest V130 physical kit not modified.",
+      "example_argv": [
+        "python3",
+        "-I",
+        "v24/bind-v131-fixed-repo-readonly-codec/fixed_codec.py",
+        "--public",
+        "{EXACT_PUBLIC_ROOT}",
+        "--kit",
+        "{EXACT_V116_PHYSICAL_ROOT}",
+        "--output",
+        "{NEW_EXTERNAL_DIRECTORY}"
+      ],
+      "id": "c_fixed_repo_codec_v131",
+      "limits": [
+        "Fixed original repository scope only; detached graph output, no project Store/approval/CAS, native Bind, general C, complete decoder or Linux. New output exclusive atomic publication with explicit post-publication unconfirmed error handling."
+      ],
+      "next_readonly_query": null,
+      "requirements": [
+        "Exact original public provider and two existing own headers; exact V116 scoped 4121 members plus formal/scope identity, V37 core, V137 independent batch and fixed GCC14/cc1, exact system-header lock. New external output path."
+      ],
+      "task": "原仓库真实C静态UTF-8/小端算法及闭合跨函数导入同一Bind图"
     }
   ],
   "schema": "bind.current-capability-routes.navigation-v1",
@@ -509,7 +593,7 @@
     "core_source_revision": "V122",
     "last_delivered_verified_physical": "V116",
     "main": "a633dd19a342e9f7460f368cdeddab5ee5c0f23c",
-    "note": "verified published V130 actual ordinary top-level run source projection, not complete formal installation, project delegate actual or later HEAD",
+    "note": "verified published V130 actual ordinary top-level run source projection, not complete formal installation, project delegate actual or later HEAD; historical source publication baseline; see current_verified_physical for later verified independent current install.",
     "tree": "4d397c0eb7bf1957be0acf8412171753a068e194"
   }
 }
