@@ -1,0 +1,51 @@
+{
+  "language_standard": "bind-0.1",
+  "prior_independent_physical_requirements": [
+    {
+      "bytes": 292801,
+      "git_blob": "0d3dea3d5c132d10bda7326c4218ac8bc66b5352",
+      "installed_relative_path": "bind-public-cli-release-v116-next/bind",
+      "mode": "0o755",
+      "public_path": "v24/bind-public-cli-release-v116-next/bind",
+      "public_path_verification": "root verified exact current tree path, Git blob mode100755 and raw physical SHA; historical CLI source, not complete executable kit",
+      "sha256": "5e40b9e4f93ef6ba10f4f685d9e5c8a3321e8842a9fe69403b06d372f0446bc7"
+    },
+    {
+      "installed_relative_path": "bind-v37-flow-fix/bind-core-flow-fix",
+      "scope": "actual original independent checker, not supplied by source-only release",
+      "sha256": "72505742891ee17969691164a8c8d711dd17690e85184164daa7f55d9fc9f6c8"
+    }
+  ],
+  "prior_transitive_scope": "Existing V123 DEPENDENCY-SCOPE.json complete pinned subset plus authentic original CLI/runtime; forward reimport requires exact original GCC/cc1 and V123 genuine physical conditions. No full runtime/build closure or formal installed V125 proof.",
+  "public_prior_source_dependencies": [
+    {
+      "bytes": 8385,
+      "mode": "0o644",
+      "public_path": "v24/bind-v123-readonly-span5/borrowed5/borrowed5_admission.py",
+      "sha256": "9532cf8bf39e1a4d45553a3b51da4414a94ca35d471b2cad0b34c2909754f990"
+    },
+    {
+      "bytes": 4272,
+      "mode": "0o644",
+      "public_path": "v24/bind-v123-readonly-span5/borrowed5/borrowed5_source_admission.py",
+      "sha256": "2adfa8d034e5a1b30ecef9572bdeb995e6250fb2be4c7935f600c69cee922bae"
+    }
+  ],
+  "reviewed_inputs": {
+    "edited_graph_sha256": "b3341b67f2b0a1ba850018434030675e3e4a42825146207f15d7524dc57d2373",
+    "included_fixture_files": {
+      "fixtures/EDIT-PLAN.json": "0cd7b50347f5718964f3c9006e46fe53ba6a3306e73e343d56211329b411c467",
+      "fixtures/INDEPENDENT-PROPOSED-EXPECTATIONS.json": "95b89394c80858aae6fe2872e6bd358cdb747ba103daed4af264d2535277192e",
+      "fixtures/edited-source.json": "b3341b67f2b0a1ba850018434030675e3e4a42825146207f15d7524dc57d2373",
+      "fixtures/original-origin.json": "226b025aba9b8728c40af3731bee4c4ccfa627623dd5f2234b57caf36a1afc85",
+      "fixtures/original-source.json": "b628cd502d150a5cd1f9ee9a8b19e295b496280ac9ee2b472e035811f448a3f7"
+    },
+    "origin_raw_sha256": "226b025aba9b8728c40af3731bee4c4ccfa627623dd5f2234b57caf36a1afc85",
+    "original_checked_ir_sha256": "cbeaec34780590debabfc3be61a9d524257286152f04a136ad2c3875213d02bb",
+    "original_graph_sha256": "b628cd502d150a5cd1f9ee9a8b19e295b496280ac9ee2b472e035811f448a3f7",
+    "original_resolved_graph_sha256": "e461087888697bea29dda209c4e90adc3d8115e0f94102c254e1565877aa7709",
+    "original_transport_sha256": "8735a6f4f798ef25457f777621728da1f495fbd71ce731a4849138d08085e7b7",
+    "scope": "strictly own synthetic detached unaccepted inputs and independent expected values; no real Store, private paths, approved rules, native artifacts or raw compiler dump"
+  },
+  "schema": "bind.v125.readonly-span-reverse.dependencies-v1"
+}
