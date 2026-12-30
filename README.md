@@ -1,12 +1,12 @@
 # Bind
 
-**面向 AI 和人的对象图语言，统一冻结标准 Bind 0.1，当前实现 V119。**
+**面向 AI 和人的对象图语言，统一冻结标准 Bind 0.1，当前实现 V120。**
 
 程序本体是带稳定身份的对象图；可读文本是创建草案或当前图的投影。类型正确不代表独立业务正确。原独立 Gate、版本及事务必须通过，不能自动修改批准。
 
 ## 从零开始，不手写程序 JSON
 
-[文本双库入门](v24/bind-v150-text-bootstrap/START.zh-CN.md) · [零基础](v24/bind-v119-docs/START-HERE-V119.zh-CN.md)。
+[文本双库入门](v24/bind-v150-text-bootstrap/START.zh-CN.md) · [零基础](v24/bind-v120-docs/START-HERE-V120.zh-CN.md)。
 
 本版实测从独立文本及可读规则建立本地三函数与真实 Interval+Ordered 两库工程，原完整独立 Gate3各过；原规则审阅产生可复制接受令牌及命令，不需要手算SHA或选择内部profile。简洁库签名类型引用生成同一规范图、IR和锁。原始 node-edit 工程不用删库重建；普通 default/graph/两库项目文本编辑目前明确单一同型字面值，复用原节点与签名接口并保持同一 Store。成功回执明确 base_program / head_program，保留旧 program/new_program；旧 Pin 停止执行时正确拒绝。原查询字节预算不被附加字段偷偷突破。
 
@@ -16,7 +16,7 @@ bind --help 的独立实际对照由25744字符降为535字符；完整旧帮助
 
 [源码本地构建与普通多库开发](v24/bind-v115-source-local/README.md)：已实际从97份精确已审查公开源使用本机 GCC14.2 重新构建独立核心，真实 Binary + Varint 普通锁定项目原Gate3及同Store r2叶改原Gate3。用户 GCC12.2 未在本环境测试。当前源码本地入口仍采用独立显式引擎身份，不替换旧官方 Pin；新 [本地源码文本冷启动](v24/bind-v116-source-local-text/README.md) 实测真实两库程序直接从文本与独立规则建起，不写程序/规则/锁 JSON 或手算审核摘要。
 
-[本版源码及实测范围](v24/docs/V119-SOURCE-PREVIEW.zh-CN.md) · [14项原目标与当前状态](v24/bind-v119-docs/GOAL-MAP-V119.zh-CN.md) · [原冻结标准](v24/bind-v119-docs/BIND-0.1-STANDARD.zh-CN.md) · [当前CLI源码](v24/bind-public-cli-release-v119-next/) · [精确源清单](v24/SOURCE-LOCK-V119.json)。
+[本版源码及实测范围](v24/docs/V120-SOURCE-PREVIEW.zh-CN.md) · [14项原目标与当前状态](v24/bind-v120-docs/GOAL-MAP-V120.zh-CN.md) · [原冻结标准](v24/bind-v120-docs/BIND-0.1-STANDARD.zh-CN.md) · [当前CLI源码](v24/bind-public-cli-release-v120-next/) · [精确源清单](v24/SOURCE-LOCK-V120.json)。
 
 ## 本地源码核心直接编辑文字
 
@@ -34,16 +34,20 @@ bind --help 的独立实际对照由25744字符降为535字符；完整旧帮助
 
 ## 大工程维护与实际目标观察
 
-[类型批量草案](v24/bind-v119-typed-structural-batch/README.md)：显式 v2 可只插入语句、只替换同型引用或混合组合。9个真实解释/独立IR结果匹配，15个错误拒绝，原 v1 不变；草案没有批准提交。
+[类型批量草案](v24/bind-v119-typed-structural-batch/README.md)：显式 v2 可只插入语句、只替换同型引用或混合组合。9个真实解释/独立IR结果匹配，15个错误拒绝，原 v1 不变；草案本身没有批准提交；本版可在原授权规则时期通过真实原 Gate/CAS 接受，见下文。
 
 [嵌套目标核验](v24/bind-v119-nested-goal/README.md)：实际233定义工程从原192案例的186个有限预测自动选取6个代表实际执行，六组完整轨迹匹配；其他未观察事实明确 UNKNOWN。
+
+## 多节点语义修改实际原子提交
+
+[同一工程批量原子修改](v24/bind-v120-structural-epoch/README.md)已将 v2 类型草案接入原授权的规则时期和完整 Gate/CAS。真实同一 Store 四个版本、三个独立规则时期，稳定节点和历史保留；原错误业务、过期Pin/令牌、权限以及同字节文件身份变动实际拒绝。
 
 ## 源码身份校验
 
 ```sh
-python3 v24/verify-v119-source.py
+python3 v24/verify-v120-source.py
 ```
 
-[既有实际 V103 冷构建](v24/docs/CLOSED-FLOAT-SOURCE-STARTER-V103.zh-CN.md) 与 [V105 增量复现](v24/docs/NESTED-FLOAT-INCREMENTAL-SOURCE-STARTER-V105.zh-CN.md) 是历史实际范围，不是完整V119预装。公开仅自有源码、必要构建元数据与合成例，不含真实私人/第三方原代码及项目图、批准、数据库、Pin或实际二进制。
+[既有实际 V103 冷构建](v24/docs/CLOSED-FLOAT-SOURCE-STARTER-V103.zh-CN.md) 与 [V105 增量复现](v24/docs/NESTED-FLOAT-INCREMENTAL-SOURCE-STARTER-V105.zh-CN.md) 是历史实际范围，不是完整V120预装。公开仅自有源码、必要构建元数据与合成例，不含真实私人/第三方原代码及项目图、批准、数据库、Pin或实际二进制。
 
 仍未达到全通用语言成熟度：任意文本结构变更、效果高阶混合、完整跨平台与现有生态、复杂目标求证、长期大型软件的同模型Token强基线尚未全部覆盖。原 [MIT + NO CLAUDE License（MITNC-1.0）](LICENSE) 保持，不是 OSI 认证开放源代码许可证。
