@@ -460,7 +460,7 @@ def invoke(a,*,root,cli=None,Workspace=None,exact_config=None,read_json=None,pub
  entry=result['current_cli']
  if a.project_action=='guide':
   guide=Path(__file__).resolve().parent/'project_workflow_guide.py'
-  if not guide.is_file() or guide.is_symlink() or digest(guide)!='54707fa09c98a4609a37216d1b5a691bb410d4ce08f767220f5c2529fb3215ba':return fail('E_ENGINE','Exact workflow guide module missing or differs')
+  if not guide.is_file() or guide.is_symlink() or digest(guide)!='c3f39fead1371ef2e132a356a206b9dd378faf85c7e77394593f756138eba28d':return fail('E_ENGINE','Exact workflow guide module missing or differs')
   import project_workflow_guide
   return project_workflow_guide.invoke(a,result,delegation)
  if a.project_action in LOCAL_ACTIONS:return local_project(a,result,Workspace,exact_config,read_json,publish_files)
