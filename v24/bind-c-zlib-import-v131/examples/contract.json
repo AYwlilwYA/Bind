@@ -1,0 +1,20 @@
+{
+  "schema": "bind-reviewed-c-crc32-source-contract-v1",
+  "external_namespace": "demo.frame",
+  "c_entry": "frame_crc",
+  "reviewed_library": "Bind.Zlib@1.3.1",
+  "reviewed_binding_sha256": "0cba61faf69cc43a7449eacf48e8e6f35b22c7d4d2b61d8f84a87e94cf40c47e",
+  "seed": {"physical_position":0,"bind_named_port":"seed","min":0,"max":4294967295},
+  "byte_spans": [
+    {"pointer_position":1,"length_position":2,"bind_named_port":"left_bytes","max_bytes":1048576,"access":"readonly_call_duration","nonnull_even_empty":true},
+    {"pointer_position":3,"length_position":4,"bind_named_port":"right_bytes","max_bytes":1048576,"access":"readonly_call_duration","nonnull_even_empty":true}
+  ],
+  "caller_memory_contract": {
+    "valid_readable_bytes":true,
+    "stable_during_entire_frame_call":true,
+    "length_matches_bytes":true,
+    "no_concurrent_mutation":true,
+    "no_pointer_escape":true,
+    "no_write_grant":true
+  }
+}
