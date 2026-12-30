@@ -1,0 +1,119 @@
+{
+  "integration": "Both changed/new modules belong together in the active directory of a separate authentic verified CLI projection. New component entries and correct manifest required; no old installation replacement, no new language profile or underlying authority. Original base dispatcher SHA is exact. This addon is not standalone CLI, no duplicate CLI alias implied.",
+  "language_standard": "bind-0.1",
+  "physical_runtime_requirement": {
+    "actual_existing_v116_cli_sha256": "5e40b9e4f93ef6ba10f4f685d9e5c8a3321e8842a9fe69403b06d372f0446bc7",
+    "scope": "Actual separate source projection on exact physical V116 base. Full original checked CLI/core/GoalStore runtime needed; source inventory alone is not full runtime, no formal installed V122/V123/V124 proof."
+  },
+  "prior_inventory_sha256": "01ddde28633796f07bb1884af30f35b26978bb6940bcd84ce961b329bf2196ae",
+  "prior_pinned_sources": [
+    {
+      "bytes": 20048,
+      "installed_relative_path": "bind-public-cli-release-v122-next/standard_multi_data_workflow_goal_alignment.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v122-next/standard_multi_data_workflow_goal_alignment.py",
+      "sha256": "ef6e913fb54311ab9cb2f428083082a486fb758474f0d93cbd0e13bbbde79e04"
+    },
+    {
+      "bytes": 27306,
+      "installed_relative_path": "bind-public-cli-release-v122-next/standard_local_closed_catalog_coverage.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v122-next/standard_local_closed_catalog_coverage.py",
+      "sha256": "a22aa4a5e107a00f3f440a8bd89c668c46ae699b0063c5fdd54c770482d52270"
+    },
+    {
+      "bytes": 28246,
+      "installed_relative_path": "bind-public-cli-release-v122-next/standard_locked_catalog_classification.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v122-next/standard_locked_catalog_classification.py",
+      "sha256": "1d675f38b2a25b66834858e39fcaaf3ac1322802af05158f5439e5d6820dc485"
+    },
+    {
+      "bytes": 18381,
+      "installed_relative_path": "bind-public-cli-release-v122-next/standard_multi_data_root_flow.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v122-next/standard_multi_data_root_flow.py",
+      "sha256": "643130507e36b8dba9d30db01cd776e28c24f9eedb415a1c664b97c3c2efd10a"
+    },
+    {
+      "bytes": 15068,
+      "installed_relative_path": "bind-public-cli-release-v122-next/standard_graph_order_goal_repair.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v122-next/standard_graph_order_goal_repair.py",
+      "sha256": "7a7e46f1c0a8c764ef7798f3fd40028021846b9fc7fc10e675fc7e406ebb4420"
+    },
+    {
+      "bytes": 15778,
+      "installed_relative_path": "bind-public-cli-release-v122-next/standard_local_closed_capture_repair.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v122-next/standard_local_closed_capture_repair.py",
+      "sha256": "baf15794f883cd43a2c07a0c5c8bf9c583f85f79bf27d37336890c182affe1a9"
+    },
+    {
+      "bytes": 24862,
+      "installed_relative_path": "bind-public-cli-release-v122-next/standard_local_closed_revision_flow.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v122-next/standard_local_closed_revision_flow.py",
+      "sha256": "c98ddc90352ac7c08089313e61fa06ec0933398b6af08b6f93bf4514c4f584e4"
+    },
+    {
+      "bytes": 2801,
+      "installed_relative_path": "bind-public-cli-release-v122-next/standard_ordinary_goal_scope.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v122-next/standard_ordinary_goal_scope.py",
+      "sha256": "7bd3fd6a95f71eeef5f737cf5a98b46693ccbe29b32962a9e2d245c07f2bac97"
+    },
+    {
+      "bytes": 16869,
+      "installed_relative_path": "bind-public-cli-release-v122-next/standard_locked_typed_goal_review.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v122-next/standard_locked_typed_goal_review.py",
+      "sha256": "02fd15bcc091e115b2888bdc410bcffa4d2cbd1a515744998b25ef801fe03213"
+    },
+    {
+      "bytes": 28467,
+      "installed_relative_path": "bind-public-cli-release-v122-next/standard_goal_wizard.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v122-next/standard_goal_wizard.py",
+      "sha256": "d7de9d0ae15b8f9aa48fe530fdc3d1752cdb8ca67d65b66acac3ac93bdfb5be7"
+    }
+  ],
+  "prior_source_references": [
+    {
+      "bytes": 294849,
+      "installed_relative_path": "bind-public-cli-release-v122-next/bind",
+      "mode": "0o755",
+      "public_path": "v24/bind-public-cli-release-v122-next/bind",
+      "sha256": "6ac60256d4a277190a12c6cb39ac86f6fe34fae2b4002c71d0d31ee782d99ce6"
+    },
+    {
+      "bytes": 15558,
+      "installed_relative_path": "bind-public-cli-release-v122-next/standard_goal_workflow.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v122-next/standard_goal_workflow.py",
+      "sha256": "07c365c179799afc969834e2c8f370245214ba9f5afd5cbd7f4cb8fd95cfb087"
+    },
+    {
+      "bytes": 16941,
+      "installed_relative_path": "bind-public-cli-release-v122-next/standard_branch_coverage.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v122-next/standard_branch_coverage.py",
+      "sha256": "83ce93d960444efdfddd0d6814804ced6af21c3b9a6cdb2c2586d5530fc1698a"
+    },
+    {
+      "bytes": 22355,
+      "installed_relative_path": "bind-public-cli-release-v122-next/standard_goal_diagnose.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v122-next/standard_goal_diagnose.py",
+      "sha256": "6be5b5f0dbb8b79f05b254041f6247a04a416b225b8b3524af2de54ad551308c"
+    },
+    {
+      "bytes": 16596,
+      "installed_relative_path": "bind-object-model-unify/experiments/object_view.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-object-model-unify/experiments/object_view.py",
+      "sha256": "9f1cbc7d029493edec53f93208052bc21d947b7399b9a1d794f3eea8f8881b4c"
+    }
+  ],
+  "schema": "bind.v124.ordinary-goal-diagnose.dependencies-v1"
+}
