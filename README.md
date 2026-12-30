@@ -1,6 +1,6 @@
 # Bind
 
-**面向 AI 和人的对象图语言。统一冻结标准 Bind 0.1；基础 CLI 源码 V122，最新源码附加能力 V137，最新实际验收的独立 Linux x86-64 当前范围 V136（从 V134 到 V136 的独立约6 MB 更新已实际全链验证，仓库仅提供更新源码）。**
+**面向 AI 和人的对象图语言。统一冻结标准 Bind 0.1；基础 CLI 源码 V122，最新源码附加能力 V139，最新实际验收的独立 Linux x86-64 当前范围 V136（从 V134 到 V136 的独立约6 MB 更新已实际全链验证，仓库仅提供更新源码）。**
 
 [今天该用哪个工具？](CURRENT-TOOLS.md) · [AI 能力路线](CAPABILITY-ROUTES.json) · [V130 独立物理工具链验收](v24/docs/V130-PHYSICAL-CHECKPOINT.zh-CN.md) · [V132 规则审阅与独立增量更新](v24/bind-v132-epoch-rule-review/README.zh-CN.md)
 
@@ -13,6 +13,10 @@
 [V135 真实 C 结构化状态转换](v24/bind-v135-fixed-structured-state/README.zh-CN.md)：固定真实参数解析函数的127例，原C、独立模型、Bind VM、独立IR完整状态一致（含96个部分写入失败）；可由新鲜精确 GCC14 依赖子集重新生成同一图及IR。不是任意 C、原生 ABI、SQLite 或 Linux 完整移植，独立源码附加工具未纳入 V134 普通工具包。
 
 [V137 已检查结构化图派生普通 C](v24/bind-v137-derived-c-value-target/README.zh-CN.md)：由 V135 的真实3函数图直接生成 C 标签及静态类型值、无 opcode 分派器；GCC14/UBSan 实际127完整状态匹配，6个负控，输出失败真实返回71。仅精确已检查图、有限容量与闭合调用，非任意 C 反向重新导入、原生 ABI 或全部语言互转。独立源码 addon，未并入当前 V136 物理工具。
+
+[V138 有限目标驱动自动诊断修复](v24/bind-v138-diagnostic-path-synthesis/README.zh-CN.md)：真实118定义母编译器新独立研究图自动定位并生成四类候选，独立目标选出唯一方案；实际另行明确授权原 Gate2/CAS 接受，5目标复验、原19794身份保留+5。不是自动提交、任意纠错或已纳入 V136 安装。
+
+[V139 真 C 修改后重新导入 Bind](v24/bind-v139-aggregate-c-roundtrip/README.zh-CN.md)：通过官方 GCC14 AST/SSA、libclang19 重新生成新图（不用旧图或 map），原/改各77真实 C、VM、独立IR完整值一致，21项实际行为变化吻合。受限按值列表与记录、有界无环结构；不是完整 C/原始 ABI/任意 Linux 内核。
 
 ## 从零开始，不手写程序 JSON
 

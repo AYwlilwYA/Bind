@@ -1,0 +1,34 @@
+{
+  "actual_test_projection_base": "V134 exact physical, separately reviewed source projection; unchanged sealed V134 ordinary commit for separately authorized acceptance",
+  "current_verified_physical": "V136 (new diagnostic route not installed)",
+  "language_standard": "bind-0.1",
+  "no_authority_migration": true,
+  "no_automatic_publication_or_commit": true,
+  "note": "Only three exact source modules + authored docs. Not a full toolchain. Do not copy over old installed tool/manifest. Integrate into a new independently verified source projection or later installed tooling; retain original approvals and exact scope.",
+  "predecessor_pins_V136_verified": [
+    {
+      "action": "add",
+      "exact_V136_prior_sha256": null,
+      "source_file": "standard_diagnostic_path_synthesis.py",
+      "source_sha256": "12aef2fc1862ef0b3d98215dc6a79c3d39f9d6d9e2862ea8687245be9048ecd0",
+      "target_relative_to_new_active_cli": "standard_diagnostic_path_synthesis.py"
+    },
+    {
+      "action": "replace_exact_predecessor_in_new_release_only",
+      "exact_V136_prior_sha256": "bd8df93decd81f214a9c97bcd71e716e7f09d8c81739ef9011ea68d4a82b559e",
+      "source_file": "standard_ordinary_goal_diagnose.py",
+      "source_sha256": "ae18dd43b3f03b4fdfdd0f331de35ec1d6709e83ad7b2d1a50cbab97894c222f",
+      "target_relative_to_new_active_cli": "standard_ordinary_goal_diagnose.py"
+    },
+    {
+      "action": "replace_exact_predecessor_in_new_release_only",
+      "exact_V136_prior_sha256": "3fda77b6518df4e2133dd5841e3f9ac21a530fd1b1005d29b8311470a766adeb",
+      "source_file": "standard_goal_diagnose.py",
+      "source_sha256": "061e05b9b468089c42e95b9896700bcadacfa6ee6b75cec0f1ff1876419d7843",
+      "target_relative_to_new_active_cli": "standard_goal_diagnose.py"
+    }
+  ],
+  "revision": "V138",
+  "schema": "bind.diagnostic-path-synthesis.source-addon-v1",
+  "status": "independently_reviewed_source_only_not_installed"
+}

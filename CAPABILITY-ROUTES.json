@@ -71,7 +71,7 @@
       "update"
     ]
   },
-  "current_goal_status_doc": "v24/docs/GOAL-PROGRESS-V136-V137.zh-CN.md",
+  "current_goal_status_doc": "v24/docs/GOAL-PROGRESS-V138-V139.zh-CN.md",
   "current_verified_physical": {
     "actual_file_count_including_six_wrappers": 6985,
     "automatic_authority_migration": false,
@@ -111,11 +111,11 @@
   "goal_status_doc": "v24/docs/GOAL-MAP-V130.zh-CN.md",
   "language_standard": "bind-0.1",
   "latest_source_addon": {
-    "docs": "v24/bind-v137-derived-c-value-target/README.zh-CN.md",
+    "docs": "v24/bind-v139-aggregate-c-roundtrip/README.zh-CN.md",
     "included_in_latest_verified_physical": false,
     "language_standard_unchanged": true,
-    "revision": "V137",
-    "source": "v24/bind-v137-derived-c-value-target/emit_c_value.py"
+    "revision": "V139",
+    "source": "v24/bind-v139-aggregate-c-roundtrip/lower.py"
   },
   "prior_source_addon_v134": {
     "docs": "v24/bind-v134-table-alignment-library-catalog/README.zh-CN.md",
@@ -130,6 +130,13 @@
     "language_standard_unchanged": true,
     "revision": "V135",
     "source": "v24/bind-v135-fixed-structured-state/structured_ssa.py"
+  },
+  "prior_source_addon_v137": {
+    "docs": "v24/bind-v137-derived-c-value-target/README.zh-CN.md",
+    "included_in_latest_verified_physical": false,
+    "language_standard_unchanged": true,
+    "revision": "V137",
+    "source": "v24/bind-v137-derived-c-value-target/emit_c_value.py"
   },
   "prior_verified_checkpoint_v132": {
     "automatic_authority_migration": false,
@@ -763,6 +770,40 @@
         "Actual complete exact V136 scoped install; independent readable rules and explicit real returned review token, original approval, fresh paths. No user library-dir/lock needed for supported catalogue use."
       ],
       "task": "从空目录写短文本及可读独立规则，自动准备精确多库"
+    },
+    {
+      "availability": "actual_independent_source_projection_not_installed",
+      "docs": [
+        "v24/bind-v138-diagnostic-path-synthesis/README.zh-CN.md",
+        "v24/bind-v138-diagnostic-path-synthesis/DEPENDENCY-SCOPE.json"
+      ],
+      "evidence": "Fresh actual 118-definition research compiler, 4 grammar candidates generated from actual structure independent of expected answer; 20 actual Source/IR evaluations, one exact MATCH across five independent goals, original full candidate Gate2. Separately expressly authorized original sealed V134 commit accepted same new research r2 and all five actual goals verified, 19794 old stable identities and history preserved plus5, E_STALE replay. 6 actual negative controls.",
+      "id": "diagnostic_path_synthesis_v138",
+      "limits": [
+        "Finite admitted return/path structure and grammar; dynamic locals/internal bounded trace UNKNOWN, weak alternative ambiguity not tested; no autonomous commit or production authority, not installed in V136."
+      ],
+      "next_readonly_query": null,
+      "requirements": [
+        "Independently verified separate source projection with exact existing ordinary GraphMove current Pin, exact approved GoalStore and original policy; never overwrite existing toolchain or migrate old projects."
+      ],
+      "task": "独立目标下的有限自动诊断路径合成"
+    },
+    {
+      "availability": "actual_source_only_bounded_acyclic_aggregate_roundtrip",
+      "docs": [
+        "v24/bind-v139-aggregate-c-roundtrip/README.zh-CN.md",
+        "v24/bind-v139-aggregate-c-roundtrip/DEPENDENCY-SCOPE.json"
+      ],
+      "evidence": "Actual official GCC14 raw/SSA and libclang19 rederive fresh graphs from original C and one add→sub edit without old semantic map; 154 real C/Source VM/checked IR full results/traps match independent expected, 21 actual behavior changes. Clean subset reruns compiler and seven checked artifacts per variant byte-exact, not renewed154 execution.",
+      "id": "aggregate_c_roundtrip_v139",
+      "limits": [
+        "Initialized by-value list u8 n≤16385 external domain, checked index/arithmetic, complete record, acyclic closed selected function only; no generic pointers/ABI/native/full V137/Linux or C fuel equivalence."
+      ],
+      "next_readonly_query": null,
+      "requirements": [
+        "Exact V130 trusted original check tools, actual GCC14 and libclang19 headers/toolchain pins, fresh separately selected paths and verified source recipe. No production or Store."
+      ],
+      "task": "真实生成 C 的 checked 算术编辑重新导回新 Bind 图"
     }
   ],
   "schema": "bind.current-capability-routes.navigation-v1",
@@ -782,7 +823,9 @@
       "V134 ordinary library catalog integration",
       "V135 fixed C structured state source addon",
       "V137 derived C value target",
-      "V136 automatic exact catalogue cold text"
+      "V136 automatic exact catalogue cold text",
+      "V138 bounded diagnostic path synthesis source addon",
+      "V139 bounded aggregate C roundtrip source addon"
     ],
     "core_source_revision": "V122",
     "last_delivered_verified_physical": "V136",
