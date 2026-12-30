@@ -692,8 +692,8 @@
     {
       "public_path": "v24/bind-public-cli-release-v112-next/PROJECT-GUIDE-FACTS.json",
       "installed_relative_path": "bind-public-cli-release-v112-next/PROJECT-GUIDE-FACTS.json",
-      "sha256": "d0979a677de6639193a960e5897ecf307b5eb875a92bfa48f047277490dcde0c",
-      "bytes": 79306,
+      "sha256": "8c2c42cabb330d6c0e832f94422a7db5ee1358132f8fe8572759dd19b3c0d439",
+      "bytes": 79338,
       "mode": "0o644"
     },
     {
