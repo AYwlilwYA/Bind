@@ -350,6 +350,30 @@
         "v24/bind-v126-readonly-acyclic-reverse/reverse_acyclic.py"
       ],
       "task": "已证明的有限无环 Bind 图生成可读 C 并重新导入"
+    },
+    {
+      "after_install_query": [
+        "{BIND}",
+        "standard-goal-diagnose",
+        "--help"
+      ],
+      "availability": "source_addon_requires_new_authentic_install_not_shipped",
+      "docs": [
+        "v24/bind-v127-ordinary-goal-coverage/README.zh-CN.md",
+        "v24/bind-v127-ordinary-goal-coverage/DEPENDENCY-SCOPE.json",
+        "v24/bind-v124-ordinary-goal-diagnose/README.zh-CN.md"
+      ],
+      "evidence": "Actual max0 8/8 old, 37/48 observed; max1 8/8 old plus one actual new witness 147 steps, 40/48 observed, 8 unknown; five reports each byte-exact prior direct original run; no new approval/full Gate/CAS.",
+      "id": "goal_ordinary_explicit_coverage_v127",
+      "limits": [
+        "Original --branch-domain default prints next command only; actual execute requires separate --execute-coverage, no --case/repair, <=8 old approved cases, trace<=640, default0 new search, explicitly max1. Original finite model actual evidence; not full Gate/CAS. New suggested expected:null REQUIRED_NOT_APPROVED. Checkpointed quiescent trusted local independent GoalStore; legacy logical read not SQLite mode=ro, no WAL/journal/recovery/crossDB atomic guarantee. No formal V127 installation proof."
+      ],
+      "next_readonly_query": null,
+      "requirements": [
+        "Separate authentic verified new active CLI projection exact two-module pair and manifest; original V116 physical runtime/GoalStore/branch tools; exact ordinary single-root GraphMove current Pin; actual independently approved typed-match GoalStore, original origin and explicit reviewed finite domain"
+      ],
+      "same_existing_cli_command": "standard-goal-diagnose",
+      "task": "普通工程同一目标诊断命令：明确运行有限预测/实际覆盖"
     }
   ],
   "schema": "bind.current-capability-routes.navigation-v1",
@@ -358,12 +382,13 @@
       "V123 C span5",
       "V124 ordinary goal diagnose",
       "V125 reverse C",
-      "V126 independently proved acyclic reverse C"
+      "V126 independently proved acyclic reverse C",
+      "V127 explicit finite coverage on same ordinary goal diagnose CLI"
     ],
     "core_source_revision": "V122",
     "last_delivered_verified_physical": "V116",
-    "main": "f9a835119ece8e97f5de2744b0f094cd57683012",
-    "note": "prior public V125 index basis plus V126 actual source addon, not later updated navigation HEAD",
-    "tree": "48d9cddd23b2f54000f0890851682e3ec7ec37a5"
+    "main": "c686145f98bcbfee7ea49029ddcd16ef7c8aea9b",
+    "note": "prior public V126 basis plus V127 actual source addon, not later updated navigation HEAD",
+    "tree": "a0d89be02beaf47242176705220a9e12646cc758"
   }
 }
