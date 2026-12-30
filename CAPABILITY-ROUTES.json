@@ -71,7 +71,7 @@
       "update"
     ]
   },
-  "current_goal_status_doc": "v24/docs/GOAL-PROGRESS-V134.zh-CN.md",
+  "current_goal_status_doc": "v24/docs/GOAL-PROGRESS-V135.zh-CN.md",
   "current_verified_physical": {
     "automatic_authority_migration": false,
     "docs": "v24/bind-v134-table-alignment-library-catalog/README.zh-CN.md",
@@ -104,6 +104,13 @@
   "goal_status_doc": "v24/docs/GOAL-MAP-V130.zh-CN.md",
   "language_standard": "bind-0.1",
   "latest_source_addon": {
+    "docs": "v24/bind-v135-fixed-structured-state/README.zh-CN.md",
+    "included_in_latest_verified_physical": false,
+    "language_standard_unchanged": true,
+    "revision": "V135",
+    "source": "v24/bind-v135-fixed-structured-state/structured_ssa.py"
+  },
+  "prior_source_addon_v134": {
     "docs": "v24/bind-v134-table-alignment-library-catalog/README.zh-CN.md",
     "included_in_latest_verified_physical": true,
     "language_standard_unchanged": true,
@@ -666,6 +673,23 @@
         "Actual V134 complete verified toolchain for ordinary catalog-only prepare/run; existing V133 detached source path retained for exact V130. No overwrite/host access."
       ],
       "task": "复合键双快照稳定对齐与库存数量变化"
+    },
+    {
+      "availability": "actual_source_only_fixed_dependency_subset_reproduction",
+      "docs": [
+        "v24/bind-v135-fixed-structured-state/README.zh-CN.md",
+        "v24/bind-v135-fixed-structured-state/DEPENDENCY-SCOPE.json"
+      ],
+      "evidence": "127 original C/independent model/Bind Source VM/IR full 32-cell state equal, 31 success/96 value failures, 2 actual invalid contract E_BOUNDS; independent clean exact source subset freshly compiled dumps / 10 graph IR and receipt identities exact; no fresh full matrix claimed.",
+      "id": "fixed_c_structured_state_v135",
+      "limits": [
+        "fixed actual C origin, initialized valid 32 cells, restricted logical pointer source/offset; no general C/raw ABI/native/SQLite/full Linux/reverse or arbitrary resource and fuel claims."
+      ],
+      "next_readonly_query": null,
+      "requirements": [
+        "Exact public sources with pinned GCC14/cc1/system headers, actual V130 physical V37 core, execute explicit README with fresh output path. No output is an accepted Store or approval."
+      ],
+      "task": "固定真实C结构字段、局部别名与失败时完整状态转换"
     }
   ],
   "schema": "bind.current-capability-routes.navigation-v1",
@@ -682,7 +706,8 @@
       "V131 fixed C codec import",
       "V132 independent rule epoch review and exact V130 checkpoint",
       "V133 compound key alignment",
-      "V134 ordinary library catalog integration"
+      "V134 ordinary library catalog integration",
+      "V135 fixed C structured state source addon"
     ],
     "core_source_revision": "V122",
     "last_delivered_verified_physical": "V132",
