@@ -1,4 +1,4 @@
-# 今天该用哪个 Bind？（V134 当前实际安装更新、V135 转换源码，标准 Bind 0.1）
+# 今天该用哪个 Bind？（V134 当前实际安装更新、V135/V137 转换源码，标准 Bind 0.1）
 
 **V132 工具包可继续用于新工程；V134 当前范围工具链已实际从精确 V132 独立增量更新验证（[约6 MB更新源码与说明](v24/bind-v134-table-alignment-library-catalog/CHECKPOINT-V132-V134.zh-CN.md)；本仓库不提供完整物理包或公开二进制）。V130 原完整包仍可独立使用。** 已验证由精确 V130 全新解压、应用约 6 MB [V132 独立 checkpoint](v24/bind-v132-epoch-rule-review/README.zh-CN.md)，原安装不覆盖。新普通规则时期审阅已真实通过。GitHub 基础 CLI 源码 V122，V130/V132/V134 的物理工具链与独立 V131 源码附加能力分开；没有把旧工程 locator 自动迁移。仍是冻结 Bind 0.1。
 
@@ -20,6 +20,8 @@
 | 两份库存快照或订单表按复合键对齐 | V134 已验证的普通目录 `project library find Alignment` / `inspect` / `plan` / `prepare` / `run`；V133 原源包与历史证据保持 | [V134 实际目录](v24/bind-v134-table-alignment-library-catalog/README.zh-CN.md) · [库存对账](v24/bind-v133-stdlib-table-alignment/README.zh-CN.md)，两侧重复完整拒绝、保留原行号与顺序，无宿主写入 |
 
 | 转换固定真实 C 结构体字段状态、保留失败前写入 | V135 独立源码 addon，精确 V130 物理工具包与 GCC14原依赖 | [V135 实际127四路及 clean 子集复现](v24/bind-v135-fixed-structured-state/README.zh-CN.md)，完整32单元，非任意指针/原生/SQLite运行 |
+
+| 把已检查的完整值状态 Bind 图导出普通 C | V137 独立源码 addon，先精确 V135 checked input，再生成 GNU C11 | [V137 实际127完整状态及六负控](v24/bind-v137-derived-c-value-target/README.zh-CN.md)，直接标签、非任意 ABI/反向重新导入 |
 
 ## 有已核验工具包时：只需先问三个问题
 

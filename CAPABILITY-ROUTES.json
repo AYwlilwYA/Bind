@@ -71,7 +71,7 @@
       "update"
     ]
   },
-  "current_goal_status_doc": "v24/docs/GOAL-PROGRESS-V135.zh-CN.md",
+  "current_goal_status_doc": "v24/docs/GOAL-PROGRESS-V137.zh-CN.md",
   "current_verified_physical": {
     "actual_file_count_including_six_wrappers": 6455,
     "automatic_authority_migration": false,
@@ -111,11 +111,11 @@
   "goal_status_doc": "v24/docs/GOAL-MAP-V130.zh-CN.md",
   "language_standard": "bind-0.1",
   "latest_source_addon": {
-    "docs": "v24/bind-v135-fixed-structured-state/README.zh-CN.md",
+    "docs": "v24/bind-v137-derived-c-value-target/README.zh-CN.md",
     "included_in_latest_verified_physical": false,
     "language_standard_unchanged": true,
-    "revision": "V135",
-    "source": "v24/bind-v135-fixed-structured-state/structured_ssa.py"
+    "revision": "V137",
+    "source": "v24/bind-v137-derived-c-value-target/emit_c_value.py"
   },
   "prior_source_addon_v134": {
     "docs": "v24/bind-v134-table-alignment-library-catalog/README.zh-CN.md",
@@ -123,6 +123,13 @@
     "language_standard_unchanged": true,
     "revision": "V134",
     "source": "v24/bind-v134-table-alignment-library-catalog/source/library_project.py"
+  },
+  "prior_source_addon_v135": {
+    "docs": "v24/bind-v135-fixed-structured-state/README.zh-CN.md",
+    "included_in_latest_verified_physical": false,
+    "language_standard_unchanged": true,
+    "revision": "V135",
+    "source": "v24/bind-v135-fixed-structured-state/structured_ssa.py"
   },
   "prior_verified_checkpoint_v132": {
     "automatic_authority_migration": false,
@@ -697,6 +704,23 @@
         "Exact public sources with pinned GCC14/cc1/system headers, actual V130 physical V37 core, execute explicit README with fresh output path. No output is an accepted Store or approval."
       ],
       "task": "固定真实C结构字段、局部别名与失败时完整状态转换"
+    },
+    {
+      "availability": "actual_source_only_fixed_value_target",
+      "docs": [
+        "v24/bind-v137-derived-c-value-target/README.zh-CN.md",
+        "v24/bind-v137-derived-c-value-target/DEPENDENCY-SCOPE.json"
+      ],
+      "evidence": "127 actual full 32-cell state outcomes match C/oracle/Bind source/IR, 6 negative controls, real /dev/full corrected from rc0 to rc71, actual GCC14 UBSan and bounded compiler stack aggregate198888 B; clean exact five-file source subset regenerates corrected C, not recompilation or full case matrix.",
+      "id": "derived_c_value_target_v137",
+      "limits": [
+        "Fixed admitted graph 3 closed functions, bounded record/list and checked operations; no general C, original fuel equivalence, actual raw ABI, reverse reimport, atomic output, native Bind, or complete Linux/SQLite."
+      ],
+      "next_readonly_query": null,
+      "requirements": [
+        "Use exact V135 checked graph outputs and verified V130 physical core/header; follow public README with new separate output, no accepted Store or approval."
+      ],
+      "task": "已检查结构态图直接派生普通 C 执行目标"
     }
   ],
   "schema": "bind.current-capability-routes.navigation-v1",
@@ -714,7 +738,8 @@
       "V132 independent rule epoch review and exact V130 checkpoint",
       "V133 compound key alignment",
       "V134 ordinary library catalog integration",
-      "V135 fixed C structured state source addon"
+      "V135 fixed C structured state source addon",
+      "V137 derived C value target"
     ],
     "core_source_revision": "V122",
     "last_delivered_verified_physical": "V134",
