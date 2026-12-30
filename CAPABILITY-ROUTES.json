@@ -330,6 +330,26 @@
         "v24/bind-v125-readonly-span-reverse/reverse_readonly.py"
       ],
       "task": "已核验 Bind 图生成自然 C/再导入"
+    },
+    {
+      "availability": "standalone_exact_v116_toolchain_and_current_proof_required",
+      "docs": [
+        "v24/bind-v126-readonly-acyclic-reverse/README.zh-CN.md",
+        "v24/bind-v126-readonly-acyclic-reverse/DEPENDENCY-SCOPE.json"
+      ],
+      "evidence": "Original 105 cases seven routes, edited 105 cases six routes exact typed u32; 90 changed 15 unchanged; independently checked one-past graph refused by reverse proof with no C output or invalid C execution.",
+      "id": "c_reverse_acyclic_v126",
+      "limits": [
+        "One pure single root, two immutable byte spans and u32 input/result; <=32 reachable blocks, <=1 conditional, no loops; path-specific assigned/type/strict byte bound proof, unproved operation refused; no old origin whitelist, no arbitrary reverse/native/invalid-domain trap/fuel equivalence/Store/approval or complete install"
+      ],
+      "next_readonly_query": null,
+      "requirements": [
+        "Exact authentic V116 CLI and original V37 core, V123 admission pair, V125 captured exact structural codec; explicit actual current graph and canonical C contract/PortID with raw SHA; fresh current source and independent IR check plus path proof"
+      ],
+      "scripts": [
+        "v24/bind-v126-readonly-acyclic-reverse/reverse_acyclic.py"
+      ],
+      "task": "已证明的有限无环 Bind 图生成可读 C 并重新导入"
     }
   ],
   "schema": "bind.current-capability-routes.navigation-v1",
@@ -337,12 +357,13 @@
     "additive_source_components": [
       "V123 C span5",
       "V124 ordinary goal diagnose",
-      "V125 reverse C"
+      "V125 reverse C",
+      "V126 independently proved acyclic reverse C"
     ],
     "core_source_revision": "V122",
     "last_delivered_verified_physical": "V116",
-    "main": "3d1e317899c2d2ae44a822340990c9f3e1d2c09d",
-    "note": "snapshot used to compile navigation, not HEAD of later navigation update",
-    "tree": "8a5fa4742d317e90f023760fcccf57dddd26e22f"
+    "main": "f9a835119ece8e97f5de2744b0f094cd57683012",
+    "note": "prior public V125 index basis plus V126 actual source addon, not later updated navigation HEAD",
+    "tree": "48d9cddd23b2f54000f0890851682e3ec7ec37a5"
   }
 }

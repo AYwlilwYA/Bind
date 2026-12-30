@@ -1,6 +1,6 @@
 # Bind
 
-**面向 AI 和人的对象图语言。统一冻结标准 Bind 0.1；当前核心 CLI 源码 V122，最新源码附加能力 V125，最后已完整验收交付的实物工具包 V116。**
+**面向 AI 和人的对象图语言。统一冻结标准 Bind 0.1；当前核心 CLI 源码 V122，最新源码附加能力 V126，最后已完整验收交付的实物工具包 V116。**
 
 [今天该用哪个工具？](CURRENT-TOOLS.md) · [AI 能力路线](CAPABILITY-ROUTES.json)
 
@@ -79,3 +79,7 @@ python3 v24/verify-v122-source.py
 [既有实际 V103 冷构建](v24/docs/CLOSED-FLOAT-SOURCE-STARTER-V103.zh-CN.md) 与 [V105 增量复现](v24/docs/NESTED-FLOAT-INCREMENTAL-SOURCE-STARTER-V105.zh-CN.md) 是历史实际范围，不是完整V122预装。公开仅自有源码、必要构建元数据与合成例，不含真实私人/第三方原代码及项目图、批准、数据库、Pin或实际二进制。
 
 仍未达到全通用语言成熟度：任意文本结构变更、效果高阶混合、完整跨平台与现有生态、复杂目标求证、长期大型软件的同模型Token强基线尚未全部覆盖。原 [MIT + NO CLAUDE License（MITNC-1.0）](LICENSE) 保持，不是 OSI 认证开放源代码许可证。
+
+## 有界无环 C 双向转换扩展（V126）
+
+[自编含分支的程序与局部修改复现](v24/bind-v126-readonly-acyclic-reverse/README.zh-CN.md)：当前图逐路径证明后生成自然 C、重新导入；原/改各 105 例一致，90 项变化、15 项不变，越界变体被拒绝且未输出 C。适用两个只读字节段、单条件分支及严格边界内的图；不代表完整 C 兼容或新安装包。

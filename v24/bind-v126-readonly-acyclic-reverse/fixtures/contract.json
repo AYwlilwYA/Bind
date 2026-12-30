@@ -1,0 +1,1 @@
+{"data":"data","length":"length","max_data_length":4096,"memory_precondition":"initialized readable unchanged during call; readonly alias allowed","port_ids":{"data":"port:1","seed":"port:2","table":"port:3"},"project_id":"SpanExample","schema":"bind-c-acyclic-readonly-contract-v1","seed":"seed","symbol":"head_tail","table":"table","table_extent":256,"unit_id":"HeadTail"}

@@ -1,0 +1,103 @@
+{
+  "candidate_scope": "generic bounded acyclic current graph proof; no exact original graph hash or origin whitelist. Input/contract raw SHA supplied explicitly and actual independent source/IR checked. No project authority, approval, or native target.",
+  "historical_exact_abi64_source": {
+    "bytes": 774,
+    "git_blob": "36a2523e9339c30b773f971d015bffb53152504a",
+    "installed_relative_path": "bind-native-scalar-next/src/abi64.py",
+    "mode": "0o644",
+    "public_path": "v24/bind-native-scalar-next/src/abi64.py",
+    "sha256": "fffb9c49c142ecba5aa7650dc68ea01f7fd50b3931f66d9385673527aa3a9d3a",
+    "verification": "exact_old_pinned_physical_source_and_current_public_tree_path_and_blob_verified"
+  },
+  "language_standard": "bind-0.1",
+  "prior_addon_sources": [
+    {
+      "bytes": 8385,
+      "mode": "0o644",
+      "public_path": "v24/bind-v123-readonly-span5/borrowed5/borrowed5_admission.py",
+      "sha256": "9532cf8bf39e1a4d45553a3b51da4414a94ca35d471b2cad0b34c2909754f990"
+    },
+    {
+      "bytes": 4272,
+      "mode": "0o644",
+      "public_path": "v24/bind-v123-readonly-span5/borrowed5/borrowed5_source_admission.py",
+      "sha256": "2adfa8d034e5a1b30ecef9572bdeb995e6250fb2be4c7935f600c69cee922bae"
+    },
+    {
+      "bytes": 29317,
+      "mode": "0o644",
+      "public_path": "v24/bind-v125-readonly-span-reverse/reverse_readonly.py",
+      "scope": "exact captured structural codec only; not old semantic renderer or origin whitelist",
+      "sha256": "bd77c765d2e4e8339ba0abfecc42dc0b6cf86f5d38d57be59b81b21e3198d2d2"
+    }
+  ],
+  "prior_physical_runtime_requirements": [
+    {
+      "bytes": 292801,
+      "git_blob": "0d3dea3d5c132d10bda7326c4218ac8bc66b5352",
+      "installed_relative_path": "bind-public-cli-release-v116-next/bind",
+      "mode": "0o755",
+      "public_path": "v24/bind-public-cli-release-v116-next/bind",
+      "public_path_verification": "root verified exact current tree path, Git blob mode100755 and raw physical SHA; historical CLI source, not complete executable kit",
+      "sha256": "5e40b9e4f93ef6ba10f4f685d9e5c8a3321e8842a9fe69403b06d372f0446bc7"
+    },
+    {
+      "installed_relative_path": "bind-v37-flow-fix/bind-core-flow-fix",
+      "scope": "actual original independent checker, not supplied by source-only release",
+      "sha256": "72505742891ee17969691164a8c8d711dd17690e85184164daa7f55d9fc9f6c8"
+    }
+  ],
+  "prior_selected_exact_sources": [
+    {
+      "bytes": 21420,
+      "installed_relative_path": "bind-public-cli-release-v122-next/standard_direct_large.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v122-next/standard_direct_large.py",
+      "sha256": "2cd8e8ccbeb450fc5507bad493c531cadbbaacde67ecbd85c42b8db574bb0d08"
+    },
+    {
+      "bytes": 28518,
+      "installed_relative_path": "bind-public-cli-release-v122-next/standard_large_project.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v122-next/standard_large_project.py",
+      "sha256": "8313dd3fe0b03535e23ed60cfecf8d9e7e023bb624f6d8be8a1fe4fd667644ae"
+    },
+    {
+      "bytes": 3457,
+      "installed_relative_path": "bind-public-cli-release-v122-next/standard_bundle_nodes.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v122-next/standard_bundle_nodes.py",
+      "sha256": "64d4dac83c8a11438666f7174a74e1655f1946e088c3319b3ccf0e2e06dde9f9"
+    },
+    {
+      "bytes": 5770,
+      "installed_relative_path": "bind-public-cli-release-v122-next/standard_semantic_nodes.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v122-next/standard_semantic_nodes.py",
+      "sha256": "4fb2c2ad4e7f5f5d18c95469705245e2a4f24524fd0f3b2fb4e96d2c5098e4c8"
+    },
+    {
+      "bytes": 7615,
+      "installed_relative_path": "bind-public-cli-release-v122-next/direct_translation_candidate.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v122-next/direct_translation_candidate.py",
+      "sha256": "1378c7c0149a4f1781533c9b468ab185611653cff2f4728b3a9b7745dd8dc769"
+    },
+    {
+      "bytes": 8783,
+      "installed_relative_path": "bind-public-cli-release-v122-next/normalize_translation_candidate.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-public-cli-release-v122-next/normalize_translation_candidate.py",
+      "sha256": "b3f3f75e4a2f5e8dbadacc9f0335735098c647c2abf20fc6efaa1ed014c28dd9"
+    },
+    {
+      "bytes": 11131,
+      "installed_relative_path": "bind-v93-freestanding-width-object/freestanding_admission.py",
+      "mode": "0o644",
+      "public_path": "v24/bind-v93-freestanding-width-object/freestanding_admission.py",
+      "sha256": "286d5dc1a060a715063eed297c270114f581f0801db396882333ff59aa99ca80"
+    }
+  ],
+  "schema": "bind.v126.readonly-acyclic-reverse.dependencies-v1",
+  "transitive_scope": "Exact originally verified installed CLI/runtime and V123 dependent source/core, exact GCC/cc1 for forward import/reimport. No complete runtime build closure from GitHub checkout."
+}
