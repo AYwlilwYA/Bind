@@ -1,0 +1,4 @@
+# Independent expectations, chosen without running the program.
+case("positive", a=2, b=3, expected=10)
+case("negative", a=-4, b=1, expected=-6)
+case("zero", a=0, b=0, expected=0)

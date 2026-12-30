@@ -1,0 +1,4 @@
+# Independent synthetic rule: amount=max(0,subtotal), measure=half-open interval union length. Not observed from program.
+case("empty", items=[], subtotal=-5, expected={"amount":0,"measure":{"case":"Ok","value":0}})
+case("overlap", items=[{"start":0,"end":5},{"start":3,"end":10}], subtotal=8, expected={"amount":8,"measure":{"case":"Ok","value":10}})
+case("disjoint", items=[{"start":1,"end":4},{"start":6,"end":8}], subtotal=10, expected={"amount":10,"measure":{"case":"Ok","value":5}})

@@ -1,0 +1,9 @@
+# Bind text draft. Syntax is read as AST, never Python executed.
+def add(a: i64, b: i64) -> i64:
+    return a + b
+
+def twice(value: i64) -> i64:
+    return value * 2
+
+def main(a: i64, b: i64) -> i64:
+    return twice(value=add(a, b))

@@ -1,30 +1,29 @@
 # Bind
 
-**面向 AI 与人的对象图语言，当前实现 V114，统一冻结标准 Bind 0.1。**
+**面向 AI 和人的对象图语言，统一冻结标准 Bind 0.1，当前实现 V115。**
 
-程序本体是带稳定身份的对象图。修改定义，所有合法引用由同一事实连接；类型正确不表示真实业务正确。明确独立规则、当前版本及原 Gate 必须通过才能接受变更。
+程序本体是带稳定身份的对象图；可读文本是创建草案或当前图的投影。类型正确不代表独立业务正确。原独立 Gate、版本及事务必须通过，不能自动修改批准。
 
-## 当前真实大型软件进展
-- 同一真实233函数工程，独立新规则192项的原完整新鲜 Gate 与实际原生192项全部通过，15,611操作、11分区，整体260.092秒，不使用门禁缓存。
-- 新纯批量执行器实际相同192输入，源执行1.101秒、独立IR执行0.656秒，与原逐例完整结果及步数一致。另一个原独立转换阶段1.119秒；历史逐例双路91.651秒，阶段不同，不宣称全提交的速度倍数或省略业务门禁。真实192项原完整Gate只读重构精确相等，完整 verify28.558秒；明确新隔离8项旧/新Gate仅新增两个组件身份，旧工程不迁移。
-- 同一 Store 的独立新规则版本：实际合成工程 r1→r2→r3，每版3项，原批准与历史保持，五种事务故障均回滚，实际竞争提交过期拒绝。仅显式版本提交与只读核对，不自动迁移或普通纪元内编辑。
-- 完整锁修复普通 URL 引用组合：实际 Gate9、独立IR9、原生Gate9和独立原生9全通过，错误业务结果拒绝；无网络或宿主授权。
-- 实际完整源与IR流程轨迹核验：真实项目同值不同流程可判断新流程冲突；通用定点整数内部观察器以5个正确、两个同值错误过程与截断负例真实验证，未知不猜。
+## 从零开始，不手写程序 JSON
 
-**尚非成熟通用语言：** 完整通用高阶原生、多语言/全平台生态、生产级IDE、任意业务证明、大型软件长期同Token优势仍未完成。
+[文本双库入门](v24/bind-v150-text-bootstrap/START.zh-CN.md) · [零基础](v24/bind-v115-docs/START-HERE-V115.zh-CN.md)。
 
-[十四项目标当前状态](v24/bind-v114-docs/GOAL-MAP-V114.zh-CN.md) · [从零开始](v24/bind-v114-docs/START-HERE-V114.zh-CN.md)
+本版实测从独立文本及可读规则建立本地三函数与真实 Interval+Ordered 两库工程，原完整独立 Gate3各过；原规则审阅产生可复制接受令牌及命令，不需要手算SHA或选择内部profile。简洁库签名类型引用生成同一规范图、IR和锁。原始 node-edit 工程不用删库重建；普通 default/graph/两库项目文本编辑目前明确单一同型字面值，复用原节点与签名接口并保持同一 Store。成功回执明确 base_program / head_program，保留旧 program/new_program；旧 Pin 停止执行时正确拒绝。原查询字节预算不被附加字段偷偷突破。
 
-## 最新 V114
-- [源码与实际证据范围](v24/docs/V114-SOURCE-PREVIEW.zh-CN.md) · [编译器与编辑器](v24/bind-public-cli-release-v114-next/) · [冻结规范](v24/bind-v114-docs/BIND-0.1-STANDARD.zh-CN.md) · [独立十四项目标原文](v24/bind-v114-docs/LANGUAGE-GOALS.md) · [源码校验](v24/SOURCE-LOCK-V114.json)
+## 源码环境与帮助
 
-## 第一次从源码运行
-实际独立验证的 [V103 冷构建源码 Starter](v24/docs/CLOSED-FLOAT-SOURCE-STARTER-V103.zh-CN.md)；从该本地冷建环境实际增量复现V105原生闭包：[V105 有限原生源码增量复现](v24/docs/NESTED-FLOAT-INCREMENTAL-SOURCE-STARTER-V105.zh-CN.md)。V114新候选从旧已验证依赖实现增量构建，不是全量V114源码冷安装。
+bind --help 的独立实际对照由25744字符降为535字符；完整旧帮助可用 bind --help-full，原直接子命令及分组导航保留。源码预览无安装清单时，bind project guide 提供实际命令帮助，不谎称安装/运行；损坏清单严格拒绝。
+
+[源码本地构建与普通多库开发](v24/bind-v115-source-local/README.md)：已实际从97份精确已审查公开源使用本机 GCC14.2 重新构建独立核心，真实 Binary + Varint 普通锁定项目原Gate3及同Store r2叶改原Gate3。用户 GCC12.2 未在本环境测试。当前源码本地入口采用独立显式引擎身份，不是旧官方 Pin 替换，仍需显式 package/lock/独立策略；完整安装冷文本路径与本地源码冷文本路径合流尚待覆盖。
+
+[本版源码及实测范围](v24/docs/V115-SOURCE-PREVIEW.zh-CN.md) · [14项原目标与当前状态](v24/bind-v115-docs/GOAL-MAP-V115.zh-CN.md) · [原冻结标准](v24/bind-v115-docs/BIND-0.1-STANDARD.zh-CN.md) · [当前CLI源码](v24/bind-public-cli-release-v115-next/) · [精确源清单](v24/SOURCE-LOCK-V115.json)。
+
+## 源码身份校验
 
 ```sh
-python3 v24/verify-v114-source.py
+python3 v24/verify-v115-source.py
 ```
 
-[历史 V80 已验证源码入门](v24/docs/PURE-SOURCE-STARTER-V80.zh-CN.md) · [工具链要求](v24/docs/SOURCE-TOOLCHAIN.zh-CN.md)。新目录，不覆盖旧工程或迁移旧批准。
+[既有实际 V103 冷构建](v24/docs/CLOSED-FLOAT-SOURCE-STARTER-V103.zh-CN.md) 与 [V105 增量复现](v24/docs/NESTED-FLOAT-INCREMENTAL-SOURCE-STARTER-V105.zh-CN.md) 是历史实际范围，不是完整V115预装。公开仅自有源码、必要构建元数据与合成例，不含真实私人/第三方原代码及项目图、批准、数据库、Pin或实际二进制。
 
-仅公开原创源、必要构建锁、合成示例和文档，不含用户项目、第三方实际源码/图、私有数据库、业务批准或预编译运行时。原 [MIT + NO CLAUDE License（MITNC-1.0）](LICENSE) 保持，源码可用，不是 OSI 认证开放源代码许可证。
+仍未达到全通用语言成熟度：任意文本结构变更、效果高阶混合、完整跨平台与现有生态、复杂目标求证、长期大型软件的同模型Token强基线尚未全部覆盖。原 [MIT + NO CLAUDE License（MITNC-1.0）](LICENSE) 保持，不是 OSI 认证开放源代码许可证。

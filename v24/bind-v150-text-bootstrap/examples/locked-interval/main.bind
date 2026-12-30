@@ -1,0 +1,9 @@
+use("Bind.Interval.I64@1::measure", "measure_intervals")
+
+def nonnegative(subtotal: i64) -> i64:
+    if subtotal < 0:
+        return 0
+    return subtotal
+
+def main(items: Param("measure_intervals", "items"), subtotal: i64) -> Record(amount=i64, measure=Returns("measure_intervals")):
+    return {"amount": nonnegative(subtotal=subtotal), "measure": measure_intervals(items=items)}
