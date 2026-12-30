@@ -71,25 +71,19 @@
       "update"
     ]
   },
-  "current_goal_status_doc": "v24/docs/GOAL-PROGRESS-V137.zh-CN.md",
+  "current_goal_status_doc": "v24/docs/GOAL-PROGRESS-V136-V137.zh-CN.md",
   "current_verified_physical": {
-    "actual_file_count_including_six_wrappers": 6455,
+    "actual_file_count_including_six_wrappers": 6985,
     "automatic_authority_migration": false,
-    "base_release": "V132",
-    "checkpoint_archive_bytes": 6310766,
-    "checkpoint_archive_sha256": "984a1d628a4be462efed6ab5ff86d4a5ec41d6f55a5fcf8525142a538b7f9f16",
-    "checkpoint_docs": "v24/bind-v134-table-alignment-library-catalog/CHECKPOINT-V132-V134.zh-CN.md",
-    "checkpoint_helper_sha256": "6f34eae08c4f7f7d89f736d7c483d20c28490a8a49899f14d689a4f90ea7bb4c",
-    "docs": "v24/bind-v134-table-alignment-library-catalog/README.zh-CN.md",
-    "formal_sha256": "16ed2034037742ab28b5396ea64411b7260d1e5f1cd0e7c925adba08011a1c47",
-    "fresh_extraction_and_actual_atomic_update_from_V132": true,
-    "note": "Actual independently verified scoped physical install: original V130 freshly extracted, official exact V132 update, then new actual V134 checkpoint to an absent path; catalog99, 6455 files and seven negative controls. No public binary download or project authority migration.",
+    "docs": "v24/bind-public-cli-release-v136-next/RELEASE-V136.md",
+    "formal_sha256": "bfbb94e504a46f4a046fa7242789a5ddb6c556b5d504791a87a198b34d1a7b33",
+    "note": "Actual independently verified V136 scoped install: automatic exact catalogue staging, original full review token, Gate6 twice and 580 stable identities, 26 controls, older routes retained. Latest previously delivered checkpoint is V134; no V136 public binary or migration.",
     "old_full_history_payload_verified": false,
     "platform": "Linux x86-64 exact current scoped install",
     "public_binary_download": false,
-    "release": "V134",
-    "scope_sha256": "10ab4fdfc6bb6da04a7e38a9651e1ac4570af21b7000068766d85677f78b40ec",
-    "selected_files": 6449,
+    "release": "V136",
+    "scope_sha256": "7824aaf294bac486e03ea58a223b82b81c75b5aba5c3eb80c0414e7738d0b62d",
+    "selected_files": 6979,
     "standard": "bind-0.1"
   },
   "edit_authority": {
@@ -146,6 +140,26 @@
     "release": "V132",
     "scope_sha256": "8671a2c045010b77be065901cc988d883eb5dc6f57208839d2b9f4dd1dc6011d",
     "selected_files": 5901,
+    "standard": "bind-0.1"
+  },
+  "prior_verified_checkpoint_v134": {
+    "actual_file_count_including_six_wrappers": 6455,
+    "automatic_authority_migration": false,
+    "base_release": "V132",
+    "checkpoint_archive_bytes": 6310766,
+    "checkpoint_archive_sha256": "984a1d628a4be462efed6ab5ff86d4a5ec41d6f55a5fcf8525142a538b7f9f16",
+    "checkpoint_docs": "v24/bind-v134-table-alignment-library-catalog/CHECKPOINT-V132-V134.zh-CN.md",
+    "checkpoint_helper_sha256": "6f34eae08c4f7f7d89f736d7c483d20c28490a8a49899f14d689a4f90ea7bb4c",
+    "docs": "v24/bind-v134-table-alignment-library-catalog/README.zh-CN.md",
+    "formal_sha256": "16ed2034037742ab28b5396ea64411b7260d1e5f1cd0e7c925adba08011a1c47",
+    "fresh_extraction_and_actual_atomic_update_from_V132": true,
+    "note": "Actual independently verified scoped physical install: original V130 freshly extracted, official exact V132 update, then new actual V134 checkpoint to an absent path; catalog99, 6455 files and seven negative controls. No public binary download or project authority migration.",
+    "old_full_history_payload_verified": false,
+    "platform": "Linux x86-64 exact current scoped install",
+    "public_binary_download": false,
+    "release": "V134",
+    "scope_sha256": "10ab4fdfc6bb6da04a7e38a9651e1ac4570af21b7000068766d85677f78b40ec",
+    "selected_files": 6449,
     "standard": "bind-0.1"
   },
   "prior_verified_standalone": {
@@ -721,6 +735,28 @@
         "Use exact V135 checked graph outputs and verified V130 physical core/header; follow public README with new separate output, no accepted Store or approval."
       ],
       "task": "已检查结构态图直接派生普通 C 执行目标"
+    },
+    {
+      "availability": "actual_v136_ordinary_current_physical",
+      "docs": [
+        "v24/bind-public-cli-release-v136-next/RELEASE-V136.md"
+      ],
+      "evidence": "Original exact review token, actual 65 source/component identities and direct Alignment+transitive KeyIntegrity exact lock, real original Gate6 r1 and Gate6 same Store r2, all580 stable nodes; correct base/head Pin, 26 actual controls including real pre-init same-byte inode change E_STALE no init. Old explicit plan same, plain Gate1, Interval+Ordered plan and old source-local read-only plan exact.",
+      "id": "automatic_catalogue_cold_text_v136",
+      "limits": [
+        "Declared exact pure monomorphic catalogue roots/closure used by app; no auto business approval, old locator/policy/Pin migration, cross-file atomicity, or arbitrary library/provider. Review-owned stage no exact overwrite; explicit review removal may create another distinct stage without deleting previous."
+      ],
+      "next_readonly_query": [
+        "{BIND}",
+        "project",
+        "guide",
+        "--route",
+        "project/plan"
+      ],
+      "requirements": [
+        "Actual complete exact V136 scoped install; independent readable rules and explicit real returned review token, original approval, fresh paths. No user library-dir/lock needed for supported catalogue use."
+      ],
+      "task": "从空目录写短文本及可读独立规则，自动准备精确多库"
     }
   ],
   "schema": "bind.current-capability-routes.navigation-v1",
@@ -739,7 +775,8 @@
       "V133 compound key alignment",
       "V134 ordinary library catalog integration",
       "V135 fixed C structured state source addon",
-      "V137 derived C value target"
+      "V137 derived C value target",
+      "V136 automatic exact catalogue cold text"
     ],
     "core_source_revision": "V122",
     "last_delivered_verified_physical": "V134",

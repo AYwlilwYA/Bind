@@ -1,6 +1,6 @@
 # Bind
 
-**面向 AI 和人的对象图语言。统一冻结标准 Bind 0.1；基础 CLI 源码 V122，最新源码附加能力 V137，最新实际验收的独立 Linux x86-64 当前范围 V134（已实际验证从 V132 使用约6 MB 的独立增量更新）。**
+**面向 AI 和人的对象图语言。统一冻结标准 Bind 0.1；基础 CLI 源码 V122，最新源码附加能力 V137，最新实际验收的独立 Linux x86-64 当前范围 V136（V134 可使用已验证的 V132→V134 约6 MB独立更新；V136 更新包暂不在本仓库公开）。**
 
 [今天该用哪个工具？](CURRENT-TOOLS.md) · [AI 能力路线](CAPABILITY-ROUTES.json) · [V130 独立物理工具链验收](v24/docs/V130-PHYSICAL-CHECKPOINT.zh-CN.md) · [V132 规则审阅与独立增量更新](v24/bind-v132-epoch-rule-review/README.zh-CN.md)
 
@@ -12,9 +12,11 @@
 
 [V135 真实 C 结构化状态转换](v24/bind-v135-fixed-structured-state/README.zh-CN.md)：固定真实参数解析函数的127例，原C、独立模型、Bind VM、独立IR完整状态一致（含96个部分写入失败）；可由新鲜精确 GCC14 依赖子集重新生成同一图及IR。不是任意 C、原生 ABI、SQLite 或 Linux 完整移植，独立源码附加工具未纳入 V134 普通工具包。
 
-[V137 已检查结构化图派生普通 C](v24/bind-v137-derived-c-value-target/README.zh-CN.md)：由 V135 的真实3函数图直接生成 C 标签及静态类型值、无 opcode 分派器；GCC14/UBSan 实际127完整状态匹配，6个负控，输出失败真实返回71。仅精确已检查图、有限容量与闭合调用，非任意 C 反向重新导入、原生 ABI 或全部语言互转。独立源码 addon，未并入当前 V134 物理工具。
+[V137 已检查结构化图派生普通 C](v24/bind-v137-derived-c-value-target/README.zh-CN.md)：由 V135 的真实3函数图直接生成 C 标签及静态类型值、无 opcode 分派器；GCC14/UBSan 实际127完整状态匹配，6个负控，输出失败真实返回71。仅精确已检查图、有限容量与闭合调用，非任意 C 反向重新导入、原生 ABI 或全部语言互转。独立源码 addon，未并入当前 V136 物理工具。
 
 ## 从零开始，不手写程序 JSON
+
+**[V136 从短文本开始的真实双库工程](v24/bind-public-cli-release-v136-next/RELEASE-V136.md)**：写出精确 `use(...)` 与独立可读规则，普通 `project plan --text-source ... --rules-text ... --review ...` 自动生成准确依赖锁与库准备阶段，不再手工建库目录或传锁文件。原审阅 token、原 Gate6、原 Pin 字段保持；同 Store 编辑真实第二次 Gate6，580身份保留，26个实际拒绝对照。
 
 [文本双库入门](v24/bind-v150-text-bootstrap/START.zh-CN.md) · [零基础](v24/bind-v120-docs/START-HERE-V120.zh-CN.md)。
 
