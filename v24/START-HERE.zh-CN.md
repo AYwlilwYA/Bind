@@ -97,6 +97,8 @@ args(a=1, b=5)
 
 仓库目前公开源码与更新器，不提供可直接下载安装的完整 V145 Release 资产。即使有 [V144→V145 增量更新器](bind-v145-scoped-checkpoint/README.zh-CN.md)，仍需要另行取得准确的完整 V144 和对应更新 ZIP，不能从空目录开始装。请勿把更新器当安装器。
 
+**源码投影已实测 / 完整构建尚未验证：** [新的 Bind 源码学习入口](bind-source-local-bootstrap-draft/README.zh-CN.md) 适用于先准备正常完整 Git 克隆的 Linux x86-64 源码学习者。已在隔离无外网环境中，从已有的公开 Git 对象库精确生成 567 个文件（含原 97 项核心源码输入），并通过六项拒绝覆盖/缺失输入测试。只证明源码投影，不是完整 GitHub 冷启动或可运行安装；编译、首程序及独立样例 Gate 仍待真实验证。不要把源码 ZIP、投影目录或下述历史源码工具当成正式 V145 安装。
+
 如果你是已经会自行编译的 Linux 开发者，可参考历史 V122 的明确本机源码构建路线。这个过程不是零基础安装教程，也不是把 V122 构建结果充当正式 V145：
 
 1. 实际公开目录 `v24/bind-public-cli-release-v122-next/` 包含 [源码构建工具](bind-public-cli-release-v122-next/source_core_build.py) 和 [97项核心源码输入清单](bind-public-cli-release-v122-next/SOURCE-CORE-INPUTS.json)。真实源码需要 Linux x86-64、Python 3.11+、C11/C++20 编译器、make、POSIX shell、开发头、静态 zlib 库及编译链接工具。
