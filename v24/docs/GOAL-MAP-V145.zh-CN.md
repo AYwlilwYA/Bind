@@ -76,3 +76,12 @@
 3. **G09/G11/G12：有真实用户价值地扩大原生和异语言兼容。** 沿已证闭合 C 调用/自然循环扩展，逐个真正遇到的 ABI、效果、资源约束做通用规则，实际编译+运行而不只是模型。M01 自举、M02 Linux、M03 真实大型程序仍是原验证手段；Linux 0.12 原镜像只到初始化、43/61 C文件对象及一处 kernel_mktime 实际替换，不是整内核迁移、链接、启动。
 
 证据入口（各自保持实际版本范围）：[V145 当前实测](../bind-v145-docs/README.zh-CN.md)、[C 五函数实际转换](../bind-c-statement-args-five-function-research/README.zh-CN.md)、[V144 历史实测](../bind-v144-docs/README.zh-CN.md)、[V143 历史实物](V143-PHYSICAL-CHECKPOINT.zh-CN.md)、[V124 普通目标诊断](../bind-v124-ordinary-goal-diagnose/README.zh-CN.md)、[V127 显式有限覆盖](../bind-v127-ordinary-goal-coverage/README.zh-CN.md)、[V138 限定候选与实际修复](../bind-v138-diagnostic-path-synthesis/README.zh-CN.md)、[闭合两函数 C 研究](../bind-c-closed-aggregate-call-loop-research/README.zh-CN.md)、[真实 GCC12.2](../bind-v115-source-local/GCC12-SOURCE-LOCAL.zh-CN.md)、[原库目录](../bind-v134-table-alignment-library-catalog/README.zh-CN.md)。不新增业务批准、不发布私有测试材料、不声称任意平台或全部原目标完成。
+
+## 近期证据补记（已公开源码研究，不改变 V145 正式验收）
+
+上文 forest 的 87/104 和 JSON Patch 的 49 个源码/IR 是当时记录；目前新增两项独立实测：
+
+- **G09/G11：** [窄 C→Bind forest 优化研究](../bind-c-statement-args-five-function-research/optimizations/README.zh-CN.md) 原版与编辑版各在限定 adapter-domain 完成 104/104（208 对源码/独立 IR、416 次真实执行），仅 3 个对应输入按预期改变，最大 14,666,233 步、峰值 2 帧，原 15M 步/120 秒限额不变。旧独立 artifact 的 52/104 及 7 个仅 adapter 域外拒绝不并入；另有真实 `valid_sql → utf8` 限定两函数重导入复验。不等于完整 C、Linux、任意 ABI 或原生执行。
+- **G09/G10/G12：** [JSON Patch 源码候选](../bind-json-patch-source-candidate/README.zh-CN.md) 在已有 49 个实际双路案例中，代表性 3 个（编号 0、47、5）又实际通过原 V37 Linux AMD64 native ELF 复验，两项 Ok、一项预期类型化 Error，各自原生 regions 大于零且无解释回退，完整结果、步数、峰值与原双路一致。其余 46 个未进行本次原生复验，初始整体静态完整性 HOLD 不变，仍未纳入正式目录。
+
+这是近期实际范围更新，不是新底层版本、新安装/新更新包或新目标，也没有生产批准、任意平台兼容或总体完成百分比的新增结论。
