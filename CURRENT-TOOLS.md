@@ -1,6 +1,8 @@
-# 今天该用哪个 Bind？（V144 当前已验收工具、独立源码附加能力，标准 Bind 0.1）
+# 今天该用哪个 Bind？（V145 当前已验收工具、独立源码附加能力，标准 Bind 0.1）
 
-**V144 当前正式范围已验收[新手、多文件、简单值访问、本机与图形实测](v24/bind-v144-docs/README.zh-CN.md)。V143→V144 [约6.8 MB独立增量与更新器](v24/bind-v144-scoped-checkpoint/README.zh-CN.md) 已从精确V143实际直接安装核验；GitHub 仅源码与更新器，不提供 ZIP 或完整二进制。**
+**V145 当前正式范围已验收[普通目标导航和真实有限引用修复](v24/bind-v145-docs/README.zh-CN.md)；真实工具物料9,121文件，当前 goal guide 仅12项本次实证。V144→V145 [约6.8 MB实际独立更新器及说明](v24/bind-v145-scoped-checkpoint/README.zh-CN.md) 已从精确 V144 安装到全新目录，9,121文件逐项核验；未重跑整个旧链，未迁移原权威。用户交付另行处理，ZIP 不公开。**
+
+**V144 历史正式范围已验收[新手、多文件、简单值访问、本机与图形实测](v24/bind-v144-docs/README.zh-CN.md)。V143→V144 [约6.8 MB独立增量与更新器](v24/bind-v144-scoped-checkpoint/README.zh-CN.md) 已从精确V143实际直接安装核验；GitHub 仅源码与更新器，不提供 ZIP 或完整二进制。**
 
 **V143 历史正式范围已验收[类型化 match、普通锁定业务规则演进及本机/图形工具复验](v24/docs/V143-PHYSICAL-CHECKPOINT.zh-CN.md)。V142→V143 [约6.7 MB实际增量更新器及说明](v24/bind-v143-scoped-checkpoint/README.zh-CN.md) 已从精确V142实际直接安装；已实测 V136→V142 用户原更新不变。**
 
@@ -12,12 +14,13 @@
 |---|---|---|
 | 从零创建、运行自己的程序 | V144 真实普通 `project plan --text-source main.bind --rules-text rules.bind --review review.json`，可自动准备实际精确库 | [V144 零基础从头到编辑](v24/bind-v144-docs/第一次写Bind程序.zh-CN.md)，[V136 历史双库教程](v24/bind-public-cli-release-v136-next/RELEASE-V136.md) |
 | 把新程序拆成多个文件 | V144 明确模块声明与真实非空库目录/锁；原 Gate 才接受，非自动库或本机多文件 | [多文件与独立规则](v24/bind-v144-docs/START-HERE-V144.zh-CN.md)；实际6模块12应用定义5库、Gate18及18组对照，只读规则差异6变12留，不是新批准 |
-| 普通单文件用字段和索引读取值 | V144 row.field 与 rows[index] 是原 get 简写，原 checker 审查 | [具体范围](v24/bind-v144-docs/README.zh-CN.md)；当前实际无库 Gate3，不扩大本机、多文件或任意索引 |
+| 普通单文件用字段和索引读取值 | V144 row.field 与 rows[index] 是原 get 简写，原 checker 审查 | [具体范围](v24/bind-v144-docs/README.zh-CN.md)；V144 历史实际无库 Gate3，不扩大本机、多文件或任意索引 |
 | 编辑已有工程、找函数/调用者、维护稳定节点 | 当前普通 `text view/preview/commit`（真实 V130 或原 V116），原图形工作台按确切 Pin 打开；不同权限单独授权 | [V116 详细操作](v24/bind-v116-docs/OPERATIONS-V116.zh-CN.md)，[精简回执](v24/bind-v116-compact-receipt/README.md) |
 | 查库、添加库、运行普通多库项目 | `project library find`，`project guide --topic library` | [新手双库](v24/bind-v150-text-bootstrap/START.zh-CN.md)，[实际库用法](v24/bind-v116-docs/OPERATIONS-V116.zh-CN.md) |
-| 只有源码，自己编译原核心并开发 | 原明确本机源码入口 `project source-local`；V130 实物已附97份原构建输入并实际 GCC14.2 自建；V136 也已真实 GCC12.2 重建及双库 Gate/CAS；当前 V144 本机源码可从精确安装目录自动准备依赖（复验两独立 GCC12.2 本机项目，原 Gate6 创建和编辑各两次），[实际双库教程](v24/bind-v142-docs/START-HERE-V142.zh-CN.md)；精确原构建证明，不能用来替换旧官方 Pin | [GCC12.2 真实入门](v24/bind-v115-source-local/GCC12-SOURCE-LOCAL.zh-CN.md)，[本地源码构建](v24/bind-v115-source-local/README.md)，[文本冷启动](v24/bind-v116-source-local-text/README.md)，[本地文字编辑 V117](v24/bind-v117-source-local-text-edit/README.md)，[V118 精简回执](v24/bind-v118-local-compact/README.md)，[V128 可读运行参数](v24/bind-v128-source-local-readable-args/README.zh-CN.md) · [V129 限定新增条件返回](v24/bind-v129-source-local-statement-authoring/README.zh-CN.md)（V130 实物本机入口实际 Gate6，非旧官方 Pin；明确当前Pin选择工具，原独立 Gate/CAS） |
+| 只有源码，自己编译原核心并开发 | 原明确本机源码入口 `project source-local`；V130 实物已附97份原构建输入并实际 GCC14.2 自建；V136 也已真实 GCC12.2 重建及双库 Gate/CAS；V144 历史实测本机源码可从精确安装目录自动准备依赖（复验两独立 GCC12.2 本机项目，原 Gate6 创建和编辑各两次），[实际双库教程](v24/bind-v142-docs/START-HERE-V142.zh-CN.md)；精确原构建证明，不能用来替换旧官方 Pin | [GCC12.2 真实入门](v24/bind-v115-source-local/GCC12-SOURCE-LOCAL.zh-CN.md)，[本地源码构建](v24/bind-v115-source-local/README.md)，[文本冷启动](v24/bind-v116-source-local-text/README.md)，[本地文字编辑 V117](v24/bind-v117-source-local-text-edit/README.md)，[V118 精简回执](v24/bind-v118-local-compact/README.md)，[V128 可读运行参数](v24/bind-v128-source-local-readable-args/README.zh-CN.md) · [V129 限定新增条件返回](v24/bind-v129-source-local-statement-authoring/README.zh-CN.md)（V130 实物本机入口实际 Gate6，非旧官方 Pin；明确当前Pin选择工具，原独立 Gate/CAS） |
 | 想开独立桌面而不是网页 | V121 原生 Tk 附加入口，配原 V121 精确源码 CLI，并选择已接受的本机源码 locator/Pin | [桌面操作](v24/bind-v121-source-local-desktop/README.zh-CN.md)。实际无窗口控制器通过双库修改/原 Gate/CAS；真实 Tk 显示点击尚未验收 |
-| 问独立业务目标是否正确、哪里不符 | 既有 V116 `project guide --topic goal` / 原精确诊断工具；普通诊断 V124 及明确实际覆盖 V127 使用同一普通命令，实际 V130 新安装已验证有限 typed-match | [V124 目录/目标对齐/有限纠错](v24/bind-v124-ordinary-goal-diagnose/README.zh-CN.md) · [V127 有限预测与实际覆盖](v24/bind-v127-ordinary-goal-coverage/README.zh-CN.md)，默认不执行，明确选执行才运行；不自动批准、编辑或提交 |
+| 普通工程的独立目标、同值错误过程和有限修复 | V145 `project goal catalog/analyze/repair`，真实精确当前工作区/Pin，独立目标不足 UNKNOWN；不自动提交 | [V145 当前实际范围](v24/bind-v145-docs/README.zh-CN.md) · [当前操作](v24/bind-v145-docs/START-HERE-V145.zh-CN.md)：强6候选54组、唯一原 Gate18；弱18组三匹配 UNKNOWN。新 GraphMove 仅目录/无目标分析，不是自动引用修复 |
+| 问历史目标工具的范围与预测 | 既有 V116 `project guide --topic goal` / 原精确诊断工具；普通诊断 V124 及明确实际覆盖 V127 使用同一普通命令，实际 V130 新安装已验证有限 typed-match | [V124 目录/目标对齐/有限纠错](v24/bind-v124-ordinary-goal-diagnose/README.zh-CN.md) · [V127 有限预测与实际覆盖](v24/bind-v127-ordinary-goal-coverage/README.zh-CN.md)，默认不执行，明确选执行才运行；不自动批准、编辑或提交 |
 | 大工程独立业务规则更新并加速全部门禁 | V122 显式采用、规则时期完整批量门禁，V130 当前实际物理安装已通过小型3→4→5规则时期 Gate/CAS；不是大型新提交提速证明，普通 rules 的 epoch locator 审阅在 V132 已实际验证 | [V122 范围及操作](v24/bind-v122-fresh-batch-epoch/README.zh-CN.md) |
 | 将具体 C 的两段只读字节算法导入 Bind，直接生成机器目标 | V123 独立脚本；原确切已核验工具链（可用实际测试的 V116）及固定 GCC14/cc1，另外需要原独立 V37 核 | [正向 C/AMD64 说明](v24/bind-v123-readonly-span5/README.zh-CN.md) |
 | 将自编图的已核验变更导出可读 C，再导入 | V125 独立脚本；固定原 V116 CLI SHA、原 V37 核和 V123 admission 源模块，附精确合成候选与 origin | [反向 C 说明](v24/bind-v125-readonly-span-reverse/README.zh-CN.md)，目前仅准确的两份自编图，不是任意 C/指针/图 |
@@ -36,13 +39,17 @@
 
 | 已生成的真实 C 列表更新循环做 checked add→sub 后再导入 | V140 独立源 addon，精确 V130、GCC14、libclang19 | [298真实 C/VM/IR、40变化](v24/bind-v140-aggregate-loop-c-roundtrip/README.zh-CN.md)，单自然循环有界值，不是任意循环/ABI |
 
-| 图形工作台用键盘复制粘贴并真正小提交 | 当前已验收 V144，继承两个 JS 修正与真实浏览器操作，23 HTTP200、原 Gate4×3（旧 V136 原物理不覆盖） | [真实浏览器操作入门](v24/bind-v142-real-browser-graph-clipboard/README-GUI.zh-CN.md)，原Gate4/CAS与显式删除逆向，不是通用撤销 |
+| 图形工作台用键盘复制粘贴并真正小提交 | V144 历史已验收，继承两个 JS 修正与真实浏览器操作，23 HTTP200、原 Gate4×3（旧 V136 原物理不覆盖） | [真实浏览器操作入门](v24/bind-v142-real-browser-graph-clipboard/README-GUI.zh-CN.md)，原Gate4/CAS与显式删除逆向，不是通用撤销 |
 
-| 中型库存/订单计划与独立规则改变 | V143 历史独立工具链，普通锁定纯值工程独立规则演进；历史研究源也独立保留 | [应用与规则演进](v24/bind-locked-inventory-epoch-research/README.zh-CN.md)，V143 历史同类新研究实际三代各 Gate18，V144 当前中型项目只到 Gate18 r1 及只读比较；无真实库存写入或旧迁移 |
+| 中型库存/订单计划与独立规则改变 | V143 历史独立工具链，普通锁定纯值工程独立规则演进；历史研究源也独立保留 | [应用与规则演进](v24/bind-locked-inventory-epoch-research/README.zh-CN.md)，V143 历史同类新研究实际三代各 Gate18，V144 历史中型项目只到 Gate18 r1 及只读比较；无真实库存写入或旧迁移 |
 
 | C 闭合两直接调用＋自然循环、聚合值双向转换 | 独立自有研究源码，原 exact V130 检查工具和官方 GCC14/libclang19 | [当前真实246输入×4路线](v24/bind-c-closed-aggregate-call-loop-research/README.zh-CN.md)，公开包装未重跑，不是通用 C/ABI/当前安装 |
 
 | 从短文本写类型化 match 并处理中间结果 | V143 历史实际普通以及 source-local 自动多库创建，原完整独立 Gate、稳定小提交 | [V143 真实从零入口](v24/bind-v143-docs/START-HERE-V143.zh-CN.md)，已有有限显式 match 支持，不是任意结构编辑；V144 有另一个显式锁多文件入口 |
+
+| 真实 C 五函数参数帧验证 | 独立研究源码，原 GCC14/Clang19 精确依赖，非当前安装 | [165四路实际、75部分写入失败](v24/bind-c-statement-args-five-function-research/README.zh-CN.md)；非任意指针、SQLite或通用反向，公开包装未重跑 |
+
+[原十四项目标当前进展](v24/docs/GOAL-MAP-V145.zh-CN.md)。
 
 ## 有已核验工具包时：只需先问三个问题
 

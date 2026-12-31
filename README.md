@@ -1,8 +1,8 @@
 # Bind
 
-**面向 AI 和人的对象图语言。统一冻结标准 Bind 0.1；基础 CLI 源码 V122，最新源码及独立 Linux x86-64 当前实物范围 V144（V143→V144 约6.8 MB增量已从精确V143实际独立安装并核验；仓库仅发布源码与更新器）。**
+**面向 AI 和人的对象图语言。统一冻结标准 Bind 0.1；基础 CLI 源码 V122，最新源码及独立 Linux x86-64 当前实物范围 V145（独立实物及实际目标修复已核验；V144→V145 约6.8 MB增量已从精确 V144 在独立新目录实际安装并核验，用户交付另行处理；仓库仅发布源码与更新器）。**
 
-[原十四项目标当前进展图](v24/docs/GOAL-MAP-V144.zh-CN.md) · [今天该用哪个工具？](CURRENT-TOOLS.md) · [AI 能力路线](CAPABILITY-ROUTES.json) · [V130 独立物理工具链验收](v24/docs/V130-PHYSICAL-CHECKPOINT.zh-CN.md) · [V132 规则审阅与独立增量更新](v24/bind-v132-epoch-rule-review/README.zh-CN.md)
+[原十四项目标当前进展图](v24/docs/GOAL-MAP-V145.zh-CN.md) · [今天该用哪个工具？](CURRENT-TOOLS.md) · [AI 能力路线](CAPABILITY-ROUTES.json) · [V130 独立物理工具链验收](v24/docs/V130-PHYSICAL-CHECKPOINT.zh-CN.md) · [V132 规则审阅与独立增量更新](v24/bind-v132-epoch-rule-review/README.zh-CN.md)
 
 程序本体是带稳定身份的对象图；可读文本是创建草案或当前图的投影。类型正确不代表独立业务正确。原独立 Gate、版本及事务必须通过，不能自动修改批准。
 
@@ -28,9 +28,15 @@
 
 [中型库存/订单应用与普通锁定规则演进](v24/bind-locked-inventory-epoch-research/README.zh-CN.md)：6模块12定义、真实96→128库存与128订单；独立研究原 Gate18 三代 r1→r2→r3（54项完整值），5304稳定节点、锁、历史及旧批准保留，源/独立IR一致。不会自动批准真实需求、写实际库存或迁移旧工程；旧独立源码研究已在 V143 当时精确工具链完成新的独立三代实际验证，适用明确的普通锁定纯值单常量范围。
 
+## 当前 V145：自动目标对齐与有限引用修复
+
+[V144→V145 实际更新器与说明](v24/bind-v145-scoped-checkpoint/README.zh-CN.md) · [普通项目目标导航与有限引用修复](v24/bind-v145-docs/README.zh-CN.md)：原当前普通 LOCKED_DIRECT 新独立项目 Gate18，实际同值错误 producer 的隔离草案被拒；六合法候选强目标54组 source/独立IR 观察，唯一匹配经原完整 Gate18，结果恢复当前接受源码，只给放弃坏草案建议、不产生新 Pin/CAS。弱目标18组实际观察中三个匹配，UNKNOWN、无建议、不再执行完整 Gate。当前两次 catalogue/两次 analyze、8个实际拒绝；另一独立新 GraphMove Gate3 仅建项目，目录可查看，未批准的分析 UNKNOWN/0例，不称自动错引用修复。当前真实 goal guide 只投影12项证据。旧 V144 新手、本机、GUI 等历史依旧可用，不重新计为本次运行。
+
+[独立 C 五函数参数帧研究](v24/bind-c-statement-args-five-function-research/README.zh-CN.md)：真实 GCC14/Clang19 原 compiler 形状，165个 C、UBSan C、VM、独立IR四路完整状态一致（75个失败含部分写入）；公开 portable 包装未重跑，反向生成 liveness 仅静态研究，未执行。非任意 C 指针、ABI、SQLite 或 Linux，未并入当前 V145。
+
 ## 从零开始，不手写程序 JSON
 
-**[V144 第一次写 Bind 程序](v24/bind-v144-docs/第一次写Bind程序.zh-CN.md)**：从空目录独立写代码、规则、可读输入，原 Gate3 创建及同 Store Gate3 中性编辑，真实新 Pin，6组源码/独立IR和旧 JSON/可读输入完整原回执一致。新增显式锁多文件；真实手写6模块12应用定义、5个库、原 Gate18及18组源码/独立IR，局部预览错误业务拒绝；只读规则差异6变12留，未批准新时期。普通单文件值读取简写与显式 get 原 source/IR 一致，实际 Gate3。两本机双库和真实浏览器再次独立验证。旧 V143 三时期54项历史不算本次新执行。详见[当前实测范围](v24/bind-v144-docs/README.zh-CN.md) · [V143→V144 实际更新器与说明](v24/bind-v144-scoped-checkpoint/README.zh-CN.md)。
+**[V144 历史实测：第一次写 Bind 程序](v24/bind-v144-docs/第一次写Bind程序.zh-CN.md)**：从空目录独立写代码、规则、可读输入，原 Gate3 创建及同 Store Gate3 中性编辑，真实新 Pin，6组源码/独立IR和旧 JSON/可读输入完整原回执一致。新增显式锁多文件；真实手写6模块12应用定义、5个库、原 Gate18及18组源码/独立IR，局部预览错误业务拒绝；只读规则差异6变12留，未批准新时期。普通单文件值读取简写与显式 get 原 source/IR 一致，实际 Gate3。两本机双库和真实浏览器再次独立验证。旧 V143 三时期54项历史不算本次新执行。详见[V144 历史实测范围](v24/bind-v144-docs/README.zh-CN.md) · [V143→V144 实际更新器与说明](v24/bind-v144-scoped-checkpoint/README.zh-CN.md)。
 
 **[V143 历史实测：从文字直接定义类型化 match、独立业务规则演进](v24/bind-v143-docs/START-HERE-V143.zh-CN.md)**：普通已安装与 GCC12.2 本机源码两个自动依赖工程均真实 Gate6 创建与编辑（共24原规则案例、24组实际源/独立IR，1461稳定身份各保留），独立中型库存订单工程真实三代 Gate18/CAS、5304节点和原历史保留。同时在同一工具链复验两本机自动双库和真实浏览器图形 Gate4 小提交及逆向。原标准不变；这是有限实际范围，不代表任意 match、业务规则或完整生态。[V143 历史验收范围](v24/docs/V143-PHYSICAL-CHECKPOINT.zh-CN.md) · [V142→V143 实际更新器与说明](v24/bind-v143-scoped-checkpoint/README.zh-CN.md)。
 
@@ -48,7 +54,7 @@ bind --help 的独立实际对照由25744字符降为535字符；完整旧帮助
 
 [源码本地构建与普通多库开发](v24/bind-v115-source-local/README.md)：已实际从97份精确已审查公开源使用本机 GCC14.2 重新构建独立核心，真实 Binary + Varint 普通锁定项目原Gate3及同Store r2叶改原Gate3。[GCC12.2 真实本机源码构建及双库完整流程](v24/bind-v115-source-local/GCC12-SOURCE-LOCAL.zh-CN.md) 已实际验证：官方12.2.0 编译器在 Debian13.7 宿主，原97源构建、2次Gate6、1458身份与12组 source/IR 一致；非用户整个OS或原正式核心替换。当前源码本地入口仍采用独立显式引擎身份，不替换旧官方 Pin；新 [本地源码文本冷启动](v24/bind-v116-source-local-text/README.md) 实测真实两库程序直接从文本与独立规则建起，不写程序/规则/锁 JSON 或手算审核摘要。
 
-[本版源码及实测范围](v24/docs/V122-SOURCE-PREVIEW.zh-CN.md) · [V130 十四项目标状态](v24/docs/GOAL-MAP-V130.zh-CN.md) · [V122 历史目标状态](v24/docs/GOAL-MAP-V122.zh-CN.md) · [原目标历史状态](v24/bind-v120-docs/GOAL-MAP-V120.zh-CN.md) · [原冻结标准](v24/bind-v120-docs/BIND-0.1-STANDARD.zh-CN.md) · [当前 CLI 源码增量](v24/bind-public-cli-release-v144-next/) · [V122 基础 CLI 源码](v24/bind-public-cli-release-v122-next/) · [精确源清单](v24/SOURCE-LOCK-V122.json)。
+[本版源码及实测范围](v24/docs/V122-SOURCE-PREVIEW.zh-CN.md) · [V130 十四项目标状态](v24/docs/GOAL-MAP-V130.zh-CN.md) · [V122 历史目标状态](v24/docs/GOAL-MAP-V122.zh-CN.md) · [原目标历史状态](v24/bind-v120-docs/GOAL-MAP-V120.zh-CN.md) · [原冻结标准](v24/bind-v120-docs/BIND-0.1-STANDARD.zh-CN.md) · [当前 CLI 源码增量](v24/bind-public-cli-release-v145-next/) · [V122 基础 CLI 源码](v24/bind-public-cli-release-v122-next/) · [精确源清单](v24/SOURCE-LOCK-V122.json)。
 
 ## 本地源码核心直接编辑文字
 

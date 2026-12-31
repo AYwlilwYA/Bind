@@ -71,29 +71,38 @@
       "update"
     ]
   },
-  "current_goal_status_doc": "v24/docs/GOAL-MAP-V144.zh-CN.md",
+  "current_goal_status_doc": "v24/docs/GOAL-MAP-V145.zh-CN.md",
   "current_verified_physical": {
-    "actual_file_count_including_six_wrappers": 8583,
+    "actual_dirs": 1129,
+    "actual_file_count_including_six_wrappers": 9121,
     "automatic_authority_migration": false,
-    "base_release": "V143",
-    "checkpoint_archive_bytes": 6830958,
-    "checkpoint_archive_sha256": "293edf68086925ef0eeff85b3d1e6378a753ed49e7431d8a618d1abaf7c724da",
-    "checkpoint_docs": "v24/bind-v144-scoped-checkpoint/README.zh-CN.md",
-    "checkpoint_helper_sha256": "d2c37e2d572886562c5ca8500d0bd544ff6368b5aaa34b598fb61b4d2e9af5b9",
-    "checkpoint_update_from_V143_status": "actual_direct_update_verified",
-    "docs": "v24/bind-v144-docs/README.zh-CN.md",
-    "formal_sha256": "76bb16b106dcd63d28199d12027bb65e8cb51bc16def81986f45e042556e604f",
-    "fresh_install_actual_atomic_update_from_exact_V143": true,
-    "last_independently_verified_user_checkpoint": "V144",
+    "base_release": "V144",
+    "checkpoint_archive_bytes": 6832452,
+    "checkpoint_archive_sha256": "2a19bcd26a513702238306b60b78cdc40ee7f90158a024742e7b482bea073472",
+    "checkpoint_docs": "v24/bind-v145-scoped-checkpoint/README.zh-CN.md",
+    "checkpoint_helper_sha256": "db8464d7a75b6f1128270c2aac14322ee54092e5d484c36d77aeeb583b83a360",
+    "checkpoint_refusal_controls": 7,
+    "checkpoint_reuse_files": 9109,
+    "checkpoint_unique_payload_bytes": 26129903,
+    "checkpoint_unique_payload_files": 12,
+    "checkpoint_update_from_V144_status": "actual_direct_update_verified",
+    "current_fact_groups": {
+      "unified_goal_diagnostics": 12
+    },
+    "docs": "v24/bind-v145-docs/README.zh-CN.md",
+    "formal_sha256": "ed8954088a603062144dbb6125729db4045884305af896f97513a775c841f57e",
+    "fresh_install_actual_atomic_update_from_exact_V144": true,
+    "last_independently_verified_user_checkpoint": "V145",
     "old_full_history_payload_verified": false,
     "platform": "Linux x86-64 exact current scoped install",
-    "prior_V130_to_V143_chain_independently_verified_not_rerun_here": true,
+    "prior_V130_to_V144_chain_independently_verified_not_rerun_here": true,
     "public_binary_download": false,
-    "receipt_sha256": "0c12a378ddc03e897b0b2ace84cba3aa33e0580bf970c8c318e496f77c4f5439",
-    "release": "V144",
-    "scope_sha256": "cfae28d5d590c40ca063e7273522b35f6d848db68a516b4e9fff0c760a7c5423",
-    "selected_files": 8577,
-    "standard": "bind-0.1"
+    "receipt_sha256": "cc72dbbcf28db70afeceea93814b4f282554b07a3fdf99d6b69449e0912aab44",
+    "release": "V145",
+    "scope_sha256": "65646db6c29e403c314dc239242a6919ef09329f58065716ba49aa7d1a772017",
+    "selected_files": 9115,
+    "standard": "bind-0.1",
+    "user_delivery_status": "not_claimed_yet"
   },
   "edit_authority": {
     "legacy_fields": "program/new_program keep original route semantics",
@@ -114,11 +123,11 @@
   "goal_status_doc": "v24/docs/GOAL-MAP-V130.zh-CN.md",
   "language_standard": "bind-0.1",
   "latest_source_addon": {
-    "docs": "v24/bind-v144-docs/START-HERE-V144.zh-CN.md",
+    "docs": "v24/bind-v145-docs/START-HERE-V145.zh-CN.md",
     "included_in_latest_verified_physical": true,
     "language_standard_unchanged": true,
-    "revision": "V144",
-    "source": "v24/bind-public-cli-release-v144-next/bind"
+    "revision": "V145",
+    "source": "v24/bind-public-cli-release-v145-next/bind"
   },
   "prior_source_addon_v134": {
     "docs": "v24/bind-v134-table-alignment-library-catalog/README.zh-CN.md",
@@ -161,6 +170,13 @@
     "language_standard_unchanged": true,
     "revision": "V143",
     "source": "v24/bind-public-cli-release-v143-next/bind"
+  },
+  "prior_source_addon_v144": {
+    "docs": "v24/bind-v144-docs/START-HERE-V144.zh-CN.md",
+    "included_in_latest_verified_physical": true,
+    "language_standard_unchanged": true,
+    "revision": "V144",
+    "source": "v24/bind-public-cli-release-v144-next/bind"
   },
   "prior_verified_checkpoint_v132": {
     "automatic_authority_migration": false,
@@ -220,6 +236,29 @@
     "release": "V143",
     "scope_sha256": "d1f2b3b35a01e72af0fd4c70b98c8395df19d3e025866437aa488ad7852663cf",
     "selected_files": 8041,
+    "standard": "bind-0.1"
+  },
+  "prior_verified_checkpoint_v144": {
+    "actual_file_count_including_six_wrappers": 8583,
+    "automatic_authority_migration": false,
+    "base_release": "V143",
+    "checkpoint_archive_bytes": 6830958,
+    "checkpoint_archive_sha256": "293edf68086925ef0eeff85b3d1e6378a753ed49e7431d8a618d1abaf7c724da",
+    "checkpoint_docs": "v24/bind-v144-scoped-checkpoint/README.zh-CN.md",
+    "checkpoint_helper_sha256": "d2c37e2d572886562c5ca8500d0bd544ff6368b5aaa34b598fb61b4d2e9af5b9",
+    "checkpoint_update_from_V143_status": "actual_direct_update_verified",
+    "docs": "v24/bind-v144-docs/README.zh-CN.md",
+    "formal_sha256": "76bb16b106dcd63d28199d12027bb65e8cb51bc16def81986f45e042556e604f",
+    "fresh_install_actual_atomic_update_from_exact_V143": true,
+    "last_independently_verified_user_checkpoint": "V144",
+    "old_full_history_payload_verified": false,
+    "platform": "Linux x86-64 exact current scoped install",
+    "prior_V130_to_V143_chain_independently_verified_not_rerun_here": true,
+    "public_binary_download": false,
+    "receipt_sha256": "0c12a378ddc03e897b0b2ace84cba3aa33e0580bf970c8c318e496f77c4f5439",
+    "release": "V144",
+    "scope_sha256": "cfae28d5d590c40ca063e7273522b35f6d848db68a516b4e9fff0c760a7c5423",
+    "selected_files": 8577,
     "standard": "bind-0.1"
   },
   "prior_verified_standalone": {
@@ -989,7 +1028,7 @@
       "task": "普通已安装及本机源码自动双库从短文本创建类型化 match"
     },
     {
-      "availability": "actual_current_scoped_V144",
+      "availability": "actual_historical_scoped_V144",
       "docs": [
         "v24/bind-v144-docs/第一次写Bind程序.zh-CN.md",
         "v24/bind-v144-docs/START-HERE-V144.zh-CN.md"
@@ -1012,7 +1051,7 @@
       "task": "第一次写程序并用可读输入运行"
     },
     {
-      "availability": "actual_current_scoped_V144",
+      "availability": "actual_historical_scoped_V144",
       "docs": [
         "v24/bind-v144-docs/START-HERE-V144.zh-CN.md",
         "v24/bind-v144-docs/README.zh-CN.md"
@@ -1035,7 +1074,7 @@
       "task": "显式锁的新普通多文件程序"
     },
     {
-      "availability": "actual_current_scoped_V144",
+      "availability": "actual_historical_scoped_V144",
       "docs": [
         "v24/bind-v144-docs/START-HERE-V144.zh-CN.md",
         "v24/bind-v144-docs/README.zh-CN.md"
@@ -1058,7 +1097,7 @@
       "task": "普通单文件字段和索引简写"
     },
     {
-      "availability": "actual_current_scoped_V144",
+      "availability": "actual_historical_scoped_V144",
       "docs": [
         "v24/bind-v144-docs/START-HERE-V144.zh-CN.md",
         "v24/bind-v144-docs/README.zh-CN.md"
@@ -1081,7 +1120,7 @@
       "task": "精确安装下本机源码双库自动准备"
     },
     {
-      "availability": "actual_current_scoped_V144",
+      "availability": "actual_historical_scoped_V144",
       "docs": [
         "v24/bind-v144-docs/README.zh-CN.md",
         "v24/bind-v142-real-browser-graph-clipboard/README-GUI.zh-CN.md"
@@ -1102,6 +1141,45 @@
         "Exact verified V144 scope and explicit actual workspace permission, independent rules and confirmed Gate/CAS."
       ],
       "task": "真实图形复制粘贴及显式逆向"
+    },
+    {
+      "availability": "actual_current_scoped_V145",
+      "docs": [
+        "v24/bind-v145-docs/README.zh-CN.md",
+        "v24/bind-v145-docs/START-HERE-V145.zh-CN.md"
+      ],
+      "evidence": "Actual genuine current LOCKED_DIRECT single-root initial Gate18; strong baseline/fault 9 pairs each same zero wrong producer, original policy refused detached bad draft. Six candidate ×3 cases ×3 views 54 real source/IR pairs, unique actual full original Gate18, DISCARD_BAD_DRAFT_RESTORE_ACCEPTED. Weak6×1×3=18, three matches UNKNOWN no proposal/no full Gate. Two catalog/two analyze reports, eight cross-route refusals. Separate new GraphMove initial Gate3; catalog ready, no-target analyze UNKNOWN/NOT_EXECUTED/0 cases.",
+      "id": "ordinary_project_goal_ref_repair_v145",
+      "limits": [
+        "No CAS, new Pin, auto approval, publishing, arbitrary GraphMove hashed ref repair, general causality or native. Same accepted source restored, not new acceptance. Old unhashed repair UNKNOWN separate; no actual source-only missing manifest, local or epoch controls."
+      ],
+      "next_readonly_query": [
+        "{BIND}",
+        "project",
+        "guide",
+        "--route",
+        "project/goal"
+      ],
+      "requirements": [
+        "Exact authenticated current physical scope, exact original accepted Pin, original detached evidence and separately approved independent synthetic goal shape; explicit reviewed request for bounded repair; no answer guesses."
+      ],
+      "task": "普通已接受锁定项目目标查看、同值错引用的有限建议"
+    },
+    {
+      "availability": "actual_bounded_source_research_not_installed_portable_wrapper_not_replayed",
+      "docs": [
+        "v24/bind-c-statement-args-five-function-research/README.zh-CN.md"
+      ],
+      "evidence": "Actual165 original normal C/UBSan C/Bind VM/independent checked IR full states equal, 44 success/121 failure including75 partial writes. Five out-of-domain requests refused. Actual original GCC14/libclang19 metadata; public portable wrapper not rerun. Reverse liveness separate static-only.",
+      "id": "closed_c_statement_args_five_research",
+      "limits": [
+        "Bounded fixed five-function provider validation shape, nonoverlapping caller backing, 3 parameter records,32 Cells, two readonly spans each≤4096; no SQLite call, arbitrary pointers, generic ABI, native, reverse runtime or full Linux. Not installed V145."
+      ],
+      "next_readonly_query": null,
+      "requirements": [
+        "Exact public dependency and tool identities from addon, original checker before actual execution; no old graph or approval input."
+      ],
+      "task": "真实C五函数参数帧校验的有界值语义转换"
     }
   ],
   "schema": "bind.current-capability-routes.navigation-v1",
@@ -1130,12 +1208,14 @@
       "Actual isolated medium inventory locked scalar rule epoch research source addon",
       "Actual two direct C calls with by-value natural loop aggregate replay source addon",
       "V143 current typed cold match and exact ordinary locked scalar epoch adapter",
-      "V144 explicit locked multi-file cold text, beginner scalar readable args, ordinary single-file typed access sugar"
+      "V144 explicit locked multi-file cold text, beginner scalar readable args, ordinary single-file typed access sugar",
+      "Actual five-function C statement-args bounded source research, 165 four-route and 75 partial-failure states",
+      "V145 ordinary project goal alias and exact finite locked scalar reference synthesis"
     ],
     "core_source_revision": "V122",
-    "last_delivered_verified_physical": "V143",
+    "last_delivered_verified_physical": "V144",
     "main": "a633dd19a342e9f7460f368cdeddab5ee5c0f23c",
-    "note": "Historical source snapshot main/tree retained as prior source provenance. Latest additive source files verified on public base e95d1d795f170cd0f2c7944e63931388306b1407; V144 independent direct update verified, source-only GitHub; no ZIP/public runtime claim.",
+    "note": "Historical source snapshot main/tree retained as prior provenance; latest additive source public base 63225c2516aaf35abc011fb5e56d842ae4f21f8a. V145 scoped physical and direct independently verified actual update from exact V144; no full historical chain rerun; no prior authority migration, no user delivery/public ZIP claim.",
     "tree": "4d397c0eb7bf1957be0acf8412171753a068e194"
   }
 }
