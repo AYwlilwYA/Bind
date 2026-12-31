@@ -2,6 +2,8 @@
 
 **面向 AI 和人的对象图语言。统一冻结标准 Bind 0.1；基础 CLI 源码 V122，最新源码及独立 Linux x86-64 当前实物范围 V145（独立实物及实际目标修复已核验；V144→V145 约6.8 MB增量已从精确 V144 在独立新目录实际安装并核验，用户交付另行处理；仓库仅发布源码与更新器）。**
 
+**第一次接触 Bind？先读 [从零运行并写第一个程序](v24/START-HERE.zh-CN.md)。** 已有 V145 工具包就直接练习；只有 GitHub 源码时请先看安装范围说明（当前没有公开可直接下载的 V145 完整工具包）。
+
 [原十四项目标当前进展图](v24/docs/GOAL-MAP-V145.zh-CN.md) · [今天该用哪个工具？](CURRENT-TOOLS.md) · [AI 能力路线](CAPABILITY-ROUTES.json) · [V130 独立物理工具链验收](v24/docs/V130-PHYSICAL-CHECKPOINT.zh-CN.md) · [V132 规则审阅与独立增量更新](v24/bind-v132-epoch-rule-review/README.zh-CN.md)
 
 
