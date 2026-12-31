@@ -35,3 +35,38 @@ python3 -I -S -B "$ADDON/optimizations/reproduce_tiny.py" \
 - `typed_cfg_contract.optimize(...)`：无 executable φ的小子集，返回 original forest detached fragments，不完整程序、不执行、不创建 approval/Store。已验证完整的 scalar φ仍拒绝实际 emitter，未来真实并行移动 lowering 必须另独立证明。
 
 后续在原 forward addon 的真实 `lower.py` projection/domain_types/emit 接 capture proof 和优化，不增加新语言命令：先扩展真实官方 compiler metadata、闭包/别名/初始化/整数语义/phi/memory/控制流完整性，原默认路径和真实输出不动；只有真正 admitted 候选才能走原真实 Bind check/translate/check-ir/独立测试/原 cap，不能因本样例 native C 或结构通过便跳过原 checker。
+
+
+## 后续已实际验证：真实标量 φ 到 Bind 0.1 值执行
+
+前文原 `typed_cfg_contract.optimize` 仍拒绝 executable φ，原有 forward 路径不变。新增内部纯函数 `scalar_dag_lower.capture_to_drafts` / `lower` 复用上述真实 capture 和 typed CFG 验证。实际 C 的 identity 和 select_value（后者真实 GCC 4块、4边、1个 scalar φ）已自动形成普通 package 及对应原 bundle wire 草案；不从旧 graph/IR 或旧参考答案取得程序。原 V37 的真实 check、translate、独立 check-ir 各两次全部通过；再由原 source 与独立 checked IR 各执行同一7项，14次实际返回与先前独立预冻结并实际通过的 native C 值一致，独立复核通过：
+
+| 原函数 | 实际选定结果 | 原 Bind source / 独立 IR 步数（逐项） |
+|---|---|---|
+| identity | 0、i64 最小值、i64 最大值 | 8、8、8 |
+| select_value | -9、5、i64 最大值、i64 最小值（两个实际分支） | 14、15、14、15 |
+
+全为完整 i64 值、峰值1帧、静态效果0、无宿主端点/授权。原 budget 15M、maxframes120。最初真实 identity checker 已通过，但外层 harness 错把导出总数2当作可达定义数；保留首轮外层 HOLD，经独立确认原入口可达数为1后，仅修正测试期待，重新完成实际静态六项。后续14次真实值执行无失败，物理安装完整文件/目录/ctime 护栏前后一致；不追认其他历史完整性 HOLD。原 C native10中 unsupported_add 的另外3项仍不属于本次转换运行。
+
+新 emitter 仅在原已验证的纯标量有向无环图中沿实际路径展开；true/false 顺序原样，选实际前驱的全部 φ RHS，先读进互异临时量、再绑定全部新目标，不合并可变槽。每条已验证返回路径写统一 typed result，最后原 End。128扩展块、24层、1024语句、128KiB输出上限；不支持循环/memory φ、复杂控制、动态调用、指针、任意算术或 ABI。当前 GCC parser 更窄，仅 admitted copy/固定布尔分支/标量φ，不能从结构 verifier 对常量或比较的支持推断任意 C 已转换。自有 `test_scalar_dag_lower.py` 有36个 Python 结构 evaluator 值对照、6个有界拒绝，**不是36个 Bind runtime**。
+
+从已有文件使用（例示 API 调用，与已验证的原捕获重派生使用同一函数；这段便携操作说明本身未重新跑一遍）。先按上文 `reproduce_tiny.py` 真实选定 GCC 和官方 libclang，得到自己全新 workdir 的实际 capture。将 `CAPTURE` 和 `EXPECTED_RECEIPT_SHA256` 分别设置为该受信、实际核对过的 workdir 及明确选中 capture receipt 的 raw SHA；哈希不是外部工具真实性或批准：
+
+```python
+from pathlib import Path
+from scalar_dag_lower import capture_to_drafts
+
+capture = Path(CAPTURE)  # 本次真实 capture 的目录
+draft = capture_to_drafts(
+    (capture / "tiny.c").read_bytes(),
+    (capture / "tiny.c.022t.ssa").read_bytes(),
+    (capture / "clang-ast.json").read_bytes(),
+    (capture / "CAPTURE-RECEIPT.json").read_bytes(),
+    expected_receipt_sha256=EXPECTED_RECEIPT_SHA256,
+    selected_functions=["identity", "select_value"],
+    package_id="Example.CapturedScalar",
+)
+# draft["package"], draft["direct_wire_by_entry"], draft["proofs"] 暂为隔离候选
+```
+
+若使用原确切 V145/V37 真实工具，先验证完整物理安装，并把各 wire 按 UTF-8 canonical JSON（sorted keys、紧凑 separators、无尾换行）独占保存到自己的全新目录；不能写入安装树或覆盖旧文件。用原 core 的 `check` / `translate`（`--expect-source-sha` 指定已明确选中的 raw wire SHA）和独立 `check-ir`（`--expect-ir-sha` 指定实际 translate 得到的 canonical IR SHA），确认实际类型、准确返回和前置限制；`run` / `run-ir` 只对明确选中输入执行。入参用 proof 的 `ports_in_c_order`，不猜 C 参数顺序。上述实际证据是直接原 V37，**未实际普通 package 安装、业务 Gate、Store 或新正式功能**。不要把本地 captured metadata 的 hash 当上游签名。没有新增 CLI 命令、语言标准、任意 C 或 Linux/ABI 平台支持；未实测的其他源码、编译器或系统不承诺。
