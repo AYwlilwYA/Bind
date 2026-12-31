@@ -1,5 +1,76 @@
 # Bind
 
+**Bind 是一门让人用可读文本编程、让 AI 按稳定对象图修改程序，并用独立业务规则核对修改的语言。**
+
+Bind is an object-graph programming language for readable human code and stable, verifiable AI-assisted edits.
+
+[中文入门](v24/START-HERE.zh-CN.md) · [English quickstart](#english-quickstart) · [源码学习预览](v24/bind-source-local-bootstrap-draft/README.zh-CN.md) · [AI 工具路线](CAPABILITY-ROUTES.json) · [十四项目标与证据](v24/docs/GOAL-MAP-V145.zh-CN.md)
+
+## 一个真正验证过的小例子
+
+程序和独立规则分开写。下例在 V144 的实际新手工程中验证过（不是再次在 V145 从零运行）：
+
+```python
+# main.bind
+def main(a: i64, b: i64) -> i64:
+    if a < 0:
+        return b
+    return a + b
+```
+
+```python
+# rules.bind
+case("negative", a=-2, b=5, expected=5)
+case("zero", a=0, b=5, expected=5)
+case("one", a=1, b=5, expected=6)
+```
+
+修改程序前先明确正确答案；原独立规则门禁（Gate）检查实际结果。使用已接受工程的新版本票据继续编辑，而不是偷偷覆盖原图。[实际教程及条件](v24/bind-v144-docs/第一次写Bind程序.zh-CN.md)。这不是声称任意业务意图都能自动证明。
+
+## 3 步开始
+
+1. **先选入口。** 已有精确核验的 V145 Linux x86-64 工具包，请直接看[第一次写程序](v24/START-HERE.zh-CN.md)。只在 GitHub 下载源码时，当前没有可下载的完整可执行 Release；不要把 ZIP 或增量更新器当安装包。
+2. **准备程序和规则。** 使用实际工具包的 `project plan --text-source main.bind --rules-text rules.bind --review review.json` 预览。独立规则审查时确认实际输出，才执行原 `start_command`，无需手写程序/规则/锁 JSON 或计算审核 SHA。
+3. **运行并核对。** 用实际接受的 `pin.json` 和可读输入 `args(a=1, b=5)` 调用 `project run --pin pin.json --args-text input.bind`，上例预期 `core.value=6`。详见[入门完整操作](v24/START-HERE.zh-CN.md)；源码预览不是这一已安装路线的替代品。
+
+### 只有公开源码？先验证修正版源文件
+
+[源码学习预览](v24/bind-source-local-bootstrap-draft/README.zh-CN.md) 提供无需私有安装物的精确源码投影入口。以下是可尝试的普通完整 Git 克隆路线（Linux、Python 3.11+、Git；选新的不存在目录）。
+
+```sh
+git clone https://github.com/AYwlilwYA/Bind.git bind-public
+cd bind-public/v24/bind-source-local-bootstrap-draft
+printf '%s  %s\n' \
+  90377c487126c86c3defff1525c6d4efc125b27f44d81d2b2d59584f9ddfe000 bootstrap_bind.py \
+  6f6d0693249c8e24951baf4c5a862905098c9504d1ff884354820b09b54a96ec BOOTSTRAP-SOURCES.json | sha256sum -c -
+cd ../../..
+python3 -I -S -B bind-public/v24/bind-source-local-bootstrap-draft/bootstrap_bind.py \
+  --checkout bind-public --directory bind-source-preview --materialize-only
+```
+
+原567项离线源码投影与六项拒绝已实测。修正版补齐三个原公开依赖，已有精确公开 Git 对象库实际投影570文件（97原核心源），真实 GCC14.2 原本机编译、3组 source/IR 兼容探针、明确接受两条独立样例规则后实际 Hello, Bind!；另一个两库合成工程 Gate3 创建与同 Store r2编辑、6次运行及过期 Pin 拒绝。上面只验证投影；继续本机编译按修正版教程，勿使用旧 f0aa 脚本。尚未在全新 GitHub 克隆上实测，不是正式安装。
+
+## 已验证到什么程度？
+
+| 范围 | 当前真实证据 / 还不能承诺 |
+|---|---|
+| 普通工程 | V144 独立实际新手/多文件/可读输入及规则。V145 实际有限目标诊断 54 次强目标观察 + 原 Gate18，弱目标明确 UNKNOWN；不自动批准、提交或任意纠错。 [V145 证据](v24/bind-v145-docs/README.zh-CN.md) |
+| 工具物料 | 精确 V145 Linux x86-64 9,121 文件实物已验收；V144→V145 增量已独立安装核验，但需要原基础，公开仓库只有源码及更新器，尚无完整公开可执行包。 [更新范围](v24/bind-v145-scoped-checkpoint/README.zh-CN.md) |
+| 实验边界 | 仍非成熟通用跨平台语言；C 窄域、完整生态、任意编辑、真实业务推断等研究证据与正式安装分开。 [目标进展](v24/docs/GOAL-MAP-V145.zh-CN.md) · [当前工具范围](CURRENT-TOOLS.md) |
+
+## English quickstart
+
+- If you already have the verified V145 Linux x86-64 kit, follow the [first-program guide](v24/START-HERE.zh-CN.md). Write a readable program and independent rules, review the plan, then explicitly accept the rules and run the accepted version. The small program above was actually tested with V144.
+- If you only have the public repository, the [source bootstrap preview](v24/bind-source-local-bootstrap-draft/README.zh-CN.md) and the commands above verify and project exact public sources. The corrected bootstrap built the original local core with GCC 14.2 and ran an explicitly approved synthetic Hello example and a separate two-library edit on an existing exact public Git object cache. A completely fresh GitHub clone remains unverified. There is no downloadable full V145 executable release on GitHub.
+- The language standard is frozen at Bind 0.1. The latest independently verified physical toolkit is V145; research addons have their own scope. See [evidence and limits](v24/bind-v145-docs/README.zh-CN.md) and [tool routes](CURRENT-TOOLS.md).
+
+License: [MIT + NO CLAUDE (MITNC-1.0)](LICENSE), not an OSI-approved open-source license.
+
+<details>
+<summary>详细历史、各版本证据与研究范围 / Detailed historical evidence and research</summary>
+
+# Bind
+
 **面向 AI 和人的对象图语言。统一冻结标准 Bind 0.1；基础 CLI 源码 V122，最新源码及独立 Linux x86-64 当前实物范围 V145（独立实物及实际目标修复已核验；V144→V145 约6.8 MB增量已从精确 V144 在独立新目录实际安装并核验，用户交付另行处理；仓库仅发布源码与更新器）。**
 
 **第一次接触 Bind？先读 [从零运行并写第一个程序](v24/START-HERE.zh-CN.md)。** 已有 V145 工具包就直接练习；只有 GitHub 源码时请先看安装范围说明（当前没有公开可直接下载的 V145 完整工具包）。
@@ -142,3 +213,5 @@ python3 v24/verify-v122-source.py
 ## 普通已接受工程直接使用可读参数（V130）
 
 [累计源码及普通 run 操作说明](v24/bind-v130-ordinary-readable-run/README.zh-CN.md)：原 V37 当前纯值锁定双库工程，顶层 `bind run --standard bind-0.1 --workspace WORK --pin PIN --args-text input.bind` 已实测。旧 JSON 回执逐字节一致，新输入实际同结果、IR、585步；三个拒绝控制正确。保留 V129 源码本地能力，普通 project run 委托尚未正式安装验收。
+
+</details>

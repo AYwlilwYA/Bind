@@ -11,12 +11,12 @@ import stat
 import subprocess
 import sys
 
-MAP_SHA = "ee917a2a2bd55dbab8de9aacc5a7afe132c41936f92e797115b37a14f9cdade0"
+MAP_SHA = "6f6d0693249c8e24951baf4c5a862905098c9504d1ff884354820b09b54a96ec"
 COMMIT = "4a58b4393edb5389a80e55bba69d3514a4eb4eb6"
 TREE = "7f4caeadd0e4c3b77777fa585e723119ba62e1c6"
 ACTIVE = "bind-public-cli-release-v145-next"
 INPUTS = "374457c92d398ad8accf878bcebd2e0ad9c4c4e7f6ce3e3e36815e2e20f36ef5"
-EXT = frozenset(("LICENSE", "bind-object-model-unify/bundle_store.py",
+EXT = frozenset(("LICENSE", "bind-c-library-catalog-v88/reviewed_catalog.json", "bind-object-model-unify/bundle_store.py",
     "bind-object-model-unify/experiments/connection_gate.py",
     "bind-object-model-unify/experiments/object_view.py",
     "bind-object-model-v30-next/query_object_view.py",
@@ -70,7 +70,7 @@ def load_map():
     need(d["schema"]=="bind-public-source-local-bootstrap-map-draft-v1"
          and d["commit"]==COMMIT and d["tree"]==TREE, "map origin mismatch")
     rows=d["rows"]; seen=set(); total=0; builder=[]
-    need(type(rows) is list and len(rows)==567,"map row count")
+    need(type(rows) is list and len(rows)==570,"map row count")
     for r in rows:
         p=path_name(r["target"]); pub=path_name(r["public_path"]); root=r["root"]
         need((root,str(p)) not in seen and root in ("source","builder"),"duplicate/unknown target")
@@ -84,12 +84,11 @@ def load_map():
             if str(p) not in EXT:
                 need(p.parts[0]==ACTIVE and len(p.parts)>=2,"external scope not allowed")
                 rel="/".join(p.parts[1:])
-                need(rel=="bind" or rel in META or (rel.endswith(".py") and rel not in
-                     ("test_cli.py","standard_test_workspace.py")), "non-source target refused")
+                need(rel=="bind" or rel in META or rel.endswith(".py"), "non-source target refused")
         else:
             need(str(pub)=="v24/"+str(p),"builder source origin changed")
             builder.append(r)
-    need(total==8434608 and len(builder)==97,"map byte/count mismatch")
+    need(total==8454437 and len(builder)==97,"map byte/count mismatch")
     return rows,builder
 
 def git_env():
