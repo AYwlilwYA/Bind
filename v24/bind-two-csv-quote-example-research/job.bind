@@ -1,0 +1,7 @@
+application("app/workspace.json", "app/pin.json")
+validator("check/workspace.json", "check/pin.json")
+file_input("orders_bytes", check_port="raw_orders", directory="orders")
+file_input("quotes_bytes", check_port="raw_quotes", directory="quotes")
+result(check_port="answer", emit="new-json-on-ok", directory="reports")
+requirement("requirements.md")
+bounds(input_bytes_per_file=16384, input_bytes_total=32768)

@@ -1,0 +1,168 @@
+# Two explicit raw CSV byte inputs; no file/host access inside the graph.
+use("Bind.CSV.Contract@1::validate", "validate_csv")
+use("Bind.Table.Alignment@1::align", "align_quotes")
+
+def quote_fields(is_orders: bool) -> Param("validate_csv", "fields"):
+    id_field = {"name":"id","kind":"text","allow_empty":False,"allowed":literal([]),"minimum":0,"maximum":0}
+    if is_orders:
+        return [id_field, {"name":"quantity","kind":"i64","allow_empty":False,"allowed":literal([]),"minimum":1,"maximum":1000000}]
+    unit_field = {"name":"unit_cents","kind":"i64","allow_empty":False,"allowed":literal([]),"minimum":0,"maximum":1000000000}
+    freight_field = {"name":"freight_cents","kind":"i64","allow_empty":False,"allowed":literal([]),"minimum":0,"maximum":1000000000}
+    description_field = {"name":"description","kind":"text","allow_empty":False,"allowed":literal([]),"minimum":0,"maximum":0}
+    return [id_field, unit_field, freight_field, description_field]
+
+def has_bom(raw: list[i64]) -> bool:
+    # Explicit application dialect rejects BOM even if original parser supports it.
+    if len(raw) >= 3:
+        if get(raw, 0) == 239:
+            if get(raw, 1) == 187:
+                if get(raw, 2) == 191:
+                    return True
+    return False
+
+def parse_error(code: text) -> Type({"sum":{"Error":"text","Ok":{"list":{"record":{"row":"i64","id":"text","quantity":"i64","unit_cents":"i64","freight_cents":"i64","description":"text"}}}}}):
+    return variant({"sum":{"Error":"text","Ok":{"list":{"record":{"row":"i64","id":"text","quantity":"i64","unit_cents":"i64","freight_cents":"i64","description":"text"}}}}}, "Error", code)
+
+def parse_table(raw: list[i64], is_orders: bool) -> Type({"sum":{"Error":"text","Ok":{"list":{"record":{"row":"i64","id":"text","quantity":"i64","unit_cents":"i64","freight_cents":"i64","description":"text"}}}}}):
+    if has_bom(raw):
+        return parse_error("BOM")
+    match validate_csv(bytes=raw, fields=quote_fields(is_orders)):
+        case Exit("Error", _):
+            return parse_error("CONTRACT")
+        case Exit("Ok", validated):
+            if not get(validated, "valid"):
+                return parse_error("CELLS")
+            if get(validated, "row_count") == 0:
+                return parse_error("EMPTY")
+            width = 4
+            if is_orders:
+                width = 2
+            all_cells = get(validated, "cells")
+            rows = literal([])
+            index = 0
+            while index < get(validated, "row_count"):
+                offset = index * width
+                id_value = ""
+                quantity = 0
+                unit_cents = 0
+                freight_cents = 0
+                description = ""
+                match get(get(all_cells, offset), "cell"):
+                    case Exit("Text", id_value_payload):
+                        id_value = id_value_payload
+                    case Exit("I64", _):
+                        return parse_error("CELLS")
+                    case Exit("Bool", _):
+                        return parse_error("CELLS")
+                    case Exit("Enum", _):
+                        return parse_error("CELLS")
+                    case Exit("Missing", _):
+                        return parse_error("CELLS")
+                    case Exit("Error", _):
+                        return parse_error("CELLS")
+                if len(text_bytes(id_value)) > 128:
+                    return parse_error("KEY")
+                if is_orders:
+                    match get(get(all_cells, offset + 1), "cell"):
+                        case Exit("I64", quantity_payload):
+                            quantity = quantity_payload
+                        case Exit("Text", _):
+                            return parse_error("CELLS")
+                        case Exit("Bool", _):
+                            return parse_error("CELLS")
+                        case Exit("Enum", _):
+                            return parse_error("CELLS")
+                        case Exit("Missing", _):
+                            return parse_error("CELLS")
+                        case Exit("Error", _):
+                            return parse_error("CELLS")
+                else:
+                    match get(get(all_cells, offset + 1), "cell"):
+                        case Exit("I64", unit_cents_payload):
+                            unit_cents = unit_cents_payload
+                        case Exit("Text", _):
+                            return parse_error("CELLS")
+                        case Exit("Bool", _):
+                            return parse_error("CELLS")
+                        case Exit("Enum", _):
+                            return parse_error("CELLS")
+                        case Exit("Missing", _):
+                            return parse_error("CELLS")
+                        case Exit("Error", _):
+                            return parse_error("CELLS")
+                    match get(get(all_cells, offset + 2), "cell"):
+                        case Exit("I64", freight_cents_payload):
+                            freight_cents = freight_cents_payload
+                        case Exit("Text", _):
+                            return parse_error("CELLS")
+                        case Exit("Bool", _):
+                            return parse_error("CELLS")
+                        case Exit("Enum", _):
+                            return parse_error("CELLS")
+                        case Exit("Missing", _):
+                            return parse_error("CELLS")
+                        case Exit("Error", _):
+                            return parse_error("CELLS")
+                    match get(get(all_cells, offset + 3), "cell"):
+                        case Exit("Text", description_payload):
+                            description = description_payload
+                        case Exit("I64", _):
+                            return parse_error("CELLS")
+                        case Exit("Bool", _):
+                            return parse_error("CELLS")
+                        case Exit("Enum", _):
+                            return parse_error("CELLS")
+                        case Exit("Missing", _):
+                            return parse_error("CELLS")
+                        case Exit("Error", _):
+                            return parse_error("CELLS")
+                rows = append(rows, {"row":index+1,"id":id_value,"quantity":quantity,"unit_cents":unit_cents,"freight_cents":freight_cents,"description":description})
+                index = index + 1
+            return variant({"sum":{"Error":"text","Ok":{"list":{"record":{"row":"i64","id":"text","quantity":"i64","unit_cents":"i64","freight_cents":"i64","description":"text"}}}}}, "Ok", rows)
+
+def key_rows(rows: list[Record(row=i64, id=text, quantity=i64, unit_cents=i64, freight_cents=i64, description=text)]) -> Param("align_quotes", "before"):
+    output = literal([])
+    index = 0
+    while index < len(rows):
+        row_value = get(rows, index)
+        output = append(output, {"row":get(row_value, "row"),"key":[get(row_value, "id")]})
+        index = index + 1
+    return output
+
+def failure(stage: text, code: text) -> Type({"sum":{"Error":{"record":{"stage":"text","code":"text"}},"Ok":{"record":{"lines":{"list":{"record":{"id":"text","quantity":"i64","unit_cents":"i64","freight_cents":"i64","description":"text","line_cents":"i64"}}},"total_cents":"i64"}}}}):
+    return variant({"sum":{"Error":{"record":{"stage":"text","code":"text"}},"Ok":{"record":{"lines":{"list":{"record":{"id":"text","quantity":"i64","unit_cents":"i64","freight_cents":"i64","description":"text","line_cents":"i64"}}},"total_cents":"i64"}}}}, "Error", {"stage":stage,"code":code})
+
+def join_quote(orders_bytes: list[i64], quotes_bytes: list[i64]) -> Type({"sum":{"Error":{"record":{"stage":"text","code":"text"}},"Ok":{"record":{"lines":{"list":{"record":{"id":"text","quantity":"i64","unit_cents":"i64","freight_cents":"i64","description":"text","line_cents":"i64"}}},"total_cents":"i64"}}}}):
+    match parse_table(orders_bytes, True):
+        case Exit("Error", orders_error):
+            return failure("orders", orders_error)
+        case Exit("Ok", order_rows):
+            match parse_table(quotes_bytes, False):
+                case Exit("Error", quotes_error):
+                    return failure("quotes", quotes_error)
+                case Exit("Ok", quote_rows):
+                    match align_quotes(before=key_rows(order_rows), after=key_rows(quote_rows), width=1):
+                        case Exit("Error", _):
+                            return failure("alignment", "KEYS")
+                        case Exit("Ok", aligned):
+                            # Complete matching validation precedes any usable report.
+                            index = 0
+                            while index < len(aligned):
+                                if get(get(aligned, index), "kind") != "Matched":
+                                    return failure("alignment", "UNMATCHED")
+                                index = index + 1
+                            lines = literal([])
+                            total_cents = 0
+                            line_index = 0
+                            while line_index < len(aligned):
+                                pair = get(aligned, line_index)
+                                order_row = get(order_rows, get(pair, "left_row") - 1)
+                                quote_row = get(quote_rows, get(pair, "right_row") - 1)
+                                quantity_value = get(order_row, "quantity")
+                                unit_value = get(quote_row, "unit_cents")
+                                freight_value = get(quote_row, "freight_cents")
+                                line_cents = quantity_value * unit_value + freight_value
+                                lines = append(lines, {"id":get(order_row, "id"),"quantity":quantity_value,"unit_cents":unit_value,"freight_cents":freight_value,"description":get(quote_row, "description"),"line_cents":line_cents})
+                                total_cents = total_cents + line_cents
+                                line_index = line_index + 1
+                            return variant({"sum":{"Error":{"record":{"stage":"text","code":"text"}},"Ok":{"record":{"lines":{"list":{"record":{"id":"text","quantity":"i64","unit_cents":"i64","freight_cents":"i64","description":"text","line_cents":"i64"}}},"total_cents":"i64"}}}}, "Ok", {"lines":lines,"total_cents":total_cents})

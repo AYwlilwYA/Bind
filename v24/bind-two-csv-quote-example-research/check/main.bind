@@ -1,0 +1,158 @@
+# Independent validator of complete typed value from two selected raw inputs.
+# Only shared original header/CSV parser; no application or alignment helper.
+use("Bind.CSV.Header@1::project", "project_columns")
+
+def error_table(code: text) -> Type({"sum":{"Error":"text","Ok":{"list":{"list":"text"}}}}):
+    return variant({"sum":{"Error":"text","Ok":{"list":{"list":"text"}}}}, "Error", code)
+
+def checked_decimal(value: text, low: i64, high: i64) -> i64:
+    raw = text_bytes(value)
+    size = len(raw)
+    if size == 0 or size > 10:
+        return -1
+    if size > 1:
+        if get(raw, 0) == 48:
+            return -1
+    n = 0
+    cursor = 0
+    while cursor < size:
+        digit = get(raw, cursor)
+        if digit < 48 or digit > 57:
+            return -1
+        n = n * 10 + digit - 48
+        cursor = cursor + 1
+    if n < low or n > high:
+        return -1
+    return n
+
+def inspect_table(raw: list[i64], orders: bool) -> Type({"sum":{"Error":"text","Ok":{"list":{"list":"text"}}}}):
+    if len(raw) >= 3:
+        if (get(raw, 0) == 239 and get(raw, 1) == 187) and get(raw, 2) == 191:
+            return error_table("BOM")
+    columns = ["id", "unit_cents", "freight_cents", "description"]
+    if orders:
+        columns = ["id", "quantity"]
+    match project_columns(bytes=raw, columns=columns):
+        case Exit("Error", _):
+            return error_table("CONTRACT")
+        case Exit("Ok", projected):
+            rows = get(projected, "rows")
+            if len(rows) > 128:
+                return error_table("CONTRACT")
+            if len(rows) == 0:
+                return error_table("EMPTY")
+            # First pass across ALL rows: cells faults outrank every long key.
+            i = 0
+            while i < len(rows):
+                row = get(rows, i)
+                if get(row, 0) == "":
+                    return error_table("CELLS")
+                if orders:
+                    if checked_decimal(get(row, 1), 1, 1000000) < 0:
+                        return error_table("CELLS")
+                else:
+                    if checked_decimal(get(row, 1), 0, 1000000000) < 0:
+                        return error_table("CELLS")
+                    if checked_decimal(get(row, 2), 0, 1000000000) < 0:
+                        return error_table("CELLS")
+                    if get(row, 3) == "":
+                        return error_table("CELLS")
+                i = i + 1
+            k = 0
+            while k < len(rows):
+                if len(text_bytes(get(get(rows, k), 0))) > 128:
+                    return error_table("KEY")
+                k = k + 1
+            return variant({"sum":{"Error":"text","Ok":{"list":{"list":"text"}}}}, "Ok", rows)
+
+def unique_ids(rows: list[list[text]]) -> bool:
+    left = 0
+    while left < len(rows):
+        right = left + 1
+        while right < len(rows):
+            if get(get(rows, left), 0) == get(get(rows, right), 0):
+                return False
+            right = right + 1
+        left = left + 1
+    return True
+
+def find_unique(rows: list[list[text]], key: text) -> i64:
+    index = 0
+    found = -1
+    while index < len(rows):
+        if get(get(rows, index), 0) == key:
+            if found >= 0:
+                return -1
+            found = index
+        index = index + 1
+    return found
+
+def has_complete_match(left: list[list[text]], right: list[list[text]]) -> bool:
+    i = 0
+    while i < len(left):
+        if find_unique(right, get(get(left, i), 0)) < 0:
+            return False
+        i = i + 1
+    return True
+
+def exact_error(answer: Type({"sum":{"Error":{"record":{"stage":"text","code":"text"}},"Ok":{"record":{"lines":{"list":{"record":{"id":"text","quantity":"i64","unit_cents":"i64","freight_cents":"i64","description":"text","line_cents":"i64"}}},"total_cents":"i64"}}}}), stage: text, code: text) -> bool:
+    match answer:
+        case Exit("Error", diagnostic):
+            return get(diagnostic, "stage") == stage and get(diagnostic, "code") == code
+        case Exit("Ok", _):
+            return False
+
+def verify_rows(orders: list[list[text]], quotes: list[list[text]], answer: Type({"sum":{"Error":{"record":{"stage":"text","code":"text"}},"Ok":{"record":{"lines":{"list":{"record":{"id":"text","quantity":"i64","unit_cents":"i64","freight_cents":"i64","description":"text","line_cents":"i64"}}},"total_cents":"i64"}}}})) -> bool:
+    if not unique_ids(orders):
+        return exact_error(answer, "alignment", "KEYS")
+    if not unique_ids(quotes):
+        return exact_error(answer, "alignment", "KEYS")
+    if not has_complete_match(orders, quotes):
+        return exact_error(answer, "alignment", "UNMATCHED")
+    if not has_complete_match(quotes, orders):
+        return exact_error(answer, "alignment", "UNMATCHED")
+    match answer:
+        case Exit("Error", _):
+            return False
+        case Exit("Ok", result_value):
+            lines = get(result_value, "lines")
+            if len(lines) != len(orders):
+                return False
+            total = 0
+            index = 0
+            while index < len(orders):
+                ordered = get(orders, index)
+                key = get(ordered, 0)
+                position = find_unique(quotes, key)
+                if position < 0:
+                    return False
+                quoted = get(quotes, position)
+                # Numeric arithmetic depends ONLY on previously validated raw fields.
+                qty = checked_decimal(get(ordered, 1), 1, 1000000)
+                unit = checked_decimal(get(quoted, 1), 0, 1000000000)
+                delivery = checked_decimal(get(quoted, 2), 0, 1000000000)
+                cents = qty * unit + delivery
+                line = get(lines, index)
+                if get(line, "id") != key or get(line, "quantity") != qty:
+                    return False
+                if get(line, "unit_cents") != unit or get(line, "freight_cents") != delivery:
+                    return False
+                if get(line, "description") != get(quoted, 3) or get(line, "line_cents") != cents:
+                    return False
+                total = total + cents
+                index = index + 1
+            return get(result_value, "total_cents") == total
+
+def verify_quote_files(raw_orders: list[i64], raw_quotes: list[i64], answer: Type({"sum":{"Error":{"record":{"stage":"text","code":"text"}},"Ok":{"record":{"lines":{"list":{"record":{"id":"text","quantity":"i64","unit_cents":"i64","freight_cents":"i64","description":"text","line_cents":"i64"}}},"total_cents":"i64"}}}})) -> bool:
+    # Generic file service supplies bytes and bounds; reject out-of-role size here too.
+    if len(raw_orders) > 16384 or len(raw_quotes) > 16384:
+        return False
+    match inspect_table(raw_orders, True):
+        case Exit("Error", order_fault):
+            return exact_error(answer, "orders", order_fault)
+        case Exit("Ok", verified_orders):
+            match inspect_table(raw_quotes, False):
+                case Exit("Error", quote_fault):
+                    return exact_error(answer, "quotes", quote_fault)
+                case Exit("Ok", verified_quotes):
+                    return verify_rows(verified_orders, verified_quotes, answer)
