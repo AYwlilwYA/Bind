@@ -153,23 +153,24 @@
       "unknown_policy": "If exact entry/check/run evidence is absent or refused, report UNKNOWN or the actual refusal. Do not infer support from catalogue membership, pure scope, other exports or historical receipts. Do not launch checks/runs merely to populate navigation."
     }
   },
-  "current_goal_status_doc": "v24/docs/GOAL-MAP-V147.zh-CN.md",
+  "current_goal_status_doc": "v24/docs/GOAL-MAP-V148.zh-CN.md",
   "current_verified_physical": {
-    "release": "V147",
+    "release": "V148",
     "standard": "bind-0.1",
     "platform": "Linux x86-64 exact current scoped install",
-    "docs": "v24/bind-v147-unified-toolchain/README.zh-CN.md",
-    "scope_sha256": "617262e1561f1250d1a0f4c0006c838d6ed5c973265ba47162fd5649562f3280",
-    "selected_files": 10220,
-    "actual_file_count_including_six_wrappers": 10226,
-    "actual_dirs_excluding_root": 1147,
-    "base_release": "V146",
-    "last_delivered_verified_physical": "V146",
-    "user_delivery_of_v147": "separate_not_claimed",
+    "docs": "v24/bind-v148-json-patch-catalog/README.zh-CN.md",
+    "selected_files": 10780,
+    "actual_file_count_including_six_wrappers": 10786,
+    "actual_catalog_entries": 102,
+    "gate_cases": 8,
+    "ordinary_source_run_cases": 8,
+    "independent_checked_ir_transport": true,
+    "separate_current_ir_runtime_claim": false,
+    "last_delivered_verified_physical": "V147",
+    "user_delivery_status": "not_delivered",
     "public_binary_download": false,
     "automatic_authority_migration": false,
-    "old_full_history_payload_verified": false,
-    "note": "Independent final physical integrity and bounded actual tests. No full historical rerun or user delivery claim; private receipt not published. Consult actual kit doctor and exact current authority."
+    "old_full_history_payload_verified": false
   },
   "edit_authority": {
     "legacy_fields": "program/new_program keep original route semantics",
@@ -191,9 +192,9 @@
   "goal_status_doc_precedence": "current_goal_status_doc is the current progress map; goal_status_doc is retained as historical V130 navigation only. Neither grants authority or changes LANGUAGE-GOALS.",
   "language_standard": "bind-0.1",
   "latest_source_addon": {
-    "revision": "V147",
-    "source": "v24/bind-v147-unified-toolchain/SOURCE-MAP.json",
-    "docs": "v24/bind-v147-unified-toolchain/README.zh-CN.md",
+    "revision": "V148",
+    "source": "v24/bind-v148-json-patch-catalog/SOURCE-MAP.json",
+    "docs": "v24/bind-v148-json-patch-catalog/README.zh-CN.md",
     "language_standard_unchanged": true,
     "included_in_latest_verified_physical": true,
     "source_only_overlay_not_full_install": true
@@ -1321,6 +1322,48 @@
       "limits": [
         "Explicit exact review/build digest and grants only; no arbitrary loader, user business authorization, pointer/u64 or current installed FFI claim"
       ]
+    },
+    {
+      "id": "json_patch_v148",
+      "task": "配置修改预览",
+      "availability": "verified_v148_physical_not_delivered",
+      "docs": [
+        "v24/bind-v148-json-patch-catalog/README.zh-CN.md"
+      ],
+      "next_readonly_query": [
+        "{BIND}",
+        "project",
+        "library",
+        "find",
+        "JSON.Patch"
+      ],
+      "requirements": [
+        "Authentic verified V148 kit",
+        "Explicit independent rules for actual project"
+      ],
+      "limits": [
+        "Strict bounded add/remove/replace/test, no deployment, no full RFC or arbitrary approval"
+      ],
+      "evidence": "102 catalog, original Gate8, 8 ordinary source runs, checked IR transport only"
+    },
+    {
+      "id": "bindc_mutable_bytes_research",
+      "task": "普通 C 有界可变字节函数",
+      "availability": "standalone_exact_v147_trusted_sdk_research",
+      "docs": [
+        "v24/bindc-mutable-bytes-workflow-research/README.zh-CN.md"
+      ],
+      "next_readonly_query": null,
+      "requirements": [
+        "Authentic locally verified V147 kit and exact pinned GCC14 tools/SDK",
+        "Reviewed local descriptor and exact build digest",
+        "Explicit selected operation grant and one route"
+      ],
+      "limits": [
+        "4096-byte copied mutable span; no pointer escape/alias, no arbitrary native FFI or installation grant",
+        "Portable prepare actually tested, portable build/run not rerun"
+      ],
+      "evidence": "Prior fixed V147 actual 18 source/IR pairs and 3 E_FFI_BOUNDS pairs, C and adapter normal/UBSan reference"
     }
   ],
   "schema": "bind.current-capability-routes.navigation-v1",
@@ -1351,12 +1394,14 @@
       "V143 current typed cold match and exact ordinary locked scalar epoch adapter",
       "V144 explicit locked multi-file cold text, beginner scalar readable args, ordinary single-file typed access sugar",
       "Actual five-function C statement-args bounded source research, 165 four-route and 75 partial-failure states",
-      "V145 ordinary project goal alias and exact finite locked scalar reference synthesis"
+      "V145 ordinary project goal alias and exact finite locked scalar reference synthesis",
+      "V148 JSON Patch ordinary catalog and finite preview",
+      "Bounded mutable C byte trusted static SDK standalone"
     ],
     "core_source_revision": "V122",
-    "last_delivered_verified_physical": "V146",
+    "last_delivered_verified_physical": "V147",
     "main": "a633dd19a342e9f7460f368cdeddab5ee5c0f23c",
-    "note": "Historical source snapshot main/tree retained as prior provenance; latest additive source public base 63225c2516aaf35abc011fb5e56d842ae4f21f8a. V145 scoped physical and direct independently verified actual update from exact V144; no full historical chain rerun; no prior authority migration, no user delivery/public ZIP claim. Latest additive V147 source overlay and independently verified physical scope are separate; V147 user delivery not claimed.",
+    "note": "Historical source main/tree retained as prior provenance; V148 current independently verified physical and public source projection. V147 delivered privately, V148 not delivered; no old history full rerun, no authority migration, no public binary.",
     "tree": "4d397c0eb7bf1957be0acf8412171753a068e194"
   },
   "ordinary_value_job_research": {
@@ -1444,6 +1489,31 @@
     "revision": "V146",
     "source": "v24/bind-v146-unified-toolchain/SOURCE-MAP.json",
     "docs": "v24/bind-v146-unified-toolchain/README.zh-CN.md",
+    "language_standard_unchanged": true,
+    "included_in_latest_verified_physical": true,
+    "source_only_overlay_not_full_install": true
+  },
+  "prior_verified_checkpoint_v147": {
+    "release": "V147",
+    "standard": "bind-0.1",
+    "platform": "Linux x86-64 exact current scoped install",
+    "docs": "v24/bind-v147-unified-toolchain/README.zh-CN.md",
+    "scope_sha256": "617262e1561f1250d1a0f4c0006c838d6ed5c973265ba47162fd5649562f3280",
+    "selected_files": 10220,
+    "actual_file_count_including_six_wrappers": 10226,
+    "actual_dirs_excluding_root": 1147,
+    "base_release": "V146",
+    "last_delivered_verified_physical": "V147",
+    "user_delivery_of_v147": "private_delivery_completed",
+    "public_binary_download": false,
+    "automatic_authority_migration": false,
+    "old_full_history_payload_verified": false,
+    "note": "Historical V147 independent physical and bounded actual tests; private delivery completed, no public binary or authority migration."
+  },
+  "prior_source_addon_v147": {
+    "revision": "V147",
+    "source": "v24/bind-v147-unified-toolchain/SOURCE-MAP.json",
+    "docs": "v24/bind-v147-unified-toolchain/README.zh-CN.md",
     "language_standard_unchanged": true,
     "included_in_latest_verified_physical": true,
     "source_only_overlay_not_full_install": true

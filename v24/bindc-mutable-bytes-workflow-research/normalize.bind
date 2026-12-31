@@ -1,0 +1,5 @@
+use("Bind.Research.CBytes@1::compact_line", "compact")
+
+def normalize(raw_bytes: list[i64]) -> Record(original_size=i64, cleaned_size=i64, cleaned=list[i64]):
+    cleaned = compact(raw_bytes=raw_bytes)
+    return {"original_size": len(raw_bytes), "cleaned_size": len(cleaned), "cleaned": cleaned}

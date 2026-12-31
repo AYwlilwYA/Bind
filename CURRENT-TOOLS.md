@@ -1,6 +1,8 @@
-# 今天该用哪个 Bind？（V147 当前已核验实物、独立源码附加能力，标准 Bind 0.1）
+# 今天该用哪个 Bind？（V148 当前已核验实物、独立源码附加能力，标准 Bind 0.1）
 
-**V147 正式选定实物已独立核验 [普通库、真实浏览器目标、本机 LLVM](v24/bind-v147-unified-toolchain/README.zh-CN.md)，10226实际文件。当前公开源码增量，完整用户交付另行处理；不把源码当安装包，旧 V146 独立可用。**
+**V148 正式选定实物独立核验：102库、原 Gate8 和8次普通 source run。 [当前 JSON Patch 与验证](v24/bind-v148-json-patch-catalog/README.zh-CN.md)；V148 尚未私下交付，无公开完整执行包。**
+
+**V147 历史正式选定实物已独立核验 [普通库、真实浏览器目标、本机 LLVM](v24/bind-v147-unified-toolchain/README.zh-CN.md)，10226实际文件。历史公开源码增量，V147 已私下交付；不把源码当安装包，旧 V146 独立可用。**
 
 **V146 历史正式范围已验收 [真实普通结构、独立目标观察与显式 LLVM 有限优化](v24/bind-v146-unified-toolchain/README.zh-CN.md)；9,668 文件，V145→V146 [约7.15MB增量](v24/bind-v146-scoped-checkpoint/README.zh-CN.md)真实独立安装并私下交付。公开仅源码/更新器，不提供机器 ZIP。旧实际范围保留，未自动迁移项目权威。**
 
@@ -62,11 +64,11 @@
 | 普通目标浏览器和本机显式LLVM | V147 已核验物理：project guide --topic goal / graph / native | [V147 真实范围](v24/bind-v147-unified-toolchain/README.zh-CN.md)，真实浏览器五项成功/一次旧复制拒绝、明确观察一例；真实本机 GCC12.2 证明两例 LLVM 有限对象，无任意预测/自动提交 |
 | 普通自有 C 库显式静态 SDK | 独立 bindc 研究 prepare/build/run | [真实报价44次、5拒绝](v24/bindc-static-library-workflow-research/README.zh-CN.md)，真实原库锁/外部调用，非当前已安装任意 provider 或生产批准 |
 
-[原十四项目标当前进展](v24/docs/GOAL-MAP-V147.zh-CN.md)。
+[原十四项目标当前进展](v24/docs/GOAL-MAP-V148.zh-CN.md)，[V147 历史](v24/docs/GOAL-MAP-V147.zh-CN.md)。
 
 ## 有已核验工具包时：只需先问三个问题
 
-在已取得的真实工具包根目录，先执行 `python3 verify-scoped-kit.py`。如果是 V147，令 `BIND="$PWD/bind-public-cli-release-v147-next/bind"`；如果持有已核验 V146，继续使用 `BIND="$PWD/bind-public-cli-release-v146-next/bind"`。再执行以下命令。旧教程按各自历史实证阅读，不表示 V147 已重跑所有示例；仍使用自己实际校验的版本和真实 Pin。
+在已取得的真实工具包根目录，先执行 `python3 verify-scoped-kit.py`。如果是实际核验的 V148，令 `BIND="$PWD/bind-public-cli-release-v148-next/bind"` 并执行 `"$BIND" project doctor`；如果是已交付 V147，令 `BIND="$PWD/bind-public-cli-release-v147-next/bind"`；如果持有已核验 V146，继续使用 `BIND="$PWD/bind-public-cli-release-v146-next/bind"`。再执行以下命令。旧教程按各自历史实证阅读，不表示 V148 或 V147 已重跑所有示例；仍使用自己实际校验的版本和真实 Pin。
 
 ```sh
 "$BIND" project doctor
@@ -98,3 +100,8 @@
 后续实物状态已更新：V130 当前范围独立安装已交付并实际核验，见[新验收说明](v24/docs/V130-PHYSICAL-CHECKPOINT.zh-CN.md)。上面的源码快照仍是历史导航依据。
 
 后续 V132 真正独立 checkpoint 已实际完成，V133 普通库仍为源码附加包；参见更新的[真实项目目标进展](v24/docs/GOAL-PROGRESS-V132-V133.zh-CN.md)。
+
+
+## 新增独立 C 兼容研究
+
+- [有界可变普通 C 字节工作流](v24/bindc-mutable-bytes-workflow-research/README.zh-CN.md)：独立精确 V147 trusted SDK，18对+3对边界拒绝；非已安装任意 FFI。可移植身份参数版 prepare 已实测，未重做完整运行矩阵。

@@ -1,0 +1,94 @@
+{
+  "base_public_commit": "c71245cbf1e0b2ae967d6efa69e6615c52127cb0",
+  "existing_public_duplicate": {
+    "path": "v24/bind-json-patch-source-candidate/library/Bind.JSON.Patch@1.json",
+    "sha256": "f439d1992eada0b589d6f872a06c6b2e873be864a7dabfa80b23dc33e240cb53"
+  },
+  "rows": [
+    {
+      "bytes": 299526,
+      "mode": "0o755",
+      "old_sha256": null,
+      "path": "v24/bind-public-cli-release-v148-next/bind",
+      "sha256": "2e5180c511fd706930666951b191c8ef506a9bfa5c8f6f307c819fa03d116f0e"
+    },
+    {
+      "bytes": 30458,
+      "mode": "0o644",
+      "old_sha256": null,
+      "path": "v24/bind-public-cli-release-v148-next/project_library_workflow.py",
+      "sha256": "5683cb1eeaa4d05d140087650be978bceb01922bb349c9efc384585cb3760ce9"
+    },
+    {
+      "bytes": 70232,
+      "mode": "0o644",
+      "old_sha256": null,
+      "path": "v24/bind-public-cli-release-v148-next/project_quickstart.py",
+      "sha256": "60227a5edc39f883f489acebce56489301fdaccc098e62377929787327465729"
+    },
+    {
+      "bytes": 139604,
+      "mode": "0o644",
+      "old_sha256": null,
+      "path": "v24/bind-public-cli-release-v148-next/studio.py",
+      "sha256": "8ac8a82ef555966b392898aeb5650a5271bb4e9586c281cb926d98f457f3836f"
+    },
+    {
+      "bytes": 2792,
+      "mode": "0o644",
+      "old_sha256": null,
+      "path": "v24/bind-v148-json-patch-catalog/README.zh-CN.md",
+      "sha256": "69c0f93a430a47af0c8e962b00f586d0cb3df84102521e62c4a86f7809a756fd"
+    },
+    {
+      "bytes": 659,
+      "mode": "0o644",
+      "old_sha256": null,
+      "path": "v24/bind-v148-json-patch-catalog/catalog-extension.json",
+      "sha256": "e8b05df51586ed3db16dbb2f544c6ff993c40b5b371c300fab38f16982dfc245"
+    },
+    {
+      "bytes": 4552,
+      "mode": "0o644",
+      "old_sha256": null,
+      "path": "v24/bind-v148-json-patch-catalog/examples/Example.SettingsPatchReview@1.json",
+      "sha256": "39a24ace527605b23c784407e6d241b936d3968a1f3d29f1572e675b029927e2"
+    },
+    {
+      "bytes": 689,
+      "mode": "0o644",
+      "old_sha256": null,
+      "path": "v24/bind-v148-json-patch-catalog/examples/args.json",
+      "sha256": "ffaa85a368be94b3fcf65595a8e722b6334df2ccf88c89226d0726b192c0759c"
+    },
+    {
+      "bytes": 620,
+      "mode": "0o644",
+      "old_sha256": null,
+      "path": "v24/bind-v148-json-patch-catalog/examples/library.lock.expected.json",
+      "sha256": "97ad05ff9bb8c3380ff7004fa0782679329e95cede5216915422c03c8bf1177c"
+    },
+    {
+      "bytes": 6434,
+      "mode": "0o644",
+      "old_sha256": null,
+      "path": "v24/bind-v148-json-patch-catalog/examples/policy.draft.json",
+      "sha256": "8ebfdfad4d58dcc7ed126637053100b7d56513339e358eaf2c6197a334ec0438"
+    },
+    {
+      "bytes": 3379,
+      "mode": "0o644",
+      "old_sha256": null,
+      "path": "v24/bind-v148-json-patch-catalog/oracle/verify_preview_expected.py",
+      "sha256": "bf8fd3e754c8884f3d50bc08176f24bf0abf0e24f556e28f7a27d6c5b7a44e0f"
+    },
+    {
+      "bytes": 48213,
+      "mode": "0o644",
+      "old_sha256": null,
+      "path": "v24/bind-v148-json-patch-catalog/source/library_project.py",
+      "sha256": "12603960a4875ace1a001873a9df743faca99c888d7ae7330626f2cb6e750366"
+    }
+  ],
+  "scope": "source-only overlay and separate bounded C research, not complete install"
+}

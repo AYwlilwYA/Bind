@@ -1,0 +1,2 @@
+provider("Bind.Research.CBytes", "1")
+operation_bytes_inout("compact_line", "own_compact_ascii_line", "raw_bytes", 4096)
