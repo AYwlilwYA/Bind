@@ -1,6 +1,8 @@
 # 第一次接触 Bind：从零运行、写程序
 
-**V151 最新实测源码（独立实际核验）：** [有限直接因果候选](bind-v151-unified-toolchain/README.zh-CN.md)。8例当前 source/IR 对照，6冲突2匹配，当前8/24关系解析匹配，其余16 UNKNOWN；唯一分离候选通过原 Gate8 和8例24/24关系，三项实际保守控制 UNKNOWN。候选未经接受，无新 Pin 或 CAS。最终收据、12476个实物文件、三项实际只读导航独立核验通过。V150 已私下交付，V151 尚未私下交付，无公开机器包。
+**V152 有限实际执行源码预览（导航 HOLD）：** [IPv6 与 signed i64 LLVM](bind-v152-unified-toolchain/README.zh-CN.md)；105目录、IPv6六入口原检查、合成 Gate8 与8次普通运行；signed20个对象、6拒绝、分开3项旧编译，10个真实新链接、22870条原生结果（安装与本机各11435）均核验。底层实际收据和13050实物文件通过，指南事实声明28>24导致实际投影 HOLD，native/start 未执行。当前稳定导航仍为已私下交付 V151；[原十四目标新增证据](docs/GOAL-MAP-V152.zh-CN.md)。无 V152 私下交付、公开机器包或性能优势宣称。
+
+**V151 最新实测源码（独立实际核验）：** [有限直接因果候选](bind-v151-unified-toolchain/README.zh-CN.md)。8例当前 source/IR 对照，6冲突2匹配，当前8/24关系解析匹配，其余16 UNKNOWN；唯一分离候选通过原 Gate8 和8例24/24关系，三项实际保守控制 UNKNOWN。候选未经接受，无新 Pin 或 CAS。最终收据、12476个实物文件、三项实际只读导航独立核验通过。V150 已私下交付，V151 已私下交付，无公开机器包。
 
 **V150 历史独立实测** [工具范围](bind-v150-unified-toolchain/README.zh-CN.md)，最终收据与五项只读导航实际核验；V150 已私下交付且无公开机器包。一旦取得真实核验 V150，使用 `export BIND="$KIT/bind-public-cli-release-v150-next/bind"`，特别注意选择自己实际核验的版本。
 

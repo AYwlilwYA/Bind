@@ -1,0 +1,1 @@
+{"packages":[{"id":"Bind.Net.IPv4","sha256":"2404540047ee48571c0a59b7759902ec9fafab44ece9c8fdb3d945e3d6ba24f3","version":"1"},{"id":"Bind.Net.IPv6","sha256":"03f2be972846004b0b7a22581cc56b8569fa2be98f12b5531bc9e68d5d8e8494","version":"1"}],"schema":"bind-library-lock-v1"}

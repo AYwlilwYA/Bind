@@ -6,7 +6,9 @@ Bind is an object-graph programming language for readable human code and stable,
 
 [中文入门](v24/START-HERE.zh-CN.md) · [English quickstart](#english-quickstart) · [源码学习预览](v24/bind-source-local-bootstrap-draft/README.zh-CN.md) · [AI 工具路线](CAPABILITY-ROUTES.json) · [十四项目标与证据](v24/docs/GOAL-MAP-V151.zh-CN.md)
 
-**V151 最新实测源码（独立实际核验）：** [有限直接因果候选](v24/bind-v151-unified-toolchain/README.zh-CN.md)。8例当前 source/IR 对照，6冲突2匹配，当前8/24关系解析匹配，其余16 UNKNOWN；唯一分离候选通过原 Gate8 和8例24/24关系，三项实际保守控制 UNKNOWN。候选未经接受，无新 Pin 或 CAS。最终收据、12476个实物文件、三项实际只读导航独立核验通过。V150 已私下交付，V151 尚未私下交付，无公开机器包。
+**V152 有限实际执行源码预览（导航 HOLD）：** [IPv6 与 signed i64 LLVM](v24/bind-v152-unified-toolchain/README.zh-CN.md)；105目录、IPv6六入口原检查、合成 Gate8 与8次普通运行；signed20个对象、6拒绝、分开3项旧编译，10个真实新链接、22870条原生结果（安装与本机各11435）均核验。底层实际收据和13050实物文件通过，指南事实声明28>24导致实际投影 HOLD，native/start 未执行。当前稳定导航仍为已私下交付 V151；[原十四目标新增证据](v24/docs/GOAL-MAP-V152.zh-CN.md)。无 V152 私下交付、公开机器包或性能优势宣称。
+
+**V151 最新实测源码（独立实际核验）：** [有限直接因果候选](v24/bind-v151-unified-toolchain/README.zh-CN.md)。8例当前 source/IR 对照，6冲突2匹配，当前8/24关系解析匹配，其余16 UNKNOWN；唯一分离候选通过原 Gate8 和8例24/24关系，三项实际保守控制 UNKNOWN。候选未经接受，无新 Pin 或 CAS。最终收据、12476个实物文件、三项实际只读导航独立核验通过。V150 已私下交付，V151 已私下交付，无公开机器包。
 
 **V150 历史独立实测源码：** [IPv4、直接因果诊断与普通文本指南](v24/bind-v150-unified-toolchain/README.zh-CN.md)。实际目录104项；纯值 IPv4 三个选定入口检查、原 Gate8 和8次普通保存后运行；直接因果8个独立目标案例 source/IR 对照，六冲突两匹配，8/24关系解析为匹配，其余 UNKNOWN；实际修复请求 UNKNOWN，无候选、Gate 或提交；普通和精确 GCC12.2 本机分别一个4案例无目录/锁未批准草案，31条指南路线、3项帮助及明确拒绝。 最终匹配收据、11918 个实物文件及五项实际只读导航独立核验；V150 已私下交付，无公开机器安装包。
 
@@ -76,7 +78,7 @@ python3 -I -S -B bind-public/v24/bind-source-local-bootstrap-draft/bootstrap_bin
 
 - If you already have the verified V146, V147, V148, V149, V150 or an independently verified V151 Linux x86-64 kit, follow the [first-program guide](v24/START-HERE.zh-CN.md). Write a readable program and independent rules, review the plan, then explicitly accept the rules and run the accepted version. The small program above was actually tested with V144.
 - If you only have the public repository, the [source bootstrap preview](v24/bind-source-local-bootstrap-draft/README.zh-CN.md) and the commands above verify and project exact public sources. The corrected bootstrap built the original local core with GCC 14.2 and ran an explicitly approved synthetic Hello example and a separate two-library edit on an existing exact public Git object cache. A completely fresh GitHub clone remains unverified. There is no downloadable full executable release on GitHub; private distribution is separate.
-- Bind 0.1 remains unchanged. V151 is the latest scoped source overlay: eight selected source/IR case pairs, one verified detached candidate passing original Gate8, and three UNKNOWN controls. No candidate acceptance, new Pin, or CAS. The final scoped receipt, 12,476 physical files and three actual read-only navigation checks were independently verified; V150 has been privately delivered. No public executable package. See [evidence and limits](v24/docs/GOAL-MAP-V151.zh-CN.md) and [tool routes](CURRENT-TOOLS.md).
+- Bind 0.1 remains unchanged. V151 is the latest scoped source overlay: eight selected source/IR case pairs, one verified detached candidate passing original Gate8, and three UNKNOWN controls. No candidate acceptance, new Pin, or CAS. The final scoped receipt, 12,476 physical files and three actual read-only navigation checks were independently verified; V150 and V151 have been privately delivered. V152 is an independently verified bounded execution source preview, but final guide fact projection failed; stable navigation remains V151. No public executable package. See [evidence and limits](v24/docs/GOAL-MAP-V151.zh-CN.md) and [tool routes](CURRENT-TOOLS.md).
 
 License: [MIT + NO CLAUDE (MITNC-1.0)](LICENSE), not an OSI-approved open-source license.
 

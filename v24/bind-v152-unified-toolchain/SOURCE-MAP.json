@@ -1,0 +1,169 @@
+{
+  "files": [
+    {
+      "bytes": 299526,
+      "mode": "0o755",
+      "path": "v24/bind-public-cli-release-v152-next/bind",
+      "sha256": "5941be6ac32fa995a8e2e486dafefc11629b470ab2d89d571a44b94811a2eae8"
+    },
+    {
+      "bytes": 11120,
+      "mode": "0o644",
+      "path": "v24/bind-public-cli-release-v152-next/llvm_lower_signed_i64_schema4.py",
+      "sha256": "b8b8309474756a3541674e284c684d4a09c329f93d966fa4e2851bf024c29d23"
+    },
+    {
+      "bytes": 13377,
+      "mode": "0o644",
+      "path": "v24/bind-public-cli-release-v152-next/llvm_signed_i64_o0_stack.py",
+      "sha256": "dfb60933d17b44392d20229b6be39255e36fea3cdea73da732b4ace5f9cf49b7"
+    },
+    {
+      "bytes": 14920,
+      "mode": "0o644",
+      "path": "v24/bind-public-cli-release-v152-next/llvm_signed_i64_optimized_stack.py",
+      "sha256": "6be422b227360219291a85d5ac52c9ed8fc5488af4229410636349068fd52d80"
+    },
+    {
+      "bytes": 9507,
+      "mode": "0o644",
+      "path": "v24/bind-public-cli-release-v152-next/local_llvm_compile.py",
+      "sha256": "d25e0d150371437ebf76c9ed3918b21ed2054d65c0dfd2ae85a89e85700891f2"
+    },
+    {
+      "bytes": 8662,
+      "mode": "0o644",
+      "path": "v24/bind-public-cli-release-v152-next/machine_cfg.py",
+      "sha256": "47ae456df7c9307f3cc6e5f4c17f63c0b3fbe822e4306fdd39d043325030eeb8"
+    },
+    {
+      "bytes": 13173,
+      "mode": "0o644",
+      "path": "v24/bind-public-cli-release-v152-next/machine_facts.py",
+      "sha256": "7f9f3fce942e1a0ea20fe630ee9bf86ec860c3b61e4db29172f434a8d900fc75"
+    },
+    {
+      "bytes": 25063,
+      "mode": "0o644",
+      "path": "v24/bind-public-cli-release-v152-next/ordinary_llvm_compile.py",
+      "sha256": "8e40363da3c837532b31482c9e2c4a6ecc6da9931086fcf86d9f4395c011ab07"
+    },
+    {
+      "bytes": 11845,
+      "mode": "0o644",
+      "path": "v24/bind-public-cli-release-v152-next/ordinary_readable_run.py",
+      "sha256": "30362f442f419733500759962f01f08cca9def31948dfc9de0bd5cac312082dd"
+    },
+    {
+      "bytes": 29301,
+      "mode": "0o644",
+      "path": "v24/bind-public-cli-release-v152-next/project_catalog_text_bootstrap.py",
+      "sha256": "76e57f1d51d8d6eb8fa5c0cc755ba69664d61cdbfb2a5a20112e554ef849eeee"
+    },
+    {
+      "bytes": 31290,
+      "mode": "0o644",
+      "path": "v24/bind-public-cli-release-v152-next/project_library_workflow.py",
+      "sha256": "53e057dc7e127b46d5e2237111941f892cf5f36343e425f02b98575337996f5a"
+    },
+    {
+      "bytes": 70416,
+      "mode": "0o644",
+      "path": "v24/bind-public-cli-release-v152-next/project_quickstart.py",
+      "sha256": "90428fd59b57ea28609cf081ee99d052b076ce2812e81a4b059ad25a7b74861d"
+    },
+    {
+      "bytes": 16651,
+      "mode": "0o644",
+      "path": "v24/bind-public-cli-release-v152-next/source_local_text.py",
+      "sha256": "236819f78fa0b2d82d7c826cc595c6e941eff741d8804aa88d365a1654bd2668"
+    },
+    {
+      "bytes": 34331,
+      "mode": "0o644",
+      "path": "v24/bind-public-cli-release-v152-next/source_local_workspace.py",
+      "sha256": "98de6c2d678a0d984453552ab4bea1a662e45e3887d3eb936ce567a30af167f2"
+    },
+    {
+      "bytes": 139604,
+      "mode": "0o644",
+      "path": "v24/bind-public-cli-release-v152-next/studio.py",
+      "sha256": "14b386e56ae225c90f83cc928dfb8bd76f8c14aae00846a5d0bca7bfc97c3677"
+    },
+    {
+      "bytes": 1201,
+      "mode": "0o644",
+      "path": "v24/bind-v152-ipv6-network-catalog/README.md",
+      "sha256": "cff6ea4f8b6a85de5d736cdedb3939daaa3e09abb3f28a73a78201c52373a56e"
+    },
+    {
+      "bytes": 593,
+      "mode": "0o644",
+      "path": "v24/bind-v152-ipv6-network-catalog/catalog-extension.json",
+      "sha256": "93bec6be93196387bfbfa8720159f1f36b5a9ac7939ca8c0b61d3d4240d9ad65"
+    },
+    {
+      "bytes": 4051,
+      "mode": "0o644",
+      "path": "v24/bind-v152-ipv6-network-catalog/examples/Example.SubnetInventory6@1.json",
+      "sha256": "b9e9f457d2576929061c5caf5213b178648356f7d2f3fbc161c1242794c283f1"
+    },
+    {
+      "bytes": 272,
+      "mode": "0o644",
+      "path": "v24/bind-v152-ipv6-network-catalog/examples/application.lock.expected.json",
+      "sha256": "5cf6fc77f77289e390361ac759aa71a76492a514b628c9457e79984df25349ff"
+    },
+    {
+      "bytes": 60,
+      "mode": "0o644",
+      "path": "v24/bind-v152-ipv6-network-catalog/examples/args.json",
+      "sha256": "226084953780027645bdb5db4d2997f20a2e3cf63264afdb75e70f177f6300cb"
+    },
+    {
+      "bytes": 314985,
+      "mode": "0o644",
+      "path": "v24/bind-v152-ipv6-network-catalog/examples/fixtures.json",
+      "sha256": "d767312bc22232830268120d99c7d6d9bb6f63466e617cdca55226ba688df8a1"
+    },
+    {
+      "bytes": 159,
+      "mode": "0o644",
+      "path": "v24/bind-v152-ipv6-network-catalog/examples/library.lock.expected.json",
+      "sha256": "f8eef1eb8a9ec848a37af6179406677278ac864247e1834e03bd3a9c24e6c13b"
+    },
+    {
+      "bytes": 2061,
+      "mode": "0o644",
+      "path": "v24/bind-v152-ipv6-network-catalog/examples/policy.draft.json",
+      "sha256": "bc2098a80f8ba49820a132ff450352fe21b5787ac96a353ba3b86345087e9115"
+    },
+    {
+      "bytes": 44285,
+      "mode": "0o644",
+      "path": "v24/bind-v152-ipv6-network-catalog/library/Bind.Net.IPv6@1.json",
+      "sha256": "03f2be972846004b0b7a22581cc56b8569fa2be98f12b5531bc9e68d5d8e8494"
+    },
+    {
+      "bytes": 50811,
+      "mode": "0o644",
+      "path": "v24/bind-v152-ipv6-network-catalog/source/library_project.py",
+      "sha256": "aa0c56970047baf2213c91dd4e316ba091fc198878ed6545c23890de8f45ab36"
+    },
+    {
+      "bytes": 202,
+      "mode": "0o644",
+      "path": "v24/bind-public-cli-release-v152-next/RELEASE-V152.md",
+      "sha256": "a4269b5bfcbf6341615abdfd8a2b1829aee1c4d50522f8619079dd98f578eaf9"
+    },
+    {
+      "bytes": 994,
+      "mode": "0o644",
+      "path": "v24/bind-v152-docs/START-HERE-V152.zh-CN.md",
+      "sha256": "d2cf1c4b07a0586124eff59acc69a11c1b68f25df7bd235b6568b3a0e0f8b45c"
+    }
+  ],
+  "release": "V152",
+  "scope": "Exact changed own selected source only; not complete toolkit, receipt or authority. Base paths refer to exact prior physical V151 selected members, not necessarily publicly projected at that version.",
+  "standard": "bind-0.1"
+}
