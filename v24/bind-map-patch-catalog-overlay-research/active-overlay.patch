@@ -1,0 +1,90 @@
+--- a/ACTIVE/bind
++++ b/ACTIVE/bind
+@@ -1790,3 +1790,3 @@
+             identity=lambda s:(s.st_dev,s.st_ino,s.st_mode,s.st_size,s.st_mtime_ns,s.st_ctime_ns)
+-            need(len(b)<=65536 and identity(a)==identity(z)==identity(p.stat()) and p.resolve()==p and hashlib.sha256(b).hexdigest()=='30362f442f419733500759962f01f08cca9def31948dfc9de0bd5cac312082dd','E_ENGINE','exact readable run component identity differs')
++            need(len(b)<=65536 and identity(a)==identity(z)==identity(p.stat()) and p.resolve()==p and hashlib.sha256(b).hexdigest()=='0dd90d5b8e21e74c83343d7e4b3325597d6ec3c81f794aa973da85792b8daf84','E_ENGINE','exact readable run component identity differs')
+         finally:os.close(fd)
+@@ -1798,3 +1798,3 @@
+             return wire_from_direct(source)
+-        return ordinary_readable_run.invoke(args,cli=HERE/'bind',helper_capture=(b,identity(a)),helper_sha='30362f442f419733500759962f01f08cca9def31948dfc9de0bd5cac312082dd',core_default=CORE_DEFAULT,Workspace=Workspace,exact_config=exact_config,pin_validate=pin_validate,asserted_workspace=standard_entry.asserted_workspace,invoke_core=invoke_core,canon=canon,need=need,wire_from_direct=wire)
++        return ordinary_readable_run.invoke(args,cli=HERE/'bind',helper_capture=(b,identity(a)),helper_sha='0dd90d5b8e21e74c83343d7e4b3325597d6ec3c81f794aa973da85792b8daf84',core_default=CORE_DEFAULT,Workspace=Workspace,exact_config=exact_config,pin_validate=pin_validate,asserted_workspace=standard_entry.asserted_workspace,invoke_core=invoke_core,canon=canon,need=need,wire_from_direct=wire)
+     if args.command=='c-byte-transform':
+@@ -1889,3 +1889,3 @@
+     if args.command=='project' and args.project_action=='source-local':
+-        need(rawsha(HERE/'source_local_workspace.py')=='98de6c2d678a0d984453552ab4bea1a662e45e3887d3eb936ce567a30af167f2' and rawsha(HERE/'source_local_locked.py')=='874e319637bd6705273df9684c06b203b9d0adf434728cf45327c0ac4cd4c9f8' and rawsha(HERE/'source_core_build.py')=='79d783401d9fefd4dca8d6dda2c3e823edb119bc0b2e598a0365ccd82d7cbfa6' and rawsha(HERE/'SOURCE-CORE-INPUTS.json')=='374457c92d398ad8accf878bcebd2e0ad9c4c4e7f6ce3e3e36815e2e20f36ef5' and rawsha(HERE/'source_local_text.py')=='236819f78fa0b2d82d7c826cc595c6e941eff741d8804aa88d365a1654bd2668' and rawsha(HERE/'source_local_text_edit.py')=='82516b139fcb17e85bd2f14f5dea392a184a548c1cd8f5fdb2f4516c901ea6f7','E_ENGINE','exact source-local development components')
++        need(rawsha(HERE/'source_local_workspace.py')=='87f00bb6bf888185e644a49a53bd138dbe0eb0792f08e2ac50fc4d0235557e45' and rawsha(HERE/'source_local_locked.py')=='874e319637bd6705273df9684c06b203b9d0adf434728cf45327c0ac4cd4c9f8' and rawsha(HERE/'source_core_build.py')=='79d783401d9fefd4dca8d6dda2c3e823edb119bc0b2e598a0365ccd82d7cbfa6' and rawsha(HERE/'SOURCE-CORE-INPUTS.json')=='374457c92d398ad8accf878bcebd2e0ad9c4c4e7f6ce3e3e36815e2e20f36ef5' and rawsha(HERE/'source_local_text.py')=='449a55fa44d8d7f0c2bc1849ca3bab1af6a344bfae83e7e257619fb6412d0836' and rawsha(HERE/'source_local_text_edit.py')=='82516b139fcb17e85bd2f14f5dea392a184a548c1cd8f5fdb2f4516c901ea6f7','E_ENGINE','exact source-local development components')
+         if args.source_local_action=='compile':
+@@ -1898,3 +1898,3 @@
+     if args.command=='project' and args.project_action=='library':
+-        need(rawsha(HERE/'project_library_workflow.py')=='53e057dc7e127b46d5e2237111941f892cf5f36343e425f02b98575337996f5a','E_ENGINE','exact project library workflow adapter differs')
++        need(rawsha(HERE/'project_library_workflow.py')=='e36cf6fd1b5254583276cce9566e01f12368362e721e6cc5321ea7267625f3b7','E_ENGINE','exact project library workflow adapter differs')
+         import project_library_workflow
+--- a/ACTIVE/ordinary_readable_run.py
++++ b/ACTIVE/ordinary_readable_run.py
+@@ -12,3 +12,3 @@
+ PINS={'project_policy_transition_review.py':'73a1db0f9c4f5db375a83d1acce3420d2095655d856f4d0d428639fe0ae9648a',
+-      'source_local_workspace.py':'98de6c2d678a0d984453552ab4bea1a662e45e3887d3eb936ce567a30af167f2',
++      'source_local_workspace.py':'87f00bb6bf888185e644a49a53bd138dbe0eb0792f08e2ac50fc4d0235557e45',
+       'project_text_bootstrap.py':'eeda9e0509ceab829cd7b588d999e9721d98b856f7a376bdb6608e7214c61765',
+--- a/ACTIVE/project_catalog_text_bootstrap.py
++++ b/ACTIVE/project_catalog_text_bootstrap.py
+@@ -12,5 +12,5 @@
+ OLD_SHA='eeda9e0509ceab829cd7b588d999e9721d98b856f7a376bdb6608e7214c61765'
+-WORKFLOW_SHA='53e057dc7e127b46d5e2237111941f892cf5f36343e425f02b98575337996f5a'
+-HELPER='bind-v152-ipv6-network-catalog/source/library_project.py'
+-HELPER_SHA='aa0c56970047baf2213c91dd4e316ba091fc198878ed6545c23890de8f45ab36'
++WORKFLOW_SHA='e36cf6fd1b5254583276cce9566e01f12368362e721e6cc5321ea7267625f3b7'
++HELPER='bind-v154-map-patch-catalog/source/library_project.py'
++HELPER_SHA='9d4760092826f5e33da21b22dc3a5dc8faadbd7a8834a6e39039043de4f31dad'
+ CAPTURE_SHA='73a1db0f9c4f5db375a83d1acce3420d2095655d856f4d0d428639fe0ae9648a'
+@@ -123,3 +123,4 @@
+    (helper.IPV4_EXTENSION,helper.IPV4_EXTENSION_SHA,(helper.IPV4_SOURCE,)),
+-   (helper.IPV6_EXTENSION,helper.IPV6_EXTENSION_SHA,(helper.IPV6_SOURCE,))):
++   (helper.IPV6_EXTENSION,helper.IPV6_EXTENSION_SHA,(helper.IPV6_SOURCE,)),
++   (helper.MAP_PATCH_EXTENSION,helper.MAP_PATCH_EXTENSION_SHA,(helper.MAP_PATCH_SOURCE,))):
+   present=[n in files for n in (rel,*sources)]
+--- a/ACTIVE/project_library_workflow.py
++++ b/ACTIVE/project_library_workflow.py
+@@ -6,3 +6,3 @@
+ import hashlib,importlib.util,json,os,shutil,subprocess,sys,tempfile
+-TOOL='bind-v152-ipv6-network-catalog/source/library_project.py';TOOL_SHA='aa0c56970047baf2213c91dd4e316ba091fc198878ed6545c23890de8f45ab36'
++TOOL='bind-v154-map-patch-catalog/source/library_project.py';TOOL_SHA='9d4760092826f5e33da21b22dc3a5dc8faadbd7a8834a6e39039043de4f31dad'
+ def register(q):
+--- a/ACTIVE/project_quickstart.py
++++ b/ACTIVE/project_quickstart.py
+@@ -41,6 +41,6 @@
+  project_file_recipe.register(q)
+- if digest(Path(__file__).resolve().parent/'project_library_workflow.py')!='53e057dc7e127b46d5e2237111941f892cf5f36343e425f02b98575337996f5a':raise ValueError('exact library workflow adapter differs')
++ if digest(Path(__file__).resolve().parent/'project_library_workflow.py')!='e36cf6fd1b5254583276cce9566e01f12368362e721e6cc5321ea7267625f3b7':raise ValueError('exact library workflow adapter differs')
+  import project_library_workflow
+  project_library_workflow.register(q)
+- if digest(Path(__file__).resolve().parent/'source_local_workspace.py')!='98de6c2d678a0d984453552ab4bea1a662e45e3887d3eb936ce567a30af167f2' or digest(Path(__file__).resolve().parent/'source_local_text.py')!='236819f78fa0b2d82d7c826cc595c6e941eff741d8804aa88d365a1654bd2668' or digest(Path(__file__).resolve().parent/'source_local_text_edit.py')!='82516b139fcb17e85bd2f14f5dea392a184a548c1cd8f5fdb2f4516c901ea6f7':raise ValueError('exact local source development adapter differs')
++ if digest(Path(__file__).resolve().parent/'source_local_workspace.py')!='87f00bb6bf888185e644a49a53bd138dbe0eb0792f08e2ac50fc4d0235557e45' or digest(Path(__file__).resolve().parent/'source_local_text.py')!='449a55fa44d8d7f0c2bc1849ca3bab1af6a344bfae83e7e257619fb6412d0836' or digest(Path(__file__).resolve().parent/'source_local_text_edit.py')!='82516b139fcb17e85bd2f14f5dea392a184a548c1cd8f5fdb2f4516c901ea6f7':raise ValueError('exact local source development adapter differs')
+  import source_local_workspace
+@@ -469,3 +469,3 @@
+    c=Path(__file__).resolve().parent/'project_catalog_text_bootstrap.py'
+-   if not c.is_file()or c.is_symlink()or digest(c)!='76e57f1d51d8d6eb8fa5c0cc755ba69664d61cdbfb2a5a20112e554ef849eeee':return fail('E_ENGINE','Exact catalogue cold-text adapter differs')
++   if not c.is_file()or c.is_symlink()or digest(c)!='bd60b22d403c474a664b122c80893d21b012da73fdcb0f3f361f5fece7f3f2e5':return fail('E_ENGINE','Exact catalogue cold-text adapter differs')
+    import project_catalog_text_bootstrap
+--- a/ACTIVE/source_local_text.py
++++ b/ACTIVE/source_local_text.py
+@@ -39,3 +39,3 @@
+    p=cli.parent/'project_catalog_text_bootstrap.py'
+-   need(p.is_file() and p.resolve()==p and raw(p)=='76e57f1d51d8d6eb8fa5c0cc755ba69664d61cdbfb2a5a20112e554ef849eeee','E_ENGINE','exact installed catalogue staging adapter')
++   need(p.is_file() and p.resolve()==p and raw(p)=='bd60b22d403c474a664b122c80893d21b012da73fdcb0f3f361f5fece7f3f2e5','E_ENGINE','exact installed catalogue staging adapter')
+    import project_catalog_text_bootstrap as cat
+--- a/ACTIVE/source_local_workspace.py
++++ b/ACTIVE/source_local_workspace.py
+@@ -87,3 +87,3 @@
+   if action=='plan' or action=='start' and (getattr(a,'review',None) is not None or getattr(a,'review_sha256',None) is not None or getattr(a,'accept_reviewed_rules',False)):
+-   q=cli.parent/'source_local_text.py';need(q.is_file() and q.resolve()==q and raw(q)=='236819f78fa0b2d82d7c826cc595c6e941eff741d8804aa88d365a1654bd2668','E_ENGINE','exact source-local text review adapter')
++   q=cli.parent/'source_local_text.py';need(q.is_file() and q.resolve()==q and raw(q)=='449a55fa44d8d7f0c2bc1849ca3bab1af6a344bfae83e7e257619fb6412d0836','E_ENGINE','exact source-local text review adapter')
+    import source_local_text
+--- a/ACTIVE/studio.py
++++ b/ACTIVE/studio.py
+@@ -13,3 +13,3 @@
+ STATIC_FILES={'/standard-goal-workbench.js':('standard-goal-workbench.js','text/javascript; charset=utf-8'),'/standard-scope-view.js':('standard-scope-view.js','text/javascript; charset=utf-8'),'/standard-workbench.js':('standard-workbench.js','text/javascript; charset=utf-8'),'/repair-workbench.js':('repair-workbench.js','text/javascript; charset=utf-8'),'/shared-role-view.js':('shared-role-view.js','text/javascript; charset=utf-8'),'/':('index.html','text/html; charset=utf-8'),'/app.js':('app.js','text/javascript; charset=utf-8'),'/text-view.js':('text-view.js','text/javascript; charset=utf-8'),'/node-view.js':('node-view.js','text/javascript; charset=utf-8'),'/typed-control-view.js':('typed-control-view.js','text/javascript; charset=utf-8'),'/typed-symbolic-view.js':('typed-symbolic-view.js','text/javascript; charset=utf-8'),'/approved-catalog-view.js':('approved-catalog-view.js','text/javascript; charset=utf-8'),'/approved-input-view.js':('approved-input-view.js','text/javascript; charset=utf-8'),'/typed-pattern-view.js':('typed-pattern-view.js','text/javascript; charset=utf-8'),'/record-field-view.js':('record-field-view.js','text/javascript; charset=utf-8'),'/port-order-view.js':('port-order-view.js','text/javascript; charset=utf-8'),'/typed-signature-delete-view.js':('typed-signature-delete-view.js','text/javascript; charset=utf-8'),'/typed-signature-view.js':('typed-signature-view.js','text/javascript; charset=utf-8'),'/typed-node-view.js':('typed-node-view.js','text/javascript; charset=utf-8'),'/node-signature-view.js':('node-signature-view.js','text/javascript; charset=utf-8'),'/node-builder.js':('node-builder.js','text/javascript; charset=utf-8'),'/branch-witness-view.js':('branch-witness-view.js','text/javascript; charset=utf-8'),'/style.css':('style.css','text/css; charset=utf-8')}
+-CORE_CLI_SHA='5941be6ac32fa995a8e2e486dafefc11629b470ab2d89d571a44b94811a2eae8'
++CORE_CLI_SHA='0004560e40d123e0bcb93f79665e72f0590e447de15b0474ca3b9b6d252432f4'
+ PIN_KEYS={'store_id','revision','snapshot_sha256','source_sha256','source_schema'}

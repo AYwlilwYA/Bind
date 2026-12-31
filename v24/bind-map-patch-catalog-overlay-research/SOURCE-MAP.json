@@ -1,0 +1,117 @@
+{
+  "schema": "bind-detached-map-patch-catalog-source-overlay-v1",
+  "base_public_commit": "44159d8b51de9fafd4b9285953cf04302a8c5198",
+  "status": "source_materialization_only_not_installed_not_catalogue_verified",
+  "active_patch": {
+    "path": "active-overlay.patch",
+    "bytes": 11304,
+    "sha256": "3ac3d6d31562e668b5d110215f110dcc282bf2eb74bf554e713fa04e6b9d0850",
+    "rows": [
+      {
+        "base_public_path": "v24/bind-public-cli-release-v152-next/bind",
+        "base_blob": "d12b017f6f8907b917755819e2759f178c09424d",
+        "old_sha256": "5941be6ac32fa995a8e2e486dafefc11629b470ab2d89d571a44b94811a2eae8",
+        "new_sha256": "0004560e40d123e0bcb93f79665e72f0590e447de15b0474ca3b9b6d252432f4",
+        "mode": "0o755",
+        "logical_path": "ACTIVE/bind",
+        "projected_bytes": 299526
+      },
+      {
+        "base_public_path": "v24/bind-public-cli-release-v152-next/ordinary_readable_run.py",
+        "base_blob": "50b3822138521831b069ef1f163009bb61d0d38f",
+        "old_sha256": "30362f442f419733500759962f01f08cca9def31948dfc9de0bd5cac312082dd",
+        "new_sha256": "0dd90d5b8e21e74c83343d7e4b3325597d6ec3c81f794aa973da85792b8daf84",
+        "mode": "0o644",
+        "logical_path": "ACTIVE/ordinary_readable_run.py",
+        "projected_bytes": 11845
+      },
+      {
+        "base_public_path": "v24/bind-public-cli-release-v152-next/project_catalog_text_bootstrap.py",
+        "base_blob": "e1ff1faa2fe9e25d7a44cce03b656ed8a1ef3e86",
+        "old_sha256": "76e57f1d51d8d6eb8fa5c0cc755ba69664d61cdbfb2a5a20112e554ef849eeee",
+        "new_sha256": "bd60b22d403c474a664b122c80893d21b012da73fdcb0f3f361f5fece7f3f2e5",
+        "mode": "0o644",
+        "logical_path": "ACTIVE/project_catalog_text_bootstrap.py",
+        "projected_bytes": 29389
+      },
+      {
+        "base_public_path": "v24/bind-public-cli-release-v152-next/project_library_workflow.py",
+        "base_blob": "74c88220cc2faa19ab404c88df2145bbe21742a9",
+        "old_sha256": "53e057dc7e127b46d5e2237111941f892cf5f36343e425f02b98575337996f5a",
+        "new_sha256": "e36cf6fd1b5254583276cce9566e01f12368362e721e6cc5321ea7267625f3b7",
+        "mode": "0o644",
+        "logical_path": "ACTIVE/project_library_workflow.py",
+        "projected_bytes": 31287
+      },
+      {
+        "base_public_path": "v24/bind-public-cli-release-v152-next/project_quickstart.py",
+        "base_blob": "1a706448758ccfc0830ad1dc7fdf4a1b206dfd45",
+        "old_sha256": "90428fd59b57ea28609cf081ee99d052b076ce2812e81a4b059ad25a7b74861d",
+        "new_sha256": "87d76127eea94aacc7eb3986eb1f582edd1c0c88b57d7eeb902921d8843ef33d",
+        "mode": "0o644",
+        "logical_path": "ACTIVE/project_quickstart.py",
+        "projected_bytes": 70416
+      },
+      {
+        "base_public_path": "v24/bind-public-cli-release-v152-next/source_local_text.py",
+        "base_blob": "d310f390194f7c63c9d56d3bd65efb2562d271f4",
+        "old_sha256": "236819f78fa0b2d82d7c826cc595c6e941eff741d8804aa88d365a1654bd2668",
+        "new_sha256": "449a55fa44d8d7f0c2bc1849ca3bab1af6a344bfae83e7e257619fb6412d0836",
+        "mode": "0o644",
+        "logical_path": "ACTIVE/source_local_text.py",
+        "projected_bytes": 16651
+      },
+      {
+        "base_public_path": "v24/bind-public-cli-release-v152-next/source_local_workspace.py",
+        "base_blob": "03784e15855b9f9718192e9d6583bea5c6200a22",
+        "old_sha256": "98de6c2d678a0d984453552ab4bea1a662e45e3887d3eb936ce567a30af167f2",
+        "new_sha256": "87f00bb6bf888185e644a49a53bd138dbe0eb0792f08e2ac50fc4d0235557e45",
+        "mode": "0o644",
+        "logical_path": "ACTIVE/source_local_workspace.py",
+        "projected_bytes": 34331
+      },
+      {
+        "base_public_path": "v24/bind-public-cli-release-v152-next/studio.py",
+        "base_blob": "c806feb4f90b50133f2934b3a1242d27c209d802",
+        "old_sha256": "14b386e56ae225c90f83cc928dfb8bd76f8c14aae00846a5d0bca7bfc97c3677",
+        "new_sha256": "747378dc1ccc2783e72de22ef3a6639e7604a2d923ea8eba86afbc4f76cb26cd",
+        "mode": "0o644",
+        "logical_path": "ACTIVE/studio.py",
+        "projected_bytes": 139604
+      }
+    ]
+  },
+  "new_source": [
+    {
+      "logical_path": "bind-v154-map-patch-catalog/catalog-extension.json",
+      "path": "bind-v154-map-patch-catalog/catalog-extension.json",
+      "bytes": 613,
+      "sha256": "2f1b41d952a4173d495f576c12ed9ba024b52391522697cf411a905faca07c8d",
+      "mode": "0o644"
+    },
+    {
+      "logical_path": "bind-v154-map-patch-catalog/source/library_project.py",
+      "path": "bind-v154-map-patch-catalog/source/library_project.py",
+      "bytes": 51695,
+      "sha256": "9d4760092826f5e33da21b22dc3a5dc8faadbd7a8834a6e39039043de4f31dad",
+      "mode": "0o644"
+    }
+  ],
+  "reuse_existing_public_source": {
+    "path": "../bind-map-patch-library-research/",
+    "source_ledger_sha256": "a06857a774e00f605e69b18856d2e256f5b530e24609035139ba63985b29d5b2",
+    "library_logical_path": "bind-v154-map-patch-catalog/library/Bind.Data.MapPatch@1.json",
+    "library_sha256": "0b677499f68f45bd5860cacd927eaea0786d23917b674327895db2b337da5ab9",
+    "optional_examples": [
+      "Example.InventoryMapPatch@1.json",
+      "args.json",
+      "fixtures.json",
+      "library.lock.expected.json",
+      "policy.draft.json"
+    ],
+    "scope": "unapproved fixture source only"
+  },
+  "current_catalogue_actual": 105,
+  "proposed_catalogue_count": 106,
+  "proposed_extension_count": 39
+}
