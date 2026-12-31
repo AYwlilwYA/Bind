@@ -121,6 +121,7 @@
   },
   "frozen_standard_doc": "v24/bind-v120-docs/BIND-0.1-STANDARD.zh-CN.md",
   "goal_status_doc": "v24/docs/GOAL-MAP-V130.zh-CN.md",
+  "goal_status_doc_precedence": "current_goal_status_doc is the current progress map; goal_status_doc is retained as historical V130 navigation only. Neither grants authority or changes LANGUAGE-GOALS.",
   "language_standard": "bind-0.1",
   "latest_source_addon": {
     "docs": "v24/bind-v145-docs/START-HERE-V145.zh-CN.md",

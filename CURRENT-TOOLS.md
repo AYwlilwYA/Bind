@@ -16,7 +16,7 @@
 | 把新程序拆成多个文件 | V144 明确模块声明与真实非空库目录/锁；原 Gate 才接受，非自动库或本机多文件 | [多文件与独立规则](v24/bind-v144-docs/START-HERE-V144.zh-CN.md)；实际6模块12应用定义5库、Gate18及18组对照，只读规则差异6变12留，不是新批准 |
 | 普通单文件用字段和索引读取值 | V144 row.field 与 rows[index] 是原 get 简写，原 checker 审查 | [具体范围](v24/bind-v144-docs/README.zh-CN.md)；V144 历史实际无库 Gate3，不扩大本机、多文件或任意索引 |
 | 编辑已有工程、找函数/调用者、维护稳定节点 | 当前普通 `text view/preview/commit`（真实 V130 或原 V116），原图形工作台按确切 Pin 打开；不同权限单独授权 | [V116 详细操作](v24/bind-v116-docs/OPERATIONS-V116.zh-CN.md)，[精简回执](v24/bind-v116-compact-receipt/README.md) |
-| 查库、添加库、运行普通多库项目 | `project library find`，`project guide --topic library` | [新手双库](v24/bind-v150-text-bootstrap/START.zh-CN.md)，[实际库用法](v24/bind-v116-docs/OPERATIONS-V116.zh-CN.md) |
+| 查库、添加库、运行普通多库项目 | `project library find`，`project guide --topic library` | [V136 自动准备真实双库：不用手写锁或目录](v24/bind-public-cli-release-v136-next/RELEASE-V136.md)，[V115 历史显式启动方式](v24/bind-v150-text-bootstrap/START.zh-CN.md)，[V116 历史实际库用法](v24/bind-v116-docs/OPERATIONS-V116.zh-CN.md) |
 | 只有源码，自己编译原核心并开发 | 原明确本机源码入口 `project source-local`；V130 实物已附97份原构建输入并实际 GCC14.2 自建；V136 也已真实 GCC12.2 重建及双库 Gate/CAS；V144 历史实测本机源码可从精确安装目录自动准备依赖（复验两独立 GCC12.2 本机项目，原 Gate6 创建和编辑各两次），[实际双库教程](v24/bind-v142-docs/START-HERE-V142.zh-CN.md)；精确原构建证明，不能用来替换旧官方 Pin | [GCC12.2 真实入门](v24/bind-v115-source-local/GCC12-SOURCE-LOCAL.zh-CN.md)，[本地源码构建](v24/bind-v115-source-local/README.md)，[文本冷启动](v24/bind-v116-source-local-text/README.md)，[本地文字编辑 V117](v24/bind-v117-source-local-text-edit/README.md)，[V118 精简回执](v24/bind-v118-local-compact/README.md)，[V128 可读运行参数](v24/bind-v128-source-local-readable-args/README.zh-CN.md) · [V129 限定新增条件返回](v24/bind-v129-source-local-statement-authoring/README.zh-CN.md)（V130 实物本机入口实际 Gate6，非旧官方 Pin；明确当前Pin选择工具，原独立 Gate/CAS） |
 | 想开独立桌面而不是网页 | V121 原生 Tk 附加入口，配原 V121 精确源码 CLI，并选择已接受的本机源码 locator/Pin | [桌面操作](v24/bind-v121-source-local-desktop/README.zh-CN.md)。实际无窗口控制器通过双库修改/原 Gate/CAS；真实 Tk 显示点击尚未验收 |
 | 普通工程的独立目标、同值错误过程和有限修复 | V145 `project goal catalog/analyze/repair`，真实精确当前工作区/Pin，独立目标不足 UNKNOWN；不自动提交 | [V145 当前实际范围](v24/bind-v145-docs/README.zh-CN.md) · [当前操作](v24/bind-v145-docs/START-HERE-V145.zh-CN.md)：强6候选54组、唯一原 Gate18；弱18组三匹配 UNKNOWN。新 GraphMove 仅目录/无目标分析，不是自动引用修复 |
@@ -53,7 +53,7 @@
 
 ## 有已核验工具包时：只需先问三个问题
 
-在已有真实工具包根目录，`BIND` 指实际 CLI 入口绝对路径。先按该包自己的说明执行完整身份校验，再执行：
+在已取得的真实 V145 工具包根目录，先执行 `python3 verify-scoped-kit.py`，令 `BIND="$PWD/bind-public-cli-release-v145-next/bind"`，再执行以下命令。旧版教程按各自历史已验收范围阅读，不表示 V145 已重跑所有示例；仍使用自己实际校验的版本和真实 Pin。
 
 ```sh
 "$BIND" project doctor

@@ -34,6 +34,8 @@
 
 [独立 C 五函数参数帧研究](v24/bind-c-statement-args-five-function-research/README.zh-CN.md)：真实 GCC14/Clang19 原 compiler 形状，165个 C、UBSan C、VM、独立IR四路完整状态一致（75个失败含部分写入）；公开 portable 包装未重跑，反向生成 liveness 仅静态研究，未执行。非任意 C 指针、ABI、SQLite 或 Linux，未并入当前 V145。
 
+[独立五函数直接 C 值目标](v24/bind-c-statement-args-direct-value-research/README.zh-CN.md)：原/改各165输入在生成 C 正常与 UBSan 两模式实际共660次，独立完整状态一致，两个编辑边界输入发生预期变化、其余163不变。已核验有界同类型储存复用；此阶段没有重新导入 C 到 Bind、没有 VM/IR 新运行或新原生/ABI/完整 Linux 声明，公开 portable 全矩阵未重跑，未纳入 V145 当前工具包。
+
 ## 从零开始，不手写程序 JSON
 
 **[V144 历史实测：第一次写 Bind 程序](v24/bind-v144-docs/第一次写Bind程序.zh-CN.md)**：从空目录独立写代码、规则、可读输入，原 Gate3 创建及同 Store Gate3 中性编辑，真实新 Pin，6组源码/独立IR和旧 JSON/可读输入完整原回执一致。新增显式锁多文件；真实手写6模块12应用定义、5个库、原 Gate18及18组源码/独立IR，局部预览错误业务拒绝；只读规则差异6变12留，未批准新时期。普通单文件值读取简写与显式 get 原 source/IR 一致，实际 Gate3。两本机双库和真实浏览器再次独立验证。旧 V143 三时期54项历史不算本次新执行。详见[V144 历史实测范围](v24/bind-v144-docs/README.zh-CN.md) · [V143→V144 实际更新器与说明](v24/bind-v144-scoped-checkpoint/README.zh-CN.md)。
