@@ -1,0 +1,20 @@
+# 显式可移植 UTF-8 / 流式 CSV 库（研究源码）
+
+两个新增自有普通包：Bind.UTF8.Portable@1、Bind.CSV.Stream.Portable@1。不是新底层标准、语言 profile 或核心；原 Bind.UTF8@1、旧 CSV.Stream@1、原批准与已安装目录不修改、不自动迁移。原 UTF8 feed 使用当前原 V37 不接受的 list_concat，先前真实 E_REF 保留；新包仅在自有 UTF8 的两处连接表达式改用本地纯 typed append 循环，保留原状态/校验，CSV 的三处依赖调用改指向新 UTF8 坐标。此转换增加工作及调用，不能认为耗时/资源完全等同旧程序。
+
+## 使用范围
+
+两个 JSON 是普通包源，不是已编译对象。使用显式新坐标，不替换旧包或将它加入当前正式自动目录。需要原工具支持的显式 library placement / lock 与精确依赖；使用者先实际 check/translate/independent check-ir 并独立审查业务规则。原依赖 Bind.Std@9 canonical SHA256 为 0e2c2add94c217565bd6d29af1b2d7380b558c4f107f7fb78ae292b960a161d9；CSV 另依赖 Bind.UTF8.Portable@1 canonical SHA256 为 974c0a376ec1694fc109f9e5f9a46da3e369e1796cd0849cc9aee7df4f31d437。这里不重复打包原 Std9；实际生成项目的 lock 应包含其真实需求的精确包，不能拿旧批准或猜测的版本代替。
+
+- CSV start()：返回初始状态记录；feed(bytes, state)：显式命名参数，bytes 是 list<i64>，每项为0–255的字节；返回类型化 Ok{rows:list<list<text>>,state} 或 Error。每次只把实际 Ok 返回的 state 交给下一次 feed，并收集当次新完成 rows，不能任意修改状态、假造缺失数据或把错误当作成功。
+- finish(state)：返回同形 Ok 或 Error；正常结束时收集最后未结束的合法行。有状态错误、UTF8 编码错误、引号/CR、边界/字节等独立 Error 变体；不隐式访问文件、宿主/网络，实际外部读入由现有显式调用方式负责。
+- UTF8 包另外公开 start/feed/finish/collect；feed/finish 返回事件与状态，而非 CSV 的 rows，不能混用两个状态/结果类型。本轮实际 CSV 路径不证明 UTF8 collect 的独立运行。源码保留4096字节块、1024列、65536字段/原始行字节等限制；这里只说明已写的限制，不宣布全部边界实测。
+
+## 实际证据与未验证范围
+
+在原不变 V37 真实工具上，CSV start/feed/finish 已分别实际 source check、translate 和独立 check-ir。随后两份不同的自有合成有限输入经独立复核：
+
+- 最小单块：start、feed、finish，实际完整状态逐次传递，最终单字段单行；原 source 与独立 IR 各3次真实调用，完整值一致，每路1,499步，峰值4帧。
+- 12字节的三块输入（5/6/1）：含引号内逗号和换行、多字节 UTF-8 汉字跨块、CRLF 跨块；start、3次feed、finish，原 source 和独立 IR 各5次真实调用，逐步完整状态一致，独立预期最终一行两列（第一列含逗号/换行/汉字，第二列为普通文本），finish 没有多余行。每路4,952步，峰值4帧。
+
+这是两份有限输入，共16次实际调用；不是独立案例全集、任意 CSV/Unicode 或资源上限/错误路径均通过，未完成全部冻结 fixtures。步数不是速度基准；没有新 native、Gate、Store、业务批准、用户文件处理授权、正式目录或新安装。此处只公开自己的两个包源码与用法说明，不发布测试原始输入、旧私有 fixtures、执行回执、权威或第三方派生内容。沿用原 MITNC 许可及冻结 Bind 0.1。
