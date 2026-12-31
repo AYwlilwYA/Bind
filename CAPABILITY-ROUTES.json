@@ -18,6 +18,88 @@
       "project",
       "doctor"
     ],
+    "library_evidence_navigation": {
+      "actual_case": {
+        "meaning": "These are explicit action routes, not read-only navigation: prepare actually locks, checks and runs the supplied case, then writes a new detached directory; the shown run command reruns its saved arguments. Do not execute either merely for discovery. Accepted projects require separate reviewed independent policy and the original Gate, not a library lock or run.",
+        "prepare_argv": [
+          "{BIND}",
+          "project",
+          "library",
+          "prepare",
+          "--package",
+          "{APP_PACKAGE}",
+          "--entry",
+          "{EXACT_ENTRY}",
+          "--directory",
+          "{NEW_DIR}",
+          "--args-file",
+          "{ARGS}"
+        ],
+        "run_argv": [
+          "{BIND}",
+          "project",
+          "library",
+          "run",
+          "--directory",
+          "{PREPARED_DIR}"
+        ]
+      },
+      "closure_only": "Original package_resolution.discover and library_lock.assemble resolve exact references/lock and form an ephemeral bundle; these internal helpers grant no authority and do not themselves check or run the named export.",
+      "declaration": {
+        "find_argv": [
+          "{BIND}",
+          "project",
+          "library",
+          "find",
+          "{QUERY}"
+        ],
+        "inspect_argv": [
+          "{BIND}",
+          "project",
+          "library",
+          "inspect",
+          "{COORDINATE}",
+          "--export",
+          "{EXACT_EXPORT}"
+        ],
+        "meaning": "Exact catalogue coordinate, declared signature, source visibility and manifest membership; pure scope is not proof of a checked or runnable export."
+      },
+      "installation": {
+        "argv": [
+          "{BIND}",
+          "project",
+          "doctor"
+        ],
+        "meaning": "Verify the actual installed scope first; source-only navigation or a matching release receipt is not a new run, nor proof of every library export."
+      },
+      "known_boundary": "A detached original-core CSV feed check once refused E_REF on Bind.UTF8@1::feed (unregistered list_concat); exact resolution succeeded. This was not a project library plan invocation. Separately named Portable UTF8/CSV research has finite actual evidence only, not installed catalogue status or general CSV coverage.",
+      "scope": "Navigation only; distinguish declarations, resolved exact locks, selected-entry checks, bounded actual runs, and accepted projects. No new command, profile, execution or approval.",
+      "selected_check": {
+        "complete_lock_argv": [
+          "{BIND}",
+          "project",
+          "library",
+          "plan",
+          "--package",
+          "{APP_PACKAGE}",
+          "--entry",
+          "{EXACT_ENTRY}",
+          "--library-lock",
+          "{EXISTING_LOCK}"
+        ],
+        "installed_argv": [
+          "{BIND}",
+          "project",
+          "library",
+          "plan",
+          "{COORDINATE}",
+          "--entry",
+          "{EXACT_EXPORT}"
+        ],
+        "meaning": "On success, actual original selected-entry check and recorded checked IR identity; complete-lock preview also checks ordinary formation, not just resolution. Read exact application/lock/core/IR identity; no runtime or approval."
+      },
+      "unknown_policy": "If exact entry/check/run evidence is absent or refused, report UNKNOWN or the actual refusal. Do not infer support from catalogue membership, pure scope, other exports or historical receipts. Do not launch checks/runs merely to populate navigation."
+    },
     "local_source_help": [
       "{BIND}",
       "project",
@@ -29,6 +111,12 @@
       "project",
       "guide"
     ],
+    "pagination": {
+      "actual_example": "total17: offset0 returned16 omitted1; offset16 returned1 omitted16",
+      "omitted_routes_meaning": "total_routes - returned (rows outside this page, NOT remaining suffix)",
+      "otherwise": "advance offset by actual returned; verify same full_topic_sha256",
+      "stop_when": "offset + returned >= total_routes"
+    },
     "readiness_from_actual_card_fields": [
       "status",
       "original_route",
@@ -69,133 +157,49 @@
       "goal",
       "inspect",
       "update"
-    ],
-    "library_evidence_navigation": {
-      "scope": "Navigation only; distinguish declarations, resolved exact locks, selected-entry checks, bounded actual runs, and accepted projects. No new command, profile, execution or approval.",
-      "installation": {
-        "argv": [
-          "{BIND}",
-          "project",
-          "doctor"
-        ],
-        "meaning": "Verify the actual installed scope first; source-only navigation or a matching release receipt is not a new run, nor proof of every library export."
-      },
-      "declaration": {
-        "find_argv": [
-          "{BIND}",
-          "project",
-          "library",
-          "find",
-          "{QUERY}"
-        ],
-        "inspect_argv": [
-          "{BIND}",
-          "project",
-          "library",
-          "inspect",
-          "{COORDINATE}",
-          "--export",
-          "{EXACT_EXPORT}"
-        ],
-        "meaning": "Exact catalogue coordinate, declared signature, source visibility and manifest membership; pure scope is not proof of a checked or runnable export."
-      },
-      "closure_only": "Original package_resolution.discover and library_lock.assemble resolve exact references/lock and form an ephemeral bundle; these internal helpers grant no authority and do not themselves check or run the named export.",
-      "selected_check": {
-        "installed_argv": [
-          "{BIND}",
-          "project",
-          "library",
-          "plan",
-          "{COORDINATE}",
-          "--entry",
-          "{EXACT_EXPORT}"
-        ],
-        "complete_lock_argv": [
-          "{BIND}",
-          "project",
-          "library",
-          "plan",
-          "--package",
-          "{APP_PACKAGE}",
-          "--entry",
-          "{EXACT_ENTRY}",
-          "--library-lock",
-          "{EXISTING_LOCK}"
-        ],
-        "meaning": "On success, actual original selected-entry check and recorded checked IR identity; complete-lock preview also checks ordinary formation, not just resolution. Read exact application/lock/core/IR identity; no runtime or approval."
-      },
-      "actual_case": {
-        "prepare_argv": [
-          "{BIND}",
-          "project",
-          "library",
-          "prepare",
-          "--package",
-          "{APP_PACKAGE}",
-          "--entry",
-          "{EXACT_ENTRY}",
-          "--directory",
-          "{NEW_DIR}",
-          "--args-file",
-          "{ARGS}"
-        ],
-        "run_argv": [
-          "{BIND}",
-          "project",
-          "library",
-          "run",
-          "--directory",
-          "{PREPARED_DIR}"
-        ],
-        "meaning": "These are explicit action routes, not read-only navigation: prepare actually locks, checks and runs the supplied case, then writes a new detached directory; the shown run command reruns its saved arguments. Do not execute either merely for discovery. Accepted projects require separate reviewed independent policy and the original Gate, not a library lock or run."
-      },
-      "known_boundary": "A detached original-core CSV feed check once refused E_REF on Bind.UTF8@1::feed (unregistered list_concat); exact resolution succeeded. This was not a project library plan invocation. Separately named Portable UTF8/CSV research has finite actual evidence only, not installed catalogue status or general CSV coverage.",
-      "unknown_policy": "If exact entry/check/run evidence is absent or refused, report UNKNOWN or the actual refusal. Do not infer support from catalogue membership, pure scope, other exports or historical receipts. Do not launch checks/runs merely to populate navigation."
-    }
+    ]
   },
-  "current_goal_status_doc": "v24/docs/GOAL-MAP-V149.zh-CN.md",
+  "current_goal_status_doc": "v24/docs/GOAL-MAP-V150.zh-CN.md",
   "current_verified_physical": {
-    "release": "V149",
-    "standard": "bind-0.1",
-    "platform": "Linux x86-64 exact current scoped install",
-    "docs": "v24/bind-v149-unified-toolchain/README.zh-CN.md",
-    "selected_files": 11346,
-    "actual_file_count_including_six_wrappers": 11352,
-    "directories_excluding_root": 1172,
-    "actual_catalog_entries": 103,
-    "final_receipt_status": "independently_verified",
-    "actual_final_navigation_commands": 10,
-    "last_delivered_verified_physical": "V147",
-    "user_delivery_status": "not_delivered",
-    "public_binary_download": false,
-    "automatic_authority_migration": false,
-    "old_full_history_payload_verified": false,
+    "actual_catalog_entries": 104,
+    "actual_file_count_including_six_wrappers": 11918,
+    "actual_final_navigation_commands": 5,
     "actual_receipt_facts": {
-      "accepted_large_native_backend_selection": {
-        "actual_current_local_llvm_call_dag_checked_objects": 5,
-        "actual_current_local_llvm_call_dag_native_cases": 94175,
-        "actual_current_local_llvm_call_dag_refusal_controls": 2
+      "cli_receipt_and_small_help": {
+        "actual_current_beginner_no_dir_guide": true,
+        "actual_current_historical_visibility_preserved": true,
+        "actual_current_installed_visibility_extension_members": 37,
+        "actual_current_source_local_explicit_library_alternative": true
       },
-      "local_source_catalogue_cold_text": {
-        "actual_current_cold_local_checked_plans": 1,
-        "actual_current_cold_local_gate_cases": 4,
-        "actual_current_cold_ordinary_checked_plans": 2,
-        "actual_current_cold_ordinary_gate_cases": 7,
-        "actual_current_cold_ordinary_saved_runs": 2
+      "finite_graph_order_goal_repair": {
+        "actual_current_direct_context_candidate_gate_cases": 0,
+        "actual_current_direct_context_resolved_relations": 8,
+        "actual_current_direct_context_selected_case_pairs": 8,
+        "actual_current_direct_context_unknown_refusal_controls": 1,
+        "actual_current_direct_context_verified_detached_candidates": 0,
+        "actual_current_direct_context_wrong_parent_conflicts": 6
       },
-      "ordinary_freestanding_project": {
-        "actual_current_llvm_call_dag_checked_objects": 5,
-        "actual_current_llvm_call_dag_native_cases": 94175,
-        "actual_current_llvm_call_dag_refusal_controls": 1,
-        "actual_current_llvm_call_dag_single_noflag_regression": true
+      "guided_locked_library": {
+        "actual_current_ipv4_saved_run_cases": 8
       },
       "ordinary_library_discovery": {
-        "actual_current_time_duration_catalog_entries": 1,
-        "actual_current_time_duration_checked_roots": 1,
-        "actual_current_time_duration_gate_cases": 9,
-        "actual_current_time_duration_saved_run_cases": 1
+        "actual_current_ipv4_catalog_entries": 1,
+        "actual_current_ipv4_checked_roots": 3,
+        "actual_current_ipv4_gate_cases": 8
       }
-    }
+    },
+    "automatic_authority_migration": false,
+    "directories_excluding_root": 1183,
+    "docs": "v24/bind-v150-unified-toolchain/README.zh-CN.md",
+    "final_receipt_status": "independently_verified",
+    "last_delivered_verified_physical": "V149",
+    "old_full_history_payload_verified": false,
+    "platform": "Linux x86-64 exact current scoped install",
+    "public_binary_download": false,
+    "release": "V150",
+    "selected_files": 11912,
+    "standard": "bind-0.1",
+    "user_delivery_status": "not_delivered"
   },
   "edit_authority": {
     "legacy_fields": "program/new_program keep original route semantics",
@@ -217,12 +221,21 @@
   "goal_status_doc_precedence": "current_goal_status_doc is the current progress map; goal_status_doc is retained as historical V130 navigation only. Neither grants authority or changes LANGUAGE-GOALS.",
   "language_standard": "bind-0.1",
   "latest_source_addon": {
-    "revision": "V149",
-    "source": "v24/bind-v149-unified-toolchain/SOURCE-MAP.json",
-    "docs": "v24/bind-v149-unified-toolchain/README.zh-CN.md",
-    "language_standard_unchanged": true,
+    "docs": "v24/bind-v150-unified-toolchain/README.zh-CN.md",
     "final_receipt_status": "independently_verified",
+    "language_standard_unchanged": true,
+    "revision": "V150",
+    "source": "v24/bind-v150-unified-toolchain/SOURCE-MAP.json",
     "source_only_overlay_not_full_install": true
+  },
+  "ordinary_value_job_research": {
+    "actual_evidence": "independently verified single-file+scalar and zero-file structured value; explicit current pins and prior independent Gate; no arbitrary user/host grant",
+    "capability_index": "v24/bind-ordinary-value-job-research/capability-index.json",
+    "doc": "v24/bind-ordinary-value-job-research/README.zh-CN.md",
+    "installed_cli_registered": false,
+    "navigation_only": true,
+    "scope": "trusted-local exact V145 source-only research preview; no new core/profile or automatic authority",
+    "standard": "bind-0.1"
   },
   "prior_source_addon_v134": {
     "docs": "v24/bind-v134-table-alignment-library-catalog/README.zh-CN.md",
@@ -272,6 +285,45 @@
     "language_standard_unchanged": true,
     "revision": "V144",
     "source": "v24/bind-public-cli-release-v144-next/bind"
+  },
+  "prior_source_addon_v145": {
+    "docs": "v24/bind-v145-docs/START-HERE-V145.zh-CN.md",
+    "included_in_latest_verified_physical": true,
+    "language_standard_unchanged": true,
+    "revision": "V145",
+    "source": "v24/bind-public-cli-release-v145-next/bind"
+  },
+  "prior_source_addon_v146": {
+    "docs": "v24/bind-v146-unified-toolchain/README.zh-CN.md",
+    "included_in_latest_verified_physical": true,
+    "language_standard_unchanged": true,
+    "revision": "V146",
+    "source": "v24/bind-v146-unified-toolchain/SOURCE-MAP.json",
+    "source_only_overlay_not_full_install": true
+  },
+  "prior_source_addon_v147": {
+    "docs": "v24/bind-v147-unified-toolchain/README.zh-CN.md",
+    "included_in_latest_verified_physical": true,
+    "language_standard_unchanged": true,
+    "revision": "V147",
+    "source": "v24/bind-v147-unified-toolchain/SOURCE-MAP.json",
+    "source_only_overlay_not_full_install": true
+  },
+  "prior_source_addon_v148": {
+    "docs": "v24/bind-v148-json-patch-catalog/README.zh-CN.md",
+    "included_in_latest_verified_physical": true,
+    "language_standard_unchanged": true,
+    "revision": "V148",
+    "source": "v24/bind-v148-json-patch-catalog/SOURCE-MAP.json",
+    "source_only_overlay_not_full_install": true
+  },
+  "prior_source_addon_v149": {
+    "docs": "v24/bind-v149-unified-toolchain/README.zh-CN.md",
+    "final_receipt_status": "independently_verified",
+    "language_standard_unchanged": true,
+    "revision": "V149",
+    "source": "v24/bind-v149-unified-toolchain/SOURCE-MAP.json",
+    "source_only_overlay_not_full_install": true
   },
   "prior_verified_checkpoint_v132": {
     "automatic_authority_migration": false,
@@ -355,6 +407,149 @@
     "scope_sha256": "cfae28d5d590c40ca063e7273522b35f6d848db68a516b4e9fff0c760a7c5423",
     "selected_files": 8577,
     "standard": "bind-0.1"
+  },
+  "prior_verified_checkpoint_v145": {
+    "actual_dirs": 1129,
+    "actual_file_count_including_six_wrappers": 9121,
+    "automatic_authority_migration": false,
+    "base_release": "V144",
+    "checkpoint_archive_bytes": 6832452,
+    "checkpoint_archive_sha256": "2a19bcd26a513702238306b60b78cdc40ee7f90158a024742e7b482bea073472",
+    "checkpoint_docs": "v24/bind-v145-scoped-checkpoint/README.zh-CN.md",
+    "checkpoint_helper_sha256": "db8464d7a75b6f1128270c2aac14322ee54092e5d484c36d77aeeb583b83a360",
+    "checkpoint_refusal_controls": 7,
+    "checkpoint_reuse_files": 9109,
+    "checkpoint_unique_payload_bytes": 26129903,
+    "checkpoint_unique_payload_files": 12,
+    "checkpoint_update_from_V144_status": "actual_direct_update_verified",
+    "current_fact_groups": {
+      "unified_goal_diagnostics": 12
+    },
+    "docs": "v24/bind-v145-docs/README.zh-CN.md",
+    "formal_sha256": "ed8954088a603062144dbb6125729db4045884305af896f97513a775c841f57e",
+    "fresh_install_actual_atomic_update_from_exact_V144": true,
+    "last_independently_verified_user_checkpoint": "V145",
+    "old_full_history_payload_verified": false,
+    "platform": "Linux x86-64 exact current scoped install",
+    "prior_V130_to_V144_chain_independently_verified_not_rerun_here": true,
+    "public_binary_download": false,
+    "receipt_sha256": "cc72dbbcf28db70afeceea93814b4f282554b07a3fdf99d6b69449e0912aab44",
+    "release": "V145",
+    "scope_sha256": "65646db6c29e403c314dc239242a6919ef09329f58065716ba49aa7d1a772017",
+    "selected_files": 9115,
+    "standard": "bind-0.1",
+    "user_delivery_status": "not_claimed_yet"
+  },
+  "prior_verified_checkpoint_v146": {
+    "actual_dirs": 1136,
+    "actual_file_count_including_six_wrappers": 9668,
+    "automatic_authority_migration": false,
+    "base_release": "V145",
+    "checkpoint_archive_bytes": 7154965,
+    "checkpoint_archive_sha256": "3b2108cd776577faaf0ccebe44c03ebffa76d8fcba3c13552dba1b286ade6dda",
+    "checkpoint_docs": "v24/bind-v146-scoped-checkpoint/README.zh-CN.md",
+    "checkpoint_helper_sha256": "36f852de87a5dfd5393c3b4a62603f02b88e9952a4d7dc0a003a9cce3d257b63",
+    "checkpoint_refusal_controls": 7,
+    "checkpoint_reuse_files": 9634,
+    "checkpoint_unique_payload_bytes": 27048567,
+    "checkpoint_unique_payload_files": 34,
+    "checkpoint_update_from_V145_status": "actual_direct_update_verified",
+    "current_fact_groups": {
+      "observed_connection_repair": 3,
+      "ordinary_freestanding_project": 4,
+      "real_large_project_selected_flow": 1
+    },
+    "docs": "v24/bind-v146-unified-toolchain/README.zh-CN.md",
+    "formal_sha256": "8d69590c8bc2c792a5cf0305417acd03f99f64f39cc726320d0519e899766178",
+    "fresh_install_actual_atomic_update_from_exact_V145": true,
+    "last_independently_verified_user_checkpoint": "V146",
+    "old_full_history_payload_verified": false,
+    "platform": "Linux x86-64 exact current scoped install",
+    "public_binary_download": false,
+    "receipt_sha256": "6cd9ef4635dcc9aaf5d8ec41e6f3d370c9eea3cc190095a8c225c42402db3b8d",
+    "release": "V146",
+    "scope_sha256": "590145b8410203a6e7abfb7653a1cc539e3463c64abb9053752bfaa4399ba4f0",
+    "selected_files": 9662,
+    "standard": "bind-0.1",
+    "user_delivery_status": "private_delivery_completed"
+  },
+  "prior_verified_checkpoint_v147": {
+    "actual_dirs_excluding_root": 1147,
+    "actual_file_count_including_six_wrappers": 10226,
+    "automatic_authority_migration": false,
+    "base_release": "V146",
+    "docs": "v24/bind-v147-unified-toolchain/README.zh-CN.md",
+    "last_delivered_verified_physical": "V147",
+    "note": "Historical V147 independent physical and bounded actual tests; private delivery completed, no public binary or authority migration.",
+    "old_full_history_payload_verified": false,
+    "platform": "Linux x86-64 exact current scoped install",
+    "public_binary_download": false,
+    "release": "V147",
+    "scope_sha256": "617262e1561f1250d1a0f4c0006c838d6ed5c973265ba47162fd5649562f3280",
+    "selected_files": 10220,
+    "standard": "bind-0.1",
+    "user_delivery_of_v147": "private_delivery_completed"
+  },
+  "prior_verified_physical_v148": {
+    "actual_catalog_entries": 102,
+    "actual_file_count_including_six_wrappers": 10786,
+    "automatic_authority_migration": false,
+    "docs": "v24/bind-v148-json-patch-catalog/README.zh-CN.md",
+    "gate_cases": 8,
+    "independent_checked_ir_transport": true,
+    "last_delivered_verified_physical": "V147",
+    "old_full_history_payload_verified": false,
+    "ordinary_source_run_cases": 8,
+    "platform": "Linux x86-64 exact current scoped install",
+    "public_binary_download": false,
+    "release": "V148",
+    "selected_files": 10780,
+    "separate_current_ir_runtime_claim": false,
+    "standard": "bind-0.1",
+    "user_delivery_status": "not_delivered"
+  },
+  "prior_verified_physical_v149": {
+    "actual_catalog_entries": 103,
+    "actual_file_count_including_six_wrappers": 11352,
+    "actual_final_navigation_commands": 10,
+    "actual_receipt_facts": {
+      "accepted_large_native_backend_selection": {
+        "actual_current_local_llvm_call_dag_checked_objects": 5,
+        "actual_current_local_llvm_call_dag_native_cases": 94175,
+        "actual_current_local_llvm_call_dag_refusal_controls": 2
+      },
+      "local_source_catalogue_cold_text": {
+        "actual_current_cold_local_checked_plans": 1,
+        "actual_current_cold_local_gate_cases": 4,
+        "actual_current_cold_ordinary_checked_plans": 2,
+        "actual_current_cold_ordinary_gate_cases": 7,
+        "actual_current_cold_ordinary_saved_runs": 2
+      },
+      "ordinary_freestanding_project": {
+        "actual_current_llvm_call_dag_checked_objects": 5,
+        "actual_current_llvm_call_dag_native_cases": 94175,
+        "actual_current_llvm_call_dag_refusal_controls": 1,
+        "actual_current_llvm_call_dag_single_noflag_regression": true
+      },
+      "ordinary_library_discovery": {
+        "actual_current_time_duration_catalog_entries": 1,
+        "actual_current_time_duration_checked_roots": 1,
+        "actual_current_time_duration_gate_cases": 9,
+        "actual_current_time_duration_saved_run_cases": 1
+      }
+    },
+    "automatic_authority_migration": false,
+    "directories_excluding_root": 1172,
+    "docs": "v24/bind-v149-unified-toolchain/README.zh-CN.md",
+    "final_receipt_status": "independently_verified",
+    "last_delivered_verified_physical": "V149",
+    "old_full_history_payload_verified": false,
+    "platform": "Linux x86-64 exact current scoped install",
+    "public_binary_download": false,
+    "release": "V149",
+    "selected_files": 11346,
+    "standard": "bind-0.1",
+    "user_delivery_status": "delivered_privately"
   },
   "prior_verified_standalone": {
     "archive_sha256": "ae285f978b00a46374e93978be59ad49f9c0d8d3a5a27633a7c499bbcff0faa8",
@@ -1277,13 +1472,16 @@
       "task": "真实C五函数参数帧校验的有界值语义转换"
     },
     {
-      "id": "ordinary_portable_csv_catalog_v147",
-      "task": "普通目录发现和使用纯 Portable CSV/UTF8",
       "availability": "actual_verified_v147_scoped_physical",
       "docs": [
         "v24/bind-v147-unified-toolchain/README.zh-CN.md"
       ],
       "evidence": "101 catalogue entries; two exact portable package coordinates; one original named checked feed plan; fresh synthetic original Gate5 and one subsequent actual quoted multiline UTF8 run 3229 steps peak5. Independent checked IR transport, not separate IR execution in this round.",
+      "id": "ordinary_portable_csv_catalog_v147",
+      "limits": [
+        "Actual currently verified V147 kit and explicit independent project rules; library discovery is not run or grant",
+        "No arbitrary CSV, whole corpus or filesystem authority claim"
+      ],
       "next_readonly_query": [
         "{BIND}",
         "project",
@@ -1291,19 +1489,18 @@
         "--topic",
         "library"
       ],
-      "limits": [
-        "Actual currently verified V147 kit and explicit independent project rules; library discovery is not run or grant",
-        "No arbitrary CSV, whole corpus or filesystem authority claim"
-      ]
+      "task": "普通目录发现和使用纯 Portable CSV/UTF8"
     },
     {
-      "id": "ordinary_goal_real_browser_v147",
-      "task": "普通工程真实浏览器查看结构和明确选择观察独立目标",
       "availability": "actual_verified_v147_scoped_physical",
       "docs": [
         "v24/bind-v147-unified-toolchain/README.zh-CN.md"
       ],
       "evidence": "Actual Chromium five successful explicit actions, one stale-copy E_STALE/409; 13 structural call edges; selected stage10 branches/62 nodes/209 edges; one actual independently approved input source/IR match, selected5/5 relations MATCH,469 steps/96 events.",
+      "id": "ordinary_goal_real_browser_v147",
+      "limits": [
+        "No automatic repair, business acceptance, arbitrary graph/GUI/synthetic case generalization or authority update"
+      ],
       "next_readonly_query": [
         "{BIND}",
         "project",
@@ -1311,18 +1508,19 @@
         "--topic",
         "goal"
       ],
-      "limits": [
-        "No automatic repair, business acceptance, arbitrary graph/GUI/synthetic case generalization or authority update"
-      ]
+      "task": "普通工程真实浏览器查看结构和明确选择观察独立目标"
     },
     {
-      "id": "source_local_explicit_llvm_v147",
-      "task": "已验证本机源码构建上的有限显式LLVM优化",
       "availability": "actual_verified_v147_bounded_source_local",
       "docs": [
         "v24/bind-v147-unified-toolchain/README.zh-CN.md"
       ],
       "evidence": "Real G++12.2 local attestation, two typed fixtures;36 source/independent IR executions,10 independent checked objects five optimization levels /12120 linked native rows, two invalid attestation refusals.",
+      "id": "source_local_explicit_llvm_v147",
+      "limits": [
+        "Exact verified source-local build, existing checked IR, explicit optimization, default old route preserved",
+        "Not official engine substitution, general optimization/ABI, speed, or accepted project migration"
+      ],
       "next_readonly_query": [
         "{BIND}",
         "project",
@@ -1330,30 +1528,30 @@
         "--topic",
         "native"
       ],
-      "limits": [
-        "Exact verified source-local build, existing checked IR, explicit optimization, default old route preserved",
-        "Not official engine substitution, general optimization/ABI, speed, or accepted project migration"
-      ]
+      "task": "已验证本机源码构建上的有限显式LLVM优化"
     },
     {
-      "id": "bindc_static_library_workflow_research",
-      "task": "将有阅读式声明的具体普通 C 库作为显式静态SDK provider 调用",
       "availability": "actual_independent_research_source_not_installed",
       "docs": [
         "v24/bindc-static-library-workflow-research/README.zh-CN.md"
       ],
       "evidence": "Exact V146 original ordinary text/lock/checked external effect64; genuine static SDK build and explicit grant;22 synthetic cases each source and independent IR separate (44),5 deny controls; changed review rejected before output.",
-      "next_readonly_query": null,
+      "id": "bindc_static_library_workflow_research",
       "limits": [
         "Explicit exact review/build digest and grants only; no arbitrary loader, user business authorization, pointer/u64 or current installed FFI claim"
-      ]
+      ],
+      "next_readonly_query": null,
+      "task": "将有阅读式声明的具体普通 C 库作为显式静态SDK provider 调用"
     },
     {
-      "id": "json_patch_v148",
-      "task": "配置修改预览",
       "availability": "verified_v148_physical_not_delivered",
       "docs": [
         "v24/bind-v148-json-patch-catalog/README.zh-CN.md"
+      ],
+      "evidence": "102 catalog, original Gate8, 8 ordinary source runs, checked IR transport only",
+      "id": "json_patch_v148",
+      "limits": [
+        "Strict bounded add/remove/replace/test, no deployment, no full RFC or arbitrary approval"
       ],
       "next_readonly_query": [
         "{BIND}",
@@ -1366,17 +1564,18 @@
         "Authentic verified V148 kit",
         "Explicit independent rules for actual project"
       ],
-      "limits": [
-        "Strict bounded add/remove/replace/test, no deployment, no full RFC or arbitrary approval"
-      ],
-      "evidence": "102 catalog, original Gate8, 8 ordinary source runs, checked IR transport only"
+      "task": "配置修改预览"
     },
     {
-      "id": "bindc_mutable_bytes_research",
-      "task": "普通 C 有界可变字节函数",
       "availability": "standalone_exact_v147_trusted_sdk_research",
       "docs": [
         "v24/bindc-mutable-bytes-workflow-research/README.zh-CN.md"
+      ],
+      "evidence": "Prior fixed V147 actual 18 source/IR pairs and 3 E_FFI_BOUNDS pairs, C and adapter normal/UBSan reference",
+      "id": "bindc_mutable_bytes_research",
+      "limits": [
+        "4096-byte copied mutable span; no pointer escape/alias, no arbitrary native FFI or installation grant",
+        "Portable prepare actually tested, portable build/run not rerun"
       ],
       "next_readonly_query": null,
       "requirements": [
@@ -1384,18 +1583,16 @@
         "Reviewed local descriptor and exact build digest",
         "Explicit selected operation grant and one route"
       ],
-      "limits": [
-        "4096-byte copied mutable span; no pointer escape/alias, no arbitrary native FFI or installation grant",
-        "Portable prepare actually tested, portable build/run not rerun"
-      ],
-      "evidence": "Prior fixed V147 actual 18 source/IR pairs and 3 E_FFI_BOUNDS pairs, C and adapter normal/UBSan reference"
+      "task": "普通 C 有界可变字节函数"
     },
     {
-      "id": "v149_cold_catalogue_repair",
-      "task": "普通无目录冷文本项目",
-      "availability": "verified_v149_physical_not_delivered",
+      "availability": "historical_verified_v149_physical_private_delivery",
       "docs": [
         "v24/bind-v149-unified-toolchain/README.zh-CN.md"
+      ],
+      "id": "v149_cold_catalogue_repair",
+      "limits": [
+        "Two ordinary and one attested local actual gate, no authority migration"
       ],
       "next_readonly_query": [
         "{BIND}",
@@ -1408,17 +1605,18 @@
         "Authentic selected V149 kit with matching verified receipt",
         "Independent explicit rule review before start"
       ],
-      "limits": [
-        "Two ordinary and one attested local actual gate, no authority migration"
-      ]
+      "task": "普通无目录冷文本项目"
     },
     {
-      "id": "v149_checked_call_dag_llvm",
-      "task": "显式纯标量闭合多函数 LLVM",
-      "availability": "verified_v149_physical_not_delivered",
+      "availability": "historical_verified_v149_physical_private_delivery",
       "docs": [
         "v24/bind-v149-unified-toolchain/README.zh-CN.md",
         "v24/bind-llvm-checked-call-dag-research/README.zh-CN.md"
+      ],
+      "id": "v149_checked_call_dag_llvm",
+      "limits": [
+        "Only bounded pure scalar call DAG and exact admitted op subset",
+        "No universal performance or whole language support"
       ],
       "next_readonly_query": [
         "{BIND}",
@@ -1431,10 +1629,78 @@
         "Authentic selected V149 kit",
         "Exact supported checked graph and attestation for local"
       ],
+      "task": "显式纯标量闭合多函数 LLVM"
+    },
+    {
+      "availability": "verified_v150_physical_not_delivered",
+      "docs": [
+        "v24/bind-v150-unified-toolchain/README.zh-CN.md",
+        "v24/bind-v150-ipv4-network-catalog/README.zh-CN.md"
+      ],
+      "id": "v150_ipv4_pure_values",
       "limits": [
-        "Only bounded pure scalar call DAG and exact admitted op subset",
-        "No universal performance or whole language support"
-      ]
+        "Pure bounded values only; no networking, routing, configuration or permission",
+        "Catalogue is not check/run/approval"
+      ],
+      "next_readonly_query": [
+        "{BIND}",
+        "project",
+        "library",
+        "find",
+        "IPv4"
+      ],
+      "requirements": [
+        "Authentic selected V150 kit with matching receipt",
+        "Separate original Gate and reviewed rules for accepted projects"
+      ],
+      "task": "有界 IPv4 地址和子网库存值预览"
+    },
+    {
+      "availability": "verified_v150_physical_not_delivered",
+      "docs": [
+        "v24/bind-v150-unified-toolchain/README.zh-CN.md"
+      ],
+      "id": "v150_direct_context_goal_refusal",
+      "limits": [
+        "Eight selected pairs, six conflicts, two matches; 8/24 relations matched, 16 UNKNOWN",
+        "Repair UNKNOWN, no candidate Gate or CAS, no authority granted by guide"
+      ],
+      "next_readonly_query": [
+        "{BIND}",
+        "project",
+        "guide",
+        "--topic",
+        "goal"
+      ],
+      "requirements": [
+        "Exact accepted project Pin and independently approved target for observation",
+        "Explicit separate execution for actual analysis"
+      ],
+      "task": "直接父阶段因果诊断与保守 UNKNOWN"
+    },
+    {
+      "availability": "verified_v150_physical_not_delivered",
+      "docs": [
+        "v24/bind-v150-unified-toolchain/README.zh-CN.md",
+        "v24/bind-v150-docs/START-HERE-V150.zh-CN.md"
+      ],
+      "id": "v150_beginner_nodir_guide",
+      "limits": [
+        "Two unapproved four-case drafts, no Store/Gate/runtime; explicit lock without directory E_INPUT",
+        "Guide pagination uses actual returned count; registered route is not authority"
+      ],
+      "next_readonly_query": [
+        "{BIND}",
+        "project",
+        "guide",
+        "--topic",
+        "start"
+      ],
+      "requirements": [
+        "Authentic V150 kit; genuine local attestation for source-local route",
+        "Independent review before start"
+      ],
+      "task": "普通或精确本机无目录文本草案与指南"
     }
   ],
   "schema": "bind.current-capability-routes.navigation-v1",
@@ -1468,175 +1734,58 @@
       "V145 ordinary project goal alias and exact finite locked scalar reference synthesis",
       "V148 JSON Patch ordinary catalog and finite preview",
       "Bounded mutable C byte trusted static SDK standalone",
-      "V149 verified bounded ordinary and source-local automatic catalogue cold text, Time.Duration catalogue, and exact checked five-function LLVM call DAG"
+      "V149 verified bounded ordinary and source-local automatic catalogue cold text, Time.Duration catalogue, and exact checked five-function LLVM call DAG",
+      "V150 IPv4 bounded pure value library, direct context diagnosis/UNKNOWN refusal, beginner no-directory and visibility guide corrections"
     ],
     "core_source_revision": "V122",
-    "last_delivered_verified_physical": "V147",
+    "last_delivered_verified_physical": "V149",
     "main": "a633dd19a342e9f7460f368cdeddab5ee5c0f23c",
-    "note": "Historical source main/tree retained as prior provenance; V149 current independently verified physical and exact additive source projection. V147 delivered privately, V148/V149 not delivered; no old history full rerun, no authority migration, no public binary.",
+    "note": "Historical source main/tree retained as prior provenance; V150 current independently verified physical and exact additive source projection. V149 delivered privately, V150 not yet; no old full history rerun, no authority migration, no public binary.",
     "tree": "4d397c0eb7bf1957be0acf8412171753a068e194"
   },
-  "ordinary_value_job_research": {
-    "navigation_only": true,
-    "installed_cli_registered": false,
-    "standard": "bind-0.1",
-    "scope": "trusted-local exact V145 source-only research preview; no new core/profile or automatic authority",
-    "doc": "v24/bind-ordinary-value-job-research/README.zh-CN.md",
-    "capability_index": "v24/bind-ordinary-value-job-research/capability-index.json",
-    "actual_evidence": "independently verified single-file+scalar and zero-file structured value; explicit current pins and prior independent Gate; no arbitrary user/host grant"
-  },
-  "prior_verified_checkpoint_v145": {
-    "actual_dirs": 1129,
-    "actual_file_count_including_six_wrappers": 9121,
-    "automatic_authority_migration": false,
-    "base_release": "V144",
-    "checkpoint_archive_bytes": 6832452,
-    "checkpoint_archive_sha256": "2a19bcd26a513702238306b60b78cdc40ee7f90158a024742e7b482bea073472",
-    "checkpoint_docs": "v24/bind-v145-scoped-checkpoint/README.zh-CN.md",
-    "checkpoint_helper_sha256": "db8464d7a75b6f1128270c2aac14322ee54092e5d484c36d77aeeb583b83a360",
-    "checkpoint_refusal_controls": 7,
-    "checkpoint_reuse_files": 9109,
-    "checkpoint_unique_payload_bytes": 26129903,
-    "checkpoint_unique_payload_files": 12,
-    "checkpoint_update_from_V144_status": "actual_direct_update_verified",
-    "current_fact_groups": {
-      "unified_goal_diagnostics": 12
-    },
-    "docs": "v24/bind-v145-docs/README.zh-CN.md",
-    "formal_sha256": "ed8954088a603062144dbb6125729db4045884305af896f97513a775c841f57e",
-    "fresh_install_actual_atomic_update_from_exact_V144": true,
-    "last_independently_verified_user_checkpoint": "V145",
-    "old_full_history_payload_verified": false,
-    "platform": "Linux x86-64 exact current scoped install",
-    "prior_V130_to_V144_chain_independently_verified_not_rerun_here": true,
-    "public_binary_download": false,
-    "receipt_sha256": "cc72dbbcf28db70afeceea93814b4f282554b07a3fdf99d6b69449e0912aab44",
-    "release": "V145",
-    "scope_sha256": "65646db6c29e403c314dc239242a6919ef09329f58065716ba49aa7d1a772017",
-    "selected_files": 9115,
-    "standard": "bind-0.1",
-    "user_delivery_status": "not_claimed_yet"
-  },
-  "prior_source_addon_v145": {
-    "docs": "v24/bind-v145-docs/START-HERE-V145.zh-CN.md",
-    "included_in_latest_verified_physical": true,
-    "language_standard_unchanged": true,
-    "revision": "V145",
-    "source": "v24/bind-public-cli-release-v145-next/bind"
-  },
-  "prior_verified_checkpoint_v146": {
-    "release": "V146",
-    "standard": "bind-0.1",
-    "platform": "Linux x86-64 exact current scoped install",
-    "docs": "v24/bind-v146-unified-toolchain/README.zh-CN.md",
-    "scope_sha256": "590145b8410203a6e7abfb7653a1cc539e3463c64abb9053752bfaa4399ba4f0",
-    "formal_sha256": "8d69590c8bc2c792a5cf0305417acd03f99f64f39cc726320d0519e899766178",
-    "receipt_sha256": "6cd9ef4635dcc9aaf5d8ec41e6f3d370c9eea3cc190095a8c225c42402db3b8d",
-    "selected_files": 9662,
-    "actual_file_count_including_six_wrappers": 9668,
-    "actual_dirs": 1136,
-    "base_release": "V145",
-    "checkpoint_docs": "v24/bind-v146-scoped-checkpoint/README.zh-CN.md",
-    "checkpoint_archive_bytes": 7154965,
-    "checkpoint_archive_sha256": "3b2108cd776577faaf0ccebe44c03ebffa76d8fcba3c13552dba1b286ade6dda",
-    "checkpoint_helper_sha256": "36f852de87a5dfd5393c3b4a62603f02b88e9952a4d7dc0a003a9cce3d257b63",
-    "checkpoint_reuse_files": 9634,
-    "checkpoint_unique_payload_files": 34,
-    "checkpoint_unique_payload_bytes": 27048567,
-    "checkpoint_refusal_controls": 7,
-    "checkpoint_update_from_V145_status": "actual_direct_update_verified",
-    "fresh_install_actual_atomic_update_from_exact_V145": true,
-    "last_independently_verified_user_checkpoint": "V146",
-    "user_delivery_status": "private_delivery_completed",
-    "public_binary_download": false,
-    "automatic_authority_migration": false,
-    "old_full_history_payload_verified": false,
-    "current_fact_groups": {
-      "real_large_project_selected_flow": 1,
-      "observed_connection_repair": 3,
-      "ordinary_freestanding_project": 4
-    }
-  },
-  "prior_source_addon_v146": {
-    "revision": "V146",
-    "source": "v24/bind-v146-unified-toolchain/SOURCE-MAP.json",
-    "docs": "v24/bind-v146-unified-toolchain/README.zh-CN.md",
-    "language_standard_unchanged": true,
-    "included_in_latest_verified_physical": true,
-    "source_only_overlay_not_full_install": true
-  },
-  "prior_verified_checkpoint_v147": {
-    "release": "V147",
-    "standard": "bind-0.1",
-    "platform": "Linux x86-64 exact current scoped install",
-    "docs": "v24/bind-v147-unified-toolchain/README.zh-CN.md",
-    "scope_sha256": "617262e1561f1250d1a0f4c0006c838d6ed5c973265ba47162fd5649562f3280",
-    "selected_files": 10220,
-    "actual_file_count_including_six_wrappers": 10226,
-    "actual_dirs_excluding_root": 1147,
-    "base_release": "V146",
-    "last_delivered_verified_physical": "V147",
-    "user_delivery_of_v147": "private_delivery_completed",
-    "public_binary_download": false,
-    "automatic_authority_migration": false,
-    "old_full_history_payload_verified": false,
-    "note": "Historical V147 independent physical and bounded actual tests; private delivery completed, no public binary or authority migration."
-  },
-  "prior_source_addon_v147": {
-    "revision": "V147",
-    "source": "v24/bind-v147-unified-toolchain/SOURCE-MAP.json",
-    "docs": "v24/bind-v147-unified-toolchain/README.zh-CN.md",
-    "language_standard_unchanged": true,
-    "included_in_latest_verified_physical": true,
-    "source_only_overlay_not_full_install": true
-  },
-  "prior_source_addon_v148": {
-    "revision": "V148",
-    "source": "v24/bind-v148-json-patch-catalog/SOURCE-MAP.json",
-    "docs": "v24/bind-v148-json-patch-catalog/README.zh-CN.md",
-    "language_standard_unchanged": true,
-    "included_in_latest_verified_physical": true,
-    "source_only_overlay_not_full_install": true
-  },
   "v149_actual_scope_preview": {
-    "release": "V149",
-    "source": "v24/bind-v149-unified-toolchain/SOURCE-MAP.json",
-    "docs": "v24/bind-v149-unified-toolchain/README.zh-CN.md",
     "actual_catalog_entries": 103,
-    "ordinary_cold_plans": 2,
-    "ordinary_cold_gate_cases": 7,
-    "ordinary_cold_representative_runs": 2,
-    "local_cold_plans": 1,
-    "local_cold_gate_cases": 4,
-    "local_cold_representative_runs": 1,
     "current_duration_gate_cases": 9,
     "current_duration_representative_runs": 1,
+    "docs": "v24/bind-v149-unified-toolchain/README.zh-CN.md",
+    "final_receipt_status": "independently_verified",
+    "legacy_noflag_object_manifest_exact": true,
     "llvm_checked_objects": 10,
     "llvm_new_native_rows": 188350,
+    "local_cold_gate_cases": 4,
+    "local_cold_plans": 1,
+    "local_cold_representative_runs": 1,
     "old_single_native_rows": 4608,
-    "unsupported_negative_controls": 2,
-    "wrong_local_attestation_refusal": true,
-    "legacy_noflag_object_manifest_exact": true,
-    "final_receipt_status": "independently_verified",
-    "private_delivery_status": "not_delivered",
-    "public_binary_download": false
-  },
-  "prior_verified_physical_v148": {
-    "release": "V148",
-    "standard": "bind-0.1",
-    "platform": "Linux x86-64 exact current scoped install",
-    "docs": "v24/bind-v148-json-patch-catalog/README.zh-CN.md",
-    "selected_files": 10780,
-    "actual_file_count_including_six_wrappers": 10786,
-    "actual_catalog_entries": 102,
-    "gate_cases": 8,
-    "ordinary_source_run_cases": 8,
-    "independent_checked_ir_transport": true,
-    "separate_current_ir_runtime_claim": false,
-    "last_delivered_verified_physical": "V147",
-    "user_delivery_status": "not_delivered",
+    "ordinary_cold_gate_cases": 7,
+    "ordinary_cold_plans": 2,
+    "ordinary_cold_representative_runs": 2,
+    "private_delivery_status": "delivered_privately",
     "public_binary_download": false,
-    "automatic_authority_migration": false,
-    "old_full_history_payload_verified": false
+    "release": "V149",
+    "source": "v24/bind-v149-unified-toolchain/SOURCE-MAP.json",
+    "unsupported_negative_controls": 2,
+    "wrong_local_attestation_refusal": true
+  },
+  "v150_actual_scope_preview": {
+    "actual_catalog_entries": 104,
+    "actual_help_commands": 3,
+    "actual_start_library_guide_routes": 31,
+    "candidate_gate_cases": 0,
+    "causal_conflicts": 6,
+    "causal_match_cases": 2,
+    "causal_resolved_relations": 8,
+    "causal_selected_case_pairs": 8,
+    "causal_unknown_relations": 16,
+    "docs": "v24/bind-v150-unified-toolchain/README.zh-CN.md",
+    "explicit_lock_without_directory": "E_INPUT",
+    "final_receipt_status": "independently_verified",
+    "ipv4_gate_cases": 8,
+    "ipv4_saved_run_cases": 8,
+    "private_delivery_status": "not_delivered",
+    "public_binary_download": false,
+    "release": "V150",
+    "repair_status": "UNKNOWN",
+    "source": "v24/bind-v150-unified-toolchain/SOURCE-MAP.json",
+    "unapproved_no_directory_drafts": 2
   }
 }

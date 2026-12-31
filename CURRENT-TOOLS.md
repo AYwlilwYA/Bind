@@ -1,6 +1,8 @@
-# 今天该用哪个 Bind？（V149 最新独立核验范围、独立源码附加能力，标准 Bind 0.1）
+# 今天该用哪个 Bind？（V150 最新独立核验范围、独立源码附加能力，标准 Bind 0.1）
 
-**V149 最新独立实测：** [普通无目录冷启动、固定时长、显式五函数 LLVM](v24/bind-v149-unified-toolchain/README.zh-CN.md)。已独立核验最终收据、11352 实物文件和十项导航；V149 尚未私下交付，V147 为已交付最新正式版；无公开完整执行包。
+**V150 最新独立实测：** [IPv4、直接因果诊断与普通指南](v24/bind-v150-unified-toolchain/README.zh-CN.md)。实际目录104项；纯值 IPv4 三个选定入口检查、原 Gate8 和8次普通保存后运行；直接因果8个独立目标案例 source/IR 对照，六冲突两匹配，8/24关系解析为匹配，其余 UNKNOWN；实际修复请求 UNKNOWN，无候选、Gate 或提交；普通和精确 GCC12.2 本机分别一个4案例无目录/锁未批准草案，31条指南路线、3项帮助及明确拒绝。 11918实际文件、最终收据及五项只读导航独立核验。V150 尚未私下交付，V149 已私下交付，无公开完整执行包。
+
+**V149 历史独立实测：** [普通无目录冷启动、固定时长、显式五函数 LLVM](v24/bind-v149-unified-toolchain/README.zh-CN.md)。已独立核验最终收据、11352 实物文件和十项导航；其后 V149 已私下交付；无公开完整执行包。
 
 **V148 历史正式选定实物独立核验：102库、原 Gate8 和8次普通 source run。 [当前 JSON Patch 与验证](v24/bind-v148-json-patch-catalog/README.zh-CN.md)；V148 尚未私下交付，无公开完整执行包。**
 
@@ -66,11 +68,11 @@
 | 普通目标浏览器和本机显式LLVM | V147 已核验物理：project guide --topic goal / graph / native | [V147 真实范围](v24/bind-v147-unified-toolchain/README.zh-CN.md)，真实浏览器五项成功/一次旧复制拒绝、明确观察一例；真实本机 GCC12.2 证明两例 LLVM 有限对象，无任意预测/自动提交 |
 | 普通自有 C 库显式静态 SDK | 独立 bindc 研究 prepare/build/run | [真实报价44次、5拒绝](v24/bindc-static-library-workflow-research/README.zh-CN.md)，真实原库锁/外部调用，非当前已安装任意 provider 或生产批准 |
 
-[原十四项目标当前进展](v24/docs/GOAL-MAP-V149.zh-CN.md) · [V148 历史](v24/docs/GOAL-MAP-V148.zh-CN.md)，[V147 历史](v24/docs/GOAL-MAP-V147.zh-CN.md)。
+[原十四项目标当前进展](v24/docs/GOAL-MAP-V150.zh-CN.md) · [V149 历史](v24/docs/GOAL-MAP-V149.zh-CN.md) · [V148 历史](v24/docs/GOAL-MAP-V148.zh-CN.md)，[V147 历史](v24/docs/GOAL-MAP-V147.zh-CN.md)。
 
 ## 有已核验工具包时：只需先问三个问题
 
-在已取得的真实工具包根目录，先执行 `python3 verify-scoped-kit.py`。如果已取得真实核验 V149，令 `BIND="$PWD/bind-public-cli-release-v149-next/bind"` 并执行 `"$BIND" project doctor`；如果是实际核验的 V148，令 `BIND="$PWD/bind-public-cli-release-v148-next/bind"` 并执行 `"$BIND" project doctor`；如果是已交付 V147，令 `BIND="$PWD/bind-public-cli-release-v147-next/bind"`；如果持有已核验 V146，继续使用 `BIND="$PWD/bind-public-cli-release-v146-next/bind"`。再执行以下命令。旧教程按各自历史实证阅读，不表示 V149、V148 或 V147 已重跑所有示例；仍使用自己实际校验的版本和真实 Pin。
+在已取得的真实工具包根目录，先执行 `python3 verify-scoped-kit.py`。如果已取得真实核验 V150，令 `BIND="$PWD/bind-public-cli-release-v150-next/bind"` 并执行 `"$BIND" project doctor`；如果是实际核验的 V149，令 `BIND="$PWD/bind-public-cli-release-v149-next/bind"` 并执行 `"$BIND" project doctor`；如果是实际核验的 V148，令 `BIND="$PWD/bind-public-cli-release-v148-next/bind"` 并执行 `"$BIND" project doctor`；如果是已交付 V147，令 `BIND="$PWD/bind-public-cli-release-v147-next/bind"`；如果持有已核验 V146，继续使用 `BIND="$PWD/bind-public-cli-release-v146-next/bind"`。再执行以下命令。旧教程按各自历史实证阅读，不表示 V150、V149、V148 或 V147 已重跑所有示例；仍使用自己实际校验的版本和真实 Pin。
 
 ```sh
 "$BIND" project doctor
@@ -107,3 +109,7 @@
 ## 新增独立 C 兼容研究
 
 - [有界可变普通 C 字节工作流](v24/bindc-mutable-bytes-workflow-research/README.zh-CN.md)：独立精确 V147 trusted SDK，18对+3对边界拒绝；非已安装任意 FFI。可移植身份参数版 prepare 已实测，未重做完整运行矩阵。
+
+### V150 当前分页说明（给人和 AI）
+
+分页时 `omitted_routes` 是本页之外的总条数（`total_routes - returned`），不是从当前 offset 到末尾的剩余条数。例如总17条，第一页 offset=0/returned=16/omitted=1，末页 offset=16/returned=1/omitted=16。判断结束用 `offset + returned >= total_routes`；否则按实际 returned 增加 offset，并核对各页 `full_topic_sha256` 相同。 详见[当前范围](v24/bind-v150-unified-toolchain/README.zh-CN.md)。
