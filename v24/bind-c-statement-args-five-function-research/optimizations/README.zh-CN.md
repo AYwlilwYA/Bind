@@ -35,3 +35,4 @@ python3 -I -S -B test_synthetic.py
 - 同一 4096 ASCII 输入，两版新 forest 各实际 7,525,918 步；原版相对上一个转换 artifact 的实际步数由 11,591,999 降到 7,525,918，降低约35.08%。这是执行步数变化，不是运行时间、任意输入或通用语言速度优势。
 
 `DEPENDENCY-SCOPE.json` 保留本组件源第一次冻结时的证据边界；上面是此 README 后续新增独立实测进度，不修改原冻结依赖、算法或 synthetic 测试。该完整实物研究的原始证据单独保存，本包不分发具体输入、编译器 dumps、旧图/IR、模型或二进制，不提供完整可重跑的 C 前端。无生产审批、完整 SQLite、Linux kernel、任意 ABI、原生二进制能力宣称。清洁 adapter 待真实官方 compiler capture、独立审查与实际复验；本包只有可调用纯内部算法和 synthetic 控制。
+另见：[真实官方编译器 typed CFG 最小复现](TYPED-CFG-CAPTURE.zh-CN.md)（自有 tiny C 单命令示例；尚无 Bind 可执行证明）。
