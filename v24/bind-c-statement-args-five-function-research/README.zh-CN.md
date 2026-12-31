@@ -17,3 +17,4 @@
     python3 -I "$ADDON/prepare_inputs.py" "$PWD/own-model/FROZEN-EXPECTED.json" "$PWD/detached-wire/proof.json" "$PWD/detached-wire/wire.json" "$PWD/own-cases"
 实际原 C 参考 harness 可用相同 GCC14、原合法 provider 及其两个头目录，以 -ffunction-sections -fdata-sections -Wl,--gc-sections 编译，另建 UBSan 版本；必须先核对完整 link/undefined closure 不含 SQLite/dlopen/provider runtime、有效 backing 条件，才运行自有 inputs.txt。具体旧真实 compiler 命令为 GCC14 -std=gnu11 -O0 -fno-builtin -ffreestanding -S -fdump-tree-original-raw -fdump-tree-ssa-raw -MD；历史原 dump SHA 单独在依赖表（非分发 raw 数据）。
 未检查 wire 仍需原完整安装工具链的普通 canonical inverse、原 check、translate、独立 check-ir 后才允许按原预算运行源 VM 与独立 checked IR。原 V37 核心实际 SHA 在依赖表。当前无独立完整可执行 installer 或通用自动化的 portable full-matrix runner 在此附件；切勿用手工补图或跳过原 checker。精确的历史实际证据私有保存，本目录只提供自己原创代码和准确的范围说明。
+另见：[CFG forest 与类型活跃性内部优化研究](optimizations/README.zh-CN.md)（源码和自有合成控制，尚未接入本入口）。
