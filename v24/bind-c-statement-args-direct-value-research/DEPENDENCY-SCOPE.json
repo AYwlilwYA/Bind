@@ -1,0 +1,67 @@
+{
+  "actual_prior_scope": "independently checked pure closed five-function value path, exact GCC14, original runtime check/translate/check-ir from authentic installed toolchain; not general source or ABI",
+  "limitation": "No private IR, old map, compiler metadata, generated source or model actual output included. Portable orchestration not supplied or claimed tested.",
+  "public_components": [
+    {
+      "path": "v24/bind-c-statement-args-direct-value-research/emit_c_value.py",
+      "sha256": "62446696e12b12be7318f7012197b52074ab19a704642e6a814e09ede3245793"
+    },
+    {
+      "path": "v24/bind-c-statement-args-direct-value-research/typed_cfg.py",
+      "sha256": "602501d65027be974b65c6941f817a0db02f1b011ba6c40df968e47accb7fd9e"
+    },
+    {
+      "path": "v24/bind-c-statement-args-direct-value-research/storage_proof.py",
+      "sha256": "872512843bee6f68dc594113110e6d3246602134eccc525392cac5ed4759fb74"
+    },
+    {
+      "path": "v24/bind-c-statement-args-direct-value-research/value_protocol.py",
+      "sha256": "fb73364aef76e835438b241adea63368d855a1885ae9f7795e9409a47482788f"
+    }
+  ],
+  "public_existing_source_dependencies": [
+    {
+      "bytes": 10119,
+      "public_path": "v24/bind-v137-derived-c-value-target/emit_c_value.py",
+      "sha256": "3a0bab58b1dcd5680c73d859592d91aa83e2d09693dafa009c3471311e061312"
+    },
+    {
+      "bytes": 12430,
+      "public_path": "v24/bind-v137-derived-c-value-target/typed_cfg.py",
+      "sha256": "85da15347cee4ac30cc1eb1065bbd25ecaf4794eef5e7e91cde835c7d85e3f0f"
+    },
+    {
+      "bytes": 4204,
+      "public_path": "v24/bind-v137-derived-c-value-target/value_protocol.py",
+      "sha256": "fb73364aef76e835438b241adea63368d855a1885ae9f7795e9409a47482788f"
+    },
+    {
+      "bytes": 6762,
+      "public_path": "v24/bind-c-width-bidir-next/bind_checked_width.h",
+      "sha256": "2fa94fa78cbd341fdffeb09f49e61e7499808a05023dea3ae7386b74c23d35fc"
+    },
+    {
+      "bytes": 5073,
+      "public_path": "v24/bind-c-statement-args-five-function-research/README.zh-CN.md",
+      "sha256": "fa092e4875ea9e0a60737b6db9e49d58519468587a1b0fd76be3faf38622dfa2"
+    },
+    {
+      "bytes": 2213,
+      "public_path": "v24/bind-c-statement-args-five-function-research/DEPENDENCY-SCOPE.json",
+      "sha256": "9e08dae2b63929e48e34cc8cc66b0d062e5dfbf45328b07211fe8771dc931845"
+    },
+    {
+      "bytes": 6581,
+      "public_path": "v24/bind-c-statement-args-five-function-research/independent_model.py",
+      "sha256": "728f74f14f9551ed9262804e64d935e436f5085bbfccba324bec341fd8e7bebc"
+    },
+    {
+      "bytes": 3182,
+      "public_path": "v24/bind-c-statement-args-five-function-research/prepare_inputs.py",
+      "sha256": "63ea8c870ee84cc5a15ac458ed8888a19b502cf6f7d2e609e1e5b35fd7e0c3f4"
+    }
+  ],
+  "public_wrapper_full_replay_verified": false,
+  "schema": "bind-five-function-direct-value-research-source-dependencies-v1",
+  "width_header_sha256": "2fa94fa78cbd341fdffeb09f49e61e7499808a05023dea3ae7386b74c23d35fc"
+}
