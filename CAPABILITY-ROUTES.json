@@ -69,7 +69,89 @@
       "goal",
       "inspect",
       "update"
-    ]
+    ],
+    "library_evidence_navigation": {
+      "scope": "Navigation only; distinguish declarations, resolved exact locks, selected-entry checks, bounded actual runs, and accepted projects. No new command, profile, execution or approval.",
+      "installation": {
+        "argv": [
+          "{BIND}",
+          "project",
+          "doctor"
+        ],
+        "meaning": "Verify the actual installed scope first; source-only navigation or a matching release receipt is not a new run, nor proof of every library export."
+      },
+      "declaration": {
+        "find_argv": [
+          "{BIND}",
+          "project",
+          "library",
+          "find",
+          "{QUERY}"
+        ],
+        "inspect_argv": [
+          "{BIND}",
+          "project",
+          "library",
+          "inspect",
+          "{COORDINATE}",
+          "--export",
+          "{EXACT_EXPORT}"
+        ],
+        "meaning": "Exact catalogue coordinate, declared signature, source visibility and manifest membership; pure scope is not proof of a checked or runnable export."
+      },
+      "closure_only": "Original package_resolution.discover and library_lock.assemble resolve exact references/lock and form an ephemeral bundle; these internal helpers grant no authority and do not themselves check or run the named export.",
+      "selected_check": {
+        "installed_argv": [
+          "{BIND}",
+          "project",
+          "library",
+          "plan",
+          "{COORDINATE}",
+          "--entry",
+          "{EXACT_EXPORT}"
+        ],
+        "complete_lock_argv": [
+          "{BIND}",
+          "project",
+          "library",
+          "plan",
+          "--package",
+          "{APP_PACKAGE}",
+          "--entry",
+          "{EXACT_ENTRY}",
+          "--library-lock",
+          "{EXISTING_LOCK}"
+        ],
+        "meaning": "On success, actual original selected-entry check and recorded checked IR identity; complete-lock preview also checks ordinary formation, not just resolution. Read exact application/lock/core/IR identity; no runtime or approval."
+      },
+      "actual_case": {
+        "prepare_argv": [
+          "{BIND}",
+          "project",
+          "library",
+          "prepare",
+          "--package",
+          "{APP_PACKAGE}",
+          "--entry",
+          "{EXACT_ENTRY}",
+          "--directory",
+          "{NEW_DIR}",
+          "--args-file",
+          "{ARGS}"
+        ],
+        "run_argv": [
+          "{BIND}",
+          "project",
+          "library",
+          "run",
+          "--directory",
+          "{PREPARED_DIR}"
+        ],
+        "meaning": "These are explicit action routes, not read-only navigation: prepare actually locks, checks and runs the supplied case, then writes a new detached directory; the shown run command reruns its saved arguments. Do not execute either merely for discovery. Accepted projects require separate reviewed independent policy and the original Gate, not a library lock or run."
+      },
+      "known_boundary": "A detached original-core CSV feed check once refused E_REF on Bind.UTF8@1::feed (unregistered list_concat); exact resolution succeeded. This was not a project library plan invocation. Separately named Portable UTF8/CSV research has finite actual evidence only, not installed catalogue status or general CSV coverage.",
+      "unknown_policy": "If exact entry/check/run evidence is absent or refused, report UNKNOWN or the actual refusal. Do not infer support from catalogue membership, pure scope, other exports or historical receipts. Do not launch checks/runs merely to populate navigation."
+    }
   },
   "current_goal_status_doc": "v24/docs/GOAL-MAP-V145.zh-CN.md",
   "current_verified_physical": {
