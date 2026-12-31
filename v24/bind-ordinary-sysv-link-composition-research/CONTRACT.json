@@ -1,0 +1,110 @@
+{
+  "bounded_cases": 164,
+  "compiler": {
+    "caller_flags": [
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror"
+    ],
+    "link_flags": [
+      "-Wl,-z,noexecstack",
+      "-Wl,--no-undefined"
+    ],
+    "provider_flags": [
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-ffreestanding",
+      "-fno-stack-protector",
+      "-fno-asynchronous-unwind-tables",
+      "-fno-unwind-tables"
+    ],
+    "sanitizer_additional_flags": [
+      "-fsanitize=undefined",
+      "-fno-sanitize-recover=all"
+    ],
+    "tools_sha256": {
+      "/usr/bin/x86_64-linux-gnu-as": "07dd8551ea0aa065975e4dddb8e1bb7dc308d12d54eca22c3858db79467c7cb9",
+      "/usr/bin/x86_64-linux-gnu-gcc-14": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+      "/usr/bin/x86_64-linux-gnu-ld": "d2766988b6a1b1d1518cdc09242e726d1f24e151e16410ada3092b11ffd9081b",
+      "/usr/bin/x86_64-linux-gnu-nm": "ddb55c0685721bf494aa2d090056b8b32a40614ad4464b305896f527d882c3c1",
+      "/usr/bin/x86_64-linux-gnu-objdump": "96afb8521834982d0e711b5d6e9785252bf82129fb0106b93a6bd54d83fae11f",
+      "/usr/bin/x86_64-linux-gnu-readelf": "4a387d80a70e6e97ef940a666fab59d5c38e7cf19ff907192fa983cb8505a7de",
+      "/usr/libexec/gcc/x86_64-linux-gnu/14/cc1": "02675980109a4a5496cddf67d5286de57942759edc830deaa525e36f9a2a0291",
+      "/usr/libexec/gcc/x86_64-linux-gnu/14/collect2": "ea31a4cebd9df1b6428c463428d461ccecfe66c897936409d5b2cde0b3af9e27"
+    }
+  },
+  "export": "bind_link_composed8",
+  "external": {
+    "argument_types": [
+      "uint64_t",
+      "uint64_t",
+      "uint64_t",
+      "uint64_t",
+      "uint64_t",
+      "uint64_t",
+      "uint64_t",
+      "uint64_t"
+    ],
+    "c_header_sha256": "ff8a8006000b2be3072553a07adabd3911432fcb9946d9ead30c3bd4ee820294",
+    "c_source_sha256": "06c6ef16faf65b6017256116dfd8a126b80c7573561beac499d5484a85716410",
+    "effects": "explicit external C boundary; self-owned source audited total modulo 2^64, no pointers, mutable global state, allocation, I/O, callbacks or foreign calls; not asserted pure by core",
+    "object_pin": "capture exact compiled object hash and verify defined symbol + no undefined before linking; no arbitrary symbol or provider selection",
+    "ordered_ports": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g",
+      "h"
+    ],
+    "result_type": "uint64_t",
+    "symbol": "own_c_mix8"
+  },
+  "external_call_authority": "exact fresh synthetic research contract only; no host grant or current project acceptance",
+  "fixture_sha256": {
+    "caller.c": "736368046ae76273a8966312aea6117cd4011eed125de8fc976cd035bb669e8d",
+    "cases.json": "31c6dd4e941b2e82d134b95ad30b79e1082883165b78fb3ef1dd2461bf71b5ab",
+    "expected.txt": "cc233f3c40ddaf81f509f20b84d16b973c39bac34a57ba18d710e9fd91faa471",
+    "input.txt": "f0cb064f40991663a1d18f5c73ebd97e1d107ea7d917b9207683c1998dd6761c"
+  },
+  "machine_abi": {
+    "call_rsp_alignment": 16,
+    "no_hidden_carriers": true,
+    "registers": [
+      "rdi",
+      "rsi",
+      "rdx",
+      "rcx",
+      "r8",
+      "r9"
+    ],
+    "return": "rax",
+    "saved_rbp": true,
+    "stack_args": [
+      "[entry rsp+8]",
+      "[entry rsp+16]"
+    ],
+    "wrapper_frame_bytes": 80
+  },
+  "not_core_checked_external_operation": true,
+  "order": [
+    "bind_sysv_mix8(a,b,c,d,e,f,g,h)->pre",
+    "own_c_mix8(pre,b,c,d,e,f,g,h)->external",
+    "bind_sysv_mix8(external,b,c,d,e,f,g,h)->result"
+  ],
+  "public_adaptation": "Public parameterized wrapper and fixture generator; not rerun; original machine emitter body exact.",
+  "schema": "bind-detached-native-link-composition-research-v1",
+  "segments": {
+    "actual_object_sha256": "7ee46b6232431a12b48a3fc162b73cf62b1269f84646cfc36798b09ae1c98083",
+    "checked_ir_sha256": "e998981e27a10799be24819b71c4f25bf1b7b775594e0d8672b3d38144eebb49",
+    "symbol": "bind_sysv_mix8"
+  },
+  "target": "Linux x86_64 SysV LP64"
+}
