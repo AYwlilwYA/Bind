@@ -153,39 +153,23 @@
       "unknown_policy": "If exact entry/check/run evidence is absent or refused, report UNKNOWN or the actual refusal. Do not infer support from catalogue membership, pure scope, other exports or historical receipts. Do not launch checks/runs merely to populate navigation."
     }
   },
-  "current_goal_status_doc": "v24/docs/GOAL-MAP-V146.zh-CN.md",
+  "current_goal_status_doc": "v24/docs/GOAL-MAP-V147.zh-CN.md",
   "current_verified_physical": {
-    "release": "V146",
+    "release": "V147",
     "standard": "bind-0.1",
     "platform": "Linux x86-64 exact current scoped install",
-    "docs": "v24/bind-v146-unified-toolchain/README.zh-CN.md",
-    "scope_sha256": "590145b8410203a6e7abfb7653a1cc539e3463c64abb9053752bfaa4399ba4f0",
-    "formal_sha256": "8d69590c8bc2c792a5cf0305417acd03f99f64f39cc726320d0519e899766178",
-    "receipt_sha256": "6cd9ef4635dcc9aaf5d8ec41e6f3d370c9eea3cc190095a8c225c42402db3b8d",
-    "selected_files": 9662,
-    "actual_file_count_including_six_wrappers": 9668,
-    "actual_dirs": 1136,
-    "base_release": "V145",
-    "checkpoint_docs": "v24/bind-v146-scoped-checkpoint/README.zh-CN.md",
-    "checkpoint_archive_bytes": 7154965,
-    "checkpoint_archive_sha256": "3b2108cd776577faaf0ccebe44c03ebffa76d8fcba3c13552dba1b286ade6dda",
-    "checkpoint_helper_sha256": "36f852de87a5dfd5393c3b4a62603f02b88e9952a4d7dc0a003a9cce3d257b63",
-    "checkpoint_reuse_files": 9634,
-    "checkpoint_unique_payload_files": 34,
-    "checkpoint_unique_payload_bytes": 27048567,
-    "checkpoint_refusal_controls": 7,
-    "checkpoint_update_from_V145_status": "actual_direct_update_verified",
-    "fresh_install_actual_atomic_update_from_exact_V145": true,
-    "last_independently_verified_user_checkpoint": "V146",
-    "user_delivery_status": "private_delivery_completed",
+    "docs": "v24/bind-v147-unified-toolchain/README.zh-CN.md",
+    "scope_sha256": "617262e1561f1250d1a0f4c0006c838d6ed5c973265ba47162fd5649562f3280",
+    "selected_files": 10220,
+    "actual_file_count_including_six_wrappers": 10226,
+    "actual_dirs_excluding_root": 1147,
+    "base_release": "V146",
+    "last_delivered_verified_physical": "V146",
+    "user_delivery_of_v147": "separate_not_claimed",
     "public_binary_download": false,
     "automatic_authority_migration": false,
     "old_full_history_payload_verified": false,
-    "current_fact_groups": {
-      "real_large_project_selected_flow": 1,
-      "observed_connection_repair": 3,
-      "ordinary_freestanding_project": 4
-    }
+    "note": "Independent final physical integrity and bounded actual tests. No full historical rerun or user delivery claim; private receipt not published. Consult actual kit doctor and exact current authority."
   },
   "edit_authority": {
     "legacy_fields": "program/new_program keep original route semantics",
@@ -207,9 +191,9 @@
   "goal_status_doc_precedence": "current_goal_status_doc is the current progress map; goal_status_doc is retained as historical V130 navigation only. Neither grants authority or changes LANGUAGE-GOALS.",
   "language_standard": "bind-0.1",
   "latest_source_addon": {
-    "revision": "V146",
-    "source": "v24/bind-v146-unified-toolchain/SOURCE-MAP.json",
-    "docs": "v24/bind-v146-unified-toolchain/README.zh-CN.md",
+    "revision": "V147",
+    "source": "v24/bind-v147-unified-toolchain/SOURCE-MAP.json",
+    "docs": "v24/bind-v147-unified-toolchain/README.zh-CN.md",
     "language_standard_unchanged": true,
     "included_in_latest_verified_physical": true,
     "source_only_overlay_not_full_install": true
@@ -1265,6 +1249,78 @@
         "Exact public dependency and tool identities from addon, original checker before actual execution; no old graph or approval input."
       ],
       "task": "真实C五函数参数帧校验的有界值语义转换"
+    },
+    {
+      "id": "ordinary_portable_csv_catalog_v147",
+      "task": "普通目录发现和使用纯 Portable CSV/UTF8",
+      "availability": "actual_verified_v147_scoped_physical",
+      "docs": [
+        "v24/bind-v147-unified-toolchain/README.zh-CN.md"
+      ],
+      "evidence": "101 catalogue entries; two exact portable package coordinates; one original named checked feed plan; fresh synthetic original Gate5 and one subsequent actual quoted multiline UTF8 run 3229 steps peak5. Independent checked IR transport, not separate IR execution in this round.",
+      "next_readonly_query": [
+        "{BIND}",
+        "project",
+        "guide",
+        "--topic",
+        "library"
+      ],
+      "limits": [
+        "Actual currently verified V147 kit and explicit independent project rules; library discovery is not run or grant",
+        "No arbitrary CSV, whole corpus or filesystem authority claim"
+      ]
+    },
+    {
+      "id": "ordinary_goal_real_browser_v147",
+      "task": "普通工程真实浏览器查看结构和明确选择观察独立目标",
+      "availability": "actual_verified_v147_scoped_physical",
+      "docs": [
+        "v24/bind-v147-unified-toolchain/README.zh-CN.md"
+      ],
+      "evidence": "Actual Chromium five successful explicit actions, one stale-copy E_STALE/409; 13 structural call edges; selected stage10 branches/62 nodes/209 edges; one actual independently approved input source/IR match, selected5/5 relations MATCH,469 steps/96 events.",
+      "next_readonly_query": [
+        "{BIND}",
+        "project",
+        "guide",
+        "--topic",
+        "goal"
+      ],
+      "limits": [
+        "No automatic repair, business acceptance, arbitrary graph/GUI/synthetic case generalization or authority update"
+      ]
+    },
+    {
+      "id": "source_local_explicit_llvm_v147",
+      "task": "已验证本机源码构建上的有限显式LLVM优化",
+      "availability": "actual_verified_v147_bounded_source_local",
+      "docs": [
+        "v24/bind-v147-unified-toolchain/README.zh-CN.md"
+      ],
+      "evidence": "Real G++12.2 local attestation, two typed fixtures;36 source/independent IR executions,10 independent checked objects five optimization levels /12120 linked native rows, two invalid attestation refusals.",
+      "next_readonly_query": [
+        "{BIND}",
+        "project",
+        "guide",
+        "--topic",
+        "native"
+      ],
+      "limits": [
+        "Exact verified source-local build, existing checked IR, explicit optimization, default old route preserved",
+        "Not official engine substitution, general optimization/ABI, speed, or accepted project migration"
+      ]
+    },
+    {
+      "id": "bindc_static_library_workflow_research",
+      "task": "将有阅读式声明的具体普通 C 库作为显式静态SDK provider 调用",
+      "availability": "actual_independent_research_source_not_installed",
+      "docs": [
+        "v24/bindc-static-library-workflow-research/README.zh-CN.md"
+      ],
+      "evidence": "Exact V146 original ordinary text/lock/checked external effect64; genuine static SDK build and explicit grant;22 synthetic cases each source and independent IR separate (44),5 deny controls; changed review rejected before output.",
+      "next_readonly_query": null,
+      "limits": [
+        "Explicit exact review/build digest and grants only; no arbitrary loader, user business authorization, pointer/u64 or current installed FFI claim"
+      ]
     }
   ],
   "schema": "bind.current-capability-routes.navigation-v1",
@@ -1298,9 +1354,9 @@
       "V145 ordinary project goal alias and exact finite locked scalar reference synthesis"
     ],
     "core_source_revision": "V122",
-    "last_delivered_verified_physical": "V144",
+    "last_delivered_verified_physical": "V146",
     "main": "a633dd19a342e9f7460f368cdeddab5ee5c0f23c",
-    "note": "Historical source snapshot main/tree retained as prior provenance; latest additive source public base 63225c2516aaf35abc011fb5e56d842ae4f21f8a. V145 scoped physical and direct independently verified actual update from exact V144; no full historical chain rerun; no prior authority migration, no user delivery/public ZIP claim.",
+    "note": "Historical source snapshot main/tree retained as prior provenance; latest additive source public base 63225c2516aaf35abc011fb5e56d842ae4f21f8a. V145 scoped physical and direct independently verified actual update from exact V144; no full historical chain rerun; no prior authority migration, no user delivery/public ZIP claim. Latest additive V147 source overlay and independently verified physical scope are separate; V147 user delivery not claimed.",
     "tree": "4d397c0eb7bf1957be0acf8412171753a068e194"
   },
   "ordinary_value_job_research": {
@@ -1350,5 +1406,46 @@
     "language_standard_unchanged": true,
     "revision": "V145",
     "source": "v24/bind-public-cli-release-v145-next/bind"
+  },
+  "prior_verified_checkpoint_v146": {
+    "release": "V146",
+    "standard": "bind-0.1",
+    "platform": "Linux x86-64 exact current scoped install",
+    "docs": "v24/bind-v146-unified-toolchain/README.zh-CN.md",
+    "scope_sha256": "590145b8410203a6e7abfb7653a1cc539e3463c64abb9053752bfaa4399ba4f0",
+    "formal_sha256": "8d69590c8bc2c792a5cf0305417acd03f99f64f39cc726320d0519e899766178",
+    "receipt_sha256": "6cd9ef4635dcc9aaf5d8ec41e6f3d370c9eea3cc190095a8c225c42402db3b8d",
+    "selected_files": 9662,
+    "actual_file_count_including_six_wrappers": 9668,
+    "actual_dirs": 1136,
+    "base_release": "V145",
+    "checkpoint_docs": "v24/bind-v146-scoped-checkpoint/README.zh-CN.md",
+    "checkpoint_archive_bytes": 7154965,
+    "checkpoint_archive_sha256": "3b2108cd776577faaf0ccebe44c03ebffa76d8fcba3c13552dba1b286ade6dda",
+    "checkpoint_helper_sha256": "36f852de87a5dfd5393c3b4a62603f02b88e9952a4d7dc0a003a9cce3d257b63",
+    "checkpoint_reuse_files": 9634,
+    "checkpoint_unique_payload_files": 34,
+    "checkpoint_unique_payload_bytes": 27048567,
+    "checkpoint_refusal_controls": 7,
+    "checkpoint_update_from_V145_status": "actual_direct_update_verified",
+    "fresh_install_actual_atomic_update_from_exact_V145": true,
+    "last_independently_verified_user_checkpoint": "V146",
+    "user_delivery_status": "private_delivery_completed",
+    "public_binary_download": false,
+    "automatic_authority_migration": false,
+    "old_full_history_payload_verified": false,
+    "current_fact_groups": {
+      "real_large_project_selected_flow": 1,
+      "observed_connection_repair": 3,
+      "ordinary_freestanding_project": 4
+    }
+  },
+  "prior_source_addon_v146": {
+    "revision": "V146",
+    "source": "v24/bind-v146-unified-toolchain/SOURCE-MAP.json",
+    "docs": "v24/bind-v146-unified-toolchain/README.zh-CN.md",
+    "language_standard_unchanged": true,
+    "included_in_latest_verified_physical": true,
+    "source_only_overlay_not_full_install": true
   }
 }

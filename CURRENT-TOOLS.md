@@ -1,6 +1,8 @@
-# 今天该用哪个 Bind？（V146 当前已验收工具、独立源码附加能力，标准 Bind 0.1）
+# 今天该用哪个 Bind？（V147 当前已核验实物、独立源码附加能力，标准 Bind 0.1）
 
-**V146 当前正式范围已验收 [真实普通结构、独立目标观察与显式 LLVM 有限优化](v24/bind-v146-unified-toolchain/README.zh-CN.md)；9,668 文件，V145→V146 [约7.15MB增量](v24/bind-v146-scoped-checkpoint/README.zh-CN.md)真实独立安装并私下交付。公开仅源码/更新器，不提供机器 ZIP。旧实际范围保留，未自动迁移项目权威。**
+**V147 正式选定实物已独立核验 [普通库、真实浏览器目标、本机 LLVM](v24/bind-v147-unified-toolchain/README.zh-CN.md)，10226实际文件。当前公开源码增量，完整用户交付另行处理；不把源码当安装包，旧 V146 独立可用。**
+
+**V146 历史正式范围已验收 [真实普通结构、独立目标观察与显式 LLVM 有限优化](v24/bind-v146-unified-toolchain/README.zh-CN.md)；9,668 文件，V145→V146 [约7.15MB增量](v24/bind-v146-scoped-checkpoint/README.zh-CN.md)真实独立安装并私下交付。公开仅源码/更新器，不提供机器 ZIP。旧实际范围保留，未自动迁移项目权威。**
 
 **V145 历史正式范围已验收[普通目标导航和真实有限引用修复](v24/bind-v145-docs/README.zh-CN.md)；真实工具物料9,121文件，当前 goal guide 仅12项本次实证。V144→V145 [约6.8 MB实际独立更新器及说明](v24/bind-v145-scoped-checkpoint/README.zh-CN.md) 已从精确 V144 安装到全新目录，9,121文件逐项核验；未重跑整个旧链，未迁移原权威。旧版本发布记录，ZIP 不公开。**
 
@@ -52,11 +54,19 @@
 
 | 真实 C 五函数参数帧验证 | 独立研究源码，原 GCC14/Clang19 精确依赖，非当前安装 | [165四路实际、75部分写入失败](v24/bind-c-statement-args-five-function-research/README.zh-CN.md)；非任意指针、SQLite或通用反向，公开包装未重跑 |
 
-[原十四项目标当前进展](v24/docs/GOAL-MAP-V146.zh-CN.md)。
+### V147 新增实际路径与独立 C 示例
+
+| 你想做什么 | 先用哪个入口 | 接下来读哪里 |
+|---|---|---|
+| 查新 Portable CSV / UTF8 库 | V147 已核验物理：普通 project library find / plan / prepare / run，目录101项 | [V147 真实 Gate5 与一次实际运行](v24/bind-v147-unified-toolchain/README.zh-CN.md)，非任意CSV、文件权限或本轮全矩阵 |
+| 普通目标浏览器和本机显式LLVM | V147 已核验物理：project guide --topic goal / graph / native | [V147 真实范围](v24/bind-v147-unified-toolchain/README.zh-CN.md)，真实浏览器五项成功/一次旧复制拒绝、明确观察一例；真实本机 GCC12.2 证明两例 LLVM 有限对象，无任意预测/自动提交 |
+| 普通自有 C 库显式静态 SDK | 独立 bindc 研究 prepare/build/run | [真实报价44次、5拒绝](v24/bindc-static-library-workflow-research/README.zh-CN.md)，真实原库锁/外部调用，非当前已安装任意 provider 或生产批准 |
+
+[原十四项目标当前进展](v24/docs/GOAL-MAP-V147.zh-CN.md)。
 
 ## 有已核验工具包时：只需先问三个问题
 
-在已取得的真实 V146 工具包根目录，先执行 `python3 verify-scoped-kit.py`，令 `BIND="$PWD/bind-public-cli-release-v146-next/bind"`，再执行以下命令。旧版教程按各自历史已验收范围阅读，不表示 V146 已重跑所有示例；仍使用自己实际校验的版本和真实 Pin。
+在已取得的真实工具包根目录，先执行 `python3 verify-scoped-kit.py`。如果是 V147，令 `BIND="$PWD/bind-public-cli-release-v147-next/bind"`；如果持有已核验 V146，继续使用 `BIND="$PWD/bind-public-cli-release-v146-next/bind"`。再执行以下命令。旧教程按各自历史实证阅读，不表示 V147 已重跑所有示例；仍使用自己实际校验的版本和真实 Pin。
 
 ```sh
 "$BIND" project doctor
