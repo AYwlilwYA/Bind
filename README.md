@@ -4,6 +4,9 @@
 
 [原十四项目标当前进展图](v24/docs/GOAL-MAP-V145.zh-CN.md) · [今天该用哪个工具？](CURRENT-TOOLS.md) · [AI 能力路线](CAPABILITY-ROUTES.json) · [V130 独立物理工具链验收](v24/docs/V130-PHYSICAL-CHECKPOINT.zh-CN.md) · [V132 规则审阅与独立增量更新](v24/bind-v132-epoch-rule-review/README.zh-CN.md)
 
+
+[普通值任务研究源码：一次审核后执行新文件与纯值](v24/bind-ordinary-value-job-research/README.zh-CN.md)（同一 Bind 0.1；独立研究源码，未注册为安装 CLI；单文件+标量和零文件 Record/Bool 各6组新合成输入均实际独立复核，原规则和安装不变）。
+
 程序本体是带稳定身份的对象图；可读文本是创建草案或当前图的投影。类型正确不代表独立业务正确。原独立 Gate、版本及事务必须通过，不能自动修改批准。
 
 独立源码增量：[V131 原仓库真实 C UTF-8／小端读取及闭合跨函数导入](v24/bind-v131-fixed-repo-readonly-codec/README.zh-CN.md)；实际四路1509例一致，固定来源与依赖，不是任意 C 转换或已包含于 V130 的工具。

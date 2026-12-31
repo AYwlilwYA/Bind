@@ -13,6 +13,7 @@
 | 你想做什么 | 先用哪个入口 | 接下来读哪里 |
 |---|---|---|
 | 从零创建、运行自己的程序 | V144 真实普通 `project plan --text-source main.bind --rules-text rules.bind --review review.json`，可自动准备实际精确库 | [V144 零基础从头到编辑](v24/bind-v144-docs/第一次写Bind程序.zh-CN.md)，[V136 历史双库教程](v24/bind-public-cli-release-v136-next/RELEASE-V136.md) |
+| 一次独立审核后执行新文件或纯值任务 | 独立 V145 普通值任务研究源码（非已安装命令） | [普通值任务操作与范围](v24/bind-ordinary-value-job-research/README.zh-CN.md)：单文件+标量及零文件结构化值两种实测；新数据不要求重复列入旧 Gate，但仍须明确选择和已审核合同 |
 | 把新程序拆成多个文件 | V144 明确模块声明与真实非空库目录/锁；原 Gate 才接受，非自动库或本机多文件 | [多文件与独立规则](v24/bind-v144-docs/START-HERE-V144.zh-CN.md)；实际6模块12应用定义5库、Gate18及18组对照，只读规则差异6变12留，不是新批准 |
 | 普通单文件用字段和索引读取值 | V144 row.field 与 rows[index] 是原 get 简写，原 checker 审查 | [具体范围](v24/bind-v144-docs/README.zh-CN.md)；V144 历史实际无库 Gate3，不扩大本机、多文件或任意索引 |
 | 编辑已有工程、找函数/调用者、维护稳定节点 | 当前普通 `text view/preview/commit`（真实 V130 或原 V116），原图形工作台按确切 Pin 打开；不同权限单独授权 | [V116 详细操作](v24/bind-v116-docs/OPERATIONS-V116.zh-CN.md)，[精简回执](v24/bind-v116-compact-receipt/README.md) |

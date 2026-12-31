@@ -1218,5 +1218,14 @@
     "main": "a633dd19a342e9f7460f368cdeddab5ee5c0f23c",
     "note": "Historical source snapshot main/tree retained as prior provenance; latest additive source public base 63225c2516aaf35abc011fb5e56d842ae4f21f8a. V145 scoped physical and direct independently verified actual update from exact V144; no full historical chain rerun; no prior authority migration, no user delivery/public ZIP claim.",
     "tree": "4d397c0eb7bf1957be0acf8412171753a068e194"
+  },
+  "ordinary_value_job_research": {
+    "navigation_only": true,
+    "installed_cli_registered": false,
+    "standard": "bind-0.1",
+    "scope": "trusted-local exact V145 source-only research preview; no new core/profile or automatic authority",
+    "doc": "v24/bind-ordinary-value-job-research/README.zh-CN.md",
+    "capability_index": "v24/bind-ordinary-value-job-research/capability-index.json",
+    "actual_evidence": "independently verified single-file+scalar and zero-file structured value; explicit current pins and prior independent Gate; no arbitrary user/host grant"
   }
 }
