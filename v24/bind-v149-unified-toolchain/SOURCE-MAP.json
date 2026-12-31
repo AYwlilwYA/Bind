@@ -1,0 +1,222 @@
+{
+  "author_docs": [
+    {
+      "bytes": 102177,
+      "mode": "0o644",
+      "old_sha256": null,
+      "path": "v24/bind-public-cli-release-v149-next/PROJECT-GUIDE-FACTS.json",
+      "sha256": "e9a564ec14a09f094fe8644b9fc80b7bee6d371ee71a037fe758b18a9848d3ff"
+    },
+    {
+      "bytes": 252,
+      "mode": "0o644",
+      "old_sha256": null,
+      "path": "v24/bind-public-cli-release-v149-next/RELEASE-V149.md",
+      "sha256": "f2f81ea31b41788f984604188ae07a12419ffbbab7e752027a55d135a1a2bcee"
+    },
+    {
+      "bytes": 1992,
+      "mode": "0o644",
+      "old_sha256": null,
+      "path": "v24/bind-v149-docs/START-HERE-V149.zh-CN.md",
+      "sha256": "03c227b12ee4d4e33a805620d97b17151e6f6e6a8186edf711d49c0cb1e28004"
+    }
+  ],
+  "base_public_commit": "bc576a11c613faec933791a6a7e6b69174959c8a",
+  "rows": [
+    {
+      "bytes": 299526,
+      "mode": "0o755",
+      "path": "v24/bind-public-cli-release-v149-next/bind",
+      "sha256": "4681771969ffe01fdf7a9291140d83f1864d337b14b89cb4bb66a9e7dd2cbbda",
+      "source_preimage_path": "v24/bind-public-cli-release-v148-next/bind",
+      "source_preimage_sha256": "2e5180c511fd706930666951b191c8ef506a9bfa5c8f6f307c819fa03d116f0e"
+    },
+    {
+      "bytes": 4832,
+      "mode": "0o644",
+      "path": "v24/bind-public-cli-release-v149-next/llvm_call_dag_elf.py",
+      "sha256": "8b2c60767990b0056f51c126f2626305149872e102387b45e54d552317494d4d",
+      "source_preimage_path": null,
+      "source_preimage_sha256": null
+    },
+    {
+      "bytes": 8129,
+      "mode": "0o644",
+      "path": "v24/bind-public-cli-release-v149-next/llvm_call_dag_stack.py",
+      "sha256": "afd79e1e67932694b7cd64df4a795f77bd7a055c716fbd5ed0caaf3a549f9c84",
+      "source_preimage_path": null,
+      "source_preimage_sha256": null
+    },
+    {
+      "bytes": 9870,
+      "mode": "0o644",
+      "path": "v24/bind-public-cli-release-v149-next/llvm_lower_call_dag.py",
+      "sha256": "ef799186015641084a63d5ed8f7c774177939ebd2428871c4224f44dd11c49e0",
+      "source_preimage_path": null,
+      "source_preimage_sha256": null
+    },
+    {
+      "bytes": 9517,
+      "mode": "0o644",
+      "path": "v24/bind-public-cli-release-v149-next/local_llvm_compile.py",
+      "sha256": "0b1636200d847c8cc58ca0eb8731a1b8d567621248f8366f21662d382268da0e",
+      "source_preimage_path": "v24/bind-public-cli-release-v148-next/local_llvm_compile.py",
+      "source_preimage_sha256": "f50c1ff7a4b423c2d284da5a2c65998e90f170a66fce0e6d0e9fef3171252de7"
+    },
+    {
+      "bytes": 18481,
+      "mode": "0o644",
+      "path": "v24/bind-public-cli-release-v149-next/ordinary_llvm_compile.py",
+      "sha256": "c2c672f42a0cab5c369d468df5ed6c55b93cf22034915d1b66602df6e6076325",
+      "source_preimage_path": "v24/bind-public-cli-release-v148-next/ordinary_llvm_compile.py",
+      "source_preimage_sha256": "ba3c4bced6552c1b8120da46759d060abbce6ee6e77912bcdd936ccb36e83896"
+    },
+    {
+      "bytes": 11845,
+      "mode": "0o644",
+      "path": "v24/bind-public-cli-release-v149-next/ordinary_readable_run.py",
+      "sha256": "7b2dac5fd2ce84df3598ef1cab9022b996f5760edc12f5f3cd424ff1acac0e8b",
+      "source_preimage_path": "v24/bind-public-cli-release-v148-next/ordinary_readable_run.py",
+      "source_preimage_sha256": "79a3ee63642e34d33263e6cceea32c0862c247f8507540d8f19ebe3919642306"
+    },
+    {
+      "bytes": 29150,
+      "mode": "0o644",
+      "path": "v24/bind-public-cli-release-v149-next/project_catalog_text_bootstrap.py",
+      "sha256": "74ac9250580fa65c6de6bc6df1b88be42ce9dd902e2362d56452c40ad070b657",
+      "source_preimage_path": "v24/bind-public-cli-release-v148-next/project_catalog_text_bootstrap.py",
+      "source_preimage_sha256": "1c0140830acfad2f9b733e9de84d075b9c2e69eb8874977911c977d2a32ad4e3"
+    },
+    {
+      "bytes": 30461,
+      "mode": "0o644",
+      "path": "v24/bind-public-cli-release-v149-next/project_library_workflow.py",
+      "sha256": "beb17c54682acd930a3a963b5dcf39109016a398395779304ae08520321776e5",
+      "source_preimage_path": "v24/bind-public-cli-release-v148-next/project_library_workflow.py",
+      "source_preimage_sha256": "5683cb1eeaa4d05d140087650be978bceb01922bb349c9efc384585cb3760ce9"
+    },
+    {
+      "bytes": 70232,
+      "mode": "0o644",
+      "path": "v24/bind-public-cli-release-v149-next/project_quickstart.py",
+      "sha256": "f83ed4282f99c58d3057ed37ba9c16526b593e332745a62383bd015c5c124be3",
+      "source_preimage_path": "v24/bind-public-cli-release-v148-next/project_quickstart.py",
+      "source_preimage_sha256": "60227a5edc39f883f489acebce56489301fdaccc098e62377929787327465729"
+    },
+    {
+      "bytes": 16489,
+      "mode": "0o644",
+      "path": "v24/bind-public-cli-release-v149-next/source_local_text.py",
+      "sha256": "aab10f0ad3165dabc7e32f4e1bbad7835078fd04e14f6fb822eed38c95d598ae",
+      "source_preimage_path": "v24/bind-public-cli-release-v148-next/source_local_text.py",
+      "source_preimage_sha256": "344b0642d0aa54fb9a5f5213023a3078b28b4b9df12adebbfdd4ba0411447461"
+    },
+    {
+      "bytes": 34331,
+      "mode": "0o644",
+      "path": "v24/bind-public-cli-release-v149-next/source_local_workspace.py",
+      "sha256": "e2ec4367a28be4947ecc194ae714d70157e44ffcc7e6425fe88d76972bce47d1",
+      "source_preimage_path": "v24/bind-public-cli-release-v148-next/source_local_workspace.py",
+      "source_preimage_sha256": "35c057a31629ded5a44e98ffc019715f170dea3dbcfac7ca029a7adcb78dbb64"
+    },
+    {
+      "bytes": 139604,
+      "mode": "0o644",
+      "path": "v24/bind-public-cli-release-v149-next/studio.py",
+      "sha256": "1624233568a0d2f4772e9c57e9258cae1889e69e2118633f20a05c243689e5f3",
+      "source_preimage_path": "v24/bind-public-cli-release-v148-next/studio.py",
+      "source_preimage_sha256": "8ac8a82ef555966b392898aeb5650a5271bb4e9586c281cb926d98f457f3836f"
+    },
+    {
+      "bytes": 1681,
+      "mode": "0o644",
+      "path": "v24/bind-v149-time-duration-catalog/README.zh-CN.md",
+      "sha256": "f11224941e8bc456491243407f52d4a06036e6818b3163779be9a43f68dc3082",
+      "source_preimage_path": null,
+      "source_preimage_sha256": null
+    },
+    {
+      "bytes": 611,
+      "mode": "0o644",
+      "path": "v24/bind-v149-time-duration-catalog/catalog-extension.json",
+      "sha256": "ee4281be3e8fab889c537fb4b5065e4549298cd90c459ebcea17aa411ed3a787",
+      "source_preimage_path": null,
+      "source_preimage_sha256": null
+    },
+    {
+      "bytes": 7565,
+      "mode": "0o644",
+      "path": "v24/bind-v149-time-duration-catalog/examples/Example.RetentionDeadline@1.json",
+      "sha256": "412ec03e2b0690d1328b4013dddfd9de0d85d205992f1aba6f9603078f357f67",
+      "source_preimage_path": null,
+      "source_preimage_sha256": null
+    },
+    {
+      "bytes": 58,
+      "mode": "0o644",
+      "path": "v24/bind-v149-time-duration-catalog/examples/args.json",
+      "sha256": "c3e911e442445e67f3edb854e75dfba5b9eb82523e9a5569d000cd5feb232921",
+      "source_preimage_path": null,
+      "source_preimage_sha256": null
+    },
+    {
+      "bytes": 326,
+      "mode": "0o644",
+      "path": "v24/bind-v149-time-duration-catalog/examples/cold-text/main.bind",
+      "sha256": "85bf0bbb8957b09e358d2f1ec70191bb529b66755f2321b5da81f0672e5140b8",
+      "source_preimage_path": null,
+      "source_preimage_sha256": null
+    },
+    {
+      "bytes": 1061,
+      "mode": "0o644",
+      "path": "v24/bind-v149-time-duration-catalog/examples/cold-text/rules.bind",
+      "sha256": "f118f90a2dd208851445996ce2b8a1d422cae5d4756d30e92d51e8ccea57d5ad",
+      "source_preimage_path": null,
+      "source_preimage_sha256": null
+    },
+    {
+      "bytes": 393,
+      "mode": "0o644",
+      "path": "v24/bind-v149-time-duration-catalog/examples/library.lock.expected.json",
+      "sha256": "e96af7e960a7a27fc95ff35b23837ab48e5538dc9f6b956ad02cb5915a8c5bae",
+      "source_preimage_path": null,
+      "source_preimage_sha256": null
+    },
+    {
+      "bytes": 2013,
+      "mode": "0o644",
+      "path": "v24/bind-v149-time-duration-catalog/examples/parse-fixtures.json",
+      "sha256": "1c3864920e84511e6f62a5a5bbfb6021c14e724980d8052ced0711d9b021346c",
+      "source_preimage_path": null,
+      "source_preimage_sha256": null
+    },
+    {
+      "bytes": 2552,
+      "mode": "0o644",
+      "path": "v24/bind-v149-time-duration-catalog/examples/policy.draft.json",
+      "sha256": "47240de8bfab9f446b8b5c502fd6526616282f60651bfdf41fe323ee63bc3e0c",
+      "source_preimage_path": null,
+      "source_preimage_sha256": null
+    },
+    {
+      "bytes": 14845,
+      "mode": "0o644",
+      "path": "v24/bind-v149-time-duration-catalog/library/Bind.Time.Duration@1.json",
+      "sha256": "942f9c36b6e419ae25061a786e17252ada81a48fe28e33f254d865654befe75d",
+      "source_preimage_path": null,
+      "source_preimage_sha256": null
+    },
+    {
+      "bytes": 49147,
+      "mode": "0o644",
+      "path": "v24/bind-v149-time-duration-catalog/source/library_project.py",
+      "sha256": "5d0f59e935535e540a5786b50507765f95fc1f7b00cc8e8d3cc80962f276331e",
+      "source_preimage_path": null,
+      "source_preimage_sha256": null
+    }
+  ],
+  "schema": "bind-source-overlay-public-map-v1",
+  "scope": "source-only additive V149 source projection; no complete physical install, runtime binary, approval or historic corpus; all earlier aliases retained"
+}

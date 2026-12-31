@@ -4,9 +4,11 @@
 
 Bind is an object-graph programming language for readable human code and stable, verifiable AI-assisted edits.
 
-[中文入门](v24/START-HERE.zh-CN.md) · [English quickstart](#english-quickstart) · [源码学习预览](v24/bind-source-local-bootstrap-draft/README.zh-CN.md) · [AI 工具路线](CAPABILITY-ROUTES.json) · [十四项目标与证据](v24/docs/GOAL-MAP-V148.zh-CN.md)
+[中文入门](v24/START-HERE.zh-CN.md) · [English quickstart](#english-quickstart) · [源码学习预览](v24/bind-source-local-bootstrap-draft/README.zh-CN.md) · [AI 工具路线](CAPABILITY-ROUTES.json) · [十四项目标与证据](v24/docs/GOAL-MAP-V149.zh-CN.md)
 
-**最新 V148 源码：** [JSON Patch + Validate](v24/bind-v148-json-patch-catalog/README.zh-CN.md)（当前实物独立核验，102库、Gate8及8次普通运行）；另 [有界可变 C 字节 SDK](v24/bindc-mutable-bytes-workflow-research/README.zh-CN.md) 是独立研究，并非已安装任意 FFI。已有 V147 独立可用，V148 私有交付另行处理。
+**V149 最新独立实测源码：** [普通无目录冷启动修复、固定时长库及五函数 LLVM](v24/bind-v149-unified-toolchain/README.zh-CN.md)。实际103库、三个冷启动 Gate3/4/4、五档10个对象和188350新原生结果；独立核验最终收据、11352 个实物文件及十项实际导航均通过。V149 尚未私下交付，没有公开机器安装包。
+
+**历史 V148 源码：** [JSON Patch + Validate](v24/bind-v148-json-patch-catalog/README.zh-CN.md)（历史实物独立核验，102库、Gate8及8次普通运行）；另 [有界可变 C 字节 SDK](v24/bindc-mutable-bytes-workflow-research/README.zh-CN.md) 是独立研究，并非已安装任意 FFI。已有 V147 独立可用，V148 私有交付另行处理。
 
 ## 一个真正验证过的小例子
 
@@ -31,7 +33,7 @@ case("one", a=1, b=5, expected=6)
 
 ## 3 步开始
 
-1. **先选入口。** 已有精确核验的 V146、V147 或 V148 Linux x86-64 工具包，请直接看[第一次写程序](v24/START-HERE.zh-CN.md)。只在 GitHub 下载源码时，当前没有可下载的完整可执行 Release；不要把 ZIP 或增量更新器当安装包。
+1. **先选入口。** 已有精确核验的 V146、V147、V148 或已核验 V149 Linux x86-64 工具包，请直接看[第一次写程序](v24/START-HERE.zh-CN.md)。只在 GitHub 下载源码时，当前没有可下载的完整可执行 Release；不要把 ZIP 或增量更新器当安装包。
 2. **准备程序和规则。** 使用实际工具包的 `project plan --text-source main.bind --rules-text rules.bind --review review.json` 预览。独立规则审查时确认实际输出，才执行原 `start_command`，无需手写程序/规则/锁 JSON 或计算审核 SHA。
 3. **运行并核对。** 用实际接受的 `pin.json` 和可读输入 `args(a=1, b=5)` 调用 `project run --pin pin.json --args-text input.bind`，上例预期 `core.value=6`。详见[入门完整操作](v24/START-HERE.zh-CN.md)；源码预览不是这一已安装路线的替代品。
 
@@ -57,7 +59,8 @@ python3 -I -S -B bind-public/v24/bind-source-local-bootstrap-draft/bootstrap_bin
 | 范围 | 当前真实证据 / 还不能承诺 |
 |---|---|
 | 普通工程 | 历史 V147 真实普通 CSV 目录101项、新合成工程 Gate5 与一次实际运行；真实浏览器5项成功动作及一次旧复制拒绝，明确观察一例5/5关系 MATCH；本机 G++12.2 证明后的10个LLVM对象/12120条原生结果与36次 source/IR 执行。 [历史有限范围](v24/bind-v147-unified-toolchain/README.zh-CN.md) |
-| 工具物料（当前） | V148 精确 Linux x86-64 10786文件独立核验；102库、原 Gate8 及8次普通 source run，公开只提供源码增量；V148 尚未私下交付。 [当前范围](v24/bind-v148-json-patch-catalog/README.zh-CN.md) |
+| 当前 V149 实测 | 普通无目录冷启动、固定时长预览、显式闭合标量多函数 LLVM；正式收据及十项导航独立核验通过；私有交付尚未完成。 [范围](v24/bind-v149-unified-toolchain/README.zh-CN.md) |
+| 工具物料（历史） | V148 精确 Linux x86-64 10786文件独立核验；102库、原 Gate8 及8次普通 source run，公开只提供源码增量；V148 尚未私下交付。 [当前范围](v24/bind-v148-json-patch-catalog/README.zh-CN.md) |
 | 工具物料（历史） | V147 精确 Linux x86-64 实物10226文件已独立核验；公开仅当前源码增量，V147 已私下交付并独立可用；已有 V146 9,668文件与约7.15MB历史独立增量仍可使用。无公开完整可执行 ZIP。 [历史 V146 更新](v24/bind-v146-scoped-checkpoint/README.zh-CN.md) |
 | 实验边界 | 仍非成熟通用跨平台语言；C 窄域、完整生态、任意编辑、真实业务推断等研究证据与正式安装分开。 [目标进展](v24/docs/GOAL-MAP-V148.zh-CN.md) · [当前工具范围](CURRENT-TOOLS.md) |
 
@@ -65,9 +68,9 @@ python3 -I -S -B bind-public/v24/bind-source-local-bootstrap-draft/bootstrap_bin
 
 ## English quickstart
 
-- If you already have the verified V146, V147 or V148 Linux x86-64 kit, follow the [first-program guide](v24/START-HERE.zh-CN.md). Write a readable program and independent rules, review the plan, then explicitly accept the rules and run the accepted version. The small program above was actually tested with V144.
+- If you already have the verified V146, V147, V148 or verified V149 Linux x86-64 kit, follow the [first-program guide](v24/START-HERE.zh-CN.md). Write a readable program and independent rules, review the plan, then explicitly accept the rules and run the accepted version. The small program above was actually tested with V144.
 - If you only have the public repository, the [source bootstrap preview](v24/bind-source-local-bootstrap-draft/README.zh-CN.md) and the commands above verify and project exact public sources. The corrected bootstrap built the original local core with GCC 14.2 and ran an explicitly approved synthetic Hello example and a separate two-library edit on an existing exact public Git object cache. A completely fresh GitHub clone remains unverified. There is no downloadable full V148 executable release on GitHub; V148 distribution is separate.
-- The language standard is frozen at Bind 0.1. The latest independently verified physical toolkit is V148; V147 has been delivered privately and remains usable. V148 distribution is separate. Research addons have their own scope. See [evidence and limits](v24/docs/GOAL-MAP-V148.zh-CN.md) and [tool routes](CURRENT-TOOLS.md).
+- The language standard is frozen at Bind 0.1. V149 is the latest independently verified physical scope, with final receipt and ten navigation checks confirmed; V148 is historical. V147 has been delivered privately and remains usable. V149 has not yet been delivered. Research addons have their own scope. See [evidence and limits](v24/docs/GOAL-MAP-V149.zh-CN.md) and [tool routes](CURRENT-TOOLS.md).
 
 License: [MIT + NO CLAUDE (MITNC-1.0)](LICENSE), not an OSI-approved open-source license.
 
@@ -78,7 +81,7 @@ License: [MIT + NO CLAUDE (MITNC-1.0)](LICENSE), not an OSI-approved open-source
 
 # Bind
 
-**面向 AI 和人的对象图语言。统一冻结标准 Bind 0.1；基础 CLI 源码 V122，最新源码及独立 Linux x86-64 当前实物范围 V145（独立实物及实际目标修复已核验；V144→V145 约6.8 MB增量已从精确 V144 在独立新目录实际安装并核验，用户交付另行处理；仓库仅发布源码与更新器）。**
+**面向 AI 和人的对象图语言。统一冻结标准 Bind 0.1；基础 CLI 源码 V122，历史 Linux x86-64 实物范围 V145（独立实物及实际目标修复已核验；V144→V145 约6.8 MB增量已从精确 V144 在独立新目录实际安装并核验，用户交付另行处理；仓库仅发布源码与更新器）。**
 
 **第一次接触 Bind？先读 [从零运行并写第一个程序](v24/START-HERE.zh-CN.md)。** 已有 V145 工具包就直接练习；只有 GitHub 源码时请先看安装范围说明（当前没有公开可直接下载的 V145 完整工具包）。
 

@@ -1,0 +1,5 @@
+use("Bind.Time.Duration@1::parse", "parse_duration")
+use("Bind.Time.Offset@1::parse", "parse_timestamp")
+
+def main(created_at: text, ttl: text) -> Record(duration=Returns("parse_duration"), timestamp=Returns("parse_timestamp")):
+    return {"duration": parse_duration(text=ttl), "timestamp": parse_timestamp(text=created_at)}

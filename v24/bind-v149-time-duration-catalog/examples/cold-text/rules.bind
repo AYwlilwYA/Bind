@@ -1,0 +1,5 @@
+# Independent synthetic input validation requirements; not produced from Bind.
+case("leap-local", created_at="2024-02-28T23:30:00+05:30", ttl="PT1H30M", expected={"duration":{"case":"Ok","value":{"seconds":5400,"nanos":0}},"timestamp":{"case":"Ok","value":{"instant":{"seconds":1709143200,"nanos":0},"offset_minutes":330}}})
+case("nanosecond-edge", created_at="2024-01-01T00:00:00.999999999Z", ttl="PT0.000000001S", expected={"duration":{"case":"Ok","value":{"seconds":0,"nanos":1}},"timestamp":{"case":"Ok","value":{"instant":{"seconds":1704067200,"nanos":999999999},"offset_minutes":0}}})
+case("unsupported-unit", created_at="2024-02-28T23:30:00+05:30", ttl="P1M", expected={"duration":{"case":"Error","value":{"kind":"unit","offset":2}},"timestamp":{"case":"Ok","value":{"instant":{"seconds":1709143200,"nanos":0},"offset_minutes":330}}})
+case("unknown-offset", created_at="2024-02-28T00:00:00-00:00", ttl="PT0S", expected={"duration":{"case":"Ok","value":{"seconds":0,"nanos":0}},"timestamp":{"case":"Error","value":{"case":"UnknownOffset","value":None}}})
