@@ -1,0 +1,4221 @@
+{
+  "exports": [
+    "apply"
+  ],
+  "id": "Bind.JSON.Patch",
+  "modules": {
+    "patch": {
+      "defs": {
+        "apply": {
+          "body": [
+            {
+              "body": [
+                {
+                  "op": "end",
+                  "value": {
+                    "case": "Error",
+                    "op": "variant",
+                    "type": {
+                      "sum": {
+                        "Error": {
+                          "record": {
+                            "kind": "text",
+                            "operation": "i64",
+                            "step": "i64",
+                            "token": "text"
+                          }
+                        },
+                        "Ok": {
+                          "record": {
+                            "json": "text",
+                            "operations": "i64"
+                          }
+                        }
+                      }
+                    },
+                    "value": {
+                      "fields": {
+                        "kind": {
+                          "op": "const",
+                          "value": "target_bytes"
+                        },
+                        "operation": {
+                          "op": "const",
+                          "value": -1
+                        },
+                        "step": {
+                          "op": "const",
+                          "value": -1
+                        },
+                        "token": {
+                          "op": "const",
+                          "value": ""
+                        }
+                      },
+                      "op": "record"
+                    }
+                  }
+                }
+              ],
+              "cond": {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "id": "target_text",
+                            "op": "ref"
+                          }
+                        ],
+                        "name": "text_bytes",
+                        "op": "prim"
+                      }
+                    ],
+                    "name": "len",
+                    "op": "prim"
+                  },
+                  {
+                    "op": "const",
+                    "value": 16384
+                  }
+                ],
+                "name": "gt",
+                "op": "prim"
+              },
+              "else": [],
+              "mode": "once",
+              "op": "activate"
+            },
+            {
+              "body": [
+                {
+                  "op": "end",
+                  "value": {
+                    "case": "Error",
+                    "op": "variant",
+                    "type": {
+                      "sum": {
+                        "Error": {
+                          "record": {
+                            "kind": "text",
+                            "operation": "i64",
+                            "step": "i64",
+                            "token": "text"
+                          }
+                        },
+                        "Ok": {
+                          "record": {
+                            "json": "text",
+                            "operations": "i64"
+                          }
+                        }
+                      }
+                    },
+                    "value": {
+                      "fields": {
+                        "kind": {
+                          "op": "const",
+                          "value": "patch_bytes"
+                        },
+                        "operation": {
+                          "op": "const",
+                          "value": -1
+                        },
+                        "step": {
+                          "op": "const",
+                          "value": -1
+                        },
+                        "token": {
+                          "op": "const",
+                          "value": ""
+                        }
+                      },
+                      "op": "record"
+                    }
+                  }
+                }
+              ],
+              "cond": {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "id": "patch_text",
+                            "op": "ref"
+                          }
+                        ],
+                        "name": "text_bytes",
+                        "op": "prim"
+                      }
+                    ],
+                    "name": "len",
+                    "op": "prim"
+                  },
+                  {
+                    "op": "const",
+                    "value": 16384
+                  }
+                ],
+                "name": "gt",
+                "op": "prim"
+              },
+              "else": [],
+              "mode": "once",
+              "op": "activate"
+            },
+            {
+              "cases": {
+                "Error": {
+                  "bind": "err",
+                  "body": [
+                    {
+                      "op": "end",
+                      "value": {
+                        "case": "Error",
+                        "op": "variant",
+                        "type": {
+                          "sum": {
+                            "Error": {
+                              "record": {
+                                "kind": "text",
+                                "operation": "i64",
+                                "step": "i64",
+                                "token": "text"
+                              }
+                            },
+                            "Ok": {
+                              "record": {
+                                "json": "text",
+                                "operations": "i64"
+                              }
+                            }
+                          }
+                        },
+                        "value": {
+                          "fields": {
+                            "kind": {
+                              "op": "const",
+                              "value": "target_decode"
+                            },
+                            "operation": {
+                              "op": "const",
+                              "value": -1
+                            },
+                            "step": {
+                              "op": "const",
+                              "value": -1
+                            },
+                            "token": {
+                              "op": "const",
+                              "value": ""
+                            }
+                          },
+                          "op": "record"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "Ok": {
+                  "bind": "ok",
+                  "body": [
+                    {
+                      "op": "bind",
+                      "target": "working",
+                      "value": {
+                        "id": "ok",
+                        "op": "ref"
+                      }
+                    }
+                  ]
+                }
+              },
+              "op": "match",
+              "value": {
+                "args": [
+                  {
+                    "port": "text",
+                    "value": {
+                      "id": "target_text",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "parse",
+                  "package": "Bind.JSON.Schema",
+                  "version": "1"
+                }
+              }
+            },
+            {
+              "cases": {
+                "Error": {
+                  "bind": "err",
+                  "body": [
+                    {
+                      "op": "end",
+                      "value": {
+                        "case": "Error",
+                        "op": "variant",
+                        "type": {
+                          "sum": {
+                            "Error": {
+                              "record": {
+                                "kind": "text",
+                                "operation": "i64",
+                                "step": "i64",
+                                "token": "text"
+                              }
+                            },
+                            "Ok": {
+                              "record": {
+                                "json": "text",
+                                "operations": "i64"
+                              }
+                            }
+                          }
+                        },
+                        "value": {
+                          "fields": {
+                            "kind": {
+                              "op": "const",
+                              "value": "patch_decode"
+                            },
+                            "operation": {
+                              "op": "const",
+                              "value": -1
+                            },
+                            "step": {
+                              "op": "const",
+                              "value": -1
+                            },
+                            "token": {
+                              "op": "const",
+                              "value": ""
+                            }
+                          },
+                          "op": "record"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "Ok": {
+                  "bind": "ok",
+                  "body": [
+                    {
+                      "op": "bind",
+                      "target": "patch",
+                      "value": {
+                        "id": "ok",
+                        "op": "ref"
+                      }
+                    }
+                  ]
+                }
+              },
+              "op": "match",
+              "value": {
+                "args": [
+                  {
+                    "port": "text",
+                    "value": {
+                      "id": "patch_text",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "parse",
+                  "package": "Bind.JSON.Schema",
+                  "version": "1"
+                }
+              }
+            },
+            {
+              "body": [
+                {
+                  "op": "end",
+                  "value": {
+                    "case": "Error",
+                    "op": "variant",
+                    "type": {
+                      "sum": {
+                        "Error": {
+                          "record": {
+                            "kind": "text",
+                            "operation": "i64",
+                            "step": "i64",
+                            "token": "text"
+                          }
+                        },
+                        "Ok": {
+                          "record": {
+                            "json": "text",
+                            "operations": "i64"
+                          }
+                        }
+                      }
+                    },
+                    "value": {
+                      "fields": {
+                        "kind": {
+                          "op": "const",
+                          "value": "patch_shape"
+                        },
+                        "operation": {
+                          "op": "const",
+                          "value": -1
+                        },
+                        "step": {
+                          "op": "const",
+                          "value": -1
+                        },
+                        "token": {
+                          "op": "const",
+                          "value": ""
+                        }
+                      },
+                      "op": "record"
+                    }
+                  }
+                }
+              ],
+              "cond": {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "id": "patch",
+                        "op": "ref"
+                      }
+                    ],
+                    "name": "is_list",
+                    "op": "prim"
+                  }
+                ],
+                "name": "not",
+                "op": "prim"
+              },
+              "else": [],
+              "mode": "once",
+              "op": "activate"
+            },
+            {
+              "body": [
+                {
+                  "op": "end",
+                  "value": {
+                    "case": "Error",
+                    "op": "variant",
+                    "type": {
+                      "sum": {
+                        "Error": {
+                          "record": {
+                            "kind": "text",
+                            "operation": "i64",
+                            "step": "i64",
+                            "token": "text"
+                          }
+                        },
+                        "Ok": {
+                          "record": {
+                            "json": "text",
+                            "operations": "i64"
+                          }
+                        }
+                      }
+                    },
+                    "value": {
+                      "fields": {
+                        "kind": {
+                          "op": "const",
+                          "value": "operation_limit"
+                        },
+                        "operation": {
+                          "op": "const",
+                          "value": -1
+                        },
+                        "step": {
+                          "op": "const",
+                          "value": -1
+                        },
+                        "token": {
+                          "op": "const",
+                          "value": ""
+                        }
+                      },
+                      "op": "record"
+                    }
+                  }
+                }
+              ],
+              "cond": {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "id": "patch",
+                        "op": "ref"
+                      }
+                    ],
+                    "name": "len",
+                    "op": "prim"
+                  },
+                  {
+                    "op": "const",
+                    "value": 32
+                  }
+                ],
+                "name": "gt",
+                "op": "prim"
+              },
+              "else": [],
+              "mode": "once",
+              "op": "activate"
+            },
+            {
+              "op": "bind",
+              "target": "i",
+              "value": {
+                "op": "const",
+                "value": 0
+              }
+            },
+            {
+              "body": [
+                {
+                  "op": "bind",
+                  "target": "item",
+                  "value": {
+                    "args": [
+                      {
+                        "id": "patch",
+                        "op": "ref"
+                      },
+                      {
+                        "id": "i",
+                        "op": "ref"
+                      }
+                    ],
+                    "name": "get",
+                    "op": "prim"
+                  }
+                },
+                {
+                  "body": [
+                    {
+                      "op": "end",
+                      "value": {
+                        "case": "Error",
+                        "op": "variant",
+                        "type": {
+                          "sum": {
+                            "Error": {
+                              "record": {
+                                "kind": "text",
+                                "operation": "i64",
+                                "step": "i64",
+                                "token": "text"
+                              }
+                            },
+                            "Ok": {
+                              "record": {
+                                "json": "text",
+                                "operations": "i64"
+                              }
+                            }
+                          }
+                        },
+                        "value": {
+                          "fields": {
+                            "kind": {
+                              "op": "const",
+                              "value": "operation_shape"
+                            },
+                            "operation": {
+                              "id": "i",
+                              "op": "ref"
+                            },
+                            "step": {
+                              "op": "const",
+                              "value": -1
+                            },
+                            "token": {
+                              "op": "const",
+                              "value": ""
+                            }
+                          },
+                          "op": "record"
+                        }
+                      }
+                    }
+                  ],
+                  "cond": {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "id": "item",
+                            "op": "ref"
+                          }
+                        ],
+                        "name": "is_record",
+                        "op": "prim"
+                      }
+                    ],
+                    "name": "not",
+                    "op": "prim"
+                  },
+                  "else": [],
+                  "mode": "once",
+                  "op": "activate"
+                },
+                {
+                  "body": [
+                    {
+                      "op": "end",
+                      "value": {
+                        "case": "Error",
+                        "op": "variant",
+                        "type": {
+                          "sum": {
+                            "Error": {
+                              "record": {
+                                "kind": "text",
+                                "operation": "i64",
+                                "step": "i64",
+                                "token": "text"
+                              }
+                            },
+                            "Ok": {
+                              "record": {
+                                "json": "text",
+                                "operations": "i64"
+                              }
+                            }
+                          }
+                        },
+                        "value": {
+                          "fields": {
+                            "kind": {
+                              "op": "const",
+                              "value": "operation_shape"
+                            },
+                            "operation": {
+                              "id": "i",
+                              "op": "ref"
+                            },
+                            "step": {
+                              "op": "const",
+                              "value": -1
+                            },
+                            "token": {
+                              "op": "const",
+                              "value": ""
+                            }
+                          },
+                          "op": "record"
+                        }
+                      }
+                    }
+                  ],
+                  "cond": {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "args": [
+                              {
+                                "id": "item",
+                                "op": "ref"
+                              },
+                              {
+                                "op": "const",
+                                "value": "op"
+                              }
+                            ],
+                            "name": "has",
+                            "op": "prim"
+                          },
+                          {
+                            "args": [
+                              {
+                                "id": "item",
+                                "op": "ref"
+                              },
+                              {
+                                "op": "const",
+                                "value": "path"
+                              }
+                            ],
+                            "name": "has",
+                            "op": "prim"
+                          }
+                        ],
+                        "name": "and",
+                        "op": "prim"
+                      }
+                    ],
+                    "name": "not",
+                    "op": "prim"
+                  },
+                  "else": [],
+                  "mode": "once",
+                  "op": "activate"
+                },
+                {
+                  "op": "bind",
+                  "target": "action",
+                  "value": {
+                    "args": [
+                      {
+                        "id": "item",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "op"
+                      }
+                    ],
+                    "name": "get",
+                    "op": "prim"
+                  }
+                },
+                {
+                  "op": "bind",
+                  "target": "path",
+                  "value": {
+                    "args": [
+                      {
+                        "id": "item",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "path"
+                      }
+                    ],
+                    "name": "get",
+                    "op": "prim"
+                  }
+                },
+                {
+                  "body": [
+                    {
+                      "op": "end",
+                      "value": {
+                        "case": "Error",
+                        "op": "variant",
+                        "type": {
+                          "sum": {
+                            "Error": {
+                              "record": {
+                                "kind": "text",
+                                "operation": "i64",
+                                "step": "i64",
+                                "token": "text"
+                              }
+                            },
+                            "Ok": {
+                              "record": {
+                                "json": "text",
+                                "operations": "i64"
+                              }
+                            }
+                          }
+                        },
+                        "value": {
+                          "fields": {
+                            "kind": {
+                              "op": "const",
+                              "value": "operation_shape"
+                            },
+                            "operation": {
+                              "id": "i",
+                              "op": "ref"
+                            },
+                            "step": {
+                              "op": "const",
+                              "value": -1
+                            },
+                            "token": {
+                              "op": "const",
+                              "value": ""
+                            }
+                          },
+                          "op": "record"
+                        }
+                      }
+                    }
+                  ],
+                  "cond": {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "args": [
+                              {
+                                "id": "action",
+                                "op": "ref"
+                              }
+                            ],
+                            "name": "is_text",
+                            "op": "prim"
+                          },
+                          {
+                            "args": [
+                              {
+                                "id": "path",
+                                "op": "ref"
+                              }
+                            ],
+                            "name": "is_text",
+                            "op": "prim"
+                          }
+                        ],
+                        "name": "and",
+                        "op": "prim"
+                      }
+                    ],
+                    "name": "not",
+                    "op": "prim"
+                  },
+                  "else": [],
+                  "mode": "once",
+                  "op": "activate"
+                },
+                {
+                  "body": [
+                    {
+                      "op": "end",
+                      "value": {
+                        "case": "Error",
+                        "op": "variant",
+                        "type": {
+                          "sum": {
+                            "Error": {
+                              "record": {
+                                "kind": "text",
+                                "operation": "i64",
+                                "step": "i64",
+                                "token": "text"
+                              }
+                            },
+                            "Ok": {
+                              "record": {
+                                "json": "text",
+                                "operations": "i64"
+                              }
+                            }
+                          }
+                        },
+                        "value": {
+                          "fields": {
+                            "kind": {
+                              "op": "const",
+                              "value": "unsupported_operation"
+                            },
+                            "operation": {
+                              "id": "i",
+                              "op": "ref"
+                            },
+                            "step": {
+                              "op": "const",
+                              "value": -1
+                            },
+                            "token": {
+                              "op": "const",
+                              "value": ""
+                            }
+                          },
+                          "op": "record"
+                        }
+                      }
+                    }
+                  ],
+                  "cond": {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "args": [
+                              {
+                                "args": [
+                                  {
+                                    "id": "action",
+                                    "op": "ref"
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": "add"
+                                  }
+                                ],
+                                "name": "eq",
+                                "op": "prim"
+                              },
+                              {
+                                "args": [
+                                  {
+                                    "id": "action",
+                                    "op": "ref"
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": "replace"
+                                  }
+                                ],
+                                "name": "eq",
+                                "op": "prim"
+                              }
+                            ],
+                            "name": "or",
+                            "op": "prim"
+                          },
+                          {
+                            "args": [
+                              {
+                                "args": [
+                                  {
+                                    "id": "action",
+                                    "op": "ref"
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": "remove"
+                                  }
+                                ],
+                                "name": "eq",
+                                "op": "prim"
+                              },
+                              {
+                                "args": [
+                                  {
+                                    "id": "action",
+                                    "op": "ref"
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": "test"
+                                  }
+                                ],
+                                "name": "eq",
+                                "op": "prim"
+                              }
+                            ],
+                            "name": "or",
+                            "op": "prim"
+                          }
+                        ],
+                        "name": "or",
+                        "op": "prim"
+                      }
+                    ],
+                    "name": "not",
+                    "op": "prim"
+                  },
+                  "else": [],
+                  "mode": "once",
+                  "op": "activate"
+                },
+                {
+                  "op": "bind",
+                  "target": "payload",
+                  "value": {
+                    "op": "const",
+                    "value": null
+                  }
+                },
+                {
+                  "body": [
+                    {
+                      "body": [
+                        {
+                          "op": "end",
+                          "value": {
+                            "case": "Error",
+                            "op": "variant",
+                            "type": {
+                              "sum": {
+                                "Error": {
+                                  "record": {
+                                    "kind": "text",
+                                    "operation": "i64",
+                                    "step": "i64",
+                                    "token": "text"
+                                  }
+                                },
+                                "Ok": {
+                                  "record": {
+                                    "json": "text",
+                                    "operations": "i64"
+                                  }
+                                }
+                              }
+                            },
+                            "value": {
+                              "fields": {
+                                "kind": {
+                                  "op": "const",
+                                  "value": "operation_shape"
+                                },
+                                "operation": {
+                                  "id": "i",
+                                  "op": "ref"
+                                },
+                                "step": {
+                                  "op": "const",
+                                  "value": -1
+                                },
+                                "token": {
+                                  "op": "const",
+                                  "value": ""
+                                }
+                              },
+                              "op": "record"
+                            }
+                          }
+                        }
+                      ],
+                      "cond": {
+                        "args": [
+                          {
+                            "args": [
+                              {
+                                "args": [
+                                  {
+                                    "args": [
+                                      {
+                                        "id": "item",
+                                        "op": "ref"
+                                      }
+                                    ],
+                                    "name": "keys",
+                                    "op": "prim"
+                                  }
+                                ],
+                                "name": "len",
+                                "op": "prim"
+                              },
+                              {
+                                "op": "const",
+                                "value": 2
+                              }
+                            ],
+                            "name": "eq",
+                            "op": "prim"
+                          }
+                        ],
+                        "name": "not",
+                        "op": "prim"
+                      },
+                      "else": [],
+                      "mode": "once",
+                      "op": "activate"
+                    }
+                  ],
+                  "cond": {
+                    "args": [
+                      {
+                        "id": "action",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "remove"
+                      }
+                    ],
+                    "name": "eq",
+                    "op": "prim"
+                  },
+                  "else": [],
+                  "mode": "once",
+                  "op": "activate"
+                },
+                {
+                  "body": [
+                    {
+                      "body": [
+                        {
+                          "op": "end",
+                          "value": {
+                            "case": "Error",
+                            "op": "variant",
+                            "type": {
+                              "sum": {
+                                "Error": {
+                                  "record": {
+                                    "kind": "text",
+                                    "operation": "i64",
+                                    "step": "i64",
+                                    "token": "text"
+                                  }
+                                },
+                                "Ok": {
+                                  "record": {
+                                    "json": "text",
+                                    "operations": "i64"
+                                  }
+                                }
+                              }
+                            },
+                            "value": {
+                              "fields": {
+                                "kind": {
+                                  "op": "const",
+                                  "value": "operation_shape"
+                                },
+                                "operation": {
+                                  "id": "i",
+                                  "op": "ref"
+                                },
+                                "step": {
+                                  "op": "const",
+                                  "value": -1
+                                },
+                                "token": {
+                                  "op": "const",
+                                  "value": ""
+                                }
+                              },
+                              "op": "record"
+                            }
+                          }
+                        }
+                      ],
+                      "cond": {
+                        "args": [
+                          {
+                            "args": [
+                              {
+                                "args": [
+                                  {
+                                    "id": "item",
+                                    "op": "ref"
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": "value"
+                                  }
+                                ],
+                                "name": "has",
+                                "op": "prim"
+                              },
+                              {
+                                "args": [
+                                  {
+                                    "args": [
+                                      {
+                                        "args": [
+                                          {
+                                            "id": "item",
+                                            "op": "ref"
+                                          }
+                                        ],
+                                        "name": "keys",
+                                        "op": "prim"
+                                      }
+                                    ],
+                                    "name": "len",
+                                    "op": "prim"
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": 3
+                                  }
+                                ],
+                                "name": "eq",
+                                "op": "prim"
+                              }
+                            ],
+                            "name": "and",
+                            "op": "prim"
+                          }
+                        ],
+                        "name": "not",
+                        "op": "prim"
+                      },
+                      "else": [],
+                      "mode": "once",
+                      "op": "activate"
+                    },
+                    {
+                      "op": "bind",
+                      "target": "payload",
+                      "value": {
+                        "args": [
+                          {
+                            "id": "item",
+                            "op": "ref"
+                          },
+                          {
+                            "op": "const",
+                            "value": "value"
+                          }
+                        ],
+                        "name": "get",
+                        "op": "prim"
+                      }
+                    }
+                  ],
+                  "cond": {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "id": "action",
+                            "op": "ref"
+                          },
+                          {
+                            "op": "const",
+                            "value": "remove"
+                          }
+                        ],
+                        "name": "eq",
+                        "op": "prim"
+                      }
+                    ],
+                    "name": "not",
+                    "op": "prim"
+                  },
+                  "else": [],
+                  "mode": "once",
+                  "op": "activate"
+                },
+                {
+                  "cases": {
+                    "Error": {
+                      "bind": "err",
+                      "body": [
+                        {
+                          "op": "end",
+                          "value": {
+                            "case": "Error",
+                            "op": "variant",
+                            "type": {
+                              "sum": {
+                                "Error": {
+                                  "record": {
+                                    "kind": "text",
+                                    "operation": "i64",
+                                    "step": "i64",
+                                    "token": "text"
+                                  }
+                                },
+                                "Ok": {
+                                  "record": {
+                                    "json": "text",
+                                    "operations": "i64"
+                                  }
+                                }
+                              }
+                            },
+                            "value": {
+                              "fields": {
+                                "kind": {
+                                  "args": [
+                                    {
+                                      "id": "err",
+                                      "op": "ref"
+                                    },
+                                    {
+                                      "op": "const",
+                                      "value": "kind"
+                                    }
+                                  ],
+                                  "name": "get",
+                                  "op": "prim"
+                                },
+                                "operation": {
+                                  "id": "i",
+                                  "op": "ref"
+                                },
+                                "step": {
+                                  "args": [
+                                    {
+                                      "id": "err",
+                                      "op": "ref"
+                                    },
+                                    {
+                                      "op": "const",
+                                      "value": "step"
+                                    }
+                                  ],
+                                  "name": "get",
+                                  "op": "prim"
+                                },
+                                "token": {
+                                  "args": [
+                                    {
+                                      "id": "err",
+                                      "op": "ref"
+                                    },
+                                    {
+                                      "op": "const",
+                                      "value": "token"
+                                    }
+                                  ],
+                                  "name": "get",
+                                  "op": "prim"
+                                }
+                              },
+                              "op": "record"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "Ok": {
+                      "bind": "ok",
+                      "body": [
+                        {
+                          "op": "bind",
+                          "target": "tokens",
+                          "value": {
+                            "id": "ok",
+                            "op": "ref"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "op": "match",
+                  "value": {
+                    "args": [
+                      {
+                        "port": "pointer",
+                        "value": {
+                          "id": "path",
+                          "op": "ref"
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": {
+                      "def": "tokens",
+                      "package": "Bind.JSON.Pointer",
+                      "version": "1"
+                    }
+                  }
+                },
+                {
+                  "cases": {
+                    "Error": {
+                      "bind": "err",
+                      "body": [
+                        {
+                          "op": "end",
+                          "value": {
+                            "case": "Error",
+                            "op": "variant",
+                            "type": {
+                              "sum": {
+                                "Error": {
+                                  "record": {
+                                    "kind": "text",
+                                    "operation": "i64",
+                                    "step": "i64",
+                                    "token": "text"
+                                  }
+                                },
+                                "Ok": {
+                                  "record": {
+                                    "json": "text",
+                                    "operations": "i64"
+                                  }
+                                }
+                              }
+                            },
+                            "value": {
+                              "id": "err",
+                              "op": "ref"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "Ok": {
+                      "bind": "ok",
+                      "body": [
+                        {
+                          "op": "bind",
+                          "target": "working",
+                          "value": {
+                            "id": "ok",
+                            "op": "ref"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "op": "match",
+                  "value": {
+                    "args": [
+                      {
+                        "port": "node",
+                        "value": {
+                          "id": "working",
+                          "op": "ref"
+                        }
+                      },
+                      {
+                        "port": "tokens",
+                        "value": {
+                          "id": "tokens",
+                          "op": "ref"
+                        }
+                      },
+                      {
+                        "port": "step",
+                        "value": {
+                          "op": "const",
+                          "value": 0
+                        }
+                      },
+                      {
+                        "port": "operation",
+                        "value": {
+                          "id": "i",
+                          "op": "ref"
+                        }
+                      },
+                      {
+                        "port": "action",
+                        "value": {
+                          "id": "action",
+                          "op": "ref"
+                        }
+                      },
+                      {
+                        "port": "payload",
+                        "value": {
+                          "id": "payload",
+                          "op": "ref"
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": "edit"
+                  }
+                },
+                {
+                  "body": [
+                    {
+                      "op": "end",
+                      "value": {
+                        "case": "Error",
+                        "op": "variant",
+                        "type": {
+                          "sum": {
+                            "Error": {
+                              "record": {
+                                "kind": "text",
+                                "operation": "i64",
+                                "step": "i64",
+                                "token": "text"
+                              }
+                            },
+                            "Ok": {
+                              "record": {
+                                "json": "text",
+                                "operations": "i64"
+                              }
+                            }
+                          }
+                        },
+                        "value": {
+                          "fields": {
+                            "kind": {
+                              "op": "const",
+                              "value": "output_bytes"
+                            },
+                            "operation": {
+                              "id": "i",
+                              "op": "ref"
+                            },
+                            "step": {
+                              "op": "const",
+                              "value": -1
+                            },
+                            "token": {
+                              "op": "const",
+                              "value": ""
+                            }
+                          },
+                          "op": "record"
+                        }
+                      }
+                    }
+                  ],
+                  "cond": {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "args": [
+                              {
+                                "args": [
+                                  {
+                                    "port": "value",
+                                    "value": {
+                                      "id": "working",
+                                      "op": "ref"
+                                    }
+                                  }
+                                ],
+                                "op": "call",
+                                "target": {
+                                  "def": "json.encode",
+                                  "package": "Bind.Std",
+                                  "version": "9"
+                                }
+                              }
+                            ],
+                            "name": "text_bytes",
+                            "op": "prim"
+                          }
+                        ],
+                        "name": "len",
+                        "op": "prim"
+                      },
+                      {
+                        "op": "const",
+                        "value": 16384
+                      }
+                    ],
+                    "name": "gt",
+                    "op": "prim"
+                  },
+                  "else": [],
+                  "mode": "once",
+                  "op": "activate"
+                },
+                {
+                  "op": "bind",
+                  "target": "i",
+                  "value": {
+                    "args": [
+                      {
+                        "id": "i",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": 1
+                      }
+                    ],
+                    "name": "add",
+                    "op": "prim"
+                  }
+                }
+              ],
+              "cond": {
+                "args": [
+                  {
+                    "id": "i",
+                    "op": "ref"
+                  },
+                  {
+                    "args": [
+                      {
+                        "id": "patch",
+                        "op": "ref"
+                      }
+                    ],
+                    "name": "len",
+                    "op": "prim"
+                  }
+                ],
+                "name": "lt",
+                "op": "prim"
+              },
+              "else": [],
+              "mode": "keep",
+              "op": "activate"
+            },
+            {
+              "op": "bind",
+              "target": "json",
+              "value": {
+                "args": [
+                  {
+                    "port": "value",
+                    "value": {
+                      "id": "working",
+                      "op": "ref"
+                    }
+                  }
+                ],
+                "op": "call",
+                "target": {
+                  "def": "json.encode",
+                  "package": "Bind.Std",
+                  "version": "9"
+                }
+              }
+            },
+            {
+              "body": [
+                {
+                  "op": "end",
+                  "value": {
+                    "case": "Error",
+                    "op": "variant",
+                    "type": {
+                      "sum": {
+                        "Error": {
+                          "record": {
+                            "kind": "text",
+                            "operation": "i64",
+                            "step": "i64",
+                            "token": "text"
+                          }
+                        },
+                        "Ok": {
+                          "record": {
+                            "json": "text",
+                            "operations": "i64"
+                          }
+                        }
+                      }
+                    },
+                    "value": {
+                      "fields": {
+                        "kind": {
+                          "op": "const",
+                          "value": "output_bytes"
+                        },
+                        "operation": {
+                          "op": "const",
+                          "value": -1
+                        },
+                        "step": {
+                          "op": "const",
+                          "value": -1
+                        },
+                        "token": {
+                          "op": "const",
+                          "value": ""
+                        }
+                      },
+                      "op": "record"
+                    }
+                  }
+                }
+              ],
+              "cond": {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "id": "json",
+                            "op": "ref"
+                          }
+                        ],
+                        "name": "text_bytes",
+                        "op": "prim"
+                      }
+                    ],
+                    "name": "len",
+                    "op": "prim"
+                  },
+                  {
+                    "op": "const",
+                    "value": 16384
+                  }
+                ],
+                "name": "gt",
+                "op": "prim"
+              },
+              "else": [],
+              "mode": "once",
+              "op": "activate"
+            },
+            {
+              "op": "end",
+              "value": {
+                "case": "Ok",
+                "op": "variant",
+                "type": {
+                  "sum": {
+                    "Error": {
+                      "record": {
+                        "kind": "text",
+                        "operation": "i64",
+                        "step": "i64",
+                        "token": "text"
+                      }
+                    },
+                    "Ok": {
+                      "record": {
+                        "json": "text",
+                        "operations": "i64"
+                      }
+                    }
+                  }
+                },
+                "value": {
+                  "fields": {
+                    "json": {
+                      "id": "json",
+                      "op": "ref"
+                    },
+                    "operations": {
+                      "id": "i",
+                      "op": "ref"
+                    }
+                  },
+                  "op": "record"
+                }
+              }
+            }
+          ],
+          "params": {
+            "patch_text": "text",
+            "target_text": "text"
+          },
+          "returns": {
+            "sum": {
+              "Error": {
+                "record": {
+                  "kind": "text",
+                  "operation": "i64",
+                  "step": "i64",
+                  "token": "text"
+                }
+              },
+              "Ok": {
+                "record": {
+                  "json": "text",
+                  "operations": "i64"
+                }
+              }
+            }
+          }
+        },
+        "edit": {
+          "body": [
+            {
+              "body": [
+                {
+                  "body": [
+                    {
+                      "body": [
+                        {
+                          "op": "end",
+                          "value": {
+                            "case": "Error",
+                            "op": "variant",
+                            "type": {
+                              "sum": {
+                                "Error": {
+                                  "record": {
+                                    "kind": "text",
+                                    "operation": "i64",
+                                    "step": "i64",
+                                    "token": "text"
+                                  }
+                                },
+                                "Ok": "any"
+                              }
+                            },
+                            "value": {
+                              "fields": {
+                                "kind": {
+                                  "op": "const",
+                                  "value": "test_failed"
+                                },
+                                "operation": {
+                                  "id": "operation",
+                                  "op": "ref"
+                                },
+                                "step": {
+                                  "id": "step",
+                                  "op": "ref"
+                                },
+                                "token": {
+                                  "op": "const",
+                                  "value": ""
+                                }
+                              },
+                              "op": "record"
+                            }
+                          }
+                        }
+                      ],
+                      "cond": {
+                        "args": [
+                          {
+                            "args": [
+                              {
+                                "args": [
+                                  {
+                                    "port": "value",
+                                    "value": {
+                                      "id": "node",
+                                      "op": "ref"
+                                    }
+                                  }
+                                ],
+                                "op": "call",
+                                "target": {
+                                  "def": "json.encode",
+                                  "package": "Bind.Std",
+                                  "version": "9"
+                                }
+                              },
+                              {
+                                "args": [
+                                  {
+                                    "port": "value",
+                                    "value": {
+                                      "id": "payload",
+                                      "op": "ref"
+                                    }
+                                  }
+                                ],
+                                "op": "call",
+                                "target": {
+                                  "def": "json.encode",
+                                  "package": "Bind.Std",
+                                  "version": "9"
+                                }
+                              }
+                            ],
+                            "name": "eq",
+                            "op": "prim"
+                          }
+                        ],
+                        "name": "not",
+                        "op": "prim"
+                      },
+                      "else": [],
+                      "mode": "once",
+                      "op": "activate"
+                    },
+                    {
+                      "op": "end",
+                      "value": {
+                        "case": "Ok",
+                        "op": "variant",
+                        "type": {
+                          "sum": {
+                            "Error": {
+                              "record": {
+                                "kind": "text",
+                                "operation": "i64",
+                                "step": "i64",
+                                "token": "text"
+                              }
+                            },
+                            "Ok": "any"
+                          }
+                        },
+                        "value": {
+                          "id": "node",
+                          "op": "ref"
+                        }
+                      }
+                    }
+                  ],
+                  "cond": {
+                    "args": [
+                      {
+                        "id": "action",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "test"
+                      }
+                    ],
+                    "name": "eq",
+                    "op": "prim"
+                  },
+                  "else": [],
+                  "mode": "once",
+                  "op": "activate"
+                },
+                {
+                  "body": [
+                    {
+                      "op": "end",
+                      "value": {
+                        "case": "Error",
+                        "op": "variant",
+                        "type": {
+                          "sum": {
+                            "Error": {
+                              "record": {
+                                "kind": "text",
+                                "operation": "i64",
+                                "step": "i64",
+                                "token": "text"
+                              }
+                            },
+                            "Ok": "any"
+                          }
+                        },
+                        "value": {
+                          "fields": {
+                            "kind": {
+                              "op": "const",
+                              "value": "root_remove"
+                            },
+                            "operation": {
+                              "id": "operation",
+                              "op": "ref"
+                            },
+                            "step": {
+                              "id": "step",
+                              "op": "ref"
+                            },
+                            "token": {
+                              "op": "const",
+                              "value": ""
+                            }
+                          },
+                          "op": "record"
+                        }
+                      }
+                    }
+                  ],
+                  "cond": {
+                    "args": [
+                      {
+                        "id": "action",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "remove"
+                      }
+                    ],
+                    "name": "eq",
+                    "op": "prim"
+                  },
+                  "else": [],
+                  "mode": "once",
+                  "op": "activate"
+                },
+                {
+                  "op": "end",
+                  "value": {
+                    "case": "Ok",
+                    "op": "variant",
+                    "type": {
+                      "sum": {
+                        "Error": {
+                          "record": {
+                            "kind": "text",
+                            "operation": "i64",
+                            "step": "i64",
+                            "token": "text"
+                          }
+                        },
+                        "Ok": "any"
+                      }
+                    },
+                    "value": {
+                      "id": "payload",
+                      "op": "ref"
+                    }
+                  }
+                }
+              ],
+              "cond": {
+                "args": [
+                  {
+                    "id": "step",
+                    "op": "ref"
+                  },
+                  {
+                    "args": [
+                      {
+                        "id": "tokens",
+                        "op": "ref"
+                      }
+                    ],
+                    "name": "len",
+                    "op": "prim"
+                  }
+                ],
+                "name": "eq",
+                "op": "prim"
+              },
+              "else": [],
+              "mode": "once",
+              "op": "activate"
+            },
+            {
+              "op": "bind",
+              "target": "token",
+              "value": {
+                "args": [
+                  {
+                    "id": "tokens",
+                    "op": "ref"
+                  },
+                  {
+                    "id": "step",
+                    "op": "ref"
+                  }
+                ],
+                "name": "get",
+                "op": "prim"
+              }
+            },
+            {
+              "op": "bind",
+              "target": "last",
+              "value": {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "id": "step",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": 1
+                      }
+                    ],
+                    "name": "add",
+                    "op": "prim"
+                  },
+                  {
+                    "args": [
+                      {
+                        "id": "tokens",
+                        "op": "ref"
+                      }
+                    ],
+                    "name": "len",
+                    "op": "prim"
+                  }
+                ],
+                "name": "eq",
+                "op": "prim"
+              }
+            },
+            {
+              "body": [
+                {
+                  "op": "bind",
+                  "target": "count",
+                  "value": {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "id": "node",
+                            "op": "ref"
+                          }
+                        ],
+                        "name": "keys",
+                        "op": "prim"
+                      }
+                    ],
+                    "name": "len",
+                    "op": "prim"
+                  }
+                },
+                {
+                  "body": [
+                    {
+                      "op": "end",
+                      "value": {
+                        "case": "Error",
+                        "op": "variant",
+                        "type": {
+                          "sum": {
+                            "Error": {
+                              "record": {
+                                "kind": "text",
+                                "operation": "i64",
+                                "step": "i64",
+                                "token": "text"
+                              }
+                            },
+                            "Ok": "any"
+                          }
+                        },
+                        "value": {
+                          "fields": {
+                            "kind": {
+                              "op": "const",
+                              "value": "object_limit"
+                            },
+                            "operation": {
+                              "id": "operation",
+                              "op": "ref"
+                            },
+                            "step": {
+                              "id": "step",
+                              "op": "ref"
+                            },
+                            "token": {
+                              "id": "token",
+                              "op": "ref"
+                            }
+                          },
+                          "op": "record"
+                        }
+                      }
+                    }
+                  ],
+                  "cond": {
+                    "args": [
+                      {
+                        "id": "count",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": 256
+                      }
+                    ],
+                    "name": "gt",
+                    "op": "prim"
+                  },
+                  "else": [],
+                  "mode": "once",
+                  "op": "activate"
+                },
+                {
+                  "body": [
+                    {
+                      "body": [
+                        {
+                          "op": "end",
+                          "value": {
+                            "case": "Error",
+                            "op": "variant",
+                            "type": {
+                              "sum": {
+                                "Error": {
+                                  "record": {
+                                    "kind": "text",
+                                    "operation": "i64",
+                                    "step": "i64",
+                                    "token": "text"
+                                  }
+                                },
+                                "Ok": "any"
+                              }
+                            },
+                            "value": {
+                              "fields": {
+                                "kind": {
+                                  "op": "const",
+                                  "value": "object_limit"
+                                },
+                                "operation": {
+                                  "id": "operation",
+                                  "op": "ref"
+                                },
+                                "step": {
+                                  "id": "step",
+                                  "op": "ref"
+                                },
+                                "token": {
+                                  "id": "token",
+                                  "op": "ref"
+                                }
+                              },
+                              "op": "record"
+                            }
+                          }
+                        }
+                      ],
+                      "cond": {
+                        "args": [
+                          {
+                            "args": [
+                              {
+                                "id": "count",
+                                "op": "ref"
+                              },
+                              {
+                                "op": "const",
+                                "value": 256
+                              }
+                            ],
+                            "name": "eq",
+                            "op": "prim"
+                          },
+                          {
+                            "args": [
+                              {
+                                "args": [
+                                  {
+                                    "id": "node",
+                                    "op": "ref"
+                                  },
+                                  {
+                                    "id": "token",
+                                    "op": "ref"
+                                  }
+                                ],
+                                "name": "has",
+                                "op": "prim"
+                              }
+                            ],
+                            "name": "not",
+                            "op": "prim"
+                          }
+                        ],
+                        "name": "and",
+                        "op": "prim"
+                      },
+                      "else": [],
+                      "mode": "once",
+                      "op": "activate"
+                    },
+                    {
+                      "op": "end",
+                      "value": {
+                        "case": "Ok",
+                        "op": "variant",
+                        "type": {
+                          "sum": {
+                            "Error": {
+                              "record": {
+                                "kind": "text",
+                                "operation": "i64",
+                                "step": "i64",
+                                "token": "text"
+                              }
+                            },
+                            "Ok": "any"
+                          }
+                        },
+                        "value": {
+                          "args": [
+                            {
+                              "id": "node",
+                              "op": "ref"
+                            },
+                            {
+                              "id": "token",
+                              "op": "ref"
+                            },
+                            {
+                              "id": "payload",
+                              "op": "ref"
+                            }
+                          ],
+                          "name": "put",
+                          "op": "prim"
+                        }
+                      }
+                    }
+                  ],
+                  "cond": {
+                    "args": [
+                      {
+                        "id": "last",
+                        "op": "ref"
+                      },
+                      {
+                        "args": [
+                          {
+                            "id": "action",
+                            "op": "ref"
+                          },
+                          {
+                            "op": "const",
+                            "value": "add"
+                          }
+                        ],
+                        "name": "eq",
+                        "op": "prim"
+                      }
+                    ],
+                    "name": "and",
+                    "op": "prim"
+                  },
+                  "else": [],
+                  "mode": "once",
+                  "op": "activate"
+                },
+                {
+                  "body": [
+                    {
+                      "op": "end",
+                      "value": {
+                        "case": "Error",
+                        "op": "variant",
+                        "type": {
+                          "sum": {
+                            "Error": {
+                              "record": {
+                                "kind": "text",
+                                "operation": "i64",
+                                "step": "i64",
+                                "token": "text"
+                              }
+                            },
+                            "Ok": "any"
+                          }
+                        },
+                        "value": {
+                          "fields": {
+                            "kind": {
+                              "op": "const",
+                              "value": "missing_member"
+                            },
+                            "operation": {
+                              "id": "operation",
+                              "op": "ref"
+                            },
+                            "step": {
+                              "id": "step",
+                              "op": "ref"
+                            },
+                            "token": {
+                              "id": "token",
+                              "op": "ref"
+                            }
+                          },
+                          "op": "record"
+                        }
+                      }
+                    }
+                  ],
+                  "cond": {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "id": "node",
+                            "op": "ref"
+                          },
+                          {
+                            "id": "token",
+                            "op": "ref"
+                          }
+                        ],
+                        "name": "has",
+                        "op": "prim"
+                      }
+                    ],
+                    "name": "not",
+                    "op": "prim"
+                  },
+                  "else": [],
+                  "mode": "once",
+                  "op": "activate"
+                },
+                {
+                  "body": [
+                    {
+                      "op": "end",
+                      "value": {
+                        "case": "Ok",
+                        "op": "variant",
+                        "type": {
+                          "sum": {
+                            "Error": {
+                              "record": {
+                                "kind": "text",
+                                "operation": "i64",
+                                "step": "i64",
+                                "token": "text"
+                              }
+                            },
+                            "Ok": "any"
+                          }
+                        },
+                        "value": {
+                          "args": [
+                            {
+                              "id": "node",
+                              "op": "ref"
+                            },
+                            {
+                              "id": "token",
+                              "op": "ref"
+                            }
+                          ],
+                          "name": "drop_key",
+                          "op": "prim"
+                        }
+                      }
+                    }
+                  ],
+                  "cond": {
+                    "args": [
+                      {
+                        "id": "last",
+                        "op": "ref"
+                      },
+                      {
+                        "args": [
+                          {
+                            "id": "action",
+                            "op": "ref"
+                          },
+                          {
+                            "op": "const",
+                            "value": "remove"
+                          }
+                        ],
+                        "name": "eq",
+                        "op": "prim"
+                      }
+                    ],
+                    "name": "and",
+                    "op": "prim"
+                  },
+                  "else": [],
+                  "mode": "once",
+                  "op": "activate"
+                },
+                {
+                  "cases": {
+                    "Error": {
+                      "bind": "err",
+                      "body": [
+                        {
+                          "op": "end",
+                          "value": {
+                            "case": "Error",
+                            "op": "variant",
+                            "type": {
+                              "sum": {
+                                "Error": {
+                                  "record": {
+                                    "kind": "text",
+                                    "operation": "i64",
+                                    "step": "i64",
+                                    "token": "text"
+                                  }
+                                },
+                                "Ok": "any"
+                              }
+                            },
+                            "value": {
+                              "id": "err",
+                              "op": "ref"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "Ok": {
+                      "bind": "ok",
+                      "body": [
+                        {
+                          "op": "bind",
+                          "target": "child",
+                          "value": {
+                            "id": "ok",
+                            "op": "ref"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "op": "match",
+                  "value": {
+                    "args": [
+                      {
+                        "port": "node",
+                        "value": {
+                          "args": [
+                            {
+                              "id": "node",
+                              "op": "ref"
+                            },
+                            {
+                              "id": "token",
+                              "op": "ref"
+                            }
+                          ],
+                          "name": "get",
+                          "op": "prim"
+                        }
+                      },
+                      {
+                        "port": "tokens",
+                        "value": {
+                          "id": "tokens",
+                          "op": "ref"
+                        }
+                      },
+                      {
+                        "port": "step",
+                        "value": {
+                          "args": [
+                            {
+                              "id": "step",
+                              "op": "ref"
+                            },
+                            {
+                              "op": "const",
+                              "value": 1
+                            }
+                          ],
+                          "name": "add",
+                          "op": "prim"
+                        }
+                      },
+                      {
+                        "port": "operation",
+                        "value": {
+                          "id": "operation",
+                          "op": "ref"
+                        }
+                      },
+                      {
+                        "port": "action",
+                        "value": {
+                          "id": "action",
+                          "op": "ref"
+                        }
+                      },
+                      {
+                        "port": "payload",
+                        "value": {
+                          "id": "payload",
+                          "op": "ref"
+                        }
+                      }
+                    ],
+                    "op": "call",
+                    "target": "edit"
+                  }
+                },
+                {
+                  "body": [
+                    {
+                      "op": "end",
+                      "value": {
+                        "case": "Ok",
+                        "op": "variant",
+                        "type": {
+                          "sum": {
+                            "Error": {
+                              "record": {
+                                "kind": "text",
+                                "operation": "i64",
+                                "step": "i64",
+                                "token": "text"
+                              }
+                            },
+                            "Ok": "any"
+                          }
+                        },
+                        "value": {
+                          "id": "node",
+                          "op": "ref"
+                        }
+                      }
+                    }
+                  ],
+                  "cond": {
+                    "args": [
+                      {
+                        "id": "action",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "test"
+                      }
+                    ],
+                    "name": "eq",
+                    "op": "prim"
+                  },
+                  "else": [],
+                  "mode": "once",
+                  "op": "activate"
+                },
+                {
+                  "op": "end",
+                  "value": {
+                    "case": "Ok",
+                    "op": "variant",
+                    "type": {
+                      "sum": {
+                        "Error": {
+                          "record": {
+                            "kind": "text",
+                            "operation": "i64",
+                            "step": "i64",
+                            "token": "text"
+                          }
+                        },
+                        "Ok": "any"
+                      }
+                    },
+                    "value": {
+                      "args": [
+                        {
+                          "id": "node",
+                          "op": "ref"
+                        },
+                        {
+                          "id": "token",
+                          "op": "ref"
+                        },
+                        {
+                          "id": "child",
+                          "op": "ref"
+                        }
+                      ],
+                      "name": "put",
+                      "op": "prim"
+                    }
+                  }
+                }
+              ],
+              "cond": {
+                "args": [
+                  {
+                    "id": "node",
+                    "op": "ref"
+                  }
+                ],
+                "name": "is_record",
+                "op": "prim"
+              },
+              "else": [],
+              "mode": "once",
+              "op": "activate"
+            },
+            {
+              "body": [
+                {
+                  "op": "bind",
+                  "target": "count",
+                  "value": {
+                    "args": [
+                      {
+                        "id": "node",
+                        "op": "ref"
+                      }
+                    ],
+                    "name": "len",
+                    "op": "prim"
+                  }
+                },
+                {
+                  "body": [
+                    {
+                      "op": "end",
+                      "value": {
+                        "case": "Error",
+                        "op": "variant",
+                        "type": {
+                          "sum": {
+                            "Error": {
+                              "record": {
+                                "kind": "text",
+                                "operation": "i64",
+                                "step": "i64",
+                                "token": "text"
+                              }
+                            },
+                            "Ok": "any"
+                          }
+                        },
+                        "value": {
+                          "fields": {
+                            "kind": {
+                              "op": "const",
+                              "value": "array_limit"
+                            },
+                            "operation": {
+                              "id": "operation",
+                              "op": "ref"
+                            },
+                            "step": {
+                              "id": "step",
+                              "op": "ref"
+                            },
+                            "token": {
+                              "id": "token",
+                              "op": "ref"
+                            }
+                          },
+                          "op": "record"
+                        }
+                      }
+                    }
+                  ],
+                  "cond": {
+                    "args": [
+                      {
+                        "id": "count",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": 1024
+                      }
+                    ],
+                    "name": "gt",
+                    "op": "prim"
+                  },
+                  "else": [],
+                  "mode": "once",
+                  "op": "activate"
+                },
+                {
+                  "op": "bind",
+                  "target": "inserting",
+                  "value": {
+                    "args": [
+                      {
+                        "id": "last",
+                        "op": "ref"
+                      },
+                      {
+                        "args": [
+                          {
+                            "id": "action",
+                            "op": "ref"
+                          },
+                          {
+                            "op": "const",
+                            "value": "add"
+                          }
+                        ],
+                        "name": "eq",
+                        "op": "prim"
+                      }
+                    ],
+                    "name": "and",
+                    "op": "prim"
+                  }
+                },
+                {
+                  "op": "bind",
+                  "target": "deleting",
+                  "value": {
+                    "args": [
+                      {
+                        "id": "last",
+                        "op": "ref"
+                      },
+                      {
+                        "args": [
+                          {
+                            "id": "action",
+                            "op": "ref"
+                          },
+                          {
+                            "op": "const",
+                            "value": "remove"
+                          }
+                        ],
+                        "name": "eq",
+                        "op": "prim"
+                      }
+                    ],
+                    "name": "and",
+                    "op": "prim"
+                  }
+                },
+                {
+                  "op": "bind",
+                  "target": "index_value",
+                  "value": {
+                    "op": "const",
+                    "value": 0
+                  }
+                },
+                {
+                  "body": [
+                    {
+                      "op": "bind",
+                      "target": "index_value",
+                      "value": {
+                        "id": "count",
+                        "op": "ref"
+                      }
+                    }
+                  ],
+                  "cond": {
+                    "args": [
+                      {
+                        "id": "inserting",
+                        "op": "ref"
+                      },
+                      {
+                        "args": [
+                          {
+                            "id": "token",
+                            "op": "ref"
+                          },
+                          {
+                            "op": "const",
+                            "value": "-"
+                          }
+                        ],
+                        "name": "eq",
+                        "op": "prim"
+                      }
+                    ],
+                    "name": "and",
+                    "op": "prim"
+                  },
+                  "else": [],
+                  "mode": "once",
+                  "op": "activate"
+                },
+                {
+                  "body": [
+                    {
+                      "cases": {
+                        "Error": {
+                          "bind": "err",
+                          "body": [
+                            {
+                              "op": "end",
+                              "value": {
+                                "case": "Error",
+                                "op": "variant",
+                                "type": {
+                                  "sum": {
+                                    "Error": {
+                                      "record": {
+                                        "kind": "text",
+                                        "operation": "i64",
+                                        "step": "i64",
+                                        "token": "text"
+                                      }
+                                    },
+                                    "Ok": "any"
+                                  }
+                                },
+                                "value": {
+                                  "id": "err",
+                                  "op": "ref"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "Ok": {
+                          "bind": "ok",
+                          "body": [
+                            {
+                              "op": "bind",
+                              "target": "index_value",
+                              "value": {
+                                "id": "ok",
+                                "op": "ref"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "op": "match",
+                      "value": {
+                        "args": [
+                          {
+                            "port": "token",
+                            "value": {
+                              "id": "token",
+                              "op": "ref"
+                            }
+                          },
+                          {
+                            "port": "step",
+                            "value": {
+                              "id": "step",
+                              "op": "ref"
+                            }
+                          },
+                          {
+                            "port": "operation",
+                            "value": {
+                              "id": "operation",
+                              "op": "ref"
+                            }
+                          }
+                        ],
+                        "op": "call",
+                        "target": "index"
+                      }
+                    }
+                  ],
+                  "cond": {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "id": "inserting",
+                            "op": "ref"
+                          },
+                          {
+                            "args": [
+                              {
+                                "id": "token",
+                                "op": "ref"
+                              },
+                              {
+                                "op": "const",
+                                "value": "-"
+                              }
+                            ],
+                            "name": "eq",
+                            "op": "prim"
+                          }
+                        ],
+                        "name": "and",
+                        "op": "prim"
+                      }
+                    ],
+                    "name": "not",
+                    "op": "prim"
+                  },
+                  "else": [],
+                  "mode": "once",
+                  "op": "activate"
+                },
+                {
+                  "body": [
+                    {
+                      "op": "end",
+                      "value": {
+                        "case": "Error",
+                        "op": "variant",
+                        "type": {
+                          "sum": {
+                            "Error": {
+                              "record": {
+                                "kind": "text",
+                                "operation": "i64",
+                                "step": "i64",
+                                "token": "text"
+                              }
+                            },
+                            "Ok": "any"
+                          }
+                        },
+                        "value": {
+                          "fields": {
+                            "kind": {
+                              "op": "const",
+                              "value": "missing_index"
+                            },
+                            "operation": {
+                              "id": "operation",
+                              "op": "ref"
+                            },
+                            "step": {
+                              "id": "step",
+                              "op": "ref"
+                            },
+                            "token": {
+                              "id": "token",
+                              "op": "ref"
+                            }
+                          },
+                          "op": "record"
+                        }
+                      }
+                    }
+                  ],
+                  "cond": {
+                    "args": [
+                      {
+                        "id": "index_value",
+                        "op": "ref"
+                      },
+                      {
+                        "id": "count",
+                        "op": "ref"
+                      }
+                    ],
+                    "name": "gt",
+                    "op": "prim"
+                  },
+                  "else": [],
+                  "mode": "once",
+                  "op": "activate"
+                },
+                {
+                  "body": [
+                    {
+                      "op": "end",
+                      "value": {
+                        "case": "Error",
+                        "op": "variant",
+                        "type": {
+                          "sum": {
+                            "Error": {
+                              "record": {
+                                "kind": "text",
+                                "operation": "i64",
+                                "step": "i64",
+                                "token": "text"
+                              }
+                            },
+                            "Ok": "any"
+                          }
+                        },
+                        "value": {
+                          "fields": {
+                            "kind": {
+                              "op": "const",
+                              "value": "missing_index"
+                            },
+                            "operation": {
+                              "id": "operation",
+                              "op": "ref"
+                            },
+                            "step": {
+                              "id": "step",
+                              "op": "ref"
+                            },
+                            "token": {
+                              "id": "token",
+                              "op": "ref"
+                            }
+                          },
+                          "op": "record"
+                        }
+                      }
+                    }
+                  ],
+                  "cond": {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "id": "inserting",
+                            "op": "ref"
+                          }
+                        ],
+                        "name": "not",
+                        "op": "prim"
+                      },
+                      {
+                        "args": [
+                          {
+                            "id": "index_value",
+                            "op": "ref"
+                          },
+                          {
+                            "id": "count",
+                            "op": "ref"
+                          }
+                        ],
+                        "name": "eq",
+                        "op": "prim"
+                      }
+                    ],
+                    "name": "and",
+                    "op": "prim"
+                  },
+                  "else": [],
+                  "mode": "once",
+                  "op": "activate"
+                },
+                {
+                  "body": [
+                    {
+                      "op": "end",
+                      "value": {
+                        "case": "Error",
+                        "op": "variant",
+                        "type": {
+                          "sum": {
+                            "Error": {
+                              "record": {
+                                "kind": "text",
+                                "operation": "i64",
+                                "step": "i64",
+                                "token": "text"
+                              }
+                            },
+                            "Ok": "any"
+                          }
+                        },
+                        "value": {
+                          "fields": {
+                            "kind": {
+                              "op": "const",
+                              "value": "array_limit"
+                            },
+                            "operation": {
+                              "id": "operation",
+                              "op": "ref"
+                            },
+                            "step": {
+                              "id": "step",
+                              "op": "ref"
+                            },
+                            "token": {
+                              "id": "token",
+                              "op": "ref"
+                            }
+                          },
+                          "op": "record"
+                        }
+                      }
+                    }
+                  ],
+                  "cond": {
+                    "args": [
+                      {
+                        "id": "inserting",
+                        "op": "ref"
+                      },
+                      {
+                        "args": [
+                          {
+                            "id": "count",
+                            "op": "ref"
+                          },
+                          {
+                            "op": "const",
+                            "value": 1024
+                          }
+                        ],
+                        "name": "eq",
+                        "op": "prim"
+                      }
+                    ],
+                    "name": "and",
+                    "op": "prim"
+                  },
+                  "else": [],
+                  "mode": "once",
+                  "op": "activate"
+                },
+                {
+                  "op": "bind",
+                  "target": "replacement",
+                  "value": {
+                    "id": "payload",
+                    "op": "ref"
+                  }
+                },
+                {
+                  "body": [
+                    {
+                      "cases": {
+                        "Error": {
+                          "bind": "err",
+                          "body": [
+                            {
+                              "op": "end",
+                              "value": {
+                                "case": "Error",
+                                "op": "variant",
+                                "type": {
+                                  "sum": {
+                                    "Error": {
+                                      "record": {
+                                        "kind": "text",
+                                        "operation": "i64",
+                                        "step": "i64",
+                                        "token": "text"
+                                      }
+                                    },
+                                    "Ok": "any"
+                                  }
+                                },
+                                "value": {
+                                  "id": "err",
+                                  "op": "ref"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "Ok": {
+                          "bind": "ok",
+                          "body": [
+                            {
+                              "op": "bind",
+                              "target": "replacement",
+                              "value": {
+                                "id": "ok",
+                                "op": "ref"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "op": "match",
+                      "value": {
+                        "args": [
+                          {
+                            "port": "node",
+                            "value": {
+                              "args": [
+                                {
+                                  "id": "node",
+                                  "op": "ref"
+                                },
+                                {
+                                  "id": "index_value",
+                                  "op": "ref"
+                                }
+                              ],
+                              "name": "get",
+                              "op": "prim"
+                            }
+                          },
+                          {
+                            "port": "tokens",
+                            "value": {
+                              "id": "tokens",
+                              "op": "ref"
+                            }
+                          },
+                          {
+                            "port": "step",
+                            "value": {
+                              "args": [
+                                {
+                                  "id": "step",
+                                  "op": "ref"
+                                },
+                                {
+                                  "op": "const",
+                                  "value": 1
+                                }
+                              ],
+                              "name": "add",
+                              "op": "prim"
+                            }
+                          },
+                          {
+                            "port": "operation",
+                            "value": {
+                              "id": "operation",
+                              "op": "ref"
+                            }
+                          },
+                          {
+                            "port": "action",
+                            "value": {
+                              "id": "action",
+                              "op": "ref"
+                            }
+                          },
+                          {
+                            "port": "payload",
+                            "value": {
+                              "id": "payload",
+                              "op": "ref"
+                            }
+                          }
+                        ],
+                        "op": "call",
+                        "target": "edit"
+                      }
+                    }
+                  ],
+                  "cond": {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "id": "inserting",
+                            "op": "ref"
+                          },
+                          {
+                            "id": "deleting",
+                            "op": "ref"
+                          }
+                        ],
+                        "name": "or",
+                        "op": "prim"
+                      }
+                    ],
+                    "name": "not",
+                    "op": "prim"
+                  },
+                  "else": [],
+                  "mode": "once",
+                  "op": "activate"
+                },
+                {
+                  "body": [
+                    {
+                      "op": "end",
+                      "value": {
+                        "case": "Ok",
+                        "op": "variant",
+                        "type": {
+                          "sum": {
+                            "Error": {
+                              "record": {
+                                "kind": "text",
+                                "operation": "i64",
+                                "step": "i64",
+                                "token": "text"
+                              }
+                            },
+                            "Ok": "any"
+                          }
+                        },
+                        "value": {
+                          "id": "node",
+                          "op": "ref"
+                        }
+                      }
+                    }
+                  ],
+                  "cond": {
+                    "args": [
+                      {
+                        "id": "action",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": "test"
+                      }
+                    ],
+                    "name": "eq",
+                    "op": "prim"
+                  },
+                  "else": [],
+                  "mode": "once",
+                  "op": "activate"
+                },
+                {
+                  "op": "bind",
+                  "target": "out",
+                  "value": {
+                    "op": "const",
+                    "value": []
+                  }
+                },
+                {
+                  "op": "bind",
+                  "target": "i",
+                  "value": {
+                    "op": "const",
+                    "value": 0
+                  }
+                },
+                {
+                  "body": [
+                    {
+                      "body": [
+                        {
+                          "op": "bind",
+                          "target": "out",
+                          "value": {
+                            "args": [
+                              {
+                                "id": "out",
+                                "op": "ref"
+                              },
+                              {
+                                "id": "replacement",
+                                "op": "ref"
+                              }
+                            ],
+                            "name": "append",
+                            "op": "prim"
+                          }
+                        }
+                      ],
+                      "cond": {
+                        "args": [
+                          {
+                            "args": [
+                              {
+                                "id": "i",
+                                "op": "ref"
+                              },
+                              {
+                                "id": "index_value",
+                                "op": "ref"
+                              }
+                            ],
+                            "name": "eq",
+                            "op": "prim"
+                          },
+                          {
+                            "id": "inserting",
+                            "op": "ref"
+                          }
+                        ],
+                        "name": "and",
+                        "op": "prim"
+                      },
+                      "else": [],
+                      "mode": "once",
+                      "op": "activate"
+                    },
+                    {
+                      "body": [
+                        {
+                          "op": "bind",
+                          "target": "out",
+                          "value": {
+                            "args": [
+                              {
+                                "id": "out",
+                                "op": "ref"
+                              },
+                              {
+                                "args": [
+                                  {
+                                    "id": "node",
+                                    "op": "ref"
+                                  },
+                                  {
+                                    "id": "i",
+                                    "op": "ref"
+                                  }
+                                ],
+                                "name": "get",
+                                "op": "prim"
+                              }
+                            ],
+                            "name": "append",
+                            "op": "prim"
+                          }
+                        }
+                      ],
+                      "cond": {
+                        "args": [
+                          {
+                            "args": [
+                              {
+                                "args": [
+                                  {
+                                    "id": "i",
+                                    "op": "ref"
+                                  },
+                                  {
+                                    "id": "index_value",
+                                    "op": "ref"
+                                  }
+                                ],
+                                "name": "eq",
+                                "op": "prim"
+                              }
+                            ],
+                            "name": "not",
+                            "op": "prim"
+                          },
+                          {
+                            "id": "inserting",
+                            "op": "ref"
+                          }
+                        ],
+                        "name": "or",
+                        "op": "prim"
+                      },
+                      "else": [],
+                      "mode": "once",
+                      "op": "activate"
+                    },
+                    {
+                      "body": [
+                        {
+                          "op": "bind",
+                          "target": "out",
+                          "value": {
+                            "args": [
+                              {
+                                "id": "out",
+                                "op": "ref"
+                              },
+                              {
+                                "id": "replacement",
+                                "op": "ref"
+                              }
+                            ],
+                            "name": "append",
+                            "op": "prim"
+                          }
+                        }
+                      ],
+                      "cond": {
+                        "args": [
+                          {
+                            "args": [
+                              {
+                                "id": "i",
+                                "op": "ref"
+                              },
+                              {
+                                "id": "index_value",
+                                "op": "ref"
+                              }
+                            ],
+                            "name": "eq",
+                            "op": "prim"
+                          },
+                          {
+                            "args": [
+                              {
+                                "args": [
+                                  {
+                                    "id": "inserting",
+                                    "op": "ref"
+                                  },
+                                  {
+                                    "id": "deleting",
+                                    "op": "ref"
+                                  }
+                                ],
+                                "name": "or",
+                                "op": "prim"
+                              }
+                            ],
+                            "name": "not",
+                            "op": "prim"
+                          }
+                        ],
+                        "name": "and",
+                        "op": "prim"
+                      },
+                      "else": [],
+                      "mode": "once",
+                      "op": "activate"
+                    },
+                    {
+                      "op": "bind",
+                      "target": "i",
+                      "value": {
+                        "args": [
+                          {
+                            "id": "i",
+                            "op": "ref"
+                          },
+                          {
+                            "op": "const",
+                            "value": 1
+                          }
+                        ],
+                        "name": "add",
+                        "op": "prim"
+                      }
+                    }
+                  ],
+                  "cond": {
+                    "args": [
+                      {
+                        "id": "i",
+                        "op": "ref"
+                      },
+                      {
+                        "id": "count",
+                        "op": "ref"
+                      }
+                    ],
+                    "name": "lt",
+                    "op": "prim"
+                  },
+                  "else": [],
+                  "mode": "keep",
+                  "op": "activate"
+                },
+                {
+                  "body": [
+                    {
+                      "op": "bind",
+                      "target": "out",
+                      "value": {
+                        "args": [
+                          {
+                            "id": "out",
+                            "op": "ref"
+                          },
+                          {
+                            "id": "replacement",
+                            "op": "ref"
+                          }
+                        ],
+                        "name": "append",
+                        "op": "prim"
+                      }
+                    }
+                  ],
+                  "cond": {
+                    "args": [
+                      {
+                        "id": "inserting",
+                        "op": "ref"
+                      },
+                      {
+                        "args": [
+                          {
+                            "id": "index_value",
+                            "op": "ref"
+                          },
+                          {
+                            "id": "count",
+                            "op": "ref"
+                          }
+                        ],
+                        "name": "eq",
+                        "op": "prim"
+                      }
+                    ],
+                    "name": "and",
+                    "op": "prim"
+                  },
+                  "else": [],
+                  "mode": "once",
+                  "op": "activate"
+                },
+                {
+                  "op": "end",
+                  "value": {
+                    "case": "Ok",
+                    "op": "variant",
+                    "type": {
+                      "sum": {
+                        "Error": {
+                          "record": {
+                            "kind": "text",
+                            "operation": "i64",
+                            "step": "i64",
+                            "token": "text"
+                          }
+                        },
+                        "Ok": "any"
+                      }
+                    },
+                    "value": {
+                      "id": "out",
+                      "op": "ref"
+                    }
+                  }
+                }
+              ],
+              "cond": {
+                "args": [
+                  {
+                    "id": "node",
+                    "op": "ref"
+                  }
+                ],
+                "name": "is_list",
+                "op": "prim"
+              },
+              "else": [],
+              "mode": "once",
+              "op": "activate"
+            },
+            {
+              "op": "end",
+              "value": {
+                "case": "Error",
+                "op": "variant",
+                "type": {
+                  "sum": {
+                    "Error": {
+                      "record": {
+                        "kind": "text",
+                        "operation": "i64",
+                        "step": "i64",
+                        "token": "text"
+                      }
+                    },
+                    "Ok": "any"
+                  }
+                },
+                "value": {
+                  "fields": {
+                    "kind": {
+                      "op": "const",
+                      "value": "scalar_parent"
+                    },
+                    "operation": {
+                      "id": "operation",
+                      "op": "ref"
+                    },
+                    "step": {
+                      "id": "step",
+                      "op": "ref"
+                    },
+                    "token": {
+                      "id": "token",
+                      "op": "ref"
+                    }
+                  },
+                  "op": "record"
+                }
+              }
+            }
+          ],
+          "params": {
+            "action": "text",
+            "node": "any",
+            "operation": "i64",
+            "payload": "any",
+            "step": "i64",
+            "tokens": {
+              "list": "text"
+            }
+          },
+          "returns": {
+            "sum": {
+              "Error": {
+                "record": {
+                  "kind": "text",
+                  "operation": "i64",
+                  "step": "i64",
+                  "token": "text"
+                }
+              },
+              "Ok": "any"
+            }
+          }
+        },
+        "index": {
+          "body": [
+            {
+              "op": "bind",
+              "target": "raw",
+              "value": {
+                "args": [
+                  {
+                    "id": "token",
+                    "op": "ref"
+                  }
+                ],
+                "name": "text_bytes",
+                "op": "prim"
+              }
+            },
+            {
+              "op": "bind",
+              "target": "n",
+              "value": {
+                "args": [
+                  {
+                    "id": "raw",
+                    "op": "ref"
+                  }
+                ],
+                "name": "len",
+                "op": "prim"
+              }
+            },
+            {
+              "body": [
+                {
+                  "op": "end",
+                  "value": {
+                    "case": "Error",
+                    "op": "variant",
+                    "type": {
+                      "sum": {
+                        "Error": {
+                          "record": {
+                            "kind": "text",
+                            "operation": "i64",
+                            "step": "i64",
+                            "token": "text"
+                          }
+                        },
+                        "Ok": "i64"
+                      }
+                    },
+                    "value": {
+                      "fields": {
+                        "kind": {
+                          "op": "const",
+                          "value": "index_syntax"
+                        },
+                        "operation": {
+                          "id": "operation",
+                          "op": "ref"
+                        },
+                        "step": {
+                          "id": "step",
+                          "op": "ref"
+                        },
+                        "token": {
+                          "id": "token",
+                          "op": "ref"
+                        }
+                      },
+                      "op": "record"
+                    }
+                  }
+                }
+              ],
+              "cond": {
+                "args": [
+                  {
+                    "id": "n",
+                    "op": "ref"
+                  },
+                  {
+                    "op": "const",
+                    "value": 0
+                  }
+                ],
+                "name": "eq",
+                "op": "prim"
+              },
+              "else": [],
+              "mode": "once",
+              "op": "activate"
+            },
+            {
+              "body": [
+                {
+                  "op": "end",
+                  "value": {
+                    "case": "Error",
+                    "op": "variant",
+                    "type": {
+                      "sum": {
+                        "Error": {
+                          "record": {
+                            "kind": "text",
+                            "operation": "i64",
+                            "step": "i64",
+                            "token": "text"
+                          }
+                        },
+                        "Ok": "i64"
+                      }
+                    },
+                    "value": {
+                      "fields": {
+                        "kind": {
+                          "op": "const",
+                          "value": "index_syntax"
+                        },
+                        "operation": {
+                          "id": "operation",
+                          "op": "ref"
+                        },
+                        "step": {
+                          "id": "step",
+                          "op": "ref"
+                        },
+                        "token": {
+                          "id": "token",
+                          "op": "ref"
+                        }
+                      },
+                      "op": "record"
+                    }
+                  }
+                }
+              ],
+              "cond": {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "id": "n",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": 1
+                      }
+                    ],
+                    "name": "gt",
+                    "op": "prim"
+                  },
+                  {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "id": "raw",
+                            "op": "ref"
+                          },
+                          {
+                            "op": "const",
+                            "value": 0
+                          }
+                        ],
+                        "name": "get",
+                        "op": "prim"
+                      },
+                      {
+                        "op": "const",
+                        "value": 48
+                      }
+                    ],
+                    "name": "eq",
+                    "op": "prim"
+                  }
+                ],
+                "name": "and",
+                "op": "prim"
+              },
+              "else": [],
+              "mode": "once",
+              "op": "activate"
+            },
+            {
+              "op": "bind",
+              "target": "i",
+              "value": {
+                "op": "const",
+                "value": 0
+              }
+            },
+            {
+              "op": "bind",
+              "target": "v",
+              "value": {
+                "op": "const",
+                "value": 0
+              }
+            },
+            {
+              "op": "bind",
+              "target": "over",
+              "value": {
+                "op": "const",
+                "value": false
+              }
+            },
+            {
+              "body": [
+                {
+                  "op": "bind",
+                  "target": "b",
+                  "value": {
+                    "args": [
+                      {
+                        "id": "raw",
+                        "op": "ref"
+                      },
+                      {
+                        "id": "i",
+                        "op": "ref"
+                      }
+                    ],
+                    "name": "get",
+                    "op": "prim"
+                  }
+                },
+                {
+                  "body": [
+                    {
+                      "op": "end",
+                      "value": {
+                        "case": "Error",
+                        "op": "variant",
+                        "type": {
+                          "sum": {
+                            "Error": {
+                              "record": {
+                                "kind": "text",
+                                "operation": "i64",
+                                "step": "i64",
+                                "token": "text"
+                              }
+                            },
+                            "Ok": "i64"
+                          }
+                        },
+                        "value": {
+                          "fields": {
+                            "kind": {
+                              "op": "const",
+                              "value": "index_syntax"
+                            },
+                            "operation": {
+                              "id": "operation",
+                              "op": "ref"
+                            },
+                            "step": {
+                              "id": "step",
+                              "op": "ref"
+                            },
+                            "token": {
+                              "id": "token",
+                              "op": "ref"
+                            }
+                          },
+                          "op": "record"
+                        }
+                      }
+                    }
+                  ],
+                  "cond": {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "args": [
+                              {
+                                "id": "b",
+                                "op": "ref"
+                              },
+                              {
+                                "op": "const",
+                                "value": 48
+                              }
+                            ],
+                            "name": "ge",
+                            "op": "prim"
+                          },
+                          {
+                            "args": [
+                              {
+                                "id": "b",
+                                "op": "ref"
+                              },
+                              {
+                                "op": "const",
+                                "value": 57
+                              }
+                            ],
+                            "name": "le",
+                            "op": "prim"
+                          }
+                        ],
+                        "name": "and",
+                        "op": "prim"
+                      }
+                    ],
+                    "name": "not",
+                    "op": "prim"
+                  },
+                  "else": [],
+                  "mode": "once",
+                  "op": "activate"
+                },
+                {
+                  "body": [
+                    {
+                      "op": "bind",
+                      "target": "v",
+                      "value": {
+                        "args": [
+                          {
+                            "args": [
+                              {
+                                "id": "v",
+                                "op": "ref"
+                              },
+                              {
+                                "op": "const",
+                                "value": 10
+                              }
+                            ],
+                            "name": "mul",
+                            "op": "prim"
+                          },
+                          {
+                            "args": [
+                              {
+                                "id": "b",
+                                "op": "ref"
+                              },
+                              {
+                                "op": "const",
+                                "value": 48
+                              }
+                            ],
+                            "name": "sub",
+                            "op": "prim"
+                          }
+                        ],
+                        "name": "add",
+                        "op": "prim"
+                      }
+                    },
+                    {
+                      "body": [
+                        {
+                          "op": "bind",
+                          "target": "over",
+                          "value": {
+                            "op": "const",
+                            "value": true
+                          }
+                        }
+                      ],
+                      "cond": {
+                        "args": [
+                          {
+                            "id": "v",
+                            "op": "ref"
+                          },
+                          {
+                            "op": "const",
+                            "value": 2147483647
+                          }
+                        ],
+                        "name": "gt",
+                        "op": "prim"
+                      },
+                      "else": [],
+                      "mode": "once",
+                      "op": "activate"
+                    }
+                  ],
+                  "cond": {
+                    "args": [
+                      {
+                        "id": "over",
+                        "op": "ref"
+                      }
+                    ],
+                    "name": "not",
+                    "op": "prim"
+                  },
+                  "else": [],
+                  "mode": "once",
+                  "op": "activate"
+                },
+                {
+                  "op": "bind",
+                  "target": "i",
+                  "value": {
+                    "args": [
+                      {
+                        "id": "i",
+                        "op": "ref"
+                      },
+                      {
+                        "op": "const",
+                        "value": 1
+                      }
+                    ],
+                    "name": "add",
+                    "op": "prim"
+                  }
+                }
+              ],
+              "cond": {
+                "args": [
+                  {
+                    "id": "i",
+                    "op": "ref"
+                  },
+                  {
+                    "id": "n",
+                    "op": "ref"
+                  }
+                ],
+                "name": "lt",
+                "op": "prim"
+              },
+              "else": [],
+              "mode": "keep",
+              "op": "activate"
+            },
+            {
+              "body": [
+                {
+                  "op": "end",
+                  "value": {
+                    "case": "Error",
+                    "op": "variant",
+                    "type": {
+                      "sum": {
+                        "Error": {
+                          "record": {
+                            "kind": "text",
+                            "operation": "i64",
+                            "step": "i64",
+                            "token": "text"
+                          }
+                        },
+                        "Ok": "i64"
+                      }
+                    },
+                    "value": {
+                      "fields": {
+                        "kind": {
+                          "op": "const",
+                          "value": "index_range"
+                        },
+                        "operation": {
+                          "id": "operation",
+                          "op": "ref"
+                        },
+                        "step": {
+                          "id": "step",
+                          "op": "ref"
+                        },
+                        "token": {
+                          "id": "token",
+                          "op": "ref"
+                        }
+                      },
+                      "op": "record"
+                    }
+                  }
+                }
+              ],
+              "cond": {
+                "id": "over",
+                "op": "ref"
+              },
+              "else": [],
+              "mode": "once",
+              "op": "activate"
+            },
+            {
+              "op": "end",
+              "value": {
+                "case": "Ok",
+                "op": "variant",
+                "type": {
+                  "sum": {
+                    "Error": {
+                      "record": {
+                        "kind": "text",
+                        "operation": "i64",
+                        "step": "i64",
+                        "token": "text"
+                      }
+                    },
+                    "Ok": "i64"
+                  }
+                },
+                "value": {
+                  "id": "v",
+                  "op": "ref"
+                }
+              }
+            }
+          ],
+          "params": {
+            "operation": "i64",
+            "step": "i64",
+            "token": "text"
+          },
+          "returns": {
+            "sum": {
+              "Error": {
+                "record": {
+                  "kind": "text",
+                  "operation": "i64",
+                  "step": "i64",
+                  "token": "text"
+                }
+              },
+              "Ok": "i64"
+            }
+          }
+        }
+      }
+    }
+  },
+  "version": "1"
+}

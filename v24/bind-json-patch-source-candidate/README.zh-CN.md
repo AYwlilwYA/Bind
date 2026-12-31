@@ -1,0 +1,77 @@
+# JSON Patch（有限纯 JSON 文本子集）
+
+`Bind.JSON.Patch@1::apply(target_text, patch_text)` 将 JSON 文本按顺序执行
+`add`、`remove`、`replace`、`test`，成功返回规范 JSON 文本和操作数，
+失败只返回 kind/operation/step/token，不返回部分修改结果。
+
+例：输入 `{"qty":[10,30]}`，操作
+`[{"op":"add","path":"/qty/1","value":20}]`，得到
+`{"qty":[10,20,30]}`。这只是示例，不是独立业务批准，也不会实际修改文件。
+
+支持对象字段、严格数组索引、最终 add 的 "-" 追加、空指针根替换/测试、
+RFC6901 的 ~0/~1 转义。不存在的上层路径不会自动创建；存在的 null 不等于
+缺字段。test 按规范 JSON 文本比较（对象键序无关，布尔和整数不同）。
+不支持 move/copy、根 remove、多余操作字段、浮点/非 i64 JSON 数字，
+不声称完整 RFC 6902、任意 JSON 或完整协议兼容。
+每份输入及每次中间/最终输出≤16384 UTF-8 字节，≤32个操作，
+指针≤1024字节/16个 token/每个解码 token≤256字节，每个访问的对象≤256键，
+数组≤1024项。实际引擎自身预算/栈/解析限制仍有效，不吞引擎硬错误；
+纯函数没有文件、网络、宿主权限或真实配置部署。
+
+## 用法（已有 V145 原工具链）
+
+先在本库目录运行以下命令。把 KIT 变量的目录改为你实际已经安装且验证过的
+V145 工具链目录；不下载、不自动安装或更换核心。这里使用已经核验的 V37
+原解释核心（不是生成 C，不是额外语言版本）。旧 CLI 包装层可能在安装目录创建并删除临时目录，改变其目录修改时间。
+如果必须严格保持封存树的目录元数据，不要对该树执行下面示例；请另用已经独立验证的安装，或采用下文实证对应的原核心直接源码/已检查 IR 路径。
+环境变量仅禁止 Python 字节码缓存，不保证临时目录元数据不变。三个依赖文件来自仓库既有普通
+库，按下面精确版本放入本地 `deps/`。目录不存在就先创建；不要覆盖已有文件。
+
+```sh
+export PYTHONDONTWRITEBYTECODE=1
+KIT=/your/verified/Bind-V145
+BIND="$KIT/bind-public-cli-release-v145-next/bind"
+CORE="$KIT/bind-v37-flow-fix/bind-core-flow-fix"
+CORE_SHA=72505742891ee17969691164a8c8d711dd17690e85184164daa7f55d9fc9f6c8
+mkdir deps
+# 从已有本地仓库 v24/ 中复制以下三个原始库文件（不要改其内容）：
+# bind-v107-stdlib-json-pointer/library/Bind.JSON.Pointer@1.json
+# bind-v46-stdlib-json-schema/library/Bind.JSON.Schema@1.json
+# v15-standard-library/stdlib/Bind.Std@9.json
+# 把文件直接放入 deps/（文件名仍为 Bind.JSON.Pointer@1.json 等）。
+"$BIND" check --package library/Bind.JSON.Patch@1.json --package-entry apply \
+  --library-dir deps --library-lock library/Patch.lock.json \
+  --core "$CORE" --core-sha256 "$CORE_SHA"
+"$BIND" run --package library/Bind.JSON.Patch@1.json --package-entry apply \
+  --library-dir deps --library-lock library/Patch.lock.json \
+  --core "$CORE" --core-sha256 "$CORE_SHA" \
+  --args '{"target_text":"{\"qty\":[10,30]}","patch_text":"[{\"op\":\"add\",\"path\":\"/qty/1\",\"value\":20}]"}'
+```
+
+`library/Patch.lock.json` 按原工具链要求记录三库排序后的规范内容 SHA-256；
+原始锁检查器确认精确依赖，不授予权限。实际 `run` 的返回是带类型的 Sum，
+不是直接文件改写。上述普通 package/run 入口使用同一依赖构造机制；当前49条
+执行证据为直接原核心的源码/独立 checked IR 两路，不把这段完整命令示例或
+从零安装当成另一次实测。
+
+独立参考脚本（不会运行 Bind）：
+```sh
+python3 oracle/independent_reference.py fixtures/base.json fixtures/pointer-extended.json
+```
+
+## 实际验证范围
+
+49 个独立合成用例均已实际验证，并经独立复核通过：原始 V37 源码路径 + 独立 checked IR
+路径各执行49次（98次真实调用），13个成功、36个明确预期错误完全一致；
+最大实际步数37,369、峰值栈帧5、无宿主授权/端点、静态效果0。它们仅覆盖
+上述有限子集，不是所有潜在输入的完备证明。
+
+初始原始 V145 `package-lock`、普通 `check`、原始核心 translate 与独立
+check-ir 均实际返回成功且锁/源/IR 身份一致，但整轮完整性护栏最终 HOLD，
+原因是单个安装目录的修改时间变化（全部文件内容及文件元数据不变）。
+原 CLI 使用安装所在目录的临时目录创建/删除机制与此情况相符，但没有进行
+进程级归因，不能将整轮称为完整性通过。随后四批直接原核心双路验证均通过
+完整文件、目录、原身份和 ctime 前后核验；没有改写原安装或补写时间戳。
+
+本候选仍是普通标准库源研究组件，未纳入正式 catalog；无 native、目标语言
+后端、完整 RFC、Gate、Store、生产授权或全量套件安装承诺。
