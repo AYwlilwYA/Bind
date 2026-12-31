@@ -1,0 +1,26 @@
+{
+  "files": [
+    {
+      "bytes": 103752,
+      "mode": "0o644",
+      "path": "v24/bind-public-cli-release-v153-next/PROJECT-GUIDE-FACTS.json",
+      "sha256": "db2e2d863c51225ccbf802a7ae5abb44abde9f9d633e0e9da81bcc89776af332"
+    },
+    {
+      "bytes": 205,
+      "mode": "0o644",
+      "path": "v24/bind-public-cli-release-v153-next/RELEASE-V153.md",
+      "sha256": "fa3771871097eb13e71a39aa82306e533a8addd855ebed5d1ae2e4ddd75c6737"
+    },
+    {
+      "bytes": 746,
+      "mode": "0o644",
+      "path": "v24/bind-v153-docs/START-HERE-V153.zh-CN.md",
+      "sha256": "5d9195f114a9167eea37c972c5ab07967a95814f445a4bcbbc5b06455da0b8fb"
+    }
+  ],
+  "prior_public_implementation_source": "v24/bind-v152-unified-toolchain/SOURCE-MAP.json",
+  "release": "V153",
+  "scope": "Exact declaration and original author docs only; prior public implementation source unchanged from V152. Not a full physical installation or an authority grant.",
+  "standard": "bind-0.1"
+}

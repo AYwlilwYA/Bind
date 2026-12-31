@@ -1,8 +1,10 @@
 # 第一次接触 Bind：从零运行、写程序
 
-**V152 有限实际执行源码预览（导航 HOLD）：** [IPv6 与 signed i64 LLVM](bind-v152-unified-toolchain/README.zh-CN.md)；105目录、IPv6六入口原检查、合成 Gate8 与8次普通运行；signed20个对象、6拒绝、分开3项旧编译，10个真实新链接、22870条原生结果（安装与本机各11435）均核验。底层实际收据和13050实物文件通过，指南事实声明28>24导致实际投影 HOLD，native/start 未执行。当前稳定导航仍为已私下交付 V151；[原十四目标新增证据](docs/GOAL-MAP-V152.zh-CN.md)。无 V152 私下交付、公开机器包或性能优势宣称。
+**V153 当前有限实测工具链（独立最终导航通过）：** [导览声明修正与代表性复验](bind-v153-unified-toolchain/README.zh-CN.md)。修正四字段归组，不改解析器、上限或底层；目录105、1纯根检查、Gate1/保存后1次普通运行；O2两路径共4对象、2拒绝、3项旧控制、2新链接及4574原生结果，五项最终只读导航与14项本次事实均独立核验。匹配收据、13615实物文件核验通过；原 V152 导览 HOLD 与首次收据权限拒绝历史保留。V151 仍为最后已私下交付的稳定版本，V153 私有交付待完成，无公开机器包或全语言成熟/性能声明。[十四项目标](docs/GOAL-MAP-V153.zh-CN.md)。
 
-**V151 最新实测源码（独立实际核验）：** [有限直接因果候选](bind-v151-unified-toolchain/README.zh-CN.md)。8例当前 source/IR 对照，6冲突2匹配，当前8/24关系解析匹配，其余16 UNKNOWN；唯一分离候选通过原 Gate8 和8例24/24关系，三项实际保守控制 UNKNOWN。候选未经接受，无新 Pin 或 CAS。最终收据、12476个实物文件、三项实际只读导航独立核验通过。V150 已私下交付，V151 已私下交付，无公开机器包。
+**V152 历史有限实际执行源码预览（导航 HOLD）：** [IPv6 与 signed i64 LLVM](bind-v152-unified-toolchain/README.zh-CN.md)；105目录、IPv6六入口原检查、合成 Gate8 与8次普通运行；signed20个对象、6拒绝、分开3项旧编译，10个真实新链接、22870条原生结果（安装与本机各11435）均核验。底层实际收据和13050实物文件通过，指南事实声明28>24导致实际投影 HOLD，native/start 未执行。当时稳定导航为已私下交付 V151；[原十四目标新增证据](docs/GOAL-MAP-V152.zh-CN.md)。无 V152 私下交付、公开机器包或性能优势宣称。
+
+**V151 历史实测源码（独立实际核验，最后已私下交付）：** [有限直接因果候选](bind-v151-unified-toolchain/README.zh-CN.md)。8例当前 source/IR 对照，6冲突2匹配，当前8/24关系解析匹配，其余16 UNKNOWN；唯一分离候选通过原 Gate8 和8例24/24关系，三项实际保守控制 UNKNOWN。候选未经接受，无新 Pin 或 CAS。最终收据、12476个实物文件、三项实际只读导航独立核验通过。V150 已私下交付，V151 已私下交付，无公开机器包。
 
 **V150 历史独立实测** [工具范围](bind-v150-unified-toolchain/README.zh-CN.md)，最终收据与五项只读导航实际核验；V150 已私下交付且无公开机器包。一旦取得真实核验 V150，使用 `export BIND="$KIT/bind-public-cli-release-v150-next/bind"`，特别注意选择自己实际核验的版本。
 
@@ -12,14 +14,14 @@
 
 不需要先学 Python、C 或其他编程语言。先区分你手上有什么：
 
-- **已有完整 Bind V146、V147、V148、V149、V150 或已核验 V151 Linux x86-64 工具包**（例如此前收到的完整包或按指定增量更新后的工具包）：可以继续下面第一节。
+- **已有完整 Bind V146、V147、V148、V149、V150、V151 或已实际取得并核验 V153 Linux x86-64 工具包**（例如此前收到的完整包或按指定增量更新后的工具包）：可以继续下面第一节。
 - **只在 GitHub 上下载了源码**：现在还没有公开的完整可执行工具包或 GitHub Release 资产。源码 ZIP 不是安装包；先看最后一节。不要照着下面命令在源码目录里运行，不要从其他版本拼凑一个假安装。
 
-Bind 语言标准仍是 0.1。V146 / V147 / V148 / V149 / V150 / V151 是工具实现版本。当前简易路线仅面向已经核验过的 Linux x86-64 工具包；Windows 原生、Android 和其他系统尚不在此教程的验证范围。
+Bind 语言标准仍是 0.1。V146 / V147 / V148 / V149 / V150 / V151 / V153 是工具实现版本。当前简易路线仅面向已经核验过的 Linux x86-64 工具包；Windows 原生、Android 和其他系统尚不在此教程的验证范围。
 
 ## 1. 先让电脑说你好
 
-用文件管理器解压真实工具包，打开该文件夹中的终端（终端就是输入命令让电脑执行的窗口）。以下每行复制后按回车，等待上一行结束。已交付的 V149 用 `export BIND="$KIT/bind-public-cli-release-v149-next/bind"`；实际取得核验 V151 后用 `export BIND="$KIT/bind-public-cli-release-v151-next/bind"`；实际取得核验 V150 后用 `export BIND="$KIT/bind-public-cli-release-v150-next/bind"`；旧 V147 用以下 V147 路径；如已取得真正核验 V148，请只把 BIND 那行换成 `export BIND="$KIT/bind-public-cli-release-v148-next/bind"`；此前交付的 V146 则使用 `export BIND="$KIT/bind-public-cli-release-v146-next/bind"`。
+用文件管理器解压真实工具包，打开该文件夹中的终端（终端就是输入命令让电脑执行的窗口）。以下每行复制后按回车，等待上一行结束。已交付的 V149 用 `export BIND="$KIT/bind-public-cli-release-v149-next/bind"`；仅在实际取得并核验 V153 后用 `export BIND="$KIT/bind-public-cli-release-v153-next/bind"`；实际取得核验 V151 后用 `export BIND="$KIT/bind-public-cli-release-v151-next/bind"`；实际取得核验 V150 后用 `export BIND="$KIT/bind-public-cli-release-v150-next/bind"`；旧 V147 用以下 V147 路径；如已取得真正核验 V148，请只把 BIND 那行换成 `export BIND="$KIT/bind-public-cli-release-v148-next/bind"`；此前交付的 V146 则使用 `export BIND="$KIT/bind-public-cli-release-v146-next/bind"`。
 
 ```sh
 export PYTHONDONTWRITEBYTECODE=1
@@ -29,7 +31,7 @@ python3 "$KIT/verify-scoped-kit.py"
 "$BIND" project doctor
 ```
 
-需要 Python 3；若命令报错、核验失败或显示不是你所取得的核验版本（V146、V147、V148、V149、V150 或 V151），请先停下，不修改清单、核心或文件来绕过检查。KIT 是当前真实工具包的目录，BIND 是里面的程序入口，之后不用每次输入长路径。
+需要 Python 3；若命令报错、核验失败或显示不是你所取得的核验版本（V146、V147、V148、V149、V150、V151 或 V153），请先停下，不修改清单、核心或文件来绕过检查。KIT 是当前真实工具包的目录，BIND 是里面的程序入口，之后不用每次输入长路径。
 
 先查看示范程序和它的独立练习规则（只看，不建立工程）：
 

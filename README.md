@@ -4,11 +4,13 @@
 
 Bind is an object-graph programming language for readable human code and stable, verifiable AI-assisted edits.
 
-[中文入门](v24/START-HERE.zh-CN.md) · [English quickstart](#english-quickstart) · [源码学习预览](v24/bind-source-local-bootstrap-draft/README.zh-CN.md) · [AI 工具路线](CAPABILITY-ROUTES.json) · [十四项目标与证据](v24/docs/GOAL-MAP-V151.zh-CN.md)
+[中文入门](v24/START-HERE.zh-CN.md) · [English quickstart](#english-quickstart) · [源码学习预览](v24/bind-source-local-bootstrap-draft/README.zh-CN.md) · [AI 工具路线](CAPABILITY-ROUTES.json) · [十四项目标与证据](v24/docs/GOAL-MAP-V153.zh-CN.md)
 
-**V152 有限实际执行源码预览（导航 HOLD）：** [IPv6 与 signed i64 LLVM](v24/bind-v152-unified-toolchain/README.zh-CN.md)；105目录、IPv6六入口原检查、合成 Gate8 与8次普通运行；signed20个对象、6拒绝、分开3项旧编译，10个真实新链接、22870条原生结果（安装与本机各11435）均核验。底层实际收据和13050实物文件通过，指南事实声明28>24导致实际投影 HOLD，native/start 未执行。当前稳定导航仍为已私下交付 V151；[原十四目标新增证据](v24/docs/GOAL-MAP-V152.zh-CN.md)。无 V152 私下交付、公开机器包或性能优势宣称。
+**V153 当前有限实测工具链（独立最终导航通过）：** [导览声明修正与代表性复验](v24/bind-v153-unified-toolchain/README.zh-CN.md)。修正四字段归组，不改解析器、上限或底层；目录105、1纯根检查、Gate1/保存后1次普通运行；O2两路径共4对象、2拒绝、3项旧控制、2新链接及4574原生结果，五项最终只读导航与14项本次事实均独立核验。匹配收据、13615实物文件核验通过；原 V152 导览 HOLD 与首次收据权限拒绝历史保留。V151 仍为最后已私下交付的稳定版本，V153 私有交付待完成，无公开机器包或全语言成熟/性能声明。[十四项目标](v24/docs/GOAL-MAP-V153.zh-CN.md)。
 
-**V151 最新实测源码（独立实际核验）：** [有限直接因果候选](v24/bind-v151-unified-toolchain/README.zh-CN.md)。8例当前 source/IR 对照，6冲突2匹配，当前8/24关系解析匹配，其余16 UNKNOWN；唯一分离候选通过原 Gate8 和8例24/24关系，三项实际保守控制 UNKNOWN。候选未经接受，无新 Pin 或 CAS。最终收据、12476个实物文件、三项实际只读导航独立核验通过。V150 已私下交付，V151 已私下交付，无公开机器包。
+**V152 历史有限实际执行源码预览（导航 HOLD）：** [IPv6 与 signed i64 LLVM](v24/bind-v152-unified-toolchain/README.zh-CN.md)；105目录、IPv6六入口原检查、合成 Gate8 与8次普通运行；signed20个对象、6拒绝、分开3项旧编译，10个真实新链接、22870条原生结果（安装与本机各11435）均核验。底层实际收据和13050实物文件通过，指南事实声明28>24导致实际投影 HOLD，native/start 未执行。当时稳定导航为已私下交付 V151；[原十四目标新增证据](v24/docs/GOAL-MAP-V152.zh-CN.md)。无 V152 私下交付、公开机器包或性能优势宣称。
+
+**V151 历史实测源码（独立实际核验，最后已私下交付）：** [有限直接因果候选](v24/bind-v151-unified-toolchain/README.zh-CN.md)。8例当前 source/IR 对照，6冲突2匹配，当前8/24关系解析匹配，其余16 UNKNOWN；唯一分离候选通过原 Gate8 和8例24/24关系，三项实际保守控制 UNKNOWN。候选未经接受，无新 Pin 或 CAS。最终收据、12476个实物文件、三项实际只读导航独立核验通过。V150 已私下交付，V151 已私下交付，无公开机器包。
 
 **V150 历史独立实测源码：** [IPv4、直接因果诊断与普通文本指南](v24/bind-v150-unified-toolchain/README.zh-CN.md)。实际目录104项；纯值 IPv4 三个选定入口检查、原 Gate8 和8次普通保存后运行；直接因果8个独立目标案例 source/IR 对照，六冲突两匹配，8/24关系解析为匹配，其余 UNKNOWN；实际修复请求 UNKNOWN，无候选、Gate 或提交；普通和精确 GCC12.2 本机分别一个4案例无目录/锁未批准草案，31条指南路线、3项帮助及明确拒绝。 最终匹配收据、11918 个实物文件及五项实际只读导航独立核验；V150 已私下交付，无公开机器安装包。
 
@@ -39,7 +41,7 @@ case("one", a=1, b=5, expected=6)
 
 ## 3 步开始
 
-1. **先选入口。** 已有精确核验的 V146、V147、V148、V149 、V150 或已核验 V151 Linux x86-64 工具包，请直接看[第一次写程序](v24/START-HERE.zh-CN.md)。只在 GitHub 下载源码时，当前没有可下载的完整可执行 Release；不要把 ZIP 或增量更新器当安装包。
+1. **先选入口。** 已有精确核验的 V146、V147、V148、V149、V150、V151 或已实际取得并核验 V153 Linux x86-64 工具包，请直接看[第一次写程序](v24/START-HERE.zh-CN.md)。只在 GitHub 下载源码时，当前没有可下载的完整可执行 Release；不要把 ZIP 或增量更新器当安装包。
 2. **准备程序和规则。** 使用实际工具包的 `project plan --text-source main.bind --rules-text rules.bind --review review.json` 预览。独立规则审查时确认实际输出，才执行原 `start_command`，无需手写程序/规则/锁 JSON 或计算审核 SHA。
 3. **运行并核对。** 用实际接受的 `pin.json` 和可读输入 `args(a=1, b=5)` 调用 `project run --pin pin.json --args-text input.bind`，上例预期 `core.value=6`。详见[入门完整操作](v24/START-HERE.zh-CN.md)；源码预览不是这一已安装路线的替代品。
 
@@ -65,20 +67,21 @@ python3 -I -S -B bind-public/v24/bind-source-local-bootstrap-draft/bootstrap_bin
 | 范围 | 当前真实证据 / 还不能承诺 |
 |---|---|
 | 普通工程 | 历史 V147 真实普通 CSV 目录101项、新合成工程 Gate5 与一次实际运行；真实浏览器5项成功动作及一次旧复制拒绝，明确观察一例5/5关系 MATCH；本机 G++12.2 证明后的10个LLVM对象/12120条原生结果与36次 source/IR 执行。 [历史有限范围](v24/bind-v147-unified-toolchain/README.zh-CN.md) |
-| 当前 V151 实测 | 8例当前 source/IR、6冲突2匹配，8/24当前关系匹配；唯一分离候选实际 Gate8 和24/24关系匹配，3项 UNKNOWN 无候选；无自动接受。最终收据及3项只读导航独立核验。 [范围](v24/bind-v151-unified-toolchain/README.zh-CN.md) |
+| 当前 V153 实测 | 导览声明修正；105目录/1检查/Gate1/1保存运行，O2两路径4574原生结果及五项最终导航通过；未私下交付，无公开机器包。 [范围](v24/bind-v153-unified-toolchain/README.zh-CN.md) |
+| 历史 V151 实测 | 8例当前 source/IR、6冲突2匹配，8/24当前关系匹配；唯一分离候选实际 Gate8 和24/24关系匹配，3项 UNKNOWN 无候选；无自动接受。最终收据及3项只读导航独立核验。 [范围](v24/bind-v151-unified-toolchain/README.zh-CN.md) |
 | 历史 V150 实测 | 实际目录104项；纯值 IPv4 三个选定入口检查、原 Gate8 和8次普通保存后运行；直接因果8个独立目标案例 source/IR 对照，六冲突两匹配，8/24关系解析为匹配，其余 UNKNOWN；实际修复请求 UNKNOWN，无候选、Gate 或提交；普通和精确 GCC12.2 本机分别一个4案例无目录/锁未批准草案，31条指南路线、3项帮助及明确拒绝。 最终收据及五项导航独立核验，此后已私下交付。 [范围](v24/bind-v150-unified-toolchain/README.zh-CN.md) |
 | 历史 V149 实测 | 普通无目录冷启动、固定时长预览、显式闭合标量多函数 LLVM；正式收据及十项导航独立核验通过；其后实际私有交付。 [范围](v24/bind-v149-unified-toolchain/README.zh-CN.md) |
 | 工具物料（历史） | V148 精确 Linux x86-64 10786文件独立核验；102库、原 Gate8 及8次普通 source run，公开只提供源码增量；V148 尚未私下交付。 [当前范围](v24/bind-v148-json-patch-catalog/README.zh-CN.md) |
 | 工具物料（历史） | V147 精确 Linux x86-64 实物10226文件已独立核验；公开仅当前源码增量，V147 已私下交付并独立可用；已有 V146 9,668文件与约7.15MB历史独立增量仍可使用。无公开完整可执行 ZIP。 [历史 V146 更新](v24/bind-v146-scoped-checkpoint/README.zh-CN.md) |
-| 实验边界 | 仍非成熟通用跨平台语言；C 窄域、完整生态、任意编辑、真实业务推断等研究证据与正式安装分开。 [目标进展](v24/docs/GOAL-MAP-V151.zh-CN.md) · [当前工具范围](CURRENT-TOOLS.md) |
+| 实验边界 | 仍非成熟通用跨平台语言；C 窄域、完整生态、任意编辑、真实业务推断等研究证据与正式安装分开。 [目标进展](v24/docs/GOAL-MAP-V153.zh-CN.md) · [当前工具范围](CURRENT-TOOLS.md) |
 
 独立可读 C 库例子：[bindc 报价 SDK 工作流](v24/bindc-static-library-workflow-research/README.zh-CN.md)（真实44次和5项拒绝，明确构建及 grant；不是 V147 安装内任意 FFI）。
 
 ## English quickstart
 
-- If you already have the verified V146, V147, V148, V149, V150 or an independently verified V151 Linux x86-64 kit, follow the [first-program guide](v24/START-HERE.zh-CN.md). Write a readable program and independent rules, review the plan, then explicitly accept the rules and run the accepted version. The small program above was actually tested with V144.
+- If you already have the verified V146, V147, V148, V149, V150 or an independently verified V151 or a genuinely obtained and verified V153 Linux x86-64 kit, follow the [first-program guide](v24/START-HERE.zh-CN.md). Write a readable program and independent rules, review the plan, then explicitly accept the rules and run the accepted version. The small program above was actually tested with V144.
 - If you only have the public repository, the [source bootstrap preview](v24/bind-source-local-bootstrap-draft/README.zh-CN.md) and the commands above verify and project exact public sources. The corrected bootstrap built the original local core with GCC 14.2 and ran an explicitly approved synthetic Hello example and a separate two-library edit on an existing exact public Git object cache. A completely fresh GitHub clone remains unverified. There is no downloadable full executable release on GitHub; private distribution is separate.
-- Bind 0.1 remains unchanged. V151 is the latest scoped source overlay: eight selected source/IR case pairs, one verified detached candidate passing original Gate8, and three UNKNOWN controls. No candidate acceptance, new Pin, or CAS. The final scoped receipt, 12,476 physical files and three actual read-only navigation checks were independently verified; V150 and V151 have been privately delivered. V152 is an independently verified bounded execution source preview, but final guide fact projection failed; stable navigation remains V151. No public executable package. See [evidence and limits](v24/docs/GOAL-MAP-V151.zh-CN.md) and [tool routes](CURRENT-TOOLS.md).
+- Bind 0.1 remains unchanged. V153 is the current independently verified bounded toolkit: four guide declaration fields were relocated without changing the parser or limit; a current representative IPv6 workflow and two signed i64 O2 routes passed, with 4,574 native result records. The final scoped receipt, 13,615 physical files, five actual read-only navigation checks and 14 typed facts were independently verified. V151 is the last privately delivered stable toolkit: eight selected source/IR case pairs, one verified detached candidate passing original Gate8, and three UNKNOWN controls; no candidate acceptance, new Pin, or CAS. V152 remains a historical independently verified bounded execution source preview whose final guide fact projection failed. V153 private delivery is pending; no public executable package or claim of general language maturity. See [evidence and limits](v24/docs/GOAL-MAP-V153.zh-CN.md) and [tool routes](CURRENT-TOOLS.md).
 
 License: [MIT + NO CLAUDE (MITNC-1.0)](LICENSE), not an OSI-approved open-source license.
 

@@ -1,8 +1,10 @@
-# 今天该用哪个 Bind？（V151 最新有限范围、独立源码附加能力，标准 Bind 0.1）
+# 今天该用哪个 Bind？（V153 当前有限范围、独立源码附加能力，标准 Bind 0.1）
 
-**V152 有限实际执行源码预览（导航 HOLD）：** [IPv6 与 signed i64 LLVM](v24/bind-v152-unified-toolchain/README.zh-CN.md)；105目录、IPv6六入口原检查、合成 Gate8 与8次普通运行；signed20个对象、6拒绝、分开3项旧编译，10个真实新链接、22870条原生结果（安装与本机各11435）均核验。底层实际收据和13050实物文件通过，指南事实声明28>24导致实际投影 HOLD，native/start 未执行。当前稳定导航仍为已私下交付 V151；[原十四目标新增证据](v24/docs/GOAL-MAP-V152.zh-CN.md)。无 V152 私下交付、公开机器包或性能优势宣称。
+**V153 当前有限实测工具链（独立最终导航通过）：** [导览声明修正与代表性复验](v24/bind-v153-unified-toolchain/README.zh-CN.md)。修正四字段归组，不改解析器、上限或底层；目录105、1纯根检查、Gate1/保存后1次普通运行；O2两路径共4对象、2拒绝、3项旧控制、2新链接及4574原生结果，五项最终只读导航与14项本次事实均独立核验。匹配收据、13615实物文件核验通过；原 V152 导览 HOLD 与首次收据权限拒绝历史保留。V151 仍为最后已私下交付的稳定版本，V153 私有交付待完成，无公开机器包或全语言成熟/性能声明。[十四项目标](v24/docs/GOAL-MAP-V153.zh-CN.md)。
 
-**V151 最新实测源码（独立实际核验）：** [有限直接因果候选](v24/bind-v151-unified-toolchain/README.zh-CN.md)。8例当前 source/IR 对照，6冲突2匹配，当前8/24关系解析匹配，其余16 UNKNOWN；唯一分离候选通过原 Gate8 和8例24/24关系，三项实际保守控制 UNKNOWN。候选未经接受，无新 Pin 或 CAS。最终收据、12476个实物文件、三项实际只读导航独立核验通过。V150 已私下交付，V151 已私下交付，无公开机器包。
+**V152 历史有限实际执行源码预览（导航 HOLD）：** [IPv6 与 signed i64 LLVM](v24/bind-v152-unified-toolchain/README.zh-CN.md)；105目录、IPv6六入口原检查、合成 Gate8 与8次普通运行；signed20个对象、6拒绝、分开3项旧编译，10个真实新链接、22870条原生结果（安装与本机各11435）均核验。底层实际收据和13050实物文件通过，指南事实声明28>24导致实际投影 HOLD，native/start 未执行。当时稳定导航为已私下交付 V151；[原十四目标新增证据](v24/docs/GOAL-MAP-V152.zh-CN.md)。无 V152 私下交付、公开机器包或性能优势宣称。
+
+**V151 历史实测源码（独立实际核验，最后已私下交付）：** [有限直接因果候选](v24/bind-v151-unified-toolchain/README.zh-CN.md)。8例当前 source/IR 对照，6冲突2匹配，当前8/24关系解析匹配，其余16 UNKNOWN；唯一分离候选通过原 Gate8 和8例24/24关系，三项实际保守控制 UNKNOWN。候选未经接受，无新 Pin 或 CAS。最终收据、12476个实物文件、三项实际只读导航独立核验通过。V150 已私下交付，V151 已私下交付，无公开机器包。
 
 **V150 历史独立实测：** [IPv4、直接因果诊断与普通指南](v24/bind-v150-unified-toolchain/README.zh-CN.md)。实际目录104项；纯值 IPv4 三个选定入口检查、原 Gate8 和8次普通保存后运行；直接因果8个独立目标案例 source/IR 对照，六冲突两匹配，8/24关系解析为匹配，其余 UNKNOWN；实际修复请求 UNKNOWN，无候选、Gate 或提交；普通和精确 GCC12.2 本机分别一个4案例无目录/锁未批准草案，31条指南路线、3项帮助及明确拒绝。 11918实际文件、最终收据及五项只读导航独立核验。V150 已私下交付，V149 已私下交付，无公开完整执行包。
 
@@ -72,7 +74,7 @@
 | 普通目标浏览器和本机显式LLVM | V147 已核验物理：project guide --topic goal / graph / native | [V147 真实范围](v24/bind-v147-unified-toolchain/README.zh-CN.md)，真实浏览器五项成功/一次旧复制拒绝、明确观察一例；真实本机 GCC12.2 证明两例 LLVM 有限对象，无任意预测/自动提交 |
 | 普通自有 C 库显式静态 SDK | 独立 bindc 研究 prepare/build/run | [真实报价44次、5拒绝](v24/bindc-static-library-workflow-research/README.zh-CN.md)，真实原库锁/外部调用，非当前已安装任意 provider 或生产批准 |
 
-[原十四项目标当前进展](v24/docs/GOAL-MAP-V151.zh-CN.md) · [V149 历史](v24/docs/GOAL-MAP-V149.zh-CN.md) · [V148 历史](v24/docs/GOAL-MAP-V148.zh-CN.md)，[V147 历史](v24/docs/GOAL-MAP-V147.zh-CN.md)。
+[原十四项目标当前进展](v24/docs/GOAL-MAP-V153.zh-CN.md) · [V151 历史](v24/docs/GOAL-MAP-V151.zh-CN.md) · [V149 历史](v24/docs/GOAL-MAP-V149.zh-CN.md) · [V148 历史](v24/docs/GOAL-MAP-V148.zh-CN.md)，[V147 历史](v24/docs/GOAL-MAP-V147.zh-CN.md)。
 
 ## 有已核验工具包时：只需先问三个问题
 

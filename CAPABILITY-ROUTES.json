@@ -159,32 +159,44 @@
       "update"
     ]
   },
-  "current_goal_status_doc": "v24/docs/GOAL-MAP-V151.zh-CN.md",
+  "current_goal_status_doc": "v24/docs/GOAL-MAP-V153.zh-CN.md",
   "current_verified_physical": {
-    "actual_file_count_including_six_wrappers": 12476,
-    "actual_final_navigation_commands": 3,
+    "actual_file_count_including_six_wrappers": 13615,
+    "actual_final_navigation_commands": 5,
     "actual_receipt_facts": {
-      "finite_graph_order_goal_repair": {
-        "actual_current_direct_context_candidate_gate_cases": 8,
-        "actual_current_direct_context_resolved_relations": 8,
-        "actual_current_direct_context_selected_case_pairs": 8,
-        "actual_current_direct_context_unknown_refusal_controls": 3,
-        "actual_current_direct_context_verified_detached_candidates": 1,
-        "actual_current_direct_context_wrong_parent_conflicts": 6
+      "guided_locked_library": {
+        "actual_current_ipv6_catalog_entries": 105,
+        "actual_current_ipv6_checked_roots": 1,
+        "actual_current_ipv6_gate_cases": 1,
+        "actual_current_ipv6_saved_run_cases": 1
+      },
+      "ordinary_freestanding_project": {
+        "actual_current_llvm_signed_i64_checked_objects": 2,
+        "actual_current_llvm_signed_i64_legacy_noflag_regression": true,
+        "actual_current_llvm_signed_i64_legacy_schema5_regression": true,
+        "actual_current_llvm_signed_i64_linked_native_records": 2287,
+        "actual_current_llvm_signed_i64_prior_object_matches": 2,
+        "actual_current_llvm_signed_i64_refusal_controls": 1
+      },
+      "ordinary_local_closed_native": {
+        "actual_current_local_llvm_signed_i64_checked_objects": 2,
+        "actual_current_local_llvm_signed_i64_linked_native_records": 2287,
+        "actual_current_local_llvm_signed_i64_prior_object_matches": 2,
+        "actual_current_local_llvm_signed_i64_refusal_controls": 1
       }
     },
     "automatic_authority_migration": false,
-    "directories_excluding_root": 1190,
-    "docs": "v24/bind-v151-unified-toolchain/README.zh-CN.md",
+    "directories_excluding_root": 1208,
+    "docs": "v24/bind-v153-unified-toolchain/README.zh-CN.md",
     "final_receipt_status": "independently_verified",
     "last_delivered_verified_physical": "V151",
     "old_full_history_payload_verified": false,
     "platform": "Linux x86-64 exact current scoped install",
     "public_binary_download": false,
-    "release": "V151",
-    "selected_files": 12470,
+    "release": "V153",
+    "selected_files": 13609,
     "standard": "bind-0.1",
-    "user_delivery_status": "delivered_privately"
+    "user_delivery_status": "pending_not_delivered"
   },
   "edit_authority": {
     "legacy_fields": "program/new_program keep original route semantics",
@@ -206,11 +218,11 @@
   "goal_status_doc_precedence": "current_goal_status_doc is the current progress map; goal_status_doc is retained as historical V130 navigation only. Neither grants authority or changes LANGUAGE-GOALS.",
   "language_standard": "bind-0.1",
   "latest_source_addon": {
-    "docs": "v24/bind-v151-unified-toolchain/README.zh-CN.md",
+    "docs": "v24/bind-v153-unified-toolchain/README.zh-CN.md",
     "final_receipt_status": "independently_verified",
     "language_standard_unchanged": true,
-    "revision": "V151",
-    "source": "v24/bind-v151-unified-toolchain/SOURCE-MAP.json",
+    "revision": "V153",
+    "source": "v24/bind-v153-unified-toolchain/SOURCE-MAP.json",
     "source_only_overlay_not_full_install": true
   },
   "ordinary_value_job_research": {
@@ -308,6 +320,14 @@
     "language_standard_unchanged": true,
     "revision": "V149",
     "source": "v24/bind-v149-unified-toolchain/SOURCE-MAP.json",
+    "source_only_overlay_not_full_install": true
+  },
+  "prior_source_addon_v151": {
+    "docs": "v24/bind-v151-unified-toolchain/README.zh-CN.md",
+    "final_receipt_status": "independently_verified",
+    "language_standard_unchanged": true,
+    "revision": "V151",
+    "source": "v24/bind-v151-unified-toolchain/SOURCE-MAP.json",
     "source_only_overlay_not_full_install": true
   },
   "prior_verified_checkpoint_v132": {
@@ -1834,6 +1854,32 @@
     "verified_detached_candidates": 1,
     "wrong_parent_conflicts": 6
   },
+  "v151_historical_verified_physical": {
+    "actual_file_count_including_six_wrappers": 12476,
+    "actual_final_navigation_commands": 3,
+    "actual_receipt_facts": {
+      "finite_graph_order_goal_repair": {
+        "actual_current_direct_context_candidate_gate_cases": 8,
+        "actual_current_direct_context_resolved_relations": 8,
+        "actual_current_direct_context_selected_case_pairs": 8,
+        "actual_current_direct_context_unknown_refusal_controls": 3,
+        "actual_current_direct_context_verified_detached_candidates": 1,
+        "actual_current_direct_context_wrong_parent_conflicts": 6
+      }
+    },
+    "automatic_authority_migration": false,
+    "directories_excluding_root": 1190,
+    "docs": "v24/bind-v151-unified-toolchain/README.zh-CN.md",
+    "final_receipt_status": "independently_verified",
+    "last_delivered_verified_physical": "V151",
+    "old_full_history_payload_verified": false,
+    "platform": "Linux x86-64 exact current scoped install",
+    "public_binary_download": false,
+    "release": "V151",
+    "selected_files": 12470,
+    "standard": "bind-0.1",
+    "user_delivery_status": "delivered_privately"
+  },
   "v152_bounded_execution_source_preview": {
     "actual_guide_fact_projection_status": "fact_schema_missing_or_invalid",
     "actual_guide_facts_empty": true,
@@ -1862,6 +1908,27 @@
     "signed_compile_objects": 20,
     "signed_compile_refusals": 6,
     "source": "v24/bind-v152-unified-toolchain/SOURCE-MAP.json",
-    "stable_navigation_release": "V151"
+    "stable_navigation_release": "V151",
+    "stable_navigation_release_meaning": "Historical stable navigation at time of V152 preview only; V153 current_verified_physical now supersedes this pointer without rewriting the V152 HOLD."
+  },
+  "v153_verified_scope": {
+    "actual_current_catalog_entries": 105,
+    "actual_current_final_navigation_commands": 5,
+    "actual_current_legacy_controls": 3,
+    "actual_current_native_benchmark": false,
+    "actual_current_native_level": "O2",
+    "actual_current_native_records": 4574,
+    "actual_current_native_records_per_route": 2287,
+    "actual_current_new_linked_executables": 2,
+    "actual_current_typed_facts": 14,
+    "docs": "v24/bind-v153-unified-toolchain/README.zh-CN.md",
+    "first_receipt_permission_failure_retained": true,
+    "guide_parser_limit_unchanged": 24,
+    "historical_v152_navigation_hold_retained": true,
+    "private_delivery_status": "pending_not_delivered",
+    "public_binary_download": false,
+    "receipt_mode_only_correction": true,
+    "release": "V153",
+    "source": "v24/bind-v153-unified-toolchain/SOURCE-MAP.json"
   }
 }
