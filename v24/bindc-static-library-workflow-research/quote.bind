@@ -1,0 +1,6 @@
+use("Bind.Research.CScalar@1::select_value", "select_price")
+use("Bind.Research.CScalar@1::signed_lt", "less_than")
+
+def quote(standard_price: i64, member_price: i64, member: bool, budget: i64) -> Record(price=i64, affordable=bool):
+    price = select_price(when_true=member_price, choose=member, when_false=standard_price)
+    return {"price": price, "affordable": not less_than(left=budget, right=price)}

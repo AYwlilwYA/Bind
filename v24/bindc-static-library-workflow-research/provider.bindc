@@ -1,0 +1,3 @@
+provider("Bind.Research.CScalar", "1")
+operation("select_value", "own_select_value", "int64_t", port("when_true", "int64_t"), port("choose", "_Bool"), port("when_false", "int64_t"))
+operation("signed_lt", "own_signed_lt", "_Bool", port("left", "int64_t"), port("right", "int64_t"))
