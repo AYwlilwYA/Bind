@@ -1,6 +1,8 @@
-# 今天该用哪个 Bind？（V150 最新独立核验范围、独立源码附加能力，标准 Bind 0.1）
+# 今天该用哪个 Bind？（V151 最新有限范围、独立源码附加能力，标准 Bind 0.1）
 
-**V150 最新独立实测：** [IPv4、直接因果诊断与普通指南](v24/bind-v150-unified-toolchain/README.zh-CN.md)。实际目录104项；纯值 IPv4 三个选定入口检查、原 Gate8 和8次普通保存后运行；直接因果8个独立目标案例 source/IR 对照，六冲突两匹配，8/24关系解析为匹配，其余 UNKNOWN；实际修复请求 UNKNOWN，无候选、Gate 或提交；普通和精确 GCC12.2 本机分别一个4案例无目录/锁未批准草案，31条指南路线、3项帮助及明确拒绝。 11918实际文件、最终收据及五项只读导航独立核验。V150 尚未私下交付，V149 已私下交付，无公开完整执行包。
+**V151 最新实测源码（独立实际核验）：** [有限直接因果候选](v24/bind-v151-unified-toolchain/README.zh-CN.md)。8例当前 source/IR 对照，6冲突2匹配，当前8/24关系解析匹配，其余16 UNKNOWN；唯一分离候选通过原 Gate8 和8例24/24关系，三项实际保守控制 UNKNOWN。候选未经接受，无新 Pin 或 CAS。最终收据、12476个实物文件、三项实际只读导航独立核验通过。V150 已私下交付，V151 尚未私下交付，无公开机器包。
+
+**V150 历史独立实测：** [IPv4、直接因果诊断与普通指南](v24/bind-v150-unified-toolchain/README.zh-CN.md)。实际目录104项；纯值 IPv4 三个选定入口检查、原 Gate8 和8次普通保存后运行；直接因果8个独立目标案例 source/IR 对照，六冲突两匹配，8/24关系解析为匹配，其余 UNKNOWN；实际修复请求 UNKNOWN，无候选、Gate 或提交；普通和精确 GCC12.2 本机分别一个4案例无目录/锁未批准草案，31条指南路线、3项帮助及明确拒绝。 11918实际文件、最终收据及五项只读导航独立核验。V150 已私下交付，V149 已私下交付，无公开完整执行包。
 
 **V149 历史独立实测：** [普通无目录冷启动、固定时长、显式五函数 LLVM](v24/bind-v149-unified-toolchain/README.zh-CN.md)。已独立核验最终收据、11352 实物文件和十项导航；其后 V149 已私下交付；无公开完整执行包。
 
@@ -68,11 +70,11 @@
 | 普通目标浏览器和本机显式LLVM | V147 已核验物理：project guide --topic goal / graph / native | [V147 真实范围](v24/bind-v147-unified-toolchain/README.zh-CN.md)，真实浏览器五项成功/一次旧复制拒绝、明确观察一例；真实本机 GCC12.2 证明两例 LLVM 有限对象，无任意预测/自动提交 |
 | 普通自有 C 库显式静态 SDK | 独立 bindc 研究 prepare/build/run | [真实报价44次、5拒绝](v24/bindc-static-library-workflow-research/README.zh-CN.md)，真实原库锁/外部调用，非当前已安装任意 provider 或生产批准 |
 
-[原十四项目标当前进展](v24/docs/GOAL-MAP-V150.zh-CN.md) · [V149 历史](v24/docs/GOAL-MAP-V149.zh-CN.md) · [V148 历史](v24/docs/GOAL-MAP-V148.zh-CN.md)，[V147 历史](v24/docs/GOAL-MAP-V147.zh-CN.md)。
+[原十四项目标当前进展](v24/docs/GOAL-MAP-V151.zh-CN.md) · [V149 历史](v24/docs/GOAL-MAP-V149.zh-CN.md) · [V148 历史](v24/docs/GOAL-MAP-V148.zh-CN.md)，[V147 历史](v24/docs/GOAL-MAP-V147.zh-CN.md)。
 
 ## 有已核验工具包时：只需先问三个问题
 
-在已取得的真实工具包根目录，先执行 `python3 verify-scoped-kit.py`。如果已取得真实核验 V150，令 `BIND="$PWD/bind-public-cli-release-v150-next/bind"` 并执行 `"$BIND" project doctor`；如果是实际核验的 V149，令 `BIND="$PWD/bind-public-cli-release-v149-next/bind"` 并执行 `"$BIND" project doctor`；如果是实际核验的 V148，令 `BIND="$PWD/bind-public-cli-release-v148-next/bind"` 并执行 `"$BIND" project doctor`；如果是已交付 V147，令 `BIND="$PWD/bind-public-cli-release-v147-next/bind"`；如果持有已核验 V146，继续使用 `BIND="$PWD/bind-public-cli-release-v146-next/bind"`。再执行以下命令。旧教程按各自历史实证阅读，不表示 V150、V149、V148 或 V147 已重跑所有示例；仍使用自己实际校验的版本和真实 Pin。
+在已取得的真实工具包根目录，先执行 `python3 verify-scoped-kit.py`。若已取得真实核验 V151，令 `BIND="$PWD/bind-public-cli-release-v151-next/bind"` 并执行 `"$BIND" project doctor`；如果已取得真实核验 V150，令 `BIND="$PWD/bind-public-cli-release-v150-next/bind"` 并执行 `"$BIND" project doctor`；如果是实际核验的 V149，令 `BIND="$PWD/bind-public-cli-release-v149-next/bind"` 并执行 `"$BIND" project doctor`；如果是实际核验的 V148，令 `BIND="$PWD/bind-public-cli-release-v148-next/bind"` 并执行 `"$BIND" project doctor`；如果是已交付 V147，令 `BIND="$PWD/bind-public-cli-release-v147-next/bind"`；如果持有已核验 V146，继续使用 `BIND="$PWD/bind-public-cli-release-v146-next/bind"`。再执行以下命令。旧教程按各自历史实证阅读，不表示 V150、V149、V148 或 V147 已重跑所有示例；仍使用自己实际校验的版本和真实 Pin。
 
 ```sh
 "$BIND" project doctor

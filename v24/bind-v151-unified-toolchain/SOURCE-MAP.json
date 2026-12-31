@@ -1,0 +1,151 @@
+{
+  "files": [
+    {
+      "base_path": "v24/bind-public-cli-release-v150-next/project_quickstart.py",
+      "base_sha256": "21d563d5c695b9d9f2def229c18ddafecaaa2922dccd702e0e4e89534a0e3984",
+      "bytes": 70416,
+      "mode": "0o644",
+      "path": "v24/bind-public-cli-release-v151-next/project_quickstart.py",
+      "sha256": "9add7c3a7b05044aa569e8ca28f80590a4723a0438520226c00ca6920c9ddbc9"
+    },
+    {
+      "base_path": "v24/bind-public-cli-release-v150-next/standard_direct_context_observer.py",
+      "base_sha256": "33dd6422f442b2e10bede1f099c346d7bf6a294b3d6eb8a6741f61bf90549f09",
+      "bytes": 41246,
+      "mode": "0o644",
+      "path": "v24/bind-public-cli-release-v151-next/standard_direct_context_observer.py",
+      "sha256": "90165ef57ae782dded841942231f3b4ef6181872f693b32a3f021842e324152d"
+    },
+    {
+      "base_path": "v24/bind-public-cli-release-v150-next/standard_direct_context_repair.py",
+      "base_sha256": "c53af4860873ea7c44d4bc715cac209a0efd7dd0352e6177af7cdca9e4492a11",
+      "bytes": 17644,
+      "mode": "0o644",
+      "path": "v24/bind-public-cli-release-v151-next/standard_direct_context_repair.py",
+      "sha256": "c50e15c8bb01a256dfb987430d1d218a7916feda8c1afdf80af6ec4c7cb02442"
+    },
+    {
+      "base_path": "v24/bind-public-cli-release-v150-next/standard_goal_diagnose.py",
+      "base_sha256": "18353213b9f6fd3db052af48b460b1526be08247474fbb74887d5712cd23bd61",
+      "bytes": 33321,
+      "mode": "0o644",
+      "path": "v24/bind-public-cli-release-v151-next/standard_goal_diagnose.py",
+      "sha256": "689fa5b289329050007706702a2f29522b92b9caba5061553626e3a8f0a24b37"
+    },
+    {
+      "base_path": "v24/bind-public-cli-release-v150-next/standard_goal_wizard.py",
+      "base_sha256": "6424dfce8726fb0c32fcb4357c0484ac8998c333e887ab38e8714cae0727d128",
+      "bytes": 29029,
+      "mode": "0o644",
+      "path": "v24/bind-public-cli-release-v151-next/standard_goal_wizard.py",
+      "sha256": "681d9dd61efe434d8f274b74e9a5be5b95161abc1865755dac5f7349841a2e47"
+    },
+    {
+      "base_path": "v24/bind-public-cli-release-v150-next/standard_graph_goal_studio.py",
+      "base_sha256": "027f31ed3c13b07dd7012b786fc2e68c464e59855af2d207b899e732c6574947",
+      "bytes": 17061,
+      "mode": "0o644",
+      "path": "v24/bind-public-cli-release-v151-next/standard_graph_goal_studio.py",
+      "sha256": "1061e9ffedc81849d32a974e521aa5693def63db11b29a20f07fd6870e6972c6"
+    },
+    {
+      "base_path": "v24/bind-public-cli-release-v150-next/standard_graph_scalar_observer.py",
+      "base_sha256": "936db9ee441841b1fa8de7db9b14e51f1b9a1ad0a8131e36836e43bc5b7edffe",
+      "bytes": 3709,
+      "mode": "0o644",
+      "path": "v24/bind-public-cli-release-v151-next/standard_graph_scalar_observer.py",
+      "sha256": "2220a3802639ad7b446d65570c4c54fc9aa7c1dcb8f5ef4170ef03d0c559f4ce"
+    },
+    {
+      "base_path": "v24/bind-public-cli-release-v150-next/standard_locked_local_branch_witness.py",
+      "base_sha256": "3bcc33752f551718009eef2391d5c57261a8df007017189da566923cdea5c932",
+      "bytes": 21419,
+      "mode": "0o644",
+      "path": "v24/bind-public-cli-release-v151-next/standard_locked_local_branch_witness.py",
+      "sha256": "7191ae93a696baaa11f38ab59549b7f0ffd21016f149d1649ff72b78cfdd0f00"
+    },
+    {
+      "base_path": "v24/bind-public-cli-release-v150-next/standard_multi_goal_workbench.py",
+      "base_sha256": "82d45def4932587e7cea276439afec3efd94b2c20214b81ef356dc2a31caa0e2",
+      "bytes": 23648,
+      "mode": "0o644",
+      "path": "v24/bind-public-cli-release-v151-next/standard_multi_goal_workbench.py",
+      "sha256": "5c300a0deccaa82c2b193161bbb796535c3c6358541908269d7b51fc9db4681c"
+    },
+    {
+      "base_path": "v24/bind-public-cli-release-v150-next/standard_multi_goal_workflow.py",
+      "base_sha256": "d81f36f304e63ed72b427d9111d452c07004218cd946e3836d73c5d6e8535b14",
+      "bytes": 26369,
+      "mode": "0o644",
+      "path": "v24/bind-public-cli-release-v151-next/standard_multi_goal_workflow.py",
+      "sha256": "8e5a07d658638c4b900def9738d5966072c31b9adb336128548933e65964828b"
+    },
+    {
+      "base_path": "v24/bind-public-cli-release-v150-next/standard_multi_threshold_goal_repair.py",
+      "base_sha256": "3bae6ef5e3fe48b094155553f04f9aaa7bf90071491194efb62e04a46b4315ab",
+      "bytes": 16281,
+      "mode": "0o644",
+      "path": "v24/bind-public-cli-release-v151-next/standard_multi_threshold_goal_repair.py",
+      "sha256": "f6b1f7251f69a070660ce0ecdf18778fdc0046765b6eb81425e3725d13d85f53"
+    },
+    {
+      "base_path": "v24/bind-public-cli-release-v150-next/standard_ordinary_goal_diagnose.py",
+      "base_sha256": "d1439396fe2d46b189dc966b85286c9c75e04dd0ab3116c1ec7e860c68a53234",
+      "bytes": 33034,
+      "mode": "0o644",
+      "path": "v24/bind-public-cli-release-v151-next/standard_ordinary_goal_diagnose.py",
+      "sha256": "f69dbb471569eea301c5dfb66ebde74c304029b0841a9cee4435c8c584f870f2"
+    },
+    {
+      "base_path": "v24/bind-public-cli-release-v150-next/standard_role_goal_workbench_adapter.py",
+      "base_sha256": "13c69e23c2dbb93ee52304a5ba03b83cacbb571018e621242e309a71cce81c82",
+      "bytes": 13429,
+      "mode": "0o644",
+      "path": "v24/bind-public-cli-release-v151-next/standard_role_goal_workbench_adapter.py",
+      "sha256": "efeacd04acc16f9d1cd4521947f91e8afbc10eebe873006321180758f7fd6c4c"
+    },
+    {
+      "base_path": "v24/bind-public-cli-release-v150-next/standard_role_goal_workflow.py",
+      "base_sha256": "b2a177db8685de64ba4e50f4c4018bfc3c5f2f381ae247a8c50b16d81b09001b",
+      "bytes": 24268,
+      "mode": "0o644",
+      "path": "v24/bind-public-cli-release-v151-next/standard_role_goal_workflow.py",
+      "sha256": "c4874f998ab42071ccbdcfae9b1043315f865d179344792440fc3c9b6545612f"
+    },
+    {
+      "base_path": "v24/bind-public-cli-release-v150-next/standard_structure_goal_studio.py",
+      "base_sha256": "5f58c58458c8336ccd9b718c04a2be6071d391b4598615cfafadf147bdaa0794",
+      "bytes": 10101,
+      "mode": "0o644",
+      "path": "v24/bind-public-cli-release-v151-next/standard_structure_goal_studio.py",
+      "sha256": "3b2aa2d8a5a91d20052f5a5724498bb9bcd38a3faa2058dec75549d94d3ece25"
+    },
+    {
+      "base_path": "v24/bind-public-cli-release-v150-next/standard_studio.py",
+      "base_sha256": "4b9747da595d82fc06b915e2a684b3df1e1adb533a474122e3832e18856ef35e",
+      "bytes": 33701,
+      "mode": "0o644",
+      "path": "v24/bind-public-cli-release-v151-next/standard_studio.py",
+      "sha256": "fe6a423568a185e046a62c94494aa3d9662e4c70fea2b6ae92a2fa4f95e9c861"
+    },
+    {
+      "bytes": 242,
+      "mode": "0o644",
+      "path": "v24/bind-public-cli-release-v151-next/RELEASE-V151.md",
+      "sha256": "6a982cbc9bd94780e71c0a4cfdb8a8b4f58771815830247ec7178821a2eaa8df"
+    },
+    {
+      "bytes": 939,
+      "mode": "0o644",
+      "path": "v24/bind-v151-docs/START-HERE-V151.zh-CN.md",
+      "sha256": "01275e558a9583d920fef83efe4e9cc1fbaa6277a7afab2d517ca5323a918120"
+    }
+  ],
+  "release": "V151",
+  "scope": "Own source-only overlay relative to exact V150, NOT complete physical toolkit or receipt. Unlisted unchanged components are not included.",
+  "standard": "bind-0.1",
+  "unchanged_entrypoints": {
+    "bind": "v24/bind-public-cli-release-v150-next/bind",
+    "studio": "v24/bind-public-cli-release-v150-next/studio.py"
+  }
+}

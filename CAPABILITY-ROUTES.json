@@ -159,45 +159,30 @@
       "update"
     ]
   },
-  "current_goal_status_doc": "v24/docs/GOAL-MAP-V150.zh-CN.md",
+  "current_goal_status_doc": "v24/docs/GOAL-MAP-V151.zh-CN.md",
   "current_verified_physical": {
-    "actual_catalog_entries": 104,
-    "actual_file_count_including_six_wrappers": 11918,
-    "actual_final_navigation_commands": 5,
+    "actual_file_count_including_six_wrappers": 12476,
+    "actual_final_navigation_commands": 3,
     "actual_receipt_facts": {
-      "cli_receipt_and_small_help": {
-        "actual_current_beginner_no_dir_guide": true,
-        "actual_current_historical_visibility_preserved": true,
-        "actual_current_installed_visibility_extension_members": 37,
-        "actual_current_source_local_explicit_library_alternative": true
-      },
       "finite_graph_order_goal_repair": {
-        "actual_current_direct_context_candidate_gate_cases": 0,
+        "actual_current_direct_context_candidate_gate_cases": 8,
         "actual_current_direct_context_resolved_relations": 8,
         "actual_current_direct_context_selected_case_pairs": 8,
-        "actual_current_direct_context_unknown_refusal_controls": 1,
-        "actual_current_direct_context_verified_detached_candidates": 0,
+        "actual_current_direct_context_unknown_refusal_controls": 3,
+        "actual_current_direct_context_verified_detached_candidates": 1,
         "actual_current_direct_context_wrong_parent_conflicts": 6
-      },
-      "guided_locked_library": {
-        "actual_current_ipv4_saved_run_cases": 8
-      },
-      "ordinary_library_discovery": {
-        "actual_current_ipv4_catalog_entries": 1,
-        "actual_current_ipv4_checked_roots": 3,
-        "actual_current_ipv4_gate_cases": 8
       }
     },
     "automatic_authority_migration": false,
-    "directories_excluding_root": 1183,
-    "docs": "v24/bind-v150-unified-toolchain/README.zh-CN.md",
+    "directories_excluding_root": 1190,
+    "docs": "v24/bind-v151-unified-toolchain/README.zh-CN.md",
     "final_receipt_status": "independently_verified",
-    "last_delivered_verified_physical": "V149",
+    "last_delivered_verified_physical": "V150",
     "old_full_history_payload_verified": false,
     "platform": "Linux x86-64 exact current scoped install",
     "public_binary_download": false,
-    "release": "V150",
-    "selected_files": 11912,
+    "release": "V151",
+    "selected_files": 12470,
     "standard": "bind-0.1",
     "user_delivery_status": "not_delivered"
   },
@@ -221,11 +206,11 @@
   "goal_status_doc_precedence": "current_goal_status_doc is the current progress map; goal_status_doc is retained as historical V130 navigation only. Neither grants authority or changes LANGUAGE-GOALS.",
   "language_standard": "bind-0.1",
   "latest_source_addon": {
-    "docs": "v24/bind-v150-unified-toolchain/README.zh-CN.md",
+    "docs": "v24/bind-v151-unified-toolchain/README.zh-CN.md",
     "final_receipt_status": "independently_verified",
     "language_standard_unchanged": true,
-    "revision": "V150",
-    "source": "v24/bind-v150-unified-toolchain/SOURCE-MAP.json",
+    "revision": "V151",
+    "source": "v24/bind-v151-unified-toolchain/SOURCE-MAP.json",
     "source_only_overlay_not_full_install": true
   },
   "ordinary_value_job_research": {
@@ -542,7 +527,7 @@
     "directories_excluding_root": 1172,
     "docs": "v24/bind-v149-unified-toolchain/README.zh-CN.md",
     "final_receipt_status": "independently_verified",
-    "last_delivered_verified_physical": "V149",
+    "last_delivered_verified_physical": "V150",
     "old_full_history_payload_verified": false,
     "platform": "Linux x86-64 exact current scoped install",
     "public_binary_download": false,
@@ -1632,7 +1617,7 @@
       "task": "显式纯标量闭合多函数 LLVM"
     },
     {
-      "availability": "verified_v150_physical_not_delivered",
+      "availability": "verified_v150_physical_delivered",
       "docs": [
         "v24/bind-v150-unified-toolchain/README.zh-CN.md",
         "v24/bind-v150-ipv4-network-catalog/README.zh-CN.md"
@@ -1656,7 +1641,7 @@
       "task": "有界 IPv4 地址和子网库存值预览"
     },
     {
-      "availability": "verified_v150_physical_not_delivered",
+      "availability": "verified_v150_physical_delivered",
       "docs": [
         "v24/bind-v150-unified-toolchain/README.zh-CN.md"
       ],
@@ -1679,7 +1664,7 @@
       "task": "直接父阶段因果诊断与保守 UNKNOWN"
     },
     {
-      "availability": "verified_v150_physical_not_delivered",
+      "availability": "verified_v150_physical_delivered",
       "docs": [
         "v24/bind-v150-unified-toolchain/README.zh-CN.md",
         "v24/bind-v150-docs/START-HERE-V150.zh-CN.md"
@@ -1738,9 +1723,9 @@
       "V150 IPv4 bounded pure value library, direct context diagnosis/UNKNOWN refusal, beginner no-directory and visibility guide corrections"
     ],
     "core_source_revision": "V122",
-    "last_delivered_verified_physical": "V149",
+    "last_delivered_verified_physical": "V150",
     "main": "a633dd19a342e9f7460f368cdeddab5ee5c0f23c",
-    "note": "Historical source main/tree retained as prior provenance; V150 current independently verified physical and exact additive source projection. V149 delivered privately, V150 not yet; no old full history rerun, no authority migration, no public binary.",
+    "note": "Historical source main/tree retained as prior provenance; V150 historical independently verified physical and exact additive source projection. V149 and V150 delivered privately; no old full history rerun, no authority migration, no public binary.",
     "tree": "4d397c0eb7bf1957be0acf8412171753a068e194"
   },
   "v149_actual_scope_preview": {
@@ -1781,11 +1766,72 @@
     "final_receipt_status": "independently_verified",
     "ipv4_gate_cases": 8,
     "ipv4_saved_run_cases": 8,
-    "private_delivery_status": "not_delivered",
+    "private_delivery_status": "delivered_privately",
     "public_binary_download": false,
     "release": "V150",
     "repair_status": "UNKNOWN",
     "source": "v24/bind-v150-unified-toolchain/SOURCE-MAP.json",
     "unapproved_no_directory_drafts": 2
+  },
+  "v150_historical_verified_physical": {
+    "actual_catalog_entries": 104,
+    "actual_file_count_including_six_wrappers": 11918,
+    "actual_final_navigation_commands": 5,
+    "actual_receipt_facts": {
+      "cli_receipt_and_small_help": {
+        "actual_current_beginner_no_dir_guide": true,
+        "actual_current_historical_visibility_preserved": true,
+        "actual_current_installed_visibility_extension_members": 37,
+        "actual_current_source_local_explicit_library_alternative": true
+      },
+      "finite_graph_order_goal_repair": {
+        "actual_current_direct_context_candidate_gate_cases": 0,
+        "actual_current_direct_context_resolved_relations": 8,
+        "actual_current_direct_context_selected_case_pairs": 8,
+        "actual_current_direct_context_unknown_refusal_controls": 1,
+        "actual_current_direct_context_verified_detached_candidates": 0,
+        "actual_current_direct_context_wrong_parent_conflicts": 6
+      },
+      "guided_locked_library": {
+        "actual_current_ipv4_saved_run_cases": 8
+      },
+      "ordinary_library_discovery": {
+        "actual_current_ipv4_catalog_entries": 1,
+        "actual_current_ipv4_checked_roots": 3,
+        "actual_current_ipv4_gate_cases": 8
+      }
+    },
+    "automatic_authority_migration": false,
+    "directories_excluding_root": 1183,
+    "docs": "v24/bind-v150-unified-toolchain/README.zh-CN.md",
+    "final_receipt_status": "independently_verified",
+    "last_delivered_verified_physical": "V150",
+    "old_full_history_payload_verified": false,
+    "platform": "Linux x86-64 exact current scoped install",
+    "public_binary_download": false,
+    "release": "V150",
+    "selected_files": 11912,
+    "standard": "bind-0.1",
+    "user_delivery_status": "delivered_privately"
+  },
+  "v151_actual_scope_preview": {
+    "actual_final_navigation_commands": 3,
+    "candidate_accepted": false,
+    "candidate_gate_cases": 8,
+    "candidate_matching_relations": 24,
+    "current_resolved_relations": 8,
+    "current_unknown_relations": 16,
+    "docs": "v24/bind-v151-unified-toolchain/README.zh-CN.md",
+    "final_receipt_status": "independently_verified",
+    "historical_analyze_outer_hold_retained": true,
+    "new_pin_or_cas": false,
+    "private_delivery_status": "not_delivered",
+    "public_binary_download": false,
+    "release": "V151",
+    "selected_case_pairs": 8,
+    "source": "v24/bind-v151-unified-toolchain/SOURCE-MAP.json",
+    "unknown_refusal_controls": 3,
+    "verified_detached_candidates": 1,
+    "wrong_parent_conflicts": 6
   }
 }
