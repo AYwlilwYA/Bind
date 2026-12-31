@@ -33,3 +33,20 @@
 - 一份1字节截断 UTF-8 输入使用既有已核实初始状态，原 source 与独立 IR 各实际 feed、finish：feed 保留待完成编码，输入 offset=1、CSV scan offset=0；finish 返回类型化 Encoding 错误，begin=0、end=1、offset=0，InvalidUtf8(truncated)，没有 rows、成功后继 state 或成功关闭。两路实际完整值一致；feed/finish 分别544/467步，不是耗时。
 
 至此三条成功完整流程22次真实调用、错误输入6次 feed、截断输入4次 feed/finish，合计32次原 source/独立 IR 实际调用、4份不同字节输入。复用此前真实初始状态不另计 start；错误调用不算完整成功流程。仅证明这些有限输入/分块/错误及状态传播，不代表所有 CSV/UTF-8、完整 fixtures、整份文件/宿主效果回滚、新 native/Gate/Store、正式目录或新安装。原包、依赖、核心、冻结标准与许可不变。
+
+### 后续：完整冻结有限测试矩阵与中型流式数据
+
+新增一轮真原 V37 source / 独立 checked IR 对照：冻结的19个合法输入、17个错误输入、8个状态控制均取得符合独立预期的实际返回值。16个短合法输入分别进行单块、全部单切点（含空块）及适用逐字节输入，共127种流程；另3个合法容量用例以及3个越界用例，覆盖1024列、65536原始行字节/字段边界、4096字节块限制。剩余14个错误输入涵盖引号、CR、NUL、UTF-8截断/非法起始字节/越界字节、错误优先级与单次 feed 原子性。另测成功关闭后的 feed/finish 拒绝、偏移溢出和无效 UTF8 pending 协议状态。字段上限被原始行上限包含，不能据此声称独立 FieldLimit 分支被触发。透明状态控制只是数据检查，不是流历史真实性证明。
+
+中型独立合成输入实际139101字节、3072条逻辑记录，分别按4096/1024字节块输入。两路原 source/独立 IR 均产生全部精确预期行、相同最终状态及独立整数汇总1413218分；没有整份输入一次性传入旧64KiB解析器，也没有实际文件/网络权限。每路实际累计25938598/26103826步，单次最高779291/197956步；整个新矩阵单次最大7803594步、峰值4帧。步数不是吞吐或真实内存测量。
+
+本轮683对真实原 source/独立 IR 调用，共1366次；未发现上述有限测试的语义差异。短分块/容量/中型批次的原安装树外层审计因与测试并行的同一 CLI 目录时间元数据变化而保留 HOLD（全部9121文件内容与身份及其他目录身份核对一致），不能把这些批次重标为历史完整外层通过。其他批次原有或明确更新后的完整基线验证通过。此处为作者实际记录，独立全量复核另行报告；不是任意长度所有分块的数学证明，也不是完整 UTF8/CSV 标准实现、native、Gate、Store、正式目录或新安装。
+
+附加 `fixtures.py` 与 `verify_matrix.py` 为自己的合成数据与可复现源码测试路径；后者按精确原 V37 core SHA、公开包与 Std9 canonical identity 重建同一三个入口，执行原 check/translate/check-ir 并逐步传递真实状态。此便携脚本是从本轮实际测试驱动整理的源码候选；其 bootstrap 已实际用精确原 core 与两个已公开包的相同字节、Std9 验证三入口原检查/翻译/独立 IR，再执行 source/IR 各一次真实 start，完整初始状态、元数据、23步、峰值3一致。此额外2次 bootstrap 调用独立于上面的1366次矩阵。未宣称另一次公开树冷构建或便携脚本全量重跑。示例（Linux，已有精确原 V37 core 与本仓库 Std9 源文件；选择新空输出目录、保证磁盘空间）：
+
+```sh
+export PYTHONDONTWRITEBYTECODE=1
+python3 -I -S -B verify_matrix.py --core /path/to/exact/bind-core-flow-fix --stdlib ../v15-standard-library/stdlib/Bind.Std@9.json --stage small --output /path/to/new-empty-dir
+```
+
+可选阶段 bootstrap（仅入口检查及真实 start）、small、negative、state、bounds、extra、medium；每次另计两路 startup 调用，每阶段用独立新目录。若原 core/包 SHA 不匹配或真实检查拒绝则停止，不能用不同解释器/提高预算来声称同一结果。无需原批准、项目数据库或宿主权限；测试源码与既有普通包仍属研究范围。
