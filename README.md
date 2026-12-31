@@ -4,11 +4,11 @@
 
 Bind is an object-graph programming language for readable human code and stable, verifiable AI-assisted edits.
 
-[中文入门](v24/START-HERE.zh-CN.md) · [English quickstart](#english-quickstart) · [源码学习预览](v24/bind-source-local-bootstrap-draft/README.zh-CN.md) · [AI 工具路线](CAPABILITY-ROUTES.json) · [十四项目标与证据](v24/docs/GOAL-MAP-V145.zh-CN.md)
+[中文入门](v24/START-HERE.zh-CN.md) · [English quickstart](#english-quickstart) · [源码学习预览](v24/bind-source-local-bootstrap-draft/README.zh-CN.md) · [AI 工具路线](CAPABILITY-ROUTES.json) · [十四项目标与证据](v24/docs/GOAL-MAP-V146.zh-CN.md)
 
 ## 一个真正验证过的小例子
 
-程序和独立规则分开写。下例在 V144 的实际新手工程中验证过（不是再次在 V145 从零运行）：
+程序和独立规则分开写。下例在 V144 的实际新手工程中验证过（不是再次在 V146 从零运行）：
 
 ```python
 # main.bind
@@ -29,7 +29,7 @@ case("one", a=1, b=5, expected=6)
 
 ## 3 步开始
 
-1. **先选入口。** 已有精确核验的 V145 Linux x86-64 工具包，请直接看[第一次写程序](v24/START-HERE.zh-CN.md)。只在 GitHub 下载源码时，当前没有可下载的完整可执行 Release；不要把 ZIP 或增量更新器当安装包。
+1. **先选入口。** 已有精确核验的 V146 Linux x86-64 工具包，请直接看[第一次写程序](v24/START-HERE.zh-CN.md)。只在 GitHub 下载源码时，当前没有可下载的完整可执行 Release；不要把 ZIP 或增量更新器当安装包。
 2. **准备程序和规则。** 使用实际工具包的 `project plan --text-source main.bind --rules-text rules.bind --review review.json` 预览。独立规则审查时确认实际输出，才执行原 `start_command`，无需手写程序/规则/锁 JSON 或计算审核 SHA。
 3. **运行并核对。** 用实际接受的 `pin.json` 和可读输入 `args(a=1, b=5)` 调用 `project run --pin pin.json --args-text input.bind`，上例预期 `core.value=6`。详见[入门完整操作](v24/START-HERE.zh-CN.md)；源码预览不是这一已安装路线的替代品。
 
@@ -54,17 +54,19 @@ python3 -I -S -B bind-public/v24/bind-source-local-bootstrap-draft/bootstrap_bin
 
 | 范围 | 当前真实证据 / 还不能承诺 |
 |---|---|
-| 普通工程 | V144 独立实际新手/多文件/可读输入及规则。V145 实际有限目标诊断 54 次强目标观察 + 原 Gate18，弱目标明确 UNKNOWN；不自动批准、提交或任意纠错。 [V145 证据](v24/bind-v145-docs/README.zh-CN.md) |
-| 工具物料 | 精确 V145 Linux x86-64 9,121 文件实物已验收；V144→V145 增量已独立安装核验，但需要原基础，公开仓库只有源码及更新器，尚无完整公开可执行包。 [更新范围](v24/bind-v145-scoped-checkpoint/README.zh-CN.md) |
-| 实验边界 | 仍非成熟通用跨平台语言；C 窄域、完整生态、任意编辑、真实业务推断等研究证据与正式安装分开。 [目标进展](v24/docs/GOAL-MAP-V145.zh-CN.md) · [当前工具范围](CURRENT-TOOLS.md) |
+| 普通工程 | V146 当前实际普通结构与独立父上下文诊断（Gate8；8 独立目标已批准，实际观察 1 例、5/5 所选关系 MATCH）；10 个 LLVM 目标文件和12120条有限原生结果，非任意优化。 [当前范围](v24/bind-v146-unified-toolchain/README.zh-CN.md)；[V145 历史有限修复](v24/bind-v145-docs/README.zh-CN.md) |
+| 工具物料 | 精确 V146 Linux x86-64 9,668 文件实物已验收；V145→V146 约7.15MB增量已独立安装核验并私下交付，但需要原基础。公开仅源码和更新器，不提供可执行 ZIP。 [更新说明](v24/bind-v146-scoped-checkpoint/README.zh-CN.md) |
+| 实验边界 | 仍非成熟通用跨平台语言；C 窄域、完整生态、任意编辑、真实业务推断等研究证据与正式安装分开。 [目标进展](v24/docs/GOAL-MAP-V146.zh-CN.md) · [当前工具范围](CURRENT-TOOLS.md) |
 
 ## English quickstart
 
-- If you already have the verified V145 Linux x86-64 kit, follow the [first-program guide](v24/START-HERE.zh-CN.md). Write a readable program and independent rules, review the plan, then explicitly accept the rules and run the accepted version. The small program above was actually tested with V144.
-- If you only have the public repository, the [source bootstrap preview](v24/bind-source-local-bootstrap-draft/README.zh-CN.md) and the commands above verify and project exact public sources. The corrected bootstrap built the original local core with GCC 14.2 and ran an explicitly approved synthetic Hello example and a separate two-library edit on an existing exact public Git object cache. A completely fresh GitHub clone remains unverified. There is no downloadable full V145 executable release on GitHub.
-- The language standard is frozen at Bind 0.1. The latest independently verified physical toolkit is V145; research addons have their own scope. See [evidence and limits](v24/bind-v145-docs/README.zh-CN.md) and [tool routes](CURRENT-TOOLS.md).
+- If you already have the verified V146 Linux x86-64 kit, follow the [first-program guide](v24/START-HERE.zh-CN.md). Write a readable program and independent rules, review the plan, then explicitly accept the rules and run the accepted version. The small program above was actually tested with V144.
+- If you only have the public repository, the [source bootstrap preview](v24/bind-source-local-bootstrap-draft/README.zh-CN.md) and the commands above verify and project exact public sources. The corrected bootstrap built the original local core with GCC 14.2 and ran an explicitly approved synthetic Hello example and a separate two-library edit on an existing exact public Git object cache. A completely fresh GitHub clone remains unverified. There is no downloadable full V146 executable release on GitHub.
+- The language standard is frozen at Bind 0.1. The latest independently verified physical toolkit is V146; research addons have their own scope. See [evidence and limits](v24/bind-v146-unified-toolchain/README.zh-CN.md) and [tool routes](CURRENT-TOOLS.md).
 
 License: [MIT + NO CLAUDE (MITNC-1.0)](LICENSE), not an OSI-approved open-source license.
+
+以下旧版发布与研究记录保留原文，文中“当前”指当时版本，不是 V146 当前实物。
 
 <details>
 <summary>详细历史、各版本证据与研究范围 / Detailed historical evidence and research</summary>

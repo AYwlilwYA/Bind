@@ -2,10 +2,10 @@
 
 不需要先学 Python、C 或其他编程语言。先区分你手上有什么：
 
-- **已有完整 Bind V145 Linux x86-64 工具包**（例如此前收到的完整包或按指定增量更新后的工具包）：可以继续下面第一节。
-- **只在 GitHub 上下载了源码**：现在还没有公开的 V145 完整可执行工具包或 GitHub Release 资产。源码 ZIP 不是安装包；先看最后一节。不要照着下面命令在源码目录里运行，不要从其他版本拼凑一个假安装。
+- **已有完整 Bind V146 Linux x86-64 工具包**（例如此前收到的完整包或按指定增量更新后的工具包）：可以继续下面第一节。
+- **只在 GitHub 上下载了源码**：现在还没有公开的 V146 完整可执行工具包或 GitHub Release 资产。源码 ZIP 不是安装包；先看最后一节。不要照着下面命令在源码目录里运行，不要从其他版本拼凑一个假安装。
 
-Bind 语言标准仍是 0.1。V145 是工具实现版本。当前简易路线仅面向已经核验过的 Linux x86-64 工具包；Windows 原生、Android 和其他系统尚不在此教程的验证范围。
+Bind 语言标准仍是 0.1。V146 是工具实现版本。当前简易路线仅面向已经核验过的 Linux x86-64 工具包；Windows 原生、Android 和其他系统尚不在此教程的验证范围。
 
 ## 1. 先让电脑说你好
 
@@ -14,12 +14,12 @@ Bind 语言标准仍是 0.1。V145 是工具实现版本。当前简易路线仅
 ```sh
 export PYTHONDONTWRITEBYTECODE=1
 export KIT="$PWD"
-export BIND="$KIT/bind-public-cli-release-v145-next/bind"
+export BIND="$KIT/bind-public-cli-release-v146-next/bind"
 python3 "$KIT/verify-scoped-kit.py"
 "$BIND" project doctor
 ```
 
-需要 Python 3；若命令报错、核验失败或显示不是 V145，请先停下，不修改清单、核心或文件来绕过检查。KIT 是当前真实工具包的目录，BIND 是里面的程序入口，之后不用每次输入长路径。
+需要 Python 3；若命令报错、核验失败或显示不是 V146，请先停下，不修改清单、核心或文件来绕过检查。KIT 是当前真实工具包的目录，BIND 是里面的程序入口，之后不用每次输入长路径。
 
 先查看示范程序和它的独立练习规则（只看，不建立工程）：
 
@@ -89,17 +89,17 @@ args(a=1, b=5)
 
 结果字段 `core.value` 应为 **6**。现在你亲手写完了第一个程序。全部练习无需手写 JSON、库锁或源码哈希。
 
-这份文字练习在 [V144 第一次写 Bind 程序](bind-v144-docs/第一次写Bind程序.zh-CN.md) 曾经真实验证；当前 V145 保留普通入口，上面改成当前 BIND 路径。本页没有再次从空机器重放 V145。历史教程还有一个不改变答案的实际编辑练习，若用 V145 请保留开头设置的当前 BIND，不要把它换回旧版入口。
+这份文字练习在 [V144 第一次写 Bind 程序](bind-v144-docs/第一次写Bind程序.zh-CN.md) 曾经真实验证；当前 V146 保留普通入口，上面改成当前 BIND 路径。本页没有再次从空机器重放 V146。历史教程还有一个不改变答案的实际编辑练习，若用 V146 请保留开头设置的当前 BIND，不要把它换回旧版入口。
 
-下一步：[多库和多文件入口](bind-v144-docs/START-HERE-V144.zh-CN.md)（历史 V144 验证） · [当前 V145 使用指南](bind-v145-docs/START-HERE-V145.zh-CN.md) · [双 CSV 报价实际研究示例](bind-two-csv-quote-example-research/README.zh-CN.md)（已有完整工具包后的进阶阅读，非已安装 job 命令）。
+下一步：[多库和多文件入口](bind-v144-docs/START-HERE-V144.zh-CN.md)（历史 V144 验证） · [当前 V146 使用范围](bind-v146-unified-toolchain/README.zh-CN.md) · [双 CSV 报价实际研究示例](bind-two-csv-quote-example-research/README.zh-CN.md)（已有完整工具包后的进阶阅读，非已安装 job 命令）。
 
 ## 3. 如果你只有公开源码
 
-仓库目前公开源码与更新器，不提供可直接下载安装的完整 V145 Release 资产。即使有 [V144→V145 增量更新器](bind-v145-scoped-checkpoint/README.zh-CN.md)，仍需要另行取得准确的完整 V144 和对应更新 ZIP，不能从空目录开始装。请勿把更新器当安装器。
+仓库目前公开源码与更新器，不提供可直接下载安装的完整 V146 Release 资产。即使有 [V145→V146 增量更新器](bind-v146-scoped-checkpoint/README.zh-CN.md)，仍需要另行取得准确的完整 V145 和对应更新 ZIP，不能从空目录开始装。请勿把更新器当安装器。
 
-**本机源码构建与首程序已实测：** [修正版 Bind 源码学习入口](bind-source-local-bootstrap-draft/README.zh-CN.md) 已有精确公开 Git 对象库补齐三个公开依赖后实际投影570项（含原97核心源）、GCC14.2 本机构建、独立兼容探针与实际 Hello 原 Gate2/运行。另一新合成两库工程 Gate3/CAS编辑、6次运行通过。尚未从全新 GitHub 克隆重放，仍非正式 V145 安装。请使用修正版最新公开脚本，不要使用旧 f0aa 脚本。
+**本机源码构建与首程序已实测：** [修正版 Bind 源码学习入口](bind-source-local-bootstrap-draft/README.zh-CN.md) 已有精确公开 Git 对象库补齐三个公开依赖后实际投影570项（含原97核心源）、GCC14.2 本机构建、独立兼容探针与实际 Hello 原 Gate2/运行。另一新合成两库工程 Gate3/CAS编辑、6次运行通过。尚未从全新 GitHub 克隆重放，仍非正式 V146 安装。请使用修正版最新公开脚本，不要使用旧 f0aa 脚本。
 
-如果你是已经会自行编译的 Linux 开发者，可参考历史 V122 的明确本机源码构建路线。这个过程不是零基础安装教程，也不是把 V122 构建结果充当正式 V145：
+如果你是已经会自行编译的 Linux 开发者，可参考历史 V122 的明确本机源码构建路线。这个过程不是零基础安装教程，也不是把 V122 构建结果充当正式 V146：
 
 1. 实际公开目录 `v24/bind-public-cli-release-v122-next/` 包含 [源码构建工具](bind-public-cli-release-v122-next/source_core_build.py) 和 [97项核心源码输入清单](bind-public-cli-release-v122-next/SOURCE-CORE-INPUTS.json)。真实源码需要 Linux x86-64、Python 3.11+、C11/C++20 编译器、make、POSIX shell、开发头、静态 zlib 库及编译链接工具。
 2. 从你自己的真实源码 checkout 根目录运行 `python3 v24/verify-v122-source.py`，这个命令只核验原选定源码身份，不代表可执行安装或业务审批。核验失败就停下。
@@ -112,4 +112,4 @@ export BIND="$REPO/v24/bind-public-cli-release-v122-next/bind"
 "$BIND" project source-local build --source-root "$REPO/v24" --cc /usr/bin/gcc --cxx /usr/bin/g++ --directory "$HOME/bind-local-core"
 ```
 
-查阅返回的实际本机 attestation（构建证明）路径和准确摘要，按 [历史源码双库入门](bind-v116-source-local-text/README.md) 使用独立规则/显式库目录开始新的本机工程，或查阅 [真实 GCC12.2 历史验证与限制](bind-v115-source-local/GCC12-SOURCE-LOCAL.zh-CN.md)。本机工程和正式安装使用不同核心身份与票据，不允许替换或默默迁移。V145 公开源码目录没有对应源码构建清单/工具完整闭包，当前全新公开 checkout 的零基础一键安装尚未实测。本页不会承诺不存在的下载、一键安装或任意系统支持。
+查阅返回的实际本机 attestation（构建证明）路径和准确摘要，按 [历史源码双库入门](bind-v116-source-local-text/README.md) 使用独立规则/显式库目录开始新的本机工程，或查阅 [真实 GCC12.2 历史验证与限制](bind-v115-source-local/GCC12-SOURCE-LOCAL.zh-CN.md)。本机工程和正式安装使用不同核心身份与票据，不允许替换或默默迁移。V146 公开源码叠加目录没有对应源码构建清单/工具完整闭包，当前全新公开 checkout 的零基础一键安装尚未实测。本页不会承诺不存在的下载、一键安装或任意系统支持。

@@ -153,38 +153,39 @@
       "unknown_policy": "If exact entry/check/run evidence is absent or refused, report UNKNOWN or the actual refusal. Do not infer support from catalogue membership, pure scope, other exports or historical receipts. Do not launch checks/runs merely to populate navigation."
     }
   },
-  "current_goal_status_doc": "v24/docs/GOAL-MAP-V145.zh-CN.md",
+  "current_goal_status_doc": "v24/docs/GOAL-MAP-V146.zh-CN.md",
   "current_verified_physical": {
-    "actual_dirs": 1129,
-    "actual_file_count_including_six_wrappers": 9121,
-    "automatic_authority_migration": false,
-    "base_release": "V144",
-    "checkpoint_archive_bytes": 6832452,
-    "checkpoint_archive_sha256": "2a19bcd26a513702238306b60b78cdc40ee7f90158a024742e7b482bea073472",
-    "checkpoint_docs": "v24/bind-v145-scoped-checkpoint/README.zh-CN.md",
-    "checkpoint_helper_sha256": "db8464d7a75b6f1128270c2aac14322ee54092e5d484c36d77aeeb583b83a360",
-    "checkpoint_refusal_controls": 7,
-    "checkpoint_reuse_files": 9109,
-    "checkpoint_unique_payload_bytes": 26129903,
-    "checkpoint_unique_payload_files": 12,
-    "checkpoint_update_from_V144_status": "actual_direct_update_verified",
-    "current_fact_groups": {
-      "unified_goal_diagnostics": 12
-    },
-    "docs": "v24/bind-v145-docs/README.zh-CN.md",
-    "formal_sha256": "ed8954088a603062144dbb6125729db4045884305af896f97513a775c841f57e",
-    "fresh_install_actual_atomic_update_from_exact_V144": true,
-    "last_independently_verified_user_checkpoint": "V145",
-    "old_full_history_payload_verified": false,
-    "platform": "Linux x86-64 exact current scoped install",
-    "prior_V130_to_V144_chain_independently_verified_not_rerun_here": true,
-    "public_binary_download": false,
-    "receipt_sha256": "cc72dbbcf28db70afeceea93814b4f282554b07a3fdf99d6b69449e0912aab44",
-    "release": "V145",
-    "scope_sha256": "65646db6c29e403c314dc239242a6919ef09329f58065716ba49aa7d1a772017",
-    "selected_files": 9115,
+    "release": "V146",
     "standard": "bind-0.1",
-    "user_delivery_status": "not_claimed_yet"
+    "platform": "Linux x86-64 exact current scoped install",
+    "docs": "v24/bind-v146-unified-toolchain/README.zh-CN.md",
+    "scope_sha256": "590145b8410203a6e7abfb7653a1cc539e3463c64abb9053752bfaa4399ba4f0",
+    "formal_sha256": "8d69590c8bc2c792a5cf0305417acd03f99f64f39cc726320d0519e899766178",
+    "receipt_sha256": "6cd9ef4635dcc9aaf5d8ec41e6f3d370c9eea3cc190095a8c225c42402db3b8d",
+    "selected_files": 9662,
+    "actual_file_count_including_six_wrappers": 9668,
+    "actual_dirs": 1136,
+    "base_release": "V145",
+    "checkpoint_docs": "v24/bind-v146-scoped-checkpoint/README.zh-CN.md",
+    "checkpoint_archive_bytes": 7154965,
+    "checkpoint_archive_sha256": "3b2108cd776577faaf0ccebe44c03ebffa76d8fcba3c13552dba1b286ade6dda",
+    "checkpoint_helper_sha256": "36f852de87a5dfd5393c3b4a62603f02b88e9952a4d7dc0a003a9cce3d257b63",
+    "checkpoint_reuse_files": 9634,
+    "checkpoint_unique_payload_files": 34,
+    "checkpoint_unique_payload_bytes": 27048567,
+    "checkpoint_refusal_controls": 7,
+    "checkpoint_update_from_V145_status": "actual_direct_update_verified",
+    "fresh_install_actual_atomic_update_from_exact_V145": true,
+    "last_independently_verified_user_checkpoint": "V146",
+    "user_delivery_status": "private_delivery_completed",
+    "public_binary_download": false,
+    "automatic_authority_migration": false,
+    "old_full_history_payload_verified": false,
+    "current_fact_groups": {
+      "real_large_project_selected_flow": 1,
+      "observed_connection_repair": 3,
+      "ordinary_freestanding_project": 4
+    }
   },
   "edit_authority": {
     "legacy_fields": "program/new_program keep original route semantics",
@@ -206,11 +207,12 @@
   "goal_status_doc_precedence": "current_goal_status_doc is the current progress map; goal_status_doc is retained as historical V130 navigation only. Neither grants authority or changes LANGUAGE-GOALS.",
   "language_standard": "bind-0.1",
   "latest_source_addon": {
-    "docs": "v24/bind-v145-docs/START-HERE-V145.zh-CN.md",
-    "included_in_latest_verified_physical": true,
+    "revision": "V146",
+    "source": "v24/bind-v146-unified-toolchain/SOURCE-MAP.json",
+    "docs": "v24/bind-v146-unified-toolchain/README.zh-CN.md",
     "language_standard_unchanged": true,
-    "revision": "V145",
-    "source": "v24/bind-public-cli-release-v145-next/bind"
+    "included_in_latest_verified_physical": true,
+    "source_only_overlay_not_full_install": true
   },
   "prior_source_addon_v134": {
     "docs": "v24/bind-v134-table-alignment-library-catalog/README.zh-CN.md",
@@ -1309,5 +1311,44 @@
     "doc": "v24/bind-ordinary-value-job-research/README.zh-CN.md",
     "capability_index": "v24/bind-ordinary-value-job-research/capability-index.json",
     "actual_evidence": "independently verified single-file+scalar and zero-file structured value; explicit current pins and prior independent Gate; no arbitrary user/host grant"
+  },
+  "prior_verified_checkpoint_v145": {
+    "actual_dirs": 1129,
+    "actual_file_count_including_six_wrappers": 9121,
+    "automatic_authority_migration": false,
+    "base_release": "V144",
+    "checkpoint_archive_bytes": 6832452,
+    "checkpoint_archive_sha256": "2a19bcd26a513702238306b60b78cdc40ee7f90158a024742e7b482bea073472",
+    "checkpoint_docs": "v24/bind-v145-scoped-checkpoint/README.zh-CN.md",
+    "checkpoint_helper_sha256": "db8464d7a75b6f1128270c2aac14322ee54092e5d484c36d77aeeb583b83a360",
+    "checkpoint_refusal_controls": 7,
+    "checkpoint_reuse_files": 9109,
+    "checkpoint_unique_payload_bytes": 26129903,
+    "checkpoint_unique_payload_files": 12,
+    "checkpoint_update_from_V144_status": "actual_direct_update_verified",
+    "current_fact_groups": {
+      "unified_goal_diagnostics": 12
+    },
+    "docs": "v24/bind-v145-docs/README.zh-CN.md",
+    "formal_sha256": "ed8954088a603062144dbb6125729db4045884305af896f97513a775c841f57e",
+    "fresh_install_actual_atomic_update_from_exact_V144": true,
+    "last_independently_verified_user_checkpoint": "V145",
+    "old_full_history_payload_verified": false,
+    "platform": "Linux x86-64 exact current scoped install",
+    "prior_V130_to_V144_chain_independently_verified_not_rerun_here": true,
+    "public_binary_download": false,
+    "receipt_sha256": "cc72dbbcf28db70afeceea93814b4f282554b07a3fdf99d6b69449e0912aab44",
+    "release": "V145",
+    "scope_sha256": "65646db6c29e403c314dc239242a6919ef09329f58065716ba49aa7d1a772017",
+    "selected_files": 9115,
+    "standard": "bind-0.1",
+    "user_delivery_status": "not_claimed_yet"
+  },
+  "prior_source_addon_v145": {
+    "docs": "v24/bind-v145-docs/START-HERE-V145.zh-CN.md",
+    "included_in_latest_verified_physical": true,
+    "language_standard_unchanged": true,
+    "revision": "V145",
+    "source": "v24/bind-public-cli-release-v145-next/bind"
   }
 }
