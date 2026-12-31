@@ -1,0 +1,54 @@
+{
+  "files": [
+    {
+      "bytes": 2451,
+      "mode": "0o644",
+      "path": "v24/bind-map-patch-library-research/Example.InventoryMapPatch@1.json",
+      "sha256": "dabef82d4679b421e93d988ab0f72a2b8416b936422386398151d33b9e539fad"
+    },
+    {
+      "bytes": 532,
+      "mode": "0o644",
+      "path": "v24/bind-map-patch-library-research/SOURCE.sha256",
+      "sha256": "a06857a774e00f605e69b18856d2e256f5b530e24609035139ba63985b29d5b2"
+    },
+    {
+      "bytes": 26078,
+      "mode": "0o644",
+      "path": "v24/bind-map-patch-library-research/args.json",
+      "sha256": "784a05c7438a883a34f55ea36555a710f8ea261e5cb64dd3be49c9c48bd38b93"
+    },
+    {
+      "bytes": 202423,
+      "mode": "0o644",
+      "path": "v24/bind-map-patch-library-research/fixtures.json",
+      "sha256": "61d928197db224b4dc05a043c8b348dbcdf598d891781312fa7783c310ecb5f3"
+    },
+    {
+      "bytes": 12387,
+      "mode": "0o644",
+      "path": "v24/bind-map-patch-library-research/generate_and_oracle.py",
+      "sha256": "34208d3be591b6b64b949fac3192153d73c893710c426c7704df2c81601baa06"
+    },
+    {
+      "bytes": 164,
+      "mode": "0o644",
+      "path": "v24/bind-map-patch-library-research/library.lock.expected.json",
+      "sha256": "dc271654830a5cbb7a3050af7d3349c65baa8f5ad6007bceeca464c39a8c4213"
+    },
+    {
+      "bytes": 8233,
+      "mode": "0o644",
+      "path": "v24/bind-map-patch-library-research/library/Bind.Data.MapPatch@1.json",
+      "sha256": "0b677499f68f45bd5860cacd927eaea0786d23917b674327895db2b337da5ab9"
+    },
+    {
+      "bytes": 70176,
+      "mode": "0o644",
+      "path": "v24/bind-map-patch-library-research/policy.draft.json",
+      "sha256": "9060829fcb3c407bd2eaf1c0a78acdb151cb9b267a436a3df2003a8af1374188"
+    }
+  ],
+  "scope": "Exact own external MapPatch source and synthetic independent model; no installed catalogue claim, authority or full executable toolkit.",
+  "standard": "bind-0.1"
+}

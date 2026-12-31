@@ -8,6 +8,8 @@ Bind is an object-graph programming language for readable human code and stable,
 
 **V153 当前有限实测工具链（独立最终导航通过）：** [导览声明修正与代表性复验](v24/bind-v153-unified-toolchain/README.zh-CN.md)。修正四字段归组，不改解析器、上限或底层；目录105、1纯根检查、Gate1/保存后1次普通运行；O2两路径共4对象、2拒绝、3项旧控制、2新链接及4574原生结果，五项最终只读导航与14项本次事实均独立核验。匹配收据、13615实物文件核验通过；原 V152 导览 HOLD 与首次收据权限拒绝历史保留。V153 更新包、辅助脚本与说明已私下交付（尚未验证全新目录实际应用），V151 为已交付历史版本，无公开机器包或全语言成熟/性能声明。[十四项目标](v24/docs/GOAL-MAP-V153.zh-CN.md)。
 
+**独立普通库源码研究（未进入当前安装目录）：** [MapPatch 批量值修改](v24/bind-map-patch-library-research/README.zh-CN.md)，4 个具体类型根、38 例 source/独立 IR、另新合成 Gate7 与7次保存后运行实际独立核验；无生产授权或外部事务保证。
+
 **V152 历史有限实际执行源码预览（导航 HOLD）：** [IPv6 与 signed i64 LLVM](v24/bind-v152-unified-toolchain/README.zh-CN.md)；105目录、IPv6六入口原检查、合成 Gate8 与8次普通运行；signed20个对象、6拒绝、分开3项旧编译，10个真实新链接、22870条原生结果（安装与本机各11435）均核验。底层实际收据和13050实物文件通过，指南事实声明28>24导致实际投影 HOLD，native/start 未执行。当时稳定导航为已私下交付 V151；[原十四目标新增证据](v24/docs/GOAL-MAP-V152.zh-CN.md)。无 V152 私下交付、公开机器包或性能优势宣称。
 
 **V151 历史实测源码（独立实际核验，已私下交付的历史版本）：** [有限直接因果候选](v24/bind-v151-unified-toolchain/README.zh-CN.md)。8例当前 source/IR 对照，6冲突2匹配，当前8/24关系解析匹配，其余16 UNKNOWN；唯一分离候选通过原 Gate8 和8例24/24关系，三项实际保守控制 UNKNOWN。候选未经接受，无新 Pin 或 CAS。最终收据、12476个实物文件、三项实际只读导航独立核验通过。V150 已私下交付，V151 已私下交付，无公开机器包。
