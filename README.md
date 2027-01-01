@@ -16,6 +16,7 @@
 
 - **[第一次使用 Bind（零基础）](v24/START-HERE.zh-CN.md)**：安装核验、Hello、自己写程序、查节点、提交一次修改并运行。
 - **[AI 从这里开始](AI-START.md)**：图查询、稳定身份、小提交、准确新 Pin。机器可读入口：[AI-ROUTES.json](AI-ROUTES.json)。
+- **[从 GitHub 自己构建并运行（零基础）](v24/bind-v158-public-source-learning/README.zh-CN.md)**：真实公开 V158 对应学习版、本机编译、Hello、图节点小提交和公开泛型库。
 - **[当前工具与使用路线](CURRENT-TOOLS.md)**：如何选择真实工具包，只有公开源码时怎样本机构建。
 - **[开发记录与验证范围](DEVELOPMENT-HISTORY.md)**：版本演进、真实工程和研究证据，与用户教程分开。
 
@@ -63,7 +64,7 @@ Bash has a built-in command called bind. Always invoke the actual executable via
 
 - [First-program guide (Chinese)](v24/START-HERE.zh-CN.md)
 - [AI graph-first entry](AI-START.md) and [machine-readable routes](AI-ROUTES.json)
-- [Public source learning route](v24/bind-source-local-bootstrap-draft/README.zh-CN.md)
+- [Public source learning route (build from GitHub)](v24/bind-v158-public-source-learning/README.zh-CN.md)
 - [Development history and evidence](DEVELOPMENT-HISTORY.md)
 
 Current public source is experimental, not a mature cross-platform installation. See [LICENSE](LICENSE).

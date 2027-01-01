@@ -6,7 +6,7 @@
 
 用户入门：[第一次写程序](v24/START-HERE.zh-CN.md)。AI 短路线：[AI-ROUTES.json](AI-ROUTES.json)。当前版本与支持范围从 [当前工具](CURRENT-TOOLS.md) 和实际 project doctor / guide 确认。
 
-**本机源码学习的新图操作：** [已实际验证的图查询、运算符操作及绝对路径修复](v24/bind-graph-first-workflow-v2-update/README.zh-CN.md)。只在实际独立源码更新器成功、以该入口新建工程后，才使用 standard-definitions / standard-edit-options / standard_replace_operator_v1；V154 已具备下文有限普通图入口，旧版不默认迁移。
+**只有公开 GitHub 源码？** [从真实公开源码自己构建 V158 对应学习版](v24/bind-v158-public-source-learning/README.zh-CN.md)。实际 GCC14.2 构建、Hello、图节点不变的比较操作 r2、独立门禁及公开 MapPatch 具体记录3案例通过；使用实际本机构建证明、locator 和 local-pin，不冒充正式安装，不自动迁移旧工程。
 
 [语言速查](LANGUAGE-REFERENCE.md)：选择可表达的实际语法、类型和运算，不凭 Python 习惯猜 Bind 语法。
 
@@ -134,7 +134,7 @@ V154 是 Bind 0.1 的工具增强，不是新语言标准。以下仅适用于 *
 ## 1. 判定使用哪种真实入口
 
 - **已取得并核验的正式 Linux x86-64 工具包：** 最新公开使用范围以[当前工具说明](CURRENT-TOOLS.md)和实际已核验工具中的 doctor/guide 为准；历史实现索引不是当前入口。当前正式记录为 V157：相邻私下更新已在独立新目录实装，15,911文件、五导览、Hello；新增真实单文件可读泛型 use 与有限目标探索和修复实际证明；GitHub 没有公开完整机器包。标准仍为 Bind 0.1。
-- **只有公开仓库：** [源码学习入口](v24/bind-source-local-bootstrap-draft/README.zh-CN.md) 是已在已有精确公开 Git 对象库/GCC 14.2 上完成首程序的独立投影，不是正式安装。2027-01-01 已在全新公开完整 Git 克隆 cd265cb4、GCC 14.2 上实际运行 Hello 与一个图优先的算数节点编辑；这仍是固定 V145 源码学习入口。公开 bootstrap 固定投影为 V145 自建源码，不等同当前正式工具包。只用实际生成的 CLI、本机构建证明、locator 和本地 Pin。不得借正式安装的 Pin 或把旧物料伪装成新安装。
+- **只有公开仓库：** [真实可复现的 V158 源码学习入口](v24/bind-v158-public-source-learning/README.zh-CN.md)，从完整公开 Git 克隆本机构建、首次运行、稳定图修改、明确库目录和独立规则。已实际以 GCC14.2 编译复现，不是正式 V159 安装。只用实际本地证明、locator 和 local-pin，不使用正式安装 Pin 或伪造安装清单。
 - 若已有工程，保持实际原工作区及其核心、规则、库锁和权限；不能以历史文档中另一个版本替换。当前 V157 工具包的核验方式（在真实工具包根目录，非 GitHub checkout）：
 
 ```sh
@@ -234,7 +234,7 @@ python3 -c 'import json; p=json.load(open("preview.json")); print(p["ok"],p["pre
 
 ## 4. 本机源码构建的工程是另一个路线
 
-先完成[原本机源码预览的构建/Hello 指南](v24/bind-source-local-bootstrap-draft/README.zh-CN.md)。仅使用它实际生成的绝对 CLI，原 `locator.json`、本地 `pin.json` 及实际构建证明。创建新本机工程时实际原 `project source-local plan` 需要文本、独立规则、真实 attestation 路径和其构建回执的 SHA、显式新目录和审核输出；只有源码预览时应使用显式真实 `--library-dir`（无库用真实空目录）；`--library-lock` 若指定须与目录配对，不凭空填。实际命令参数：
+先完成[实际 V158 本机源码学习构建/Hello 指南](v24/bind-v158-public-source-learning/README.zh-CN.md)。仅使用它实际生成的绝对 CLI，原 `locator.json`、本地 `pin.json` 及实际构建证明。创建新本机工程时实际原 `project source-local plan` 需要文本、独立规则、真实 attestation 路径和其构建回执的 SHA、显式新目录和审核输出；只有源码预览时应使用显式真实 `--library-dir`（无库用真实空目录）；`--library-lock` 若指定须与目录配对，不凭空填。实际命令参数：
 
 ```sh
 "$BIND" project source-local plan --text-source main.bind --rules-text rules.bind --attestation "$ATTESTATION" --attestation-sha256 "$ATTESTATION_SHA" --library-dir "$LIBDIR" --directory "$NEW_DIR" --review local-review.json > local-plan.json

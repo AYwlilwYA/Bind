@@ -24,7 +24,7 @@ python3 -I -S -B "$KIT/verify-scoped-kit.py"
 
 核验全部成功，doctor 明确显示对应版本后才继续。不要修改核验文件。始终用绝对路径或 `"$BIND"` 运行，不能用裸 bind。工具显示的 start_command / commit_command 若首词为裸 bind，只把首词换成 `"$BIND"`；如首词已经是绝对可执行路径，确认它是同一个 BIND 后原样使用。其余参数保持原样，决不把工具生成的字符串不经阅读直接 eval。
 
-如果你只有 GitHub 源码，而非已核验的独立 Linux 工具包，请阅读[公开源码学习路线](bind-source-local-bootstrap-draft/README.zh-CN.md)。源码路线不是正式安装、不能替换安装核心。
+如果你只有 GitHub 源码，而非已核验的独立 Linux 工具包，请阅读[真实公开源码本机学习路线](bind-v158-public-source-learning/README.zh-CN.md)。源码路线不是正式安装、不能替换安装核心。
 
 ## 1. 先认识图：不是给 AI 一堆文件
 
@@ -274,143 +274,11 @@ def main(base: Param("patch", "base"), changes: Param("patch", "changes")) -> Re
 
 ## 6. 只有 GitHub 源码：先走本机学习路线
 
-当前公开仓库不提供完整的预编译安装包。这条独立路线只建立自己的源码学习项目，不能冒充 V157 正式安装，也不能拿它替换已有工作区的核心或 Pin。Linux x86-64、Python 3.11+、Git、GCC/G++、make、patch、sh、zlib 开发文件和静态库要事先准备好；编译过程建议另有至少 2 GiB 磁盘空间和 4 GiB RAM。不同系统的依赖安装不在此教程的实际验证范围内。
+**目前公开仓库提供一个已实际运行验证的源码学习入口：** [从 GitHub 自己构建 Bind、写出第一个程序](bind-v158-public-source-learning/README.zh-CN.md)。
 
-在 Linux 终端复制以下整块命令（bind-public 和 bind-learning 都必须是尚不存在的目录）：
+只需 Linux x86-64/WSL、完整 Git clone、Python 和 C/C++ 构建工具。按三步教程检查公开对象、本机构建、阅读两条独立练习规则，确认后得到 Hello, Bind!。之后可以查询真实图，选择节点修改及提交，使用新版 Pin。真实公开 V158 源码、原97输入本地核心构建、保持稳定身份的比较操作 r2、错误规则拒绝、公开 MapPatch 具体泛型记录3案例均已实际验证。
 
-~~~bash
-set -eu
-cd "$HOME"
-git clone https://github.com/AYwlilwYA/Bind.git bind-public
-cd "$HOME/bind-public/v24/bind-source-local-bootstrap-draft"
-printf '%s  %s\n' \
-  90377c487126c86c3defff1525c6d4efc125b27f44d81d2b2d59584f9ddfe000 bootstrap_bind.py \
-  6f6d0693249c8e24951baf4c5a862905098c9504d1ff884354820b09b54a96ec BOOTSTRAP-SOURCES.json | sha256sum -c -
-python3 -I -S -B bootstrap_bind.py \
-  --checkout "$HOME/bind-public" --directory "$HOME/bind-learning" \
-  --cc /usr/bin/gcc --cxx /usr/bin/g++
-~~~
-
-任何一步失败先停。脚本先核对精确公开源码，再构建本机核心；它会显示两条独立示范规则，只有你读完并输入 ACCEPT 才会建自己的新练习图并执行。成功后应看到 Hello, Bind!。这表示实际执行了返回文字的纯函数。不是安装了较新的正式工具包，也没有自动接受其他项目的规则。
-
-如果只想取出和核验公共源码而**不编译和运行**，学习脚本可使用 --materialize-only（另选全新的输出目录）。它不会产生已接受项目。
-
-如果完整学习脚本已经成功建立图，实际工具程序在 bind-learning/source/bind-public-cli-release-v145-next/bind，这个路径是学习投影内部的源文件版本，不等于当前正式 V157。它使用自己的本机 locator 和 Pin，不能用前文普通安装工作区命令直接替代。
-
-继续使用真实本机图，先设定准确路径，再运行：
-
-~~~bash
-export LEARN="$HOME/bind-learning"
-export BIND="$LEARN/source/bind-public-cli-release-v145-next/bind"
-export LOCATOR="$LEARN/work/project/locator.json"
-export PIN="$LEARN/work/project/pin.json"
-export PYTHONDONTWRITEBYTECODE=1
-cd "$LEARN/work"
-"$BIND" project source-local run --locator "$LOCATOR" --local-pin "$PIN" \
-  --args-text "$LEARN/work/args.bind"
-~~~
-
-本机图接下来的查询和小修改使用同一 locator / 当前 local-pin，见 [本机编辑教程](bind-v117-source-local-text-edit/README.md)（历史实测、将其中裸 bind 换成 "$BIND"）。普通本机文本投影的单值变化与任意结构变化必须区别。进一步的编译、库依赖条件及完整验证范围见 [公开源码学习说明](bind-source-local-bootstrap-draft/README.zh-CN.md)。已实际从全新公开完整 Git 克隆（cd265cb4）使用 GCC 14.2 运行上述源码脚本，明确审阅两条练习规则后返回 Hello, Bind!；已有精确对象库还验证过两库工程。并非正式 V157 安装。
-
-### 用新建的本机图完成一次真正的节点提交
-
-这不是上面的 Hello 工程（它没有可改的整数常量）。新建独立练习目录，复用刚刚得到的本机核心。先安装已验证的图优先源码更新，再用新 CLI 建自己的练习（不覆盖旧工程）：
-
-~~~bash
-cd "$HOME/bind-public/v24/bind-graph-first-workflow-v2-update"
-python3 -I -S -B apply_source_update.py --source "$LEARN/source" --output "$LEARN/source-graph-first-v2"
-export BIND="$LEARN/source-graph-first-v2/bind-public-cli-release-v145-next/bind"
-~~~
-
-接着：
-
-~~~bash
-set -eu
-export P="$LEARN/work/my-first-graph"
-mkdir "$P"
-cd "$P"
-~~~
-
-先写两个小草案。main 接受 a 和 b 两个整数：如果 a 小于 0 返回 b，否则返回 a+b；三条独立规则是手工提供的正确答案。
-
-~~~bash
-cat > main.bind <<'EOF'
-def main(a: i64, b: i64) -> i64:
-    if a < 0:
-        return b
-    return a + b
-EOF
-cat > rules.bind <<'EOF'
-case("negative", a=-2, b=5, expected=5)
-case("zero", a=0, b=5, expected=5)
-case("one", a=1, b=5, expected=6)
-EOF
-~~~
-
-原构建证明和库目录来自实际成功的学习脚本。继续：
-
-~~~bash
-A="$LEARN/work/local-core/attestation.json"
-H=$(sha256sum "$A" | cut -d' ' -f1)
-"$BIND" project source-local plan --text-source "$P/main.bind" --rules-text "$P/rules.bind" \
-  --library-dir "$LEARN/work/libraries" --attestation "$A" --attestation-sha256 "$H" \
-  --review "$P/review.json" --directory "$P/accepted" > "$P/plan.json"
-python3 -c 'import json; d=json.load(open("plan.json")); print(d["entry"]); print(d["independent_rules_readable"])'
-~~~
-
-确认规则确实是以上三个独立答案后，以下才是接受该练习的命令。不要在未审阅的实际业务工程中照搬批准动作。
-
-~~~bash
-H=$(python3 -c 'import json; print(json.load(open("plan.json"))["review_sha256"])')
-"$BIND" project source-local start --review "$P/review.json" --accept-reviewed-rules \
-  --review-sha256 "$H" --directory "$P/accepted" > start.json
-LOC="$P/accepted/locator.json"
-PIN="$P/accepted/pin.json"
-~~~
-
-以后不再改 main.bind；向已接受图查当前函数和节点。下面程序从真实 plan 中读函数 ID，再请求其局部节点清单、查条件的常量节点（不预设节点编号）。
-
-~~~bash
-python3 - <<'PY'
-import json
-p=json.load(open("plan.json"))
-with open("query.json","x") as f:
-    json.dump({"relation":"node-list","definition_id":p["entry"],"cursor":0,"max_bytes":8192},f)
-PY
-"$BIND" project source-local query --locator "$LOC" --local-pin "$PIN" --request-file query.json > nodes.json
-python3 - <<'PY'
-import json
-p=json.load(open("nodes.json"))
-n=[n for n in p["nodes"] if n["path"]==["body",0,"cond","args",1]]
-assert p["next_cursor"] is None and len(n)==1
-with open("node-query.json","x") as f:
-    json.dump({"relation":"node","node_id":n[0]["node_id"],"max_bytes":8192},f)
-PY
-"$BIND" project source-local query --locator "$LOC" --local-pin "$PIN" --request-file node-query.json > node.json
-python3 - <<'PY'
-import json
-n=json.load(open("node.json"))["node"]
-print(n["node_id"],n["value"])
-assert n["value"]=={"op":"const","value":0}
-with open("edit.json","x") as f:
-    json.dump({"op":"standard_replace_leaf_v1","node_id":n["node_id"],"old_node_sha":n["node_sha"],"value":{"op":"const","value":1}},f)
-PY
-"$BIND" project source-local preview --locator "$LOC" --local-pin "$PIN" --request-file edit.json > preview.json
-python3 -c 'import json; p=json.load(open("preview.json"))["preview"]; print(p["status"]); print(p["change"])'
-~~~
-
-这是修改一个真实节点的提案；没有重写文本或整张图。检查实际变化是 0→1，预览为待执行候选而非已接受版本。明确接受本次练习修改后：
-
-~~~bash
-T=$(python3 -c 'import json; print(json.load(open("preview.json"))["preview"]["preview_token"])')
-"$BIND" project source-local commit --locator "$LOC" --local-pin "$PIN" --request-file edit.json \
-  --preview-token "$T" --next-pin "$P/pin2.json" > commit.json
-printf '%s\n' 'args(a=1, b=5)' > input.bind
-"$BIND" project source-local run --locator "$LOC" --local-pin "$P/pin2.json" --args-text input.bind > run.json
-python3 -c 'import json; print(json.load(open("run.json"))["core"]["value"])'
-~~~
-
-输出 6。已经接受新版本，后续使用 pin2.json 而非旧 PIN。以上核心操作在一次真正全新公开完整 Git 克隆的固定 V145 源码学习工具（GCC 14.2）上实际成功：12 个稳定节点、0→1 提交第 2 版、旧 Pin 被 E_STALE 拒绝；将同节点 1→2 会使 one 规则失败，原 commit 返回 E_VALIDATOR、没有生成 pin3，已接受第 2 版仍返回 6。此处只证明这个实际小例子，不是任意结构编辑或 V157 正式安装验收。
+它不是正式 V159 工具包，也不是预编译公开安装。只操作真实本机生成的学习版和 locator / local-pin；正式原生 C ABI、LLVM 等安装能力不能借本机源码证明宣称。有关最早源码学习实现的历史记录请在开发历史查阅，不必先读。
 
 ## 13. 已接受程序图直接编译供 C 使用
 

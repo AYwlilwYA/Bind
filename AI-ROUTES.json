@@ -10,8 +10,8 @@
     "canonical_pointer": "CURRENT-TOOLS.md (public user guide; exact actual tool/receipt via doctor/guide)",
     "rule": "先读当前公开工具说明并按所持真实工具运行 doctor/guide，核对对应版本；历史实现索引不用于选当前工具。不得从版本号猜路径或把源候选冒充安装。",
     "binary_download": false,
-    "local_source_docs": "v24/bind-source-local-bootstrap-draft/README.zh-CN.md",
-    "local_source_fixed_preview": "公开 bootstrap 固定 V145 源投影，与当前正式 V159 工具链分开；第二次源码更新另见图优先指南；不猜路径。"
+    "local_source_docs": "v24/bind-v158-public-source-learning/README.zh-CN.md",
+    "local_source_fixed_preview": "真实可复现公共源码学习 V158 对应源码和原本机证明，已实际 GCC14.2 build/Hello/r2 graph/typed MapPatch。与正式 V159 工具包分开，非正式安装；不伪造安装清单。"
   },
   "shell": {
     "variable": "BIND",
@@ -146,7 +146,7 @@
     ]
   },
   "source_local": {
-    "guide": "v24/bind-source-local-bootstrap-draft/README.zh-CN.md",
+    "guide": "v24/bind-v158-public-source-learning/README.zh-CN.md",
     "cold_plan": [
       "{BIND}",
       "project",
@@ -186,7 +186,9 @@
       "standard-ports",
       "standard-refs",
       "node",
-      "node-list"
+      "node-list",
+      "standard-definitions",
+      "standard-edit-options"
     ],
     "preview": [
       "{BIND}",
@@ -248,7 +250,14 @@
       "--local-pin",
       "{LOCAL_PIN}"
     ],
-    "entry_field": "core.entry (or actual reviewed plan entry)"
+    "entry_field": "core.entry (or actual reviewed plan entry)",
+    "verified_public_projection": {
+      "projector": "v24/bind-v158-public-source-learning/projector.py",
+      "overlay_map": "v24/bind-v158-public-source-learning/overlay-map.json",
+      "map_sha256": "beadd6afc0d498e9a22af3eedb4462b0fa4f82c165ad3b41960c11d74a55ebfa",
+      "scope": "full public Git current V158 selected source; real local build/Hello, stable comparison edit r2 and explicit local library MapPatch closed record three tests; no installed or native target claim",
+      "test": "v24/bind-v158-public-source-learning/graph_typed_test.py"
+    }
   },
   "query_examples": {
     "definition": {
