@@ -75,4 +75,4 @@
 - `E_PIN_PUBLISH_AFTER_COMMIT` / `E_POSTCOMMIT` / `E_LOCAL_COMMIT_UNCONFIRMED` 或丢失回执：可能已提交，禁止盲重试。正式在实际工作区读取当前 Pin；本机按实际返回的只读 recovery locator 执行 `project source-local read --locator "$RECOVERY"`，不能用恢复 locator 编辑。无法确认就保留 UNKNOWN。
 - 旧命令 `program` / `new_program` 定义曾有差异：正式 graph commit 和本机 source-local commit 的 `program` 为新 Pin，旧正式 text commit 的 `program` 是旧 Pin、`new_program` 是新 Pin。优先实际成功发布的 `--next-pin` 文件及确认后的 `head_program`（若提供），预览不是头。
 
-**更多资料：** [运算、类型、循环与语法速查](LANGUAGE-REFERENCE.md) · [机器可读命令路线](AI-ROUTES.json) · [工具选择](CURRENT-TOOLS.md)。默认 `--help` 和精确子命令 `--help` 即可，无需 `--help-full` 历史清单。完整回执保存到文件，AI 只读取当前任务需要的字段。历次内部工程演进与历史试验移至[开发记录](DEVELOPMENT-HISTORY.md)与[历史工具范围](DEVELOPMENT-TOOLS-HISTORY.md)，不是入门必读。
+**更多资料：** [运算、类型、循环与语法速查](LANGUAGE-REFERENCE.md) · [机器可读命令路线](AI-ROUTES.json) · [工具选择](CURRENT-TOOLS.md)。默认 `--help` 和精确子命令 `--help` 即可，无需 `--help-full` 历史清单。完整回执保存到文件，AI 只读取当前任务需要的字段。 可选使用[简洁回执工具](v24/bind-brief/README.zh-CN.md)，小型 query 仍可直接调用原 CLI。历次内部工程演进与历史试验移至[开发记录](DEVELOPMENT-HISTORY.md)与[历史工具范围](DEVELOPMENT-TOOLS-HISTORY.md)，不是入门必读。

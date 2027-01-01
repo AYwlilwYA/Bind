@@ -18,6 +18,7 @@
 - **[已有项目：直接按稳定节点修改图（V168 公开源码）](v24/bind-v168-public-source-learning/EXPRESSION.zh-CN.md)**：查询表达式和端口、提交结构操作，类型正确但业务错误的候选被独立规则拒绝；公开 V168 全新本机构建并实际复验，非正式安装。
 - **[改一次私有函数签名，同步跨模块调用（V169 公开图工具）](v24/bind-v169-local-signature-recipe/README.zh-CN.md)**：精确参数配方、稳定调用身份、独立规则；公开投影复用真实 V168 新构建核心，不是正式 V169。
 - **[图形工作台：打开图、选节点、预览和提交](v24/bind-v170-local-graph-studio/README.zh-CN.md)**：本机源码扩展，真实 HTTP/CLI 与 JavaScript 模拟 DOM 已通过；真实浏览器渲染和正式安装待验证。
+- **[可选简洁回执工具](v24/bind-brief/README.zh-CN.md)**：原 CLI 完整回执原样保存，日常 plan/preview/commit 摘要更短。
 - **[AI 从这里开始](AI-START.md)**：图查询、稳定身份、小提交、准确新 Pin。机器可读入口：[AI-ROUTES.json](AI-ROUTES.json)。
 - **[公开源码多模块教程（V167 源码学习路径）](v24/bind-v167-public-source-learning/README.zh-CN.md)**：实际公开源码投影、四模块双标准库、稳定节点编辑，从完整公开 Git 全新本机构建及实际单/多模块复验通过；非正式 V167 全工具包。
 - **[从 GitHub 自己构建并写第一个程序（零基础）](v24/bind-v165-public-source-learning/README.zh-CN.md)**：当前已实际本机构建验证的 V165 公开源码、本机编译、Hello、两数相加和真实双库图编辑。不冒充正式安装。
@@ -30,6 +31,9 @@
 ## 当前版本与示例
 
 - **[用 Bind 维护自己的编译器](v24/bind-mother-compiler-maintenance/MAINTENANCE.md)**：五包 118 定义的历史母编译器真实图编辑，原 19,731 个节点身份保留，两个类型检查错判修复。仅源图示例，不是全自举或新工具包。
+
+- [不可变 Map 的差异、更新与撤销](v24/bind-map-patch-plan-library-research/README.zh-CN.md)：@2 独立纯值库源码，显式锁或本机源码实际复验，未收录到正式目录。
+- [母编译器生成的四个目标实际原生运行](v24/bind-mother-compiler-maintenance/NATIVE-TARGETS.md)：生成 C++ 再经 GCC 14.2 运行 Linux AMD64 ELF，有限目标，不是完整自举。
 
 - [V167：C 结构体/数组补零双向转换、公开源码多模块开发](v24/bind-v167-c-partial-initializers/README.zh-CN.md)。
 

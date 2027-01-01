@@ -1,0 +1,1 @@
+{"after":{"apple":{"quantity":110,"revision":10,"status":"active"},"date":{"quantity":104,"revision":4,"status":"active"},"tea":{"quantity":103,"revision":3,"status":"储备"}},"before":{"apple":{"quantity":101,"revision":1,"status":"active"},"beans":{"quantity":102,"revision":2,"status":"active"},"tea":{"quantity":103,"revision":3,"status":"储备"}}}

@@ -75,3 +75,9 @@
 
 - G03/G04：公开[本地图工作台](../bind-v170-local-graph-studio/README.zh-CN.md)，真实 HTTP/CLI 57 项通过，JavaScript 模拟 DOM 通过，真实浏览器渲染和正式安装待验证。
 - G14：[五包 118 定义的历史母编译器](../bind-mother-compiler-maintenance/MAINTENANCE.md)真实图维护，原 19,731 个节点身份保留、61 新增，原独立规则通过，三个合法目标完整编译描述不变、两项原错判正确拒绝，实际提交后复验通过。未证明目标机器程序执行、现代全自举或大型独立项目长期维护。
+
+### V171 公开源码进展（正式工具包仍为 V169）
+
+- G08：[MapPatch@2](../bind-map-patch-plan-library-research/README.zh-CN.md) 纯值差异生成、正向与反向补丁，正式显式锁与本机构建两路各 Gate 5 与 11 次保存运行实际通过；未正式目录收录。
+- G02/G03/G14：[可选简洁回执](../bind-brief/README.zh-CN.md) 两路真实 plan、preview、commit、拒绝和运行通过，原图与原回执不变。
+- G14：[历史母编译器四个目标](../bind-mother-compiler-maintenance/NATIVE-TARGETS.md) 真实生成 C++ 后经 GCC 14.2 生成并实际运行 Linux AMD64 ELF；不是直接机器码后端或完整自举。
