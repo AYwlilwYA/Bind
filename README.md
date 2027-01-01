@@ -36,7 +36,9 @@
 
 **正常图开发升级：** [V160 多文件泛型、签名配方、普通分支观察](v24/bind-v160-ordinary-graph-workflow/README.zh-CN.md) · [V160 历史目标状态](v24/bind-v160-ordinary-graph-workflow/GOAL-STATUS.md)。
 
-**最新普通开发增强：** [V161 图签名同步、唯一索引库与 C 多文件互转](v24/bind-v161-index-studio-c-roundtrip/README.zh-CN.md) · [十四项长期目标的实际进度](v24/bind-v161-index-studio-c-roundtrip/GOAL-STATUS.md)。
+**最新普通开发增强：** [V161 图签名同步、唯一索引库与 C 多文件互转](v24/bind-v161-index-studio-c-roundtrip/README.zh-CN.md) · [V161 历史目标状态](v24/bind-v161-index-studio-c-roundtrip/GOAL-STATUS.md)。
+
+**最新普通开发增强：** [V162 多模块库存应用、标准库自动锁、独立有序流程修复](v24/bind-v162-multimodule-catalogue-ordered-goal/README.zh-CN.md) · [十四项目标实际进度](v24/bind-v162-multimodule-catalogue-ordered-goal/GOAL-STATUS.md) · [简洁审核与稳定图查询](v24/bind-v162-multimodule-catalogue-ordered-goal/GRAPH-REVIEW-WORKFLOW.zh-CN.md)。
 
 ## 一个小程序
 

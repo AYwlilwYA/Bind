@@ -11,7 +11,7 @@
     "rule": "先读当前公开工具说明并按所持真实工具运行 doctor/guide，核对对应版本；历史实现索引不用于选当前工具。不得从版本号猜路径或把源候选冒充安装。",
     "binary_download": false,
     "local_source_docs": "v24/bind-v158-public-source-learning/README.zh-CN.md",
-    "local_source_fixed_preview": "真实可复现公共源码学习 V158 对应源码和原本机证明，已实际 GCC14.2 build/Hello/r2 graph/typed MapPatch。与正式 V161 工具包分开，非正式安装；不伪造安装清单。"
+    "local_source_fixed_preview": "真实可复现公共源码学习 V158 对应源码和原本机证明，已实际 GCC14.2 build/Hello/r2 graph/typed MapPatch。与正式 V162 工具包分开，非正式安装；不伪造安装清单。"
   },
   "shell": {
     "variable": "BIND",
@@ -357,7 +357,7 @@
       "DEVELOPMENT-TOOLS-HISTORY.md"
     ]
   },
-  "verification_boundary": "V161 exact selected private fresh update 18252 files. Real HTTP backend signature recipe and static served DOM contract only, new browser runtime not validated. Data.Index generic explicit bounded 1024 entries; three C11 TU closed embedded long-array import, stable node edit, reverse and actual C+UBSan/source/IR/reimport. Public V158 learning build distinct, not universal C or general maturity.",
+  "verification_boundary": "V162 exact private fresh 18839 files. Ordinary real four-module pure project automatic exact catalogue lock and 256/64 application, stable N207 edit with actual Gate12 at both revisions, original independent signed ordered guard candidate Gate2 plus two actual context matches, explicit synthetic commit and stale signed origin refusal. Read-only local two queries exact N208/N207 on r1. Public V158 source learning distinct; no general maturity or browser visual claims.",
   "verified_local_graph_first_update": {
     "docs": "v24/bind-graph-first-workflow-v2-update/README.zh-CN.md",
     "status": "actual_fixed_v145_v2_local_source_new_project_only_not_v153_installed",
@@ -609,6 +609,32 @@
       "source_dialect": "c11",
       "source_abi": "lp64-signed-char",
       "scope": "same exact 2-8 adjacent TUs + common header, fixed embedded long array and bounded nonescaping borrow; real AST/checked graph, no arbitrary pointer ABI"
+    }
+  },
+  "edition_v162_only": {
+    "multimodule_catalogue": {
+      "argv": [
+        "project",
+        "plan",
+        "--text-source",
+        "{MODULE_MANIFEST}",
+        "--rules-text",
+        "{INDEPENDENT_RULES}",
+        "--review",
+        "{NEW_REVIEW}"
+      ],
+      "scope": "exact installed pure declared library closure, original resolved lock and approved independent rules; explicit manual lock+directory still works, no automatic grants"
+    },
+    "local_graph_lookup": {
+      "relations": [
+        "standard-definition",
+        "node-list"
+      ],
+      "scope": "same exact current Pin and DefID, canonical structure/path/node SHA equality, one exact match; no editing or approval"
+    },
+    "ordered_guard_repair": {
+      "family": "incoming-literal-ordered-guard-v1",
+      "scope": "original independently signed ordinary direct-context target, 2-4 actual incoming i64 constants including current, ge/gt/le/lt; exact candidate original Gate and source/IR context, never automatic commit/target migration"
     }
   }
 }

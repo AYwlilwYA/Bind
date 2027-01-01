@@ -239,3 +239,7 @@ def main(base: Param("patch", "base"), changes: Param("patch", "changes")) -> Re
 ## V161：泛型唯一键索引
 
 当前标准库新增 Bind.Data.Index@1::build 与 lookup，明确闭合泛型 T；重复键、缺失、超过1024条或128键长有明确 Error，原 Map 是持久 AVL，不增加底层语言原语。参见 [实际例子](v24/bind-v161-index-studio-c-roundtrip/START-HERE-V161.zh-CN.md)。
+
+## V162：普通多模块目录解析
+
+多个模块已有的明确 use 声明可直接由当前已安装纯库目录解析原精确依赖锁，无需自己拼装锁或源 JSON；不是新底层语法。图内定位和有序阈值修复使用原稳定图对象，不直接写初始文本。见 [实际当前工作流](v24/bind-v162-multimodule-catalogue-ordered-goal/GRAPH-REVIEW-WORKFLOW.zh-CN.md)。
