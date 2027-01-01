@@ -11,7 +11,7 @@
     "rule": "先读当前公开工具说明并按所持真实工具运行 doctor/guide，核对对应版本；历史实现索引不用于选当前工具。不得从版本号猜路径或把源候选冒充安装。",
     "binary_download": false,
     "local_source_docs": "v24/bind-source-local-bootstrap-draft/README.zh-CN.md",
-    "local_source_fixed_preview": "公开 bootstrap 固定 V145 源投影，与当前正式 V158 工具链分开；第二次源码更新另见图优先指南；不猜路径。"
+    "local_source_fixed_preview": "公开 bootstrap 固定 V145 源投影，与当前正式 V159 工具链分开；第二次源码更新另见图优先指南；不猜路径。"
   },
   "shell": {
     "variable": "BIND",
@@ -348,7 +348,7 @@
       "DEVELOPMENT-TOOLS-HISTORY.md"
     ]
   },
-  "verification_boundary": "V158 exact selected private fresh update 16489 files/4 receipt guides/Hello; actual accepted graph direct native product, C static/shared 315 each and 4 layout controls each, exact Gate3. Earlier V157 finite generic and goal proof remains scoped; separate source-learning route; no all inputs/general maturity.",
+  "verification_boundary": "V159 exact selected private fresh update 17071 files/4 receipt guides/Hello; actual ordinary accepted r2 signed i64 direct LLVM five levels 1750 cases per level and 3 invalid carriers. Earlier V158 product C ABI and V157 generic/goal proof remains scoped; not all inputs/general maturity.",
   "verified_local_graph_first_update": {
     "docs": "v24/bind-graph-first-workflow-v2-update/README.zh-CN.md",
     "status": "actual_fixed_v145_v2_local_source_new_project_only_not_v153_installed",
@@ -530,6 +530,30 @@
       "preconditions": "actual selected V158, exact current Pin, existing new output directory, new files, explicit alias=real primary DefID, original independent Gate",
       "publication": "if UNKNOWN after attempt inspect outputs; never blindly retry or overwrite",
       "limits": "not arbitrary C/C++ ABI, host grant, all input proof, optimization or cross platform"
+    }
+  },
+  "edition_v159_only": {
+    "ordinary_llvm": {
+      "argv": [
+        "project",
+        "compile",
+        "--pin",
+        "{PIN}",
+        "--target",
+        "freestanding-object",
+        "-O2",
+        "--output",
+        "{NEW_OBJECT}"
+      ],
+      "levels": [
+        "-O0",
+        "-O1",
+        "-O2",
+        "-O3",
+        "-Os"
+      ],
+      "scope": "actual current accepted ordinary standalone pure signed i64 checked schema1; supported add/sub/mul comparisons branches and bounded calls, original Gate/fuel/overflow semantics; direct LLVM machine ELF object, no C application source or embedded VM",
+      "limits": "not arbitrary arrays/records/C ABI or all input proof; no output overwrite; omitted level retains earlier target; if unknown after publication inspect outputs"
     }
   }
 }

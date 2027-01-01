@@ -10,6 +10,16 @@
 
 [语言速查](LANGUAGE-REFERENCE.md)：选择可表达的实际语法、类型和运算，不凭 Python 习惯猜 Bind 语法。
 
+## V159 普通已接受图直接 LLVM 五档优化
+
+在实际所持 V159 Linux 工具包的真实当前普通接受工程：
+
+~~~bash
+"$BIND" project compile --pin pin.json --target freestanding-object -O2 --output optimized/app.o
+~~~
+
+输出目录先建立，文件必须是新的。另可明确 -O0/-O1/-O3/-Os；省略 -O 保持原路线。仅支持有界纯 signed i64 函数图的加减乘、比较分支及调用。实际原 checked IR、当前 revision、原 Gate 和燃料错误保持，不生成业务 C 源码，不支持的范围拒绝；返回的 ABI/状态约定不是 V158 固定嵌套记录产品 ABI。参照 [实际范围与用法](v24/bind-v159-ordinary-llvm-update/README.zh-CN.md)。性能比较只限明确合成算例，不推论整语言。
+
 ## V158 已接受图直接生成 C ABI 原生库
 
 先查询当前真实 Pin 和主入口 DefID，普通单包纯同步固定 i64/Bool 与嵌套记录可用：

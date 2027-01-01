@@ -227,3 +227,7 @@ def main(base: Param("patch", "base"), changes: Param("patch", "changes")) -> Re
 ## V158：普通已接受图的固定产品原生出口
 
 这不是新增语法或底层原语。当前实际 V158 的 `project compile --target c-abi-native-product` 接收真实当前 Pin，明确导出主入口。对于有界 i64/Bool 与嵌套记录生成实际 ELF 动态库、静态库、对象和 C11 头文件；实际调用按生成布局、状态和标签，错误不覆盖输出。详见 [实际用法](v24/bind-v158-accepted-native-product/README.zh-CN.md)，不声称任意指针、C++、平台或优化。
+
+## V159：已有普通图的 LLVM 直接优化
+
+不新增语法或底层原语。明确 project compile --target freestanding-object -O2 可选择 -O0/-O1/-O2/-O3/-Os；直接从确切当前原 checked schema1 编译支持的纯有界 i64 函数图、加减乘和比较分支。机器码对象保留原错误与燃料；不支持图形拒绝，不自动降级。详见 [真实普通图优化](v24/bind-v159-ordinary-llvm-update/README.zh-CN.md)。

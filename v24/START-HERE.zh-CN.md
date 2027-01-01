@@ -1,6 +1,6 @@
 # 第一次使用 Bind：从零建立程序图
 
-> Bind 0.1 · V158。程序本体是图，不是文件。**只有 GitHub 源码，请直接去[第6节](#6-只有-github-源码先走本机学习路线)**；有实际核验 V158 工具包，按第0节开始。延续普通图开发、静态流程和原 MapPatch 库；新增普通已接受图的直接原生 C ABI 产品目标；先以实际匹配收据核对。安装身份与本次实际验证范围请以匹配的版本收据为准，不是成熟通用语言承诺。
+> Bind 0.1 · V159。程序本体是图，不是文件。**只有 GitHub 源码，请直接去[第6节](#6-只有-github-源码先走本机学习路线)**；有实际核验 V159 工具包，按第0节开始。延续普通图开发、静态流程和原 MapPatch 库；新增普通已接受有界 i64 图的直接 LLVM 优化目标；先以实际匹配收据核对。安装身份与本次实际验证范围请以匹配的版本收据为准，不是成熟通用语言承诺。
 
 ## 0. 先确认你使用的是真正的 Bind
 
@@ -16,7 +16,7 @@ type -a bind || true
 set -eu
 export PYTHONDONTWRITEBYTECODE=1
 export KIT="$PWD"
-export BIND="$KIT/bind-public-cli-release-v158-next/bind"
+export BIND="$KIT/bind-public-cli-release-v159-next/bind"
 test -x "$BIND"
 python3 -I -S -B "$KIT/verify-scoped-kit.py"
 "$BIND" project doctor
@@ -415,3 +415,7 @@ python3 -c 'import json; print(json.load(open("run.json"))["core"]["value"])'
 ## 13. 已接受程序图直接编译供 C 使用
 
 已有真实 V158 工具包时，[从已接受图直接生成原生库](bind-v158-accepted-native-product/README.zh-CN.md)；完整步骤和限制见 [V158 用户教程](bind-v158-accepted-native-product/START-HERE-V158.zh-CN.md)。不导出/重写整张图，不生成业务 C 源码。
+
+## 14. 已接受普通图的五级 LLVM 优化
+
+实际所持 V159 工具包可按 [普通图真实优化用法](bind-v159-ordinary-llvm-update/README.zh-CN.md) 使用；不改程序图，不生成业务 C 源码。原支持范围以实际匹配收据为准。

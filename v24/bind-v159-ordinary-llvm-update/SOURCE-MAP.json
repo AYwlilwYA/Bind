@@ -1,0 +1,35 @@
+{
+  "schema": "bind-v159-reviewed-source-overlay-v1",
+  "previous_release": "V158",
+  "current_release": "V159",
+  "files": [
+    {
+      "bytes": 9111,
+      "mode": "0o644",
+      "old_sha256": null,
+      "sha256": "50fc28f98316c16cde35872934e47fc9cf93fcd0a50c28411ef3101492440d2d",
+      "source": "llvm_lower_ordinary_i64_schema1.py"
+    },
+    {
+      "bytes": 14150,
+      "mode": "0o644",
+      "old_sha256": null,
+      "sha256": "0fc6bbdedaf61233bce9fc3a405640a3ee4cb06fa2c7bc129cba579be68f5a0e",
+      "source": "llvm_ordinary_schema1_o0_stack.py"
+    },
+    {
+      "bytes": 25124,
+      "mode": "0o644",
+      "old_sha256": null,
+      "sha256": "267e5cf5e31259815c17da9f92d18aa15cf612ac40eb122e5b785d660d7bf014",
+      "source": "project_llvm_schema1.py"
+    },
+    {
+      "bytes": 75419,
+      "mode": "0o644",
+      "old_sha256": "2a10a226dd5d35e4cc3a26e43842aa071438925e499f796b0ee307df065bf353",
+      "sha256": "9dfbbeaa9f5ad4de761eb36547402b642231996290c2deb58e166dd3da469185",
+      "source": "project_quickstart.py"
+    }
+  ]
+}
