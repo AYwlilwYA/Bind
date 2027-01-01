@@ -11,7 +11,7 @@
     "rule": "先读当前公开工具说明并按所持真实工具运行 doctor/guide，核对对应版本；历史实现索引不用于选当前工具。不得从版本号猜路径或把源候选冒充安装。",
     "binary_download": false,
     "local_source_docs": "v24/bind-v167-public-source-learning/README.zh-CN.md",
-    "local_source_fixed_preview": "实际公开 V167 512 文件投影与原真实 V165 本机认证核心组合验证，旧单文件兼容、四模块双库 Gate 和稳定节点更新。新的完整本机编译尚待再次验证，不冒充正式安装。"
+    "local_source_fixed_preview": "实际公开 V167 512 文件投影，97 原始构建输入全新 GCC/G++14.2 真实本机构建，核心/认证/VM/兼容输出逐字节复现原非正式本机核心；实际旧单文件、四模块双库规则及稳定节点更新通过。不冒充正式安装。"
   },
   "shell": {
     "variable": "BIND",
@@ -317,7 +317,7 @@
       "feature_commit": "9c583e0d2170ef3bf7c076928b98e48038ca77ee",
       "projector": "v24/bind-v167-public-source-learning/projector.py",
       "overlay_chain_sha256": "95ace3b74da756d7e561b3b692fd135b0893fd43670b7a2d4096e6009621d3b4",
-      "scope": "512 exact source, 97 original build inputs, actual old attested local core current projection. Fresh compiler rebuild pending."
+      "scope": "512 exact public source, 97 original build inputs; actual fresh GCC/G++14.2 local core rebuilt byte-identical prior nonofficial core; real single and multi workflow actual validation; no official/native/host authority."
     }
   },
   "query_examples": {
@@ -418,7 +418,7 @@
       "DEVELOPMENT-TOOLS-HISTORY.md"
     ]
   },
-  "verification_boundary": "V167 actual fresh private tool, current C partial initializer roundtrip and old full source equivalence with actual GCC/UBSan, source and independent IR; source-local module and single compatibility. Public V167 current projection actual with prior V165 attested local core, independent compound impact sample. No general C/ABI, full inputs, production authorization, or public fresh compiler claim.",
+  "verification_boundary": "V167 actual fresh private tool with C partial initializer and prior full source equivalence; actual source/local IR/GCC/UBSan; public V167 exact projection and freshly rebuilt local core, exact prior nonofficial core, actual single/multimodule gates and compound impact sample. No general C/ABI, all inputs, production authority or full mature language.",
   "verified_local_graph_first_update": {
     "docs": "v24/bind-graph-first-workflow-v2-update/README.zh-CN.md",
     "status": "actual_fixed_v145_v2_local_source_new_project_only_not_v153_installed",
