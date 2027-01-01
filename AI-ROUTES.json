@@ -2,7 +2,10 @@
   "schema": "bind-ai-quick-routes-v1",
   "language_standard": "bind-0.1",
   "purpose": "外部 AI 使用导航：图优先，以下 argv 模板不是自动执行授权；权限和范围以实际已选工具/Pin/guide 为准。",
-  "read_first": ["v24/START-HERE.zh-CN.md","AI-START.md"],
+  "read_first": [
+    "v24/START-HERE.zh-CN.md",
+    "AI-START.md"
+  ],
   "current_implementation": {
     "canonical_pointer": "CAPABILITY-ROUTES.json#/current_verified_physical",
     "rule": "只读取该字段以获取最新正式选定实测版本；旧 routes 和 prior/historical 均是历史证据而非当前工具选择。使用实际兼容验证过的 CLI，不能通过版本号猜路径。",
@@ -16,39 +19,235 @@
   },
   "model": {
     "authoritative": "accepted graph + actual Pin",
-    "not_authoritative": ["initial text draft","text export","rewritten JSON","SQLite direct writes"],
-    "workflow": ["read actual Pin and capability","select one exact DefID and related NodeID/PortID/references","build minimal supported semantic request with current fingerprint","original preview/check","explicit independent review","original fresh Gate/CAS","use actual new accepted Pin"]
+    "not_authoritative": [
+      "initial text draft",
+      "text export",
+      "rewritten JSON",
+      "SQLite direct writes"
+    ],
+    "workflow": [
+      "read actual Pin and capability",
+      "select one exact DefID and related NodeID/PortID/references",
+      "build minimal supported semantic request with current fingerprint",
+      "original preview/check",
+      "explicit independent review",
+      "original fresh Gate/CAS",
+      "use actual new accepted Pin"
+    ]
   },
   "placeholders": "{BIND}, {WORKSPACE}, {PIN}, {LOCATOR}, {LOCAL_PIN}, {DEF}, {NODE}, {REQUEST}, {TOKEN}, {NEXT_PIN} mean actual locally selected paths/identities/values; never literal placeholders or guessed IDs.",
   "installed": {
-    "verify": ["python3","{KIT}/verify-scoped-kit.py"],
-    "doctor": ["{BIND}","project","doctor"],
-    "guide": ["{BIND}","project","guide","--topic","graph","--limit","4","--max-bytes","8192"],
-    "capability": ["{BIND}","project","guide","--workspace","{WORKSPACE}","--pin","{PIN}","--feature","leaf_edit"],
-    "cold_plan": ["{BIND}","project","plan","--text-source","main.bind","--rules-text","rules.bind","--review","review.json"],
+    "verify": [
+      "python3",
+      "{KIT}/verify-scoped-kit.py"
+    ],
+    "doctor": [
+      "{BIND}",
+      "project",
+      "doctor"
+    ],
+    "guide": [
+      "{BIND}",
+      "project",
+      "guide",
+      "--topic",
+      "graph",
+      "--limit",
+      "4",
+      "--max-bytes",
+      "8192"
+    ],
+    "capability": [
+      "{BIND}",
+      "project",
+      "guide",
+      "--workspace",
+      "{WORKSPACE}",
+      "--pin",
+      "{PIN}",
+      "--feature",
+      "leaf_edit"
+    ],
+    "cold_plan": [
+      "{BIND}",
+      "project",
+      "plan",
+      "--text-source",
+      "main.bind",
+      "--rules-text",
+      "rules.bind",
+      "--review",
+      "review.json"
+    ],
     "cold_start": "only after explicit review of actual complete rules; actual plan start_command token and paths; replace naked bind with absolute executable, never auto-execute",
-    "query": ["{BIND}","query","--standard","bind-0.1","--workspace","{WORKSPACE}","--pin","{PIN}","--request-file","{REQUEST}"],
+    "query": [
+      "{BIND}",
+      "query",
+      "--standard",
+      "bind-0.1",
+      "--workspace",
+      "{WORKSPACE}",
+      "--pin",
+      "{PIN}",
+      "--request-file",
+      "{REQUEST}"
+    ],
     "project_dir_requirement": "project graph/preview/commit/run/current-pin below run from actual ordinary workspace directory containing workspace.json; exact Pin file required",
-    "references": ["{BIND}","project","graph","--pin","{PIN}","--definition","{DEF}","--references","--max-bytes","8192"],
-    "preview": ["{BIND}","project","preview","--pin","{PIN}","--request-file","{REQUEST}"],
+    "references": [
+      "{BIND}",
+      "project",
+      "graph",
+      "--pin",
+      "{PIN}",
+      "--definition",
+      "{DEF}",
+      "--references",
+      "--max-bytes",
+      "8192"
+    ],
+    "preview": [
+      "{BIND}",
+      "project",
+      "preview",
+      "--pin",
+      "{PIN}",
+      "--request-file",
+      "{REQUEST}"
+    ],
     "preview_token_field": "preview.preview_token",
-    "commit": ["{BIND}","project","commit","--pin","{PIN}","--request-file","{REQUEST}","--preview-token","{TOKEN}","--next-pin","{NEXT_PIN}"],
-    "run": ["{BIND}","project","run","--pin","{NEXT_PIN}","--args-text","{INPUT}"],
-    "current_pin": ["{BIND}","project","current-pin","--output","{NEW_PATH}"]
+    "commit": [
+      "{BIND}",
+      "project",
+      "commit",
+      "--pin",
+      "{PIN}",
+      "--request-file",
+      "{REQUEST}",
+      "--preview-token",
+      "{TOKEN}",
+      "--next-pin",
+      "{NEXT_PIN}"
+    ],
+    "run": [
+      "{BIND}",
+      "project",
+      "run",
+      "--pin",
+      "{NEXT_PIN}",
+      "--args-text",
+      "{INPUT}"
+    ],
+    "current_pin": [
+      "{BIND}",
+      "project",
+      "current-pin",
+      "--output",
+      "{NEW_PATH}"
+    ]
   },
   "source_local": {
     "guide": "v24/bind-source-local-bootstrap-draft/README.zh-CN.md",
-    "cold_plan": ["{BIND}","project","source-local","plan","--text-source","main.bind","--rules-text","rules.bind","--attestation","{ATTESTATION}","--attestation-sha256","{ATTESTATION_SHA}","--library-dir","{LIBDIR}","--directory","{NEW_DIR}","--review","local-review.json"],
+    "cold_plan": [
+      "{BIND}",
+      "project",
+      "source-local",
+      "plan",
+      "--text-source",
+      "main.bind",
+      "--rules-text",
+      "rules.bind",
+      "--attestation",
+      "{ATTESTATION}",
+      "--attestation-sha256",
+      "{ATTESTATION_SHA}",
+      "--library-dir",
+      "{LIBDIR}",
+      "--directory",
+      "{NEW_DIR}",
+      "--review",
+      "local-review.json"
+    ],
     "cold_start": "actual reviewed plan command after human approval; public source preview uses explicitly supplied actual local library-directory (empty for no-use), optional exact lock",
-    "query": ["{BIND}","project","source-local","query","--locator","{LOCATOR}","--local-pin","{LOCAL_PIN}","--request-file","{REQUEST}"],
-    "allowed_query_relations": ["standard-project","standard-definition","standard-ports","standard-refs","node","node-list"],
-    "preview": ["{BIND}","project","source-local","preview","--locator","{LOCATOR}","--local-pin","{LOCAL_PIN}","--request-file","{REQUEST}"],
+    "query": [
+      "{BIND}",
+      "project",
+      "source-local",
+      "query",
+      "--locator",
+      "{LOCATOR}",
+      "--local-pin",
+      "{LOCAL_PIN}",
+      "--request-file",
+      "{REQUEST}"
+    ],
+    "allowed_query_relations": [
+      "standard-project",
+      "standard-definition",
+      "standard-ports",
+      "standard-refs",
+      "node",
+      "node-list"
+    ],
+    "preview": [
+      "{BIND}",
+      "project",
+      "source-local",
+      "preview",
+      "--locator",
+      "{LOCATOR}",
+      "--local-pin",
+      "{LOCAL_PIN}",
+      "--request-file",
+      "{REQUEST}"
+    ],
     "preview_token_field": "preview.preview_token",
-    "commit": ["{BIND}","project","source-local","commit","--locator","{LOCATOR}","--local-pin","{LOCAL_PIN}","--request-file","{REQUEST}","--preview-token","{TOKEN}","--next-pin","{NEXT_PIN}"],
-    "run": ["{BIND}","project","source-local","run","--locator","{LOCATOR}","--local-pin","{NEXT_PIN}","--args-text","{INPUT}"],
-    "recovery_read": ["{BIND}","project","source-local","read","--locator","{ACTUAL_RECOVERY_LOCATOR}"],
+    "commit": [
+      "{BIND}",
+      "project",
+      "source-local",
+      "commit",
+      "--locator",
+      "{LOCATOR}",
+      "--local-pin",
+      "{LOCAL_PIN}",
+      "--request-file",
+      "{REQUEST}",
+      "--preview-token",
+      "{TOKEN}",
+      "--next-pin",
+      "{NEXT_PIN}"
+    ],
+    "run": [
+      "{BIND}",
+      "project",
+      "source-local",
+      "run",
+      "--locator",
+      "{LOCATOR}",
+      "--local-pin",
+      "{NEXT_PIN}",
+      "--args-text",
+      "{INPUT}"
+    ],
+    "recovery_read": [
+      "{BIND}",
+      "project",
+      "source-local",
+      "read",
+      "--locator",
+      "{ACTUAL_RECOVERY_LOCATOR}"
+    ],
     "recovery_scope": "read-only; actual_current_head may differ; no reusing recovery locator for edit; never guess acceptance or retry an ambiguous commit",
-    "entry_discovery": ["{BIND}","project","source-local","check","--locator","{LOCATOR}","--local-pin","{LOCAL_PIN}"],
+    "entry_discovery": [
+      "{BIND}",
+      "project",
+      "source-local",
+      "check",
+      "--locator",
+      "{LOCATOR}",
+      "--local-pin",
+      "{LOCAL_PIN}"
+    ],
     "entry_field": "core.entry (or actual reviewed plan entry)"
   },
   "query_examples": {
@@ -78,7 +277,11 @@
       "node_id": "{NODE}",
       "max_bytes": 8192
     },
-    "node_fields": ["node.node_id","node.node_sha","node.value"],
+    "node_fields": [
+      "node.node_id",
+      "node.node_sha",
+      "node.value"
+    ],
     "paging": "same actual Pin, use next_cursor; null=end; if no progress/budget refusal narrow request or higher actual supported budget; no skipped rows"
   },
   "edit_example": {
@@ -111,15 +314,53 @@
     "unknown_or_postcommit": "timeout/no receipt/E_PIN_PUBLISH_AFTER_COMMIT/E_POSTCOMMIT/E_LOCAL_COMMIT_UNCONFIRMED: do not retry; authenticate accepted state via actual recovery/read"
   },
   "library": {
-    "find": ["{BIND}","project","library","find","{QUERY}"],
-    "inspect": ["{BIND}","project","library","inspect","{COORDINATE}","--export","{EXPORT}"],
-    "plan": ["{BIND}","project","library","plan","{COORDINATE}","--entry","{EXPORT}"],
+    "find": [
+      "{BIND}",
+      "project",
+      "library",
+      "find",
+      "{QUERY}"
+    ],
+    "inspect": [
+      "{BIND}",
+      "project",
+      "library",
+      "inspect",
+      "{COORDINATE}",
+      "--export",
+      "{EXPORT}"
+    ],
+    "plan": [
+      "{BIND}",
+      "project",
+      "library",
+      "plan",
+      "{COORDINATE}",
+      "--entry",
+      "{EXPORT}"
+    ],
     "scope": "catalogue declaration != actual checked selected export or execution/acceptance; source preview not installed catalogue"
   },
   "internal_history": {
     "path": "CAPABILITY-ROUTES.json",
     "status": "historical evidence and implementation detail, not first user entry",
-    "paths": ["CAPABILITY-ROUTES.json","DEVELOPMENT-HISTORY.md","DEVELOPMENT-TOOLS-HISTORY.md"]
+    "paths": [
+      "CAPABILITY-ROUTES.json",
+      "DEVELOPMENT-HISTORY.md",
+      "DEVELOPMENT-TOOLS-HISTORY.md"
+    ]
   },
-  "verification_boundary": "Navigation statically cross-checked against public CLI (V152 source, V153 unchanged CLI per actual current README), prior genuine bounded examples; new documents themselves not a complete runtime or fresh install claim."
+  "verification_boundary": "Navigation statically cross-checked against public CLI (V152 source, V153 unchanged CLI per actual current README), prior genuine bounded examples; new documents themselves not a complete runtime or fresh install claim.",
+  "verified_local_graph_first_update": {
+    "docs": "v24/bind-graph-first-workflow-update/README.zh-CN.md",
+    "status": "actual_fixed_v145_local_source_new_project_only_not_v153_installed",
+    "new_query_relations": [
+      "standard-definitions",
+      "standard-edit-options"
+    ],
+    "new_operation": "standard_replace_operator_v1",
+    "scope": "app-owned binary i64 comparison; exact unchanged operands and NodeID; original Gate/CAS",
+    "update_script": "v24/bind-graph-first-workflow-update/apply_source_update.py",
+    "not_authorized": "existing project migration, arbitrary operators/structures or installed V153 claim"
+  }
 }

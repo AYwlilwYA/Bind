@@ -1,0 +1,105 @@
+{
+  "baseline_bootstrap_map_sha256": "6f6d0693249c8e24951baf4c5a862905098c9504d1ff884354820b09b54a96ec",
+  "cli_dir": "bind-public-cli-release-v145-next",
+  "rows": [
+    {
+      "bytes": 297239,
+      "mode": "0o755",
+      "new": "7566591933b342469f4786272f5d423ae0b73659bc6f40b980f003261d604879",
+      "old": "31cbb65e65eacf39c5a56598de6a005256dc957e719521059623b201df525dcf",
+      "path": "bind"
+    },
+    {
+      "bytes": 18210,
+      "mode": "0o644",
+      "new": "b08e8d053b5316b82db9d6d37c6875d774d39b0132258fa4bde6efc0143787a8",
+      "old": "3befbee0027b56ea443a6b9636f7b74cfa40f73d444d20de62e2131a3757da12",
+      "path": "cli_receipt_help.py"
+    },
+    {
+      "bytes": 11845,
+      "mode": "0o644",
+      "new": "d413905a20f84988fe1c5f2e6f4c3c0b72a29e423e3af4dc142719921700194b",
+      "old": "7ee16462d7f9fe5c2e092077da62f5c4ee14a37fb39f6a4d3215358588b82e23",
+      "path": "ordinary_readable_run.py"
+    },
+    {
+      "bytes": 28438,
+      "mode": "0o644",
+      "new": "61044b6c140f89164dbace8ae405dcde5f2c3255ceb0f19254c4c50c8f331eef",
+      "old": "1c0140830acfad2f9b733e9de84d075b9c2e69eb8874977911c977d2a32ad4e3",
+      "path": "project_catalog_text_bootstrap.py"
+    },
+    {
+      "bytes": 30089,
+      "mode": "0o644",
+      "new": "2b83b0a7695a814809bcb4b8758b3bc75de4a476fb2511c8be2b51b408f7ee39",
+      "old": "033fa9c253dbfa0a3ff8d1fec6be352ef7279d215df3687c79128f9bba52c6b4",
+      "path": "project_multifile_text.py"
+    },
+    {
+      "bytes": 70232,
+      "mode": "0o644",
+      "new": "3f233402119c7f4ae62943606c3fe5c108b96558aa72deae5c21349c98ceff10",
+      "old": "8805f14145333da985e9301260737df2c9a8a0646bce58ffd0aaec5c8a1e1d06",
+      "path": "project_quickstart.py"
+    },
+    {
+      "bytes": 28605,
+      "mode": "0o644",
+      "new": "a69057f1a1c9dfbe2b7ac5baea9c712325fe3b8b237e084ecf27fbe50b98d4a9",
+      "old": "eeda9e0509ceab829cd7b588d999e9721d98b856f7a376bdb6608e7214c61765",
+      "path": "project_text_bootstrap.py"
+    },
+    {
+      "bytes": 7345,
+      "mode": "0o644",
+      "new": "ae0134ad8261bd0232106324931a469b01d0ca27921c02f69d22ad916355798d",
+      "old": null,
+      "path": "source_local_graph_ops.py"
+    },
+    {
+      "bytes": 16506,
+      "mode": "0o644",
+      "new": "2cc6613c183f61c4dac1594fcdb2da8e6fc389a33363340b6423c96dc3ff5f1c",
+      "old": "344b0642d0aa54fb9a5f5213023a3078b28b4b9df12adebbfdd4ba0411447461",
+      "path": "source_local_text.py"
+    },
+    {
+      "bytes": 6406,
+      "mode": "0o644",
+      "new": "8daa440172cd5a45b07802ce029d48740b2b847efe0d9b3fa2c3ba9d2054fc60",
+      "old": "82516b139fcb17e85bd2f14f5dea392a184a548c1cd8f5fdb2f4516c901ea6f7",
+      "path": "source_local_text_edit.py"
+    },
+    {
+      "bytes": 34928,
+      "mode": "0o644",
+      "new": "d718394d43c5a97e2e20aadffd4228fe3d484005abd51204e072ca9b2a12b1ff",
+      "old": "3b085d9074a1fec703d530fad27aed67908c993c775a04b903d1e29546221c5b",
+      "path": "source_local_workspace.py"
+    },
+    {
+      "bytes": 18315,
+      "mode": "0o644",
+      "new": "4aa641019b38220d510afd56aa79855cae4044028e5ebc0af551871f9a29fde3",
+      "old": "19dc302994ac9b0595145c8bade496d2cde92a7e08fff3cdf143c6fe3121a6bb",
+      "path": "standard_text_leaf_edit.py"
+    },
+    {
+      "bytes": 139604,
+      "mode": "0o644",
+      "new": "aee007857dee53d9a9ecf1eaff16803a667d965ed49bf9d1ecc1de9149c9e74f",
+      "old": "1bb1faf2e4a29a9d0e13b9ee4b8e3804f77f0b4c3ccc1659647b667cdf80ddb2",
+      "path": "studio.py"
+    },
+    {
+      "bytes": 20960,
+      "mode": "0o644",
+      "new": "fbbd0d915322065cbedc52dbe7f7e66f62d1de0b4975f75fe0e0bbc85f81442f",
+      "old": "f324a1ede4da057aea04677a8356790a96b0905058c7d2d13175dcbfc89573e8",
+      "path": "text_projection_cli.py"
+    }
+  ],
+  "schema": "bind-graph-first-source-overlay-v1"
+}

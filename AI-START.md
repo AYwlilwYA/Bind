@@ -6,6 +6,8 @@
 
 用户入门：[第一次写程序](v24/START-HERE.zh-CN.md)。AI 短路线：[AI-ROUTES.json](AI-ROUTES.json)。旧 [CAPABILITY-ROUTES.json](CAPABILITY-ROUTES.json) 是完整历史与证据导航，不是日常执行指南。
 
+**本机源码学习的新图操作：** [已实际验证的图查询、运算符操作及绝对路径修复](v24/bind-graph-first-workflow-update/README.zh-CN.md)。只在实际独立源码更新器成功、以该入口新建工程后，才使用 standard-definitions / standard-edit-options / standard_replace_operator_v1；当前正式 V153 范围无需猜测仍按下文操作。
+
 ## 1. 判定使用哪种真实入口
 
 - **已取得并核验的正式 Linux x86-64 工具包：** 最新选定实测版本来自 [CAPABILITY-ROUTES.json 的 current_verified_physical](CAPABILITY-ROUTES.json)，而非历史 routes 中的版本号。当前记录为 V153，更新物已私下交付，但全新应用尚未验证；GitHub 没有公开完整机器包。标准仍为 Bind 0.1。
