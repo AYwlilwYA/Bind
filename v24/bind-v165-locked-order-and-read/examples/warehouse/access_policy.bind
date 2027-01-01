@@ -1,0 +1,2 @@
+def check_permission(level: i64) -> bool:
+    return level >= 1

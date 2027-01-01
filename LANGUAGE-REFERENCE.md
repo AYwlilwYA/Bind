@@ -251,3 +251,7 @@ def main(base: Param("patch", "base"), changes: Param("patch", "changes")) -> Re
 ## V164：流程纠错
 
 有限独立流程修复是稳定程序图和原规则的编译器能力，不新增底层语法。参见[真实跨模块练习](v24/bind-v164-locked-flow-repair/LOCKED-FLOW-REPAIR.zh-CN.md)。
+
+## V165：既有语句移动的有限流程纠错
+
+原 stable statement_move 操作、现有语义和独立流程规则，不新增底层语法。参见[实际六模块例子](v24/bind-v165-locked-order-and-read/LOCKED-ORDER-REPAIR.zh-CN.md)。

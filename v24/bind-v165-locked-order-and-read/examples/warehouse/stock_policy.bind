@@ -1,0 +1,2 @@
+def check_stock(level: i64) -> bool:
+    return level >= 0

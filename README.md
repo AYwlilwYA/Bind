@@ -17,7 +17,7 @@
 - **[第一次使用 Bind（零基础）](v24/START-HERE.zh-CN.md)**：安装核验、Hello、自己写程序、查节点、提交一次修改并运行。
 - **[AI 从这里开始](AI-START.md)**：图查询、稳定身份、小提交、准确新 Pin。机器可读入口：[AI-ROUTES.json](AI-ROUTES.json)。
 - **[从 GitHub 自己构建并运行（零基础）](v24/bind-v158-public-source-learning/README.zh-CN.md)**：真实公开 V158 对应学习版、本机编译、Hello、图节点小提交和公开泛型库。
-- **[公开源码学习进阶：实际两库库存练习](v24/bind-public-two-library-learning/README.zh-CN.md)**：使用已本机构建的 V158 学习工具与后续公开的两库，实际原规则和稳定图编辑；不冒充正式 V164。
+- **[公开源码学习进阶：实际两库库存练习](v24/bind-public-two-library-learning/README.zh-CN.md)**：使用已本机构建的 V158 学习工具与后续公开的两库，实际原规则和稳定图编辑；不冒充正式 V165。
 - **[当前工具与使用路线](CURRENT-TOOLS.md)**：如何选择真实工具包，只有公开源码时怎样本机构建。
 - **[开发记录与验证范围](DEVELOPMENT-HISTORY.md)**：版本演进、真实工程和研究证据，与用户教程分开。
 
@@ -25,9 +25,11 @@
 
 ## 当前版本与示例
 
+- [V165：既有图移动和更快的当前图读取](v24/bind-v165-locked-order-and-read/README.zh-CN.md)，单轮真实工程读取11.09→4.46秒；原规则与稳定身份保留。
+
 - [V164：五模块流程纠错](v24/bind-v164-locked-flow-repair/README.zh-CN.md)，程序返回相同数字，仍能识别漏掉的呼叫。
 - [真实文件程序 CSV](v24/bind-v163-file-and-locked-flow/FILE-WORKFLOW.zh-CN.md)。
-- [十四项目标实际进度](v24/bind-v164-locked-flow-repair/GOAL-STATUS.md)；[历代开发记录](DEVELOPMENT-HISTORY.md)。
+- [十四项目标实际进度](v24/bind-v165-locked-order-and-read/GOAL-STATUS.md)；[历代开发记录](DEVELOPMENT-HISTORY.md)。
 
 ## 一个小程序
 
@@ -42,9 +44,9 @@ def main(a: i64, b: i64) -> i64:
 
 ## 当前使用边界
 
-Bind 0.1 是稳定设计方向；现有工具仍为实验语言，当前 V164 为 Linux x86-64 有限实际核验工具。已实际独立安装 20,022 文件；GitHub 仅公开源码和例子，并非完整机器安装包。公开源码学习路线也不是正式最新工具包。
+Bind 0.1 是稳定设计方向；现有工具仍为实验语言，当前 V165 为 Linux x86-64 有限实际核验工具。已实际独立安装 20,617 文件；GitHub 仅公开源码和例子，并非完整机器安装包。公开源码学习路线也不是正式最新工具包。
 
-文本投影的可编辑范围有限；一般开发以稳定程序图、当前 Pin、局部结构操作和独立规则为准。现有兼容、原生优化、跨平台和自动纠错都有限，规则通过不代表全部程序正确。详见 [当前工具](CURRENT-TOOLS.md) 和 [十四项目标](v24/bind-v164-locked-flow-repair/GOAL-STATUS.md)。
+文本投影的可编辑范围有限；一般开发以稳定程序图、当前 Pin、局部结构操作和独立规则为准。现有兼容、原生优化、跨平台和自动纠错都有限，规则通过不代表全部程序正确。详见 [当前工具](CURRENT-TOOLS.md) 和 [十四项目标](v24/bind-v165-locked-order-and-read/GOAL-STATUS.md)。
 
 ## English quickstart
 

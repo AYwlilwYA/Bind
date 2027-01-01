@@ -11,7 +11,7 @@
     "rule": "先读当前公开工具说明并按所持真实工具运行 doctor/guide，核对对应版本；历史实现索引不用于选当前工具。不得从版本号猜路径或把源候选冒充安装。",
     "binary_download": false,
     "local_source_docs": "v24/bind-v158-public-source-learning/README.zh-CN.md",
-    "local_source_fixed_preview": "真实可复现公共源码学习 V158 对应源码和原本机证明，已实际 GCC14.2 build/Hello/r2 graph/typed MapPatch。与正式 V164 工具包分开，非正式安装；不伪造安装清单。"
+    "local_source_fixed_preview": "真实可复现公共源码学习 V158 对应源码和原本机证明，已实际 GCC14.2 build/Hello/r2 graph/typed MapPatch。与正式 V165 工具包分开，非正式安装；不伪造安装清单。"
   },
   "shell": {
     "variable": "BIND",
@@ -357,7 +357,7 @@
       "DEVELOPMENT-TOOLS-HISTORY.md"
     ]
   },
-  "verification_boundary": "V164 exact fresh private tool, finite app-owned five-module missing pure audit call, original Gate13 and two independent observed flows, unique detached stable guard threshold candidate; no automatic accept. Paired file equivalence 240/103/34635/5306 bytes, error contracts/overwrite refused; one timing round novel slower, no speedup claim. Prior V163 capabilities remain scoped; public V158 source learning is distinct.",
+  "verification_boundary": "V165 exact fresh private tool. Same existing file Pin: 11 byte-exact stdout pairs and 6 unchanged refusal codes, finite original Gate4 and actual interpreted output identical, a single wall-clock sample current11.086→4.456 sec, 9→4 inverse calls in separate profiles. Six-module existing stable statement move candidate, original Gate14 + three actual independent flow matches, 627 stable IDs preserved, six paths move, no automatic acceptance. Prior V164 capabilities remain scoped; public V158 source-local learning distinct.",
   "verified_local_graph_first_update": {
     "docs": "v24/bind-graph-first-workflow-v2-update/README.zh-CN.md",
     "status": "actual_fixed_v145_v2_local_source_new_project_only_not_v153_installed",
@@ -669,6 +669,18 @@
         "project file cases"
       ],
       "scope": "same original delegate exact Pin and Gate/grant/contract/output revalidation, no new authority. One actual paired round, no overall performance improvement proven"
+    }
+  },
+  "edition_v165_only": {
+    "existing_locked_order_move": {
+      "command": "standard-locked-workflow-goal-review",
+      "schema": "bind.standard-locked-call-flow-reference-v1",
+      "family": "app-adjacent-total-call-order-swap-v1",
+      "scope": "finite pure total adjacent static app calls with independent selected order; original stable standard_statement_move_v1, original full Gate + source/IR actual reference, no accept; UNKNOWN outside scope"
+    },
+    "current_file_read": {
+      "command": "project standard",
+      "scope": "existing exact current ordinary file Pin, full original verified head once, no cross-request cache or permission change, historical/frozen preserve route; 11 paired byte-identical outputs, single timing sample"
     }
   }
 }

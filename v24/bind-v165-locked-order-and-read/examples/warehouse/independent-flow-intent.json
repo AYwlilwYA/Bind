@@ -1,0 +1,1 @@
+{"permission_denied":{"counts":{"check_permission":1,"check_stock":1},"relations":[["check_stock","check_permission"]]},"stock_denied":{"counts":{"check_permission":1,"check_stock":1},"relations":[["check_stock","check_permission"]]},"two_line_reservation":{"counts":{"check_permission":1,"check_stock":1},"relations":[["check_stock","check_permission"]]}}

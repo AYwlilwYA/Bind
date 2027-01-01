@@ -13,13 +13,13 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 | 查现有库 / 运行或编辑当前工程 / 编译 | 通过实际工具包的 project guide 查询对应主题，再按返回的实际参数操作 |
 | 查看图形复制粘贴及有界小提交 | [已实际验证的图形工作台示例](v24/bind-v142-real-browser-graph-clipboard/README-GUI.zh-CN.md) |
 
-V164 是当前实际有限核验的 Linux x86-64 工具实现，语言标准仍是 Bind 0.1；真正持有 V164 工具包时，在解压根目录执行：
+V165 是当前实际有限核验的 Linux x86-64 工具实现，语言标准仍是 Bind 0.1；真正持有 V165 工具包时，在解压根目录执行：
 
 ~~~bash
 set -eu
 export PYTHONDONTWRITEBYTECODE=1
 export KIT="$PWD"
-export BIND="$KIT/bind-public-cli-release-v164-next/bind"
+export BIND="$KIT/bind-public-cli-release-v165-next/bind"
 test -x "$BIND"
 python3 "$KIT/verify-scoped-kit.py"
 "$BIND" project doctor
@@ -28,4 +28,4 @@ python3 "$KIT/verify-scoped-kit.py"
 
 任何一步失败就停，不修改验证文件或选错版本。旧工具包用其真实路径（见入门教程），不自动迁移现有工程。
 
-当前没有公开完整机器安装包；公开 V158 对应学习版已从完整公开 Git 对象真实本机编译并运行 Hello、图修改第2版及3个库案例。学习版不冒充正式 V164。[V160 普通图工作流](v24/bind-v160-ordinary-graph-workflow/README.zh-CN.md)。[V159 普通图直接 LLVM 五档优化](v24/bind-v159-ordinary-llvm-update/README.zh-CN.md)。[V158 已接受图直接 C ABI 原生库](v24/bind-v158-accepted-native-product/README.zh-CN.md)。[V157 泛型与语义自动化](v24/bind-v157-generic-goal-update/README.zh-CN.md)。[V156 普通流程与原 MapPatch 更新](v24/bind-v156-flow-mappatch-update/README.zh-CN.md)。[V155 普通图开发更新](v24/bind-v155-ordinary-development-update/README.zh-CN.md)。[最新源码改进与实际候选范围](v24/bind-graph-first-workflow-v2-update/README.zh-CN.md)。V163→V164 私下更新实际全新安装 20,022 文件；[V164 实际有限跨模块流程纠错](v24/bind-v164-locked-flow-repair/README.zh-CN.md)。此前 [V163 文件/跨模块流程及结构查询](v24/bind-v163-file-and-locked-flow/README.zh-CN.md)。此前 [V162 多模块目录依赖与实际有限有序流程修复](v24/bind-v162-multimodule-catalogue-ordered-goal/README.zh-CN.md)。此前 [V161 当前能力](v24/bind-v161-index-studio-c-roundtrip/README.zh-CN.md)：泛型唯一索引、三个 C 文件受限互转、Studio 真实 HTTP 后端（真实新界面浏览器验证尚待完成）。此前 V159/V158 原生能力仍按各自范围使用。详尽版本演进、历史测试、优化与研究边界，移至 [开发历史](DEVELOPMENT-HISTORY.md) 和 [历史工具能力路线](DEVELOPMENT-TOOLS-HISTORY.md)。先使用实际当前能力，不把研究源码等同正式安装。
+当前没有公开完整机器安装包；公开 V158 对应学习版已从完整公开 Git 对象真实本机编译并运行 Hello、图修改第2版及3个库案例。学习版不冒充正式 V165。[V160 普通图工作流](v24/bind-v160-ordinary-graph-workflow/README.zh-CN.md)。[V159 普通图直接 LLVM 五档优化](v24/bind-v159-ordinary-llvm-update/README.zh-CN.md)。[V158 已接受图直接 C ABI 原生库](v24/bind-v158-accepted-native-product/README.zh-CN.md)。[V157 泛型与语义自动化](v24/bind-v157-generic-goal-update/README.zh-CN.md)。[V156 普通流程与原 MapPatch 更新](v24/bind-v156-flow-mappatch-update/README.zh-CN.md)。[V155 普通图开发更新](v24/bind-v155-ordinary-development-update/README.zh-CN.md)。[最新源码改进与实际候选范围](v24/bind-graph-first-workflow-v2-update/README.zh-CN.md)。V164→V165 私下更新实际全新安装 20,617 文件；[V165 更快读取和既有图移动修复](v24/bind-v165-locked-order-and-read/README.zh-CN.md)。此前 [V164 实际有限跨模块流程纠错](v24/bind-v164-locked-flow-repair/README.zh-CN.md)。此前 [V163 文件/跨模块流程及结构查询](v24/bind-v163-file-and-locked-flow/README.zh-CN.md)。此前 [V162 多模块目录依赖与实际有限有序流程修复](v24/bind-v162-multimodule-catalogue-ordered-goal/README.zh-CN.md)。此前 [V161 当前能力](v24/bind-v161-index-studio-c-roundtrip/README.zh-CN.md)：泛型唯一索引、三个 C 文件受限互转、Studio 真实 HTTP 后端（真实新界面浏览器验证尚待完成）。此前 V159/V158 原生能力仍按各自范围使用。详尽版本演进、历史测试、优化与研究边界，移至 [开发历史](DEVELOPMENT-HISTORY.md) 和 [历史工具能力路线](DEVELOPMENT-TOOLS-HISTORY.md)。先使用实际当前能力，不把研究源码等同正式安装。

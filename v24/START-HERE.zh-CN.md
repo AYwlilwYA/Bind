@@ -1,6 +1,6 @@
 # 第一次使用 Bind：从零建立程序图
 
-> Bind 0.1 · V164。程序本体是图，不是文件。**只有 GitHub 源码，请直接去[第6节](#6-只有-github-源码先走本机学习路线)**；有实际核验 V164 工具包，按第0节开始。延续普通图开发、静态流程和原 MapPatch 库；新增有限锁定跨模块流程自动提出修复；以前的图查找与 CSV 工程继续支持；先以实际匹配收据核对。安装身份与本次实际验证范围请以匹配的版本收据为准，不是成熟通用语言承诺。
+> Bind 0.1 · V165。程序本体是图，不是文件。**只有 GitHub 源码，请直接去[第6节](#6-只有-github-源码先走本机学习路线)**；有实际核验 V165 工具包，按第0节开始。当前工具不是成熟通用语言，能力范围以实际收据及操作为准。
 
 ## 0. 先确认你使用的是真正的 Bind
 
@@ -16,7 +16,7 @@ type -a bind || true
 set -eu
 export PYTHONDONTWRITEBYTECODE=1
 export KIT="$PWD"
-export BIND="$KIT/bind-public-cli-release-v164-next/bind"
+export BIND="$KIT/bind-public-cli-release-v165-next/bind"
 test -x "$BIND"
 python3 -I -S -B "$KIT/verify-scoped-kit.py"
 "$BIND" project doctor
@@ -278,7 +278,7 @@ def main(base: Param("patch", "base"), changes: Param("patch", "changes")) -> Re
 
 只需 Linux x86-64/WSL、完整 Git clone、Python 和 C/C++ 构建工具。按三步教程检查公开对象、本机构建、阅读两条独立练习规则，确认后得到 Hello, Bind!。之后可以查询真实图，选择节点修改及提交，使用新版 Pin。真实公开 V158 源码、原97输入本地核心构建、保持稳定身份的比较操作 r2、错误规则拒绝、公开 MapPatch 具体泛型记录3案例均已实际验证。
 
-它不是正式 V164 工具包，也不是预编译公开安装。只操作真实本机生成的学习版和 locator / local-pin；正式原生 C ABI、LLVM 等安装能力不能借本机源码证明宣称。有关最早源码学习实现的历史记录请在开发历史查阅，不必先读。
+它不是正式 V165 工具包，也不是预编译公开安装。只操作真实本机生成的学习版和 locator / local-pin；正式原生 C ABI、LLVM 等安装能力不能借本机源码证明宣称。有关最早源码学习实现的历史记录请在开发历史查阅，不必先读。
 
 ## 13. 已接受程序图直接编译供 C 使用
 
@@ -307,3 +307,7 @@ def main(base: Param("patch", "base"), changes: Param("patch", "changes")) -> Re
 ## 26-27. 实际跨模块流程纠错
 
 [实际五模块库存应用可复制教程](bind-v164-locked-flow-repair/LOCKED-FLOW-REPAIR.zh-CN.md)。
+
+## 28–29. 当前图读取与既有调用移动
+
+[实际六模块库存可复制练习](bind-v165-locked-order-and-read/LOCKED-ORDER-REPAIR.zh-CN.md)。
