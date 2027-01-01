@@ -10,6 +10,25 @@
 
 [语言速查](LANGUAGE-REFERENCE.md)：选择可表达的实际语法、类型和运算，不凭 Python 习惯猜 Bind 语法。
 
+## V155 普通工程日常图开发（确认当前工具后）
+
+默认普通无锁单包工作区直接查看真实能力，不扫描文件或混用另一个 profile：
+
+```bash
+"$BIND" query --standard bind-0.1 --workspace workspace.json --pin pin.json \
+  --request '{"relation":"standard-development-capabilities","max_bytes":12288}'
+```
+
+选择实际 NodeID，通过 `standard-development-options` 获取当前节点和原指纹上的请求模板。有限 `standard_replace_expression_v1` 允许替换自有表达式子树；根 NodeID 保留，旧后代明确退休，新后代分配新 ID；原检查与 Gate/CAS 仍必需。语句插入/删除用真实 BlockID、相邻 StatementID 或精确旧声明指纹；不得猜位置或修改数据库。实际 61 条普通 CLI 检查覆盖表达式 x+1→x*2、插入删除和严格规则拒绝，其他列出的操作按实际支持范围。
+
+普通工程还支持：
+
+```bash
+"$BIND" project impact --pin pin.json --request-file edit.json --cases-file cases.json
+```
+
+仅限准确当前的普通默认纯同步静态标量单包工程、一个同型标量常量或受支持二元比较修改。用下节案例格式提供独立预期，实际 Gate3 通过却发现独立参考3720→3680冲突；严格另建 Gate4 使相同修改真实拒绝。无参考仍 UNKNOWN，不自动提交，也不宣称通用表达式均可做 impact。初始 Gate 拒绝只有确定未接受且自身暂存已删除时可修正后重试；已接受/未知必须保留，绝不可覆盖。先确认真实工具和原 Pin。
+
 ## V154 专项：图节点操作与规则覆盖缺口（仅实际更新并核验后）
 
 V154 是 Bind 0.1 的工具增强，不是新语言标准。以下仅适用于 **实际核验的 V154 工具或已更新 V145 本地学习入口，且相应能力查询成功**；旧版未更新入口仍按原范围执行；固定 V145 公开学习路线可使用[第二次合并更新](v24/bind-graph-first-workflow-v2-update/README.zh-CN.md)。不把源码候选、版本名或帮助注册当作能力。先运行原工具核验及 doctor，确认实际 CLI。已有程序仍以对象图与当前 Pin 为准，不能重写初始草案。
@@ -62,21 +81,21 @@ V154 是 Bind 0.1 的工具增强，不是新语言标准。以下仅适用于 *
 
 ## 1. 判定使用哪种真实入口
 
-- **已取得并核验的正式 Linux x86-64 工具包：** 最新选定实测版本来自 [CAPABILITY-ROUTES.json 的 current_verified_physical](CAPABILITY-ROUTES.json)，而非历史 routes 中的版本号。当前记录为 V154：相邻私下更新已在独立新目录实装，物理、四个导览和 Hello 再次实际通过；GitHub 没有公开完整机器包。标准仍为 Bind 0.1。
-- **只有公开仓库：** [源码学习入口](v24/bind-source-local-bootstrap-draft/README.zh-CN.md) 是已在已有精确公开 Git 对象库/GCC 14.2 上完成首程序的独立投影，不是正式安装。2027-01-01 已在全新公开完整 Git 克隆 cd265cb4、GCC 14.2 上实际运行 Hello 与一个图优先的算数节点编辑；这仍是固定 V145 源码学习入口。公开 bootstrap 固定投影为 V145 自建源码，不等同当前 V154 正式工具包。只用实际生成的 CLI、本机构建证明、locator 和本地 Pin。不得借正式安装的 Pin 或把旧物料伪装成新安装。
-- 若已有工程，保持实际原工作区及其核心、规则、库锁和权限；不能以历史文档中另一个版本替换。当前 V154 工具包的核验方式（在真实工具包根目录，非 GitHub checkout）：
+- **已取得并核验的正式 Linux x86-64 工具包：** 最新选定实测版本来自 [CAPABILITY-ROUTES.json 的 current_verified_physical](CAPABILITY-ROUTES.json)，而非历史 routes 中的版本号。当前正式记录为 V155：相邻私下更新已在独立新目录实装，物理14,757文件、五个导览和 Hello 实测通过；GitHub 没有公开完整机器包。标准仍为 Bind 0.1。
+- **只有公开仓库：** [源码学习入口](v24/bind-source-local-bootstrap-draft/README.zh-CN.md) 是已在已有精确公开 Git 对象库/GCC 14.2 上完成首程序的独立投影，不是正式安装。2027-01-01 已在全新公开完整 Git 克隆 cd265cb4、GCC 14.2 上实际运行 Hello 与一个图优先的算数节点编辑；这仍是固定 V145 源码学习入口。公开 bootstrap 固定投影为 V145 自建源码，不等同当前正式工具包。只用实际生成的 CLI、本机构建证明、locator 和本地 Pin。不得借正式安装的 Pin 或把旧物料伪装成新安装。
+- 若已有工程，保持实际原工作区及其核心、规则、库锁和权限；不能以历史文档中另一个版本替换。当前 V155 工具包的核验方式（在真实工具包根目录，非 GitHub checkout）：
 
 ```sh
 set -eu
 export PYTHONDONTWRITEBYTECODE=1
 export KIT="$PWD"
-export BIND="$KIT/bind-public-cli-release-v154-next/bind"
+export BIND="$KIT/bind-public-cli-release-v155-next/bind"
 python3 "$KIT/verify-scoped-kit.py"
 "$BIND" project doctor
 "$BIND" project guide --topic start --limit 4 --max-bytes 8192
 ```
 
-核验或 doctor 失败就停，不能跳过。对已验证的旧工具包，按那个工具包自身指南选择实际绝对 CLI；不要将路径里的 V154 猜成其他版本。以后以真实 doctor 的 `current_cli` 和实际指南为准。如果只能本地源码构建，不能用正式安装 doctor 的失败当作伪造清单的理由。
+核验或 doctor 失败就停，不能跳过。对已验证的旧工具包，按那个工具包自身指南选择实际绝对 CLI；不要将路径里的 V155 猜成其他版本。以后以真实 doctor 的 `current_cli` 和实际指南为准。如果只能本地源码构建，不能用正式安装 doctor 的失败当作伪造清单的理由。
 
 ## 2. 已接受工程：AI 默认操作图
 

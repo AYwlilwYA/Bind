@@ -46,7 +46,7 @@ def main(a: i64, b: i64) -> i64:
 | text | 文本 | "hello" |
 | unit | 无数据的单值 | None |
 | list[T] | 指定元素类型的列表 | [1, 2, 3] |
-| map[T] | 文本键到 T 值的映射 | 通过实际类型化图/库形成，不能把任意 record 当作 map |
+| map[T] | 文本键到 T 值的映射 | 明确 `typed_record({"map":"i64"},{"A":3})` 或实际类型化图形成；不能把任意 record 当作 map |
 | Record(field=type, ...) | 明确的记录类型 | {"price": 30, "qty": 2} |
 
 例：`def main(order: Record(price=i64, qty=i64)) -> i64:`，函数内 `return get(order,"price") * get(order,"qty")`。固定的 record 字段名可静态检查与推断类型。动态字段名须单独考虑检查；不应将其当成精确静态字段。
@@ -60,7 +60,7 @@ def main(a: i64) -> i64:
     return x
 ```
 
-当前冷启动草案不支持 `x: i64 = ...`（AnnAssign）、`x += 1`、参数重新绑定、元组解包或多个赋值目标。区分“创建草案中可写”和“现有图中可以无条件改形状”两件事；已有图仍经受限编辑入口。
+旧版草案不支持局部类型标注与增量赋值；V154 及后续实际更新见顶部单文件语法表。仍不支持参数重新绑定、元组解包或多个赋值目标。区分“创建草案中可写”和“现有图中可以无条件改形状”两件事；已有图仍经受限编辑入口。
 
 ## 2. 运算、比较、条件
 
@@ -74,7 +74,7 @@ def main(a: i64) -> i64:
 | 二选一值 | select(condition, x, y) | 条件为 bool；**x 和 y 都会求值** |
 | 一元负数 | -7 | 负数字面量；变量取负写 0 - a |
 
-除数或模数为零报 E_DIV_ZERO；`div(-9223372036854775808, -1)` 溢出。当前没有 /、//、% 的直接草案语法，也没有 Python 式三元表达式、链式比较、内建 `min`/`max` 或隐式浮点数。值已计算且类型相同时可写 `select(a < b, a, b)` 取较小值，反之取较大值。需要避免执行另一个可能出错的分支时用 if / else，不要用 select，例如：
+除数或模数为零报 E_DIV_ZERO；`div(-9223372036854775808, -1)` 溢出。旧版基本草案没有 /、//、%、惰性三元及 min/max；V154 及后续受限单文件支持见顶部语法表。链式比较、隐式浮点数仍不在该范围。值已计算且类型相同时可写 `select(a < b, a, b)` 取较小值，反之取较大值。需要避免执行另一个可能出错的分支时用 if / else，不要用 select，例如：
 
 ```python
 def main(a: i64, b: i64) -> i64:
@@ -141,8 +141,75 @@ case("negative", a=-2, b=5, expected=3)
 
 规则输入要覆盖每个根参数，expected 由独立业务需求或独立计算给出，不得用被检查程序自己提供。业务中的折扣、税、阈值应至少覆盖“恰好等于阈值、阈值两侧、每种优惠档、舍入边界”等。即使全部已有规则通过，遗漏输入仍可能算错；状态 tested 不等于证明所有输入。若独立实现给出不同结果，应先补充独立反例并分析差异；不要为让程序通过而降低或篡改期望。
 
+## 实际数据更新和控制流（普通开发工具 V155 实测）
+
+列表、记录、Map 的更新共用一个 put 积木。实际新工程中旧值保持不变，改字段从旧记录产生新记录，再产生新 Map。常量键字段名拼错在原检查器拒绝；同质 list/map 的值类型不匹配、有限和类型漏写一个 match 分支都在计划阶段实际拒绝，未建工程。5 条独立 Gate 和5次保存后运行验证这些操作；另有嵌套 Map 记录的2条独立案例和2次运行。范围是该实际例子，不是全部类型/输入证明。文本键 Map 与记录内部采用可持久结构共享，不能据此声称哈希 O(1) 或所有负载性能领先。
+
+## 最小可读示例：一个积木 put
+
+```python
+def main(items: list[i64]) -> list[i64]:
+    return put(items, 1, 99)
+```
+
+输入 [1,2,3] 返回 [1,99,3]，索引从 0 开始。输入原值不是就地修改对象，不需要额外 list_set。记录同理：
+
+```python
+def main(item: Record(sku=text, stock=i64)) -> Record(sku=text, stock=i64):
+    return put(item, "stock", 7)
+```
+
+输入 {sku:"A",stock:3} 返回 {sku:"A",stock:7}。若 `get(item,"stok")`，实际检查报未知字段，不是 Any 静默通过。V154 已安装普通草案也允许 `item.stock`（投影为字面键 get）；保守的源码学习路线使用显式 get。
+
+## 新建 Map：精确类型，不把 Record 当 Map
+
+```python
+def main() -> map[i64]:
+    return typed_record({"map": "i64"}, {"A": 3, "B": 5})
+```
+
+Map 的键是文本、值类型固定为 i64。核心输出保留完整类型见证，JSON 表现形式为 `{"type":{"map":"i64"},"entries":{"A":3,"B":5}}`。空 Map 同样明确写 `typed_record({"map":"i64"}, {})`，现有模块内部图仍使用原 record 表达式携带 Map 类型，不新增内建指令。名称 typed_record 是当前既有投影 helper，建议在语言参考/API 快查中明确，不再人为引入两套函数。
+
+## 嵌套库存修改：用原 get/put 拼图
+
+```python
+def main(catalog: map[Record(sku=text, stock=i64)], key: text, qty: i64) -> Record(before=i64, after=i64, sku=text):
+    old_item = get(catalog, key)
+    new_item = put(old_item, "stock", qty)
+    next_catalog = put(catalog, key, new_item)
+    return {"before": get(old_item, "stock"), "after": get(get(next_catalog, key), "stock"), "sku": get(get(next_catalog, key), "sku")}
+```
+
+独立规则：catalog 为 A(stock=5)、B(stock=8)，key="A"，qty=7，预期 {"before":5,"after":7,"sku":"A"}。真实 V154 原核心 source 和独立 IR 执行均返回此值（29步）；V155 普通工程另独立 Gate2 与保存后的两次实际运行通过：A 5→7，B 8→6。本函数先读取 A，再产生新的记录，再产生新的 Map；没有手动复制 B，没有新增底层原语。若复合路径重复，应通过图绑定保存一次键和主体，避免重复求值。未来 IDE 可以进一步提供“更新此路径”模板，生成明确 get/put 节点与原类型/业务门禁，仍保持稳定图节点可查询。一次修改不需要额外库；多键比较旧值的 MapPatch 公开库已有有限研究证明，尚未装入该当前工具目录。
+
+## 流程：match 和 break
+
+```python
+def main(result: Type({"sum": {"Error": "text", "Ok": "i64"}})) -> i64:
+    match result:
+        case Exit("Ok", payload):
+            return payload
+        case Exit("Error", _):
+            return -1
+```
+
+选择完整类型集合的一个分支。漏掉 Error 直接拒绝。泛化的动态 Any 或传统非类型化 reason/value 不应冒充穷尽类型化 match。循环提前结束：
+
+```python
+def main(n: i64) -> i64:
+    i = 0
+    while i < n:
+        if i == 3:
+            break
+        i += 1
+    return i
+```
+
+n=10 得3，n=2 得2。循环退出是原 graph keep 里的明确控制边，不是任意 goto。
+
+
 ## 6. 能写草案，不代表已有图可任意编辑
 
-用 [AI 图开发入口](AI-START.md) 找到真实 ID 和当前 Pin。原有普通 source-local 例程支持同类型常量叶节点替换，已形成图后把 < 改成 <=、增删分支、改函数结构并不是这一叶编辑的权限；[新的公开源码学习更新](v24/bind-graph-first-workflow-v2-update/README.zh-CN.md) 另行实际验证了有限 i64 比较节点运算符修改，需要实际更新及新建练习工程，不代表 V153 正式安装。不得将新草案成功解析当成已有图迁移成功。其他结构编辑功能按实际当前路由确认是否适用。遇到不支持的操作应报告实际错误和限制，不能回退成在数据库或 JSON 上直接动手。
+用 [AI 图开发入口](AI-START.md) 找到真实 ID 和当前 Pin。原有普通 source-local 例程支持同类型常量叶节点替换，已形成图后把 < 改成 <=、增删分支、改函数结构并不是这一叶编辑的权限；[新的公开源码学习更新](v24/bind-graph-first-workflow-v2-update/README.zh-CN.md) 另行实际验证了有限 i64 比较节点运算符修改，需要实际更新及新建练习工程，V154 及后续正式工具按各自实际能力查询使用，源码学习路线不冒充正式安装。不得将新草案成功解析当成已有图迁移成功。其他结构编辑功能按实际当前路由确认是否适用。遇到不支持的操作应报告实际错误和限制，不能回退成在数据库或 JSON 上直接动手。
 
 本速查描述目前实际公开源码学习路线及兼容的普通语法，不把源码检查或有限例程当作全语言、所有安装版本或所有后端的运行证明。具体构建版本和验证范围见 [当前工具](CURRENT-TOOLS.md)。

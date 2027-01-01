@@ -11,7 +11,7 @@
     "rule": "只读取该字段以获取最新正式选定实测版本；旧 routes 和 prior/historical 均是历史证据而非当前工具选择。使用实际兼容验证过的 CLI，不能通过版本号猜路径。",
     "binary_download": false,
     "local_source_docs": "v24/bind-source-local-bootstrap-draft/README.zh-CN.md",
-    "local_source_fixed_preview": "公开 bootstrap 固定 V145 源投影，与当前 V154 正式工具链分开；第二次源码更新另见图优先指南；不猜路径。"
+    "local_source_fixed_preview": "公开 bootstrap 固定 V145 源投影，与当前正式 V155 工具链分开；第二次源码更新另见图优先指南；不猜路径。"
   },
   "shell": {
     "variable": "BIND",
@@ -350,7 +350,7 @@
       "DEVELOPMENT-TOOLS-HISTORY.md"
     ]
   },
-  "verification_boundary": "V154 独立正式选定范围实际验证、全新更新应用与四个导览成功；固定 V145 第二次源码学习路线独立验证。有限业务测试不证明全部输入或语言成熟。",
+  "verification_boundary": "V155 actual selected current bounded ordinary usability graph/impact/data tests, fresh adjacent apply 14757 physical files, five receipt guides and Hello; V145 source learning separate; finite Gate no universal proof",
   "verified_local_graph_first_update": {
     "docs": "v24/bind-graph-first-workflow-v2-update/README.zh-CN.md",
     "status": "actual_fixed_v145_v2_local_source_new_project_only_not_v153_installed",
@@ -420,5 +420,37 @@
       "committed": false
     },
     "source_local_failed_initial": "initial_gate_rejected + requested_directory_not_published + failed_stage_removed means failed staging cleaned; changed draft/rules need a fresh review; any retained_stage/unconfirmed must be preserved and investigated; never blindly retry"
+  },
+  "edition_v155_only": {
+    "entry_scope": "exact verified current ordinary default no-lock GraphMove; no profile/Store migration",
+    "capabilities_query": {
+      "relation": "standard-development-capabilities",
+      "max_bytes": 12288
+    },
+    "development_options_query": {
+      "relation": "standard-development-options",
+      "node_id": "{NODE}",
+      "max_bytes": 12288
+    },
+    "expression_edit": {
+      "op": "standard_replace_expression_v1",
+      "template": "use actual returned request_template and supported canonical typed expression; preserve root ID, old descendants explicitly retired, new descendants fresh",
+      "scope": "owned single expression subtree; original checker and Gate/CAS"
+    },
+    "impact": {
+      "argv": [
+        "{BIND}",
+        "project",
+        "impact",
+        "--pin",
+        "{PIN}",
+        "--request-file",
+        "{EDIT}",
+        "--cases-file",
+        "{CASES}"
+      ],
+      "scope": "ordinary no-lock pure synchronous static scalar single-root, one same-type scalar constant or binary i64 compare; read-only original Gate + bounded source/IR probes; independent expected optional; unknown without reference; no commit, new approval or universal proof"
+    },
+    "initial_rejected": "only confirmed original E_VALIDATOR, unpublished and exact private stage cleanup permits fresh reviewed same target retry; preserve all uncertain and accepted state"
   }
 }
