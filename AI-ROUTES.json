@@ -10,8 +10,8 @@
     "canonical_pointer": "CURRENT-TOOLS.md (public user guide; exact actual tool/receipt via doctor/guide)",
     "rule": "先读当前公开工具说明并按所持真实工具运行 doctor/guide，核对对应版本；历史实现索引不用于选当前工具。不得从版本号猜路径或把源候选冒充安装。",
     "binary_download": false,
-    "local_source_docs": "v24/bind-v165-public-source-learning/README.zh-CN.md",
-    "local_source_fixed_preview": "真实可复现最新 V165 公共源码及原本机证明，已实际 GCC14.2 build/Hello/独立两数相加/双库7 Gate/稳定比较 r2/旧 Pin与错误规则拒绝。source-local locator 和本机身份独立于正式安装；不得伪造安装清单。"
+    "local_source_docs": "v24/bind-v167-public-source-learning/README.zh-CN.md",
+    "local_source_fixed_preview": "实际公开 V167 512 文件投影与原真实 V165 本机认证核心组合验证，旧单文件兼容、四模块双库 Gate 和稳定节点更新。新的完整本机编译尚待再次验证，不冒充正式安装。"
   },
   "shell": {
     "variable": "BIND",
@@ -146,7 +146,7 @@
     ]
   },
   "source_local": {
-    "guide": "v24/bind-v165-public-source-learning/README.zh-CN.md",
+    "guide": "v24/bind-v167-public-source-learning/README.zh-CN.md",
     "cold_plan": [
       "{BIND}",
       "project",
@@ -262,6 +262,62 @@
       "commit": "8514e4fbfc12fdf97076f83c45dd6bf4ffa392bf",
       "tree": "ecfc7202e49836327eba31eec78bac9d07c51581",
       "scope": "actual local build and explicit attestation, 510 reviewed public source files and 97 original build inputs; Hello Gate2, own add Gate2, two original public libraries Gate7 before/after stable comparison commit via explicit local authority. Official doctor and implicit installed catalogue/ordinary graph structural locator refused. Not official kit and no automatic migration."
+    },
+    "multimodule_plan": [
+      "{BIND}",
+      "project",
+      "source-local",
+      "plan",
+      "--module-manifest",
+      "modules.bind",
+      "--rules-text",
+      "rules.bind",
+      "--library-dir",
+      "{LIBDIR}",
+      "--attestation",
+      "{ATTESTATION}",
+      "--attestation-sha256",
+      "{ATTESTATION_SHA}",
+      "--review",
+      "review.json",
+      "--directory",
+      "{NEW_DIR}"
+    ],
+    "multimodule_start": [
+      "{BIND}",
+      "project",
+      "source-local",
+      "start",
+      "--module-review",
+      "--review",
+      "review.json",
+      "--review-sha256",
+      "{REVIEW_SHA}",
+      "--accept-reviewed-rules",
+      "--directory",
+      "{NEW_DIR}"
+    ],
+    "multimodule_scope": "实际已验证四模块、两锁定库；新项目才选择 module-review。必须明确独立规则接受，原单文件路线无需迁移。",
+    "impact_explicit_input": [
+      "{BIND}",
+      "project",
+      "source-local",
+      "impact",
+      "--locator",
+      "{LOCATOR}",
+      "--local-pin",
+      "{LOCAL_PIN}",
+      "--request-file",
+      "{REQUEST}",
+      "--cases-file",
+      "{INDEPENDENT_CASES}"
+    ],
+    "impact_scope": "有限现有 leaf/operator 候选，原规则加明确独立参考，实际复合输入验证通过；其他输入 UNKNOWN，不自动接受或写入。例见本地教程 cases-zero.json。不能等同正式安装 locked graph 任意表达式影响分析。",
+    "verified_v167_source_route": {
+      "feature_commit": "9c583e0d2170ef3bf7c076928b98e48038ca77ee",
+      "projector": "v24/bind-v167-public-source-learning/projector.py",
+      "overlay_chain_sha256": "95ace3b74da756d7e561b3b692fd135b0893fd43670b7a2d4096e6009621d3b4",
+      "scope": "512 exact source, 97 original build inputs, actual old attested local core current projection. Fresh compiler rebuild pending."
     }
   },
   "query_examples": {
@@ -362,7 +418,7 @@
       "DEVELOPMENT-TOOLS-HISTORY.md"
     ]
   },
-  "verification_boundary": "V166 actual fresh private tool; nine-module two-library finite typed expression replacement; 14+14 actual Gate rules and three independent actual flows; 692 stable identities preserved, explicit synthetic acceptance, no production authorization. Current file compiler same ELF and full manifest with four actual native cases; unchanged earlier V165 capability boundaries. Public V165 locally built learning is distinct.",
+  "verification_boundary": "V167 actual fresh private tool, current C partial initializer roundtrip and old full source equivalence with actual GCC/UBSan, source and independent IR; source-local module and single compatibility. Public V167 current projection actual with prior V165 attested local core, independent compound impact sample. No general C/ABI, full inputs, production authorization, or public fresh compiler claim.",
   "verified_local_graph_first_update": {
     "docs": "v24/bind-graph-first-workflow-v2-update/README.zh-CN.md",
     "status": "actual_fixed_v145_v2_local_source_new_project_only_not_v153_installed",
@@ -697,6 +753,40 @@
     "current_file_compile": {
       "command": "compile --standard bind-0.1",
       "scope": "current nonfrozen ordinary file workspace; original Gate4 and final head re-read, historical unchanged; identical machine artifact and manifest; no general speed claim"
+    }
+  },
+  "edition_v167_only": {
+    "c_partial_initializer": {
+      "command": [
+        "{BIND}",
+        "translate-language",
+        "--from",
+        "c",
+        "--to",
+        "bind",
+        "--standard",
+        "bind-0.1",
+        "--profile",
+        "c-lp64-embedded-array-project",
+        "--source-dialect",
+        "c11",
+        "--source-abi",
+        "lp64-signed-char",
+        "--source",
+        "{ACTUAL_C_MANIFEST}",
+        "--target-package",
+        "{TARGET_PACKAGE}",
+        "--target-version",
+        "{TARGET_VERSION}",
+        "--output",
+        "{NEW_GRAPH}"
+      ],
+      "scope": "actual three-C-TU fixed stack struct and fixed arrays, literal partial initialization zero fill, bounded nonescaping borrowed access, exact inverse reimport; no arbitrary C or ABI",
+      "guide": "v24/bind-v167-c-partial-initializers/C-ROUNDTRIP.zh-CN.md"
+    },
+    "public_module_learning": {
+      "guide": "v24/bind-v167-public-source-learning/README.zh-CN.md",
+      "scope": "exact independent rule gate, old single-file compatibility, new four-module two-library actual route, no install/native/host authority from local attestation"
     }
   }
 }

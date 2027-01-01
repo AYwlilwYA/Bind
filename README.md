@@ -26,13 +26,15 @@
 
 ## 当前版本与示例
 
+- [V167：C 结构体/数组补零双向转换、公开源码多模块开发](v24/bind-v167-c-partial-initializers/README.zh-CN.md)。
+
 - [V166：直接改图、将重复计算替换为已有函数调用](v24/bind-v166-locked-expression-and-compile/LOCKED-EXPRESSION.zh-CN.md)。
 
 - [V165：既有图移动和更快的当前图读取](v24/bind-v165-locked-order-and-read/README.zh-CN.md)，单轮真实工程读取11.09→4.46秒；原规则与稳定身份保留。
 
 - [V164：五模块流程纠错](v24/bind-v164-locked-flow-repair/README.zh-CN.md)，程序返回相同数字，仍能识别漏掉的呼叫。
 - [真实文件程序 CSV](v24/bind-v163-file-and-locked-flow/FILE-WORKFLOW.zh-CN.md)。
-- [十四项目标实际进度](v24/bind-v166-locked-expression-and-compile/GOAL-MATRIX.zh-CN.md)；[历代开发记录](DEVELOPMENT-HISTORY.md)。
+- [十四项目标实际进度](v24/bind-v167-c-partial-initializers/GOAL-MATRIX.zh-CN.md)；[历代开发记录](DEVELOPMENT-HISTORY.md)。
 
 ## 一个小程序
 
@@ -47,9 +49,9 @@ def main(a: i64, b: i64) -> i64:
 
 ## 当前使用边界
 
-Bind 0.1 是稳定设计方向；现有工具仍为实验语言，当前 V166 为 Linux x86-64 有限实际核验工具。已实际独立安装 21,214 文件；GitHub 仅公开源码和例子，并非完整机器安装包。公开源码学习路线也不是正式最新工具包。
+Bind 0.1 是稳定设计方向；现有工具仍为实验语言，当前 V167 为 Linux x86-64 有限实际核验工具。已实际独立安装 21,819 文件；GitHub 仅公开源码和例子，并非完整机器安装包。公开源码学习路线也不是正式最新工具包。
 
-文本投影的可编辑范围有限；一般开发以稳定程序图、当前 Pin、局部结构操作和独立规则为准。现有兼容、原生优化、跨平台和自动纠错都有限，规则通过不代表全部程序正确。详见 [当前工具](CURRENT-TOOLS.md) 和 [十四项目标](v24/bind-v166-locked-expression-and-compile/GOAL-MATRIX.zh-CN.md)。
+文本投影的可编辑范围有限；一般开发以稳定程序图、当前 Pin、局部结构操作和独立规则为准。现有兼容、原生优化、跨平台和自动纠错都有限，规则通过不代表全部程序正确。详见 [当前工具](CURRENT-TOOLS.md) 和 [十四项目标](v24/bind-v167-c-partial-initializers/GOAL-MATRIX.zh-CN.md)。
 
 ## English quickstart
 

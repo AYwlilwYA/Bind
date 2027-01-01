@@ -320,3 +320,7 @@ python3 -c 'import json; p=json.load(open("preview.json")); print(p["ok"],p["pre
 ## 公开源码多模块开发
 
 仅有 GitHub 源码时，可使用[已实际复验的公开 V167 多模块学习入口](v24/bind-v167-public-source-learning/README.zh-CN.md)，按模块清单起盘、绑定真实本机核心、查当前稳定身份和小提交。当前完整新编译器复验尚待完成；此前实际已构建 V165 本地核心与该公开路径实际组合通过，不代表正式安装。
+
+## V167：多模块公开源码路径与 C 互转
+
+公开源码学习可实际按模块清单、独立规则、精确库锁和当前稳定节点小提交，影响分析可在提交前以另给的独立预期揭示有限原规则覆盖缺口。正式 V167 的 C 互转实际限 C11 LP64 固定结构体/数组等受支持规则。详见[公开多模块路线](v24/bind-v167-public-source-learning/README.zh-CN.md)和[C 实际可复制教程](v24/bind-v167-c-partial-initializers/C-ROUNDTRIP.zh-CN.md)。

@@ -1,0 +1,80 @@
+{
+  "schema": "bind-v167-reviewed-c-adapter-source-overlay-v1",
+  "previous_release": "V166",
+  "current_release": "V167",
+  "scope": "exact C adapter source delta; not the separate public source-local learning chain",
+  "files": [
+    {
+      "target": "bind-c-embedded-array-v167/embedded_c_adapter.py",
+      "bytes": 879,
+      "mode": "0o644",
+      "old_sha256": null,
+      "sha256": "1b7ee54c99faf4159aed3924c7eaff484ac5684dcd660a188455f0d29323e541",
+      "source": "bind-c-embedded-array-v167/embedded_c_adapter.py"
+    },
+    {
+      "target": "bind-c-embedded-array-v167/embedded_c_bridge.py",
+      "bytes": 16856,
+      "mode": "0o644",
+      "old_sha256": null,
+      "sha256": "bf0a2569e30b47e9b7d9942dbc70530dacef622782cd173397c729d43475d654",
+      "source": "bind-c-embedded-array-v167/embedded_c_bridge.py"
+    },
+    {
+      "target": "bind-c-embedded-array-v167/embedded_c_clang.py",
+      "bytes": 5362,
+      "mode": "0o644",
+      "old_sha256": null,
+      "sha256": "9d7c688611fc102a7a92c830d440dff31a5234b163be7280f8c51139bc9bcd82",
+      "source": "bind-c-embedded-array-v167/embedded_c_clang.py"
+    },
+    {
+      "target": "bind-c-embedded-array-v167/embedded_c_compiler.py",
+      "bytes": 4552,
+      "mode": "0o644",
+      "old_sha256": null,
+      "sha256": "43fcdd74c772a4603eff903c37f26d2cb50a69441aeef78e8cf2c3987cae0368",
+      "source": "bind-c-embedded-array-v167/embedded_c_compiler.py"
+    },
+    {
+      "target": "bind-c-embedded-array-v167/embedded_c_deps.py",
+      "bytes": 1618,
+      "mode": "0o644",
+      "old_sha256": null,
+      "sha256": "3b5fd10267b440dce62b99c18bc92e0081a5394e91c4efbe655b042abedec7c3",
+      "source": "bind-c-embedded-array-v167/embedded_c_deps.py"
+    },
+    {
+      "target": "bind-c-embedded-array-v167/embedded_c_reverse.py",
+      "bytes": 8882,
+      "mode": "0o644",
+      "old_sha256": null,
+      "sha256": "01f890da6745814eba8128e976fee6c976614543485bc311a8fdf9be20b37669",
+      "source": "bind-c-embedded-array-v167/embedded_c_reverse.py"
+    },
+    {
+      "target": "bind-public-cli-release-v167-next/c_embedded_array_cli.py",
+      "bytes": 6324,
+      "mode": "0o644",
+      "old_sha256": "1d7ce2c49cee78bda62f85b406fcf17ccdc63e0b3c1879efd8487c2e8cc69ab8",
+      "sha256": "7e7e2c2df6f03f7099ea4488e7975f142cfe7eea79fa5836fa4efc66f482e94f",
+      "source": "c_embedded_array_cli.py"
+    },
+    {
+      "target": "bind-public-cli-release-v167-next/language_translation.py",
+      "bytes": 38742,
+      "mode": "0o644",
+      "old_sha256": "e878c344532e7302c011bd49b462954ab23a88cdf99526f648e870ef1c3e053d",
+      "sha256": "2b8e4cd828944a49aa500d1f693e8531c22a1a137b28b1e271a9740dfcde6904",
+      "source": "language_translation.py"
+    },
+    {
+      "target": "bind-public-cli-release-v167-next/standard_language_translation.py",
+      "bytes": 34641,
+      "mode": "0o644",
+      "old_sha256": "77f185d488e783d78a7ec4e0fd1b6e7fa7e98b7aed50de6610eee00822c07554",
+      "sha256": "0845f17bed50136a4683a50ef6c071626673809cd126e5a62d0eb144e92b0d2f",
+      "source": "standard_language_translation.py"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # 第一次使用 Bind：从零建立程序图
 
-> Bind 0.1 · V166。程序本体是图，不是文件。**只有 GitHub 源码，请直接去[第6节](#6-只有-github-源码先走本机学习路线)**；有实际核验 V166 工具包，按第0节开始。当前工具不是成熟通用语言，能力范围以实际收据及操作为准。
+> Bind 0.1 · V167。程序本体是图，不是文件。**只有 GitHub 源码，请直接去[第6节](#6-只有-github-源码先走本机学习路线)**；有实际核验 V167 工具包，按第0节开始。当前工具不是成熟通用语言，能力范围以实际收据及操作为准。
 
 ## 0. 先确认你使用的是真正的 Bind
 
@@ -16,7 +16,7 @@ type -a bind || true
 set -eu
 export PYTHONDONTWRITEBYTECODE=1
 export KIT="$PWD"
-export BIND="$KIT/bind-public-cli-release-v166-next/bind"
+export BIND="$KIT/bind-public-cli-release-v167-next/bind"
 test -x "$BIND"
 python3 -I -S -B "$KIT/verify-scoped-kit.py"
 "$BIND" project doctor
@@ -24,7 +24,7 @@ python3 -I -S -B "$KIT/verify-scoped-kit.py"
 
 核验全部成功，doctor 明确显示对应版本后才继续。不要修改核验文件。始终用绝对路径或 `"$BIND"` 运行，不能用裸 bind。工具显示的 start_command / commit_command 若首词为裸 bind，只把首词换成 `"$BIND"`；如首词已经是绝对可执行路径，确认它是同一个 BIND 后原样使用。其余参数保持原样，决不把工具生成的字符串不经阅读直接 eval。
 
-如果你只有 GitHub 源码，而非已核验的独立 Linux 工具包，请阅读[真实公开源码本机学习路线](bind-v165-public-source-learning/README.zh-CN.md)。源码路线不是正式安装、不能替换安装核心。
+如果你已有本机认证核心，也可从[公开源码 V167 多模块学习](bind-v167-public-source-learning/README.zh-CN.md)开始；若只有 GitHub 源码且第一次使用，请阅读[真实公开源码本机学习路线](bind-v165-public-source-learning/README.zh-CN.md)。源码路线不是正式安装、不能替换安装核心。
 
 ## 1. 先认识图：不是给 AI 一堆文件
 
@@ -263,7 +263,7 @@ def main(base: Param("patch", "base"), changes: Param("patch", "changes")) -> Re
     return patch(base=base, changes=changes)
 ```
 
-这是新建单文件应用草案；工具从准确锁定的原公共库签名生成应用内部的真实私有适配函数，将实际命名输入连接到原泛型 apply。它不是新的标准库、伪造签名或编译器内建指令。原检查器必须实际验证具体类型，独立 Gate 仍必需。T 必须完整、闭合且在输入类型中出现，不允许 Any、错名、漏名或仅返回类型泛型；多文件泛型 use 仍不在本路线承诺范围。
+这是新建单文件应用草案；工具从准确锁定的原公共库签名生成应用内部的真实私有适配函数，将实际命名输入连接到原泛型 apply。它不是新的标准库、伪造签名或编译器内建指令。原检查器必须实际验证具体类型，独立 Gate 仍必需。T 必须完整、闭合且在输入类型中出现，不允许 Any、错名、漏名或仅返回类型泛型；此处是单文件示例；真实多模块使用两个精确锁定库，另见公开多模块实际学习教程。
 
 ## 进阶：分支探索和自动修复不是自动批准
 
@@ -278,7 +278,7 @@ def main(base: Param("patch", "base"), changes: Param("patch", "changes")) -> Re
 
 只需 Linux x86-64/WSL、完整 Git clone、Python 和 C/C++ 构建工具。按三步教程检查公开对象、本机构建、阅读两条独立练习规则，确认后得到 Hello, Bind!。之后可以查询真实图，选择节点修改及提交，使用新版 Pin。真实公开 V165 源码、原97输入本地核心构建、Hello、自己写两数相加、两份公开库的七条独立规则、保持稳定身份的比较操作 r2、旧 Pin 和错误规则拒绝均已实际验证。
 
-它不是正式 V166 工具包，也不是预编译公开安装。只操作真实本机生成的学习版和 locator / local-pin；正式原生 C ABI、LLVM 等安装能力不能借本机源码证明宣称。有关最早源码学习实现的历史记录请在开发历史查阅，不必先读。
+它不是正式 V167 工具包，也不是预编译公开安装。只操作真实本机生成的学习版和 locator / local-pin；正式原生 C ABI、LLVM 等安装能力不能借本机源码证明宣称。有关最早源码学习实现的历史记录请在开发历史查阅，不必先读。
 
 ## 13. 已接受程序图直接编译供 C 使用
 
@@ -315,3 +315,5 @@ def main(base: Param("patch", "base"), changes: Param("patch", "changes")) -> Re
 ## 九模块普通结构式修改
 
 [由实际图身份替换表达式和复用函数](bind-v166-locked-expression-and-compile/LOCKED-EXPRESSION.zh-CN.md)。
+
+[公开源码多模块实际练习及有限影响分析](bind-v167-public-source-learning/README.zh-CN.md) · [正式 V167 受限 C 双向转换练习](bind-v167-c-partial-initializers/C-ROUNDTRIP.zh-CN.md)。
