@@ -1,0 +1,56 @@
+{
+  "schema": "bind-v168-reviewed-source-overlay-v1",
+  "previous_release": "V167",
+  "current_release": "V168",
+  "files": [
+    {
+      "bytes": 306326,
+      "mode": "0o755",
+      "old_sha256": "0f26418ff1572826b6aa7132e9ac36b4575715ad61465134f6e98808d027bd8d",
+      "sha256": "4eb89b10fa0d2d2e3c816e5c6ff9c4491e09a88470b935d19b61ffd252251f18",
+      "source": "bind"
+    },
+    {
+      "bytes": 39387,
+      "mode": "0o644",
+      "old_sha256": "66b62051fa1b90877e4dc3e6d8e9b2b9e232c05280e4b057ab859cfc83063330",
+      "sha256": "75b8944d300316cca5aa6b1ec7ded0e1d965130f70de268a9c670f37f2c1c2b0",
+      "source": "ordinary_graph_development.py"
+    },
+    {
+      "bytes": 14536,
+      "mode": "0o644",
+      "old_sha256": "249abd4cde4a5a2337bf9c8807bf9323bf409ddadd74ab580da14ee9d0bbef76",
+      "sha256": "19b37977e1412fa99523be871a86296431f9584d6732b4be1225bd7bb3a3e97b",
+      "source": "ordinary_project_impact.py"
+    },
+    {
+      "bytes": 11845,
+      "mode": "0o644",
+      "old_sha256": "aea8052495217acec76b57a4a4dbf721640d124bcfe572be530585d1664bd331",
+      "sha256": "a9c6d544a969f51e72757cba837b4824f16303d2340237d04aad55ebd36b63d3",
+      "source": "ordinary_readable_run.py"
+    },
+    {
+      "bytes": 77123,
+      "mode": "0o644",
+      "old_sha256": "b2e84efbdf44759b72330df723a73e9ea2b609e31d9b7693ab119959e4b9c92a",
+      "sha256": "206aa37db9b7ee837bfa6d2f013a8b1d03a4d6e504f7e1060b71657e93075543",
+      "source": "project_quickstart.py"
+    },
+    {
+      "bytes": 48523,
+      "mode": "0o644",
+      "old_sha256": "ba790a59287753bdd159ea742b51a8762abc6d194558257d04bcdffdce26fbe8",
+      "sha256": "98f578831b63a7e28a1f32233d6b1d55748ef7af804518d9f3553a2d0d1487e5",
+      "source": "source_local_workspace.py"
+    },
+    {
+      "bytes": 139604,
+      "mode": "0o644",
+      "old_sha256": "8b2f78588a0efe7e623a4956ebc8736e65d99e7c2b7f799898fdc2b15f3ff9f2",
+      "sha256": "0467bd95f8bb27b8be4f392bce992b99efb7e669b265e9a05f6f9761867cc5a6",
+      "source": "studio.py"
+    }
+  ]
+}
