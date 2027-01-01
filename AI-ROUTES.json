@@ -3,19 +3,21 @@
   "language_standard": "bind-0.1",
   "purpose": "外部 AI 使用导航：图优先，以下 argv 模板不是自动执行授权；权限和范围以实际已选工具/Pin/guide 为准。",
   "read_first": [
-    "v24/START-HERE.zh-CN.md",
-    "AI-START.md"
+    "AI-START.md",
+    "CURRENT-TOOLS.md",
+    "LANGUAGE-REFERENCE.md"
   ],
   "current_implementation": {
     "canonical_pointer": "CURRENT-TOOLS.md (public user guide; exact actual tool/receipt via doctor/guide)",
     "rule": "先读当前公开工具说明并按所持真实工具运行 doctor/guide，核对对应版本；历史实现索引不用于选当前工具。不得从版本号猜路径或把源候选冒充安装。",
     "binary_download": false,
-    "local_source_docs": "v24/bind-v167-public-source-learning/README.zh-CN.md",
-    "local_source_fixed_preview": "实际公开 V167 512 文件投影，97 原始构建输入全新 GCC/G++14.2 真实本机构建，核心/认证/VM/兼容输出逐字节复现原非正式本机核心；实际旧单文件、四模块双库规则及稳定节点更新通过。不冒充正式安装。"
+    "local_source_docs": "v24/bind-v168-public-source-learning/README.zh-CN.md",
+    "local_source_fixed_preview": "实际 V168 公开 Git 投影（512源码、97相同核心构建输入）复用真实全新 V167 本机构建核心；23查询相关和31表达式操作，非正式安装、非重新编译核心。"
   },
   "shell": {
     "variable": "BIND",
-    "required": "absolute authentic executable; Bash has a bind builtin; generated command beginning with literal bind: replace first command token only, review rest; never eval receipt"
+    "required": "absolute authentic executable; Bash has a bind builtin; generated command beginning with literal bind: replace first command token only, review rest; never eval receipt",
+    "environment": "Set PYTHONDONTWRITEBYTECODE=1 before running actual tool to keep tool files unchanged."
   },
   "model": {
     "authoritative": "accepted graph + actual Pin",
@@ -146,7 +148,7 @@
     ]
   },
   "source_local": {
-    "guide": "v24/bind-v167-public-source-learning/README.zh-CN.md",
+    "guide": "v24/bind-v168-public-source-learning/README.zh-CN.md",
     "cold_plan": [
       "{BIND}",
       "project",
@@ -188,7 +190,10 @@
       "node",
       "node-list",
       "standard-definitions",
-      "standard-edit-options"
+      "standard-edit-options",
+      "standard-find-expression",
+      "standard-development-capabilities",
+      "standard-development-options"
     ],
     "preview": [
       "{BIND}",
@@ -261,7 +266,8 @@
     "verified_current_source_route": {
       "commit": "8514e4fbfc12fdf97076f83c45dd6bf4ffa392bf",
       "tree": "ecfc7202e49836327eba31eec78bac9d07c51581",
-      "scope": "actual local build and explicit attestation, 510 reviewed public source files and 97 original build inputs; Hello Gate2, own add Gate2, two original public libraries Gate7 before/after stable comparison commit via explicit local authority. Official doctor and implicit installed catalogue/ordinary graph structural locator refused. Not official kit and no automatic migration."
+      "scope": "actual local build and explicit attestation, 510 reviewed public source files and 97 original build inputs; Hello Gate2, own add Gate2, two original public libraries Gate7 before/after stable comparison commit via explicit local authority. Official doctor and implicit installed catalogue/ordinary graph structural locator refused. Not official kit and no automatic migration.",
+      "status": "historical V165-only, not the current V168 route"
     },
     "multimodule_plan": [
       "{BIND}",
@@ -318,7 +324,23 @@
       "projector": "v24/bind-v167-public-source-learning/projector.py",
       "overlay_chain_sha256": "95ace3b74da756d7e561b3b692fd135b0893fd43670b7a2d4096e6009621d3b4",
       "scope": "512 exact public source, 97 original build inputs; actual fresh GCC/G++14.2 local core rebuilt byte-identical prior nonofficial core; real single and multi workflow actual validation; no official/native/host authority."
-    }
+    },
+    "verified_v168_source_route": {
+      "feature_commit": "0bc9ecde8f9fa150777bafb88f74cb9d36c9885e",
+      "projector": "v24/bind-v168-public-source-learning/projector.py",
+      "overlay_chain_sha256": "a9dcadada9876109624bf40a3caeb81a1fa497be43650ba0090ddbf889135caf",
+      "guide": "v24/bind-v168-public-source-learning/EXPRESSION.zh-CN.md",
+      "scope": "Actual public source projection using genuine prior fresh V167 local core, exact unchanged 97 build inputs; current five-module two-library local structural finder and closed-root expression replacement, original Gate/CAS; not a fresh V168 compiler build or official installed authority."
+    },
+    "structural_find_request_example": {
+      "relation": "standard-find-expression",
+      "definition_id": "App.Local@1::invalid_batch",
+      "match": {
+        "op": "prim",
+        "name": "lt"
+      }
+    },
+    "expression_edit": "Query actual current standard-development-capabilities and standard-development-options for stable node_id and request_template, then actual target standard-ports. Bind a checked replacement to original current node and port IDs; use the original source-local preview and commit and actual new pin. Only supported pure closed roots; no file rewriting, arbitrary structures, or automatic approval."
   },
   "query_examples": {
     "definition": {
@@ -421,7 +443,7 @@
   "verification_boundary": "V167 actual fresh private tool with C partial initializer and prior full source equivalence; actual source/local IR/GCC/UBSan; public V167 exact projection and freshly rebuilt local core, exact prior nonofficial core, actual single/multimodule gates and compound impact sample. No general C/ABI, all inputs, production authority or full mature language.",
   "verified_local_graph_first_update": {
     "docs": "v24/bind-graph-first-workflow-v2-update/README.zh-CN.md",
-    "status": "actual_fixed_v145_v2_local_source_new_project_only_not_v153_installed",
+    "status": "historical V145-only; not current V168 capability scope",
     "new_query_relations": [
       "standard-definitions",
       "standard-edit-options"
@@ -787,6 +809,16 @@
     "public_module_learning": {
       "guide": "v24/bind-v167-public-source-learning/README.zh-CN.md",
       "scope": "exact independent rule gate, old single-file compatibility, new four-module two-library actual route, no install/native/host authority from local attestation"
+    }
+  },
+  "edition_v168_only": {
+    "source_local_expression": {
+      "guide": "v24/bind-v168-public-source-learning/EXPRESSION.zh-CN.md",
+      "scope": "actual public source projection and genuine V167 fresh local core; formal installation not implied",
+      "capability_query": {
+        "relation": "standard-development-capabilities"
+      },
+      "operation": "standard_replace_expression_v1"
     }
   }
 }

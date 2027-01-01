@@ -1,0 +1,3 @@
+use("Bind.Data.Index@1::build", "make_index", {"T": "i64"})
+def build_index(rows: Param("make_index", "rows")) -> Returns("make_index"):
+    return make_index(rows=rows)

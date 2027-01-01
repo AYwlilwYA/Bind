@@ -1,0 +1,4 @@
+def below(value0: i64, threshold0: i64) -> bool:
+    return value0 < threshold0
+def at_least(value1: i64, threshold1: i64) -> bool:
+    return value1 >= threshold1

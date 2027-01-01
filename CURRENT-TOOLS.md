@@ -35,3 +35,5 @@ python3 "$KIT/verify-scoped-kit.py"
 [公开源码多模块开发学习入口（V167 源码投影）](v24/bind-v167-public-source-learning/README.zh-CN.md)：全新公开 Git 投影、真实本机重新构建和实际路径均通过，正式 V167 为当前已实测全新安装工具包。
 
 [V167 正式更新的实际范围](v24/bind-v167-c-partial-initializers/README.zh-CN.md)：受限 C11 结构体/固定数组初始化往返；公开源码学习仍为单独的本机认证核心路线。
+
+**最新公开源码开发入口**：[V168 稳定图表达式编辑](v24/bind-v168-public-source-learning/README.zh-CN.md)。实际 23 条查询相关操作和 31 条结构编辑操作已复验，使用真实公开 Git 投影及原 V167 全新本机构建核心；正式工具仍按上面的 V167 使用。

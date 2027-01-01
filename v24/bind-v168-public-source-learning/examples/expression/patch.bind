@@ -1,0 +1,3 @@
+use("Bind.Data.MapPatch@1::apply", "apply_patch", {"T": "i64"})
+def apply_changes(base: Param("apply_patch", "base"), changes: Param("apply_patch", "changes")) -> Returns("apply_patch"):
+    return apply_patch(base=base, changes=changes)

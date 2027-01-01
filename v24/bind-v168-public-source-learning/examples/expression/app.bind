@@ -1,0 +1,8 @@
+def main(batch_id: i64, rows: Param("make_index", "rows"), changes: Param("apply_patch", "changes")) -> Returns("apply_patch"):
+    if invalid_batch(batch_id):
+        return variant({"sum":{"Error":{"record":{"index":"i64","key":"text","kind":"text"}},"Ok":{"map":"i64"}}}, "Error", {"kind":"InvalidBatch","index":-1,"key":""})
+    match build_index(rows=rows):
+        case Exit("Error", problem):
+            return variant({"sum":{"Error":{"record":{"index":"i64","key":"text","kind":"text"}},"Ok":{"map":"i64"}}}, "Error", problem)
+        case Exit("Ok", index):
+            return apply_changes(base=index, changes=changes)

@@ -1,0 +1,1 @@
+{"batch_id":2,"changes":[{"after":{"case":"Some","value":4},"before":{"case":"Some","value":5},"key":"apple"},{"after":{"case":"Some","value":8},"before":{"case":"Some","value":1},"key":"lime"}],"rows":[{"key":"apple","value":5},{"key":"pear","value":2}]}

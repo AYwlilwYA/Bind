@@ -1,0 +1,5 @@
+module("app", "app.bind")
+module("index", "index.bind")
+module("patch", "patch.bind")
+module("policy", "batch.bind")
+module("guards", "guards.bind")
