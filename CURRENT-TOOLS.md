@@ -11,7 +11,7 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 | 只取得 GitHub 源码 | [真实公开 V167 源码学习、本机构建](v24/bind-v167-public-source-learning/README.zh-CN.md)（非正式安装）；[V165 从零入门](v24/bind-v165-public-source-learning/README.zh-CN.md) |
 | 已有工具包，需要查看自己工程支持什么 | 使用实际版本的 "$BIND" project doctor，再查当前 workspace 和 Pin 的能力；入门教程含步骤 |
 | 查现有库 / 运行或编辑当前工程 / 编译 | 通过实际工具包的 project guide 查询对应主题，再按返回的实际参数操作 |
-| 本机项目图形工作台（源代码扩展） | [打开图、选节点、修改签名和表达式](v24/bind-v170-local-graph-studio/README.zh-CN.md)，实际 HTTP/CLI 与模拟 DOM 已通过，真实浏览器及正式安装待验证 |
+| 本机项目图形工作台（源代码扩展） | [打开图、选节点、修改签名和表达式](v24/bind-v171-connected-graph-studio/README.zh-CN.md)，实际 HTTP/CLI 与模拟 DOM 已通过，真实浏览器及正式安装待验证 |
 | 查看图形复制粘贴及有界小提交 | [已实际验证的图形工作台示例](v24/bind-v142-real-browser-graph-clipboard/README-GUI.zh-CN.md) |
 
 V169 是当前实际有限核验的 Linux x86-64 工具实现，语言标准仍是 Bind 0.1；真正持有 V169 工具包时，在解压根目录执行：

@@ -78,6 +78,8 @@
 
 ### V171 公开源码进展（正式工具包仍为 V169）
 
-- G08：[MapPatch@2](../bind-map-patch-plan-library-research/README.zh-CN.md) 纯值差异生成、正向与反向补丁，正式显式锁与本机构建两路各 Gate 5 与 11 次保存运行实际通过；未正式目录收录。
+- G10：[MapPatch@2](../bind-map-patch-plan-library-research/README.zh-CN.md) 纯值差异生成、正向与反向补丁，正式显式锁与本机构建两路各 Gate 5 与 11 次保存运行实际通过；未正式目录收录。
 - G02/G03/G14：[可选简洁回执](../bind-brief/README.zh-CN.md) 两路真实 plan、preview、commit、拒绝和运行通过，原图与原回执不变。
 - G14：[历史母编译器四个目标](../bind-mother-compiler-maintenance/NATIVE-TARGETS.md) 真实生成 C++ 后经 GCC 14.2 生成并实际运行 Linux AMD64 ELF；不是直接机器码后端或完整自举。
+
+- G13：[连接式图工作台](../bind-v171-connected-graph-studio/README.zh-CN.md) 实际查询64个节点分两页，真实引用、调用和实参端口，两个独立 Gate16 提交及当前版本检查通过；整套脚本末尾旧 Pin 正确拒绝但退出码约定不匹配，单独尾检通过。真实浏览器像素和正式安装仍待验证。
