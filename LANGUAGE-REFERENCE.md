@@ -223,3 +223,7 @@ def main(base: Param("patch", "base"), changes: Param("patch", "changes")) -> Re
 用 [AI 图开发入口](AI-START.md) 找到真实 ID 和当前 Pin。原有普通 source-local 例程支持同类型常量叶节点替换，已形成图后把 < 改成 <=、增删分支、改函数结构并不是这一叶编辑的权限；[新的公开源码学习更新](v24/bind-graph-first-workflow-v2-update/README.zh-CN.md) 另行实际验证了有限 i64 比较节点运算符修改，需要实际更新及新建练习工程，V154 及后续正式工具按各自实际能力查询使用，源码学习路线不冒充正式安装。不得将新草案成功解析当成已有图迁移成功。其他结构编辑功能按实际当前路由确认是否适用。遇到不支持的操作应报告实际错误和限制，不能回退成在数据库或 JSON 上直接动手。
 
 本速查描述目前实际公开源码学习路线及兼容的普通语法，不把源码检查或有限例程当作全语言、所有安装版本或所有后端的运行证明。具体构建版本和验证范围见 [当前工具](CURRENT-TOOLS.md)。
+
+## V158：普通已接受图的固定产品原生出口
+
+这不是新增语法或底层原语。当前实际 V158 的 `project compile --target c-abi-native-product` 接收真实当前 Pin，明确导出主入口。对于有界 i64/Bool 与嵌套记录生成实际 ELF 动态库、静态库、对象和 C11 头文件；实际调用按生成布局、状态和标签，错误不覆盖输出。详见 [实际用法](v24/bind-v158-accepted-native-product/README.zh-CN.md)，不声称任意指针、C++、平台或优化。

@@ -1,6 +1,6 @@
 # 第一次使用 Bind：从零建立程序图
 
-> Bind 0.1 · V157。程序本体是图，不是文件。**只有 GitHub 源码，请直接去[第6节](#6-只有-github-源码先走本机学习路线)**；有实际核验 V157 工具包，按第0节开始。延续普通图开发、静态流程和原 MapPatch 库；新增明确泛型类型参数的可读 use 与原工具有限目标探索、修复测试；先以实际匹配收据核对。安装身份与本次实际验证范围请以匹配的版本收据为准，不是成熟通用语言承诺。
+> Bind 0.1 · V158。程序本体是图，不是文件。**只有 GitHub 源码，请直接去[第6节](#6-只有-github-源码先走本机学习路线)**；有实际核验 V158 工具包，按第0节开始。延续普通图开发、静态流程和原 MapPatch 库；新增普通已接受图的直接原生 C ABI 产品目标；先以实际匹配收据核对。安装身份与本次实际验证范围请以匹配的版本收据为准，不是成熟通用语言承诺。
 
 ## 0. 先确认你使用的是真正的 Bind
 
@@ -16,7 +16,7 @@ type -a bind || true
 set -eu
 export PYTHONDONTWRITEBYTECODE=1
 export KIT="$PWD"
-export BIND="$KIT/bind-public-cli-release-v157-next/bind"
+export BIND="$KIT/bind-public-cli-release-v158-next/bind"
 test -x "$BIND"
 python3 -I -S -B "$KIT/verify-scoped-kit.py"
 "$BIND" project doctor
@@ -411,3 +411,7 @@ python3 -c 'import json; print(json.load(open("run.json"))["core"]["value"])'
 ~~~
 
 输出 6。已经接受新版本，后续使用 pin2.json 而非旧 PIN。以上核心操作在一次真正全新公开完整 Git 克隆的固定 V145 源码学习工具（GCC 14.2）上实际成功：12 个稳定节点、0→1 提交第 2 版、旧 Pin 被 E_STALE 拒绝；将同节点 1→2 会使 one 规则失败，原 commit 返回 E_VALIDATOR、没有生成 pin3，已接受第 2 版仍返回 6。此处只证明这个实际小例子，不是任意结构编辑或 V157 正式安装验收。
+
+## 13. 已接受程序图直接编译供 C 使用
+
+已有真实 V158 工具包时，[从已接受图直接生成原生库](bind-v158-accepted-native-product/README.zh-CN.md)；完整步骤和限制见 [V158 用户教程](bind-v158-accepted-native-product/START-HERE-V158.zh-CN.md)。不导出/重写整张图，不生成业务 C 源码。

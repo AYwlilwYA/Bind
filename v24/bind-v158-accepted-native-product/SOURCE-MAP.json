@@ -1,0 +1,21 @@
+{
+  "schema": "bind-v158-reviewed-source-overlay-v1",
+  "previous_release": "V157",
+  "current_release": "V158",
+  "files": [
+    {
+      "bytes": 25143,
+      "mode": "0o644",
+      "old_sha256": null,
+      "sha256": "77556a9124b14ac2bd4c77e561b39b4717a02184bfb2e755f8f4d7a69a3876c0",
+      "source": "project_product_cabi.py"
+    },
+    {
+      "bytes": 74347,
+      "mode": "0o644",
+      "old_sha256": "9c322d84ca1df256dbd95427071fb0a311da7abb0043bd93eca1601d839c364b",
+      "sha256": "2a10a226dd5d35e4cc3a26e43842aa071438925e499f796b0ee307df065bf353",
+      "source": "project_quickstart.py"
+    }
+  ]
+}

@@ -11,7 +11,7 @@
     "rule": "先读当前公开工具说明并按所持真实工具运行 doctor/guide，核对对应版本；历史实现索引不用于选当前工具。不得从版本号猜路径或把源候选冒充安装。",
     "binary_download": false,
     "local_source_docs": "v24/bind-source-local-bootstrap-draft/README.zh-CN.md",
-    "local_source_fixed_preview": "公开 bootstrap 固定 V145 源投影，与当前正式 V157 工具链分开；第二次源码更新另见图优先指南；不猜路径。"
+    "local_source_fixed_preview": "公开 bootstrap 固定 V145 源投影，与当前正式 V158 工具链分开；第二次源码更新另见图优先指南；不猜路径。"
   },
   "shell": {
     "variable": "BIND",
@@ -348,7 +348,7 @@
       "DEVELOPMENT-TOOLS-HISTORY.md"
     ]
   },
-  "verification_boundary": "V157 exact selected private fresh update 15911 physical files/5 receipt guides/Hello; actual generic use, original finite branch search and repair including separate synthetic r2 commit/same independent target MATCH3. Source-only V145 learning route distinct; no all inputs/general maturity",
+  "verification_boundary": "V158 exact selected private fresh update 16489 files/4 receipt guides/Hello; actual accepted graph direct native product, C static/shared 315 each and 4 layout controls each, exact Gate3. Earlier V157 finite generic and goal proof remains scoped; separate source-learning route; no all inputs/general maturity.",
   "verified_local_graph_first_update": {
     "docs": "v24/bind-graph-first-workflow-v2-update/README.zh-CN.md",
     "status": "actual_fixed_v145_v2_local_source_new_project_only_not_v153_installed",
@@ -510,6 +510,26 @@
     "finite_order_repair": {
       "route": "standard-goal-diagnose repair",
       "scope": "same callee, distinct root ports, adjacent unconditional binding statements, independently approved closed sequence; unique candidate original Gate and actual source/IR; no auto-production commit, UNKNOWN if indistinguishable"
+    }
+  },
+  "edition_v158_only": {
+    "accepted_native_product": {
+      "argv": [
+        "project",
+        "compile",
+        "--pin",
+        "{PIN}",
+        "--target",
+        "c-abi-native-product",
+        "--cabi-export",
+        "bind_inventory={DEF}",
+        "--output",
+        "{NEW_SO}"
+      ],
+      "scope": "ordinary pure standalone single package, exact current accepted primary DefID, fixed i64/Bool and supported nested records; direct ELF o/a/so and C header; no C application source or embedded VM",
+      "preconditions": "actual selected V158, exact current Pin, existing new output directory, new files, explicit alias=real primary DefID, original independent Gate",
+      "publication": "if UNKNOWN after attempt inspect outputs; never blindly retry or overwrite",
+      "limits": "not arbitrary C/C++ ABI, host grant, all input proof, optimization or cross platform"
     }
   }
 }

@@ -4,11 +4,21 @@
 
 **命令入口先确认。** Bash 的 `bind` 是 Readline 内建命令，不是本工具。所有示例用真实绝对路径 `"$BIND"`；不要依赖 PATH、alias 或 shell 内建。帮助或实际返回的 `start_command` / `commit_command` 可能仍以裸 `bind` 开头：人工检查参数，若首词恰为 `bind`，仅把这一个首词替换为 `"$BIND"`，其他参数、审核路径及令牌保持原样。不要 `eval` 回执，也不要自动执行其中的命令。
 
-用户入门：[第一次写程序](v24/START-HERE.zh-CN.md)。AI 短路线：[AI-ROUTES.json](AI-ROUTES.json)。旧 [CAPABILITY-ROUTES.json](CAPABILITY-ROUTES.json) 是完整历史与证据导航，不是日常执行指南。
+用户入门：[第一次写程序](v24/START-HERE.zh-CN.md)。AI 短路线：[AI-ROUTES.json](AI-ROUTES.json)。当前版本与支持范围从 [当前工具](CURRENT-TOOLS.md) 和实际 project doctor / guide 确认。
 
 **本机源码学习的新图操作：** [已实际验证的图查询、运算符操作及绝对路径修复](v24/bind-graph-first-workflow-v2-update/README.zh-CN.md)。只在实际独立源码更新器成功、以该入口新建工程后，才使用 standard-definitions / standard-edit-options / standard_replace_operator_v1；V154 已具备下文有限普通图入口，旧版不默认迁移。
 
 [语言速查](LANGUAGE-REFERENCE.md)：选择可表达的实际语法、类型和运算，不凭 Python 习惯猜 Bind 语法。
+
+## V158 已接受图直接生成 C ABI 原生库
+
+先查询当前真实 Pin 和主入口 DefID，普通单包纯同步固定 i64/Bool 与嵌套记录可用：
+
+```bash
+"$BIND" project compile --pin pin.json --target c-abi-native-product --cabi-export bind_inventory=App.Local@1::main --output native/libinventory.so
+```
+
+只有真实 V158 及实际符合范围的工程才使用。输出目录必须存在且新文件，C 符号名与 DefID 必须明确；无需导出/重写图或生成业务 C 代码。原业务规则不变，C 头文件实际声明输入/输出布局和状态，拒绝过期 Pin。若输出状态 UNKNOWN，先核查实际目的文件，不盲重试。实际支持边界见 [V158 用法](v24/bind-v158-accepted-native-product/README.zh-CN.md)。不自动授予宿主权限，不冒充任意 C ABI。
 
 ## V157 泛型库真实文本入口与有限目标自动化
 
