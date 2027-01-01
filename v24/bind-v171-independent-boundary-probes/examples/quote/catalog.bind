@@ -1,0 +1,16 @@
+use("Bind.Data.Index@1::build", "build_fee_index", {"T":"i64"})
+use("Bind.Data.Index@1::lookup", "lookup_fee", {"T":"i64"})
+def fee_for(table0: Param("lookup_fee", "index"), key0: text) -> i64:
+    match lookup_fee(index=table0, key=key0):
+        case Exit("Ok", found):
+            return found
+        case Exit("Error", problem):
+            return -1
+def zone_fee(zone2: i64) -> i64:
+    match build_fee_index(rows=[{"key":"local","value":100},{"key":"remote","value":200}]):
+        case Exit("Error", problem2):
+            return -1
+        case Exit("Ok", table):
+            if zone2 == 0:
+                return fee_for(table0=table, key0="local")
+            return fee_for(table0=table, key0="remote")

@@ -83,3 +83,6 @@
 - G14：[历史母编译器四个目标](../bind-mother-compiler-maintenance/NATIVE-TARGETS.md) 真实生成 C++ 后经 GCC 14.2 生成并实际运行 Linux AMD64 ELF；不是直接机器码后端或完整自举。
 
 - G13：[连接式图工作台](../bind-v171-connected-graph-studio/README.zh-CN.md) 实际查询64个节点分两页，真实引用、调用和实参端口，两个独立 Gate16 提交及当前版本检查通过；整套脚本末尾旧 Pin 正确拒绝但退出码约定不匹配，单独尾检通过。真实浏览器像素和正式安装仍待验证。
+
+- G07/G08：[独立业务边界探查](../bind-v171-independent-boundary-probes/README.zh-CN.md) 九模块合成报价中原4规则都通过，但16个独立新探查发现8处真实冲突，无独立预期标 UNKNOWN，不自动批准，未证明完整覆盖。
+- G10/G12：[MapPatch@2 显式归档](../bind-map-patch-plan-library-research/ARCHIVE.zh-CN.md) 真实打包、显式发现及接收后另一个项目的5条 Gate 和11次保存运行通过，错误摘要拒绝；不等于正式目录收录。

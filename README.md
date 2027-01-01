@@ -19,6 +19,7 @@
 - **[改一次私有函数签名，同步跨模块调用（V169 公开图工具）](v24/bind-v169-local-signature-recipe/README.zh-CN.md)**：精确参数配方、稳定调用身份、独立规则；公开投影复用真实 V168 新构建核心，不是正式 V169。
 - **[图形工作台：打开图、选节点、预览和提交](v24/bind-v171-connected-graph-studio/README.zh-CN.md)**：本机源码扩展，真实 HTTP/CLI 图操作、端口与调用关系和独立新版本检查通过；模拟 DOM 已验证，真实浏览器渲染和正式安装待验证。
 - **[可选简洁回执工具](v24/bind-brief/README.zh-CN.md)**：原 CLI 完整回执原样保存，日常 plan/preview/commit 摘要更短。
+- **[独立业务边界探查](v24/bind-v171-independent-boundary-probes/README.zh-CN.md)**：可选生成有限边界输入与独立预期，找出旧规则未覆盖的候选错误，不自动批准。
 - **[AI 从这里开始](AI-START.md)**：图查询、稳定身份、小提交、准确新 Pin。机器可读入口：[AI-ROUTES.json](AI-ROUTES.json)。
 - **[公开源码多模块教程（V167 源码学习路径）](v24/bind-v167-public-source-learning/README.zh-CN.md)**：实际公开源码投影、四模块双标准库、稳定节点编辑，从完整公开 Git 全新本机构建及实际单/多模块复验通过；非正式 V167 全工具包。
 - **[从 GitHub 自己构建并写第一个程序（零基础）](v24/bind-v165-public-source-learning/README.zh-CN.md)**：当前已实际本机构建验证的 V165 公开源码、本机编译、Hello、两数相加和真实双库图编辑。不冒充正式安装。

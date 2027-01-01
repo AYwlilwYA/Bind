@@ -1,0 +1,4 @@
+def is_vip(level0: i64) -> bool:
+    return level0 == 1
+def eligible(amount2: i64, level1: i64) -> bool:
+    return is_vip(level0=level1) and amount2 >= 100

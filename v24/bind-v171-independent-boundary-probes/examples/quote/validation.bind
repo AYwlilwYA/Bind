@@ -1,0 +1,8 @@
+def valid_subtotal(amount0: i64) -> bool:
+    return amount0 >= 0 and amount0 <= 2000
+def valid_tier(tier0: i64) -> bool:
+    return tier0 >= 0 and tier0 <= 1
+def valid_zone(zone0: i64) -> bool:
+    return zone0 >= 0 and zone0 <= 1
+def valid_quote(amount1: i64, tier1: i64, zone1: i64) -> bool:
+    return (valid_subtotal(amount0=amount1) and valid_tier(tier0=tier1)) and valid_zone(zone0=zone1)

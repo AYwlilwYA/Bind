@@ -1,0 +1,6 @@
+def main(subtotal: i64, tier: i64, zone: i64) -> i64:
+    if not valid_quote(amount1=subtotal, tier1=tier, zone1=zone):
+        return -1
+    rate = selected_rate(amount3=subtotal, level2=tier)
+    net = net_price(cents1=subtotal, percent1=rate)
+    return net + tax_fee(net0=net) + shipping_fee(amount5=subtotal, zone3=zone) + handling_fee(amount6=subtotal)

@@ -1,0 +1,4 @@
+def percentage(cents0: i64, percent0: i64) -> i64:
+    return cents0 * percent0 / 100
+def net_price(cents1: i64, percent1: i64) -> i64:
+    return cents1 - percentage(cents0=cents1, percent0=percent1)

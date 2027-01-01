@@ -1,0 +1,6 @@
+def free_shipping(amount4: i64) -> bool:
+    return amount4 >= 1000
+def shipping_fee(amount5: i64, zone3: i64) -> i64:
+    if free_shipping(amount4=amount5):
+        return 0
+    return zone_fee(zone2=zone3)

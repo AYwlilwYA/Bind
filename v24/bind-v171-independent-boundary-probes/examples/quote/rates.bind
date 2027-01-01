@@ -1,0 +1,6 @@
+def vip_rate() -> i64:
+    return 7
+def selected_rate(amount3: i64, level2: i64) -> i64:
+    if eligible(amount2=amount3, level1=level2):
+        return vip_rate()
+    return 0

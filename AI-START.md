@@ -61,7 +61,7 @@
 
 本机源码版本使用对应的 `project source-local preview/commit/run`，明确 `--locator "$LOC" --local-pin "$PIN"`；[精确实际命令与 JSON 模板](v24/bind-v168-public-source-learning/EXPRESSION.zh-CN.md)。原 Gate 与原 CAS（提交时核对当前版本）均保留。旧 Pin 不可用于新编辑。只在新 Pin 实际成功发布后使用它。
 
-类型正确不意味着业务正确，Gate 全通过也仅证明已列规则。有限只读影响分析可以提供独立参考用例，不修改图或规则：[公开本机复合输入影响分析](v24/bind-v167-public-source-learning/README.zh-CN.md)。没有参考答案的变化标记 UNKNOWN，不将程序自己的输出作为业务真值。程序最终结果相同也不代表执行顺序正确；独立流程目标需另外证明。
+类型正确不意味着业务正确，Gate 全通过也仅证明已列规则。有限只读影响分析可以提供独立参考用例，不修改图或规则：[公开本机复合输入影响分析](v24/bind-v167-public-source-learning/README.zh-CN.md)。没有参考答案的变化标记 UNKNOWN，不将程序自己的输出作为业务真值。 可选[独立业务边界探查](v24/bind-v171-independent-boundary-probes/README.zh-CN.md)生成有限明确输入与独立预期，然后用原 source-local impact 比较，不把旧输出当真值。程序最终结果相同也不代表执行顺序正确；独立流程目标需另外证明。
 
 ## 4. 新项目：草案只用于起盘
 

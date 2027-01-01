@@ -1,0 +1,4 @@
+def handling_fee(amount6: i64) -> i64:
+    if amount6 < 50:
+        return 5
+    return 0

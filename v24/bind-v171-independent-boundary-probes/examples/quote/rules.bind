@@ -1,0 +1,4 @@
+case('low_vip', subtotal=90, tier=1, zone=0, expected=194)
+case('nonvip', subtotal=500, tier=0, zone=1, expected=725)
+case('free_standard', subtotal=1100, tier=0, zone=0, expected=1155)
+case('invalid', subtotal=-1, tier=1, zone=0, expected=-1)

@@ -1,0 +1,2 @@
+def tax_fee(net0: i64) -> i64:
+    return net0 / 20
