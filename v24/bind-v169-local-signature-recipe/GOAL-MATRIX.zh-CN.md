@@ -70,3 +70,8 @@
 - G14：正式 V169 相邻更新实际全新安装并复验，公开 V169 图投影可用真实 V168 新构建核心复现。仍需长期实际独立大型软件维护、图形 IDE 与更多语言/库能力验证。
 
 [真实签名修改练习](README.zh-CN.md) · [C 回调源码例子](../bind-v169-c-callback-local-rebind/README.zh-CN.md)。
+
+### V170 真实源码进展（正式工具包仍为 V169）
+
+- G03/G04：公开[本地图工作台](../bind-v170-local-graph-studio/README.zh-CN.md)，真实 HTTP/CLI 57 项通过，JavaScript 模拟 DOM 通过，真实浏览器渲染和正式安装待验证。
+- G14：[五包 118 定义的历史母编译器](../bind-mother-compiler-maintenance/MAINTENANCE.md)真实图维护，原 19,731 个节点身份保留、61 新增，原独立规则通过，三个合法目标完整编译描述不变、两项原错判正确拒绝，实际提交后复验通过。未证明目标机器程序执行、现代全自举或大型独立项目长期维护。

@@ -29,6 +29,8 @@
 
 ## 当前版本与示例
 
+- **[用 Bind 维护自己的编译器](v24/bind-mother-compiler-maintenance/MAINTENANCE.md)**：五包 118 定义的历史母编译器真实图编辑，原 19,731 个节点身份保留，两个类型检查错判修复。仅源图示例，不是全自举或新工具包。
+
 - [V167：C 结构体/数组补零双向转换、公开源码多模块开发](v24/bind-v167-c-partial-initializers/README.zh-CN.md)。
 
 - [V166：直接改图、将重复计算替换为已有函数调用](v24/bind-v166-locked-expression-and-compile/LOCKED-EXPRESSION.zh-CN.md)。
