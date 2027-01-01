@@ -362,5 +362,6 @@
     "scope": "app-owned binary i64 comparison; exact unchanged operands and NodeID; original Gate/CAS",
     "update_script": "v24/bind-graph-first-workflow-update/apply_source_update.py",
     "not_authorized": "existing project migration, arbitrary operators/structures or installed V153 claim"
-  }
+  },
+  "language_reference": "LANGUAGE-REFERENCE.md"
 }
