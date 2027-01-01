@@ -1,0 +1,4 @@
+use("Bind.Data.Index@1::build", "index_stock", {"T": {'record': {'quantity': 'i64', 'revision': 'i64'}}})
+use("Bind.Data.Index@1::lookup", "find_stock", {"T": {'record': {'quantity': 'i64', 'revision': 'i64'}}})
+def load_stock(rows0: Param("index_stock", "rows")) -> Returns("index_stock"):
+    return index_stock(rows=rows0)

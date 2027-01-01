@@ -1,0 +1,5 @@
+module("catalog", "catalog.bind")
+module("orders", "orders.bind")
+module("reservation", "reservation.bind")
+module("app", "app.bind")
+module("audit", "audit.bind")

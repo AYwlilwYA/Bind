@@ -1,0 +1,4 @@
+def audit_order(level: i64) -> i64:
+    if level <= 0:
+        return 0
+    return level

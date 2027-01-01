@@ -11,7 +11,7 @@
     "rule": "先读当前公开工具说明并按所持真实工具运行 doctor/guide，核对对应版本；历史实现索引不用于选当前工具。不得从版本号猜路径或把源候选冒充安装。",
     "binary_download": false,
     "local_source_docs": "v24/bind-v158-public-source-learning/README.zh-CN.md",
-    "local_source_fixed_preview": "真实可复现公共源码学习 V158 对应源码和原本机证明，已实际 GCC14.2 build/Hello/r2 graph/typed MapPatch。与正式 V163 工具包分开，非正式安装；不伪造安装清单。"
+    "local_source_fixed_preview": "真实可复现公共源码学习 V158 对应源码和原本机证明，已实际 GCC14.2 build/Hello/r2 graph/typed MapPatch。与正式 V164 工具包分开，非正式安装；不伪造安装清单。"
   },
   "shell": {
     "variable": "BIND",
@@ -357,7 +357,7 @@
       "DEVELOPMENT-TOOLS-HISTORY.md"
     ]
   },
-  "verification_boundary": "V163 exact private fresh 19430 files. File readable original CSV route Gate4 and actual novel240 row native/property result, live scoped grant; locked four-module source/IR three original cases match, opposite reference conflict same result and trace truncation UNKNOWN. Exact read-only structural single match 1431B vs40384B same N208/N207. Public old source learning distinct; no mature claims, general I/O or actual new browser render.",
+  "verification_boundary": "V164 exact fresh private tool, finite app-owned five-module missing pure audit call, original Gate13 and two independent observed flows, unique detached stable guard threshold candidate; no automatic accept. Paired file equivalence 240/103/34635/5306 bytes, error contracts/overwrite refused; one timing round novel slower, no speedup claim. Prior V163 capabilities remain scoped; public V158 source learning is distinct.",
   "verified_local_graph_first_update": {
     "docs": "v24/bind-graph-first-workflow-v2-update/README.zh-CN.md",
     "status": "actual_fixed_v145_v2_local_source_new_project_only_not_v153_installed",
@@ -654,6 +654,21 @@
       "command": "standard-locked-workflow-goal-review",
       "request_schema": "bind.standard-locked-call-flow-reference-v1",
       "scope": "original approved locked Gate case IDs, explicit independent stable callsite reference, complete actual source/IR lifecycle, app-owned hierarchy and library boundary, conflict/unknown; no approval or graph mutation"
+    }
+  },
+  "edition_v164_only": {
+    "locked_flow_guard_repair": {
+      "command": "standard-locked-workflow-goal-review",
+      "schema": "bind.standard-locked-call-flow-reference-v1",
+      "family": "app-root-i64-ge-missing-call-v1",
+      "scope": "explicit independent reference for original approved cases, same stable callsite, pure bounded i64 threshold values only, full Gate + source/IR replay, candidate unapproved and unaccepted, UNKNOWN on missing/ambiguous evidence"
+    },
+    "file_run_equivalent_delegation": {
+      "commands": [
+        "project file run",
+        "project file cases"
+      ],
+      "scope": "same original delegate exact Pin and Gate/grant/contract/output revalidation, no new authority. One actual paired round, no overall performance improvement proven"
     }
   }
 }

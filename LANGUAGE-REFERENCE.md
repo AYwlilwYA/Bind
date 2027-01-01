@@ -247,3 +247,7 @@ def main(base: Param("patch", "base"), changes: Param("patch", "changes")) -> Re
 ## V163：文件工程及图查询
 
 支持的 CSV 文本/stream 文件工程使用原可读 Bind 调用和独立文件案例，审核不授予宿主权限。标准结构查找、新多模块调用流程是编译器原图操作，不新增底层语法。见 [当前真实文件工作流](v24/bind-v163-file-and-locked-flow/FILE-WORKFLOW.zh-CN.md)。
+
+## V164：流程纠错
+
+有限独立流程修复是稳定程序图和原规则的编译器能力，不新增底层语法。参见[真实跨模块练习](v24/bind-v164-locked-flow-repair/LOCKED-FLOW-REPAIR.zh-CN.md)。
