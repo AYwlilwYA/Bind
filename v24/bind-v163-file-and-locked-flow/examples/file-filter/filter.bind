@@ -1,0 +1,46 @@
+use("Bind.Config.Input@1::read_text", "read_csv")
+use("Example.InventoryCSV@1::decode_table", "decode_csv")
+use("Example.InventoryCSV@1::encode_table", "encode_csv")
+use("Bind.IO.OutputCursor@1::write_text", "write_csv")
+
+def failed(reason:text) -> Type({'sum': {'Error': 'text', 'Ok': {'record': {'bytes': 'i64', 'kept': 'i64', 'read': 'i64', 'total': 'i64'}}}}):
+    return variant({'sum': {'Error': 'text', 'Ok': {'record': {'bytes': 'i64', 'kept': 'i64', 'read': 'i64', 'total': 'i64'}}}}, "Error", reason)
+
+def filter(minimum:i64) -> Type({'sum': {'Error': 'text', 'Ok': {'record': {'bytes': 'i64', 'kept': 'i64', 'read': 'i64', 'total': 'i64'}}}}):
+    if minimum < 0 or minimum > 1000000:
+        return failed("threshold")
+    match read_csv(chunk_size=4096, limit=65536):
+        case Exit("Error", read_error):
+            return failed("input")
+        case Exit("Ok", raw_text):
+            match decode_csv(bytes=primitive("text_bytes", raw_text), limit=65536):
+                case Exit("Error", decode_error):
+                    return failed("csv")
+                case Exit("Ok", rows):
+                    if len(rows) > 1024:
+                        return failed("count")
+                    seen = typed_record({"map":"bool"}, {})
+                    selected = literal([])
+                    total = 0
+                    idx = 0
+                    while idx < len(rows):
+                        rec = get(rows, idx)
+                        sku = get(rec, "id")
+                        qty = get(rec, "quantity")
+                        if sku == "" or len(primitive("text_bytes", sku)) > 128:
+                            return failed("id")
+                        if qty < 0 or qty > 1000000:
+                            return failed("quantity")
+                        if has(seen, sku):
+                            return failed("duplicate")
+                        seen = put(seen, sku, True)
+                        if get(rec, "active") and qty >= minimum:
+                            selected = append(selected, rec)
+                            total = total + qty
+                        idx = idx + 1
+                    match encode_csv(rows=selected, limit=65536):
+                        case Exit("Error", encode_error):
+                            return failed("csv")
+                        case Exit("Ok", csv_text):
+                            written = write_csv(text=csv_text)
+                            return variant({'sum': {'Error': 'text', 'Ok': {'record': {'bytes': 'i64', 'kept': 'i64', 'read': 'i64', 'total': 'i64'}}}}, "Ok", {"bytes":written,"kept":len(selected),"read":len(rows),"total":total})

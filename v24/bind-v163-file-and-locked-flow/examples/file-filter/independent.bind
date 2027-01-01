@@ -1,0 +1,4 @@
+case("normal", minimum=3, expected={'case': 'Ok', 'value': {'read': 3, 'kept': 1, 'total': 8, 'bytes': 86}}, input_file="normal.csv", output_file="normal.expected.csv", budget=50000000)
+case("empty", minimum=100, expected={'case': 'Ok', 'value': {'read': 3, 'kept': 0, 'total': 0, 'bytes': 42}}, input_file="normal.csv", output_file="empty.expected.csv", budget=50000000)
+case("duplicate", minimum=3, expected={"case":"Error","value":"duplicate"}, input_file="duplicate.csv", output_file=None, budget=50000000)
+case("invalid-threshold", minimum=-1, expected={"case":"Error","value":"threshold"}, input_file="normal.csv", output_file=None, budget=50000000)

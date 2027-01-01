@@ -11,7 +11,7 @@
     "rule": "先读当前公开工具说明并按所持真实工具运行 doctor/guide，核对对应版本；历史实现索引不用于选当前工具。不得从版本号猜路径或把源候选冒充安装。",
     "binary_download": false,
     "local_source_docs": "v24/bind-v158-public-source-learning/README.zh-CN.md",
-    "local_source_fixed_preview": "真实可复现公共源码学习 V158 对应源码和原本机证明，已实际 GCC14.2 build/Hello/r2 graph/typed MapPatch。与正式 V162 工具包分开，非正式安装；不伪造安装清单。"
+    "local_source_fixed_preview": "真实可复现公共源码学习 V158 对应源码和原本机证明，已实际 GCC14.2 build/Hello/r2 graph/typed MapPatch。与正式 V163 工具包分开，非正式安装；不伪造安装清单。"
   },
   "shell": {
     "variable": "BIND",
@@ -357,7 +357,7 @@
       "DEVELOPMENT-TOOLS-HISTORY.md"
     ]
   },
-  "verification_boundary": "V162 exact private fresh 18839 files. Ordinary real four-module pure project automatic exact catalogue lock and 256/64 application, stable N207 edit with actual Gate12 at both revisions, original independent signed ordered guard candidate Gate2 plus two actual context matches, explicit synthetic commit and stale signed origin refusal. Read-only local two queries exact N208/N207 on r1. Public V158 source learning distinct; no general maturity or browser visual claims.",
+  "verification_boundary": "V163 exact private fresh 19430 files. File readable original CSV route Gate4 and actual novel240 row native/property result, live scoped grant; locked four-module source/IR three original cases match, opposite reference conflict same result and trace truncation UNKNOWN. Exact read-only structural single match 1431B vs40384B same N208/N207. Public old source learning distinct; no mature claims, general I/O or actual new browser render.",
   "verified_local_graph_first_update": {
     "docs": "v24/bind-graph-first-workflow-v2-update/README.zh-CN.md",
     "status": "actual_fixed_v145_v2_local_source_new_project_only_not_v153_installed",
@@ -635,6 +635,25 @@
     "ordered_guard_repair": {
       "family": "incoming-literal-ordered-guard-v1",
       "scope": "original independently signed ordinary direct-context target, 2-4 actual incoming i64 constants including current, ge/gt/le/lt; exact candidate original Gate and source/IR context, never automatic commit/target migration"
+    }
+  },
+  "edition_v163_only": {
+    "structural_locator": {
+      "relation": "standard-find-expression",
+      "scope": "actual current ordinary Pin and DefID, exact canonical field match and bounded result, stable NodeID/hash; no editing/approval"
+    },
+    "file_text": {
+      "commands": [
+        "project file review-text",
+        "project file start-text",
+        "project file run"
+      ],
+      "scope": "exact original CSV/stream file recipe, explicit reviewed source+rule+template and separate grant per file run; property contract separately approved and no overwrite"
+    },
+    "locked_call_flow": {
+      "command": "standard-locked-workflow-goal-review",
+      "request_schema": "bind.standard-locked-call-flow-reference-v1",
+      "scope": "original approved locked Gate case IDs, explicit independent stable callsite reference, complete actual source/IR lifecycle, app-owned hierarchy and library boundary, conflict/unknown; no approval or graph mutation"
     }
   }
 }

@@ -1,0 +1,4 @@
+"active","id","note","quantity","status"
+"true","A","仓库,""批次""","8","Ready"
+"false","B","held","10","Hold"
+"true","C","small","2","Shipped"

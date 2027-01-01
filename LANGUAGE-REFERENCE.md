@@ -243,3 +243,7 @@ def main(base: Param("patch", "base"), changes: Param("patch", "changes")) -> Re
 ## V162：普通多模块目录解析
 
 多个模块已有的明确 use 声明可直接由当前已安装纯库目录解析原精确依赖锁，无需自己拼装锁或源 JSON；不是新底层语法。图内定位和有序阈值修复使用原稳定图对象，不直接写初始文本。见 [实际当前工作流](v24/bind-v162-multimodule-catalogue-ordered-goal/GRAPH-REVIEW-WORKFLOW.zh-CN.md)。
+
+## V163：文件工程及图查询
+
+支持的 CSV 文本/stream 文件工程使用原可读 Bind 调用和独立文件案例，审核不授予宿主权限。标准结构查找、新多模块调用流程是编译器原图操作，不新增底层语法。见 [当前真实文件工作流](v24/bind-v163-file-and-locked-flow/FILE-WORKFLOW.zh-CN.md)。

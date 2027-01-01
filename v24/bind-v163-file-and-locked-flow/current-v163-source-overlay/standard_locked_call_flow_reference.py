@@ -1,0 +1,245 @@
+"""Exact locked current multi-module call/return flow, separately supplied reference.
+No target approval, graph edit, provider/host grant or inferred typed payload.
+"""
+import hashlib,json,os,stat,math
+from pathlib import Path
+from experiments.object_view import need,sha,canon,Error
+from standard_goal_workflow import raw,save,read,prior
+SCHEMA='bind.standard-locked-call-flow-reference-v1'
+CAP=128*1024
+CORE='72505742891ee17969691164a8c8d711dd17690e85184164daa7f55d9fc9f6c8'
+PROFILE='standard-0.1-workbench-direct-large-locked'
+H=Path(__file__).resolve().parent
+# Exact lower-level guards copied from V162 ordinary flow and goal facade.
+# No dependency on either higher-level dispatcher and no alternative authority.
+CAPS=(4*1024*1024,16*1024*1024)
+def stamp(path,cap):
+ p=Path(path);need(p.is_absolute() and p.resolve()==p,'E_INPUT','canonical regular external authority path required')
+ fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
+ try:
+  a=os.fstat(fd);need(stat.S_ISREG(a.st_mode) and a.st_nlink==1 and a.st_size<=cap and a.st_blocks*512<=cap,'E_RESOURCE','bounded independent regular authority file required')
+  h=hashlib.sha256();n=0
+  while True:
+   b=os.read(fd,1024*1024)
+   if not b:break
+   n+=len(b);need(n<=cap,'E_RESOURCE','authority size changed');h.update(b)
+  ident=lambda s:(s.st_dev,s.st_ino,s.st_mode,s.st_size,s.st_mtime_ns,s.st_ctime_ns,s.st_nlink)
+  need(n==a.st_size and ident(a)==ident(os.fstat(fd))==ident(p.stat(follow_symlinks=False)),'E_STALE','authority changed during read')
+  return h.hexdigest(),ident(a)
+ finally:os.close(fd)
+
+def sidecar_state(db, protected):
+ # SQLite read-only WAL-mode sync may create empty WAL and normal SHM.
+ # Never recover, delete, checkpoint, tolerate non-empty WAL or aliases.
+ need(not os.path.lexists(str(db)+'-journal'),'E_STALE','SQLite journal present; no recovery')
+ used=set(protected);total=Path(db).stat(follow_symlinks=False).st_size;out={}
+ for name,limit in (('wal',0),('shm',64*1024)):
+  q=Path(str(db)+'-'+name)
+  if not os.path.lexists(q):out[name]=None;continue
+  st=q.stat(follow_symlinks=False)
+  need(q.resolve()==q and stat.S_ISREG(st.st_mode) and st.st_nlink==1 and (st.st_dev,st.st_ino) not in used,'E_STALE','SQLite synchronization alias or nonregular sidecar')
+  need(st.st_size<=limit and st.st_blocks*512<=limit,'E_STALE','non-empty WAL or unsupported SHM; no recovery')
+  used.add((st.st_dev,st.st_ino));total+=st.st_size
+  out[name]={'bytes':st.st_size,'dev':st.st_dev,'inode':st.st_ino}
+ need(total<=64*1024*1024,'E_RESOURCE','bounded SQLite aggregate')
+ return out
+
+def metadata(db,pin,policy):
+ # Fixed original columns; no BLOB returned to Python before bounds.
+ for table in ('approved','head'):
+  z=db.execute('SELECT type,length(sql) FROM main.sqlite_schema WHERE name=?',(table,)).fetchall()
+  expect={'approved':'CREATE TABLE approved(single INTEGER PRIMARY KEY CHECK(single=1),digest TEXT,data BLOB)','head':'CREATE TABLE head(single INTEGER PRIMARY KEY CHECK(single=1),id TEXT,rev INTEGER,digest TEXT,snapshot BLOB)'}[table]
+  need(len(z)==1 and z[0][0]=='table' and z[0][1]==len(expect) and db.execute('SELECT sql FROM main.sqlite_schema WHERE name=?',(table,)).fetchone()==(expect,),'E_SCOPE','exact original table schema required')
+  need(db.execute('SELECT count(*) FROM main.'+table).fetchone()==(1,),'E_STORE','single original current authority row')
+ a=db.execute("SELECT typeof(single),single=1,typeof(digest),length(digest),digest=?,typeof(data),CASE WHEN typeof(data)='blob' THEN length(data) ELSE NULL END FROM main.approved WHERE single=1",(policy,)).fetchone()
+ b=db.execute("SELECT typeof(single),single=1,typeof(id),length(id),id=?,typeof(rev),rev=?,typeof(digest),length(digest),digest=?,typeof(snapshot),CASE WHEN typeof(snapshot)='blob' THEN length(snapshot) ELSE NULL END FROM main.head WHERE single=1",(pin['store_id'],pin['revision'],pin['snapshot_sha256'])).fetchone()
+ need(a is not None and a[:6]==('integer',1,'text',64,1,'blob'),'E_POLICY','exact current independently approved row required')
+ need(b is not None and b[:11]==('integer',1,'text',len(pin['store_id']),1,'integer',1,'text',64,1,'blob'),'E_STALE','exact current head required')
+ need(type(a[6]) is int and 0<a[6]<=CAPS[0] and type(b[11]) is int and 0<b[11]<=CAPS[1],'E_RESOURCE','bounded approved policy and snapshot BLOB')
+ return a,b
+def fail_pairs(xs):
+ d={}
+ for k,v in xs:
+  need(k not in d,'E_INPUT','duplicate JSON key');d[k]=v
+ return d
+
+def bad_number(_):raise Error('E_INPUT','nonfinite JSON')
+
+def finite_float(x):
+ v=float(x);need(math.isfinite(v),'E_INPUT','nonfinite JSON');return v
+
+def pin_shape(x):
+ need(type(x)is dict and set(x)=={'store_id','revision','snapshot_sha256','source_sha256','source_schema'},'E_PIN','exact ordinary ProgramPin fields required')
+ need(type(x['store_id'])is str and 0<len(x['store_id'])<=128 and type(x['revision'])is int and x['revision']>0 and x['source_schema']=='bind-standard-bundle-v0.1' and all(type(x[k])is str and len(x[k])==64 and all(c in '0123456789abcdef' for c in x[k])for k in ('snapshot_sha256','source_sha256')),'E_PIN','exact typed ordinary ProgramPin')
+
+def identity(s):return (s.st_dev,s.st_ino,s.st_size,s.st_mode,s.st_mtime_ns,s.st_ctime_ns)
+
+def capture(path,cap=128*1024,parse=True):
+ p=Path(path);need(p.is_absolute()and p.resolve()==p,'E_INPUT','explicit canonical regular local file path')
+ try:
+  fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
+  with os.fdopen(fd,'rb')as f:
+   s=os.fstat(f.fileno());need(stat.S_ISREG(s.st_mode)and s.st_size<=cap,'E_RESOURCE','bounded regular input')
+   b=f.read(cap+1);s2=os.fstat(f.fileno())
+  need(len(b)==s.st_size and identity(s)==identity(s2)==identity(p.stat(follow_symlinks=False)),'E_STALE','captured local input changed')
+ except OSError as e:raise Error('E_INPUT','cannot capture explicit local file')from e
+ digest=hashlib.sha256(b).hexdigest()
+ try:v=json.loads(b,object_pairs_hook=fail_pairs,parse_constant=bad_number,parse_float=finite_float)if parse else None
+ except (ValueError,UnicodeError,RecursionError)as e:raise Error('E_INPUT','invalid bounded JSON')from e
+ return {'path':p,'identity':identity(s),'sha':digest,'doc':v,'cap':cap,'parse':parse}
+
+def output_identity(path):
+ p=Path(path).absolute();s=p.stat(follow_symlinks=False)
+ need(p.resolve()==p and stat.S_ISDIR(s.st_mode),'E_STALE','canonical private output directory changed')
+ return (s.st_dev,s.st_ino,s.st_mode)
+
+def new_output(path):
+ p=Path(path).absolute();need(p.parent.resolve()==p.parent and p.parent.is_dir()and not os.path.lexists(p),'E_OUTPUT','new canonical private output only');p.mkdir(mode=0o700)
+ return output_identity(p)
+
+def capture_input(p,*a,**kw):return capture(Path(p).absolute(),*a,**kw)
+
+def shape(x,names):need(type(x)is dict and set(x)==set(names),'E_INPUT','exact locked flow reference fields')
+def local(p):
+ p=Path(p).absolute();need(p.resolve()==p and not p.is_relative_to(H.parent),'E_SCOPE','canonical local path outside installed kit');return p
+def locate(src):
+ by={};defs={}
+ for p in src['packages']:
+  pref=p['id']+'@'+p['version']+'::'
+  for mod,tab in [(None,p.get('defs',{})),*[(m,v['defs'])for m,v in p.get('modules',{}).items()]]:
+   for n,obj in tab.items():
+    f=pref+n;need(f not in by,'E_SCOPE','unique canonical definition/module ownership')
+    by[f]={'package':p['id'],'version':p['version'],'module':mod};defs[f]=obj
+ return by,defs
+def at(x,path):
+ for k in path:x=x[k]
+ return x
+def catalog(s,ir,authority):
+ by,defs=locate(s['source']);app=authority['app'];own=lambda f: (by[f]['package'],by[f]['version'])==(app['id'],app['version'])
+ fs=ir['functions'];need(ir['schema']==5 and len(fs)<=512 and sum(len(f['code'])for f in fs)<=25000 and all(f['id']in by and f['index']==i for i,f in enumerate(fs)),'E_SCOPE','bounded original checked schema5 canonical definitions')
+ reg=s['relation_report']['identity_registry']['live'];need(len(reg)<=50000,'E_RESOURCE','bounded stable registry')
+ idx={}
+ for n,r in reg.items():
+  if r['kind']!='expr':continue
+  key=(r['definition_id'],prior.path_text(r['definition_id'],r['path']));need(key not in idx,'E_SCOPE','unique stable expression origin');idx[key]=(n,r)
+ rows={};pcs={}
+ for f in fs:
+  if not own(f['id']):continue
+  need(not f['type_params'],'E_SCOPE','closed app caller signature; locked generic provider not projected')
+  for i in f['code']:
+   if i['op']!='call':continue
+   fid=f['id'];target=fs[i['a']]['id'];z=idx.get((fid,i['path']))
+   need(z is not None,'E_SCOPE','exact stable app call source anchor')
+   nid,r=z;v=at(defs[fid],r['path'])
+   need(v['op']=='call'and v['target']==target and nid not in rows and (fid,i['pc'])not in pcs,'E_EVIDENCE','canonical stable checked app call target differs')
+   row={'node_id':nid,'node_sha256':sha(v),'caller':fid,'callee':target,'caller_module':by[fid]['module'],'callee_module':by[target]['module'],'callee_package':by[target]['package'],'callee_version':by[target]['version'],'boundary':'APP'if own(target)else'LOCKED_LIBRARY','checked_pc':i['pc'],'source_path':i['path']}
+   rows[nid]=row;pcs[(fid,i['pc'])]=row
+ need(len(rows)<=512 and len(canon(rows))<=CAP,'E_RESOURCE','bounded app call anchor catalog')
+ return rows,pcs,by
+def validate_reference(req,rows,policy,root):
+ shape(req,('schema','cases'));need(req['schema']==SCHEMA and type(req['cases'])is list and len(req['cases'])<=8,'E_INPUT','static catalog or up to eight original policy case references')
+ seen=set();out=[]
+ for q in req['cases']:
+  shape(q,('case_id','occurrences','relations'));cid=q['case_id'];need(type(cid)is str and cid in policy and cid not in seen and policy[cid][0]['entry']==root,'E_INPUT','exact original root Gate case ID')
+  seen.add(cid);occ={};rel=[]
+  need(type(q['occurrences'])is list and 1<=len(q['occurrences'])<=32 and type(q['relations'])is list and len(q['relations'])<=32,'E_INPUT','bounded explicit independent occurrence/order reference')
+  for z in q['occurrences']:
+   shape(z,('node_id','node_sha256','count'));n=z['node_id'];need(type(n)is str and n in rows and n not in occ and z['node_sha256']==rows[n]['node_sha256'],'E_STALE','exact current stable app callsite reference')
+   need(type(z['count'])is int and 0<=z['count']<=1024,'E_INPUT','explicit bounded occurrence count');occ[n]=z['count']
+  for z in q['relations']:
+   shape(z,('from','to','kind'));a,b=z['from'],z['to']
+   need(type(a)is str and type(b)is str and a!=b and a in occ and b in occ and occ[a]==occ[b]==1 and z['kind']=='same_direct_parent_return_before_activation' and z not in rel,'E_INPUT','exact singleton same-parent return-before-activation reference only')
+   rel.append(z)
+  out.append((cid,occ,rel))
+ return out
+def observe(t,case,gate,occ,rel,pcs,by,authority,out,a,lifecycle,watch):
+ out.mkdir(mode=0o700);ap=save(out/'args.json',case['args']);xs=[]
+ for name,file,key,d in [('source',t['sp'],'--expect-source-sha',t['s']),('ir',t['ip'],'--expect-ir-sha',t['h'])]:
+  watch();v,rc=prior.command(out,name,[t['core'],'run'if name=='source'else'run-ir',file,key,d,'--args-file',ap,'--revision',t['rev'],'--budget',a.budget,'--trace-limit',a.trace_limit]);watch()
+  if rc or not v or not v.get('ok')or v.get('status')!='returned':return {'status':'UNKNOWN','reason':'actual normal return unavailable','component':name,'code':v.get('code')if v else None}
+  need(v['entry']==t['root']and v['revision']==t['rev']and v['checked_ir_sha256']==t['h']and v['input_raw_sha256']==raw(file)and (v['source_sha256']==t['s']if name=='source'else v['checked_ir_raw_sha256']==t['h']),'E_PIN','actual checked current source/IR identity')
+  need(v['trace']['program'].get('source_sha256'if name=='source'else'checked_ir_sha256')==d,'E_PIN','actual trace program identity');xs.append(v)
+ x,y=xs
+ need(prior.outcome(x)==prior.outcome(y)and canon(x['value'])==canon(y['value'])and {k:v for k,v in x['trace'].items()if k!='program'}=={k:v for k,v in y['trace'].items()if k!='program'},'E_EVIDENCE','actual source/IR outcome/trace differs')
+ need(sha(x['value'])==gate['actual_sha256']==gate['expected_sha256']==sha(case['expected']),'E_EVIDENCE','actual original Gate expected result differs')
+ base={'actual_source_ir_agreement':True,'original_gate_case_result_verified':True,'actual_result_sha256':sha(x['value']),'actual_steps':x['steps'],'retained_events':len(x['trace']['events']),'total_events':x['trace']['total_events'],'source_trace_sha256':sha(x['trace']),'ir_trace_sha256':sha(y['trace'])}
+ try:
+  lp=lifecycle(t,x,a.trace_limit);rp=lifecycle(t,y,a.trace_limit)
+ except Error as e:
+  if e.code!='E_SCOPE':raise
+  return {**base,'status':'UNKNOWN','reason':'unsupported original synchronous lifecycle','complete_validated_lifecycle':False}
+ if lp is None or rp is None:return {**base,'status':'UNKNOWN','reason':'incomplete original event lifecycle','complete_validated_lifecycle':False}
+ need(lp==rp,'E_EVIDENCE','complete source/IR validated lifecycle differs')
+ acts,rets=lp;app=authority['app'];own=lambda f:(by[f]['package'],by[f]['version'])==(app['id'],app['version'])
+ hierarchy=[];counts={n:[]for n in occ}
+ for ctx,e in acts.items():
+  if e['parent_context'] is None:
+   hierarchy.append({'kind':'ROOT','context':ctx,'definition':e['definition'],'module':by[e['definition']]['module'],'activation_seq':e['seq'],'return_seq':rets[ctx]['seq']});continue
+  p=e['callsite']
+  if not own(p['definition']):continue # locked internals excluded from projected hierarchy
+  a0=pcs.get((p['definition'],p['pc']))
+  need(a0 is not None and a0['callee']==e['definition']and a0['source_path']==p['path'],'E_EVIDENCE','actual app boundary stable source call identity differs')
+  row={'kind':'CALL_RETURN','site':a0,'context':ctx,'parent_context':e['parent_context'],'activation_seq':e['seq'],'return_seq':rets[ctx]['seq']}
+  hierarchy.append(row);n=a0['node_id']
+  if n in counts:counts[n].append(row)
+ need(len(hierarchy)<=2048 and len(canon(hierarchy))<=2*1024*1024,'E_RESOURCE','bounded actual projected hierarchy')
+ results=[{'node_id':n,'expected':v,'actual':len(counts[n]),'status':'MATCH'if len(counts[n])==v else'CONFLICT'}for n,v in occ.items()];relations=[]
+ for z in rel:
+  aa,bb=counts[z['from']],counts[z['to']]
+  if len(aa)!=1 or len(bb)!=1:relations.append({**z,'status':'UNKNOWN','reason':'exact singleton occurrence missing or ambiguous'});continue
+  u,v=aa[0],bb[0];same=u['parent_context']==v['parent_context'];before=u['return_seq']<v['activation_seq']
+  relations.append({**z,'status':'MATCH'if same and before else'CONFLICT','left_return_seq':u['return_seq'],'right_activation_seq':v['activation_seq'],'same_direct_parent':same})
+ states=[r['status']for r in results+relations];status='UNKNOWN'if'UNKNOWN'in states else'CONFLICT'if'CONFLICT'in states else'MATCH'
+ return {**base,'status':status,'complete_validated_lifecycle':True,'hierarchy':hierarchy,'occurrence_reference':results,'relation_reference':relations,'scope':'actual synchronous app call/return and locked boundary only; no payload or data-dependence inference'}
+def invoke(a,Workspace,exact_config,read_json,cli,locked,lifecycle):
+ cfgp=local(a.workspace);pinp=local(a.pin);reqp=local(a.request);out=local(a.output)
+ need(not os.path.lexists(out)and out.parent.resolve()==out.parent and out.parent.is_dir(),'E_OUTPUT','new external output directory')
+ parent_id=output_identity(out.parent)
+ cfg0=exact_config(cfgp);need(cfg0['kind']=='flat'and cfg0.get('edit_profile')==PROFILE and cfg0['core_sha256']==CORE,'E_SCOPE','exact current locked ordinary authority')
+ db=local(cfg0['database']);pp=local(cfg0['policy']);core=Path(cfg0['core']).absolute()
+ need(core==H.parent/'bind-v37-flow-fix/bind-core-flow-fix'and raw(core)==CORE,'E_ENGINE','exact fixed original installed core')
+ refs=[capture_input(cfgp),capture_input(pinp),capture_input(reqp),capture_input(pp,4*1024*1024)]
+ need(refs[2]['sha']==a.request_sha256,'E_PIN','exact independently supplied reference bytes')
+ p=refs[1]['doc'];pin_shape(p);need(p['store_id']==cfg0['store_id'] and sha(refs[3]['doc'])==cfg0['approved_spec_sha256'],'E_PIN','exact current Store/policy')
+ paths=[cfgp,pinp,reqp,pp,db];stamps={q:stamp(q,64*1024*1024 if q==db else 4*1024*1024)for q in paths}
+ need(all(stamps[r['path']][0]==r['sha'] for r in refs),'E_STALE','captured JSON bytes differ from full initial file stamp')
+ protected={v[1][:2]for v in stamps.values()};need(len(protected)==len(paths) and all(not out.is_relative_to(q.parent)for q in paths),'E_OUTPUT','external distinct evidence/authority paths')
+ need(1<=a.budget<=5000000 and 1<=a.trace_limit<=16384,'E_RESOURCE','bounded original execution/trace')
+ def unchanged():
+  need(exact_config(cfgp)==cfg0 and all(stamp(q,64*1024*1024 if q==db else 4*1024*1024)==z for q,z in stamps.items()),'E_STALE','captured original authority or independent reference changed')
+  sidecar_state(db,protected);need(raw(core)==CORE,'E_ENGINE','fixed core changed')
+ unchanged();ws=Workspace(cfg0,write=False);outid=None
+ try:
+  unchanged();conn=ws.impl.db;need(ws.impl.readonly is True and conn.execute('PRAGMA query_only').fetchone()==(1,),'E_SCOPE','actual original read-only locked Workspace')
+  version=conn.execute('PRAGMA data_version').fetchone();need(not conn.in_transaction and all(r[1]=='main'for r in conn.execute('PRAGMA database_list').fetchall()),'E_SCOPE','no existing read transaction or attached database')
+  conn.execute('BEGIN')
+  try:
+   pins=metadata(conn,p,cfg0['approved_spec_sha256']);s=ws.read(p,False);auth=locked.scope(ws,s)
+   need(conn.in_transaction and metadata(conn,p,cfg0['approved_spec_sha256'])==pins,'E_STALE','exact original locked read transaction')
+  finally:
+   if conn.in_transaction:conn.execute('ROLLBACK')
+  def watch():
+   unchanged();need(conn.execute('PRAGMA data_version').fetchone()==version,'E_STALE','original locked authority changed');ws.impl.engine.verify_pins()
+   if outid is not None:need(output_identity(out)==outid and output_identity(out.parent)==parent_id,'E_STALE','private evidence directory changed')
+  watch();g=s['gate'];policy={}
+  for x,y in zip(ws.impl.policy.doc['cases'],g['cases']):
+   need(x['id']==y['id'] and y['args_sha256']==sha(x['args'])and y['actual_sha256']==y['expected_sha256']==sha(x['expected']),'E_PIN','exact original Gate cases')
+   policy[x['id']]=(x,y)
+  need(len(policy)==len(g['cases'])==len(ws.impl.policy.doc['cases']),'E_PIN','complete original Gate catalogue')
+  need(output_identity(out.parent)==parent_id,'E_STALE','private evidence parent changed');outid=new_output(out);watch()
+  t=locked.previous.transport(ws,s['source'],p['revision'],{'standard_source_sha256':sha(s['source']),'transport_source_sha256':g['transport_source_sha256'],'checked_ir_sha256':g['checked']['checked_ir_sha256']},out/'checked')
+  t['ir']=read(t['ip']);rows,pcs,by=catalog(s,t['ir'],auth);watch()
+  static={'program':p,'checked_ir_sha256':t['h'],'app':auth['app'],'locked_dependencies':auth['locked_dependencies'],'anchors':list(rows.values()),'scope':'static checked app call origins and locked boundary only; not actual execution'}
+  save(out/'catalog.json',static)
+  cases=validate_reference(refs[2]['doc'],rows,policy,t['root']);actual=[]
+  for i,(cid,oc,re)in enumerate(cases):
+   x,y=policy[cid];r=observe(t,x,y,oc,re,pcs,by,auth,out/('case-%02d'%i),a,lifecycle,watch)
+   r['case_id']=cid;save(out/('case-%02d'%i)/'observation.json',r);actual.append(r);watch()
+  states=[x['status']for x in actual];status='STATIC_CATALOG_ONLY'if not actual else'UNKNOWN'if'UNKNOWN'in states else'CONFLICT'if'CONFLICT'in states else'MATCH'
+  result={'ok':True,'schema':'bind.standard-locked-call-flow-reference-report-v1','program':p,'status':status,'catalog':static,'independent_reference_sha256':refs[2]['sha'],'independent_reference_authority':'SEPARATE_EXPLICIT_NOT_APPROVED','actual_cases':actual,'execution_performed':bool(actual),'approval_granted':False,'database_write':False,'publication':'NOT_PUBLISHED'}
+  need(ws.read(p,False)==s and locked.scope(ws,s)==auth,'E_STALE','original exact accepted lock/snapshot changed');watch()
+ finally:ws.close()
+ unchanged();need(output_identity(out)==outid and output_identity(out.parent)==parent_id,'E_STALE','private evidence output changed')
+ # Large result bounded, retained raw evidence is private. Explicit no publication.
+ need(len(canon(result))<=4*1024*1024,'E_RESOURCE','bounded report output')
+ save(out/'call-flow-reference.json',result);return result,0
