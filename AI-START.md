@@ -6,7 +6,7 @@
 
 用户入门：[第一次写程序](v24/START-HERE.zh-CN.md)。AI 短路线：[AI-ROUTES.json](AI-ROUTES.json)。当前版本与支持范围从 [当前工具](CURRENT-TOOLS.md) 和实际 project doctor / guide 确认。
 
-**只有公开 GitHub 源码？** [从真实公开源码自己构建 V158 对应学习版](v24/bind-v158-public-source-learning/README.zh-CN.md)。实际 GCC14.2 构建、Hello、图节点不变的比较操作 r2、独立门禁及公开 MapPatch 具体记录3案例通过；使用实际本机构建证明、locator 和 local-pin，不冒充正式安装，不自动迁移旧工程。
+**只有公开 GitHub 源码？** [从真实最新公开 V165 源码自己构建学习版](v24/bind-v165-public-source-learning/README.zh-CN.md)。实际 GCC14.2 构建、Hello、独立两数相加、双库7条原规则及稳定比较操作 r2 真实通过；使用实际本机构建证明、locator 和 local-pin，不冒充正式安装，不自动迁移旧工程。
 
 [语言速查](LANGUAGE-REFERENCE.md)：选择可表达的实际语法、类型和运算，不凭 Python 习惯猜 Bind 语法。
 
@@ -174,7 +174,7 @@ V154 是 Bind 0.1 的工具增强，不是新语言标准。以下仅适用于 *
 ## 1. 判定使用哪种真实入口
 
 - **已取得并核验的正式 Linux x86-64 工具包：** 最新公开使用范围以[当前工具说明](CURRENT-TOOLS.md)和实际已核验工具中的 doctor/guide 为准；历史实现索引不是当前入口。当前正式记录为 V157：相邻私下更新已在独立新目录实装，15,911文件、五导览、Hello；新增真实单文件可读泛型 use 与有限目标探索和修复实际证明；GitHub 没有公开完整机器包。标准仍为 Bind 0.1。
-- **只有公开仓库：** [真实可复现的 V158 源码学习入口](v24/bind-v158-public-source-learning/README.zh-CN.md)，从完整公开 Git 克隆本机构建、首次运行、稳定图修改、明确库目录和独立规则。已实际以 GCC14.2 编译复现，不是正式 V165 安装。只用实际本地证明、locator 和 local-pin，不使用正式安装 Pin 或伪造安装清单。
+- **只有公开仓库：** [真实可复现的 V165 源码学习入口](v24/bind-v165-public-source-learning/README.zh-CN.md)，从完整公开 Git 克隆本机构建、首次运行、稳定图修改、明确库目录和独立规则。已实际以 GCC14.2 编译复现，不是正式 V165 安装。只用实际本地证明、locator 和 local-pin，不使用正式安装 Pin 或伪造安装清单。
 - 若已有工程，保持实际原工作区及其核心、规则、库锁和权限；不能以历史文档中另一个版本替换。当前 V157 工具包的核验方式（在真实工具包根目录，非 GitHub checkout）：
 
 ```sh

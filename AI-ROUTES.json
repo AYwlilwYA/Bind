@@ -10,8 +10,8 @@
     "canonical_pointer": "CURRENT-TOOLS.md (public user guide; exact actual tool/receipt via doctor/guide)",
     "rule": "先读当前公开工具说明并按所持真实工具运行 doctor/guide，核对对应版本；历史实现索引不用于选当前工具。不得从版本号猜路径或把源候选冒充安装。",
     "binary_download": false,
-    "local_source_docs": "v24/bind-v158-public-source-learning/README.zh-CN.md",
-    "local_source_fixed_preview": "真实可复现公共源码学习 V158 对应源码和原本机证明，已实际 GCC14.2 build/Hello/r2 graph/typed MapPatch。与正式 V165 工具包分开，非正式安装；不伪造安装清单。"
+    "local_source_docs": "v24/bind-v165-public-source-learning/README.zh-CN.md",
+    "local_source_fixed_preview": "真实可复现最新 V165 公共源码及原本机证明，已实际 GCC14.2 build/Hello/独立两数相加/双库7 Gate/稳定比较 r2/旧 Pin与错误规则拒绝。source-local locator 和本机身份独立于正式安装；不得伪造安装清单。"
   },
   "shell": {
     "variable": "BIND",
@@ -146,7 +146,7 @@
     ]
   },
   "source_local": {
-    "guide": "v24/bind-v158-public-source-learning/README.zh-CN.md",
+    "guide": "v24/bind-v165-public-source-learning/README.zh-CN.md",
     "cold_plan": [
       "{BIND}",
       "project",
@@ -257,6 +257,11 @@
       "map_sha256": "beadd6afc0d498e9a22af3eedb4462b0fa4f82c165ad3b41960c11d74a55ebfa",
       "scope": "full public Git current V158 selected source; real local build/Hello, stable comparison edit r2 and explicit local library MapPatch closed record three tests; no installed or native target claim",
       "test": "v24/bind-v158-public-source-learning/graph_typed_test.py"
+    },
+    "verified_current_source_route": {
+      "commit": "8514e4fbfc12fdf97076f83c45dd6bf4ffa392bf",
+      "tree": "ecfc7202e49836327eba31eec78bac9d07c51581",
+      "scope": "actual local build and explicit attestation, 510 reviewed public source files and 97 original build inputs; Hello Gate2, own add Gate2, two original public libraries Gate7 before/after stable comparison commit via explicit local authority. Official doctor and implicit installed catalogue/ordinary graph structural locator refused. Not official kit and no automatic migration."
     }
   },
   "query_examples": {

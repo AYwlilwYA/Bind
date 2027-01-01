@@ -16,7 +16,7 @@
 
 - **[第一次使用 Bind（零基础）](v24/START-HERE.zh-CN.md)**：安装核验、Hello、自己写程序、查节点、提交一次修改并运行。
 - **[AI 从这里开始](AI-START.md)**：图查询、稳定身份、小提交、准确新 Pin。机器可读入口：[AI-ROUTES.json](AI-ROUTES.json)。
-- **[从 GitHub 自己构建并运行（零基础）](v24/bind-v158-public-source-learning/README.zh-CN.md)**：真实公开 V158 对应学习版、本机编译、Hello、图节点小提交和公开泛型库。
+- **[从 GitHub 自己构建并写第一个程序（零基础）](v24/bind-v165-public-source-learning/README.zh-CN.md)**：真实最新公开 V165 源码、本机编译、Hello、两数相加和真实双库图编辑。不冒充正式安装。
 - **[公开源码学习进阶：实际两库库存练习](v24/bind-public-two-library-learning/README.zh-CN.md)**：使用已本机构建的 V158 学习工具与后续公开的两库，实际原规则和稳定图编辑；不冒充正式 V165。
 - **[当前工具与使用路线](CURRENT-TOOLS.md)**：如何选择真实工具包，只有公开源码时怎样本机构建。
 - **[开发记录与验证范围](DEVELOPMENT-HISTORY.md)**：版本演进、真实工程和研究证据，与用户教程分开。
