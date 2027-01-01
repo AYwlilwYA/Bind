@@ -6,13 +6,13 @@
 
 用户入门：[第一次写程序](v24/START-HERE.zh-CN.md)。AI 短路线：[AI-ROUTES.json](AI-ROUTES.json)。旧 [CAPABILITY-ROUTES.json](CAPABILITY-ROUTES.json) 是完整历史与证据导航，不是日常执行指南。
 
-**本机源码学习的新图操作：** [已实际验证的图查询、运算符操作及绝对路径修复](v24/bind-graph-first-workflow-v2-update/README.zh-CN.md)。只在实际独立源码更新器成功、以该入口新建工程后，才使用 standard-definitions / standard-edit-options / standard_replace_operator_v1；当前正式 V153 范围无需猜测仍按下文操作。
+**本机源码学习的新图操作：** [已实际验证的图查询、运算符操作及绝对路径修复](v24/bind-graph-first-workflow-v2-update/README.zh-CN.md)。只在实际独立源码更新器成功、以该入口新建工程后，才使用 standard-definitions / standard-edit-options / standard_replace_operator_v1；V154 已具备下文有限普通图入口，旧版不默认迁移。
 
 [语言速查](LANGUAGE-REFERENCE.md)：选择可表达的实际语法、类型和运算，不凭 Python 习惯猜 Bind 语法。
 
 ## V154 专项：图节点操作与规则覆盖缺口（仅实际更新并核验后）
 
-V154 是 Bind 0.1 的工具增强，不是新语言标准。以下仅适用于 **实际选中的 V154 工具候选或已更新 V145 本地学习入口，且相应能力查询成功**；旧版未更新入口仍按原范围执行；固定 V145 公开学习路线可使用[第二次合并更新](v24/bind-graph-first-workflow-v2-update/README.zh-CN.md)。不把源码候选、版本名或帮助注册当作能力。先运行原工具核验及 doctor，确认实际 CLI。已有程序仍以对象图与当前 Pin 为准，不能重写初始草案。
+V154 是 Bind 0.1 的工具增强，不是新语言标准。以下仅适用于 **实际核验的 V154 工具或已更新 V145 本地学习入口，且相应能力查询成功**；旧版未更新入口仍按原范围执行；固定 V145 公开学习路线可使用[第二次合并更新](v24/bind-graph-first-workflow-v2-update/README.zh-CN.md)。不把源码候选、版本名或帮助注册当作能力。先运行原工具核验及 doctor，确认实际 CLI。已有程序仍以对象图与当前 Pin 为准，不能重写初始草案。
 
 ### 先查实际可编辑范围
 依次查询，保存每次所需结果而非整图：
@@ -38,7 +38,7 @@ V154 是 Bind 0.1 的工具增强，不是新语言标准。以下仅适用于 *
 ```json
 {"op":"standard_replace_operator_v1","node_id":"<actual>","old_node_sha":"<actual>","new_operator":"le"}
 ```
-当前范围：自有的二元 i64 比较，操作数为 i64 参数引用或整数常量；保持节点身份、操作数及顺序；并非任意表达式或结构替换。普通候选支持指定无锁单包 GraphMove（实测）与原锁定普通配置（候选范围，未在此次普通实测覆盖）；不支持外部锁库、任意多包无锁、冻结或堆叠编辑器。按本节以外原 preview/commit 方式提交，不猜 Pin 或绕开 Gate。
+当前范围：自有的二元 i64 比较，操作数为 i64 参数引用或整数常量；保持节点身份、操作数及顺序；并非任意表达式或结构替换。普通 V154 支持指定无锁单包 GraphMove（实测）与原锁定普通配置（候选范围，未在此次普通实测覆盖）；不支持外部锁库、任意多包无锁、冻结或堆叠编辑器。按本节以外原 preview/commit 方式提交，不猜 Pin 或绕开 Gate。
 
 ### Gate 全通过还可能漏掉真实业务错误
 例如折扣由 7% 改为 8%，原规则可能没覆盖批量订单；不要因为 Gate 15/15 通过就声称业务正确。V154 本机 source-local 可在提交前对 **一个同类型常量叶或受支持比较符** 的候选做只读影响探测。现有规则与另外提供的参考答案不是一回事。示例 `cases.json`（仅当你的独立业务规格确实定义 40 件、档位 2 的参考值为 3720；这不是其他订单的通用答案）：
@@ -62,21 +62,21 @@ V154 是 Bind 0.1 的工具增强，不是新语言标准。以下仅适用于 *
 
 ## 1. 判定使用哪种真实入口
 
-- **已取得并核验的正式 Linux x86-64 工具包：** 最新选定实测版本来自 [CAPABILITY-ROUTES.json 的 current_verified_physical](CAPABILITY-ROUTES.json)，而非历史 routes 中的版本号。当前记录为 V153，其原相邻更新链已在独立新目录完整恢复并核对；V154 源码候选实际测试完成，正式更新尚待独立交付核验；GitHub 没有公开完整机器包。标准仍为 Bind 0.1。
-- **只有公开仓库：** [源码学习入口](v24/bind-source-local-bootstrap-draft/README.zh-CN.md) 是已在已有精确公开 Git 对象库/GCC 14.2 上完成首程序的独立投影，不是正式安装。2027-01-01 已在全新公开完整 Git 克隆 cd265cb4、GCC 14.2 上实际运行 Hello 与一个图优先的算数节点编辑；这仍是固定 V145 源码学习入口。公开 bootstrap 固定投影为 V145 自建源码，不等同当前 V153 正式工具包。只用实际生成的 CLI、本机构建证明、locator 和本地 Pin。不得借正式安装的 Pin 或把旧物料伪装成新安装。
-- 若已有工程，保持实际原工作区及其核心、规则、库锁和权限；不能以历史文档中另一个版本替换。当前 V153 工具包的核验方式（在真实工具包根目录，非 GitHub checkout）：
+- **已取得并核验的正式 Linux x86-64 工具包：** 最新选定实测版本来自 [CAPABILITY-ROUTES.json 的 current_verified_physical](CAPABILITY-ROUTES.json)，而非历史 routes 中的版本号。当前记录为 V154：相邻私下更新已在独立新目录实装，物理、四个导览和 Hello 再次实际通过；GitHub 没有公开完整机器包。标准仍为 Bind 0.1。
+- **只有公开仓库：** [源码学习入口](v24/bind-source-local-bootstrap-draft/README.zh-CN.md) 是已在已有精确公开 Git 对象库/GCC 14.2 上完成首程序的独立投影，不是正式安装。2027-01-01 已在全新公开完整 Git 克隆 cd265cb4、GCC 14.2 上实际运行 Hello 与一个图优先的算数节点编辑；这仍是固定 V145 源码学习入口。公开 bootstrap 固定投影为 V145 自建源码，不等同当前 V154 正式工具包。只用实际生成的 CLI、本机构建证明、locator 和本地 Pin。不得借正式安装的 Pin 或把旧物料伪装成新安装。
+- 若已有工程，保持实际原工作区及其核心、规则、库锁和权限；不能以历史文档中另一个版本替换。当前 V154 工具包的核验方式（在真实工具包根目录，非 GitHub checkout）：
 
 ```sh
 set -eu
 export PYTHONDONTWRITEBYTECODE=1
 export KIT="$PWD"
-export BIND="$KIT/bind-public-cli-release-v153-next/bind"
+export BIND="$KIT/bind-public-cli-release-v154-next/bind"
 python3 "$KIT/verify-scoped-kit.py"
 "$BIND" project doctor
 "$BIND" project guide --topic start --limit 4 --max-bytes 8192
 ```
 
-核验或 doctor 失败就停，不能跳过。对已验证的旧工具包，按那个工具包自身指南选择实际绝对 CLI；不要将路径里的 V153 猜成其他版本。以后以真实 doctor 的 `current_cli` 和实际指南为准。如果只能本地源码构建，不能用正式安装 doctor 的失败当作伪造清单的理由。
+核验或 doctor 失败就停，不能跳过。对已验证的旧工具包，按那个工具包自身指南选择实际绝对 CLI；不要将路径里的 V154 猜成其他版本。以后以真实 doctor 的 `current_cli` 和实际指南为准。如果只能本地源码构建，不能用正式安装 doctor 的失败当作伪造清单的理由。
 
 ## 2. 已接受工程：AI 默认操作图
 
@@ -200,4 +200,4 @@ python3 -c 'import json; p=json.load(open("preview.json")); print(p["ok"],p["pre
 
 默认 `"$BIND" --help` 是常用入口；`--help-full` 才是完整旧帮助。先 `project guide --topic graph`（或 start/library）和准确的子命令 `--help`；不把整个长历史清单、完整图或完整回执塞进 AI 上下文。Guide 分页的 `omitted_routes` 是整个页外数量；使用 `offset + returned >= total_routes` 判断结束，续页核对 `full_topic_sha256` 一致。保存完整原回执到独立文件，读取本任务字段；不要截掉或丢弃失败 evidence。库查询使用真实目录 `project library find` → `inspect` → `plan`，只有真实 selected-entry check 才说明该入口检查结果；目录声明不等于全库可运行。
 
-**文档证据边界：** 上述命令依据公开原 CLI/adapter 及历史实际操作。全新公开完整克隆的固定 V145 本机源码路线已实际查询 12 个稳定节点，一处常量 0→1 成功预览及 Gate3 提交、r2 运行得到 6；旧 Pin E_STALE；1→2 被 E_VALIDATOR 拒绝，未发布 pin3 且 r2 仍返回 6。这不是 V153 全新安装或全语言验收。具体版本/工程仍以真实核验结果为准；公开研究不等于安装能力。当前语言不是成熟的任意文本/结构编辑器。
+**文档证据边界：** 上述命令依据公开原 CLI/adapter 及历史实际操作。全新公开完整克隆的固定 V145 本机源码路线已实际查询 12 个稳定节点，一处常量 0→1 成功预览及 Gate3 提交、r2 运行得到 6；旧 Pin E_STALE；1→2 被 E_VALIDATOR 拒绝，未发布 pin3 且 r2 仍返回 6。这条历史源码例子不是正式安装路径或全语言验收。具体版本/工程仍以真实核验结果为准；公开研究不等于安装能力。当前语言不是成熟的任意文本/结构编辑器。

@@ -114,5 +114,5 @@
     }
   ],
   "schema": "bind-v153-detached-source-merge-v1",
-  "status": "source-only-detached-V154-candidate-tests-passed-no-binary-release"
+  "status": "source-only-exact-active-V154-selected-install-verified-no-public-binary"
 }

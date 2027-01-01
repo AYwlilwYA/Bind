@@ -161,43 +161,41 @@
   },
   "current_goal_status_doc": "v24/docs/GOAL-MAP-V153.zh-CN.md",
   "current_verified_physical": {
-    "actual_file_count_including_six_wrappers": 13615,
-    "actual_final_navigation_commands": 5,
+    "actual_file_count_including_six_wrappers": 14184,
+    "actual_final_navigation_commands": 4,
     "actual_receipt_facts": {
-      "guided_locked_library": {
-        "actual_current_ipv6_catalog_entries": 105,
-        "actual_current_ipv6_checked_roots": 1,
-        "actual_current_ipv6_gate_cases": 1,
-        "actual_current_ipv6_saved_run_cases": 1
+      "current_cold_start": {
+        "ordinary_run": true,
+        "ordinary_start": true,
+        "parser_regression": true,
+        "source_local_rejected": true,
+        "source_local_start": true
       },
-      "ordinary_freestanding_project": {
-        "actual_current_llvm_signed_i64_checked_objects": 2,
-        "actual_current_llvm_signed_i64_legacy_noflag_regression": true,
-        "actual_current_llvm_signed_i64_legacy_schema5_regression": true,
-        "actual_current_llvm_signed_i64_linked_native_records": 2287,
-        "actual_current_llvm_signed_i64_prior_object_matches": 2,
-        "actual_current_llvm_signed_i64_refusal_controls": 1
+      "current_graph_first": {
+        "ordinary_graph_commit": true,
+        "ordinary_graph_rejected": true,
+        "source_local_graph_commit": true,
+        "source_local_text_commit": true
       },
-      "ordinary_local_closed_native": {
-        "actual_current_local_llvm_signed_i64_checked_objects": 2,
-        "actual_current_local_llvm_signed_i64_linked_native_records": 2287,
-        "actual_current_local_llvm_signed_i64_prior_object_matches": 2,
-        "actual_current_local_llvm_signed_i64_refusal_controls": 1
+      "current_impact": {
+        "impact_regression": true,
+        "negative_controls": true
       }
     },
+    "actual_scope_note": "53 ordinary CLI operations, independently recomputed 25 finite Gate case executions, fresh apply and Hello; no complete native/standard library or platform retest",
     "automatic_authority_migration": false,
-    "directories_excluding_root": 1208,
-    "docs": "v24/bind-v153-unified-toolchain/README.zh-CN.md",
+    "directories_excluding_root": 1215,
+    "docs": "v24/START-HERE.zh-CN.md",
     "final_receipt_status": "independently_verified",
-    "fresh_apply_tested": false,
-    "last_delivered_verified_physical": "V153",
+    "fresh_apply_tested": true,
+    "last_delivered_verified_physical": "V154",
     "old_full_history_payload_verified": false,
-    "platform": "Linux x86-64 exact current scoped install",
+    "platform": "Linux x86-64 exact selected scope",
     "public_binary_download": false,
-    "release": "V153",
-    "selected_files": 13609,
+    "release": "V154",
+    "selected_files": 14178,
     "standard": "bind-0.1",
-    "user_delivery_status": "delivered_privately_update_archive_not_fresh_apply"
+    "user_delivery_status": "delivered_privately_verified_fresh_apply"
   },
   "edit_authority": {
     "legacy_fields": "program/new_program keep original route semantics",
@@ -556,6 +554,45 @@
     "selected_files": 11346,
     "standard": "bind-0.1",
     "user_delivery_status": "delivered_privately"
+  },
+  "prior_verified_physical_v153": {
+    "actual_file_count_including_six_wrappers": 13615,
+    "actual_final_navigation_commands": 5,
+    "actual_receipt_facts": {
+      "guided_locked_library": {
+        "actual_current_ipv6_catalog_entries": 105,
+        "actual_current_ipv6_checked_roots": 1,
+        "actual_current_ipv6_gate_cases": 1,
+        "actual_current_ipv6_saved_run_cases": 1
+      },
+      "ordinary_freestanding_project": {
+        "actual_current_llvm_signed_i64_checked_objects": 2,
+        "actual_current_llvm_signed_i64_legacy_noflag_regression": true,
+        "actual_current_llvm_signed_i64_legacy_schema5_regression": true,
+        "actual_current_llvm_signed_i64_linked_native_records": 2287,
+        "actual_current_llvm_signed_i64_prior_object_matches": 2,
+        "actual_current_llvm_signed_i64_refusal_controls": 1
+      },
+      "ordinary_local_closed_native": {
+        "actual_current_local_llvm_signed_i64_checked_objects": 2,
+        "actual_current_local_llvm_signed_i64_linked_native_records": 2287,
+        "actual_current_local_llvm_signed_i64_prior_object_matches": 2,
+        "actual_current_local_llvm_signed_i64_refusal_controls": 1
+      }
+    },
+    "automatic_authority_migration": false,
+    "directories_excluding_root": 1208,
+    "docs": "v24/bind-v153-unified-toolchain/README.zh-CN.md",
+    "final_receipt_status": "independently_verified",
+    "fresh_apply_tested": false,
+    "last_delivered_verified_physical": "V153",
+    "old_full_history_payload_verified": false,
+    "platform": "Linux x86-64 exact current scoped install",
+    "public_binary_download": false,
+    "release": "V153",
+    "selected_files": 13609,
+    "standard": "bind-0.1",
+    "user_delivery_status": "delivered_privately_update_archive_not_fresh_apply"
   },
   "prior_verified_standalone": {
     "archive_sha256": "ae285f978b00a46374e93978be59ad49f9c0d8d3a5a27633a7c499bbcff0faa8",
