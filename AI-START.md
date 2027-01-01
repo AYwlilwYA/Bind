@@ -46,6 +46,8 @@
 
 **别猜 `--request-file` 格式。** 用工具返回的模板，保留真实 NodeID/旧哈希，填入经过类型检查的表达式值和实际 PortID。示范：[同类型常量和比较符](v24/bind-v167-public-source-learning/README.zh-CN.md)；[把比较换成函数调用：真实五模块双库完整请求](v24/bind-v168-public-source-learning/EXPRESSION.zh-CN.md)；[正式锁定工程结构编辑](v24/bind-v166-locked-expression-and-compile/LOCKED-EXPRESSION.zh-CN.md)。后者的权限和本机路线不同。
 
+如果人类希望通过图形工作台操作，使用[本地图工作台教程](v24/bind-v170-local-graph-studio/README.zh-CN.md)。它与原 source-local CLI 使用同一图查询、预览与提交，不是文件编辑器；当前实际 HTTP/CLI 与模拟 DOM 已验证，真实浏览器及正式安装待验证。
+
 ## 3. 预览、独立规则、提交
 
 正式工作区（当前实际 Pin）：先进入实际包含 `workspace.json` 的工程目录，使用：
