@@ -10,6 +10,20 @@
 
 [语言速查](LANGUAGE-REFERENCE.md)：选择可表达的实际语法、类型和运算，不凭 Python 习惯猜 Bind 语法。
 
+## V157 泛型库真实文本入口与有限目标自动化
+
+在普通单文件新应用草案中，可明确原泛型字典参数：
+
+```bind
+use("Bind.Data.MapPatch@1::apply", "patch", {"T":"i64"})
+def main(base: Param("patch","base"), changes: Param("patch","changes")) -> Returns("patch"):
+    return patch(base=base, changes=changes)
+```
+
+不要自行构造一个公共具体类型库。实际工具生成应用自己的私有具体类型适配定义，原库唯一坐标和类型检查不变。当前实际图可通过 standard-definitions、node-list、node 和 standard-ports 查真实本地/原泛型端口；禁止绕过锁库范围强行导出整个图。完整闭合类型参数字典有限，Any、漏名、错名、仅返回类型参数、类型不匹配以及多文件新增泛型入口明确谢绝。原 Gate 仍需独立业务预期。
+
+已有原 typed-match 支持范围可在真实独立目标绑定和准确有限输入域上执行 `project goal analyze --execute-coverage --branch-domain <actual-file>`，缺省0次搜索；明确授权测试探索一次时使用 `--coverage-searches 1`。未观察不等于不可达；新见证不能自动批准或补写预期。原有有界同函数相邻顺序修复通过 `standard-goal-diagnose repair`，实际独立目标和原 Gate 一致才返回稳定移动提案；相等输入不区分时 UNKNOWN。修复仍须核对新鲜预览与实际 Pin、经独立确认和原 Gate/CAS 提交，不自动修改生产程序。另建合成工程已实际明示审核、提交 r2，再用同一未变独立目标观察原 Source/IR，三个案例全部MATCH且不再提案。
+
 ## V156 静态流程图与现有 MapPatch 标准库
 
 普通默认 GraphMove 工程的真实当前 Pin：
@@ -26,7 +40,7 @@ DEF 来自实际定义查询，NEW.dot 必须是新文件（实际渲染器支�
 "$BIND" project library inspect Bind.Data.MapPatch@1 --export apply
 ```
 
-原 MapPatch@1 已进入106项实际安装目录，使用已有泛型 apply[T]，不提供库存专用公共库。当前可用原明确类型应用的结构化本地包走 `project library prepare` 自动精确锁定；可读草案的显式泛型 use 支持另待实测，不能猜。批量旧值冲突返回整个 Error，不返回部分更新结果。单条使用原 get/put 即可。
+原 MapPatch@1 已进入106项实际安装目录，使用已有泛型 apply[T]，不提供库存专用公共库。原 V156 可用明确类型应用的结构化本地包走 `project library prepare` 自动精确锁定；V157 单文件可读显式类型 use 见上节。批量旧值冲突返回整个 Error，不返回部分更新结果。单条使用原 get/put 即可。
 
 ## V155 普通工程日常图开发（确认当前工具后）
 
@@ -99,21 +113,21 @@ V154 是 Bind 0.1 的工具增强，不是新语言标准。以下仅适用于 *
 
 ## 1. 判定使用哪种真实入口
 
-- **已取得并核验的正式 Linux x86-64 工具包：** 最新选定实测版本来自 [CAPABILITY-ROUTES.json 的 current_verified_physical](CAPABILITY-ROUTES.json)，而非历史 routes 中的版本号。当前正式记录为 V156：相邻私下更新已在独立新目录实装，15,335文件、五导览、Hello；新增真实普通静态流程、独立因果诊断和原 MapPatch；GitHub 没有公开完整机器包。标准仍为 Bind 0.1。
+- **已取得并核验的正式 Linux x86-64 工具包：** 最新公开使用范围以[当前工具说明](CURRENT-TOOLS.md)和实际已核验工具中的 doctor/guide 为准；历史实现索引不是当前入口。当前正式记录为 V157：相邻私下更新已在独立新目录实装，15,911文件、五导览、Hello；新增真实单文件可读泛型 use 与有限目标探索和修复实际证明；GitHub 没有公开完整机器包。标准仍为 Bind 0.1。
 - **只有公开仓库：** [源码学习入口](v24/bind-source-local-bootstrap-draft/README.zh-CN.md) 是已在已有精确公开 Git 对象库/GCC 14.2 上完成首程序的独立投影，不是正式安装。2027-01-01 已在全新公开完整 Git 克隆 cd265cb4、GCC 14.2 上实际运行 Hello 与一个图优先的算数节点编辑；这仍是固定 V145 源码学习入口。公开 bootstrap 固定投影为 V145 自建源码，不等同当前正式工具包。只用实际生成的 CLI、本机构建证明、locator 和本地 Pin。不得借正式安装的 Pin 或把旧物料伪装成新安装。
-- 若已有工程，保持实际原工作区及其核心、规则、库锁和权限；不能以历史文档中另一个版本替换。当前 V156 工具包的核验方式（在真实工具包根目录，非 GitHub checkout）：
+- 若已有工程，保持实际原工作区及其核心、规则、库锁和权限；不能以历史文档中另一个版本替换。当前 V157 工具包的核验方式（在真实工具包根目录，非 GitHub checkout）：
 
 ```sh
 set -eu
 export PYTHONDONTWRITEBYTECODE=1
 export KIT="$PWD"
-export BIND="$KIT/bind-public-cli-release-v156-next/bind"
+export BIND="$KIT/bind-public-cli-release-v157-next/bind"
 python3 "$KIT/verify-scoped-kit.py"
 "$BIND" project doctor
 "$BIND" project guide --topic start --limit 4 --max-bytes 8192
 ```
 
-核验或 doctor 失败就停，不能跳过。对已验证的旧工具包，按那个工具包自身指南选择实际绝对 CLI；不要将路径里的 V156 猜成其他版本。以后以真实 doctor 的 `current_cli` 和实际指南为准。如果只能本地源码构建，不能用正式安装 doctor 的失败当作伪造清单的理由。
+核验或 doctor 失败就停，不能跳过。对已验证的旧工具包，按那个工具包自身指南选择实际绝对 CLI；不要将路径里的 V157 猜成其他版本。以后以真实 doctor 的 `current_cli` 和实际指南为准。如果只能本地源码构建，不能用正式安装 doctor 的失败当作伪造清单的理由。
 
 ## 2. 已接受工程：AI 默认操作图
 

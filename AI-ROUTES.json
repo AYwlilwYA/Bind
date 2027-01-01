@@ -7,11 +7,11 @@
     "AI-START.md"
   ],
   "current_implementation": {
-    "canonical_pointer": "CAPABILITY-ROUTES.json#/current_verified_physical",
-    "rule": "只读取该字段以获取最新正式选定实测版本；旧 routes 和 prior/historical 均是历史证据而非当前工具选择。使用实际兼容验证过的 CLI，不能通过版本号猜路径。",
+    "canonical_pointer": "CURRENT-TOOLS.md (public user guide; exact actual tool/receipt via doctor/guide)",
+    "rule": "先读当前公开工具说明并按所持真实工具运行 doctor/guide，核对对应版本；历史实现索引不用于选当前工具。不得从版本号猜路径或把源候选冒充安装。",
     "binary_download": false,
     "local_source_docs": "v24/bind-source-local-bootstrap-draft/README.zh-CN.md",
-    "local_source_fixed_preview": "公开 bootstrap 固定 V145 源投影，与当前正式 V156 工具链分开；第二次源码更新另见图优先指南；不猜路径。"
+    "local_source_fixed_preview": "公开 bootstrap 固定 V145 源投影，与当前正式 V157 工具链分开；第二次源码更新另见图优先指南；不猜路径。"
   },
   "shell": {
     "variable": "BIND",
@@ -342,15 +342,13 @@
     "scope": "catalogue declaration != actual checked selected export or execution/acceptance; source preview not installed catalogue"
   },
   "internal_history": {
-    "path": "CAPABILITY-ROUTES.json",
-    "status": "historical evidence and implementation detail, not first user entry",
+    "status": "development history separate from public user quick routes",
     "paths": [
-      "CAPABILITY-ROUTES.json",
       "DEVELOPMENT-HISTORY.md",
       "DEVELOPMENT-TOOLS-HISTORY.md"
     ]
   },
-  "verification_boundary": "V156 selected current tested static flow DOT/SVG, finite original direct-parent causal diagnosis, exact MapPatch catalogue 106, regressions and fresh adjacent apply 15335 files/five guides/Hello; V145 source learning distinct, finite scopes not all inputs",
+  "verification_boundary": "V157 exact selected private fresh update 15911 physical files/5 receipt guides/Hello; actual generic use, original finite branch search and repair including separate synthetic r2 commit/same independent target MATCH3. Source-only V145 learning route distinct; no all inputs/general maturity",
   "verified_local_graph_first_update": {
     "docs": "v24/bind-graph-first-workflow-v2-update/README.zh-CN.md",
     "status": "actual_fixed_v145_v2_local_source_new_project_only_not_v153_installed",
@@ -492,5 +490,26 @@
       "scope": "ordinary package automatic exact catalogue lock with explicit concrete local app type use; generic readable use not claimed, original Error no partial map"
     },
     "independent_goal": "separate approved synthetic-only actual direct-parent context target and actual Source/IR observations; wrong order despite same expected numeric output does not imply arbitrary automatic repair"
+  },
+  "edition_v157_only": {
+    "generic_use": {
+      "draft": "use(\"Bind.Data.MapPatch@1::apply\",\"patch\",{\"T\":\"i64\"})",
+      "scope": "single-file, exact closed declared type arguments; real app-owned monomorphic adapter calls original generic library via stable named ports; automatic exact library lock; no new public coord or core primitive",
+      "limits": "no Any, missing/unknown variables, return-only, mismatch, broad or multifile generic use; original gate required",
+      "queries": [
+        "standard-definitions",
+        "node-list",
+        "node",
+        "standard-ports"
+      ]
+    },
+    "finite_goal_exploration": {
+      "route": "project goal analyze --execute-coverage --branch-domain <EXPLICIT_DOMAIN>",
+      "scope": "existing typed-match finite input model, independent separately reviewed goal; 0 default, explicitly one bounded search, missing expected UNKNOWN and REQUIRE_NOT_APPROVED"
+    },
+    "finite_order_repair": {
+      "route": "standard-goal-diagnose repair",
+      "scope": "same callee, distinct root ports, adjacent unconditional binding statements, independently approved closed sequence; unique candidate original Gate and actual source/IR; no auto-production commit, UNKNOWN if indistinguishable"
+    }
   }
 }

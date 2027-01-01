@@ -1,0 +1,69 @@
+{
+  "rows": [
+    {
+      "bytes": 303354,
+      "mode": "0o755",
+      "new": "ef7df469d4a1f0d8a971436be6314c09e3f9abc74b414296cd210adabc90ccc3",
+      "old": "02eae4e136837aa3b2d1ac00d26948a09fbdb8ec3edce509555d2b1d2de90d07",
+      "path": "bind"
+    },
+    {
+      "bytes": 11845,
+      "mode": "0o644",
+      "new": "c2ab6ebe5e511e229d18fa4ddf0597ef7d3598c72c1e2c2660df7dd1f602e40e",
+      "old": "3642c160f2b2164fb758c135f05658301b2608ee1de7a9c9126957d18247f872",
+      "path": "ordinary_readable_run.py"
+    },
+    {
+      "bytes": 29874,
+      "mode": "0o644",
+      "new": "a6f7fbd31e29af253839aa7b09ef58700444600e7c35147a02d6c3dc0c25da6c",
+      "old": "aa19cc80d2308ebb433cb40e077b67fecf436856c207d04dfc247e35e99f3ec8",
+      "path": "project_catalog_text_bootstrap.py"
+    },
+    {
+      "bytes": 31231,
+      "mode": "0o644",
+      "new": "180305f9c45260bb790a4984113226807f14faf70e04caa8e34f096388186f7f",
+      "old": "fcfa5c6a7f0f8a620429ea1c1cf9b1aba8eb9734738b666545c4e4a50d674852",
+      "path": "project_multifile_text.py"
+    },
+    {
+      "bytes": 73198,
+      "mode": "0o644",
+      "new": "9c322d84ca1df256dbd95427071fb0a311da7abb0043bd93eca1601d839c364b",
+      "old": "1d357c0708f0e0a45f33a150f9780e58cfd15508fba2ddfb3e104fb988d4da0b",
+      "path": "project_quickstart.py"
+    },
+    {
+      "bytes": 39940,
+      "mode": "0o644",
+      "new": "12ff10582e045901f77ab816aa12f597761ca8746fb14a409b44561d45d52103",
+      "old": "e90a4a2396a670bdff857f060e0d13dccd633dc12d0f31d1ec1f764c6d6c1593",
+      "path": "project_text_bootstrap.py"
+    },
+    {
+      "bytes": 17020,
+      "mode": "0o644",
+      "new": "352822a0dd5694ba693e61b017d3f6b621b9461cbfdd66a5c01436c9e0bc0f24",
+      "old": "2d8078699c33d48db970d928c53657fb91eeab48dd4316725daaeb31bf5395d9",
+      "path": "source_local_text.py"
+    },
+    {
+      "bytes": 43650,
+      "mode": "0o644",
+      "new": "3bde96b6989b96cae0d8129274b4e0929e3be993bdd007858f40d4cbee5a830b",
+      "old": "5a9ac688fa08695037e2bb410d44a70eda6030b179ff74e23ef962c87e651be9",
+      "path": "source_local_workspace.py"
+    },
+    {
+      "bytes": 139604,
+      "mode": "0o644",
+      "new": "e1ec60d8deff8582e48119feebe8821dcd3ebdeda581c252733be9c9d773d919",
+      "old": "6c988aeb1cd75eed6686ce9d274cf37bb83a88d04583a7aa98545c0ed9870ac4",
+      "path": "studio.py"
+    }
+  ],
+  "schema": "bind-v156-to-v157-source-candidate-v1",
+  "scope_note": "Exact V156 active to verified V157 selected installation, fresh adjacent apply passed; no core/public package identity change, source only, no Store or approval."
+}

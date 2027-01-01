@@ -180,7 +180,7 @@ def main(catalog: map[Record(sku=text, stock=i64)], key: text, qty: i64) -> Reco
     return {"before": get(old_item, "stock"), "after": get(get(next_catalog, key), "stock"), "sku": get(get(next_catalog, key), "sku")}
 ```
 
-独立规则：catalog 为 A(stock=5)、B(stock=8)，key="A"，qty=7，预期 {"before":5,"after":7,"sku":"A"}。真实 V154 原核心 source 和独立 IR 执行均返回此值（29步）；V155 普通工程另独立 Gate2 与保存后的两次实际运行通过：A 5→7，B 8→6。本函数先读取 A，再产生新的记录，再产生新的 Map；没有手动复制 B，没有新增底层原语。若复合路径重复，应通过图绑定保存一次键和主体，避免重复求值。未来 IDE 可以进一步提供“更新此路径”模板，生成明确 get/put 节点与原类型/业务门禁，仍保持稳定图节点可查询。一次修改不需要额外库；多键比较旧值的原 MapPatch@1 已接入 V156 当前普通工具目录；真实结构化本地应用包自动锁定、Gate6和7次运行（含256条64编辑和失败不返回部分值）通过。普通可读草案的显式泛型 use 仍待验证，不假装任意文本导入已具备。
+独立规则：catalog 为 A(stock=5)、B(stock=8)，key="A"，qty=7，预期 {"before":5,"after":7,"sku":"A"}。真实 V154 原核心 source 和独立 IR 执行均返回此值（29步）；V155 普通工程另独立 Gate2 与保存后的两次实际运行通过：A 5→7，B 8→6。本函数先读取 A，再产生新的记录，再产生新的 Map；没有手动复制 B，没有新增底层原语。若复合路径重复，应通过图绑定保存一次键和主体，避免重复求值。未来 IDE 可以进一步提供“更新此路径”模板，生成明确 get/put 节点与原类型/业务门禁，仍保持稳定图节点可查询。一次修改不需要额外库；多键比较旧值的原 MapPatch@1 已接入 V156 当前普通工具目录；真实结构化本地应用包自动锁定、Gate6和7次运行（含256条64编辑和失败不返回部分值）通过。V157 普通单文件可读草案实测显式泛型 use，明确闭合参数即可生成真实应用私有适配定义，原库身份不变；多文件及不闭合类型不在该路线范围。
 
 ## 流程：match 和 break
 
@@ -207,6 +207,16 @@ def main(n: i64) -> i64:
 
 n=10 得3，n=2 得2。循环退出是原 graph keep 里的明确控制边，不是任意 goto。
 
+
+## V157：实际单文件泛型库使用示例
+
+```bind
+use("Bind.Data.MapPatch@1::apply", "patch", {"T": "i64"})
+def main(base: Param("patch", "base"), changes: Param("patch", "changes")) -> Returns("patch"):
+    return patch(base=base, changes=changes)
+```
+
+实际读写本地 Map 的值可以是闭合的记录类型，例如 `{"T":{"record":{"quantity":"i64","revision":"i64","status":"text"}}}`。普通 catalogue 自动锁定准确原库，给本应用生成私有闭合适配定义，实际原泛型 apply 接收命名端口。普通真实库存 Gate6 与6次保存运行通过，256记录64修改和最后冲突的整个 Error；同一应用另测两个具体类型别名 i64 和 text，仍然只锁定同一份原库。遗漏、错名、Any、类型不匹配及累计展开过大被拒绝；仅出现在返回值的泛型参数和多文件泛型 use 不在该路线支持范围。不是新增核心或所有泛型系统的完备性。
 
 ## 6. 能写草案，不代表已有图可任意编辑
 
