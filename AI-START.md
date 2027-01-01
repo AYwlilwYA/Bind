@@ -1,0 +1,149 @@
+# AI 使用 Bind：先查图，再小提交（外部使用指南）
+
+**不要把 Bind 当普通文件语言。** 已接受的程序是有版本的对象图，不是可自由覆盖的文本文件。可读文字仅是冷启动草案或当前图的投影。AI 默认只取得任务相关的定义、节点、端口及引用，再提出最小语义操作；不要把整个源 JSON、SQLite 或文字导出读入上下文后重写。
+
+**命令入口先确认。** Bash 的 `bind` 是 Readline 内建命令，不是本工具。所有示例用真实绝对路径 `"$BIND"`；不要依赖 PATH、alias 或 shell 内建。帮助或实际返回的 `start_command` / `commit_command` 可能仍以裸 `bind` 开头：人工检查参数，若首词恰为 `bind`，仅把这一个首词替换为 `"$BIND"`，其他参数、审核路径及令牌保持原样。不要 `eval` 回执，也不要自动执行其中的命令。
+
+用户入门：[第一次写程序](v24/START-HERE.zh-CN.md)。AI 短路线：[AI-ROUTES.json](AI-ROUTES.json)。旧 [CAPABILITY-ROUTES.json](CAPABILITY-ROUTES.json) 是完整历史与证据导航，不是日常执行指南。
+
+## 1. 判定使用哪种真实入口
+
+- **已取得并核验的正式 Linux x86-64 工具包：** 最新选定实测版本来自 [CAPABILITY-ROUTES.json 的 current_verified_physical](CAPABILITY-ROUTES.json)，而非历史 routes 中的版本号。当前记录为 V153，更新物已私下交付，但全新应用尚未验证；GitHub 没有公开完整机器包。标准仍为 Bind 0.1。
+- **只有公开仓库：** [源码学习入口](v24/bind-source-local-bootstrap-draft/README.zh-CN.md) 是已在已有精确公开 Git 对象库/GCC 14.2 上完成首程序的独立投影，不是正式安装。2027-01-01 已在全新公开完整 Git 克隆 cd265cb4、GCC 14.2 上实际运行 Hello 与一个图优先的算数节点编辑；这仍是固定 V145 源码学习入口。公开 bootstrap 固定投影为 V145 自建源码，不等同当前 V153 正式工具包。只用实际生成的 CLI、本机构建证明、locator 和本地 Pin。不得借正式安装的 Pin 或把旧物料伪装成新安装。
+- 若已有工程，保持实际原工作区及其核心、规则、库锁和权限；不能以历史文档中另一个版本替换。当前 V153 工具包的核验方式（在真实工具包根目录，非 GitHub checkout）：
+
+```sh
+set -eu
+export PYTHONDONTWRITEBYTECODE=1
+export KIT="$PWD"
+export BIND="$KIT/bind-public-cli-release-v153-next/bind"
+python3 "$KIT/verify-scoped-kit.py"
+"$BIND" project doctor
+"$BIND" project guide --topic start --limit 4 --max-bytes 8192
+```
+
+核验或 doctor 失败就停，不能跳过。对已验证的旧工具包，按那个工具包自身指南选择实际绝对 CLI；不要将路径里的 V153 猜成其他版本。以后以真实 doctor 的 `current_cli` 和实际指南为准。如果只能本地源码构建，不能用正式安装 doctor 的失败当作伪造清单的理由。
+
+## 2. 已接受工程：AI 默认操作图
+
+以下是普通安装工作区的选定受支持路线，不保证所有编辑 profile 都支持。先保存实际权威票据文件。如果用户已接受过工程，不能另建项目冒充修改。
+
+1. **查当前权威及权限。** 明确现有 `workspace.json` 和实际当前 `pin.json`。Pin 包含 Store、版本和快照/源摘要；它指定你正在看的版本，不等于人已批准新修改。精确查询已接受的范围：
+
+```sh
+"$BIND" project guide --workspace workspace.json --pin pin.json --feature leaf_edit
+"$BIND" project guide --workspace workspace.json --pin pin.json --topic graph --limit 4
+```
+
+先读实际结果的 `status`、`original_route` 和 `required_explicit_inputs`（如返回），不把“命令已注册”当成“当前工程允许”。若无当前票据但用户明确选择当前普通工作区，从工作目录用 `"$BIND" project current-pin --output pin-current.json` 保存真实当前版本到新文件。历史/并发头变化须重新读取，不能把旧 Pin 直接当当前。
+
+2. **查局部结构与引用。** 查询实际函数 DefID（优先使用已有工程或创建回执中的真实 ID；本机新建工程的实际 plan 中 `entry`、或 `source-local check` 的 `core.entry` 可用于选择入口，不猜名字）。若未知且当前范围支持，尝试 `project inspect --workspace workspace.json --pin pin.json --limit 2 --max-bytes 8192` 的目录页，拒绝就要求明确目标 DefID。下面的 `DEF` 是前面实际得到的应用函数 ID，不是任意文字名。
+
+```sh
+# DEF 已设置为实际 DefID。在工作目录外使用时，显式传真实文件路径。
+"$BIND" project graph --pin pin.json --definition "$DEF" --references --max-bytes 8192 > refs.json
+```
+
+对单一查询可用实际 CLI 的 `--request-file`（与 `--request` 二选一），不必把 JSON 塞进长 shell 命令。以下四种请求分别按需生成；不是全图导出。将占位符换为真实查询输出，不把占位符发给工具。
+
+```json
+{"relation":"standard-definition","definition_id":"<actual DefID>","max_bytes":8192}
+```
+```json
+{"relation":"standard-ports","definition_id":"<actual DefID>","max_bytes":8192}
+```
+```json
+{"relation":"node-list","definition_id":"<actual DefID>","cursor":0,"max_bytes":8192}
+```
+```json
+{"relation":"node","node_id":"<actual NodeID>","max_bytes":8192}
+```
+
+把一种请求写入 `query.json`，运行：
+
+```sh
+"$BIND" query --standard bind-0.1 --workspace workspace.json --pin pin.json --request-file query.json > query-result.json
+```
+
+`node-list` 返回节点 ID、路径和指纹；在同一 Pin 下用返回的 `next_cursor` 翻页（为空结束）。`node` 返回 `node.node_id`、`node.node_sha`、`node.value`。端口 ID（PortID）以查询返回为准，显示名称不是身份。跨定义引用使用 `standard-refs`（与前面的 `project graph --references` 同一类实际查询）。若 `E_BUDGET` 或页游标未推进，缩小选择或在当前工具支持的范围内提高 `max_bytes`（如 65536）；不要跳过遗漏数据。不要用文件名、文本行号或自己编出的节点编号作为身份。
+
+3. **构造最小语义修改。** 例如在入门程序的条件 `a < 0` 中，确认实际查询定位的是阈值常量 0 的节点，而非整个比较表达式。计划只将该常量改为 1、类型不变。原规则要求 `a=-2,0,1; b=5` 的结果分别为 5,5,6，阈值改为 1 不改变这三项结果。只在实际 `node` 查询回执是该已选择 i64 常量时生成请求。
+
+```json
+{
+  "op":"standard_replace_leaf_v1",
+  "node_id":"<node.node_id>",
+  "old_node_sha":"<node.node_sha>",
+  "value":{"op":"const","value":1}
+}
+```
+
+保存为 `edit.json`。不改整个定义、源文件、已接受规则、数据库、Pin 或哈希。只用编辑范围允许的原语；此请求的语法与可编辑范围是不同问题。源中存在的 `standard_replace_node_v1` 并不表示可以替换任意旧表达式：真实 direct profile 仍要求旧节点是允许的叶；本机源码普通开发只接受 `standard_replace_leaf_v1`。因此普通文本把 `< 0` 改为 `<= 0`，或改变任意语法结构、删除空行，不是这个原语的工作。不能把拒绝解释成“换一种整图重写即可”。当前范围未支持时明确说未支持；需要另行实现或按原 profile 的实际结构编辑路线。
+
+4. **先预览，再由使用者确认。**
+
+```sh
+"$BIND" project preview --pin pin.json --request-file edit.json > preview.json
+# 只读取所需字段，保留完整原回执
+python3 -c 'import json; p=json.load(open("preview.json")); print(p["ok"],p["preview"]["status"],p["preview"]["preview_token"])'
+```
+
+检查实际预览的原请求、候选版本和变化，`checked_candidate_execution_pending`（若返回）只说明原检查和候选，不说明业务运行已通过。人明确确认独立业务规则下这个候选及原令牌后，才执行提交。下面是命令模板；设定的 TOKEN 必须来自本次实际预览的 `preview.preview_token`，绝不伪造、混用版本或重用旧 token。
+
+```sh
+"$BIND" project commit --pin pin.json --request-file edit.json --preview-token "$TOKEN" --next-pin pin-r2.json > commit.json
+"$BIND" project run --pin pin-r2.json --args-text input.bind > run.json
+```
+
+只有成功确认新版本（原独立 Gate 与原 CAS 即对比预期当前版本再写入）且 `pin-r2.json` 真正已发布，才使用该文件运行。运行只读输出本任务关心的 `core.value` 等实际字段；不能将 `ok: true` 单独当作所有输入都正确。新业务需求必须另行明确审查，不得篡改预期让失败的程序通过。
+
+## 3. 冷启动只在没有已接受图时
+
+先用新目录写一个小程序草案和独立样例规则（不要执行程序后倒推答案）。参见[具体零基础例子](v24/START-HERE.zh-CN.md)。已核验安装的可读冷启动：
+
+```sh
+"$BIND" project plan --text-source main.bind --rules-text rules.bind --review review.json > plan.json
+```
+
+这是未批准草案。读完整独立规则，确认后检查实际 `start_command`，按首段方式换掉裸 `bind`；保持其余参数原样。实际 start 必须使用由计划返回的审核令牌和明确接受规则的参数，不猜 SHA。不在此文自动执行该命令。成功后以真正生成的 workspace 和 Pin 为权威，停止直接维护初始草案，转到第 2 节。输入是明确的可读参数文件（例如 `args(a=1, b=5)`）而非重写程序。
+
+## 4. 本机源码构建的工程是另一个路线
+
+先完成[原本机源码预览的构建/Hello 指南](v24/bind-source-local-bootstrap-draft/README.zh-CN.md)。仅使用它实际生成的绝对 CLI，原 `locator.json`、本地 `pin.json` 及实际构建证明。创建新本机工程时实际原 `project source-local plan` 需要文本、独立规则、真实 attestation 路径和其构建回执的 SHA、显式新目录和审核输出；只有源码预览时应使用显式真实 `--library-dir`（无库用真实空目录）；`--library-lock` 若指定须与目录配对，不凭空填。实际命令参数：
+
+```sh
+"$BIND" project source-local plan --text-source main.bind --rules-text rules.bind --attestation "$ATTESTATION" --attestation-sha256 "$ATTESTATION_SHA" --library-dir "$LIBDIR" --directory "$NEW_DIR" --review local-review.json > local-plan.json
+```
+
+明确确认计划中的完整独立规则后，核对并复制实际返回的 start 命令（裸 `bind` 首词需替换）；使用实际接受回执给出的 locator 与本地 Pin。默认包/函数名若实际计划不一致，以实际回执为准。
+
+本机图查询仍使用第 2 节的六类精确请求：`standard-project`、`standard-definition`、`standard-ports`、`standard-refs`、`node-list`、`node`。命令不同，不能混用 `--workspace`/正式 Pin：
+
+```sh
+"$BIND" project source-local query --locator "$LOC" --local-pin "$PIN" --request-file query.json > query-result.json
+"$BIND" project source-local preview --locator "$LOC" --local-pin "$PIN" --request-file edit.json > preview.json
+# 独立审核确认实际 preview 和本次 TOKEN 后，另行调用：
+"$BIND" project source-local commit --locator "$LOC" --local-pin "$PIN" --request-file edit.json --preview-token "$TOKEN" --next-pin local-r2.json > commit.json
+"$BIND" project source-local run --locator "$LOC" --local-pin local-r2.json --args-text input.bind > run.json
+```
+
+本机图编辑普通范围是稳定标量叶替换，非任意控制流或运算符修改。另有明确授权的受限结构 authoring，不能据此推断全部结构编辑。遇到 `E_SCOPE` 或 `E_EDIT` 停止不支持的操作；不能切换权威、编辑锁定库或规避检查。文本投影确实可能因为修改换行符被拒绝，应回到图查询和节点操作，不把它当普通文本编辑器。原文本预览/提交若有需要，按 [V117 历史本机文本说明](v24/bind-v117-source-local-text-edit/README.md) 的精确实际形状，当前已安装相应版本支持 `--receipt compact`（可选 `--full-receipt NEW` 保存完整回执；两种 text preview/commit 路线，非通用 graph 参数）。
+
+## 5. Pin 和失败处理
+
+不同旧路线上 `program` 不同意思。优先使用成功操作真正发布的下一 Pin 文件；检查实际回执状态。
+- `init/start` 成功的 `program` 是首个已接受 Pin。
+- 普通 graph commit / `project commit` 成功的 `program` 是新 Pin，`previous_program` 是旧 Pin。
+- 普通安装 `text commit` 的历史字段 `program` 是旧 Pin、`new_program` 是新 Pin；不是所有命令同义。
+- 本机 `project source-local commit` / `text commit` 成功的 `program` 是新 Pin。实际外层 `head_program`（若存在且确认接受）才是本次确认的头；预览不是头，历史读取也不证明当前头。部分有严格大小上限的读取不会装饰这几个字段。
+- `E_STALE`：重新查询实际头和局部结构，当前 Pin 确定后重新构造提案；禁止沿用旧指纹/token。
+- `E_TYPE` / `E_EDIT` / `E_SCOPE`：不支持或类型错误。查看实际节点和能力，修改提案而非改源文件或权限。
+- `E_VALIDATOR`：原独立业务规则拒绝。保留已接受版本和失败原因，不自动改规则。
+- `E_PIN_PUBLISH_AFTER_COMMIT` / `E_POSTCOMMIT`、`E_LOCAL_COMMIT_UNCONFIRMED`、超时或丢失回执：可能已提交，禁止盲重试。普通已确认接受可用 `project current-pin --output NEW` 在原工作目录读取实际头，比较原回执（可能有并发版本）。本机使用实际 `recovery_locator` 的只读 `"$BIND" project source-local read --locator "$RECOVERY"` 核查 `status`、`program` 和 `actual_current_head`；不能将恢复 locator 当可写工作区。若无法确认，保持 UNKNOWN。禁止直接查询/修改 SQLite 来“恢复”。
+- 业务流程和目标证据不足的 UNKNOWN 不是证明安全、不发生或已修复。不能以值相同代替过程符合目标。
+
+## 6. 把上下文留给任务
+
+默认 `"$BIND" --help` 是常用入口；`--help-full` 才是完整旧帮助。先 `project guide --topic graph`（或 start/library）和准确的子命令 `--help`；不把整个长历史清单、完整图或完整回执塞进 AI 上下文。Guide 分页的 `omitted_routes` 是整个页外数量；使用 `offset + returned >= total_routes` 判断结束，续页核对 `full_topic_sha256` 一致。保存完整原回执到独立文件，读取本任务字段；不要截掉或丢弃失败 evidence。库查询使用真实目录 `project library find` → `inspect` → `plan`，只有真实 selected-entry check 才说明该入口检查结果；目录声明不等于全库可运行。
+
+**文档证据边界：** 上述命令依据公开原 CLI/adapter 及历史实际操作。全新公开完整克隆的固定 V145 本机源码路线已实际查询 12 个稳定节点，一处常量 0→1 成功预览及 Gate3 提交、r2 运行得到 6；旧 Pin E_STALE；1→2 被 E_VALIDATOR 拒绝，未发布 pin3 且 r2 仍返回 6。这不是 V153 全新安装或全语言验收。具体版本/工程仍以真实核验结果为准；公开研究不等于安装能力。当前语言不是成熟的任意文本/结构编辑器。

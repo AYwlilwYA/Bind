@@ -1,5 +1,5 @@
 {
-  "authority": "Navigation only. Not runtime discovery, authorization, proof or guarantee; use actual exact Pin/card and accepted head. No automatic command execution. Paths are repo-root relative. Brace placeholders require actual user-selected values.",
+  "authority": "INTERNAL / HISTORICAL EVIDENCE INDEX. External user/AI quick entry: AI-START.md and AI-ROUTES.json. For the presently selected verified physical version read current_verified_physical only; routes and prior/historical records retain their version-specific meaning, not current installation advice. Navigation only. Not runtime discovery, authorization, proof or guarantee; use actual exact Pin/card and accepted head. No automatic command execution. Paths are repo-root relative. Brace placeholders require actual user-selected values.",
   "common_readonly_navigation": {
     "actual_workspace_feature": [
       "{BIND}",
