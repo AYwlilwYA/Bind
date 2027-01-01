@@ -177,3 +177,28 @@ PY
 实际结果：版本 1 的批号 0 返回 Ok，版本 2 返回 Error/InvalidBatch。原七条规则仍然通过，正因为它们**没有覆盖零**。通过门禁不等于所有输入已证明。旧 Pin 的下一次查询/编辑会被拒绝为 E_STALE；重新查询当前图，再用新 Pin。实际测试还将当前 <= 换成 >=（操作码 ge），预览虽然成功，提交对原规则 update 执行时却返回 E_VALIDATOR，未推进版本，也未产生新 Pin。不要修改库或规则来让一个失败编辑通过。
 
 AI 的日常流程就是：查稳定定义和节点 → 只提出必要修改 → 预览 → 由现有独立规则验证 → 接受或拒绝 → 使用最新 Pin。任意涉及业务要求变化的情况需独立审阅；不要将合成练习当真实授权，也不要假定任意图编辑或全部正式工具命令已经支持。旧单模块项目不需要迁移；新增多模块入口仅用于本地明确认证核心、纯库和独立规则。
+
+
+## 提交前看清未覆盖的业务风险
+
+不必等到提交后才发现错误。用这一教程原来的七条规则重新建一个合成练习，停在 revision 1 的预览之前。**不要对已推进到 revision 2 的旧 Pin 重放命令。** 确认当前图是原来的 `lt` 比较，按上文实际查询产生 `edit.json`，它要把 `lt` 改成 `le`。复制独立参考 `cases-zero.json`，然后：
+
+```bash
+cp "$TOOLS/examples/warehouse/cases-zero.json" .
+"$BIND" project source-local impact --locator "$LOC" --local-pin "$PIN" \
+  --request-file edit.json --cases-file cases-zero.json > impact.json
+python3 - <<'PY2'
+import json
+r=json.load(open("impact.json"))
+print(r["existing_gate"])
+for p in r["probes"]:
+    print(p["base"]["value"], p["candidate"]["value"], p["business_truth"])
+print(r["coverage_of_other_inputs"], r["committed"])
+PY2
+```
+
+实际公开本机路径已经得到：现有七条规则全部通过；额外输入 batch_id=0 原来返回 Ok（apple 4，lime 8），候选返回 Error/InvalidBatch；独立提供的预期仍然是 Ok，所以报告 CONFLICTS_WITH_SUPPLIED_REFERENCE，其他输入覆盖 UNKNOWN。未提交，没有更新 Pin。此处独立预期由一个单独的字典更新模型计算，并非猜测工具输出。
+
+再新建另一个**独立合成练习**，将示例中的 `rules-with-zero.bind` 作为首次草案规则，阅读并明确同意其中的第八条独立零边界规则，再按前面步骤新建并重新查当前节点，产生同样的候选预览与提交请求。实测：原始八条规则通过；相同候选提交被 E_VALIDATOR 拒绝，未产生 pin2.json，原 revision 1 仍然可以运行，结果仍是 Ok。不要为了让真实项目通过而改它现有规则，也不要把一个探测案例当成全输入证明。
+
+这是公开源码本机路线的有界叶节点/比较操作影响分析实证，不是任意图修改或正式安装所有锁定工程均支持的通用影响分析，也不是替用户作出业务批准。
