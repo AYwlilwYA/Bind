@@ -1,0 +1,1 @@
+{"files":{"checkout.c":"7600f480b55abab61540aed767d44d620d002e2d0c6c1a9d4804b9acf096afdd","handler_api.h":"fd62f0ee9b0bd3817786eb0e9240a2ad133f61680443fb7756bf12a94117cf39","handlers.c":"0e1b5899feee22c4107aa0fe3b2aef7028529936d47cb376d903bd44ac576076"},"header":"handler_api.h","schema":"bind-c-closed-callback-project-v1","targets":["base_price","discount_price"]}
