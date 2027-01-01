@@ -1,6 +1,6 @@
 # 第一次使用 Bind：从零建立程序图
 
-> Bind 0.1 · V165。程序本体是图，不是文件。**只有 GitHub 源码，请直接去[第6节](#6-只有-github-源码先走本机学习路线)**；有实际核验 V165 工具包，按第0节开始。当前工具不是成熟通用语言，能力范围以实际收据及操作为准。
+> Bind 0.1 · V166。程序本体是图，不是文件。**只有 GitHub 源码，请直接去[第6节](#6-只有-github-源码先走本机学习路线)**；有实际核验 V166 工具包，按第0节开始。当前工具不是成熟通用语言，能力范围以实际收据及操作为准。
 
 ## 0. 先确认你使用的是真正的 Bind
 
@@ -16,7 +16,7 @@ type -a bind || true
 set -eu
 export PYTHONDONTWRITEBYTECODE=1
 export KIT="$PWD"
-export BIND="$KIT/bind-public-cli-release-v165-next/bind"
+export BIND="$KIT/bind-public-cli-release-v166-next/bind"
 test -x "$BIND"
 python3 -I -S -B "$KIT/verify-scoped-kit.py"
 "$BIND" project doctor
@@ -278,7 +278,7 @@ def main(base: Param("patch", "base"), changes: Param("patch", "changes")) -> Re
 
 只需 Linux x86-64/WSL、完整 Git clone、Python 和 C/C++ 构建工具。按三步教程检查公开对象、本机构建、阅读两条独立练习规则，确认后得到 Hello, Bind!。之后可以查询真实图，选择节点修改及提交，使用新版 Pin。真实公开 V165 源码、原97输入本地核心构建、Hello、自己写两数相加、两份公开库的七条独立规则、保持稳定身份的比较操作 r2、旧 Pin 和错误规则拒绝均已实际验证。
 
-它不是正式 V165 工具包，也不是预编译公开安装。只操作真实本机生成的学习版和 locator / local-pin；正式原生 C ABI、LLVM 等安装能力不能借本机源码证明宣称。有关最早源码学习实现的历史记录请在开发历史查阅，不必先读。
+它不是正式 V166 工具包，也不是预编译公开安装。只操作真实本机生成的学习版和 locator / local-pin；正式原生 C ABI、LLVM 等安装能力不能借本机源码证明宣称。有关最早源码学习实现的历史记录请在开发历史查阅，不必先读。
 
 ## 13. 已接受程序图直接编译供 C 使用
 
@@ -311,3 +311,7 @@ def main(base: Param("patch", "base"), changes: Param("patch", "changes")) -> Re
 ## 28–29. 当前图读取与既有调用移动
 
 [实际六模块库存可复制练习](bind-v165-locked-order-and-read/LOCKED-ORDER-REPAIR.zh-CN.md)。
+
+## 九模块普通结构式修改
+
+[由实际图身份替换表达式和复用函数](bind-v166-locked-expression-and-compile/LOCKED-EXPRESSION.zh-CN.md)。

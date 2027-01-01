@@ -362,7 +362,7 @@
       "DEVELOPMENT-TOOLS-HISTORY.md"
     ]
   },
-  "verification_boundary": "V165 exact fresh private tool. Same existing file Pin: 11 byte-exact stdout pairs and 6 unchanged refusal codes, finite original Gate4 and actual interpreted output identical, a single wall-clock sample current11.086→4.456 sec, 9→4 inverse calls in separate profiles. Six-module existing stable statement move candidate, original Gate14 + three actual independent flow matches, 627 stable IDs preserved, six paths move, no automatic acceptance. Prior V164 capabilities remain scoped; public V158 source-local learning distinct.",
+  "verification_boundary": "V166 actual fresh private tool; nine-module two-library finite typed expression replacement; 14+14 actual Gate rules and three independent actual flows; 692 stable identities preserved, explicit synthetic acceptance, no production authorization. Current file compiler same ELF and full manifest with four actual native cases; unchanged earlier V165 capability boundaries. Public V165 locally built learning is distinct.",
   "verified_local_graph_first_update": {
     "docs": "v24/bind-graph-first-workflow-v2-update/README.zh-CN.md",
     "status": "actual_fixed_v145_v2_local_source_new_project_only_not_v153_installed",
@@ -686,6 +686,17 @@
     "current_file_read": {
       "command": "project standard",
       "scope": "existing exact current ordinary file Pin, full original verified head once, no cross-request cache or permission change, historical/frozen preserve route; 11 paired byte-identical outputs, single timing sample"
+    }
+  },
+  "edition_v166_only": {
+    "existing_locked_expression_replace": {
+      "operation": "standard_replace_expression_v1",
+      "scope": "locked ordinary finite pure statically typed application root; stable root and current port IDs; same lock, original Gate and independent flow; explicit acceptance only",
+      "guide": "v24/bind-v166-locked-expression-and-compile/LOCKED-EXPRESSION.zh-CN.md"
+    },
+    "current_file_compile": {
+      "command": "compile --standard bind-0.1",
+      "scope": "current nonfrozen ordinary file workspace; original Gate4 and final head re-read, historical unchanged; identical machine artifact and manifest; no general speed claim"
     }
   }
 }

@@ -1,0 +1,12 @@
+def positive_units(units4: i64) -> bool:
+    return units4 > 0
+def quantity_valid(qty4: i64) -> bool:
+    return qty4 >= 0
+def revision_valid(rev4: i64) -> bool:
+    return rev4 >= 0
+def stock_valid(qty5: i64, rev5: i64) -> bool:
+    return quantity_valid(qty4=qty5) and revision_valid(rev4=rev5)
+def order_nonempty(count4: i64) -> bool:
+    return count4 > 0
+def order_capacity(count5: i64) -> bool:
+    return count5 <= 128

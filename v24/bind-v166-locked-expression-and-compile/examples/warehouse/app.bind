@@ -1,0 +1,14 @@
+def main(stock_rows: Param("index_stock", "rows"), order_rows: Param("index_order", "rows"), actor_role: text, approved_limit: i64) -> Returns("patch_stock"):
+    if not role_allowed(actor2=actor_role):
+        return access_error(kind7="RoleDenied")
+    if not within_limit(limit3=approved_limit, count3=len(order_rows)):
+        return access_error(kind7="QuotaDenied")
+    match load_stock(rows0=stock_rows):
+        case Exit("Error", catalog_error):
+            return make_error(kind0=get(catalog_error, "kind"), pos0=get(catalog_error, "index"), sku0=get(catalog_error, "key"))
+        case Exit("Ok", stock_map):
+            match validate_order(rows1=order_rows):
+                case Exit("Error", order_error):
+                    return make_error(kind0=get(order_error, "kind"), pos0=get(order_error, "index"), sku0=get(order_error, "key"))
+                case Exit("Ok", order_map):
+                    return reserve(base0=stock_map, orders0=order_rows)

@@ -6,9 +6,13 @@
 
 用户入门：[第一次写程序](v24/START-HERE.zh-CN.md)。AI 短路线：[AI-ROUTES.json](AI-ROUTES.json)。当前版本与支持范围从 [当前工具](CURRENT-TOOLS.md) 和实际 project doctor / guide 确认。
 
-**只有公开 GitHub 源码？** [从真实最新公开 V165 源码自己构建学习版](v24/bind-v165-public-source-learning/README.zh-CN.md)。实际 GCC14.2 构建、Hello、独立两数相加、双库7条原规则及稳定比较操作 r2 真实通过；使用实际本机构建证明、locator 和 local-pin，不冒充正式安装，不自动迁移旧工程。
+**只有公开 GitHub 源码？** [从当前已实际本机构建验证的 V165 公开源码自己构建学习版](v24/bind-v165-public-source-learning/README.zh-CN.md)。实际 GCC14.2 构建、Hello、独立两数相加、双库7条原规则及稳定比较操作 r2 真实通过；使用实际本机构建证明、locator 和 local-pin，不冒充正式安装，不自动迁移旧工程。
 
 [语言速查](LANGUAGE-REFERENCE.md)：选择可表达的实际语法、类型和运算，不凭 Python 习惯猜 Bind 语法。
+
+## V166：修改某个表达式而不是文件
+
+原图根身份和实际函数端口可构成标准结构化请求，复用既有 standard_replace_expression_v1；查询当前 Pin 后提案，独立规则和真实流程重新检验，明确批准才可提交。此处限定静态纯表达式。实际[九模块图编辑教程](v24/bind-v166-locked-expression-and-compile/LOCKED-EXPRESSION.zh-CN.md)。
 
 ## V165：复用既有语句移动，当前工作区读取不再重复
 

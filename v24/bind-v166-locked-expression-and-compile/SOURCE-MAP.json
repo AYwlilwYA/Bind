@@ -1,0 +1,49 @@
+{
+  "schema": "bind-v166-reviewed-source-overlay-v1",
+  "previous_release": "V165",
+  "current_release": "V166",
+  "files": [
+    {
+      "bytes": 306326,
+      "mode": "0o755",
+      "old_sha256": "5a2e00b26d78827c1d72d4444897d6e521ded97e9e1741a22ee798df5952869f",
+      "sha256": "f4272d9cd80b216f7b8015b07120e20ae0b356a314ada1fccd936fcb78a6b4cd",
+      "source": "bind"
+    },
+    {
+      "bytes": 37863,
+      "mode": "0o644",
+      "old_sha256": "a45e45fd181fc5450d6fa6c86b615e89e2c71aa384b08409d5e088f3e23ed43c",
+      "sha256": "66b62051fa1b90877e4dc3e6d8e9b2b9e232c05280e4b057ab859cfc83063330",
+      "source": "ordinary_graph_development.py"
+    },
+    {
+      "bytes": 14536,
+      "mode": "0o644",
+      "old_sha256": "6c9e2b90db2c6d1125df09f492038a161a03371472a5b4889ab75517146180d3",
+      "sha256": "249abd4cde4a5a2337bf9c8807bf9323bf409ddadd74ab580da14ee9d0bbef76",
+      "source": "ordinary_project_impact.py"
+    },
+    {
+      "bytes": 77123,
+      "mode": "0o644",
+      "old_sha256": "499c8eed04aaca573501cf56257b6c7badb4b59aadc7af18dfd708dcba1e0b0c",
+      "sha256": "005075a048fc6647b572e5646a27d181fc242e70905d2b125b83bbc8e6bd3d76",
+      "source": "project_quickstart.py"
+    },
+    {
+      "bytes": 2488,
+      "mode": "0o644",
+      "old_sha256": null,
+      "sha256": "d53199b8f14db50168ac8b4daff251cdf9ee5d13d678b2172d462bb982356515",
+      "source": "standard_file_current_compile.py"
+    },
+    {
+      "bytes": 139604,
+      "mode": "0o644",
+      "old_sha256": "9f3ebffef274f087278c8ef27ebd135857d694f4a9824b7bcc41bda60c32e53f",
+      "sha256": "9196b7f4672a97027b3a991ceed398dee822ad9093333a60561a6604cd7d37d7",
+      "source": "studio.py"
+    }
+  ]
+}

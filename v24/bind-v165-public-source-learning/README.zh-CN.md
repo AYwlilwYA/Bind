@@ -109,6 +109,8 @@ python3 -c 'import json;print(json.load(open("run.json"))["core"]["value"])'
 
 ## 6. 下一步：真实双库库存练习
 
+另一个独立练习：[用 get / put 更新真实类型的列表、字典和记录](typed-inventory.zh-CN.md)，实际256行库存、64次更新，原容器保持，闭合字段拼错静态拒绝。
+
 学习版可以使用原公开 MapPatch 与 Data.Index 两库。下面的脚本是固定合成工程测试，不用于自动批准你的真实业务规则：
 
 ```bash
@@ -128,3 +130,5 @@ python3 -I -S -B "$TOOLS/smoke.py" \
 ## 7. 已知边界
 
 此学习版不发放官方安装身份；它使用明确认证的本机核心、local locator 和 local Pin。正式安装 V165 的最新普通结构定位、自动已安装目录、锁定流程修复、某些原生输出等不自动属于这里。需要正式安装的功能返回 E_INSTALL 或 E_SCOPE 是正确拒绝。完整工具的设计方向另见 [当前工具](../../CURRENT-TOOLS.md) 和 [语言参考](../../LANGUAGE-REFERENCE.md)。
+
+[运算、赋值、循环及有限结果的完整可运行速查](arithmetic-control.zh-CN.md)。

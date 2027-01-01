@@ -1,0 +1,21 @@
+def quotient(a: i64, b: i64) -> Type({"sum":{"Error":"text","Ok":"i64"}}):
+    if b == 0:
+        return variant({"sum":{"Error":"text","Ok":"i64"}}, "Error", "zero")
+    return variant({"sum":{"Error":"text","Ok":"i64"}}, "Ok", a / b)
+
+def main(a: i64, b: i64, n: i64) -> Record(ok=bool, slash=i64, trunc=i64, rem=i64, floor=i64, floor_rem=i64, low=i64, high=i64, count=i64, tally=i64):
+    count: i64 = 0
+    tally: i64 = 0
+    while count < n:
+        count += 1
+        if count == 3:
+            continue
+        if count == 5:
+            break
+        tally = tally + count
+    result = quotient(a, b)
+    match result:
+        case Exit("Ok", payload):
+            return {"ok": True, "slash": payload, "trunc": div(a, b), "rem": mod(a, b), "floor": a // b, "floor_rem": a % b, "low": min(a,b), "high": max(a,b), "count": count, "tally": tally}
+        case Exit("Error", _):
+            return {"ok": False, "slash": 0, "trunc": 0, "rem": 0, "floor": 0, "floor_rem": 0, "low": min(a,b), "high": max(a,b), "count": count, "tally": tally}

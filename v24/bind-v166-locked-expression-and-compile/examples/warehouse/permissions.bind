@@ -1,0 +1,4 @@
+def role_allowed(actor2: text) -> bool:
+    return actor2 == "operator" or actor2 == "admin"
+def within_limit(limit3: i64, count3: i64) -> bool:
+    return limit3 >= 0 and count3 <= limit3

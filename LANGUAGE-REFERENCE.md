@@ -255,3 +255,9 @@ def main(base: Param("patch", "base"), changes: Param("patch", "changes")) -> Re
 ## V165：既有语句移动的有限流程纠错
 
 原 stable statement_move 操作、现有语义和独立流程规则，不新增底层语法。参见[实际六模块例子](v24/bind-v165-locked-order-and-read/LOCKED-ORDER-REPAIR.zh-CN.md)。
+
+## V166：稳定表达式根的有界结构编辑
+
+[原 standard_replace_expression_v1 的真实九模块练习](v24/bind-v166-locked-expression-and-compile/LOCKED-EXPRESSION.zh-CN.md)。不新增语言语法；稳定函数/端口与节点类型由当前图查询。
+
+[实际完整运算与流程速查、五案例可复制代码](v24/bind-v165-public-source-learning/arithmetic-control.zh-CN.md)。
