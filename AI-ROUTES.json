@@ -12,7 +12,8 @@
     "rule": "先读当前公开工具说明并按所持真实工具运行 doctor/guide，核对对应版本；历史实现索引不用于选当前工具。不得从版本号猜路径或把源候选冒充安装。",
     "binary_download": false,
     "local_source_docs": "v24/bind-v168-public-source-learning/README.zh-CN.md",
-    "local_source_fixed_preview": "实际 V168 公开 Git 投影（512源码、97相同核心构建输入）复用真实全新 V167 本机构建核心；23查询相关和31表达式操作，非正式安装、非重新编译核心。"
+    "local_source_fixed_preview": "实际 V168 公开 Git 投影（512源码、97相同核心构建输入）复用真实全新 V167 本机构建核心；23查询相关和31表达式操作，非正式安装、非重新编译核心。",
+    "formal_tool": "V168 actual fresh scoped install, 22419 exact files; actual original locked and public local graph regression passed; no public binary download."
   },
   "shell": {
     "variable": "BIND",
@@ -440,7 +441,7 @@
       "DEVELOPMENT-TOOLS-HISTORY.md"
     ]
   },
-  "verification_boundary": "V167 actual fresh private tool with C partial initializer and prior full source equivalence; actual source/local IR/GCC/UBSan; public V167 exact projection and freshly rebuilt local core, exact prior nonofficial core, actual single/multimodule gates and compound impact sample. No general C/ABI, all inputs, production authority or full mature language.",
+  "verification_boundary": "V168 actual fresh scoped formal installation (distinct new files), actual locked nine-module and source-local five-module expression routes with original checker/Gate/CAS; public source projection separately uses previously genuinely built V167 local core. Bounded supported operations only, not arbitrary graph edits or all-input equivalence.",
   "verified_local_graph_first_update": {
     "docs": "v24/bind-graph-first-workflow-v2-update/README.zh-CN.md",
     "status": "historical V145-only; not current V168 capability scope",
