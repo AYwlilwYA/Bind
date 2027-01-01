@@ -15,7 +15,8 @@
 **第一次运行请注意：Bash 自带名为 bind 的命令，它不是 Bind 编译器。** 统一使用实际可执行程序的绝对路径 "$BIND"。生成的 start_command 或 commit_command 若以裸 bind 开头，也要换为同一个真实入口。
 
 - **[第一次使用 Bind（零基础）](v24/START-HERE.zh-CN.md)**：安装核验、Hello、自己写程序、查节点、提交一次修改并运行。
-- **[已有项目：直接按稳定节点修改图（V168 公开源码）](v24/bind-v168-public-source-learning/EXPRESSION.zh-CN.md)**：查询表达式和端口、提交结构操作，类型正确但业务错误的候选被独立规则拒绝；复用实际 V167 本机构建核心，非正式安装。
+- **[已有项目：直接按稳定节点修改图（V168 公开源码）](v24/bind-v168-public-source-learning/EXPRESSION.zh-CN.md)**：查询表达式和端口、提交结构操作，类型正确但业务错误的候选被独立规则拒绝；公开 V168 全新本机构建并实际复验，非正式安装。
+- **[改一次私有函数签名，同步跨模块调用（V169 公开图工具）](v24/bind-v169-local-signature-recipe/README.zh-CN.md)**：精确参数配方、稳定调用身份、独立规则；公开投影复用真实 V168 新构建核心，不是正式 V169。
 - **[AI 从这里开始](AI-START.md)**：图查询、稳定身份、小提交、准确新 Pin。机器可读入口：[AI-ROUTES.json](AI-ROUTES.json)。
 - **[公开源码多模块教程（V167 源码学习路径）](v24/bind-v167-public-source-learning/README.zh-CN.md)**：实际公开源码投影、四模块双标准库、稳定节点编辑，从完整公开 Git 全新本机构建及实际单/多模块复验通过；非正式 V167 全工具包。
 - **[从 GitHub 自己构建并写第一个程序（零基础）](v24/bind-v165-public-source-learning/README.zh-CN.md)**：当前已实际本机构建验证的 V165 公开源码、本机编译、Hello、两数相加和真实双库图编辑。不冒充正式安装。

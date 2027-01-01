@@ -6,7 +6,7 @@
 
 - Bash 内建 `bind` 与本工具重名。所有命令使用实际可执行文件的绝对路径 `"$BIND"`。先执行 `export PYTHONDONTWRITEBYTECODE=1`，避免在工具目录生成临时 Python 缓存。回执中的裸 `bind` 首词仅换成这一路径，其余审核参数保持原样；不要 `eval`。
 - 持有正式 Linux x86-64 工具包：先按[当前工具说明](CURRENT-TOOLS.md)核验真实包，运行 `"$BIND" project doctor` 和 `"$BIND" project guide --topic graph --limit 4`。以真实版本、能力和 Pin 为准。
-- 只有公开 GitHub 源码：[从零本机构建](v24/bind-v165-public-source-learning/README.zh-CN.md)；[多模块与双库真实开发路径](v24/bind-v167-public-source-learning/README.zh-CN.md)；[最新公开源图表达式编辑入口](v24/bind-v168-public-source-learning/README.zh-CN.md)。本机认证核心不是正式安装，不能替换已有正式工程的权限。
+- 只有公开 GitHub 源码：[从零本机构建](v24/bind-v165-public-source-learning/README.zh-CN.md)；[多模块与双库真实开发路径](v24/bind-v167-public-source-learning/README.zh-CN.md)；[真实 V168 本机编译及图表达式编辑](v24/bind-v168-public-source-learning/README.zh-CN.md)；[V169 跨模块签名同步（公开图工具）](v24/bind-v169-local-signature-recipe/README.zh-CN.md)。本机认证核心不是正式安装，不能替换已有正式工程的权限。
 - 已有工程：先取得其真实当前 Pin、workspace 或 locator，不另建工程冒充修改。只有新项目才使用 plan/start。
 
 ## 2. 已有程序：查局部图，提出小修改
@@ -41,7 +41,8 @@
 | 同类型常量替换 | `standard_replace_leaf_v1`，实际节点与旧指纹 |
 | 受限 i64 比较符替换 | `standard_replace_operator_v1`，按 `standard-edit-options` 返回的模板和操作符 |
 | 受限纯表达式替换成其他表达式或已有函数调用 | `standard_replace_expression_v1`，按 `standard-development-capabilities`、`standard-development-options` 和实际 `standard-ports` |
-| 语句移动、签名修改或其他结构操作 | 选择实际 `project guide` / 当前 `standard-development-options` 公开并允许的操作；无支持则停止，不以重写图替代 |
+| 私有函数新增参数、同步完整同应用静态调用 | `standard-signature-recipe` 查询真实草案与配方，`standard_signature_add_recipe_v1`；[实际例子](v24/bind-v169-local-signature-recipe/README.zh-CN.md)，仅安全复制或明确常量 |
+| 语句移动、参数删除或其他结构操作 | 选择实际 `project guide` / 当前 `standard-development-options` 公开并允许的操作；无支持则停止，不以重写图替代 |
 
 **别猜 `--request-file` 格式。** 用工具返回的模板，保留真实 NodeID/旧哈希，填入经过类型检查的表达式值和实际 PortID。示范：[同类型常量和比较符](v24/bind-v167-public-source-learning/README.zh-CN.md)；[把比较换成函数调用：真实五模块双库完整请求](v24/bind-v168-public-source-learning/EXPRESSION.zh-CN.md)；[正式锁定工程结构编辑](v24/bind-v166-locked-expression-and-compile/LOCKED-EXPRESSION.zh-CN.md)。后者的权限和本机路线不同。
 

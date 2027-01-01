@@ -11,8 +11,8 @@
     "canonical_pointer": "CURRENT-TOOLS.md (public user guide; exact actual tool/receipt via doctor/guide)",
     "rule": "先读当前公开工具说明并按所持真实工具运行 doctor/guide，核对对应版本；历史实现索引不用于选当前工具。不得从版本号猜路径或把源候选冒充安装。",
     "binary_download": false,
-    "local_source_docs": "v24/bind-v168-public-source-learning/README.zh-CN.md",
-    "local_source_fixed_preview": "实际 V168 公开 Git 投影（512源码、97相同核心构建输入）复用真实全新 V167 本机构建核心；23查询相关和31表达式操作，非正式安装、非重新编译核心。",
+    "local_source_docs": "v24/bind-v169-local-signature-recipe/README.zh-CN.md",
+    "local_source_fixed_preview": "实际 V168 公开源码真实全新 GCC14.2 构建核心，V169 公开 graph-only Git 投影复用该核心并实际签名同步，不是 V169 独立重新编译核心或正式安装。",
     "formal_tool": "V168 actual fresh scoped install, 22419 exact files; actual original locked and public local graph regression passed; no public binary download."
   },
   "shell": {
@@ -149,7 +149,7 @@
     ]
   },
   "source_local": {
-    "guide": "v24/bind-v168-public-source-learning/README.zh-CN.md",
+    "guide": "v24/bind-v169-local-signature-recipe/README.zh-CN.md",
     "cold_plan": [
       "{BIND}",
       "project",
@@ -194,7 +194,8 @@
       "standard-edit-options",
       "standard-find-expression",
       "standard-development-capabilities",
-      "standard-development-options"
+      "standard-development-options",
+      "standard-signature-recipe"
     ],
     "preview": [
       "{BIND}",
@@ -341,7 +342,15 @@
         "name": "lt"
       }
     },
-    "expression_edit": "Query actual current standard-development-capabilities and standard-development-options for stable node_id and request_template, then actual target standard-ports. Bind a checked replacement to original current node and port IDs; use the original source-local preview and commit and actual new pin. Only supported pure closed roots; no file rewriting, arbitrary structures, or automatic approval."
+    "expression_edit": "Query actual current standard-development-capabilities and standard-development-options for stable node_id and request_template, then actual target standard-ports. Bind a checked replacement to original current node and port IDs; use the original source-local preview and commit and actual new pin. Only supported pure closed roots; no file rewriting, arbitrary structures, or automatic approval.",
+    "verified_v169_source_route": {
+      "feature_commit": "a7e65d4df0a6d734ffd6e89b112a8c5c44445412",
+      "projector": "v24/bind-v169-local-signature-recipe/projector.py",
+      "overlay_chain_sha256": "2d19a167077946eeaf94f8378590492a619ad8ba14ae02cd3d0bd7dbaa818258",
+      "guide": "v24/bind-v169-local-signature-recipe/README.zh-CN.md",
+      "scope": "Actual graph-only public projection, actual V168 fresh-built local core, private same-app complete static signature recipe, explicit safe copy or literal, original Gate/CAS. No official/host/native or arbitrary signature edits."
+    },
+    "signature_recipe": "Query actual standard-definition, standard-ports, standard-refs and standard-signature-recipe using current local Pin and exact stable identity; use actual returned request_template, explicit literal or safe copy recipe, original preview/commit. No file rewriting or guessed PortID."
   },
   "query_examples": {
     "definition": {

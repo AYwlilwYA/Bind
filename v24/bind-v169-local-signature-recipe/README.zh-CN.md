@@ -2,7 +2,37 @@
 
 这不是全文搜索替换。程序已经建立后，函数和调用点都有稳定身份，**改函数签名只需要提交一个图提案**。Bind 会找到实际调用点，按照你明确提供的新增参数配方同步它们；不会替你猜业务值。
 
-本页的实际练习：10 个模块、两份真实标准库，三处调用分别负责库存扣减、库存修订号及额度校验。V169 合并源码的本机认证核心路径已实际通过 81 个操作，三次各 16 条独立业务规则，提交后 32 次实际运行。错误但类型正确的候选被原规则拒绝。不是正式安装、原生执行、宿主权限、全输入等价或生产批准。这是已验证的源码增量和完整练习，V169 公开源码投影入口需另行物化验证；请先确认实际工具明确支持本操作。从 GitHub 的工具选择看[当前工具](../../CURRENT-TOOLS.md)，不用阅读内部开发史。
+本页的实际练习：10 个模块、两份真实标准库，三处调用分别负责库存扣减、库存修订号及额度校验。V169 合并源码的本机认证核心路径已实际通过 81 个操作，三次各 16 条独立业务规则，提交后 32 次实际运行。错误但类型正确的候选被原规则拒绝。不是正式安装、原生执行、宿主权限、全输入等价或生产批准。公开 V169 Git 投影已经实际物化并复验同一签名流程；使用真实新构建的 V168 本机核心（97 个核心构建输入完全不变）。这不是单独重新编译 V169 核心或正式安装。工具选择见[当前工具](../../CURRENT-TOOLS.md)，不用阅读内部开发史。
+
+## 获取真正的公开工具（已有工程不必重新创建）
+
+Linux x86-64/WSL2、完整 Git 克隆、Python 3.11+、GCC/G++ 14.2。使用真实终端、编译分区至少 2 GiB 空间。已有真正编译出的 V168 本机证明时，跳过重复核心构建，只运行第二条投影命令。
+
+```bash
+set -eu
+export PYTHONDONTWRITEBYTECODE=1
+ROOT="$(pwd -P)"
+REPO="$ROOT/Bind-public"
+if [ ! -d "$REPO/.git" ]; then
+  git clone https://github.com/AYwlilwYA/Bind.git "$REPO"
+else
+  git -C "$REPO" pull --ff-only
+fi
+# 不使用源码 ZIP 或浅克隆。
+V168="$ROOT/Bind-learning-v168"
+V169="$ROOT/Bind-learning-v169"
+python3 -I -S -B "$REPO/v24/bind-v168-public-source-learning/projector.py" \
+  --checkout "$REPO" --directory "$V168" --cc /usr/bin/gcc --cxx /usr/bin/g++
+python3 -I -S -B "$REPO/v24/bind-v169-local-signature-recipe/projector.py" \
+  --checkout "$REPO" --directory "$V169" --materialize-only
+BIND="$V169/source/bind-public-cli-release-v169-next/bind"
+ATT="$V168/work/local-core/attestation.json"
+LIB="$V169/work/libraries"
+TOOLS="$REPO/v24/bind-v169-local-signature-recipe"
+test -x "$BIND"; test -f "$ATT"
+```
+
+若你已有真实 V168 核心，将 ATT 指向该认证文件；不要自己构造证明，不把旧项目 Pin/locator 当新工程。投影从完整公开 Git 核验 512 个源码、97 个原构建输入的身份，绝非预制二进制、正式工具包或权限。当前公开图路线不承诺 V169 的另外 C 回调编译入口。
 
 ## 1. 第一次：建立自己的练习
 

@@ -6,25 +6,32 @@
 
 ## 获取 V168 的本机源码
 
-V168 当前新增的局部结构查找和闭合根表达式替换已经在真实公开 Git 投影与 V167 全新本机构建的核心组合中实际复验通过（查找 23 条、表达式 31 条操作，含正确拒绝）。这不是 V168 重新编译核心，也不是正式安装。此投影器不伪造安装身份、不复制项目数据库。要使用现成的真实本机认证核心，先按 V167 教程得到自己构建的 attestation.json，再在完整 Git 仓库运行新的公开投影器。未构建本机核心的使用者先走已经全新验证的 V167 构建路线。
+V168 的局部结构查找和闭合根表达式修改，已从完整公开 Git 获取源码、真实 GCC/G++ 14.2 新建本机核心并实际复验：查找 23 条、表达式 31 条操作（包括正确拒绝）。没有正式安装、原生或主机授权。投影器不复制数据库或安装权限。
+
+Linux x86-64/WSL2、Python 3.11+、完整 Git、GCC/G++ 14.2、make、sh、patch、zlib 开发头文件和静态库。使用真实终端并预留至少 2 GiB 编译空间。
 
 ~~~bash
 set -eu
-ROOT="$PWD"
+export PYTHONDONTWRITEBYTECODE=1
+ROOT="$(pwd -P)"
 REPO="$ROOT/Bind-public"
 LEARNING="$ROOT/Bind-learning-v168"
+if [ ! -d "$REPO/.git" ]; then
+  git clone https://github.com/AYwlilwYA/Bind.git "$REPO"
+else
+  git -C "$REPO" pull --ff-only
+fi
 TOOLS="$REPO/v24/bind-v168-public-source-learning"
-# 如果 REPO 不存在，先完整 git clone；已有仓库请正常获取公开最新提交
 python3 -I -S -B "$TOOLS/projector.py" --checkout "$REPO" \
-  --directory "$LEARNING" --materialize-only
+  --directory "$LEARNING" --cc /usr/bin/gcc --cxx /usr/bin/g++
 BIND="$LEARNING/source/bind-public-cli-release-v168-next/bind"
-ATT="$ROOT/Bind-learning-v167/work/local-core/attestation.json"
+ATT="$LEARNING/work/local-core/attestation.json"
 LIB="$LEARNING/work/libraries"
 test -x "$BIND"
 test -f "$ATT"
 ~~~
 
-如果旧本机编译目录不同，请设置 ATT 为实际已有本机证明的位置，不手工构造证明。V168 的 97 个核心构建输入没有改变；新的投影仍采用原核心执行机制，并且明确无正式安装、原生或主机授权。若希望重新本机构建，新的投影器仍保留原 Linux x86-64 + GCC/G++ 14.2 + 真实终端和 2GiB 空间要求；V168 新版本完整默认构建实测需另行验证。
+已有真实 V167 本机证明时，可以使用同样已复验的旧核心路线：投影器改用 `--materialize-only`，ATT 指向实际已有的认证文件。原 97 个核心构建输入未变，不自己构造认证文件，不重用旧数据库身份。任何 STOP 保留日志并按真实依赖或空间要求修正。
 
 ## 精确修改一个表达式
 

@@ -30,6 +30,8 @@ python3 "$KIT/verify-scoped-kit.py"
 
 当前正式 V168 已独立全新安装 22,419 文件；新旧真实工具各自保留，已接受程序不自动迁移。图表达式编辑、九模块正式工程及五模块本机图工作流实际复验。 GitHub 没有公开完整机器安装包。
 
-只有源码：先按[本机构建教程](v24/bind-v167-public-source-learning/README.zh-CN.md)从完整公开 Git 构建真实核心，再按[最新图编辑教程](v24/bind-v168-public-source-learning/README.zh-CN.md)完成 V168 投影。公开 V168 实际复用原真实构建核心，不冒充正式安装。
+只有源码：按[完整公开 V168 本机构建与图编辑教程](v24/bind-v168-public-source-learning/README.zh-CN.md)从完整公开 Git 构建真实核心。已实际全新编译并执行；仍是本机源码工具，不冒充正式安装。
+
+最新公开图工具：[V169 私有函数签名自动同步](v24/bind-v169-local-signature-recipe/README.zh-CN.md)，已从真实公开 Git 投影并复验，复用真实新构建的 V168 核心。正式工具仍为 V168。另有[有限 C 回调局部重绑源码预览](v24/bind-v169-c-callback-local-rebind/README.zh-CN.md)，和公开图投影是两个范围。
 
 [十四项原始目标逐一现状与缺口](v24/bind-v168-public-source-learning/GOAL-MATRIX.zh-CN.md) · [历史开发与试验证据](DEVELOPMENT-HISTORY.md) · [历史工具范围](DEVELOPMENT-TOOLS-HISTORY.md)。
