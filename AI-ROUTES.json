@@ -352,16 +352,73 @@
   },
   "verification_boundary": "Navigation statically cross-checked against public CLI (V152 source, V153 unchanged CLI per actual current README), prior genuine bounded examples; new documents themselves not a complete runtime or fresh install claim.",
   "verified_local_graph_first_update": {
-    "docs": "v24/bind-graph-first-workflow-update/README.zh-CN.md",
-    "status": "actual_fixed_v145_local_source_new_project_only_not_v153_installed",
+    "docs": "v24/bind-graph-first-workflow-v2-update/README.zh-CN.md",
+    "status": "actual_fixed_v145_v2_local_source_new_project_only_not_v153_installed",
     "new_query_relations": [
       "standard-definitions",
       "standard-edit-options"
     ],
     "new_operation": "standard_replace_operator_v1",
     "scope": "app-owned binary i64 comparison; exact unchanged operands and NodeID; original Gate/CAS",
-    "update_script": "v24/bind-graph-first-workflow-update/apply_source_update.py",
+    "update_script": "v24/bind-graph-first-workflow-v2-update/apply_source_update.py",
     "not_authorized": "existing project migration, arbitrary operators/structures or installed V153 claim"
   },
-  "language_reference": "LANGUAGE-REFERENCE.md"
+  "language_reference": "LANGUAGE-REFERENCE.md",
+  "edition_v154_only": {
+    "verified_gate": "V154 detached candidate tests passed and V145 v2 source-only update materialized; use only actual exact tools/route, not a formal public binary claim",
+    "definitions_query": {
+      "relation": "standard-definitions",
+      "max_bytes": 8192
+    },
+    "edit_options_query": {
+      "relation": "standard-edit-options",
+      "node_id": "{NODE}",
+      "max_bytes": 8192
+    },
+    "operator_edit": {
+      "template": "use exact returned request_template; set new_operator to a returned allowed_operators value",
+      "app_scope": "app-owned binary i64 comparisons of i64 formal references or in-range integer constants; unchanged operands/order and stable NodeID; no arbitrary rewrite",
+      "installed": "candidate actual default single-package no-lock GraphMove; original locked configuration bounded candidate, not retested here"
+    },
+    "source_local_impact": {
+      "argv": [
+        "{BIND}",
+        "project",
+        "source-local",
+        "impact",
+        "--locator",
+        "{LOCATOR}",
+        "--local-pin",
+        "{LOCAL_PIN}",
+        "--request-file",
+        "{EDIT}",
+        "--cases-file",
+        "{CASES}"
+      ],
+      "case_doc": {
+        "cases": [
+          {
+            "args": {
+              "qty": 40,
+              "tier": 2
+            },
+            "expected": 3720,
+            "reference": "independent example only"
+          },
+          {
+            "args": {
+              "qty": 20,
+              "tier": 2
+            }
+          }
+        ]
+      },
+      "scope": "one same-type leaf or supported comparator, pure source and checked IR observations, max16 unique probes; existing approved cases <=24 for replay; no edit or policy change",
+      "stop_on_reference_conflict": true,
+      "not_universal_proof": true,
+      "other_inputs": "UNKNOWN",
+      "committed": false
+    },
+    "source_local_failed_initial": "initial_gate_rejected + requested_directory_not_published + failed_stage_removed means failed staging cleaned; changed draft/rules need a fresh review; any retained_stage/unconfirmed must be preserved and investigated; never blindly retry"
+  }
 }

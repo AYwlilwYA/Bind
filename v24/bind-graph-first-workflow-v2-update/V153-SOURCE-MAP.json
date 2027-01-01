@@ -1,0 +1,118 @@
+{
+  "rows": [
+    {
+      "bytes": 301531,
+      "mode": "0o755",
+      "new": "d2288666dcec34c06b447d10fc7d51c3df77db40f1a66c40334fa5243fac2da2",
+      "old": "5941be6ac32fa995a8e2e486dafefc11629b470ab2d89d571a44b94811a2eae8",
+      "path": "bind"
+    },
+    {
+      "bytes": 18210,
+      "mode": "0o644",
+      "new": "b08e8d053b5316b82db9d6d37c6875d774d39b0132258fa4bde6efc0143787a8",
+      "old": "3befbee0027b56ea443a6b9636f7b74cfa40f73d444d20de62e2131a3757da12",
+      "path": "cli_receipt_help.py"
+    },
+    {
+      "bytes": 11845,
+      "mode": "0o644",
+      "new": "1f36311e1dd17be8c1e55842a1680a5a3bee4dce0593bd5b2d035154646bc867",
+      "old": "30362f442f419733500759962f01f08cca9def31948dfc9de0bd5cac312082dd",
+      "path": "ordinary_readable_run.py"
+    },
+    {
+      "bytes": 29301,
+      "mode": "0o644",
+      "new": "5302181e8758d3487180e8a33877e1ace34b9cd1b1caa35e4e1b35737c8254e4",
+      "old": "76e57f1d51d8d6eb8fa5c0cc755ba69664d61cdbfb2a5a20112e554ef849eeee",
+      "path": "project_catalog_text_bootstrap.py"
+    },
+    {
+      "bytes": 30118,
+      "mode": "0o644",
+      "new": "a5001455ece531416dfb74c8f4577cb741ebecbb55dd689bb4331d76273d0270",
+      "old": "033fa9c253dbfa0a3ff8d1fec6be352ef7279d215df3687c79128f9bba52c6b4",
+      "path": "project_multifile_text.py"
+    },
+    {
+      "bytes": 70416,
+      "mode": "0o644",
+      "new": "f8273f97722b289dd68439e80bbcf1610f9ad1592e7532925e0fe1e527920a32",
+      "old": "90428fd59b57ea28609cf081ee99d052b076ce2812e81a4b059ad25a7b74861d",
+      "path": "project_quickstart.py"
+    },
+    {
+      "bytes": 35354,
+      "mode": "0o644",
+      "new": "0b9b8a3f33165f87411fc1c3bff085046efb392d93773b591b9e61913cd3a46a",
+      "old": "eeda9e0509ceab829cd7b588d999e9721d98b856f7a376bdb6608e7214c61765",
+      "path": "project_text_bootstrap.py"
+    },
+    {
+      "bytes": 7345,
+      "mode": "0o644",
+      "new": "ae0134ad8261bd0232106324931a469b01d0ca27921c02f69d22ad916355798d",
+      "old": null,
+      "path": "source_local_graph_ops.py"
+    },
+    {
+      "bytes": 12972,
+      "mode": "0o644",
+      "new": "0ab2a934da9ce66054f786575f6814f022fb710c0864d3a0c35d0523debde8d8",
+      "old": null,
+      "path": "source_local_impact.py"
+    },
+    {
+      "bytes": 16868,
+      "mode": "0o644",
+      "new": "3b3bae1cc83b2c2bed97ef98c4141e4ed0a68c508035ff9fafd54faf0d5b6f86",
+      "old": "236819f78fa0b2d82d7c826cc595c6e941eff741d8804aa88d365a1654bd2668",
+      "path": "source_local_text.py"
+    },
+    {
+      "bytes": 6406,
+      "mode": "0o644",
+      "new": "8daa440172cd5a45b07802ce029d48740b2b847efe0d9b3fa2c3ba9d2054fc60",
+      "old": "82516b139fcb17e85bd2f14f5dea392a184a548c1cd8f5fdb2f4516c901ea6f7",
+      "path": "source_local_text_edit.py"
+    },
+    {
+      "bytes": 43650,
+      "mode": "0o644",
+      "new": "d61817bc2cf88f7962671974518a13ac1bd61c5c96cddcc61d0f5d4e08347f07",
+      "old": "98de6c2d678a0d984453552ab4bea1a662e45e3887d3eb936ce567a30af167f2",
+      "path": "source_local_workspace.py"
+    },
+    {
+      "bytes": 18315,
+      "mode": "0o644",
+      "new": "4aa641019b38220d510afd56aa79855cae4044028e5ebc0af551871f9a29fde3",
+      "old": "19dc302994ac9b0595145c8bade496d2cde92a7e08fff3cdf143c6fe3121a6bb",
+      "path": "standard_text_leaf_edit.py"
+    },
+    {
+      "bytes": 139604,
+      "mode": "0o644",
+      "new": "1d392b2a31013085ea21ca6e43a163717ab2478934f258d20640345a74459742",
+      "old": "14b386e56ae225c90f83cc928dfb8bd76f8c14aae00846a5d0bca7bfc97c3677",
+      "path": "studio.py"
+    },
+    {
+      "bytes": 20960,
+      "mode": "0o644",
+      "new": "fbbd0d915322065cbedc52dbe7f7e66f62d1de0b4975f75fe0e0bbc85f81442f",
+      "old": "f324a1ede4da057aea04677a8356790a96b0905058c7d2d13175dcbfc89573e8",
+      "path": "text_projection_cli.py"
+    },
+    {
+      "bytes": 9605,
+      "mode": "0o644",
+      "new": "9f3c07e8da460d665423faaa5def74c2b6c0721e55bcbcaed14fad529ae06fcb",
+      "old": null,
+      "path": "ordinary_graph_operator.py"
+    }
+  ],
+  "schema": "bind-v153-detached-source-merge-v1",
+  "status": "source-only-detached-V154-candidate-tests-passed-no-binary-release"
+}

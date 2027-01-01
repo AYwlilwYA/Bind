@@ -21,6 +21,8 @@
 
 - **[语言速查](LANGUAGE-REFERENCE.md)**：实际支持的类型、运算、函数、循环、容器和边界规则。
 
+**最新源码改进：** [图优先工作流第二次合并（真实源码学习路线）](v24/bind-graph-first-workflow-v2-update/README.zh-CN.md) · [V154 普通图开发入门](v24/bind-graph-first-workflow-v2-update/START-HERE-V154.zh-CN.md)。
+
 ## 一个小程序
 
 ~~~bind

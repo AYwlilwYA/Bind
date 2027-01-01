@@ -28,4 +28,4 @@ python3 "$KIT/verify-scoped-kit.py"
 
 任何一步失败就停，不修改验证文件或选错版本。旧工具包用其真实路径（见入门教程），不自动迁移现有工程。
 
-当前没有公开完整机器安装包；V153 私下更新包尚未验证在全新目录实际应用。详尽版本演进、历史测试、优化与研究边界，移至 [开发历史](DEVELOPMENT-HISTORY.md) 和 [历史工具能力路线](DEVELOPMENT-TOOLS-HISTORY.md)。先使用实际当前能力，不把研究源码等同正式安装。
+当前没有公开完整机器安装包；[最新源码改进与实际候选范围](v24/bind-graph-first-workflow-v2-update/README.zh-CN.md)。V153 原相邻更新链已完整恢复并核对。详尽版本演进、历史测试、优化与研究边界，移至 [开发历史](DEVELOPMENT-HISTORY.md) 和 [历史工具能力路线](DEVELOPMENT-TOOLS-HISTORY.md)。先使用实际当前能力，不把研究源码等同正式安装。

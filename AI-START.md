@@ -6,13 +6,63 @@
 
 用户入门：[第一次写程序](v24/START-HERE.zh-CN.md)。AI 短路线：[AI-ROUTES.json](AI-ROUTES.json)。旧 [CAPABILITY-ROUTES.json](CAPABILITY-ROUTES.json) 是完整历史与证据导航，不是日常执行指南。
 
-**本机源码学习的新图操作：** [已实际验证的图查询、运算符操作及绝对路径修复](v24/bind-graph-first-workflow-update/README.zh-CN.md)。只在实际独立源码更新器成功、以该入口新建工程后，才使用 standard-definitions / standard-edit-options / standard_replace_operator_v1；当前正式 V153 范围无需猜测仍按下文操作。
+**本机源码学习的新图操作：** [已实际验证的图查询、运算符操作及绝对路径修复](v24/bind-graph-first-workflow-v2-update/README.zh-CN.md)。只在实际独立源码更新器成功、以该入口新建工程后，才使用 standard-definitions / standard-edit-options / standard_replace_operator_v1；当前正式 V153 范围无需猜测仍按下文操作。
 
 [语言速查](LANGUAGE-REFERENCE.md)：选择可表达的实际语法、类型和运算，不凭 Python 习惯猜 Bind 语法。
 
+## V154 专项：图节点操作与规则覆盖缺口（仅实际更新并核验后）
+
+V154 是 Bind 0.1 的工具增强，不是新语言标准。以下仅适用于 **实际选中的 V154 工具候选或已更新 V145 本地学习入口，且相应能力查询成功**；旧版未更新入口仍按原范围执行；固定 V145 公开学习路线可使用[第二次合并更新](v24/bind-graph-first-workflow-v2-update/README.zh-CN.md)。不把源码候选、版本名或帮助注册当作能力。先运行原工具核验及 doctor，确认实际 CLI。已有程序仍以对象图与当前 Pin 为准，不能重写初始草案。
+
+### 先查实际可编辑范围
+依次查询，保存每次所需结果而非整图：
+```json
+{"relation":"standard-definitions","max_bytes":8192}
+```
+实际 `entry` / `definitions[].definition_id` 给出 DefID；按 `next_cursor` 翻页。选择实际自有定义，再查：
+```json
+{"relation":"node-list","definition_id":"<actual DefID>","max_bytes":8192}
+```
+```json
+{"relation":"standard-edit-options","node_id":"<actual NodeID>","max_bytes":8192}
+```
+已安装普通工作区逐次调用：
+```sh
+"$BIND" query --standard bind-0.1 --workspace workspace.json --pin pin.json --request-file query.json
+```
+本机源码工作区逐次调用：
+```sh
+"$BIND" project source-local query --locator "$LOC" --local-pin "$PIN" --request-file query.json
+```
+只在 `operator_edit_supported: true` 时复制工具真实返回的 `request_template`，将 `new_operator` 设置为其 `allowed_operators` 中所需的一项。例如仅改 < 为 <= 时，实际请求形如：
+```json
+{"op":"standard_replace_operator_v1","node_id":"<actual>","old_node_sha":"<actual>","new_operator":"le"}
+```
+当前范围：自有的二元 i64 比较，操作数为 i64 参数引用或整数常量；保持节点身份、操作数及顺序；并非任意表达式或结构替换。普通候选支持指定无锁单包 GraphMove（实测）与原锁定普通配置（候选范围，未在此次普通实测覆盖）；不支持外部锁库、任意多包无锁、冻结或堆叠编辑器。按本节以外原 preview/commit 方式提交，不猜 Pin 或绕开 Gate。
+
+### Gate 全通过还可能漏掉真实业务错误
+例如折扣由 7% 改为 8%，原规则可能没覆盖批量订单；不要因为 Gate 15/15 通过就声称业务正确。V154 本机 source-local 可在提交前对 **一个同类型常量叶或受支持比较符** 的候选做只读影响探测。现有规则与另外提供的参考答案不是一回事。示例 `cases.json`（仅当你的独立业务规格确实定义 40 件、档位 2 的参考值为 3720；这不是其他订单的通用答案）：
+```json
+{"cases":[{"args":{"qty":40,"tier":2},"expected":3720,"reference":"independent quote example"},{"args":{"qty":20,"tier":2}}]}
+```
+```sh
+"$BIND" project source-local impact --locator "$LOC" --local-pin "$PIN" --request-file edit.json --cases-file cases.json > impact.json
+```
+也可明确给每个 i64 根端口范围 `{"domain":{"qty":{"min":1,"max":40},"tier":{"min":1,"max":2}}}`，工具仅采样边缘/中点组合；最多 16 个合计唯一探测，现有批准规则超过 24 条不重放。参考 `expected` 必须配明确的独立来源描述；来源是调用者声明，工具不代替人验证。
+- `existing_gate.status = ALL_EXISTING_APPROVED_CASES_TESTED_PASS`：现有规则跑过，不是全部输入正确。
+- `probes[].exact_input_coverage = NOT_IN_EXISTING_APPROVED_ROOT_CASES` + `observed_change = CHANGED_AT_THIS_INPUT`：发现未覆盖变化，应要求补独立规则，不是自动判错。
+- `business_truth = CONFLICTS_WITH_SUPPLIED_REFERENCE`：候选输出与另给参考冲突；先解决差异、独立审查新增规则，**不要提交**；`UNKNOWN_NO_INDEPENDENT_EXPECTED` 只是观察，不可将程序输出自封正确答案。
+- `coverage_of_other_inputs = UNKNOWN`：其他输入未知；`committed = false`、`business_approval_granted = false`，不会修改图、批准规则或授予宿主权限。
+探测只对实际纯 source/独立 checked-IR 同源结果比较，不能证明动态路径覆盖、全部输入或业务流程。当前没有对应普通已安装的通用 impact 命令，不能凭这个文档切换已有项目权限。
+
+### 新项目失败和新语法
+本机新建时，若 start 返回 `initial_gate_rejected`、`requested_directory_not_published: true`、`failed_stage_removed: true`，原业务规则拒绝的未发布临时工程已经由工具清除；修正草案或经独立审查后的真实规格后要重新 plan，不能重用旧审核令牌。若 `retained_stage` 非空、`acceptance_state: unconfirmed` 或 `do_not_retry_retained_stage: true`，保留现场核实，禁止盲重试或删除用户工程。
+
+仅新建单文件草案支持显式 i64 算术 /、//、%、双参数 min/max、初始化顶层局部标量类型和有限增量赋值、整条返回/绑定值的惰性条件表达式；具体语义看 [语言速查](LANGUAGE-REFERENCE.md)。图查询有实际生成的辅助定义；不要误认为核心新增了一套运算节点。旧的 div/mod 仍向零截断；新 //、% 用 floor 语义，不能混淆。已有图不能用冷启动语法投影规则自动做任意结构修改。
+
 ## 1. 判定使用哪种真实入口
 
-- **已取得并核验的正式 Linux x86-64 工具包：** 最新选定实测版本来自 [CAPABILITY-ROUTES.json 的 current_verified_physical](CAPABILITY-ROUTES.json)，而非历史 routes 中的版本号。当前记录为 V153，更新物已私下交付，但全新应用尚未验证；GitHub 没有公开完整机器包。标准仍为 Bind 0.1。
+- **已取得并核验的正式 Linux x86-64 工具包：** 最新选定实测版本来自 [CAPABILITY-ROUTES.json 的 current_verified_physical](CAPABILITY-ROUTES.json)，而非历史 routes 中的版本号。当前记录为 V153，其原相邻更新链已在独立新目录完整恢复并核对；V154 源码候选实际测试完成，正式更新尚待独立交付核验；GitHub 没有公开完整机器包。标准仍为 Bind 0.1。
 - **只有公开仓库：** [源码学习入口](v24/bind-source-local-bootstrap-draft/README.zh-CN.md) 是已在已有精确公开 Git 对象库/GCC 14.2 上完成首程序的独立投影，不是正式安装。2027-01-01 已在全新公开完整 Git 克隆 cd265cb4、GCC 14.2 上实际运行 Hello 与一个图优先的算数节点编辑；这仍是固定 V145 源码学习入口。公开 bootstrap 固定投影为 V145 自建源码，不等同当前 V153 正式工具包。只用实际生成的 CLI、本机构建证明、locator 和本地 Pin。不得借正式安装的 Pin 或把旧物料伪装成新安装。
 - 若已有工程，保持实际原工作区及其核心、规则、库锁和权限；不能以历史文档中另一个版本替换。当前 V153 工具包的核验方式（在真实工具包根目录，非 GitHub checkout）：
 
