@@ -1,0 +1,70 @@
+{
+  "schema": "bind-v169-reviewed-source-overlay-v1",
+  "previous_release": "V168",
+  "current_release": "V169",
+  "files": [
+    {
+      "source": "bind",
+      "old_sha256": "4eb89b10fa0d2d2e3c816e5c6ff9c4491e09a88470b935d19b61ffd252251f18",
+      "sha256": "80e5fa65da6fe61e603565fc215d360b43af7ddd821caf0f918f7bf33fc58f88",
+      "bytes": 306326,
+      "mode": "0o755"
+    },
+    {
+      "source": "ordinary_graph_development.py",
+      "old_sha256": "75b8944d300316cca5aa6b1ec7ded0e1d965130f70de268a9c670f37f2c1c2b0",
+      "sha256": "3b6eaba81db0e608a6140839ec12f2f370f4db1139c8cb76fcd26b1fc2ba6e6f",
+      "bytes": 43431,
+      "mode": "0o644"
+    },
+    {
+      "source": "ordinary_project_impact.py",
+      "old_sha256": "19b37977e1412fa99523be871a86296431f9584d6732b4be1225bd7bb3a3e97b",
+      "sha256": "6f7ce03ebb8dbc3f71fcbae1e540aa2fbaae3e146a7abcbde44500537a3b4d65",
+      "bytes": 14536,
+      "mode": "0o644"
+    },
+    {
+      "source": "ordinary_readable_run.py",
+      "old_sha256": "a9c6d544a969f51e72757cba837b4824f16303d2340237d04aad55ebd36b63d3",
+      "sha256": "1e084c77aa33a7499dff84db94f955802380ae008126c4e7d1b474038784d02b",
+      "bytes": 11845,
+      "mode": "0o644"
+    },
+    {
+      "source": "project_multifile_text.py",
+      "old_sha256": "2bc3a5d0e18fe748a794daee2108ec5c0b7e08f06999c51fee3a053608beb2ac",
+      "sha256": "14bbfe50ac4e37eed0bd2ab179b7bc3fdee34dec7d6229e24184f8dff17da55d",
+      "bytes": 35839,
+      "mode": "0o644"
+    },
+    {
+      "source": "project_quickstart.py",
+      "old_sha256": "206aa37db9b7ee837bfa6d2f013a8b1d03a4d6e504f7e1060b71657e93075543",
+      "sha256": "c364512e831a36fbb2192deb36e2616d551b784153106433c1fdef8cb8252605",
+      "bytes": 77123,
+      "mode": "0o644"
+    },
+    {
+      "source": "source_local_multimodule.py",
+      "old_sha256": "1b3e966ba6eaf9e1f8746a709e4221f69fd5a871dc87694f167b38e4056724ae",
+      "sha256": "9ca6e8975cd193f4dc64bc112f498813a9b2e71ca26968cf8ec8241d57735f03",
+      "bytes": 14963,
+      "mode": "0o644"
+    },
+    {
+      "source": "source_local_workspace.py",
+      "old_sha256": "98f578831b63a7e28a1f32233d6b1d55748ef7af804518d9f3553a2d0d1487e5",
+      "sha256": "05540b4a5d20f85fee49649d7ff0eee4b4ec9a56871bf17a97cea7bf27c8dd1c",
+      "bytes": 48612,
+      "mode": "0o644"
+    },
+    {
+      "source": "studio.py",
+      "old_sha256": "0467bd95f8bb27b8be4f392bce992b99efb7e669b265e9a05f6f9761867cc5a6",
+      "sha256": "1d07cb8425b02ae39f6a27a623ba39cb3c952a08c8ea80d965dbccd78f9b84d3",
+      "bytes": 139604,
+      "mode": "0o644"
+    }
+  ]
+}

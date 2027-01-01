@@ -1,0 +1,6 @@
+def role_allowed(actor2: text) -> bool:
+    return actor2 == "operator" or actor2 == "admin"
+def used_quota(count3: i64, reserved3: i64) -> i64:
+    return sum_two(count3, reserved3)
+def within_limit(limit3: i64, count3: i64, reserved3: i64) -> bool:
+    return (limit3 >= 0 and reserved3 >= 0) and used_quota(count3, reserved3) <= limit3

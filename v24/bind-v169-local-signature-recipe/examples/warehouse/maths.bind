@@ -1,0 +1,4 @@
+def remaining(quantity2: i64, requested2: i64) -> i64:
+    return sum_two(quantity2, 0 - requested2)
+def capacity_ok(qty3: i64, units3: i64) -> bool:
+    return remaining(quantity2=qty3, requested2=units3) >= 0

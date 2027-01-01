@@ -1,0 +1,38 @@
+use("Bind.Data.MapPatch@1::apply", "patch_stock", {"T": {'record': {'quantity': 'i64', 'revision': 'i64'}}})
+def empty_changes() -> Param("patch_stock", "changes"):
+    return []
+def reserve(base0: Param("patch_stock", "base"), orders0: Param("index_order", "rows")) -> Returns("patch_stock"):
+    if not order_nonempty(count4=len(orders0)):
+        return make_error(kind0="EmptyOrder", pos0=-1, sku0="")
+    if not order_capacity(count5=len(orders0)):
+        return make_error(kind0="ChangeCapacity", pos0=-1, sku0="")
+    changes0 = empty_changes()
+    pos1 = 0
+    while pos1 < len(orders0):
+        row0 = get(orders0, pos1)
+        sku1 = get(row0, "key")
+        want0 = get(row0, "value")
+        match find_stock(index=base0, key=sku1):
+            case Exit("Error", lookup_problem):
+                return make_error(kind0="Missing", pos0=pos1, sku0=sku1)
+            case Exit("Ok", current0):
+                units0 = get(want0, "units")
+                qty0 = get(current0, "quantity")
+                rev0 = get(current0, "revision")
+                if not positive_units(units4=units0):
+                    return make_error(kind0="InvalidQuantity", pos0=pos1, sku0=sku1)
+                if not stock_valid(qty5=qty0, rev5=rev0):
+                    return make_error(kind0="InvalidStock", pos0=pos1, sku0=sku1)
+                if not revision_expected(want2=get(want0, "expected_revision"), actual2=rev0):
+                    return make_error(kind0="Conflict", pos0=pos1, sku0=sku1)
+                if not revision_available(rev2=rev0):
+                    return make_error(kind0="RevisionCapacity", pos0=pos1, sku0=sku1)
+                new_qty = remaining(quantity2=qty0, requested2=units0)
+                if not capacity_ok(qty3=qty0, units3=units0):
+                    return make_error(kind0="Insufficient", pos0=pos1, sku0=sku1)
+                new_stock = {"quantity": new_qty, "revision": revision_next(rev3=rev0)}
+                before0 = variant({'sum': {'None': 'unit', 'Some': {'record': {'quantity': 'i64', 'revision': 'i64'}}}}, "Some", current0)
+                after0 = variant({'sum': {'None': 'unit', 'Some': {'record': {'quantity': 'i64', 'revision': 'i64'}}}}, "Some", new_stock)
+                changes0 = append(changes0, {"key": sku1, "before": before0, "after": after0})
+        pos1 = pos1 + 1
+    return patch_stock(base=base0, changes=changes0)

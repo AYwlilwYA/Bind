@@ -1,0 +1,6 @@
+def revision_expected(want2: i64, actual2: i64) -> bool:
+    return want2 == actual2
+def revision_available(rev2: i64) -> bool:
+    return rev2 < 9223372036854775807
+def revision_next(rev3: i64) -> i64:
+    return sum_two(rev3, 1)

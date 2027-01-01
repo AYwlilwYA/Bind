@@ -1,0 +1,4 @@
+def make_error(kind0: text, pos0: i64, sku0: text) -> Returns("patch_stock"):
+    return variant({'sum': {'Error': {'record': {'index': 'i64', 'key': 'text', 'kind': 'text'}}, 'Ok': {'map': {'record': {'quantity': 'i64', 'revision': 'i64'}}}}}, "Error", {"kind": kind0, "index": pos0, "key": sku0})
+def access_error(kind7: text) -> Returns("patch_stock"):
+    return make_error(kind0=kind7, pos0=-1, sku0="")
