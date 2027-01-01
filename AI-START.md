@@ -316,3 +316,7 @@ python3 -c 'import json; p=json.load(open("preview.json")); print(p["ok"],p["pre
 默认 `"$BIND" --help` 是常用入口；`--help-full` 才是完整旧帮助。先 `project guide --topic graph`（或 start/library）和准确的子命令 `--help`；不把整个长历史清单、完整图或完整回执塞进 AI 上下文。Guide 分页的 `omitted_routes` 是整个页外数量；使用 `offset + returned >= total_routes` 判断结束，续页核对 `full_topic_sha256` 一致。保存完整原回执到独立文件，读取本任务字段；不要截掉或丢弃失败 evidence。库查询使用真实目录 `project library find` → `inspect` → `plan`，只有真实 selected-entry check 才说明该入口检查结果；目录声明不等于全库可运行。
 
 **文档证据边界：** 上述命令依据公开原 CLI/adapter 及历史实际操作。全新公开完整克隆的固定 V145 本机源码路线已实际查询 12 个稳定节点，一处常量 0→1 成功预览及 Gate3 提交、r2 运行得到 6；旧 Pin E_STALE；1→2 被 E_VALIDATOR 拒绝，未发布 pin3 且 r2 仍返回 6。这条历史源码例子不是正式安装路径或全语言验收。具体版本/工程仍以真实核验结果为准；公开研究不等于安装能力。当前语言不是成熟的任意文本/结构编辑器。
+
+## 公开源码多模块开发
+
+仅有 GitHub 源码时，可使用[已实际复验的公开 V167 多模块学习入口](v24/bind-v167-public-source-learning/README.zh-CN.md)，按模块清单起盘、绑定真实本机核心、查当前稳定身份和小提交。当前完整新编译器复验尚待完成；此前实际已构建 V165 本地核心与该公开路径实际组合通过，不代表正式安装。

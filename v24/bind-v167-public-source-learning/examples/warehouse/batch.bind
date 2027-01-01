@@ -1,0 +1,2 @@
+def invalid_batch(batch_id: i64) -> bool:
+    return batch_id < 0
