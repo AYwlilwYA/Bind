@@ -1,0 +1,5 @@
+def discount_rate(level: i64) -> i64:
+    rate: i64 = 0
+    if level >= 2:
+        rate = 10
+    return rate

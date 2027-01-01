@@ -1,0 +1,12 @@
+use("Bind.Data.Index@1::build", "index_price", {"T": "i64"})
+use("Bind.Data.Index@1::lookup", "find_price", {"T": "i64"})
+def unit_price(rows0: Param("index_price", "rows"), sku0: text) -> i64:
+    match index_price(rows=rows0):
+        case Exit("Error", catalog_problem):
+            return -1
+        case Exit("Ok", price_index):
+            match find_price(index=price_index, key=sku0):
+                case Exit("Error", lookup_problem):
+                    return -1
+                case Exit("Ok", price0):
+                    return price0

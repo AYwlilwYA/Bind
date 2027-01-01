@@ -1,0 +1,8 @@
+case('regular', rows=[{'key': 'basic', 'value': 100}, {'key': 'plus', 'value': 99}, {'key': 'zero', 'value': 0}], sku='basic', quantity0=3, level0=0, expected=300)
+case('member', rows=[{'key': 'basic', 'value': 100}, {'key': 'plus', 'value': 99}, {'key': 'zero', 'value': 0}], sku='basic', quantity0=3, level0=2, expected=270)
+case('rounded_discount', rows=[{'key': 'basic', 'value': 100}, {'key': 'plus', 'value': 99}, {'key': 'zero', 'value': 0}], sku='plus', quantity0=3, level0=2, expected=268)
+case('zero', rows=[{'key': 'basic', 'value': 100}, {'key': 'plus', 'value': 99}, {'key': 'zero', 'value': 0}], sku='zero', quantity0=1, level0=5, expected=0)
+case('missing', rows=[{'key': 'basic', 'value': 100}, {'key': 'plus', 'value': 99}, {'key': 'zero', 'value': 0}], sku='absent', quantity0=2, level0=2, expected=-1)
+case('duplicate', rows=[{'key': 'basic', 'value': 100}, {'key': 'plus', 'value': 99}, {'key': 'zero', 'value': 0}, {'key': 'basic', 'value': 99}], sku='basic', quantity0=1, level0=0, expected=-1)
+case('invalid_quantity', rows=[{'key': 'basic', 'value': 100}, {'key': 'plus', 'value': 99}, {'key': 'zero', 'value': 0}], sku='basic', quantity0=0, level0=2, expected=-1)
+case('tier_boundary', rows=[{'key': 'basic', 'value': 100}, {'key': 'plus', 'value': 99}, {'key': 'zero', 'value': 0}], sku='plus', quantity0=1, level0=1, expected=99)

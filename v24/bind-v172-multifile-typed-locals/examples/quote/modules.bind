@@ -1,0 +1,4 @@
+module("catalog", "catalog.bind")
+module("pricing", "pricing.bind")
+module("settlement", "settlement.bind")
+module("app", "app.bind")

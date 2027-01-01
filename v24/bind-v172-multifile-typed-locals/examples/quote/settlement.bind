@@ -1,0 +1,4 @@
+def net_amount(price: i64, quantity: i64, customer_level: i64) -> i64:
+    net: i64 = price * quantity
+    net = net - div(net * discount_rate(customer_level), 100)
+    return net

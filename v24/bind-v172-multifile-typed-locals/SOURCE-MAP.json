@@ -1,0 +1,74 @@
+{
+  "base_source_aggregate_sha256": "00b210bbbd6bc635dc8530dad980336bb8c291a7e2575ba44cf027fea992f074",
+  "base_source_count": 512,
+  "current_release": "V172",
+  "files": [
+    {
+      "bytes": 306326,
+      "mode": "0o755",
+      "old_sha256": "80e5fa65da6fe61e603565fc215d360b43af7ddd821caf0f918f7bf33fc58f88",
+      "sha256": "47d037b909f723308601a63b76ed40348acaa5939cfe8116c6b72f87866be0b2",
+      "source": "bind"
+    },
+    {
+      "bytes": 11845,
+      "mode": "0o644",
+      "old_sha256": "1e084c77aa33a7499dff84db94f955802380ae008126c4e7d1b474038784d02b",
+      "sha256": "af1c8b442af5c64ca9949ea0572868e7b47801bf90468d2517ab32e00dc34563",
+      "source": "ordinary_readable_run.py"
+    },
+    {
+      "bytes": 7402,
+      "mode": "0o644",
+      "old_sha256": "1245256c421ab70f69b75fdb42c3089cf68d3ed7889e0e0b2dfa8252ef142a9f",
+      "sha256": "87ba80cd756d35d9643e2e39ca0fefde375f7353c80fcd6327c6c1ab234b0cf1",
+      "source": "project_multifile_catalogue.py"
+    },
+    {
+      "bytes": 37141,
+      "mode": "0o644",
+      "old_sha256": "14bbfe50ac4e37eed0bd2ab179b7bc3fdee34dec7d6229e24184f8dff17da55d",
+      "sha256": "90a0f52cf478c1ab5a5b45cd313a8ddc8bda195effb761052101eb95dae26565",
+      "source": "project_multifile_text.py"
+    },
+    {
+      "bytes": 77123,
+      "mode": "0o644",
+      "old_sha256": "c364512e831a36fbb2192deb36e2616d551b784153106433c1fdef8cb8252605",
+      "sha256": "37201057001f7b42662b817e875ac57cb7cac07a2fca1a0a3300968ac139616b",
+      "source": "project_quickstart.py"
+    },
+    {
+      "bytes": 14963,
+      "mode": "0o644",
+      "old_sha256": "9ca6e8975cd193f4dc64bc112f498813a9b2e71ca26968cf8ec8241d57735f03",
+      "sha256": "7377908209d00c8230d5d9ff5c24bb5a3606414c4a32e9ea74bfcdf98c89862f",
+      "source": "source_local_multimodule.py"
+    },
+    {
+      "bytes": 12198,
+      "mode": "0o644",
+      "old_sha256": null,
+      "sha256": "f6ef2a8f217331bf4c89a2bd78e68988e24a536bf9871763bdcf19225ad817c5",
+      "source": "source_local_own_graph.py"
+    },
+    {
+      "bytes": 51766,
+      "mode": "0o644",
+      "old_sha256": "05540b4a5d20f85fee49649d7ff0eee4b4ec9a56871bf17a97cea7bf27c8dd1c",
+      "sha256": "cfdbc41557e905356f874a3e4bebc0fffdd65b53308aecc48fb7b6845ae38680",
+      "source": "source_local_workspace.py"
+    },
+    {
+      "bytes": 139604,
+      "mode": "0o644",
+      "old_sha256": "1d07cb8425b02ae39f6a27a623ba39cb3c952a08c8ea80d965dbccd78f9b84d3",
+      "sha256": "7c3a28687635f35b9300de853431a55de5919040f340c93d57830abdea6b0159",
+      "source": "studio.py"
+    }
+  ],
+  "final_source_aggregate_sha256": "9631134479bbcff60fe221eb2f54a486226943565fa3f948f9a2141277a3b8ef",
+  "final_source_count": 513,
+  "previous_public_commit": "a7e65d4df0a6d734ffd6e89b112a8c5c44445412",
+  "schema": "bind-v172-public-v169-combined-source-overlay-v1"
+}
