@@ -34,7 +34,9 @@
 
 **实际普通图优化：** [V159 LLVM O0/O1/O2/O3/Os](v24/bind-v159-ordinary-llvm-update/README.zh-CN.md) · [历史目标状态](v24/bind-v159-ordinary-llvm-update/GOAL-STATUS.md)。
 
-**正常图开发升级：** [V160 多文件泛型、签名配方、普通分支观察](v24/bind-v160-ordinary-graph-workflow/README.zh-CN.md) · [14项目标](v24/bind-v160-ordinary-graph-workflow/GOAL-STATUS.md)。
+**正常图开发升级：** [V160 多文件泛型、签名配方、普通分支观察](v24/bind-v160-ordinary-graph-workflow/README.zh-CN.md) · [V160 历史目标状态](v24/bind-v160-ordinary-graph-workflow/GOAL-STATUS.md)。
+
+**最新普通开发增强：** [V161 图签名同步、唯一索引库与 C 多文件互转](v24/bind-v161-index-studio-c-roundtrip/README.zh-CN.md) · [十四项长期目标的实际进度](v24/bind-v161-index-studio-c-roundtrip/GOAL-STATUS.md)。
 
 ## 一个小程序
 

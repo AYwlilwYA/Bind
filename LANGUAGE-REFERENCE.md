@@ -235,3 +235,7 @@ def main(base: Param("patch", "base"), changes: Param("patch", "changes")) -> Re
 ## V160：多文件明确泛型与普通图操作
 
 明确闭合泛型 use 可用于支持的多模块应用，别名整个应用唯一，真实私有适配在其声明模块，原库锁唯一。函数签名配方与普通分支观察是图操作，不新增底层语言原语。参照 [实际用法](v24/bind-v160-ordinary-graph-workflow/README.zh-CN.md)。
+
+## V161：泛型唯一键索引
+
+当前标准库新增 Bind.Data.Index@1::build 与 lookup，明确闭合泛型 T；重复键、缺失、超过1024条或128键长有明确 Error，原 Map 是持久 AVL，不增加底层语言原语。参见 [实际例子](v24/bind-v161-index-studio-c-roundtrip/START-HERE-V161.zh-CN.md)。

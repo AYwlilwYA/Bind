@@ -1,0 +1,119 @@
+{
+  "schema": "bind-v161-reviewed-source-overlay-v1",
+  "previous_release": "V160",
+  "current_release": "V161",
+  "files": [
+    {
+      "bytes": 303445,
+      "mode": "0o755",
+      "old_sha256": "6f79b37073623c01b11ccf18a7f099e4a87ba43cf5ba13775a8c1961fce05038",
+      "sha256": "34f93d3092a5bb7cd32d2c8a68d58fb31a29940313f712e4b2be3cdd96bdb120",
+      "source": "bind"
+    },
+    {
+      "bytes": 11845,
+      "mode": "0o644",
+      "old_sha256": "c2ab6ebe5e511e229d18fa4ddf0597ef7d3598c72c1e2c2660df7dd1f602e40e",
+      "sha256": "738f665d2b9ab15ec434ba9e47003de93179a40b92fb5f74024dd4e36c1ee616",
+      "source": "ordinary_readable_run.py"
+    },
+    {
+      "bytes": 29969,
+      "mode": "0o644",
+      "old_sha256": "a6f7fbd31e29af253839aa7b09ef58700444600e7c35147a02d6c3dc0c25da6c",
+      "sha256": "526a3514190ec5fcda7131a0397bb7e2efa33b2410c7914fa0bb5815fe0903e1",
+      "source": "project_catalog_text_bootstrap.py"
+    },
+    {
+      "bytes": 31288,
+      "mode": "0o644",
+      "old_sha256": "e36cf6fd1b5254583276cce9566e01f12368362e721e6cc5321ea7267625f3b7",
+      "sha256": "233113e59fa9c7728cbc74f10b325847aec1e76d614bb8d572cf574738dd3db2",
+      "source": "project_library_workflow.py"
+    },
+    {
+      "bytes": 77123,
+      "mode": "0o644",
+      "old_sha256": "3ecd83507a05fd5c6ca6c1875e8c9c552d0c2f8255c5522c8854b830304e7564",
+      "sha256": "62aac00a20423ad43886c4dcb5828601318e1434c42ed5df7448c4c403c0cf6e",
+      "source": "project_quickstart.py"
+    },
+    {
+      "bytes": 17020,
+      "mode": "0o644",
+      "old_sha256": "352822a0dd5694ba693e61b017d3f6b621b9461cbfdd66a5c01436c9e0bc0f24",
+      "sha256": "8ff091597c321d011858e3a285a1d3363d54518f010f350ee66d518fe03043d4",
+      "source": "source_local_text.py"
+    },
+    {
+      "bytes": 43650,
+      "mode": "0o644",
+      "old_sha256": "3bde96b6989b96cae0d8129274b4e0929e3be993bdd007858f40d4cbee5a830b",
+      "sha256": "4c713b9db02c9bea4a8a464b7607d477bed663193a7c15b9023629ce0d875825",
+      "source": "source_local_workspace.py"
+    },
+    {
+      "bytes": 12973,
+      "mode": "0o644",
+      "old_sha256": "8a91475f19a97a51fe28fa44358de5e048b2bbd2646a33792696fb593e69865a",
+      "sha256": "6adb509bf1fe8f3bab333db648f55a73d3e54c92bf3c6426bd369fa5a5ffc44c",
+      "source": "standard_graph_commit_studio.py"
+    },
+    {
+      "bytes": 5464,
+      "mode": "0o644",
+      "old_sha256": "19340026fa547673d0cd07d28a071d05b38331e27952123a43f280901d013f07",
+      "sha256": "4bd2965393408f4881c872d31a9d4d3ac0c6cd77ec8e835eb4a97b1c185c48df",
+      "source": "standard_signature_studio.py"
+    },
+    {
+      "bytes": 34299,
+      "mode": "0o644",
+      "old_sha256": "fe6a423568a185e046a62c94494aa3d9662e4c70fea2b6ae92a2fa4f95e9c861",
+      "sha256": "77a34ae2097ee9f1e7cb8df6ce3e51135922e43bb7e4932e484159a9c844b130",
+      "source": "standard_studio.py"
+    },
+    {
+      "bytes": 88739,
+      "mode": "0o644",
+      "old_sha256": "f340cabb8f7b69c5218c4ccafa714fec9a912c5363f72ed390e40bee89a01bb6",
+      "sha256": "5509288f45701508de81d9ea3ce93b610d728f9d3f1988e0d5a10d7929a2d116",
+      "source": "static/index.html"
+    },
+    {
+      "bytes": 143984,
+      "mode": "0o644",
+      "old_sha256": "393b2c85ee8a656829b6829fbc578bd1d07423cd55a3fd8b9847198b13186852",
+      "sha256": "60f21af98a1f7e37a850f489c667ac68b6f364ce399ad923ac3f6320ac5715e6",
+      "source": "static/standard-workbench.js"
+    },
+    {
+      "bytes": 139604,
+      "mode": "0o644",
+      "old_sha256": "63b22170833fb8f73a41629fdb3942ac03891ea441587f969183ae16c58bbf8a",
+      "sha256": "07d31ac6623b3ec63736a9448368d24b19f5574eb920a3806e35ab4459fca529",
+      "source": "studio.py"
+    },
+    {
+      "bytes": 608,
+      "mode": "0o644",
+      "old_sha256": null,
+      "sha256": "13fdba57c2d13623ceb0d9bc746fdea4d7e4219c9ab56e20ecad95b28128f9b9",
+      "source": "bind-v161-data-index-catalog/catalog-extension.json"
+    },
+    {
+      "bytes": 4093,
+      "mode": "0o644",
+      "old_sha256": null,
+      "sha256": "298133fa76d3f65a1f49274ba3070fc72e15643ca2154e68b2708d3625b5a2ab",
+      "source": "bind-v161-data-index-catalog/library/Bind.Data.Index@1.json"
+    },
+    {
+      "bytes": 52587,
+      "mode": "0o644",
+      "old_sha256": null,
+      "sha256": "1fa6164ea26409795ee5380c9ff67d3e38371ef15376b79b668b213dcbd84b04",
+      "source": "bind-v161-data-index-catalog/source/library_project.py"
+    }
+  ]
+}
