@@ -180,7 +180,7 @@ def main(catalog: map[Record(sku=text, stock=i64)], key: text, qty: i64) -> Reco
     return {"before": get(old_item, "stock"), "after": get(get(next_catalog, key), "stock"), "sku": get(get(next_catalog, key), "sku")}
 ```
 
-独立规则：catalog 为 A(stock=5)、B(stock=8)，key="A"，qty=7，预期 {"before":5,"after":7,"sku":"A"}。真实 V154 原核心 source 和独立 IR 执行均返回此值（29步）；V155 普通工程另独立 Gate2 与保存后的两次实际运行通过：A 5→7，B 8→6。本函数先读取 A，再产生新的记录，再产生新的 Map；没有手动复制 B，没有新增底层原语。若复合路径重复，应通过图绑定保存一次键和主体，避免重复求值。未来 IDE 可以进一步提供“更新此路径”模板，生成明确 get/put 节点与原类型/业务门禁，仍保持稳定图节点可查询。一次修改不需要额外库；多键比较旧值的 MapPatch 公开库已有有限研究证明，尚未装入该当前工具目录。
+独立规则：catalog 为 A(stock=5)、B(stock=8)，key="A"，qty=7，预期 {"before":5,"after":7,"sku":"A"}。真实 V154 原核心 source 和独立 IR 执行均返回此值（29步）；V155 普通工程另独立 Gate2 与保存后的两次实际运行通过：A 5→7，B 8→6。本函数先读取 A，再产生新的记录，再产生新的 Map；没有手动复制 B，没有新增底层原语。若复合路径重复，应通过图绑定保存一次键和主体，避免重复求值。未来 IDE 可以进一步提供“更新此路径”模板，生成明确 get/put 节点与原类型/业务门禁，仍保持稳定图节点可查询。一次修改不需要额外库；多键比较旧值的原 MapPatch@1 已接入 V156 当前普通工具目录；真实结构化本地应用包自动锁定、Gate6和7次运行（含256条64编辑和失败不返回部分值）通过。普通可读草案的显式泛型 use 仍待验证，不假装任意文本导入已具备。
 
 ## 流程：match 和 break
 

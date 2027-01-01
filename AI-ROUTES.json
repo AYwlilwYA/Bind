@@ -11,7 +11,7 @@
     "rule": "只读取该字段以获取最新正式选定实测版本；旧 routes 和 prior/historical 均是历史证据而非当前工具选择。使用实际兼容验证过的 CLI，不能通过版本号猜路径。",
     "binary_download": false,
     "local_source_docs": "v24/bind-source-local-bootstrap-draft/README.zh-CN.md",
-    "local_source_fixed_preview": "公开 bootstrap 固定 V145 源投影，与当前正式 V155 工具链分开；第二次源码更新另见图优先指南；不猜路径。"
+    "local_source_fixed_preview": "公开 bootstrap 固定 V145 源投影，与当前正式 V156 工具链分开；第二次源码更新另见图优先指南；不猜路径。"
   },
   "shell": {
     "variable": "BIND",
@@ -350,7 +350,7 @@
       "DEVELOPMENT-TOOLS-HISTORY.md"
     ]
   },
-  "verification_boundary": "V155 actual selected current bounded ordinary usability graph/impact/data tests, fresh adjacent apply 14757 physical files, five receipt guides and Hello; V145 source learning separate; finite Gate no universal proof",
+  "verification_boundary": "V156 selected current tested static flow DOT/SVG, finite original direct-parent causal diagnosis, exact MapPatch catalogue 106, regressions and fresh adjacent apply 15335 files/five guides/Hello; V145 source learning distinct, finite scopes not all inputs",
   "verified_local_graph_first_update": {
     "docs": "v24/bind-graph-first-workflow-v2-update/README.zh-CN.md",
     "status": "actual_fixed_v145_v2_local_source_new_project_only_not_v153_installed",
@@ -452,5 +452,45 @@
       "scope": "ordinary no-lock pure synchronous static scalar single-root, one same-type scalar constant or binary i64 compare; read-only original Gate + bounded source/IR probes; independent expected optional; unknown without reference; no commit, new approval or universal proof"
     },
     "initial_rejected": "only confirmed original E_VALIDATOR, unpublished and exact private stage cleanup permits fresh reviewed same target retry; preserve all uncertain and accepted state"
+  },
+  "edition_v156_only": {
+    "flow": {
+      "argv": [
+        "{BIND}",
+        "project",
+        "flow",
+        "--pin",
+        "{PIN}",
+        "--definition",
+        "{DEF}",
+        "--output",
+        "{NEW_DOT_OR_SVG}"
+      ],
+      "scope": "actual original ordinary default GraphMove checked static possible-flow, exact stable direct call source anchors; no execution, no causal target approval, no accepted Store mutation",
+      "output": "new file only; bounded graph/render; explicit omission; actual renderer"
+    },
+    "mappatch": {
+      "coordinate": "Bind.Data.MapPatch@1",
+      "export": "apply[T]",
+      "find_argv": [
+        "{BIND}",
+        "project",
+        "library",
+        "find",
+        "",
+        "--all"
+      ],
+      "inspect_argv": [
+        "{BIND}",
+        "project",
+        "library",
+        "inspect",
+        "Bind.Data.MapPatch@1",
+        "--export",
+        "apply"
+      ],
+      "scope": "ordinary package automatic exact catalogue lock with explicit concrete local app type use; generic readable use not claimed, original Error no partial map"
+    },
+    "independent_goal": "separate approved synthetic-only actual direct-parent context target and actual Source/IR observations; wrong order despite same expected numeric output does not imply arbitrary automatic repair"
   }
 }

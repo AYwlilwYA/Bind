@@ -1,6 +1,6 @@
 # 第一次使用 Bind：从零建立程序图
 
-> Bind 0.1 · V155。程序本体是图，不是文件。**只有 GitHub 源码，请直接去[第6节](#6-只有-github-源码先走本机学习路线)**；有真实已核验 V155 工具包，从第0节开始。此次增加普通工程表达式替换、节点能力查询和只读影响探测；先以实际匹配收据核对。安装身份与本次实际验证范围请以匹配的版本收据为准，不是成熟通用语言承诺。
+> Bind 0.1 · V156。程序本体是图，不是文件。**只有 GitHub 源码，请直接去[第6节](#6-只有-github-源码先走本机学习路线)**；有实际核验 V156 工具包，按第0节开始。延续普通表达式替换、节点能力查询和影响探测，并新增普通静态流程与 MapPatch 库目录；先以实际匹配收据核对。安装身份与本次实际验证范围请以匹配的版本收据为准，不是成熟通用语言承诺。
 
 ## 0. 先确认你使用的是真正的 Bind
 
@@ -16,7 +16,7 @@ type -a bind || true
 set -eu
 export PYTHONDONTWRITEBYTECODE=1
 export KIT="$PWD"
-export BIND="$KIT/bind-public-cli-release-v155-next/bind"
+export BIND="$KIT/bind-public-cli-release-v156-next/bind"
 test -x "$BIND"
 python3 -I -S -B "$KIT/verify-scoped-kit.py"
 "$BIND" project doctor
@@ -120,7 +120,7 @@ python3 -c 'import json; print(json.load(open("before.json"))["core"]["value"])'
 
 ## 4. 从图中找出比较节点，而不是编辑源码文件
 
-> 以下为 V155 的普通图编辑入口。只在实际工具返回支持时使用；每一步以真实回执为准。
+> 以下为 V156 的普通图编辑入口。只在实际工具返回支持时使用；每一步以真实回执为准。
 
 仍在 bind-compare 目录中，查当前图的定义列表，再展开真正的 main：
 
@@ -193,7 +193,7 @@ python3 -c 'import json; print(json.load(open("after.json"))["core"]["value"])'
 
 如果收到 E_PIN_PUBLISH_AFTER_COMMIT 且明确 committed:true，图已提交但新 Pin 文件未写出。保留回执，不再次提交；使用真实 `"$BIND" project current-pin --output recovered-pin.json` 查询此刻已接受 Pin，并核对是否确为此次提交，而不是后来别的版本。输出名称应当新建，不覆盖文件。
 
-对本机源码学习工作区，V155 同源码的 source-local impact 可在提交前只读试验修改在未被现有规则覆盖的输入上的效果。独立参照由你提供，不能将差异自动当成错误。详见[AI 操作指引](../AI-START.md)。普通运行、可选原生编译、源代码转换和研究功能不是同一能力。本教程不承诺任意系统、任意 C 库、任意图结构修改、完整编译器优化或所有业务正确。
+对本机源码学习工作区，V156 同源码的 source-local impact 可在提交前只读试验修改在未被现有规则覆盖的输入上的效果。独立参照由你提供，不能将差异自动当成错误。详见[AI 操作指引](../AI-START.md)。普通运行、可选原生编译、源代码转换和研究功能不是同一能力。本教程不承诺任意系统、任意 C 库、任意图结构修改、完整编译器优化或所有业务正确。
 
 ## 进阶：从一个判断发展成日常图开发
 
@@ -232,10 +232,30 @@ cases.json 由你提供实际端口与独立预期，例如一个独立报价规
 
 首次新建时，如果真实独立 Gate 拒绝，工具只有确认本次私有数据库未接受、清理实际成功，才提示安全重新审阅及同目录重试。原文件、已接受数据库和不确定结果保留；状态不确定则停止，不盲重试。
 
+## 进阶：从真正程序图自动查看静态可能路径
+
+当前普通默认 GraphMove 已接受的工程，按实际当前 Pin 使用：
+
+```bash
+"$BIND" project flow --pin pin2.json
+```
+
+这是原实际 checker 和独立 checked IR 推导的**静态可能路径**，不是现场执行轨迹，不会自动批准目标。若要展开某个真正的定义，从普通查询得到实际 DefID，替换下方占位符：
+
+```bash
+"$BIND" project flow --pin pin2.json --definition "$DEF" --output flow.dot
+```
+
+查看返回的静态 outline，或使用 Graphviz 打开刚生成的 flow.dot。输出必须是新文件；SVG 需要实际本机渲染器，支持时可选新的 flow.svg。稳定调用 NodeID/PortID 来自原图真正的调用来源，分支可能路径不能凭此冒充实际因果顺序。实际业务流程目标由独立规则/目标另行定义和批准，不从实现反抄。
+
+## 进阶：批量不可变 Map 更新
+
+标准库的新 MapPatch 目录项沿用原 Bind.Data.MapPatch@1 泛型 apply[T]，不新增语言原语或另造专用库存库。使用当前实际库查找入口核对目录和精确签名。单键更新仍可直接用 put。泛型库的可读 use 草案入口须以实际具体类型支持范围为准，不在不支持时猜调用；原结构化包及精确锁路线可以按实际真实类型应用构造。库操作不改变原 Map，比较旧值不符时整批错误不产生部分值；独立业务规则仍须指定。
+
 
 ## 6. 只有 GitHub 源码：先走本机学习路线
 
-当前公开仓库不提供完整的预编译安装包。这条独立路线只建立自己的源码学习项目，不能冒充 V155 正式安装，也不能拿它替换已有工作区的核心或 Pin。Linux x86-64、Python 3.11+、Git、GCC/G++、make、patch、sh、zlib 开发文件和静态库要事先准备好；编译过程建议另有至少 2 GiB 磁盘空间和 4 GiB RAM。不同系统的依赖安装不在此教程的实际验证范围内。
+当前公开仓库不提供完整的预编译安装包。这条独立路线只建立自己的源码学习项目，不能冒充 V156 正式安装，也不能拿它替换已有工作区的核心或 Pin。Linux x86-64、Python 3.11+、Git、GCC/G++、make、patch、sh、zlib 开发文件和静态库要事先准备好；编译过程建议另有至少 2 GiB 磁盘空间和 4 GiB RAM。不同系统的依赖安装不在此教程的实际验证范围内。
 
 在 Linux 终端复制以下整块命令（bind-public 和 bind-learning 都必须是尚不存在的目录）：
 
@@ -256,7 +276,7 @@ python3 -I -S -B bootstrap_bind.py \
 
 如果只想取出和核验公共源码而**不编译和运行**，学习脚本可使用 --materialize-only（另选全新的输出目录）。它不会产生已接受项目。
 
-如果完整学习脚本已经成功建立图，实际工具程序在 bind-learning/source/bind-public-cli-release-v145-next/bind，这个路径是学习投影内部的源文件版本，不等于当前正式 V155。它使用自己的本机 locator 和 Pin，不能用前文普通安装工作区命令直接替代。
+如果完整学习脚本已经成功建立图，实际工具程序在 bind-learning/source/bind-public-cli-release-v145-next/bind，这个路径是学习投影内部的源文件版本，不等于当前正式 V156。它使用自己的本机 locator 和 Pin，不能用前文普通安装工作区命令直接替代。
 
 继续使用真实本机图，先设定准确路径，再运行：
 
@@ -271,7 +291,7 @@ cd "$LEARN/work"
   --args-text "$LEARN/work/args.bind"
 ~~~
 
-本机图接下来的查询和小修改使用同一 locator / 当前 local-pin，见 [本机编辑教程](bind-v117-source-local-text-edit/README.md)（历史实测、将其中裸 bind 换成 "$BIND"）。普通本机文本投影的单值变化与任意结构变化必须区别。进一步的编译、库依赖条件及完整验证范围见 [公开源码学习说明](bind-source-local-bootstrap-draft/README.zh-CN.md)。已实际从全新公开完整 Git 克隆（cd265cb4）使用 GCC 14.2 运行上述源码脚本，明确审阅两条练习规则后返回 Hello, Bind!；已有精确对象库还验证过两库工程。并非正式 V155 安装。
+本机图接下来的查询和小修改使用同一 locator / 当前 local-pin，见 [本机编辑教程](bind-v117-source-local-text-edit/README.md)（历史实测、将其中裸 bind 换成 "$BIND"）。普通本机文本投影的单值变化与任意结构变化必须区别。进一步的编译、库依赖条件及完整验证范围见 [公开源码学习说明](bind-source-local-bootstrap-draft/README.zh-CN.md)。已实际从全新公开完整 Git 克隆（cd265cb4）使用 GCC 14.2 运行上述源码脚本，明确审阅两条练习规则后返回 Hello, Bind!；已有精确对象库还验证过两库工程。并非正式 V156 安装。
 
 ### 用新建的本机图完成一次真正的节点提交
 
@@ -371,4 +391,4 @@ printf '%s\n' 'args(a=1, b=5)' > input.bind
 python3 -c 'import json; print(json.load(open("run.json"))["core"]["value"])'
 ~~~
 
-输出 6。已经接受新版本，后续使用 pin2.json 而非旧 PIN。以上核心操作在一次真正全新公开完整 Git 克隆的固定 V145 源码学习工具（GCC 14.2）上实际成功：12 个稳定节点、0→1 提交第 2 版、旧 Pin 被 E_STALE 拒绝；将同节点 1→2 会使 one 规则失败，原 commit 返回 E_VALIDATOR、没有生成 pin3，已接受第 2 版仍返回 6。此处只证明这个实际小例子，不是任意结构编辑或 V155 正式安装验收。
+输出 6。已经接受新版本，后续使用 pin2.json 而非旧 PIN。以上核心操作在一次真正全新公开完整 Git 克隆的固定 V145 源码学习工具（GCC 14.2）上实际成功：12 个稳定节点、0→1 提交第 2 版、旧 Pin 被 E_STALE 拒绝；将同节点 1→2 会使 one 规则失败，原 commit 返回 E_VALIDATOR、没有生成 pin3，已接受第 2 版仍返回 6。此处只证明这个实际小例子，不是任意结构编辑或 V156 正式安装验收。

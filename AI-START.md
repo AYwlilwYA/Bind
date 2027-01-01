@@ -10,6 +10,24 @@
 
 [语言速查](LANGUAGE-REFERENCE.md)：选择可表达的实际语法、类型和运算，不凭 Python 习惯猜 Bind 语法。
 
+## V156 静态流程图与现有 MapPatch 标准库
+
+普通默认 GraphMove 工程的真实当前 Pin：
+
+```bash
+"$BIND" project flow --pin pin.json
+"$BIND" project flow --pin pin.json --definition "$DEF" --output NEW.dot
+```
+
+DEF 来自实际定义查询，NEW.dot 必须是新文件（实际渲染器支持时也可用新 SVG）。原 checked IR 推导的结构可能路径和精确直接调用来源，不是实际执行、预测或独立目标；大纲可能省略块或操作标签，原返回明确提示。原同步 sidecar 安全检查在打开之前和全过程执行，原程序权威不改。实际独立目标分析另有原 signed origin/GoalStore 流程，不从程序推导虚假的业务要求。
+
+```bash
+"$BIND" project library find '' --all
+"$BIND" project library inspect Bind.Data.MapPatch@1 --export apply
+```
+
+原 MapPatch@1 已进入106项实际安装目录，使用已有泛型 apply[T]，不提供库存专用公共库。当前可用原明确类型应用的结构化本地包走 `project library prepare` 自动精确锁定；可读草案的显式泛型 use 支持另待实测，不能猜。批量旧值冲突返回整个 Error，不返回部分更新结果。单条使用原 get/put 即可。
+
 ## V155 普通工程日常图开发（确认当前工具后）
 
 默认普通无锁单包工作区直接查看真实能力，不扫描文件或混用另一个 profile：
@@ -81,21 +99,21 @@ V154 是 Bind 0.1 的工具增强，不是新语言标准。以下仅适用于 *
 
 ## 1. 判定使用哪种真实入口
 
-- **已取得并核验的正式 Linux x86-64 工具包：** 最新选定实测版本来自 [CAPABILITY-ROUTES.json 的 current_verified_physical](CAPABILITY-ROUTES.json)，而非历史 routes 中的版本号。当前正式记录为 V155：相邻私下更新已在独立新目录实装，物理14,757文件、五个导览和 Hello 实测通过；GitHub 没有公开完整机器包。标准仍为 Bind 0.1。
+- **已取得并核验的正式 Linux x86-64 工具包：** 最新选定实测版本来自 [CAPABILITY-ROUTES.json 的 current_verified_physical](CAPABILITY-ROUTES.json)，而非历史 routes 中的版本号。当前正式记录为 V156：相邻私下更新已在独立新目录实装，15,335文件、五导览、Hello；新增真实普通静态流程、独立因果诊断和原 MapPatch；GitHub 没有公开完整机器包。标准仍为 Bind 0.1。
 - **只有公开仓库：** [源码学习入口](v24/bind-source-local-bootstrap-draft/README.zh-CN.md) 是已在已有精确公开 Git 对象库/GCC 14.2 上完成首程序的独立投影，不是正式安装。2027-01-01 已在全新公开完整 Git 克隆 cd265cb4、GCC 14.2 上实际运行 Hello 与一个图优先的算数节点编辑；这仍是固定 V145 源码学习入口。公开 bootstrap 固定投影为 V145 自建源码，不等同当前正式工具包。只用实际生成的 CLI、本机构建证明、locator 和本地 Pin。不得借正式安装的 Pin 或把旧物料伪装成新安装。
-- 若已有工程，保持实际原工作区及其核心、规则、库锁和权限；不能以历史文档中另一个版本替换。当前 V155 工具包的核验方式（在真实工具包根目录，非 GitHub checkout）：
+- 若已有工程，保持实际原工作区及其核心、规则、库锁和权限；不能以历史文档中另一个版本替换。当前 V156 工具包的核验方式（在真实工具包根目录，非 GitHub checkout）：
 
 ```sh
 set -eu
 export PYTHONDONTWRITEBYTECODE=1
 export KIT="$PWD"
-export BIND="$KIT/bind-public-cli-release-v155-next/bind"
+export BIND="$KIT/bind-public-cli-release-v156-next/bind"
 python3 "$KIT/verify-scoped-kit.py"
 "$BIND" project doctor
 "$BIND" project guide --topic start --limit 4 --max-bytes 8192
 ```
 
-核验或 doctor 失败就停，不能跳过。对已验证的旧工具包，按那个工具包自身指南选择实际绝对 CLI；不要将路径里的 V155 猜成其他版本。以后以真实 doctor 的 `current_cli` 和实际指南为准。如果只能本地源码构建，不能用正式安装 doctor 的失败当作伪造清单的理由。
+核验或 doctor 失败就停，不能跳过。对已验证的旧工具包，按那个工具包自身指南选择实际绝对 CLI；不要将路径里的 V156 猜成其他版本。以后以真实 doctor 的 `current_cli` 和实际指南为准。如果只能本地源码构建，不能用正式安装 doctor 的失败当作伪造清单的理由。
 
 ## 2. 已接受工程：AI 默认操作图
 

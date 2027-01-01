@@ -159,40 +159,40 @@
       "update"
     ]
   },
-  "current_goal_status_doc": "v24/bind-v155-ordinary-development-update/GOAL-STATUS.md",
+  "current_goal_status_doc": "v24/bind-v156-flow-mappatch-update/GOAL-STATUS.md",
   "current_verified_physical": {
-    "actual_file_count_including_six_wrappers": 14757,
+    "actual_file_count_including_six_wrappers": 15335,
     "actual_final_navigation_commands": 5,
     "actual_receipt_facts": {
-      "current_graph_development": {
-        "ordinary_expression_commit": true,
-        "ordinary_expression_rejection": true,
-        "ordinary_statement_lifecycle": true
+      "current_beginner": {
+        "beginner_hello": true
       },
-      "current_initial_recovery": {
-        "beginner_hello": true,
-        "ordinary_initial_rejected": true,
-        "ordinary_initial_retry": true,
-        "ordinary_locked_retry": true
+      "current_causal_goal": {
+        "causal_goal": true
       },
-      "current_ordinary_impact": {
-        "negative_controls": true,
-        "ordinary_impact": true,
-        "ordinary_quote_rejection": true
+      "current_flow": {
+        "flow_negative_controls": true,
+        "flow_render": true,
+        "ordinary_flow": true
+      },
+      "current_map_library": {
+        "mappatch_catalog": true,
+        "mappatch_execution": true,
+        "mappatch_independent_rejection": true
       }
     },
-    "actual_scope_note": "14 ordinary cold start, 40 ordinary impact, 61 graph development, 53 old comparator, 13 data/control CLI regression, 2 nested data Gate cases and saved runs, source-local regression, fresh apply five guides and Hello; independent 153 selected raw evidence hashes; finite synthetic scope, no full historical/native/platform retest",
+    "actual_scope_note": "16 ordinary static flow CLI with actual DOT/SVG and sidecar negative, 10 MapPatch catalogue/ordinary package, 2 separately targeted actual causal cases, stage/source-local regressions, independent 111 selected raw hashes, fresh apply/5 guides/Hello; not arbitrary repair, all inputs or GUI",
     "automatic_authority_migration": false,
-    "directories_excluding_root": 1222,
+    "directories_excluding_root": 1232,
     "docs": "v24/START-HERE.zh-CN.md",
     "final_receipt_status": "independently_verified",
     "fresh_apply_tested": true,
-    "last_delivered_verified_physical": "V155",
+    "last_delivered_verified_physical": "V156",
     "old_full_history_payload_verified": false,
     "platform": "Linux x86-64 exact selected scope",
     "public_binary_download": false,
-    "release": "V155",
-    "selected_files": 14751,
+    "release": "V156",
+    "selected_files": 15329,
     "standard": "bind-0.1",
     "user_delivery_status": "delivered_privately_verified_fresh_apply"
   },
@@ -216,11 +216,11 @@
   "goal_status_doc_precedence": "current_goal_status_doc is the current progress map; goal_status_doc is retained as historical V130 navigation only. Neither grants authority or changes LANGUAGE-GOALS.",
   "language_standard": "bind-0.1",
   "latest_source_addon": {
-    "docs": "v24/bind-v155-ordinary-development-update/README.zh-CN.md",
+    "docs": "v24/bind-v156-flow-mappatch-update/README.zh-CN.md",
     "final_receipt_status": "independently_verified",
     "language_standard_unchanged": true,
-    "revision": "V155",
-    "source": "v24/bind-v155-ordinary-development-update/V154-SOURCE-MAP.json",
+    "revision": "V156",
+    "source": "v24/bind-v156-flow-mappatch-update/V155-SOURCE-MAP.json",
     "source_only_overlay_not_full_install": true
   },
   "ordinary_value_job_research": {
@@ -333,6 +333,14 @@
     "language_standard_unchanged": true,
     "revision": "V154",
     "source": "v24/bind-graph-first-workflow-v2-update/V153-SOURCE-MAP.json"
+  },
+  "prior_source_addon_v155": {
+    "docs": "v24/bind-v155-ordinary-development-update/README.zh-CN.md",
+    "final_receipt_status": "independently_verified",
+    "language_standard_unchanged": true,
+    "revision": "V155",
+    "source": "v24/bind-v155-ordinary-development-update/V154-SOURCE-MAP.json",
+    "source_only_overlay_not_full_install": true
   },
   "prior_verified_checkpoint_v132": {
     "automatic_authority_migration": false,
@@ -633,6 +641,42 @@
     "public_binary_download": false,
     "release": "V154",
     "selected_files": 14178,
+    "standard": "bind-0.1",
+    "user_delivery_status": "delivered_privately_verified_fresh_apply"
+  },
+  "prior_verified_physical_v155": {
+    "actual_file_count_including_six_wrappers": 14757,
+    "actual_final_navigation_commands": 5,
+    "actual_receipt_facts": {
+      "current_graph_development": {
+        "ordinary_expression_commit": true,
+        "ordinary_expression_rejection": true,
+        "ordinary_statement_lifecycle": true
+      },
+      "current_initial_recovery": {
+        "beginner_hello": true,
+        "ordinary_initial_rejected": true,
+        "ordinary_initial_retry": true,
+        "ordinary_locked_retry": true
+      },
+      "current_ordinary_impact": {
+        "negative_controls": true,
+        "ordinary_impact": true,
+        "ordinary_quote_rejection": true
+      }
+    },
+    "actual_scope_note": "14 ordinary cold start, 40 ordinary impact, 61 graph development, 53 old comparator, 13 data/control CLI regression, 2 nested data Gate cases and saved runs, source-local regression, fresh apply five guides and Hello; independent 153 selected raw evidence hashes; finite synthetic scope, no full historical/native/platform retest",
+    "automatic_authority_migration": false,
+    "directories_excluding_root": 1222,
+    "docs": "v24/START-HERE.zh-CN.md",
+    "final_receipt_status": "independently_verified",
+    "fresh_apply_tested": true,
+    "last_delivered_verified_physical": "V155",
+    "old_full_history_payload_verified": false,
+    "platform": "Linux x86-64 exact selected scope",
+    "public_binary_download": false,
+    "release": "V155",
+    "selected_files": 14751,
     "standard": "bind-0.1",
     "user_delivery_status": "delivered_privately_verified_fresh_apply"
   },

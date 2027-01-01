@@ -1,0 +1,118 @@
+{
+  "rows": [
+    {
+      "bytes": 303354,
+      "external": false,
+      "mode": "0o755",
+      "new": "02eae4e136837aa3b2d1ac00d26948a09fbdb8ec3edce509555d2b1d2de90d07",
+      "old": "feba6d0e3bcb0c41c66eab24adc305a800861169abfa7213674283309474bdfd",
+      "path": "bind"
+    },
+    {
+      "bytes": 18352,
+      "external": false,
+      "mode": "0o644",
+      "new": "1b08a16bdc1a5d8b263d7c30b2154133d725f6f8f1c36cda639e007fdae65546",
+      "old": "5cacf0c49799af0633e0c51f0e0bea1a200d69407346e355406ed50c2b0416c2",
+      "path": "cli_receipt_help.py"
+    },
+    {
+      "bytes": 17438,
+      "external": false,
+      "mode": "0o644",
+      "new": "0b7466e200f499da298f60bb138f742c20f4b9f0b1bd1b2f0e701f93f9072ecb",
+      "old": null,
+      "path": "ordinary_project_flow.py"
+    },
+    {
+      "bytes": 11845,
+      "external": false,
+      "mode": "0o644",
+      "new": "3642c160f2b2164fb758c135f05658301b2608ee1de7a9c9126957d18247f872",
+      "old": "8d6bd984557d0d334b114dcc1356cf77154be8a7ef4e94742cd955f215c60958",
+      "path": "ordinary_readable_run.py"
+    },
+    {
+      "bytes": 29567,
+      "external": false,
+      "mode": "0o644",
+      "new": "aa19cc80d2308ebb433cb40e077b67fecf436856c207d04dfc247e35e99f3ec8",
+      "old": "c899f64eeaeef7cadd10deb14c9a27db97f4de5a1f72efe90dd1c04fe22f604b",
+      "path": "project_catalog_text_bootstrap.py"
+    },
+    {
+      "bytes": 31287,
+      "external": false,
+      "mode": "0o644",
+      "new": "e36cf6fd1b5254583276cce9566e01f12368362e721e6cc5321ea7267625f3b7",
+      "old": "53e057dc7e127b46d5e2237111941f892cf5f36343e425f02b98575337996f5a",
+      "path": "project_library_workflow.py"
+    },
+    {
+      "bytes": 73198,
+      "external": false,
+      "mode": "0o644",
+      "new": "1d357c0708f0e0a45f33a150f9780e58cfd15508fba2ddfb3e104fb988d4da0b",
+      "old": "280e5b98890a8a38f38a2bc42b8eb4aaabe80ac7310923daaf6d68d2a0e91efb",
+      "path": "project_quickstart.py"
+    },
+    {
+      "bytes": 68495,
+      "external": false,
+      "mode": "0o644",
+      "new": "7a0199f6523e48441719a8e430df879971ff8d4ad020c398310a43c3cf3408ce",
+      "old": "f359abbae47fb71ccf0f5761ff5b0db6dbe510b3feff995a2ddbba1e2a0d5cde",
+      "path": "project_workflow_guide.py"
+    },
+    {
+      "bytes": 16868,
+      "external": false,
+      "mode": "0o644",
+      "new": "2d8078699c33d48db970d928c53657fb91eeab48dd4316725daaeb31bf5395d9",
+      "old": "1ddbf93f0f490254b3e2fbc7b084fc3dce1bfbf3c0692c306e8ef72654354a57",
+      "path": "source_local_text.py"
+    },
+    {
+      "bytes": 43650,
+      "external": false,
+      "mode": "0o644",
+      "new": "5a9ac688fa08695037e2bb410d44a70eda6030b179ff74e23ef962c87e651be9",
+      "old": "a3bb4c01e78bb173fd2ca166c8f7d797c3c6e6975277c75ceecd3d9115313267",
+      "path": "source_local_workspace.py"
+    },
+    {
+      "bytes": 139604,
+      "external": false,
+      "mode": "0o644",
+      "new": "6c988aeb1cd75eed6686ce9d274cf37bb83a88d04583a7aa98545c0ed9870ac4",
+      "old": "d83b132e39d213407422207e2c262291e2df8e491df0e8850a6fa44ca2be5155",
+      "path": "studio.py"
+    },
+    {
+      "bytes": 613,
+      "external": true,
+      "mode": "0o644",
+      "new": "2f1b41d952a4173d495f576c12ed9ba024b52391522697cf411a905faca07c8d",
+      "old": null,
+      "path": "bind-v154-map-patch-catalog/catalog-extension.json"
+    },
+    {
+      "bytes": 8233,
+      "external": true,
+      "mode": "0o644",
+      "new": "0b677499f68f45bd5860cacd927eaea0786d23917b674327895db2b337da5ab9",
+      "old": null,
+      "path": "bind-v154-map-patch-catalog/library/Bind.Data.MapPatch@1.json"
+    },
+    {
+      "bytes": 51695,
+      "external": true,
+      "mode": "0o644",
+      "new": "9d4760092826f5e33da21b22dc3a5dc8faadbd7a8834a6e39039043de4f31dad",
+      "old": null,
+      "path": "bind-v154-map-patch-catalog/source/library_project.py"
+    }
+  ],
+  "schema": "bind-v155-to-v156-source-candidate-v1",
+  "scope_note": "Exact V155 active source plus original MapPatch catalogue three rows to verified V156 selected installation and fresh adjacent apply; source only, no public binary or user Store."
+}

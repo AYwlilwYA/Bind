@@ -23,7 +23,9 @@
 
 **最新源码改进：** [图优先工作流第二次合并（真实源码学习路线）](v24/bind-graph-first-workflow-v2-update/README.zh-CN.md) · [V154 既有普通图开发入口](v24/bind-graph-first-workflow-v2-update/START-HERE-V154.zh-CN.md)。
 
-**普通开发增强：** [V155 稳定表达式编辑、规则覆盖影响、初次创建恢复](v24/bind-v155-ordinary-development-update/README.zh-CN.md) · [14项长期目标当前状态](v24/bind-v155-ordinary-development-update/GOAL-STATUS.md)。
+**普通开发增强：** [V155 稳定表达式编辑、规则覆盖影响、初次创建恢复](v24/bind-v155-ordinary-development-update/README.zh-CN.md) · [V155 历史目标状态](v24/bind-v155-ordinary-development-update/GOAL-STATUS.md)。
+
+**自动流程与标准库：** [V156 普通静态流程、独立流程诊断、原 MapPatch](v24/bind-v156-flow-mappatch-update/README.zh-CN.md) · [原14项目标当前状态](v24/bind-v156-flow-mappatch-update/GOAL-STATUS.md)。
 
 ## 一个小程序
 
@@ -42,7 +44,7 @@ def main(a: i64, b: i64) -> i64:
 
 ## 当前使用边界
 
-- 语言标准 Bind 0.1。当前实际有限核验工具链为 V155，Linux x86-64；私下相邻更新已完成全新目录实际应用，14,757 个文件、五个导览及 Hello 再次核验。
+- 语言标准 Bind 0.1。当前实际有限核验工具链为 V156，Linux x86-64；私下相邻更新已完成全新目录实际应用，15,335 个文件、五个导览及 Hello 再次核验。
 - GitHub 当前仅公开源码和研究说明，并没有可直接下载的完整机器安装包。公开源码可按独立 Linux 本机构建学习入口运行有限练习，不等于正式安装。
 - 现有普通文本投影只支持严格限定的单处同型字面值修改；其他图操作视实际工程能力而定。不是通用文本编辑器或任意结构编辑，也不承诺完整跨平台、任意 C 兼容或全语言原生优化。
 - 运行结果、类型检查和实际独立规则是不同的证据。个别通过的测试不代表所有输入或业务过程都正确。

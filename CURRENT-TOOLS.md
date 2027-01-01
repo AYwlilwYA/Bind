@@ -13,13 +13,13 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 | 查现有库 / 运行或编辑当前工程 / 编译 | 通过实际工具包的 project guide 查询对应主题，再按返回的实际参数操作 |
 | 查看图形复制粘贴及有界小提交 | [已实际验证的图形工作台示例](v24/bind-v142-real-browser-graph-clipboard/README-GUI.zh-CN.md) |
 
-V155 是当前实际有限核验的 Linux x86-64 工具实现，语言标准仍是 Bind 0.1；真正持有 V155 工具包时，在解压根目录执行：
+V156 是当前实际有限核验的 Linux x86-64 工具实现，语言标准仍是 Bind 0.1；真正持有 V156 工具包时，在解压根目录执行：
 
 ~~~bash
 set -eu
 export PYTHONDONTWRITEBYTECODE=1
 export KIT="$PWD"
-export BIND="$KIT/bind-public-cli-release-v155-next/bind"
+export BIND="$KIT/bind-public-cli-release-v156-next/bind"
 test -x "$BIND"
 python3 "$KIT/verify-scoped-kit.py"
 "$BIND" project doctor
@@ -28,4 +28,4 @@ python3 "$KIT/verify-scoped-kit.py"
 
 任何一步失败就停，不修改验证文件或选错版本。旧工具包用其真实路径（见入门教程），不自动迁移现有工程。
 
-当前没有公开完整机器安装包；[V155 普通图开发更新](v24/bind-v155-ordinary-development-update/README.zh-CN.md)。[最新源码改进与实际候选范围](v24/bind-graph-first-workflow-v2-update/README.zh-CN.md)。V154→V155 私下更新实际全新安装14,757文件、五个导览、Hello通过；普通图开发与影响范围见匹配收据。详尽版本演进、历史测试、优化与研究边界，移至 [开发历史](DEVELOPMENT-HISTORY.md) 和 [历史工具能力路线](DEVELOPMENT-TOOLS-HISTORY.md)。先使用实际当前能力，不把研究源码等同正式安装。
+当前没有公开完整机器安装包；[V156 普通流程与原 MapPatch 更新](v24/bind-v156-flow-mappatch-update/README.zh-CN.md)。[V155 普通图开发更新](v24/bind-v155-ordinary-development-update/README.zh-CN.md)。[最新源码改进与实际候选范围](v24/bind-graph-first-workflow-v2-update/README.zh-CN.md)。V155→V156 私下更新实际全新安装15,335文件、五个导览、Hello通过；实际普通流程和标准库范围见匹配收据。详尽版本演进、历史测试、优化与研究边界，移至 [开发历史](DEVELOPMENT-HISTORY.md) 和 [历史工具能力路线](DEVELOPMENT-TOOLS-HISTORY.md)。先使用实际当前能力，不把研究源码等同正式安装。
