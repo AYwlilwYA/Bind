@@ -13,7 +13,7 @@
     "binary_download": false,
     "local_source_docs": "v24/bind-v169-local-signature-recipe/README.zh-CN.md",
     "local_source_fixed_preview": "实际 V168 公开源码真实全新 GCC14.2 构建核心，V169 公开 graph-only Git 投影复用该核心并实际签名同步，不是 V169 独立重新编译核心或正式安装。",
-    "formal_tool": "V168 actual fresh scoped install, 22419 exact files; actual original locked and public local graph regression passed; no public binary download."
+    "formal_tool": "V169 actual fresh scoped install, 23022 exact files; actual verified private static signature recipe, concurrent independent project and bounded C local callback plus original locked regression; no public binary download."
   },
   "shell": {
     "variable": "BIND",
@@ -450,7 +450,7 @@
       "DEVELOPMENT-TOOLS-HISTORY.md"
     ]
   },
-  "verification_boundary": "V168 actual fresh scoped formal installation (distinct new files), actual locked nine-module and source-local five-module expression routes with original checker/Gate/CAS; public source projection separately uses previously genuinely built V167 local core. Bounded supported operations only, not arbitrary graph edits or all-input equivalence.",
+  "verification_boundary": "V169 actual fresh scoped formal install, current private same-app static signature edits, two independent projects concurrent workflow and real source replacement refusals, bounded closed C local callback, and prior locked expression regression. Public V169 graph projector separately uses actual V168 fresh local core. No all-input proof, arbitrary C/ABI, arbitrary signature edits or production authorization.",
   "verified_local_graph_first_update": {
     "docs": "v24/bind-graph-first-workflow-v2-update/README.zh-CN.md",
     "status": "historical V145-only; not current V168 capability scope",

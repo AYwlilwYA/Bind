@@ -13,13 +13,13 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 | 查现有库 / 运行或编辑当前工程 / 编译 | 通过实际工具包的 project guide 查询对应主题，再按返回的实际参数操作 |
 | 查看图形复制粘贴及有界小提交 | [已实际验证的图形工作台示例](v24/bind-v142-real-browser-graph-clipboard/README-GUI.zh-CN.md) |
 
-V168 是当前实际有限核验的 Linux x86-64 工具实现，语言标准仍是 Bind 0.1；真正持有 V168 工具包时，在解压根目录执行：
+V169 是当前实际有限核验的 Linux x86-64 工具实现，语言标准仍是 Bind 0.1；真正持有 V169 工具包时，在解压根目录执行：
 
 ~~~bash
 set -eu
 export PYTHONDONTWRITEBYTECODE=1
 export KIT="$PWD"
-export BIND="$KIT/bind-public-cli-release-v168-next/bind"
+export BIND="$KIT/bind-public-cli-release-v169-next/bind"
 test -x "$BIND"
 python3 "$KIT/verify-scoped-kit.py"
 "$BIND" project doctor
@@ -28,10 +28,10 @@ python3 "$KIT/verify-scoped-kit.py"
 
 任何一步失败就停，不修改验证文件或选错版本。旧工具包用其真实路径（见入门教程），不自动迁移现有工程。
 
-当前正式 V168 已独立全新安装 22,419 文件；新旧真实工具各自保留，已接受程序不自动迁移。图表达式编辑、九模块正式工程及五模块本机图工作流实际复验。 GitHub 没有公开完整机器安装包。
+当前正式 V169 已独立全新安装 23,022 文件；新旧真实工具各自保留，已接受程序不自动迁移。跨模块签名同步、原锁定表达式编辑、C 局部回调、独立多模块并发实际复验。 GitHub 没有公开完整机器安装包。
 
 只有源码：按[完整公开 V168 本机构建与图编辑教程](v24/bind-v168-public-source-learning/README.zh-CN.md)从完整公开 Git 构建真实核心。已实际全新编译并执行；仍是本机源码工具，不冒充正式安装。
 
-最新公开图工具：[V169 私有函数签名自动同步](v24/bind-v169-local-signature-recipe/README.zh-CN.md)，已从真实公开 Git 投影并复验，复用真实新构建的 V168 核心。正式工具仍为 V168。另有[有限 C 回调局部重绑源码预览](v24/bind-v169-c-callback-local-rebind/README.zh-CN.md)，和公开图投影是两个范围。
+最新公开图工具：[V169 私有函数签名自动同步](v24/bind-v169-local-signature-recipe/README.zh-CN.md)，已从真实公开 Git 投影并复验，复用真实新构建的 V168 核心。正式 V169 与公开图投影权限仍不同。另有[有限 C 回调局部重绑源码预览](v24/bind-v169-c-callback-local-rebind/README.zh-CN.md)，和公开图投影是两个范围。
 
-[十四项原始目标逐一现状与缺口](v24/bind-v168-public-source-learning/GOAL-MATRIX.zh-CN.md) · [历史开发与试验证据](DEVELOPMENT-HISTORY.md) · [历史工具范围](DEVELOPMENT-TOOLS-HISTORY.md)。
+[十四项原始目标逐一现状与缺口](v24/bind-v169-local-signature-recipe/GOAL-MATRIX.zh-CN.md) · [历史开发与试验证据](DEVELOPMENT-HISTORY.md) · [历史工具范围](DEVELOPMENT-TOOLS-HISTORY.md)。
