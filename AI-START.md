@@ -10,6 +10,14 @@
 
 [语言速查](LANGUAGE-REFERENCE.md)：选择可表达的实际语法、类型和运算，不凭 Python 习惯猜 Bind 语法。
 
+## V160 普通图进阶：一个稳定操作处理多个调用或模块
+
+- 精确当前 DefID/PortID 和 standard-refs 查全部调用，standard-signature-recipe 使用显式统一常量或原端口拷贝配方；返回原 GraphMove 请求，照常 preview 和 commit，独立 Gate 不通过就拒绝，不猜新参数。
+- 多模块 use 允许明确闭合泛型参数，各模块声明全项目唯一别名，原公共包使用同一实际锁，不生成额外公共坐标。
+- 普通纯标量图用 project branch --pin pin.json --output <NEW_EXTERNAL_EVIDENCE> 查询稳定分支静态目录。独立有限域和参考案例明确后，--request-file 执行原规则观察，缺省不搜索，--searches 1 最多一个明确未观察目标；见证 UNKNOWN、无自动规则或批准。
+
+[实际范围和操作](v24/bind-v160-ordinary-graph-workflow/README.zh-CN.md)。不把整张图重新生成，不跨越原有批准边界。
+
 ## V159 普通已接受图直接 LLVM 五档优化
 
 在实际所持 V159 Linux 工具包的真实当前普通接受工程：
@@ -134,7 +142,7 @@ V154 是 Bind 0.1 的工具增强，不是新语言标准。以下仅适用于 *
 ## 1. 判定使用哪种真实入口
 
 - **已取得并核验的正式 Linux x86-64 工具包：** 最新公开使用范围以[当前工具说明](CURRENT-TOOLS.md)和实际已核验工具中的 doctor/guide 为准；历史实现索引不是当前入口。当前正式记录为 V157：相邻私下更新已在独立新目录实装，15,911文件、五导览、Hello；新增真实单文件可读泛型 use 与有限目标探索和修复实际证明；GitHub 没有公开完整机器包。标准仍为 Bind 0.1。
-- **只有公开仓库：** [真实可复现的 V158 源码学习入口](v24/bind-v158-public-source-learning/README.zh-CN.md)，从完整公开 Git 克隆本机构建、首次运行、稳定图修改、明确库目录和独立规则。已实际以 GCC14.2 编译复现，不是正式 V159 安装。只用实际本地证明、locator 和 local-pin，不使用正式安装 Pin 或伪造安装清单。
+- **只有公开仓库：** [真实可复现的 V158 源码学习入口](v24/bind-v158-public-source-learning/README.zh-CN.md)，从完整公开 Git 克隆本机构建、首次运行、稳定图修改、明确库目录和独立规则。已实际以 GCC14.2 编译复现，不是正式 V160 安装。只用实际本地证明、locator 和 local-pin，不使用正式安装 Pin 或伪造安装清单。
 - 若已有工程，保持实际原工作区及其核心、规则、库锁和权限；不能以历史文档中另一个版本替换。当前 V157 工具包的核验方式（在真实工具包根目录，非 GitHub checkout）：
 
 ```sh

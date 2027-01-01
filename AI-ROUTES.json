@@ -11,7 +11,7 @@
     "rule": "先读当前公开工具说明并按所持真实工具运行 doctor/guide，核对对应版本；历史实现索引不用于选当前工具。不得从版本号猜路径或把源候选冒充安装。",
     "binary_download": false,
     "local_source_docs": "v24/bind-v158-public-source-learning/README.zh-CN.md",
-    "local_source_fixed_preview": "真实可复现公共源码学习 V158 对应源码和原本机证明，已实际 GCC14.2 build/Hello/r2 graph/typed MapPatch。与正式 V159 工具包分开，非正式安装；不伪造安装清单。"
+    "local_source_fixed_preview": "真实可复现公共源码学习 V158 对应源码和原本机证明，已实际 GCC14.2 build/Hello/r2 graph/typed MapPatch。与正式 V160 工具包分开，非正式安装；不伪造安装清单。"
   },
   "shell": {
     "variable": "BIND",
@@ -357,7 +357,7 @@
       "DEVELOPMENT-TOOLS-HISTORY.md"
     ]
   },
-  "verification_boundary": "V159 exact selected private fresh update 17071 files/4 receipt guides/Hello; actual ordinary accepted r2 signed i64 direct LLVM five levels 1750 cases per level and 3 invalid carriers. Earlier V158 product C ABI and V157 generic/goal proof remains scoped; not all inputs/general maturity.",
+  "verification_boundary": "V160 exact selected private fresh update 17655 files; actual signature recipe 17 defs/45 calls, multi-file closed generic one lock five Gate and saved cases, ordinary finite branch 12/16→13/16 observed with independent meaning, no automatic approval. V159 LLVM and V158 C ABI regression exact. Public source learning V158 distinct; not all inputs/general maturity.",
   "verified_local_graph_first_update": {
     "docs": "v24/bind-graph-first-workflow-v2-update/README.zh-CN.md",
     "status": "actual_fixed_v145_v2_local_source_new_project_only_not_v153_installed",
@@ -563,6 +563,33 @@
       ],
       "scope": "actual current accepted ordinary standalone pure signed i64 checked schema1; supported add/sub/mul comparisons branches and bounded calls, original Gate/fuel/overflow semantics; direct LLVM machine ELF object, no C application source or embedded VM",
       "limits": "not arbitrary arrays/records/C ABI or all input proof; no output overwrite; omitted level retains earlier target; if unknown after publication inspect outputs"
+    }
+  },
+  "edition_v160_only": {
+    "signature_recipe": {
+      "query": "standard-signature-recipe",
+      "operation": "standard_signature_add_recipe_v1",
+      "scope": "same app ordinary private scalar static connected helper; explicit typed literal or exact old callee PortID copy, all sites; original preview Gate CAS; no guessed values or complex references"
+    },
+    "multifile_generic": {
+      "scope": "closed explicit declared type arguments, unique alias across modules, local adapter belongs declaring module, one original exact library lock"
+    },
+    "ordinary_branch": {
+      "argv": [
+        "project",
+        "branch",
+        "--pin",
+        "{PIN}",
+        "--output",
+        "{NEW_EXTERNAL_EVIDENCE}"
+      ],
+      "optional": [
+        "--request-file",
+        "{REQUEST}",
+        "--searches",
+        "1"
+      ],
+      "scope": "pure ordinary acyclic scalar; exact checked stable site and finite actual source/IR lifecycle; 0 default search; only explicit missing target, UNKNOWN and no inferred approval"
     }
   }
 }

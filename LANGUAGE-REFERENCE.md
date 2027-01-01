@@ -231,3 +231,7 @@ def main(base: Param("patch", "base"), changes: Param("patch", "changes")) -> Re
 ## V159：已有普通图的 LLVM 直接优化
 
 不新增语法或底层原语。明确 project compile --target freestanding-object -O2 可选择 -O0/-O1/-O2/-O3/-Os；直接从确切当前原 checked schema1 编译支持的纯有界 i64 函数图、加减乘和比较分支。机器码对象保留原错误与燃料；不支持图形拒绝，不自动降级。详见 [真实普通图优化](v24/bind-v159-ordinary-llvm-update/README.zh-CN.md)。
+
+## V160：多文件明确泛型与普通图操作
+
+明确闭合泛型 use 可用于支持的多模块应用，别名整个应用唯一，真实私有适配在其声明模块，原库锁唯一。函数签名配方与普通分支观察是图操作，不新增底层语言原语。参照 [实际用法](v24/bind-v160-ordinary-graph-workflow/README.zh-CN.md)。

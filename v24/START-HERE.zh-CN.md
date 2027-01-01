@@ -1,6 +1,6 @@
 # 第一次使用 Bind：从零建立程序图
 
-> Bind 0.1 · V159。程序本体是图，不是文件。**只有 GitHub 源码，请直接去[第6节](#6-只有-github-源码先走本机学习路线)**；有实际核验 V159 工具包，按第0节开始。延续普通图开发、静态流程和原 MapPatch 库；新增普通已接受有界 i64 图的直接 LLVM 优化目标；先以实际匹配收据核对。安装身份与本次实际验证范围请以匹配的版本收据为准，不是成熟通用语言承诺。
+> Bind 0.1 · V160。程序本体是图，不是文件。**只有 GitHub 源码，请直接去[第6节](#6-只有-github-源码先走本机学习路线)**；有实际核验 V160 工具包，按第0节开始。延续普通图开发、静态流程和原 MapPatch 库；新增签名配方、多文件显式泛型及普通分支观察；先以实际匹配收据核对。安装身份与本次实际验证范围请以匹配的版本收据为准，不是成熟通用语言承诺。
 
 ## 0. 先确认你使用的是真正的 Bind
 
@@ -16,7 +16,7 @@ type -a bind || true
 set -eu
 export PYTHONDONTWRITEBYTECODE=1
 export KIT="$PWD"
-export BIND="$KIT/bind-public-cli-release-v159-next/bind"
+export BIND="$KIT/bind-public-cli-release-v160-next/bind"
 test -x "$BIND"
 python3 -I -S -B "$KIT/verify-scoped-kit.py"
 "$BIND" project doctor
@@ -278,7 +278,7 @@ def main(base: Param("patch", "base"), changes: Param("patch", "changes")) -> Re
 
 只需 Linux x86-64/WSL、完整 Git clone、Python 和 C/C++ 构建工具。按三步教程检查公开对象、本机构建、阅读两条独立练习规则，确认后得到 Hello, Bind!。之后可以查询真实图，选择节点修改及提交，使用新版 Pin。真实公开 V158 源码、原97输入本地核心构建、保持稳定身份的比较操作 r2、错误规则拒绝、公开 MapPatch 具体泛型记录3案例均已实际验证。
 
-它不是正式 V159 工具包，也不是预编译公开安装。只操作真实本机生成的学习版和 locator / local-pin；正式原生 C ABI、LLVM 等安装能力不能借本机源码证明宣称。有关最早源码学习实现的历史记录请在开发历史查阅，不必先读。
+它不是正式 V160 工具包，也不是预编译公开安装。只操作真实本机生成的学习版和 locator / local-pin；正式原生 C ABI、LLVM 等安装能力不能借本机源码证明宣称。有关最早源码学习实现的历史记录请在开发历史查阅，不必先读。
 
 ## 13. 已接受程序图直接编译供 C 使用
 
@@ -287,3 +287,7 @@ def main(base: Param("patch", "base"), changes: Param("patch", "changes")) -> Re
 ## 14. 已接受普通图的五级 LLVM 优化
 
 实际所持 V159 工具包可按 [普通图真实优化用法](bind-v159-ordinary-llvm-update/README.zh-CN.md) 使用；不改程序图，不生成业务 C 源码。原支持范围以实际匹配收据为准。
+
+## 15–17. 正常图进阶操作
+
+[实际 V160 签名配方、多文件泛型和分支观察教程](bind-v160-ordinary-graph-workflow/START-HERE-V160.zh-CN.md)。工具只使用真实当前图和独立规则；不要猜值、不重写全图、不自动批准。

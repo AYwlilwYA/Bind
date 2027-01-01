@@ -1,0 +1,70 @@
+{
+  "schema": "bind-v160-reviewed-source-overlay-v1",
+  "previous_release": "V159",
+  "current_release": "V160",
+  "files": [
+    {
+      "bytes": 303445,
+      "mode": "0o755",
+      "old_sha256": "ef7df469d4a1f0d8a971436be6314c09e3f9abc74b414296cd210adabc90ccc3",
+      "sha256": "6f79b37073623c01b11ccf18a7f099e4a87ba43cf5ba13775a8c1961fce05038",
+      "source": "bind"
+    },
+    {
+      "bytes": 18361,
+      "mode": "0o644",
+      "old_sha256": "1b08a16bdc1a5d8b263d7c30b2154133d725f6f8f1c36cda639e007fdae65546",
+      "sha256": "fdd35cce5c14b5ce37cf274376377d476bad7a6a9af7b9d66a87f9b5888e03b9",
+      "source": "cli_receipt_help.py"
+    },
+    {
+      "bytes": 20869,
+      "mode": "0o644",
+      "old_sha256": "536076e81c07ab5f0d9269eb2dfbbb3b8e8275828304fb843a3e32591dc381d3",
+      "sha256": "a45e45fd181fc5450d6fa6c86b615e89e2c71aa384b08409d5e088f3e23ed43c",
+      "source": "ordinary_graph_development.py"
+    },
+    {
+      "bytes": 26550,
+      "mode": "0o644",
+      "old_sha256": null,
+      "sha256": "a1b372b72e83d4dab401939e675758cba0743d5ac7301f27fc92859138c50fd4",
+      "source": "ordinary_project_branch.py"
+    },
+    {
+      "bytes": 14536,
+      "mode": "0o644",
+      "old_sha256": "e56067b228e8b683219acd41becec87e7bcc536a870c784013035838358e6c99",
+      "sha256": "459c8ae2acabcf45cc721da5c937baaf3fac5f750238f4f2a3a568d35c0809c5",
+      "source": "ordinary_project_impact.py"
+    },
+    {
+      "bytes": 32276,
+      "mode": "0o644",
+      "old_sha256": "180305f9c45260bb790a4984113226807f14faf70e04caa8e34f096388186f7f",
+      "sha256": "406ee2cbb5455837291e5a60994a7da6c61c4674bc02d8e32d755d876042eed6",
+      "source": "project_multifile_text.py"
+    },
+    {
+      "bytes": 77123,
+      "mode": "0o644",
+      "old_sha256": "9dfbbeaa9f5ad4de761eb36547402b642231996290c2deb58e166dd3da469185",
+      "sha256": "3ecd83507a05fd5c6ca6c1875e8c9c552d0c2f8255c5522c8854b830304e7564",
+      "source": "project_quickstart.py"
+    },
+    {
+      "bytes": 69159,
+      "mode": "0o644",
+      "old_sha256": "7a0199f6523e48441719a8e430df879971ff8d4ad020c398310a43c3cf3408ce",
+      "sha256": "91a51cd4faaef1046fbcd78b1b3824675a7e66aa165d7115a16287aa09bc67cf",
+      "source": "project_workflow_guide.py"
+    },
+    {
+      "bytes": 139604,
+      "mode": "0o644",
+      "old_sha256": "e1ec60d8deff8582e48119feebe8821dcd3ebdeda581c252733be9c9d773d919",
+      "sha256": "63b22170833fb8f73a41629fdb3942ac03891ea441587f969183ae16c58bbf8a",
+      "source": "studio.py"
+    }
+  ]
+}
