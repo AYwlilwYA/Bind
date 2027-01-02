@@ -4,7 +4,7 @@
 
 ## 图开发和实际工具
 
-- **[用图工作台观察旧规则并探索未知分支组合](v24/bind-v178-source-local-branch-studio/README.zh-CN.md)**：明确输入域后可选择一次搜索，实际HTTP/CLI与模拟DOM验证，不自动批准见证、修改图或假称真实浏览器。
+- **[用图工作台观察旧规则并探索未知分支组合](v24/bind-v179-source-local-branch-freshness/README.zh-CN.md)**：明确输入域后可选择一次搜索，实际HTTP/CLI与模拟DOM验证，不自动批准见证、修改图或假称真实浏览器。
 - **[在图工作台给各调用点分别选参数](v24/bind-v177-source-local-explicit-site-studio/README.zh-CN.md)**：无需手写 JSON，原真实调用点与端口明确选择；61项实际HTTP/CLI和独立模拟DOM通过。
 - **[参数显示名称变化，调用与ABI不变](v24/bind-v175-private-port-display/README.zh-CN.md)**：四份真实人类投影同步更新，原IR及稳定身份不变，真实公开重投影及52次实际复验通过。
 - **[本机自动找未测试的分支组合](v24/bind-v176-source-local-branch/README.zh-CN.md)**：正常 source-local CLI 已在两独立项目实际探索，原规则与图不变；真实公开重投影与9次CLI复验已通过，尚非正式安装。

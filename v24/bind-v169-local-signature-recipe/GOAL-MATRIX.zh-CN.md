@@ -141,3 +141,5 @@
 - G05/G07/G13：[图形只读分支观察](../bind-v178-source-local-branch-studio/README.zh-CN.md)，真实六模块8函数、原Gate4，18次HTTP/CLI及独立模拟DOM真实通过，显示4/12/20/12类、一次实际新见证204仍未批准；原程序检查及Pin不变，非真实浏览器和正式安装。
 
 - G11：[C自动选择原适配器](../bind-v177-c-auto-selection/README.zh-CN.md)，三组真实自动与原显式图/来源逐字节一致、IR一致及原反向重导入，11预期拒绝与同字节换inode发布前E_STALE；不猜ABI/失败不换路线。源码预览非通用C或正式安装。
+
+- G13：[分支报告范围新旧标记](../bind-v179-source-local-branch-freshness/README.zh-CN.md)，真实响应延迟故障复现与修复，原报告24域与修改后32域明确区分、实际原图不变，完整分支流程另回归；不是真实浏览器验证。
