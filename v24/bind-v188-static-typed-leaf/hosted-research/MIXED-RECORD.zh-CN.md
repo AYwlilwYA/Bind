@@ -26,3 +26,5 @@
     python3 -B "$R/mixed-record/test_mixed_record.py" "$KIT" "$T/graph" "$T/bin"
 
 本公开源码不含实际生成图/IR、receipt、Pin、authority、二进制和失败原件。
+
+后续 [混合记录窄反向研究](MIXED-RECORD-REVERSE.zh-CN.md) 实际同一 signed int32 字段 literal 编辑、自然 C 和重新导入精确 canonical/IR/身份一致，新目标四路1296次全部通过；原 precise emitter 拒绝证据保留，仍非正式或任意C兼容。

@@ -82,3 +82,7 @@
 - 补充实测：[同一独立常量图 O0/O1/O2/O3/Os 五档](../bind-llvm-shld-five-levels/README.zh-CN.md) 共730条机器记录与独立数学预期一致（每档146），仅限原 O0 与新独立 SHLD 审核；正式后端未替换。C [mixed signed-long/int32 记录](../bind-v188-static-typed-leaf/hosted-research/MIXED-RECORD.zh-CN.md) 真实保留成员宽度和显式宽化，C/GCC、UBSan、Source、独立 IR 共1296次一致及类型错误拒绝，未正式注册。
 
 - [独立因果目标自动定位稳定根修复候选](../bind-causal-auto-propose-research/README.zh-CN.md)：实际原 flow8 证据与当前图查询，未输入 N8/N90，得到两份 canonical 请求与先前独立已验证候选相同；不唯一/单向意图 UNKNOWN。此次为 PROPOSED_NOT_PREVIEWED，不执行候选、不自动批准或提交，正式批次仍 HOLD。
+
+- [稳定整数 ID 去重/分组](../bind-sequence-unique-i64-library/README.zh-CN.md)：纯 Bind 现有原语，稳定首次序/计数/首次索引/逆向位置映射，128项上限，独立22组双路44次实际一致；未加入默认目录或新建工程。公开根 `flow repair-hypothesis` 同一真实 G06 再查询得到两处修复假设，独立目标不唯一 UNKNOWN，旧 flow propose 正常，原正式批次仍 HOLD。
+
+- [混合记录窄反向研究](../bind-v188-static-typed-leaf/hosted-research/MIXED-RECORD-REVERSE.zh-CN.md)：真实 int32 字段单 literal 修改、自然 C 的严格类型/显式 long 宽化、fresh GCC/libclang 再导入 canonical/IR/字段身份精确，新目标 Source/独立IR/GCC/UBSan 共1296实际一致；错误宽度入口拒绝，原正式拒绝保持。
