@@ -4,6 +4,7 @@
 
 ## 图开发和实际工具
 
+- **[从调用跳转定义，再返回原节点](v24/bind-v176-source-local-call-navigation/README.zh-CN.md)**：只读静态调用定位、真实反向调用表；41项HTTP/CLI和独立模拟DOM实际通过，不是实际运行流。
 - **[在图上直接更改比较符号](v24/bind-v175-source-local-comparator-studio/README.zh-CN.md)**：原运算两边和所有稳定节点身份不变，原业务规则拒绝错误比较；实际HTTP/CLI及模拟DOM通过。
 - **[检测未覆盖的完整分支组合](v24/bind-v175-complete-branch-path/README.zh-CN.md)**：保留明确的未知状态；实际隔离候选发现边级覆盖未发现的新组合，非正式 CLI。
 - **[修改函数参数，各调用方明确不同输入](v24/bind-v174-explicit-site-signature/README.zh-CN.md)**：实际公开重投影59项操作通过，三个跨模块调用点各使用真实端口或确定常量。
@@ -30,7 +31,9 @@
 
 ## 实际功能练习与示例
 
-- **[大型母编译器直接生成机器码并运行](v24/bind-mother-compiler-maintenance/DIRECT-NATIVE.zh-CN.md)**：115个可达函数、20,877条指令、7个实际原生分区，独立源/IR/机器码27次输出一致；不是完整自举。
+- [读取多环境服务分区配置](v24/bind-ini-text-library-research/README.zh-CN.md)：严格 INI 子集，完整 Map 与定位错误，空值/缺失键区分，明确依赖锁两路验证；非正式目录收录。
+
+- **[大型母编译器直接生成机器码并运行](v24/bind-mother-compiler-maintenance/DIRECT-NATIVE.zh-CN.md)**：115个可达函数、20,877条指令、7个实际原生分区，独立源/IR/机器码27次输出一致，正式全新接受图到ELF也实际通过；不是完整自举。
 
 - [HMAC-SHA256 纯值消息标记](v24/bind-hmac-sha256-library-research/README.zh-CN.md)：两路明确库依赖、RFC 公开向量和有界批次实际验证；未正式目录收录，未进行恒时及生产安全审核。
 - [原生编译时间实际花在哪里](v24/bind-v172-native-cache-measurement/BOTTLENECKS.zh-CN.md)：真实分段计时，暂不以缩减验证换取速度，无新性能改进声明。

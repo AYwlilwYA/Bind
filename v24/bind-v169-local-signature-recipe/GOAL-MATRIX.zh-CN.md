@@ -114,4 +114,11 @@
 - G03/G13：[图形直接比较修改](../bind-v175-source-local-comparator-studio/README.zh-CN.md) 47真实操作，真实两版原Gate16及独立模拟DOM运行，稳定身份/两侧操作数与便签历史保持，错误比较拒绝。非真实浏览器或正式安装。
 - G07：[完整分支组合探索](../bind-v175-complete-branch-path/README.zh-CN.md) 原真实四模块五函数项目9/10边但只有2条完整序列；新隔离候选模型24序列（2观察、14 SAT、8有限公式UNSAT），实际Source/IR新组合一致、新边0、新序列1，无独立新预期仍UNKNOWN。原正式自动目标E_INPUT；未集成、未提交。
 
-- G09/G14：[较大母编译器直接原生 ELF 实测](../bind-mother-compiler-maintenance/DIRECT-NATIVE.zh-CN.md)，118源定义115可达、20,877 checked IR指令、778调用、5包7原生分区，27次实际源/独立IR/native-required对照完整结果与步数相同，独立Gate3及六原目标；6.964秒单样本。非完整自举、未实际重跑母编译器工作区封装入口，不扩大平台及全输入证明。
+- G09/G14：[较大母编译器直接原生 ELF 实测](../bind-mother-compiler-maintenance/DIRECT-NATIVE.zh-CN.md)，118源定义115可达、20,877 checked IR指令、778调用、5包7原生分区，27次实际源/独立IR/native-required对照完整结果与步数相同，独立Gate3及六原目标；6.964秒单样本。非完整自举、不扩大平台及全输入证明。后续正式原入口已真实重跑，见 V176。
+
+### V176 公开源码进展（正式工具包仍为 V169）
+
+- G10：[严格 INI 分区配置源库](../bind-ini-text-library-research/README.zh-CN.md)，118实际命令、125独立核验输出，正式8规则/32保存运行、本机5规则/8保存运行，32×8中型配置及晚期重复错误；非任意INI、正式目录收录或宿主文件权限。
+
+- G05/G13：[静态调用定位与返回](../bind-v176-source-local-call-navigation/README.zh-CN.md)，真实十模块两库四级节点跳转、三个反向调用、41项HTTP/CLI和独立模拟DOM，原程序检查前后完全一致，无修改或运行轨迹宣称。
+- G09/G14：[正常接受母图→ELF](../bind-mother-compiler-maintenance/DIRECT-NATIVE.zh-CN.md)，公开源与原3规则实际正式新r1，完整 compile-large-workspace 原生Gate3、额外六目标、普通保存运行通过；相同IR/transport/ELF，工作区不变，42.777秒含完整核验。不是完整自举。

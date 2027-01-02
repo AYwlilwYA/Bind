@@ -1,0 +1,5 @@
+case('known-port', text='[server]\nport=8080', section='server', key='port', expected={'case': 'Ok', 'value': {'case': 'Some', 'value': '8080'}})
+case('missing-key', text='[a]\nx=1', section='a', key='y', expected={'case': 'Ok', 'value': {'case': 'None', 'value': None}})
+case('missing-section', text='[a]\nx=1', section='b', key='x', expected={'case': 'Ok', 'value': {'case': 'None', 'value': None}})
+case('empty-not-missing', text='[a]\nx=', section='a', key='x', expected={'case': 'Ok', 'value': {'case': 'Some', 'value': ''}})
+case('case-sensitive', text='[a]\nX=1\nx=2', section='a', key='X', expected={'case': 'Ok', 'value': {'case': 'Some', 'value': '1'}})

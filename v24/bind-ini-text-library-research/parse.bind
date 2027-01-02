@@ -1,0 +1,3 @@
+use("Bind.Config.IniText@1::parse", "parse_ini")
+def main(text: Param("parse_ini", "text")) -> Returns("parse_ini"):
+    return parse_ini(text=text)

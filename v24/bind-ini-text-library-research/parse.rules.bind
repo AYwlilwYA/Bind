@@ -1,0 +1,8 @@
+case('empty', text='', expected={'case': 'Ok', 'value': {'type': {'map': {'map': 'text'}}, 'entries': {}}})
+case('basic', text='[server]\nport = 8080\naddress=localhost\n', expected={'case': 'Ok', 'value': {'type': {'map': {'map': 'text'}}, 'entries': {'server': {'type': {'map': 'text'}, 'entries': {'port': '8080', 'address': 'localhost'}}}}})
+case('crlf', text='[A]\r\nKey = 值\r\nkey=其他\r\n', expected={'case': 'Ok', 'value': {'type': {'map': {'map': 'text'}}, 'entries': {'A': {'type': {'map': 'text'}, 'entries': {'Key': '值', 'key': '其他'}}}}})
+case('literal', text='[app]\nquote="hi"\npath=C:\\temp\\a\npercent=10%\ninline=x # literal ; yes\nmore=a=b=c\n', expected={'case': 'Ok', 'value': {'type': {'map': {'map': 'text'}}, 'entries': {'app': {'type': {'map': 'text'}, 'entries': {'quote': '"hi"', 'path': 'C:\\temp\\a', 'percent': '10%', 'inline': 'x # literal ; yes', 'more': 'a=b=c'}}}}})
+case('duplicate-section', text='[a]\nx=1\n[a]\ny=2', expected={'case': 'Error', 'value': {'kind': 'duplicate_section', 'line': 3, 'column': 2}})
+case('duplicate-key', text='[a]\nx=1\nx=2', expected={'case': 'Error', 'value': {'kind': 'duplicate_key', 'line': 3, 'column': 1}})
+case('no-multiline', text='[a]\nx=1\n  continued', expected={'case': 'Error', 'value': {'kind': 'indentation', 'line': 3, 'column': 1}})
+case('control', text='[a]\nx=foo\x00', expected={'case': 'Error', 'value': {'kind': 'control_character', 'line': 2, 'column': 6}})

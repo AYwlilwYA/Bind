@@ -1,0 +1,8 @@
+use("Bind.Config.IniText@1::parse", "parse_ini")
+use("Bind.Config.IniText@1::get", "lookup_ini")
+def main(text: Param("parse_ini", "text"), section: text, key: text) -> Type({'sum': {'Error': {'record': {'column': 'i64', 'kind': 'text', 'line': 'i64'}}, 'Ok': {'sum': {'None': 'unit', 'Some': 'text'}}}}):
+    match parse_ini(text=text):
+        case Exit("Error", problem):
+            return variant({'sum': {'Error': {'record': {'column': 'i64', 'kind': 'text', 'line': 'i64'}}, 'Ok': {'sum': {'None': 'unit', 'Some': 'text'}}}}, "Error", problem)
+        case Exit("Ok", sections):
+            return variant({'sum': {'Error': {'record': {'column': 'i64', 'kind': 'text', 'line': 'i64'}}, 'Ok': {'sum': {'None': 'unit', 'Some': 'text'}}}}, "Ok", lookup_ini(sections=sections, section=section, key=key))
