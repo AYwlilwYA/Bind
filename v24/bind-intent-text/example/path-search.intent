@@ -1,0 +1,84 @@
+search
+goal "Synthetic procurement intent: stock denies before quote; authorized live uses verified current source, cached uses authorized cache; root quote is quantity times price."
+select App.Local@1::select_price
+branch $/defs/App.Local@1::select_price/body/0
+
+root stock_level i64 2
+root account_level i64 1 2
+root audit_level i64 2
+root quantity_text text "2"
+root unit_price i64 1 4
+root live_required bool false true
+local price i64 0 1 2 3 4 5 6 7
+local live_required bool false true
+branch-port live_required
+priority account_level
+map price unit_price
+map live_required live_required
+prior live_required=true price=7
+prior live_required=false price=5
+prior live_required=true price=0
+
+case search_00 account_level=1 unit_price=1 live_required=false
+  expect-root 2
+  expect-local price=1 live_required=false
+  expect-branch false
+  expect-callee App.Local@1::cached_price
+  expect-return 1
+end
+
+case search_01 account_level=1 unit_price=1 live_required=true
+  expect-root 2
+  expect-local price=1 live_required=true
+  expect-branch true
+  expect-callee App.Local@1::verified_price
+  expect-return 1
+end
+
+case search_02 account_level=1 unit_price=4 live_required=false
+  expect-root 8
+  expect-local price=4 live_required=false
+  expect-branch false
+  expect-callee App.Local@1::cached_price
+  expect-return 4
+end
+
+case search_03 account_level=1 unit_price=4 live_required=true
+  expect-root 8
+  expect-local price=4 live_required=true
+  expect-branch true
+  expect-callee App.Local@1::verified_price
+  expect-return 4
+end
+
+case search_04 account_level=2 unit_price=1 live_required=false
+  expect-root 2
+  expect-local price=1 live_required=false
+  expect-branch false
+  expect-callee App.Local@1::cached_price
+  expect-return 1
+end
+
+case search_05 account_level=2 unit_price=1 live_required=true
+  expect-root 2
+  expect-local price=1 live_required=true
+  expect-branch true
+  expect-callee App.Local@1::verified_price
+  expect-return 1
+end
+
+case search_06 account_level=2 unit_price=4 live_required=false
+  expect-root 8
+  expect-local price=4 live_required=false
+  expect-branch false
+  expect-callee App.Local@1::cached_price
+  expect-return 4
+end
+
+case search_07 account_level=2 unit_price=4 live_required=true
+  expect-root 8
+  expect-local price=4 live_required=true
+  expect-branch true
+  expect-callee App.Local@1::verified_price
+  expect-return 4
+end

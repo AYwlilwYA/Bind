@@ -1,0 +1,144 @@
+{
+  "schema": "bind-independent-root-witness-v1",
+  "selected_definition": "App.Local@1::select_price",
+  "branch_source_path": "$/defs/App.Local@1::select_price/body/0",
+  "reference": "Synthetic procurement intent: stock denies before quote; authorized live uses verified current source, cached uses authorized cache; root quote is quantity times price.",
+  "root_domain": {
+    "stock_level": [
+      2
+    ],
+    "account_level": [
+      1
+    ],
+    "audit_level": [
+      2
+    ],
+    "quantity_text": [
+      "2"
+    ],
+    "unit_price": [
+      3,
+      6
+    ],
+    "live_required": [
+      false,
+      true
+    ]
+  },
+  "local_domain": {
+    "price": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "live_required": [
+      false,
+      true
+    ]
+  },
+  "previous_local_observed": [
+    {
+      "live_required": true,
+      "price": 7
+    },
+    {
+      "live_required": false,
+      "price": 5
+    },
+    {
+      "live_required": true,
+      "price": 0
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "root_04",
+      "root_args": {
+        "stock_level": 2,
+        "account_level": 1,
+        "audit_level": 2,
+        "quantity_text": "2",
+        "unit_price": 3,
+        "live_required": false
+      },
+      "expected_root_return": 6,
+      "expected_local": {
+        "args": {
+          "price": 3,
+          "live_required": false
+        },
+        "expected_return": 3,
+        "expected_branch": false,
+        "expected_direct_callee": "App.Local@1::cached_price"
+      }
+    },
+    {
+      "case_id": "root_05",
+      "root_args": {
+        "stock_level": 2,
+        "account_level": 1,
+        "audit_level": 2,
+        "quantity_text": "2",
+        "unit_price": 3,
+        "live_required": true
+      },
+      "expected_root_return": 6,
+      "expected_local": {
+        "args": {
+          "price": 3,
+          "live_required": true
+        },
+        "expected_return": 3,
+        "expected_branch": true,
+        "expected_direct_callee": "App.Local@1::verified_price"
+      }
+    },
+    {
+      "case_id": "root_06",
+      "root_args": {
+        "stock_level": 2,
+        "account_level": 1,
+        "audit_level": 2,
+        "quantity_text": "2",
+        "unit_price": 6,
+        "live_required": false
+      },
+      "expected_root_return": 12,
+      "expected_local": {
+        "args": {
+          "price": 6,
+          "live_required": false
+        },
+        "expected_return": 6,
+        "expected_branch": false,
+        "expected_direct_callee": "App.Local@1::cached_price"
+      }
+    },
+    {
+      "case_id": "root_07",
+      "root_args": {
+        "stock_level": 2,
+        "account_level": 1,
+        "audit_level": 2,
+        "quantity_text": "2",
+        "unit_price": 6,
+        "live_required": true
+      },
+      "expected_root_return": 12,
+      "expected_local": {
+        "args": {
+          "price": 6,
+          "live_required": true
+        },
+        "expected_return": 6,
+        "expected_branch": true,
+        "expected_direct_callee": "App.Local@1::verified_price"
+      }
+    }
+  ]
+}

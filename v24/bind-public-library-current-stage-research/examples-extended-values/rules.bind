@@ -1,0 +1,4 @@
+case("empty", before={}, after={}, edges=[0,10], expected={"case":"Ok","value":{"changed":0,"buckets":[0,0,0]}})
+case("small-mixed", before={"apple":3,"tea":10,"old":7}, after={"apple":9,"tea":10,"new":0}, edges=[1,10], expected={"case":"Ok","value":{"changed":3,"buckets":[1,1,1]}})
+case("same", before={"A":-2,"B":0,"C":10}, after={"A":-2,"B":0,"C":10}, edges=[0,10], expected={"case":"Ok","value":{"changed":0,"buckets":[1,1,1]}})
+case("bad-edges", before={}, after={"A":3}, edges=[10,10], expected={"case":"Error","value":"histogram"})

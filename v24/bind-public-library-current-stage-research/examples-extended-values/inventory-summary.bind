@@ -1,0 +1,19 @@
+use("Bind.Data.MapPatch@2::plan", "plan_patch", {"T":"i64"})
+use("Bind.Stats.Integer@1::histogram", "histogram")
+
+def summary(before:Param("plan_patch","before"), after:Param("plan_patch","after"), edges:list[i64]) -> Type({"sum":{"Error":"text","Ok":{"record":{"changed":"i64","buckets":{"list":"i64"}}}}}):
+    match plan_patch(before=before, after=after):
+        case Exit("Error", problem):
+            return variant({"sum":{"Error":"text","Ok":{"record":{"changed":"i64","buckets":{"list":"i64"}}}}}, "Error", get(problem,"kind"))
+        case Exit("Ok", changes):
+            values = literal([])
+            names = keys(after)
+            index = 0
+            while index < len(names):
+                values = append(values, get(after, get(names,index)))
+                index = index + 1
+            match histogram(edges=edges, values=values):
+                case Exit("Error", hist_problem):
+                    return variant({"sum":{"Error":"text","Ok":{"record":{"changed":"i64","buckets":{"list":"i64"}}}}}, "Error", "histogram")
+                case Exit("Ok", buckets):
+                    return variant({"sum":{"Error":"text","Ok":{"record":{"changed":"i64","buckets":{"list":"i64"}}}}}, "Ok", {"changed":len(get(changes,"forward")), "buckets":buckets})

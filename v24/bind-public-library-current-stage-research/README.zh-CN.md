@@ -96,3 +96,5 @@ python3 -I -S -B "$TOOL" --repo "$REPO" --manifest "$CATALOG" \
 实际521真实工具上，扩展名单的新库查找、旧库查找的精确元数据、两次原计划和最终锁、原26 Gate独立合成规则通过，保存 Pin 运行与独立 checked IR 复验均通过。旧库路径和实际旧准备/工程文件保持不变。这个状态仍仅是可选公开源码准备工具；没有新语言 Core/profile、权威 catalogue 写入、默认升级、正式安装或跨平台承诺。
 
 [常用日期、统计、MapPatch、浮点位表示及Unicode](EXTENDED-VALUES.zh-CN.md)：同一原公共库工具新增显式可选21项目录，旧17及默认不变，真实find验证；14个原521/Core包执行实测，Unicode通过原明确锁单独可用但未进入21项，未放宽单库容量。新21目录独立双plan仍待实际复验。
+
+[21目录真实两库规划](UNIFIED-PLAN.zh-CN.md) 已实际核验 MapPatch@2/Stats.Integer@1 自动及显式双计划的12个字段，一致且未创建Store。[Unicode.Scalar@2](../bind-unicode-scalar-pure-v2/README.zh-CN.md) 将唯一旧解码器依赖换为逐字段同定义的Bytes.Pure，旧@1/512KiB不变；真实34包执行通过，22统一目录尚须公开Git固定源核验。

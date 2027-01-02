@@ -1,0 +1,18 @@
+{
+  "changes": {
+    "bind-native-v88-primitive-scratch-next/typed_large_build_v88.py": [
+      "4e9891b418cb7de9ea71f6b4f4f246807c0bf14a73b17a153029f60d2db20ab5",
+      "51d22eacf1763339669c27a1a5533cc1c8978db4b99a1a64b2d4eede7d5f3e6d"
+    ],
+    "bind-v37-restored-large-typed-native/component/large_module_build.py": [
+      "d72b59834693d4203c93f8a18306267fee3a98a5409151972dc461c8d65b944d",
+      "aab07b12c04d0e2cfb1630a7a119fd25b85fb9b6d7d4b44a67816ea6556fa8f1"
+    ],
+    "bind-v37-restored-large-typed-native/component/stable_encoder.py": [
+      "b2d82d67968245721852043e5c2bfd893720bea8dc93e7151668051997699f49",
+      "15c48420cfe9345883a17135c83295f678948744663e7e34eaa40f58b99d1540"
+    ]
+  },
+  "patch_sha256": "6fdca8f626c3eb37473e937b9ee66a5c4d1d4da6f0e40e640602bad8f774d0f2",
+  "scope": "three independent exact research source changes; no default compiler integration"
+}

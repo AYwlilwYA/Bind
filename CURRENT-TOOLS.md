@@ -19,6 +19,8 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 | 检查不同节点修改是否冲突业务意图 | [真实同图独立影响对照](v24/bind-semantic-collaboration-impact/README.zh-CN.md)：旧门禁全通过仍查出 q110 的错误值；[只读业务审查助手](v24/bind-business-review-guide/README.zh-CN.md) 同候选/独立目标核对，冲突或 UNKNOWN 拒绝 |
 | 多个 AI 同时修改同一张图 | [同图小提交与冲突处理](v24/bind-g03-same-graph/README.zh-CN.md)：真实三模块工程已接受 r3，独立节点经重新提案与完整 Gate 接纳，旧 Pin 或被修改节点的旧指纹被拒；也可使用[只读重提案助手](v24/bind-reproposal-guide/README.zh-CN.md)，目前不是自动合并 |
 | 两个实际文件输入、封印角色与独立游标 | [文件图入门中的双文件对账](v24/bind-local-file-project/README.zh-CN.md)：真实跨块两输入、稳定节点提交r2、原单输入Pin兼容；需明确有限规则、角色与授权 |
+| 用可读文本写独立业务流程/分支目标 | [独立意图文本入口](v24/bind-intent-text/README.zh-CN.md)：真实六模块flow/search意图与原参考同字节，显式调用顺序/禁止/期望，未知不猜 |
+| 新根输入只读试验与有限路径自动选择 | [实际路径搜索](v24/bind-g07-root-witness/README-PATH-SEARCH.zh-CN.md)：8候选选择1个实际根对照，来源错误真实确认；未执行7个UNKNOWN，不改旧Gate |
 | 从明确有限根输入定位真实局部分支 | [根输入见证](v24/bind-g07-root-witness/README.zh-CN.md)：实际8根Source/IR轨迹，4个此前未知局部输入揭示来源冲突；未观测和未批准的根不猜测 |
 | 自动查漏测分支组合及局部真实枝边 | [分支覆盖练习](v24/bind-g07-flow-branch-coverage/README.zh-CN.md)：真实新路径预测并执行，旧规则遗漏的错误候选修复；schema5局部观察未知保留 |
 | 从业务意图检查真实流程及来源 | [六模块流程协作练习](v24/bind-g06-flow-collaboration/README.zh-CN.md)：同数值原Gate通过仍发现排序/来源错误，原安全相邻修复实际接受 |
@@ -31,7 +33,8 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 | 文件处理、C 静态函数和编译内部性能的扩展研究 | [真实跨块 CSV 文件路线](v24/bind-g10-io-edge/FILE-IO-ENTRY-FUTURE.zh-CN.md) · [有限 C 静态叶函数与反向生成](v24/bind-v188-static-typed-leaf/TYPED-LEAF-STATUS.zh-CN.md) · [图转换局部索引](v24/bind-direct-wire-index-research/README.zh-CN.md)；不是默认工具集成 |
 | V186 整合现状 / 十四项目标 | [公开源码及范围](v24/bind-v186-cli-studio-guard-repair/README.zh-CN.md) · [当前目标地图](v24/bind-v186-cli-studio-guard-repair/GOAL-MATRIX.zh-CN.md)，开发机已实际全新安装及复验，最终独立物理复核通过；无公开正式二进制下载，默认学习入口身份不变 |
 | 已有正式工具包，需要查看自己工程支持什么 | 使用实际版本的 "$BIND" project doctor；参见[正式工具入门](v24/START-HERE.zh-CN.md)，再查当前 workspace 和 Pin 的能力 |
-| 可选统计、日期、MapPatch、浮点位表示 | [同一原库入口21候选](v24/bind-public-library-current-stage-research/EXTENDED-VALUES.zh-CN.md)：新增四选项，默认17不变、真实find；14真实包运行，Unicode依赖用原精确锁，尚无21目录双plan |
+| Unicode标量轻依赖新版 | [Unicode.Scalar@2 精确旧解码器](v24/bind-unicode-scalar-pure-v2/README.zh-CN.md)：变更唯一依赖为既有Bytes.Pure，@1与@2真17组分别执行一致，原512KiB上限与旧锁保留；新22目录待明确Git核验 |
+| 可选统计、日期、MapPatch、浮点位表示 | [同一原库入口21候选](v24/bind-public-library-current-stage-research/EXTENDED-VALUES.zh-CN.md)：新增四选项，默认17不变、真实find；14真实包运行，Unicode依赖用原精确锁，[21目录真实两库双plan](v24/bind-public-library-current-stage-research/UNIFIED-PLAN.zh-CN.md) 已核原MapPatch/Stats精确锁，未建Store |
 | 公历、ISO 周、节假日、工作日及账单到期 | [普通 Date 库可选源码入口](v24/bind-date-local-library/README.zh-CN.md)：真实 Date@1/UTC@1 双锁与16独立规则、真实521保存运行和独立IR；既有17候选默认及旧锁不改 |
 | JSON通用路径、合并及定点Decimal（新可选源码版本） | [原纯依赖分离](v24/bind-pure-value-dependency-research/README.zh-CN.md)，旧新15导出105独立案例两核心共840真实运行，521/522真实订单19规则与发票18规则；根17候选实际双计划锁一致，仅显式选择，旧锁保留 |
 | 标准依赖锁预检（独立候选） | [稳定 bind-0.1 选项](v24/bind-standard-package-lock-preflight/README.zh-CN.md)，27实际命令14成功13拒绝，旧V19与显式V37边界保持；默认工具未接入 |

@@ -1,0 +1,39 @@
+flow
+goal "Always perform stock before account before audit. Denials stop parsing and quoting; accepted live orders must select authoritative price, cached orders must select current cache. A legacy cache dependency is forbidden. All numeric price source values intentionally equal in this synthetic project."
+
+role stock app App.Local@1::main -> eligibility App.Local@1::check_stock APP
+role account app App.Local@1::main -> eligibility App.Local@1::check_account APP
+role audit app App.Local@1::main -> audit App.Local@1::check_audit APP
+role parse app App.Local@1::main -> typed_daily Bind.Std.Pure.Values@1::text.parse_i64 LOCKED_LIBRARY
+role choose app App.Local@1::main -> pricing App.Local@1::select_price APP
+role total app App.Local@1::main -> calculation App.Local@1::compute_total APP
+role verified pricing App.Local@1::select_price -> pricing App.Local@1::verified_price APP
+role cached pricing App.Local@1::select_price -> pricing App.Local@1::cached_price APP
+
+requires pricing App.Local@1::verified_price -> sources App.Local@1::authoritative_source APP
+requires pricing App.Local@1::cached_price -> sources App.Local@1::cache_source APP
+forbids pricing App.Local@1::cached_price -> sources App.Local@1::legacy_source APP
+
+case live_order live_zero_price
+  once stock account audit parse choose total verified
+  never cached
+  before stock account audit parse choose total
+end
+
+case cached_order
+  once stock account audit parse choose total cached
+  never verified
+  before stock account audit parse choose total
+end
+
+case stock_denied account_denied audit_denied
+  once stock account audit
+  never parse choose total verified cached
+  before stock account audit
+end
+
+case bad_quantity zero_quantity
+  once stock account audit parse
+  never choose total verified cached
+  before stock account audit parse
+end
