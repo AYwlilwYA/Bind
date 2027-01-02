@@ -1,0 +1,19 @@
+use("Bind.Std.Pure.Values@1::text.parse_i64", "parse_quantity")
+
+def main(stock_level: i64, account_level: i64, audit_level: i64, quantity_text: text, unit_price: i64, live_required: bool) -> i64:
+    account_ok = check_account(account_level)
+    stock_ok = check_stock(stock_level)
+    audit_ok = check_audit(audit_level)
+    if not stock_ok:
+        return -10
+    if not account_ok:
+        return -20
+    if not audit_ok:
+        return -30
+    match parse_quantity(value=quantity_text):
+        case Exit("Error", problem):
+            return -40
+        case Exit("Ok", quantity):
+            if quantity < 1:
+                return -50
+            return compute_total(quantity, select_price(unit_price, live_required))

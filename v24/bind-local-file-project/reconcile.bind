@@ -1,0 +1,63 @@
+use("Bind.IO.InputPair@1::read_all", "read_role")
+use("Bind.Std@9::csv.parse_utf8", "parse_csv")
+use("Bind.Std@9::text.parse_i64", "parse_qty")
+use("Bind.Std@9::json.encode", "encode_report")
+use("Bind.IO.OutputCursor@1::write_text", "write_report")
+
+def total_csv(data:list[i64]) -> Type({"sum":{"Error":"text","Ok":"i64"}}):
+    match parse_csv(bytes=data, limit=65536):
+        case Exit("Error", parse_error):
+            return variant({"sum":{"Error":"text","Ok":"i64"}}, "Error", "csv")
+        case Exit("Ok", rows):
+            if len(rows) == 0:
+                return variant({"sum":{"Error":"text","Ok":"i64"}}, "Error", "header")
+            header = get(rows, 0)
+            if len(header) != 2:
+                return variant({"sum":{"Error":"text","Ok":"i64"}}, "Error", "header")
+            if get(header, 0) != "sku" or get(header, 1) != "quantity":
+                return variant({"sum":{"Error":"text","Ok":"i64"}}, "Error", "header")
+            index = 1
+            total = 0
+            seen = typed_record({"map":"bool"}, {})
+            while index < len(rows):
+                row = get(rows, index)
+                if len(row) != 2:
+                    return variant({"sum":{"Error":"text","Ok":"i64"}}, "Error", "row")
+                sku = get(row, 0)
+                if sku == "" or has(seen, sku):
+                    return variant({"sum":{"Error":"text","Ok":"i64"}}, "Error", "sku")
+                seen = put(seen, sku, True)
+                match parse_qty(value=get(row, 1)):
+                    case Exit("Error", bad_qty):
+                        return variant({"sum":{"Error":"text","Ok":"i64"}}, "Error", "quantity")
+                    case Exit("Ok", qty):
+                        if qty < 0 or qty > 1000000:
+                            return variant({"sum":{"Error":"text","Ok":"i64"}}, "Error", "quantity")
+                        total = total + qty
+                index = index + 1
+            return variant({"sum":{"Error":"text","Ok":"i64"}}, "Ok", total)
+
+def failed(reason:text) -> Type({"sum":{"Error":"text","Ok":{"record":{"planned":"i64","actual":"i64","delta":"i64","written":"i64"}}}}):
+    return variant({"sum":{"Error":"text","Ok":{"record":{"planned":"i64","actual":"i64","delta":"i64","written":"i64"}}}}, "Error", reason)
+
+def reconcile() -> Type({"sum":{"Error":"text","Ok":{"record":{"planned":"i64","actual":"i64","delta":"i64","written":"i64"}}}}):
+    match read_role(slot=variant({"sum":{"First":"unit","Second":"unit"}},"First",None), limit=65536):
+        case Exit("Error", first_read_error):
+            return failed("first_read")
+        case Exit("Ok", first_data):
+            match total_csv(data=first_data):
+                case Exit("Error", first_data_error):
+                    return failed("first")
+                case Exit("Ok", planned):
+                    match read_role(slot=variant({"sum":{"First":"unit","Second":"unit"}},"Second",None), limit=65536):
+                        case Exit("Error", second_read_error):
+                            return failed("second_read")
+                        case Exit("Ok", second_data):
+                            match total_csv(data=second_data):
+                                case Exit("Error", second_data_error):
+                                    return failed("second")
+                                case Exit("Ok", actual):
+                                    delta = actual - planned
+                                    report = encode_report(value={"planned":planned,"actual":actual,"delta":delta})
+                                    written = write_report(text=report)
+                                    return variant({"sum":{"Error":"text","Ok":{"record":{"planned":"i64","actual":"i64","delta":"i64","written":"i64"}}}}, "Ok", {"planned":planned,"actual":actual,"delta":delta,"written":written})

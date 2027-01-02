@@ -5,6 +5,7 @@ from pathlib import Path
 import local_file_project as L
 os.environ['PYTHONDONTWRITEBYTECODE']='1'
 SCHEMA='bind-local-file-project-locator-v1'
+PAIR_LIB=('Bind.IO.InputPair@1',('Bind.IO.InputPair@1.json','3b0facc83ce1607efbb3b53f22c832e693252ab6602c1d93dcbf3849799e99d8'))
 LIBS={
 'Bind.Config.Input@1':('v24/bind-v58-stdlib-config/library/Bind.Config.Input@1.json','a335428e845a0245e48ef9b03c6e0c9c811ed123db25a788368940e153d1f536'),
 'Bind.IO.InputCursor@1':('v24/bind-v43-stdlib-input/library/Bind.IO.InputCursor@1.json','fc8afbddfb2b81736a2914d458ab961e9f354ec58efcb34c7c7d9b5b2105aaad'),
@@ -42,6 +43,7 @@ def rename_new(src,dst):
 def main():
  p=argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
  for k in ('repo','context','build-receipt','core-sha256','build-receipt-sha256','directory'):p.add_argument('--'+k,required=True)
+ p.add_argument('--provider',choices=('single','pair'),default='single',help='explicit provider scope; never migration')
  sub=p.add_subparsers(dest='action',required=True)
  a=sub.add_parser('init',allow_abbrev=False)
  for k in ('text-source','approved-draft-sha256','policy','approved-rules-sha256','package','entry'):a.add_argument('--'+k,required=True)
@@ -52,14 +54,18 @@ def main():
   if n=='commit':
    q.add_argument('--preview-token',required=True);q.add_argument('--next-pin',required=True);q.add_argument('--accept-edit',required=True,action='store_true')
   if n=='run':
-   for k in ('case','input','output'):q.add_argument('--'+k,required=True)
-   q.add_argument('--grant',required=True,choices=['stdlib-stream'])
+   for k in ('case','output'):q.add_argument('--'+k,required=True)
+   for k in ('input','first','second'):q.add_argument('--'+k)
+   q.add_argument('--grant',required=True,choices=['stdlib-stream','stdlib-pair-stream'])
  a=p.parse_args();repo=Path(a.repo).absolute();destination=Path(a.directory).absolute()
  # Must be explicit new independent context, never discover or migrate old Store.
  cli=L.original(repo,a.context)
- P,Q,Project,pin,fs,lib=L.make_adapter(cli,a.build_receipt,a.core_sha256,a.build_receipt_sha256)
+ adapter=L
+ if a.provider=='pair':
+  import pair_file_project as adapter
+ P,Q,Project,pin,fs,lib=adapter.make_adapter(cli,a.build_receipt,a.core_sha256,a.build_receipt_sha256)
  from flat_profile import sha,canon,need
- locbase={'schema':SCHEMA,'profile':L.PROFILE,'core_sha256':a.core_sha256,'build_receipt_sha256':a.build_receipt_sha256,'official_installation':False,'native_admitted':False}
+ locbase={'schema':SCHEMA,'profile':adapter.PROFILE,'core_sha256':a.core_sha256,'build_receipt_sha256':a.build_receipt_sha256,'official_installation':False,'native_admitted':False}
  if a.action=='init':
   need(destination.parent.resolve()==destination.parent and not os.path.lexists(destination) and not destination.is_relative_to(repo),'E_OUTPUT','new local file project directory outside checkout required')
   source=read(a.text_source);rulebytes=read(a.policy);policy=strict(rulebytes)
@@ -67,9 +73,12 @@ def main():
   po=P(policy,a.approved_rules_sha256)
   stage=Path(tempfile.mkdtemp(prefix='.bind-file-project-',dir=destination.parent));(stage/'library').mkdir()
   try:
-   for n,(rel,digest)in LIBS.items():
-    r=read(repo/rel);need(sha(strict(r))==digest,'E_LIBRARY_LOCK','original library bytes differ');(stage/'library'/(n+'.json')).write_bytes(r)
-   lock=lib.pin(stage/'library',sorted(LIBS));(stage/'library.lock.json').write_bytes(canon(lock))
+   selected=LIBS if a.provider=='single'else {k:v for k,v in LIBS.items()if k in ('Bind.IO.OutputCursor@1','Bind.Std@9')}
+   if a.provider=='pair':selected={**selected,PAIR_LIB[0]:PAIR_LIB[1]}
+   for n,(rel,digest)in selected.items():
+    origin=adapter.PAIR/rel if a.provider=='pair' and n==PAIR_LIB[0]else repo/rel
+    r=read(origin);need(sha(strict(r))==digest,'E_LIBRARY_LOCK','original library bytes differ');(stage/'library'/(n+'.json')).write_bytes(r)
+   lock=lib.pin(stage/'library',sorted(selected));(stage/'library.lock.json').write_bytes(canon(lock))
    import project_text_bootstrap as T
    app,params,_=T.source_draft(source,a.package,'1',a.entry,lock,stage/'library',allow_operator_helpers=False)
    s,proof=fs.formation(app,a.entry,lock,stage/'library');q=Q(po,proof)
@@ -81,7 +90,7 @@ def main():
    # Original lock evidence uses digest and package coordinates, never filesystem grants.
    locator={**locbase,'store_id':pp['store_id'],'approved_rules_sha256':po.hash}
    (stage/'locator.json').write_bytes(canon(locator));rename_new(stage,destination)
-   print(json.dumps({'ok':True,'profile':L.PROFILE,'local_file_pin':pp,'gate_cases':len(accepted['gate']['cases']),'host_granted':False,'formal_installation':False,'native_admitted':False,'directory':str(destination)},ensure_ascii=False));return
+   print(json.dumps({'ok':True,'profile':adapter.PROFILE,'local_file_pin':pp,'gate_cases':len(accepted['gate']['cases']),'host_granted':False,'formal_installation':False,'native_admitted':False,'directory':str(destination)},ensure_ascii=False));return
   except BaseException as e:
    print('Failed private project staging retained (not published): '+str(stage),file=sys.stderr);raise
  need(destination.resolve()==destination and destination.is_dir(),'E_INPUT','explicit existing local file project')
@@ -106,7 +115,11 @@ def main():
    except OSError:
     print(json.dumps({'ok':False,'code':'E_OUTPUT','committed':True,'local_file_pin':np,'error':'Original CAS accepted; requested new pin file unavailable; preserve returned current pin, do not retry commit'},ensure_ascii=False));raise SystemExit(1)
    r={'ok':True,'committed':True,'local_file_pin':np,'gate_cases':len(accepted['gate']['cases'])}
-  else:r=L.run_live(project,pp,a.case,a.grant,destination/'work',a.input,a.output)
+  else:
+   if a.provider=='single':
+    need(a.input is not None and a.first is None and a.second is None and a.grant=='stdlib-stream','E_SCOPE','explicit single file scope required');r=L.run_live(project,pp,a.case,a.grant,destination/'work',a.input,a.output)
+   else:
+    need(a.input is None and a.first is not None and a.second is not None and a.grant=='stdlib-pair-stream','E_SCOPE','explicit two-role file scope required');r=adapter.run_live(project,pp,a.case,a.grant,destination/'work',a.first,a.second,a.output)
  finally:project.close()
  print(json.dumps(r,ensure_ascii=False))
 if __name__=='__main__':

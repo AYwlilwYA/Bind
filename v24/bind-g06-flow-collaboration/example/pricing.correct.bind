@@ -1,0 +1,10 @@
+def verified_price(price: i64) -> i64:
+    return authoritative_source(price)
+
+def cached_price(price: i64) -> i64:
+    return cache_source(price)
+
+def select_price(price: i64, live_required: bool) -> i64:
+    if live_required:
+        return verified_price(price)
+    return cached_price(price)

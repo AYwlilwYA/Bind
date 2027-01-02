@@ -1,0 +1,8 @@
+case("live_order", stock_level=2, account_level=1, audit_level=2, quantity_text="3", unit_price=7, live_required=True, expected=21)
+case("cached_order", stock_level=2, account_level=1, audit_level=2, quantity_text="4", unit_price=5, live_required=False, expected=20)
+case("live_zero_price", stock_level=1, account_level=1, audit_level=2, quantity_text="2", unit_price=0, live_required=True, expected=0)
+case("stock_denied", stock_level=-1, account_level=1, audit_level=2, quantity_text="3", unit_price=7, live_required=True, expected=-10)
+case("account_denied", stock_level=2, account_level=0, audit_level=2, quantity_text="3", unit_price=7, live_required=True, expected=-20)
+case("audit_denied", stock_level=2, account_level=1, audit_level=1, quantity_text="3", unit_price=7, live_required=True, expected=-30)
+case("bad_quantity", stock_level=2, account_level=1, audit_level=2, quantity_text="x", unit_price=7, live_required=True, expected=-40)
+case("zero_quantity", stock_level=2, account_level=1, audit_level=2, quantity_text="0", unit_price=7, live_required=False, expected=-50)

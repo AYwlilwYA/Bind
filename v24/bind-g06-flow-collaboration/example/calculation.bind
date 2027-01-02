@@ -1,0 +1,2 @@
+def compute_total(quantity: i64, price: i64) -> i64:
+    return quantity * price

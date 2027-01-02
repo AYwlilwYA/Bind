@@ -113,3 +113,32 @@ PROJECT 必须原本不存在。原独立规则实际全部通过后，才建立
 独立预期是 {"count":2,"total":19}。八个事前独立案例还涉及 Unicode、仅表头、重复 SKU、负数、非法数字、错误表头、坏引号；错误案例不发布任何新文件。
 
 这只是有界同步文件工程的真实局部能力：四个既有依赖锁定、两个精确 file cursor imports，有限业务案例、稳定标量叶修改、独立本地文件 core。尚未接入默认纯 source-local 工作区或正式 native 安装，未支持任意 provider、动态/并发宿主文件语义，也不宣称有限 Gate 覆盖所有可能输入。
+
+## 5. 真正两个文件：计划库存与实际库存对账
+
+同一个本地源码构建的文件 core 已有独立两角色 cursor。本入口增加明确选择 --provider pair，不增加语言核心语义或替换已有单输入工程。两种工程使用同一个原 Project、图身份/CAS 与独立规则框架，但各自有精确、不同的宿主权限、源锁和本地 Pin；不可自动互换。
+
+打开 reconcile.bind 和 reconcile.rules.json，这是独立合成库存对账草案及规则。程序分别通过原确定的 First/Second 读取计划与实际两个输入，使用既有 CSV/整数/JSON 库做总量差异，并写报告。七条事前独立案例包括：正常、交换意图（独立另外批准的反向案例）、Unicode 引号 SKU、计划数量错误、实际重复 SKU、只有表头、两个各 5KB 以上的跨读取块文件。
+
+用一个原本不存在的 PROJECT 路径，新建双角色工程。前面同一 pf 函数仍可用：
+
+    PROJECT="$HOME/BindPairInventory-New"
+    DRAFT_SHA="$(sha256sum "$TOOL/reconcile.bind" | cut -d' ' -f1)"
+    RULES_SHA="$(sha256sum "$TOOL/reconcile.rules.json" | cut -d' ' -f1)"
+    pf --provider pair init --text-source "$TOOL/reconcile.bind" \
+      --approved-draft-sha256 "$DRAFT_SHA" \
+      --policy "$TOOL/reconcile.rules.json" --approved-rules-sha256 "$RULES_SHA" \
+      --package Local.PairInventory --entry reconcile
+
+建项全部独立 Gate 通过后才获得本地 r1 Pin。准备两个自己合成的独立批准角色文件：
+
+    printf 'sku,quantity\nA,5\nB,3\n' > "$PROJECT/work/planned.csv"
+    printf 'sku,quantity\nA,4\nB,10\n' > "$PROJECT/work/actual.csv"
+    pf --provider pair run --pin pin.json --case normal \
+      --first planned.csv --second actual.csv --output delta.json \
+      --grant stdlib-pair-stream
+    cat "$PROJECT/work/delta.json"
+
+实际得到 {"actual":14,"delta":6,"planned":8}。计划与实际不能调换：如果仍选 normal 案例，交换输入被独立角色 SHA 和字节检查拒绝；不能把同一个文件或两个指向同一 inode 的文件作为两角色。每次执行原 provider 实际建立两份密封快照、两个独立读取 cursor，原 checked IR 必须正好包含三个已知外部 ABI：read_first/read_second/write_next；没有图内文件路径、任意宿主权限或 Python 业务逻辑替代。两份文件分别在独立角色受控捕获，不承诺两个文件在物理同一瞬间读取。
+
+仍可按第三节同样的 nodes、preview、commit 操作显式 --provider pair 的工程。稳定节点属于实际 pair 图，不借用单文件 Pin。双输入已批准的业务案例只在原 Gate 全部通过后才由原 Project CAS 接受新 revision；旧 pin 和破坏业务的图修改照原规则拒绝。实际跨块案例计划 5252 字节、实盘 5253 字节，各发生三次真实读取，计划总量 2080、实盘 2144、差 64（输出 41 字节）；两个密封角色快照和 source/checked IR 结果严格一致。实际把 total_csv 内 CSV 限额从 65536 改为 32768，稳定节点保持、原 CAS 接受 r2，旧 Pin 拒绝，跨块结果不变；随后数量上限错误改为 1 被独立 Gate E_VALIDATOR 拒绝，HEAD 仍为 r2。合法跨块读取与现场输出是实际的原 provider 能力，当前两个输入各最大 65536 字节，并且只运行那些事前独立批准的有限案例。不能因此宣称开放任意文件系统、多输入任意并发、原生编译或无限流式处理。

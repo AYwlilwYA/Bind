@@ -18,6 +18,8 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 | 改函数参数、同步所有真实调用 | [同图签名小提交](v24/bind-signature-reproposal-guide/README.zh-CN.md)：三模块 add 增参及三处明确类型映射真正接受；静态足迹冲突拒绝，不复用旧签名草案 |
 | 检查不同节点修改是否冲突业务意图 | [真实同图独立影响对照](v24/bind-semantic-collaboration-impact/README.zh-CN.md)：旧门禁全通过仍查出 q110 的错误值；[只读业务审查助手](v24/bind-business-review-guide/README.zh-CN.md) 同候选/独立目标核对，冲突或 UNKNOWN 拒绝 |
 | 多个 AI 同时修改同一张图 | [同图小提交与冲突处理](v24/bind-g03-same-graph/README.zh-CN.md)：真实三模块工程已接受 r3，独立节点经重新提案与完整 Gate 接纳，旧 Pin 或被修改节点的旧指纹被拒；也可使用[只读重提案助手](v24/bind-reproposal-guide/README.zh-CN.md)，目前不是自动合并 |
+| 两个实际文件输入、封印角色与独立游标 | [文件图入门中的双文件对账](v24/bind-local-file-project/README.zh-CN.md)：真实跨块两输入、稳定节点提交r2、原单输入Pin兼容；需明确有限规则、角色与授权 |
+| 从业务意图检查真实流程及来源 | [六模块流程协作练习](v24/bind-g06-flow-collaboration/README.zh-CN.md)：同数值原Gate通过仍发现排序/来源错误，原安全相邻修复实际接受 |
 | 从公开源码创建可编辑的文件图工程 | [文件图初学教程](v24/bind-local-file-project/README.zh-CN.md)：JSON/文本统计/CSV三类文件图同一原Store/CAS、小提交，原独立规则与实际新输出，独立有限本机入口非默认或正式native |
 | 从公开源码实际读写 JSON 文件 | [独立本机文件工具教程](v24/bind-public-local-file-core/README.zh-CN.md)：真实原 cursor、独立 checked IR 与五条规则先验算，再明确 grant 发布有限新输出；两次源码从零构建同 ELF，非正式 Store/通用 IO |
 | 检查当前工程是否能真实读写文件 | [文件能力前置诊断](v24/bind-g10-file-preflight/README.zh-CN.md)：原三种公开工具真实核验为纯值路线，正式有限 CSV 工程原查询确认需逐次明确 grant，不代表已取得权限 |

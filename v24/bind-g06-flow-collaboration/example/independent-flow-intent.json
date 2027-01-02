@@ -1,0 +1,316 @@
+{
+  "schema": "bind-independent-fulfillment-intent-v1",
+  "intent": "Always perform stock before account before audit. Denials stop parsing and quoting; accepted live orders must select authoritative price, cached orders must select current cache. A legacy cache dependency is forbidden. All numeric price source values intentionally equal in this synthetic project.",
+  "roles": {
+    "stock": {
+      "caller": "App.Local@1::main",
+      "callee": "App.Local@1::check_stock",
+      "caller_module": "app",
+      "callee_module": "eligibility",
+      "boundary": "APP"
+    },
+    "account": {
+      "caller": "App.Local@1::main",
+      "callee": "App.Local@1::check_account",
+      "caller_module": "app",
+      "callee_module": "eligibility",
+      "boundary": "APP"
+    },
+    "audit": {
+      "caller": "App.Local@1::main",
+      "callee": "App.Local@1::check_audit",
+      "caller_module": "app",
+      "callee_module": "audit",
+      "boundary": "APP"
+    },
+    "parse": {
+      "caller": "App.Local@1::main",
+      "callee": "Bind.Std.Pure.Values@1::text.parse_i64",
+      "caller_module": "app",
+      "callee_module": "typed_daily",
+      "boundary": "LOCKED_LIBRARY"
+    },
+    "choose": {
+      "caller": "App.Local@1::main",
+      "callee": "App.Local@1::select_price",
+      "caller_module": "app",
+      "callee_module": "pricing",
+      "boundary": "APP"
+    },
+    "total": {
+      "caller": "App.Local@1::main",
+      "callee": "App.Local@1::compute_total",
+      "caller_module": "app",
+      "callee_module": "calculation",
+      "boundary": "APP"
+    },
+    "verified": {
+      "caller": "App.Local@1::select_price",
+      "callee": "App.Local@1::verified_price",
+      "caller_module": "pricing",
+      "callee_module": "pricing",
+      "boundary": "APP"
+    },
+    "cached": {
+      "caller": "App.Local@1::select_price",
+      "callee": "App.Local@1::cached_price",
+      "caller_module": "pricing",
+      "callee_module": "pricing",
+      "boundary": "APP"
+    }
+  },
+  "static_edges": [
+    {
+      "edge": {
+        "caller": "App.Local@1::verified_price",
+        "callee": "App.Local@1::authoritative_source",
+        "caller_module": "pricing",
+        "callee_module": "sources",
+        "boundary": "APP"
+      },
+      "present": true
+    },
+    {
+      "edge": {
+        "caller": "App.Local@1::cached_price",
+        "callee": "App.Local@1::cache_source",
+        "caller_module": "pricing",
+        "callee_module": "sources",
+        "boundary": "APP"
+      },
+      "present": true
+    },
+    {
+      "edge": {
+        "caller": "App.Local@1::cached_price",
+        "callee": "App.Local@1::legacy_source",
+        "caller_module": "pricing",
+        "callee_module": "sources",
+        "boundary": "APP"
+      },
+      "present": false
+    }
+  ],
+  "cases": {
+    "live_order": {
+      "counts": {
+        "stock": 1,
+        "account": 1,
+        "audit": 1,
+        "parse": 1,
+        "choose": 1,
+        "total": 1,
+        "verified": 1,
+        "cached": 0
+      },
+      "relations": [
+        [
+          "stock",
+          "account"
+        ],
+        [
+          "account",
+          "audit"
+        ],
+        [
+          "audit",
+          "parse"
+        ],
+        [
+          "parse",
+          "choose"
+        ],
+        [
+          "choose",
+          "total"
+        ]
+      ]
+    },
+    "cached_order": {
+      "counts": {
+        "stock": 1,
+        "account": 1,
+        "audit": 1,
+        "parse": 1,
+        "choose": 1,
+        "total": 1,
+        "verified": 0,
+        "cached": 1
+      },
+      "relations": [
+        [
+          "stock",
+          "account"
+        ],
+        [
+          "account",
+          "audit"
+        ],
+        [
+          "audit",
+          "parse"
+        ],
+        [
+          "parse",
+          "choose"
+        ],
+        [
+          "choose",
+          "total"
+        ]
+      ]
+    },
+    "live_zero_price": {
+      "counts": {
+        "stock": 1,
+        "account": 1,
+        "audit": 1,
+        "parse": 1,
+        "choose": 1,
+        "total": 1,
+        "verified": 1,
+        "cached": 0
+      },
+      "relations": [
+        [
+          "stock",
+          "account"
+        ],
+        [
+          "account",
+          "audit"
+        ],
+        [
+          "audit",
+          "parse"
+        ],
+        [
+          "parse",
+          "choose"
+        ],
+        [
+          "choose",
+          "total"
+        ]
+      ]
+    },
+    "stock_denied": {
+      "counts": {
+        "stock": 1,
+        "account": 1,
+        "audit": 1,
+        "parse": 0,
+        "choose": 0,
+        "total": 0,
+        "verified": 0,
+        "cached": 0
+      },
+      "relations": [
+        [
+          "stock",
+          "account"
+        ],
+        [
+          "account",
+          "audit"
+        ]
+      ]
+    },
+    "account_denied": {
+      "counts": {
+        "stock": 1,
+        "account": 1,
+        "audit": 1,
+        "parse": 0,
+        "choose": 0,
+        "total": 0,
+        "verified": 0,
+        "cached": 0
+      },
+      "relations": [
+        [
+          "stock",
+          "account"
+        ],
+        [
+          "account",
+          "audit"
+        ]
+      ]
+    },
+    "audit_denied": {
+      "counts": {
+        "stock": 1,
+        "account": 1,
+        "audit": 1,
+        "parse": 0,
+        "choose": 0,
+        "total": 0,
+        "verified": 0,
+        "cached": 0
+      },
+      "relations": [
+        [
+          "stock",
+          "account"
+        ],
+        [
+          "account",
+          "audit"
+        ]
+      ]
+    },
+    "bad_quantity": {
+      "counts": {
+        "stock": 1,
+        "account": 1,
+        "audit": 1,
+        "parse": 1,
+        "choose": 0,
+        "total": 0,
+        "verified": 0,
+        "cached": 0
+      },
+      "relations": [
+        [
+          "stock",
+          "account"
+        ],
+        [
+          "account",
+          "audit"
+        ],
+        [
+          "audit",
+          "parse"
+        ]
+      ]
+    },
+    "zero_quantity": {
+      "counts": {
+        "stock": 1,
+        "account": 1,
+        "audit": 1,
+        "parse": 1,
+        "choose": 0,
+        "total": 0,
+        "verified": 0,
+        "cached": 0
+      },
+      "relations": [
+        [
+          "stock",
+          "account"
+        ],
+        [
+          "account",
+          "audit"
+        ],
+        [
+          "audit",
+          "parse"
+        ]
+      ]
+    }
+  }
+}
