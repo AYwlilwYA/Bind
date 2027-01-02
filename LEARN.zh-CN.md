@@ -4,23 +4,49 @@
 
 ## 1. 准备工具（只需一次）
 
-需要 Linux x86-64（Windows 可用合适的 WSL2）、完整 Git、Python 3.11+、GCC/G++ 14.2、交互终端，以及至少 2 GiB 可用空间。在终端中执行：
+需要 Linux x86-64（Windows 可用合适的 WSL2）、完整 Git、Python 3.11+、交互终端，以及至少 2 GiB 可用空间。公开构建实测使用 GCC/G++ 14.2，还需要 `make`、`/bin/sh`、`patch`，以及 zlib 的开发头文件与静态库（`zlib.h` 和 `libz.a`）。只有 zlib 运行库不够。
+
+如果使用 Debian 13（amd64）且缺少这些编译依赖，可以按需通过 Debian 的系统包管理器安装：
+
+```bash
+sudo apt install gcc-14 g++-14 make patch zlib1g-dev
+```
+
+这是可选的手动安装命令，需要你自行决定是否执行；学习工具不会替你安装软件。Debian 13 的 `/bin/sh` 通常已经由 `dash` 提供，不要为了 Bind 修改它。其他发行版请使用对应的开发包。Debian 官方说明：[GCC 14](https://packages.debian.org/trixie/gcc-14)、[G++ 14](https://packages.debian.org/trixie/g%2B%2B-14)、[make](https://packages.debian.org/trixie/make)、[patch](https://packages.debian.org/trixie/patch)、[dash](https://packages.debian.org/trixie/dash)、[zlib 开发包文件](https://packages.debian.org/trixie/amd64/zlib1g-dev/filelist)。
+
+先确认实际使用的编译器与上述依赖，不必修改系统默认的 gcc 命令：
 
 ```bash
 git clone https://github.com/AYwlilwYA/Bind.git
 cd Bind
-python3 -I -S -B learn.py --directory "$HOME/BindLearn" setup
+LEARN="$HOME/BindLearn"
+/usr/bin/gcc-14 --version
+/usr/bin/g++-14 --version
+test -x /bin/sh && test -x /usr/bin/make && test -x /usr/bin/patch && echo "构建工具 OK"
+test -r /usr/include/zlib.h && test -r "$(/usr/bin/gcc-14 -print-file-name=libz.a)" && echo "zlib 开发文件 OK"
+df -h "$HOME"
 ```
 
-该命令从已核验的公开源码构建本机核心、检查兼容用例和源码身份，不安装正式工具包，也不会替你批准任何程序。构建需要一些时间。如果空间不足或编译器不合适，它会明确停止；不跳过真实构建检查。目录必须全新，请勿覆盖已有项目。
+确认两个编译器均为 14.2、两项检查都显示 OK、所在磁盘至少还有 2 GiB 可用空间后，再执行：
+
+```bash
+python3 -I -S -B learn.py --directory "$LEARN" setup \
+  --cc /usr/bin/gcc-14 --cxx /usr/bin/g++-14
+```
+
+如果你的 GCC 14.2 安装为没有版本后缀的 `/usr/bin/gcc` 和 `/usr/bin/g++`，请先运行这两个程序的 `--version`，确认版本，再把 setup 的两个路径换成实际路径。即使已经安装 GCC 14，也不要假定系统默认的 `gcc` 就是 14.2。本次没有验证其他编译器版本。如果找不到合适的编译器，先安装发行版提供的对应版本，不要改系统默认链接。
+
+该命令从已核验的公开源码构建本机核心、检查兼容用例和源码身份，不安装正式工具包，也不会替你批准任何程序。构建需要一些时间。只有看到 `Learning tools ready` 和 `ok: true` 后才进入下一步。
+
+**如果准备失败：** 先阅读输出的 `code` 和 `error`；检查编译器版本、构建工具、zlib 开发文件、磁盘空间和路径。如失败发生在实际构建中，已有的 `$LEARN/compiler/logs/build.stderr` 和 `build.stdout` 可以用于排查。失败可能留下当次目录，这是为了保留证据，不需要删除或覆盖。修正问题后，设置 `LEARN="$HOME/BindLearn2"` 指向另一个全新目录，再执行同一 `setup` 命令。后续所有命令都用 `$LEARN`，不需要换回失败目录。若重新打开终端，请重新设置这个变量。
 
 ## 2. 第一个程序：你好，Bind
 
 ```bash
-python3 -I -S -B learn.py --directory "$HOME/BindLearn" new hello
+python3 -I -S -B learn.py --directory "$LEARN" new hello
 ```
 
-打开 `$HOME/BindLearn/hello/main.bind`。内容只有两行：
+打开 `$LEARN/hello/main.bind`。内容只有两行：
 
 ```bind
 def main(message: text) -> text:
@@ -41,74 +67,85 @@ case("empty", message="", expected="")
 下面先检查，再由你明确接受这些规则：
 
 ```bash
-python3 -I -S -B learn.py --directory "$HOME/BindLearn" plan hello
-python3 -I -S -B learn.py --directory "$HOME/BindLearn" accept hello --accept-reviewed-rules
-python3 -I -S -B learn.py --directory "$HOME/BindLearn" run hello --message "Hello, Bind!"
+python3 -I -S -B learn.py --directory "$LEARN" plan hello
+python3 -I -S -B learn.py --directory "$LEARN" accept hello --accept-reviewed-rules
+python3 -I -S -B learn.py --directory "$LEARN" run hello --message "Hello, Bind!"
 ```
 
 只在检查通过、且你认可这些规则后执行 accept。最后应看到结果 `"Hello, Bind!"`。你也可以把最后的文字换成自己的名字。
 
-## 3. 自己写一个加法程序
+## 3. 自己改变程序的行为
 
 ```bash
-python3 -I -S -B learn.py --directory "$HOME/BindLearn" new sum
+python3 -I -S -B learn.py --directory "$LEARN" new sum
 ```
 
-打开 `$HOME/BindLearn/sum/main.bind`，试着自己写这两行（保留缩进）：
+打开 `$LEARN/sum/main.bind`。工具先给出一个最小的加法草案。现在不是直接运行它，而是让你亲手改变程序的行为：把第二行的加号改成乘号，保存这两行（保留缩进）：
 
 ```bind
 def main(a: i64, b: i64) -> i64:
-    return a + b
+    return a * b
 ```
 
-这里 a、b 是两个整数，i64 指定它们的类型。return 后面是程序要返回的计算结果。
+这里 a、b 是两个整数，i64 指定它们的类型。return 后面是计算结果。你刚刚改变了程序，从加法变成乘法。
 
-`rules.bind` 中有三条独立检查，例如输入 2 和 3，期望 5。你也可以在未接受的草案中增加自己的输入及数学上正确的期望值，再计划：
+**先算规则，再运行程序。** 打开同目录的 `rules.bind`。原来验证的是加法，因此不能原样接受。把三条规则全部换成下面四条。比如 2 × 3 是 6，−4 × 7 是 −28；最后一条是新增的独立例子：
+
+```bind
+case("two_times_three", a=2, b=3, expected=6)
+case("negative_times", a=-4, b=7, expected=-28)
+case("zero", a=0, b=0, expected=0)
+case("my_case", a=4, b=5, expected=20)
+```
+
+你也可以把最后一条例子换成自己选择的两个数，先在纸上算好结果，再独立写入 expected。这些规则由你写，不由工具看运行结果后自动改成通过。
+
+保存两个文件，再进行首次审查：
 
 ```bash
-python3 -I -S -B learn.py --directory "$HOME/BindLearn" plan sum
-python3 -I -S -B learn.py --directory "$HOME/BindLearn" accept sum --accept-reviewed-rules
-python3 -I -S -B learn.py --directory "$HOME/BindLearn" run sum --a 23 --b 19
+python3 -I -S -B learn.py --directory "$LEARN" plan sum
+python3 -I -S -B learn.py --directory "$LEARN" accept sum --accept-reviewed-rules
+python3 -I -S -B learn.py --directory "$LEARN" run sum --a 23 --b 19
 ```
 
-预期结果是 42。换成自己想计算的两个整数试试。现在你已经能够写、检查和运行自己的第一个程序了。
+只有在独立规则是你认可的情况下才执行 accept。23 × 19 的预期结果是 437。换成自己想算的两个整数试试。现在你已经亲手改变程序的行为、独立规定正确结果，并让 Bind 检查和运行了它。
 
 ## 4. 为什么 Bind 和普通文本编程不同（可选）
 
 接受草案后，真正的程序保存在程序图中。文本是入口，不是需要 AI 反复重写的真相来源。先看图结构：
 
 ```bash
-python3 -I -S -B learn.py --directory "$HOME/BindLearn" graph sum
+python3 -I -S -B learn.py --directory "$LEARN" graph sum
 ```
 
-这个命令只显示定义、端口和稳定节点编号。原来的加法程序保持简单，不修改它。下面另建一个**可选的图编辑练习**：
+这个命令只显示定义、端口和稳定节点编号。你的乘法练习保持简单，不修改它。下面另建一个**可选的图编辑练习**：
 
 ```bash
-python3 -I -S -B learn.py --directory "$HOME/BindLearn" new edit
-python3 -I -S -B learn.py --directory "$HOME/BindLearn" plan edit
-python3 -I -S -B learn.py --directory "$HOME/BindLearn" accept edit --accept-reviewed-rules
-python3 -I -S -B learn.py --directory "$HOME/BindLearn" graph edit
+python3 -I -S -B learn.py --directory "$LEARN" new edit
+python3 -I -S -B learn.py --directory "$LEARN" plan edit
+python3 -I -S -B learn.py --directory "$LEARN" accept edit --accept-reviewed-rules
+python3 -I -S -B learn.py --directory "$LEARN" graph edit
 ```
 
-这个新练习计算 `a + b + 0 * 17`，也就是原来的加法（乘以零的部分不影响结果）。它有相同的三条独立加法规则，先检查并接受。现在故意把乘数 0 改成 1：
+这个新练习计算 `a + b + 0 * 17`，也就是原来的加法（乘以零的部分不影响结果）。它有独立的三条加法规则，先检查并接受。现在故意把乘数 0 改成 1：
 
 ```bash
-python3 -I -S -B learn.py --directory "$HOME/BindLearn" edit-preview edit --kind wrong
-python3 -I -S -B learn.py --directory "$HOME/BindLearn" edit-commit edit --kind wrong --accept-example-edit
+python3 -I -S -B learn.py --directory "$LEARN" edit-preview edit --kind wrong
+python3 -I -S -B learn.py --directory "$LEARN" edit-commit edit --kind wrong --accept-example-edit
 ```
 
 这个局部修改能通过类型检查，但会让结果多出 17，所以原来的独立规则会拒绝（E_VALIDATOR），程序仍保持原来版本。再把乘以零的 17 改成 18；结果不变，门禁应允许一个新版本：
 
 ```bash
-python3 -I -S -B learn.py --directory "$HOME/BindLearn" edit-preview edit --kind neutral
-python3 -I -S -B learn.py --directory "$HOME/BindLearn" edit-commit edit --kind neutral --accept-example-edit
-python3 -I -S -B learn.py --directory "$HOME/BindLearn" run edit --a 23 --b 19 --pin "$HOME/BindLearn/edit/neutral-next-pin.json"
+python3 -I -S -B learn.py --directory "$LEARN" edit-preview edit --kind neutral
+python3 -I -S -B learn.py --directory "$LEARN" edit-commit edit --kind neutral --accept-example-edit
+python3 -I -S -B learn.py --directory "$LEARN" run edit --a 23 --b 19 --pin "$LEARN/edit/neutral-next-pin.json"
 ```
 
 接受修改后，要使用新版本票据 Pin。旧票据不再能操作当前版本。这不是证明所有输入正确：只有你实际写下并通过的独立规则提供有限的验证证据。不要删除票据、改数据库或绕过规则。
 
 已经拥有**自己此前实际构建、可信的本机核心证明**时，可以使用 setup 的 `--existing-attestation` 和 `--existing-attestation-sha256` 参数，避免重复构建。必须使用真实构建时的 attestation.json 及自己审阅的 SHA-256；学习工具仍核验 97 个原始构建输入，原检查器也会核验核心。不要从不可信网络下载证明或编造 SHA。
 
-**实际验证范围：** 启动器从公开 Git 全新投影 513 个精确源码文件，复用自己此前真实构建的本机核心，完成 26 次实际操作（11 次独立规则检查、5 次保存后运行），包括问候语、自己的加法结果 42、错误修改拒绝及正确小修改提交。默认新建核心沿用此前真实验证过的构建器；本次启动器复验没有重复全量核心构建。
+**实际验证范围：** 启动器从公开 Git 全新投影 513 个精确源码文件，复用自己此前真实构建的本机核心，已完成 Hello、加法和图编辑的 26 次实际操作（11 次独立规则检查、5 次保存后运行）。另一次新练习按本页步骤将加法草案改成乘法，先独立填写 4 条规则再审查接受，9 次实际操作全部符合预期，保存后运行得到 437、20 和 −28。默认新建核心沿用此前真实验证过的构建器；这两次启动器复验均没有重复全量核心构建。
 
 本页介绍公开源码学习路线，不含正式安装或原生/宿主授权。正式接口、版本历史、构建详情与内部测试记录另见开发文档，不需要先阅读它们才能开始学习。
