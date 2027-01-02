@@ -16,7 +16,7 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 | 两家独立库与跨Core源码接收 | [包依赖与本机重新验证](v24/bind-package-source-receive-research/README.zh-CN.md)，旧安装保护不变，源码候选实际40次，独立公开投影待复验 |
 | 本机自动分支组合探索 | [真实本机 CLI](v24/bind-v176-source-local-branch/README.zh-CN.md)，有界源/IR对照、预算未知明确显示，真实公开重投影已实际复验 |
 | 本机静态调用定位 | [调用跳转、反向引用、逐级返回](v24/bind-v176-source-local-call-navigation/README.zh-CN.md)，真实只读HTTP/CLI与模拟DOM，不是实际执行流 |
-| 本机私有参数显示名 | [改变显示名，保留ABI/PortID](v24/bind-v175-private-port-display/README.zh-CN.md)，源候选实际52操作，公开投影复验待完成 |
+| 本机私有参数显示名 | [改变显示名，保留ABI/PortID](v24/bind-v175-private-port-display/README.zh-CN.md)，真实公开投影实际52操作及独立check/translate一致 |
 | 本机图形逐调用签名 | [明确各调用点的输入，不写JSON](v24/bind-v177-source-local-explicit-site-studio/README.zh-CN.md)，实际原Gate、HTTP/CLI与模拟DOM通过 |
 | 本机签名按调用点联动 | [每个调用点明确不同参数来源](v24/bind-v174-explicit-site-signature/README.zh-CN.md)，真实公开重投影及实际59次操作通过 |
 | 本机直接更改比较符号 | [图形比较编辑](v24/bind-v175-source-local-comparator-studio/README.zh-CN.md)，原身份及操作数保留，真实 HTTP/CLI 与模拟 DOM |

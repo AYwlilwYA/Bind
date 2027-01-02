@@ -5,7 +5,7 @@
 ## 图开发和实际工具
 
 - **[在图工作台给各调用点分别选参数](v24/bind-v177-source-local-explicit-site-studio/README.zh-CN.md)**：无需手写 JSON，原真实调用点与端口明确选择；61项实际HTTP/CLI和独立模拟DOM通过。
-- **[参数显示名称变化，调用与ABI不变](v24/bind-v175-private-port-display/README.zh-CN.md)**：四份真实人类投影同步更新，原IR及稳定身份不变，候选实测通过；公开投影复验待完成。
+- **[参数显示名称变化，调用与ABI不变](v24/bind-v175-private-port-display/README.zh-CN.md)**：四份真实人类投影同步更新，原IR及稳定身份不变，真实公开重投影及52次实际复验通过。
 - **[本机自动找未测试的分支组合](v24/bind-v176-source-local-branch/README.zh-CN.md)**：正常 source-local CLI 已在两独立项目实际探索，原规则与图不变；真实公开重投影与9次CLI复验已通过，尚非正式安装。
 - **[从调用跳转定义，再返回原节点](v24/bind-v176-source-local-call-navigation/README.zh-CN.md)**：只读静态调用定位、真实反向调用表；41项HTTP/CLI和独立模拟DOM实际通过，不是实际运行流。
 - **[在图上直接更改比较符号](v24/bind-v175-source-local-comparator-studio/README.zh-CN.md)**：原运算两边和所有稳定节点身份不变，原业务规则拒绝错误比较；实际HTTP/CLI及模拟DOM通过。
@@ -33,6 +33,8 @@
 - **[语言速查](LANGUAGE-REFERENCE.md)**：实际支持的类型、运算、函数、循环、容器和边界规则。
 
 ## 实际功能练习与示例
+
+- [C 固定数组循环扫描、库存更新与提前退出](v24/bind-v176-c-array-scan/README.zh-CN.md)：真实三文件 AST 双向转换及完整数组状态独立对照；源码预览，不是任意C/指针兼容。
 
 - **[两家独立库如何共用依赖与重新验证源码](v24/bind-package-source-receive-research/README.zh-CN.md)**：明确版本并存、共享库同哈希复用、冲突不覆盖；本机源接收重新检查，不迁移或伪造原证明，实际40次验证。公开独立投影待复验。
 

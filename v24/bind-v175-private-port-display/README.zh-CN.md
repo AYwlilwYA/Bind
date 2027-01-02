@@ -10,18 +10,19 @@
 
 这是**参数显示名称**变更，不是删除旧参数再建一个，也不是重命名函数的实际 DefID/导出 ABI。普通本机锁定项目的函数定义显示改名属于另一套历史生命周期元数据，本页未增加或假称支持它。
 
-本页同源合并候选已用真实本机开发核心实测：10 模块、两份锁定标准库、两版各 16 条原独立业务规则、5 次保存运行，52 个操作均达到预期。另有原公开 V174 的 11 项真实复现：原普通 source-local 拒绝改名，原文本投影可用。此次候选的实际原 checked IR 和 lowered transport 全字节一致，四份真实人类文本投影只修改相应标签/ABI 注释及版本头。公开 Git 的重新投影与实际复验将在发布后另做，不把合并候选当成公开重构建。不是新正式安装或新核心。
+本页同源合并候选已用真实本机开发核心实测：10 模块、两份锁定标准库、两版各 16 条原独立业务规则、5 次保存运行，52 个操作均达到预期。另有原公开 V174 的 11 项真实复现：原普通 source-local 拒绝改名，原文本投影可用。此次候选的实际原 checked IR 和 lowered transport 全字节一致，四份真实人类文本投影只修改相应标签/ABI 注释及版本头。公开提交 `a1284d90dc2ce4c8b31ab65446d4b445e23376ea` 已从真正完整 Git 克隆重新投影到独立新目录，513 文件及两份公开库身份逐一核验。使用此前真实本机构建的 V168 核心（97 个原构建输入完全一致）完整复验本页 52 个实际操作：两版各 16 条原独立业务规则、5 次保存运行、14 项预期拒绝、4 份真实文本投影全部符合预期。额外独立使用原核心重跑两个版本的 check/translate，29,816 字节原 lowered transport 与 88,803 字节实际 checked IR 逐字节相同，两份 check 回执都与原接受 Gate 完全一致。不宣称新正式安装、原生范围或重新编译核心。
 
 ## 1. 获得工具，建立练习（已有工程可跳过初始化）
 
 先按 [V174 公开学习入口](../bind-v174-explicit-site-signature/README.zh-CN.md) 取得实际本机核心 attestation 和确切公开 V174 源码投影。已有真实本机核心不必再次编译，原 97 个构建输入没有改变。
 
-REPO、V174、V175、ATT、ROOT 是实际绝对路径。V175 是尚不存在的目录。PUBLISHED_V175_COMMIT 必须是已公开且包含本目录的完整提交哈希。
+REPO、V174、V175、ATT、ROOT 是实际绝对路径。V175 是尚不存在的目录。下面固定为已公开且通过真实复验的提交。
 
 ```bash
 set -eu
 set -C
 export PYTHONDONTWRITEBYTECODE=1
+PUBLISHED_V175_COMMIT=a1284d90dc2ce4c8b31ab65446d4b445e23376ea
 python3 -I -S -B "$REPO/v24/bind-v175-private-port-display/projector.py" \
   --checkout "$REPO" --base-projection "$V174" \
   --overlay-commit "$PUBLISHED_V175_COMMIT" --directory "$V175"

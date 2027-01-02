@@ -125,7 +125,7 @@
 
 - G07：[正常本机只读分支探索 CLI](../bind-v176-source-local-branch/README.zh-CN.md) 已真实接通同一接受图、原本机核心与独立IR。八函数六模块四规则的实际例子48模型类，其中12预算UNKNOWN，新实际见证204、70步，原图与IR一致且独立参考缺失仍UNKNOWN；旧Pin/轨迹不全/不支持图明确拒绝或未知。真实完整公开投影9条CLI复验通过，非正式安装。
 
-- G03：[私有参数显示名](../bind-v175-private-port-display/README.zh-CN.md)，真实十模块两库源候选52操作、原Gate16×2与5保存运行，只有显示字段改变，原ABI/PortID、完整IR/三调用及求值顺序不动，4份投影视图同步。公开投影复验待完成，不支持任意DefID改名。
+- G03：[私有参数显示名](../bind-v175-private-port-display/README.zh-CN.md)，真实十模块两库源候选52操作、原Gate16×2与5保存运行，只有显示字段改变，原ABI/PortID、完整IR/三调用及求值顺序不动，4份投影视图同步。真实公开重投影52次完整复验及独立IR字节对照通过，不支持任意DefID改名。
 - G11：[C 保护分支条件返回](../bind-v175-c-guard-return/README.zh-CN.md)，实际三TU/57定义域两版、228次源与独立IR、342个GCC/UBSan输出及8次UB拒绝，稳定叶改动和双版AST反向重导入一致。初次摘要脚本错误保留，独立逐记录复审通过；源码预览非完整C或正式安装。
 
 ### V177 公开源码进展（正式工具包仍为 V169）
@@ -133,3 +133,5 @@
 - G03/G13：[图形逐调用点签名面板](../bind-v177-source-local-explicit-site-studio/README.zh-CN.md)，61次实际HTTP/CLI与独立模拟DOM，原三调用和六旧实参保留，错误同型业务值拒绝，正确r2原16规则通过；Bool/text/unit仅实际预览，不宣称这些提交或真实浏览器。
 
 - G12：[多库间接依赖及跨Core源接收](../bind-package-source-receive-research/README.zh-CN.md)，真实 V176 公开底重锚后40命令，两个独立订单工程Gate4×2/保存5×2，128行数值一致；同坐标改内容拒绝，旧正式归档直接本机安装仍 E_LIBRARY_LOCK。新路线产生独立本机静态复验归档，不执行、安装、授予权限或冒充原发布者。独立公开投影待复验，非正式目录。
+
+- G11：[C 固定数组扫描与提前退出](../bind-v176-c-array-scan/README.zh-CN.md)，真实三TU bounded for/break、原Gate7两版与稳定N121改动，216个C标量/144次Bind源IR，额外108个C完整结构状态与144个Bind完整状态对照，旧V167样例保持；越界或不支持step/index/continue明确拒绝。源码预览，不是通用C/机器指针。
