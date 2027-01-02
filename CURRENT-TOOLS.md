@@ -10,12 +10,13 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 | 完全零基础，从 Hello 到自己编写程序 | [新手第一课](LEARN.zh-CN.md)：公开 V178 统一源码一条命令学习入口；真实 Git 七阶段、515 文件，35+9 次实际复验；复用既有真实本机核，不是新正式安装 |
 | 第一次写程序或修改一个节点 | [零基础教程](v24/START-HERE.zh-CN.md) |
 | AI 了解图、定位节点、提出小提交 | [AI 操作入口](AI-START.md) / [机器可读路线](AI-ROUTES.json) |
-| 只取得 GitHub 源码 | [真实公开 V167 源码学习、本机构建](v24/bind-v167-public-source-learning/README.zh-CN.md)（非正式安装）；[V165 从零入门](v24/bind-v165-public-source-learning/README.zh-CN.md) |
+| 只取得 GitHub 源码 | [统一学习入口](LEARN.zh-CN.md)（非正式安装） |
 | 已有工具包，需要查看自己工程支持什么 | 使用实际版本的 "$BIND" project doctor，再查当前 workspace 和 Pin 的能力；入门教程含步骤 |
 | 查现有库 / 运行或编辑当前工程 / 编译 | 通过实际工具包的 project guide 查询对应主题，再按返回的实际参数操作 |
 | 本机已有图继续开发 | [V172 已有对象图](v24/bind-v172-multifile-typed-locals/OWN-GRAPH.zh-CN.md)（真实公开源码投影与实际复验） |
 | 两家独立库与跨Core源码接收 | [包依赖与本机重新验证](v24/bind-package-source-receive-research/README.zh-CN.md)，旧安装保护不变，真实公开投影及实际40次完整复验 |
-| 本机图形分支观察 | [专用只读图工作台](v24/bind-v179-source-local-branch-freshness/README.zh-CN.md)，实际静态目录、旧规则观察和一次明确搜索，不提交 |
+| 本机图形分支观察 | [同一统一学习工具的只读工作台](STUDIO.zh-CN.md)，实际静态目录、旧规则观察和一次明确搜索，不提交 |
+| 独立业务流程对齐 | [本机流程诊断](v24/bind-v180-source-local-flow-reference/README.zh-CN.md)，累计 V180 源码候选中真实16项操作、同一数值结果的错误次序被识别，未集成正式安装或默认学习入口 |
 | 独立业务关系观察 | [有限关系诊断](v24/bind-finite-relation-research/README.zh-CN.md)，V178 后续源码扩展，实际发现原 Gate 未覆盖的报价/库存反例，只读，不自动审批 |
 | 本机自动分支组合探索 | [真实本机 CLI](v24/bind-v176-source-local-branch/README.zh-CN.md)，有界源/IR对照、预算未知明确显示，真实公开重投影已实际复验 |
 | 本机静态调用定位 | [调用跳转、反向引用、逐级返回](v24/bind-v176-source-local-call-navigation/README.zh-CN.md)，真实只读HTTP/CLI与模拟DOM，不是实际执行流 |
@@ -25,7 +26,7 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 | 本机直接更改比较符号 | [图形比较编辑](v24/bind-v175-source-local-comparator-studio/README.zh-CN.md)，原身份及操作数保留，真实 HTTP/CLI 与模拟 DOM |
 | 本机图复制粘贴 | [复制计算并连接真实端口](v24/bind-v174-source-local-graph-clipboard/README.zh-CN.md)，同图范围显式映射和原门禁；真实 HTTP/CLI 与模拟 DOM 已验证 |
 | 本机图便签 | [稳定节点、函数、端口的独立便签](v24/bind-v173-source-local-sticky-notes/README.zh-CN.md)（实际 HTTP/CLI 与模拟 DOM） |
-| 本机项目图形工作台（源代码扩展） | [打开图、选节点、修改签名和表达式](v24/bind-v171-connected-graph-studio/README.zh-CN.md)，实际 HTTP/CLI 与模拟 DOM 已通过，真实浏览器及正式安装待验证 |
+| 本机项目图形工作台 | [同一统一学习工具：看图、编辑、调用导航、只读分支](STUDIO.zh-CN.md)，239 次实际 HTTP/CLI 及 JavaScript 模拟 DOM 通过，真实浏览器及正式安装待验证 |
 | 查看图形复制粘贴及有界小提交 | [已实际验证的图形工作台示例](v24/bind-v142-real-browser-graph-clipboard/README-GUI.zh-CN.md) |
 
 V169 是当前实际有限核验的 Linux x86-64 工具实现，语言标准仍是 Bind 0.1；真正持有 V169 工具包时，在解压根目录执行：

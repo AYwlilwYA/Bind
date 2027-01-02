@@ -398,6 +398,42 @@
         "{NEW_EXTERNAL_RESULT_DIRECTORY}"
       ],
       "scope": "separate V178 successor source overlay; pure i64 1–4 inputs, explicit domain at most 64 combinations; readonly source and independent IR; not Gate approval or universal proof; no formal install"
+    },
+    "unified_studio": {
+      "guide": "STUDIO.zh-CN.md",
+      "scope": "same actual unified V178 learning tool-info path; 239 actual HTTP/CLI and separate JavaScript DOM simulation replays; no real browser rendering or formal install; explicit opt-in only for graph commit"
+    },
+    "flow_reference_source_extension": {
+      "guide": "v24/bind-v180-source-local-flow-reference/README.zh-CN.md",
+      "catalog": [
+        "{BIND}",
+        "project",
+        "source-local",
+        "flow",
+        "--locator",
+        "{LOC}",
+        "--local-pin",
+        "{PIN}",
+        "--output",
+        "{NEW_EXTERNAL_CATALOG_DIR}"
+      ],
+      "observe": [
+        "{BIND}",
+        "project",
+        "source-local",
+        "flow",
+        "--locator",
+        "{LOC}",
+        "--local-pin",
+        "{PIN}",
+        "--request-file",
+        "{INDEPENDENT_FLOW_REQUEST}",
+        "--request-sha256",
+        "{EXACT_FLOW_SHA256}",
+        "--output",
+        "{NEW_EXTERNAL_RESULT_DIR}"
+      ],
+      "scope": "separate V180 successor source overlay on actual V179; normal locked app checked IR schema5, finite independent call count and same-parent order observation; source/IR equality; no repair/approval/commit; not default learn or formal install"
     }
   },
   "query_examples": {

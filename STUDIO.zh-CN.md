@@ -1,0 +1,114 @@
+# 从根目录学习工具，打开 Bind 图工作台
+
+只需要一套实际公开源码学习工具。普通图编辑和只读分支观察使用同一个经过验证的 Bind 可执行文件；不必为了不同功能重新下载不同历史版本的编译器。
+
+## 1. 只准备一次
+
+从完整公开仓库按 [第一门程序教程](LEARN.zh-CN.md) 完成新目录 setup（Linux x86-64 或合适的 WSL2，实际 GCC/G++ 14.2 及其原构建依赖）。不要覆盖旧学习目录或自己造安装证明。
+
+进入仓库根目录，设好刚才真实的学习目录：
+
+```bash
+REPO="$(pwd -P)"
+LEARN="$HOME/BindLearn"  # 改为上一步真正成功的目录
+python3 -I -S -B learn.py --directory "$LEARN" tool-info
+```
+
+这个只读命令会重新核验真实工具、核心证明和库，打印实际绝对路径。没有批准项目。**Bash 自带的 bind 不是 Bind 编译器。** 下面用原工具输出的路径，不直接运行不带路径的 bind。
+
+将实际输出辅助变量保存到当前终端（不需要自己写 JSON，也不执行输出里的文本）：
+
+```bash
+INFO="$(python3 -I -S -B learn.py --directory "$LEARN" tool-info)"
+field() {
+  printf '%s' "$INFO" | python3 -B -c 'import json,sys; x=json.load(sys.stdin); assert x["ok"] and not x["official_install"] and not x["authority_granted"]; print(x[sys.argv[1]])' "$1"
+}
+BIND="$(field bind_executable)"
+ATT="$(field attestation)"
+ASHA="$(field attestation_sha256)"
+LIB="$(field library_dir)"
+test -x "$BIND"; test -f "$ATT"; test -d "$LIB"
+STUDIO="$REPO/v24/bind-v179-source-local-branch-freshness"
+```
+
+新开终端时再运行这段即可。若输出错误，先修复原学习工具，不猜旧版路径。
+
+## 2. 普通图工作台：看已有程序
+
+刚入门时按 [第一门程序教程](LEARN.zh-CN.md) 完成新建 hello 和 plan，先阅读原独立规则。**如果还未接受这个练习**，只有确定认可原规则后才执行：
+
+```bash
+PROJECT="$(python3 -I -S -B learn.py --directory "$LEARN" accept hello --accept-reviewed-rules)"
+printf '%s\n' "$PROJECT"
+project_field() {
+  printf '%s' "$PROJECT" | python3 -B -c 'import json,sys; x=json.load(sys.stdin); assert x["ok"]; print(x[sys.argv[1]])' "$1"
+}
+LOC="$(project_field locator)"
+PIN="$(project_field pin)"
+```
+
+已经接受的项目不要再次运行 accept；从原实际回执取 locator 与当前 Pin，分别设置 LOC、PIN。旧 Pin 不可当当前。准备好这两个实际路径以后：
+
+```bash
+"$BIND" project source-local check --locator "$LOC" --local-pin "$PIN"
+D="$LEARN/studio-view"
+mkdir "$D"
+python3 -B "$STUDIO/source_local_studio.py" \
+  --bind "$BIND" --locator "$LOC" --local-pin "$PIN" \
+  --session-dir "$D/session" --port 0
+```
+
+终端打印一个实际的本机地址。复制整个地址到同一台电脑的浏览器，终端保持运行。在左侧选函数，查看中间图的稳定节点、输入端口和调用。此会话是只读/预览，不会接受程序修改。
+
+想修改自己已有的受支持应用图时，停止上次工作台，然后在新会话路径上**明确**加 `--allow-graph-commit`。不是默认给权限，更不是自动通过业务门禁。成功后工具显示实际新的后继 Pin 文件名，用它继续，而不是手工覆盖旧 Pin。
+
+较大应用练习见 [逐调用签名编辑](v24/bind-v177-source-local-explicit-site-studio/README.zh-CN.md)、[语义复制和粘贴](v24/bind-v174-source-local-graph-clipboard/README.zh-CN.md)、[比较运算](v24/bind-v175-source-local-comparator-studio/README.zh-CN.md)、[静态调用定位](v24/bind-v176-source-local-call-navigation/README.zh-CN.md)。这些页面里的旧工具准备步骤不必重复：用本页已经真实核验的统一 BIND、ATT、LIB 与各自例子新建项目的步骤即可。
+
+## 3. 同一个工具，严格只读分支观察
+
+要体验分支功能，另建一份[六模块报价练习](v24/bind-v176-source-local-branch/README.zh-CN.md)。它使用现成公开草案，不需要手写图 JSON。用本页已准备的同一个 BIND：
+
+```bash
+EXAMPLE="$REPO/v24/bind-v176-source-local-branch/examples/checkout"
+BRANCH="$LEARN/branch-practice"
+mkdir "$BRANCH"
+cat "$EXAMPLE/rules.bind"
+"$BIND" project source-local graph-plan \
+  --graph-source "$EXAMPLE/initial-graph.json" \
+  --graph-policy "$EXAMPLE/independent-rules.json" \
+  --attestation "$ATT" --attestation-sha256 "$ASHA" \
+  --review "$BRANCH/review.json" --directory "$BRANCH/project" > "$BRANCH/plan.json"
+H="$(python3 -B -c 'import json,sys; x=json.load(open(sys.argv[1])); assert x["ok"] and not x["approval_granted"] and not x["workspace_created"]; print(x["review_sha256"])' "$BRANCH/plan.json")"
+test "$H" = "$(sha256sum "$BRANCH/review.json" | cut -d' ' -f1)"
+```
+
+确认这份合成练习原独立四条业务规则以后，才明确接受：
+
+```bash
+PROJECT="$("$BIND" project source-local start --graph-review \
+  --review "$BRANCH/review.json" --review-sha256 "$H" \
+  --accept-reviewed-rules --directory "$BRANCH/project")"
+printf '%s\n' "$PROJECT"
+project_field() {
+  printf '%s' "$PROJECT" | python3 -B -c 'import json,sys; x=json.load(sys.stdin); assert x["ok"]; print(x[sys.argv[1]])' "$1"
+}
+LOC="$(project_field locator)"
+PIN="$(project_field pin)"
+```
+
+使用相同 BIND 和 STUDIO；**仅 LOC、PIN 改为这份支持分支观察的真实图**：
+
+```bash
+"$BIND" project source-local check --locator "$LOC" --local-pin "$PIN"
+READONLY="$LEARN/studio-branch-view"
+mkdir "$READONLY"
+python3 -B "$STUDIO/source_local_studio.py" \
+  --bind "$BIND" --locator "$LOC" --local-pin "$PIN" \
+  --session-dir "$READONLY/session" --branch-observation-only --port 0
+```
+
+不要添加任何图/便签写入权限。先点静态目录，不执行；自己明确输入范围后，选择只观察旧独立规则，或者明确勾选同意一次新见证后执行搜索。新输入不会自动批准。真实图仍不变。需要了解完整使用与报告的旧范围标记，请看 [分支面板教程](v24/bind-v178-source-local-branch-studio/README.zh-CN.md) 和 [范围变化说明](v24/bind-v179-source-local-branch-freshness/README.zh-CN.md)；同样跳过其中的历史工具安装步骤。
+
+当前只读分支只支持原工具实际接受的特定纯标量无环图，普通编辑也有原图能力范围，不能把一个项目不支持的操作误当新权限。两种模式使用同一个统一源码学习工具，但采用各自实际项目的真实身份，不混用。不会替用户批准规则或迁移旧工作区。
+
+已实际从公开学习工具取得真实 `tool-info`，用输出的同一 BIND 启动两个独立真实合成项目的普通图及分支图。统一 CLI 的签名修改、复制、比较、调用导航及只读分支实际回归也使用同一最新界面；真实 HTTP/CLI 与 JavaScript 模拟 DOM 通过。只读启动与分支/导航观察均保持原程序图、独立规则及 Pin 不变；真实编辑必须由原规则通过后产生实际后继 Pin。实际浏览器渲染尚未验证；这不是正式安装包。

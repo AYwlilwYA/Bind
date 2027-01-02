@@ -8,7 +8,7 @@
 
 - Bash 内建 `bind` 与本工具重名。所有命令使用实际可执行文件的绝对路径 `"$BIND"`。先执行 `export PYTHONDONTWRITEBYTECODE=1`，避免在工具目录生成临时 Python 缓存。当前正式 V169 和公开本机学习路线的实际 plan 已返回真实 CLI 绝对路径开头的 start_command，无需手工替换。历史回执若仍以裸 `bind` 开头，只换首词为真实路径，其余审核参数保持原样；不要 `eval`。
 - 持有正式 Linux x86-64 工具包：先按[当前工具说明](CURRENT-TOOLS.md)核验真实包，运行 `"$BIND" project doctor` 和 `"$BIND" project guide --topic graph --limit 4`。以真实版本、能力和 Pin 为准。
-- 只有公开 GitHub 源码：[从零本机构建](v24/bind-v165-public-source-learning/README.zh-CN.md)；[多模块与双库真实开发路径](v24/bind-v167-public-source-learning/README.zh-CN.md)；[真实 V168 本机编译及图表达式编辑](v24/bind-v168-public-source-learning/README.zh-CN.md)；[V169 跨模块签名同步（公开图工具）](v24/bind-v169-local-signature-recipe/README.zh-CN.md)。本机认证核心不是正式安装，不能替换已有正式工程的权限。
+- 只有公开 GitHub 源码：先按[统一学习入口](LEARN.zh-CN.md)准备一次真实工具；用 tool-info 核对绝对路径。图形模式见[同一工具的工作台](STUDIO.zh-CN.md)。本机认证核心不是正式安装，不能替换已有正式工程的权限。
 - 已有工程：先取得其真实当前 Pin、workspace 或 locator，不另建工程冒充修改。只有新项目才使用 plan/start。 如果你只有导出的纯对象图、还没有已接受工作区，可以使用[已有图的本机起盘路线](v24/bind-v172-multifile-typed-locals/OWN-GRAPH.zh-CN.md)，独立规则需要你自己确认。
 
 ## 2. 已有程序：查局部图，提出小修改
@@ -50,7 +50,7 @@
 
 **别猜 `--request-file` 格式。** 用工具返回的模板，保留真实 NodeID/旧哈希，填入经过类型检查的表达式值和实际 PortID。示范：[同类型常量和比较符](v24/bind-v167-public-source-learning/README.zh-CN.md)；[把比较换成函数调用：真实五模块双库完整请求](v24/bind-v168-public-source-learning/EXPRESSION.zh-CN.md)；[正式锁定工程结构编辑](v24/bind-v166-locked-expression-and-compile/LOCKED-EXPRESSION.zh-CN.md)。后者的权限和本机路线不同。
 
-如果人类希望通过图形工作台操作，使用[本地图工作台教程](v24/bind-v171-connected-graph-studio/README.zh-CN.md)。它与原 source-local CLI 使用同一图查询、预览与提交，不是文件编辑器；当前实际 HTTP/CLI 与模拟 DOM 已验证，真实浏览器及正式安装待验证。查看并逐级返回实际静态调用节点参见[调用导航](v24/bind-v176-source-local-call-navigation/README.zh-CN.md)，不要把静态边当运行轨迹。直接修改比较符号参见[图形比较编辑](v24/bind-v175-source-local-comparator-studio/README.zh-CN.md)，保留原操作数与身份。跨函数复制同型表达式可用[本地图剪贴板](v24/bind-v174-source-local-graph-clipboard/README.zh-CN.md)，明确绑定真实 PortID，不复制源身份、便签或权限。
+如果人类希望通过图形工作台操作，使用[同一工具的图工作台教程](STUDIO.zh-CN.md)。它与原 source-local CLI 使用同一图查询、预览与提交，不是文件编辑器；当前实际 HTTP/CLI 与模拟 DOM 已验证，真实浏览器及正式安装待验证。查看并逐级返回实际静态调用节点参见[调用导航](v24/bind-v176-source-local-call-navigation/README.zh-CN.md)，不要把静态边当运行轨迹。直接修改比较符号参见[图形比较编辑](v24/bind-v175-source-local-comparator-studio/README.zh-CN.md)，保留原操作数与身份。跨函数复制同型表达式可用[本地图剪贴板](v24/bind-v174-source-local-graph-clipboard/README.zh-CN.md)，明确绑定真实 PortID，不复制源身份、便签或权限。
 
 ## 3. 预览、独立规则、提交
 
@@ -65,7 +65,7 @@
 
 本机源码版本使用对应的 `project source-local preview/commit/run`，明确 `--locator "$LOC" --local-pin "$PIN"`；[精确实际命令与 JSON 模板](v24/bind-v168-public-source-learning/EXPRESSION.zh-CN.md)。原 Gate 与原 CAS（提交时核对当前版本）均保留。旧 Pin 不可用于新编辑。只在新 Pin 实际成功发布后使用它。
 
-类型正确不意味着业务正确，Gate 全通过也仅证明已列规则。有限只读影响分析可以提供独立参考用例，不修改图或规则：[公开本机复合输入影响分析](v24/bind-v167-public-source-learning/README.zh-CN.md)。没有参考答案的变化标记 UNKNOWN，不将程序自己的输出作为业务真值。另有[独立有限业务关系观察](v24/bind-finite-relation-research/README.zh-CN.md)：源/IR 比较显式有限输入域，不修改原 Gate，不把 UNKNOWN 当作通过。 可选[独立业务边界探查](v24/bind-v171-independent-boundary-probes/README.zh-CN.md)生成有限明确输入与独立预期，然后用原 source-local impact 比较，不把旧输出当真值。程序最终结果相同也不代表执行顺序正确；独立流程目标需另外证明。参见[正式流程诊断实操](v24/bind-v174-nonadjacent-flow-repair/README.zh-CN.md)；新非相邻纠错目前只在隔离源码中实际验证，不是已安装能力。另见[分支组合探索](v24/bind-v175-complete-branch-path/README.zh-CN.md)，边级已覆盖不等于组合已覆盖；新自动目标尚未集成正式 CLI。另有实际[本机源码 CLI 分支组合探索](v24/bind-v176-source-local-branch/README.zh-CN.md)，只可在原检查支持的无环纯标量范围执行；遇到 UNKNOWN 不得自行批准。人类可用[只读分支工作台](v24/bind-v179-source-local-branch-freshness/README.zh-CN.md)明确输入域和一次探索。
+类型正确不意味着业务正确，Gate 全通过也仅证明已列规则。有限只读影响分析可以提供独立参考用例，不修改图或规则：[公开本机复合输入影响分析](v24/bind-v167-public-source-learning/README.zh-CN.md)。没有参考答案的变化标记 UNKNOWN，不将程序自己的输出作为业务真值。另有[独立有限业务关系观察](v24/bind-finite-relation-research/README.zh-CN.md)：源/IR 比较显式有限输入域，不修改原 Gate，不把 UNKNOWN 当作通过。 可选[独立业务边界探查](v24/bind-v171-independent-boundary-probes/README.zh-CN.md)生成有限明确输入与独立预期，然后用原 source-local impact 比较，不把旧输出当真值。程序最终结果相同也不代表执行顺序正确；独立流程目标需另外证明。[本机独立流程对齐](v24/bind-v180-source-local-flow-reference/README.zh-CN.md)已在独立累计源码候选中用真实源/IR比较调用发生和先后；不是默认学习入口或正式安装版的新能力。参见[正式流程诊断实操](v24/bind-v174-nonadjacent-flow-repair/README.zh-CN.md)；新非相邻纠错目前只在隔离源码中实际验证，不是已安装能力。另见[分支组合探索](v24/bind-v175-complete-branch-path/README.zh-CN.md)，边级已覆盖不等于组合已覆盖；新自动目标尚未集成正式 CLI。另有实际[本机源码 CLI 分支组合探索](v24/bind-v176-source-local-branch/README.zh-CN.md)，只可在原检查支持的无环纯标量范围执行；遇到 UNKNOWN 不得自行批准。人类可用[同一工具的只读分支工作台](STUDIO.zh-CN.md)明确输入域和一次探索。
 
 ## 4. 新项目：草案只用于起盘
 
