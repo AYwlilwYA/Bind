@@ -16,7 +16,7 @@
 
 | 关联目标 | 已实际公开的进展 |
 | --- | --- |
-| G03、G14 | [同图三模块并发小提交](../bind-g03-same-graph/README.zh-CN.md)：三个 r1 候选，接受 A 后两个旧票据均拒绝；B 在 r2 重提案后原 18 条独立规则全部通过并接受至 r3，C 的旧节点指纹仍拒绝。没有自动合并。 |
+| G03、G14 | [同图三模块并发小提交](../bind-g03-same-graph/README.zh-CN.md)：三个 r1 候选，接受 A 后两个旧票据均拒绝；B 在 r2 重提案后原 18 条独立规则全部通过并接受至 r3，C 的旧节点指纹仍拒绝。[只读重提案助手](../bind-reproposal-guide/README.zh-CN.md) 在真实独立项目给出未变节点建议，新原预览成功；最终16个实际正反对照，仍不执行自动预览、批准或合并。 |
 | G09 | [直接图转换局部索引候选](../bind-direct-wire-index-research/README.zh-CN.md)：真实原图 122 组等值对照，正向局部提速约 28%，反向约 40–49%；[完整独立源码候选](../bind-direct-wire-index-research/SOURCE-CANDIDATE.zh-CN.md) 已真实完成原/新两套仓储新工程各 14 Gate、匹配独立 IR 与小提交 r2。42 次整命令只读查询未有稳定整体收益；完整编译及默认集成尚未证明。 |
 | G10、G12 | [跨块 CSV/UTF-8 文件实测](../bind-g10-io-edge/FILE-IO-ENTRY-FUTURE.zh-CN.md)：正式限定文件路线真实输入输出独立 Python CSV 对照；八项拒绝，普通公开纯源码入口仍不开放任意文件能力。 |
 | G11 | [自有 C 静态叶函数试验](../bind-v188-static-typed-leaf/TYPED-LEAF-STATUS.zh-CN.md)：真实有界 le 函数源图/独立 IR 与固定容量的派生 C 对照；独立后继 [局部 Bool 候选](../bind-v188-static-typed-leaf/LOCAL-BOOL-CANDIDATE.zh-CN.md) 已实际打通原 utf8 静态函数及 le 回归，939 组输入、1,878 次源/独立 IR 一致；原普通 hosted C11 入口仍拒绝，动态跨度反向和通用 C 或 ABI 未完成。 |
