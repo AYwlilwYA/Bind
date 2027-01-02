@@ -76,3 +76,11 @@ legacy 保留原六候选及原工具行为；current 和 current-flow 使用17�
 - 原有V180、原有521真实项目继续按原 context check/run（23×19=437、示例9→44）；旧 V180 affected 原 E_SCOPE。新522合成三模块原3 Gate、9→44、四稳定调用与原 refs 一致；错误2→3被原 E_VALIDATOR 拒绝，未写新 Pin。未知/混合描述符、未知版本、重复 setup、缺少或错误前驱、选前驱根内旧图均拒绝。已有原完整源版/Core及原权威文件保持。
 - 从本次实际新投影的 Studio 路径测试本机HTTP：三个静态资源字节一致、真实定义查询、无令牌403和只读会话审查拒绝；SIGINT正常退出。未重新跑本次非空WAL完整流程或浏览器渲染；原公开[该源版独立验证](../bind-current-flow-merge/README.zh-CN.md)保留其具体证据范围。
 - 新/旧版本的真实能力边界见对应源版原独立验证说明；源码工具不是正式安装、广泛跨平台支持、全输入正确证明或成熟语言主张。
+
+## 用可读业务意图一键观察
+
+已有当前521实际学习根和完整项目 context（含明确 locator/current Pin）时，不用手写流程参考 JSON，不用手动串联多个命令。写 [可读独立目标](../bind-intent-text/README.zh-CN.md)，再使用同一 context 的只读观察入口：
+
+    PYTHONDONTWRITEBYTECODE=1 python3 -B v24/bind-intent-text/goal.py observe --context "$CTX" --intent "$INTENT" --output "$OUT"
+
+它调用相同根 bindlang 的真实 tool-info、flow catalog、flow observe，与既有独立意图解析和稳定 ID 参考绑定组合。输出 MATCH / CONFLICT / UNKNOWN 或 REFUSED；CONFLICT 与 UNKNOWN 是实际观察结果而非批准。搜索意图需要一次性明确的已有实际模型证据 context，见 [统一业务意图入口](../bind-intent-text/README-GOAL.zh-CN.md)。旧工具、其他未验证工具集、非空 WAL、过期 Pin 或错误指纹拒绝，不自动切版本、不修改规则、没有 approve 或 commit 入口。

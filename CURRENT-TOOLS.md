@@ -19,6 +19,7 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 | 检查不同节点修改是否冲突业务意图 | [真实同图独立影响对照](v24/bind-semantic-collaboration-impact/README.zh-CN.md)：旧门禁全通过仍查出 q110 的错误值；[只读业务审查助手](v24/bind-business-review-guide/README.zh-CN.md) 同候选/独立目标核对，冲突或 UNKNOWN 拒绝 |
 | 多个 AI 同时修改同一张图 | [同图小提交与冲突处理](v24/bind-g03-same-graph/README.zh-CN.md)：真实三模块工程已接受 r3，独立节点经重新提案与完整 Gate 接纳，旧 Pin 或被修改节点的旧指纹被拒；也可使用[只读重提案助手](v24/bind-reproposal-guide/README.zh-CN.md)，目前不是自动合并 |
 | 两个实际文件输入、封印角色与独立游标 | [文件图入门中的双文件对账](v24/bind-local-file-project/README.zh-CN.md)：真实跨块两输入、稳定节点提交r2、原单输入Pin兼容；需明确有限规则、角色与授权 |
+| 从独立业务意图一键观察实际图 | [统一目标入口](v24/bind-intent-text/README-GOAL.zh-CN.md)：同一当前521 context，原真实 catalog/flow 或有限 search，匹配/冲突/未知/拒绝，不自动批准 |
 | 用可读文本写独立业务流程/分支目标 | [独立意图文本入口](v24/bind-intent-text/README.zh-CN.md)：真实六模块flow/search意图与原参考同字节，显式调用顺序/禁止/期望，未知不猜 |
 | 新根输入只读试验与有限路径自动选择 | [实际路径搜索](v24/bind-g07-root-witness/README-PATH-SEARCH.zh-CN.md)：8候选选择1个实际根对照，来源错误真实确认；未执行7个UNKNOWN，不改旧Gate |
 | 从明确有限根输入定位真实局部分支 | [根输入见证](v24/bind-g07-root-witness/README.zh-CN.md)：实际8根Source/IR轨迹，4个此前未知局部输入揭示来源冲突；未观测和未批准的根不猜测 |

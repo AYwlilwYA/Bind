@@ -58,3 +58,5 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B intent-text.py /absolute/example/path-searc
 同一原 G06 六模块 source r1，原业务目标和独立搜索意图的 JSON 值分别与以前完整人工 JSON 完全相同；最终文本转换及原稳定 ID 参考精确字节与真实验证输入一致。完整八个 flow 案例实际 Source/IR 全一致、五个拒绝路径 MATCH、三个报价来源 CONFLICT，静态依赖亦 CONFLICT。搜索八候选自动选 search_04，实际 root Source/IR 证实来源冲突；截断 trace-limit 1 返回 UNKNOWN。删除一次明确 never 约束及将 Bool 改为 maybe，均行号拒绝且无输出。原 DB/WAL/locator/Pin/policy 五项内容不变；没有新 Store。
 
 文档与文本是表达输入而非验证证据；独立真实 Gate、执行和原有 authority 才能决定提交。
+
+[一键业务目标观察](README-GOAL.zh-CN.md) 复用同一真实当前521项目context，自动完成可读意图、原稳定ID查询、真实flow或有限search，不改根launcher/原权限。

@@ -28,6 +28,7 @@
     "defs": ["./bindlang", "--context", "{CONTEXT}", "graph", "defs"],
     "affected_if_supported": ["./bindlang", "--context", "{CONTEXT}", "graph", "affected", "--definition-id", "{DEF}"],
     "libraries_find": ["./bindlang", "--context", "{CONTEXT}", "libraries", "find", "{QUERY}"],
+    "goal_observe_guide": "v24/bind-intent-text/README-GOAL.zh-CN.md",
     "independent_intent_text_guide": "v24/bind-intent-text/README.zh-CN.md",
     "finite_root_path_search": "v24/bind-g07-root-witness/README-PATH-SEARCH.zh-CN.md",
     "root_witness_example": "v24/bind-g07-root-witness/README.zh-CN.md",
