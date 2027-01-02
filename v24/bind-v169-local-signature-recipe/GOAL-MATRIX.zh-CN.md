@@ -143,3 +143,5 @@
 - G11：[C自动选择原适配器](../bind-v177-c-auto-selection/README.zh-CN.md)，三组真实自动与原显式图/来源逐字节一致、IR一致及原反向重导入，11预期拒绝与同字节换inode发布前E_STALE；不猜ABI/失败不换路线。源码预览非通用C或正式安装。
 
 - G13：[分支报告范围新旧标记](../bind-v179-source-local-branch-freshness/README.zh-CN.md)，真实响应延迟故障复现与修复，原报告24域与修改后32域明确区分、实际原图不变，完整分支流程另回归；不是真实浏览器验证。
+
+- G11：[已有 C 工程源清单辅助](../bind-v178-c-source-manifest/README.zh-CN.md)，两种原三TU清单（明确参数/手列）逐字一致，4原真实AST转换图、来源及IR不变；30实际命令14成功16拒绝，另同字节换inode E_STALE。只读选定文件、不执行数据库命令，不自动猜ABI或完整C转换。

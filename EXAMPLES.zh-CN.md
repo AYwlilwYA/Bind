@@ -35,6 +35,8 @@
 
 ## 实际功能练习与示例
 
+- [已有 C 工程生成可验证源清单](v24/bind-v178-c-source-manifest/README.zh-CN.md)：明确源文件和编译参数，可读受限 compilation database，不执行其中命令，原清单和实际转换结果精确一致。
+
 - [C→Bind 自动选择原适配器](v24/bind-v177-c-auto-selection/README.zh-CN.md)：明确C11 LP64，三条自动/原显式转换产物与来源逐字一致；源码预览，不猜ABI或失败后回退。
 
 - [C 固定数组循环扫描、库存更新与提前退出](v24/bind-v176-c-array-scan/README.zh-CN.md)：真实三文件 AST 双向转换及完整数组状态独立对照；源码预览，不是任意C/指针兼容。
