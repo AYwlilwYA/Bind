@@ -14,7 +14,8 @@ JSON_VALIDATION_MANIFEST_SHA='72636e05dc166154ab20517acc22d186ec977316892ad407d8
 PURE_VALUES_MANIFEST_SHA='17e801209991ae2dba8a44b841d2a141534cc08403e02c716cfd9f391daf6829'
 EXTENDED_VALUES_MANIFEST_SHA='5e86e5513796fe2eea128ef417deee81453a2e51d5246972b7515f6b21eceedc'
 EXTENDED_UNICODE_MANIFEST_SHA='ba9d0d17df3b0f26a56432b772d031e7de74ad6025ce27e3d73b68da77006780'
-OPTIONAL_COORDS=frozenset({'Bind.Decimal.Fixed@3','Bind.JSON.MergePatch@2','Bind.JSON.Pointer@2','Bind.Std.Pure.Values@1',NEW_COORD,'Bind.Path.Portable@1','Bind.Time.Duration@1','Bind.Time.Offset@1','Bind.Time.UTC@1','Bind.JSON.Schema@1','Bind.JSON.Validate@1','Bind.Data.MapPatch@2','Bind.FloatBits@2','Bind.Date@1','Bind.Stats.Integer@1','Bind.Unicode.Scalar@2'})
+EXTENDED_TEXT_MANIFEST_SHA='ea407a407c871524bd99c31ea32902a4f2879ca9431cb391febf7dfd739d7ff5'
+OPTIONAL_COORDS=frozenset({'Bind.Decimal.Fixed@3','Bind.JSON.MergePatch@2','Bind.JSON.Pointer@2','Bind.Std.Pure.Values@1',NEW_COORD,'Bind.Path.Portable@1','Bind.Time.Duration@1','Bind.Time.Offset@1','Bind.Time.UTC@1','Bind.JSON.Schema@1','Bind.JSON.Validate@1','Bind.Data.MapPatch@2','Bind.FloatBits@2','Bind.Date@1','Bind.Stats.Integer@1','Bind.Unicode.Scalar@2','Bind.Text.Delimiter@1','Bind.Text.Partition@1'})
 MAX_MODULES=16
 NAME=re.compile(r'[A-Za-z_][A-Za-z0-9_]{0,127}\Z')
 FILE=re.compile(r'[A-Za-z0-9_.-]{1,128}\.bind\Z')
@@ -134,9 +135,9 @@ def main():
         o.need(H(mb)==PREVIOUS_CATALOG_SHA,'E_PIN','unchanged original public catalogue required')
         old=o.parse(mb)
         repo,m,mb,d,src=o.catalog(a)
-        o.need(H(mb) in (PREVIOUS_CATALOG_SHA,NEW_MANIFEST_SHA,FOUNDATION_MANIFEST_SHA,JSON_VALIDATION_MANIFEST_SHA,PURE_VALUES_MANIFEST_SHA,EXTENDED_VALUES_MANIFEST_SHA,EXTENDED_UNICODE_MANIFEST_SHA),'E_PIN','exact original or reviewed additive public candidate manifest required')
+        o.need(H(mb) in (PREVIOUS_CATALOG_SHA,NEW_MANIFEST_SHA,FOUNDATION_MANIFEST_SHA,JSON_VALIDATION_MANIFEST_SHA,PURE_VALUES_MANIFEST_SHA,EXTENDED_VALUES_MANIFEST_SHA,EXTENDED_UNICODE_MANIFEST_SHA,EXTENDED_TEXT_MANIFEST_SHA),'E_PIN','exact original or reviewed additive public candidate manifest required')
         o.need([r for r in d['rows'] if r['coordinate'] not in OPTIONAL_COORDS]==old['rows'],'E_PIN','unchanged original six public library rows required')
-        o.need(len([r for r in d['rows'] if r['coordinate'] in OPTIONAL_COORDS]) in (0,1,5,7,11,15,16),'E_PIN','bounded optional library extension')
+        o.need(len([r for r in d['rows'] if r['coordinate'] in OPTIONAL_COORDS]) in (0,1,5,7,11,15,16,18),'E_PIN','bounded optional library extension')
         if a.action=='find':
             query=a.query.casefold();o.need(0<len(query)<=128,'E_INPUT','bounded query')
             result={'ok':True,'scope':'verified explicit public source metadata only; no installed catalogue or approval','matches':[r for r in d['rows']if query in ' '.join([r['coordinate'],*r['exports']]).casefold()],'approval_granted':False,'workspace_created':False}
