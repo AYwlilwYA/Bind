@@ -1,0 +1,180 @@
+[
+  [
+    "bind-v81-stdlib-stats/library/Bind.Stats.Integer@1.json",
+    "histogram",
+    {
+      "edges": [
+        0,
+        10
+      ],
+      "values": [
+        -1,
+        0,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "case": "Ok",
+      "value": [
+        1,
+        2,
+        2
+      ]
+    }
+  ],
+  [
+    "bind-v81-stdlib-stats/library/Bind.Stats.Integer@1.json",
+    "histogram",
+    {
+      "edges": [
+        0,
+        0
+      ],
+      "values": [
+        0
+      ]
+    },
+    {
+      "case": "Error",
+      "value": {
+        "case": "EdgeOrder",
+        "value": {
+          "previous": 0,
+          "current": 0,
+          "index": 1
+        }
+      }
+    }
+  ],
+  [
+    "bind-v81-stdlib-stats/library/Bind.Stats.Integer@1.json",
+    "quantiles",
+    {
+      "basis_points": [
+        0,
+        2500,
+        5000,
+        7500,
+        10000
+      ],
+      "values": [
+        8,
+        -3,
+        11,
+        2,
+        2
+      ]
+    },
+    {
+      "case": "Ok",
+      "value": [
+        -3,
+        2,
+        2,
+        8,
+        11
+      ]
+    }
+  ],
+  [
+    "bind-v81-stdlib-stats/library/Bind.Stats.Integer@1.json",
+    "quantiles",
+    {
+      "basis_points": [
+        5000
+      ],
+      "values": []
+    },
+    {
+      "case": "Error",
+      "value": {
+        "case": "Empty",
+        "value": null
+      }
+    }
+  ],
+  [
+    "bind-v81-stdlib-stats/library/Bind.Stats.Integer@1.json",
+    "quantiles",
+    {
+      "basis_points": [
+        10001
+      ],
+      "values": [
+        4
+      ]
+    },
+    {
+      "case": "Error",
+      "value": {
+        "case": "Percentile",
+        "value": {
+          "basis_points": 10001,
+          "index": 0
+        }
+      }
+    }
+  ],
+  [
+    "bind-v44-stdlib-floattext/library/Bind.FloatBits@2.json",
+    "i64_to_f64_bits",
+    {
+      "value": 0
+    },
+    {
+      "bits_hex": "0000000000000000",
+      "type": {
+        "bits": 64,
+        "kind": "int",
+        "signed": false
+      }
+    }
+  ],
+  [
+    "bind-v44-stdlib-floattext/library/Bind.FloatBits@2.json",
+    "i64_to_f64_bits",
+    {
+      "value": -7
+    },
+    {
+      "bits_hex": "c01c000000000000",
+      "type": {
+        "bits": 64,
+        "kind": "int",
+        "signed": false
+      }
+    }
+  ],
+  [
+    "bind-v44-stdlib-floattext/library/Bind.FloatBits@2.json",
+    "i64_to_f64_bits",
+    {
+      "value": 9007199254740993
+    },
+    {
+      "bits_hex": "4340000000000000",
+      "type": {
+        "bits": 64,
+        "kind": "int",
+        "signed": false
+      }
+    }
+  ],
+  [
+    "bind-v44-stdlib-floattext/library/Bind.FloatBits@2.json",
+    "i64_to_f64_bits",
+    {
+      "value": -9223372036854775808
+    },
+    {
+      "bits_hex": "c3e0000000000000",
+      "type": {
+        "bits": 64,
+        "kind": "int",
+        "signed": false
+      }
+    }
+  ]
+]
