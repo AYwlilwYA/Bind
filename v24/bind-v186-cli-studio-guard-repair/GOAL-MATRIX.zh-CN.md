@@ -86,3 +86,5 @@
 - [稳定整数 ID 去重/分组](../bind-sequence-unique-i64-library/README.zh-CN.md)：纯 Bind 现有原语，稳定首次序/计数/首次索引/逆向位置映射，128项上限，独立22组双路44次实际一致；未加入默认目录或新建工程。公开根 `flow repair-hypothesis` 同一真实 G06 再查询得到两处修复假设，独立目标不唯一 UNKNOWN，旧 flow propose 正常，原正式批次仍 HOLD。
 
 - [混合记录窄反向研究](../bind-v188-static-typed-leaf/hosted-research/MIXED-RECORD-REVERSE.zh-CN.md)：真实 int32 字段单 literal 修改、自然 C 的严格类型/显式 long 宽化、fresh GCC/libclang 再导入 canonical/IR/字段身份精确，新目标 Source/独立IR/GCC/UBSan 共1296实际一致；错误宽度入口拒绝，原正式拒绝保持。
+
+- [同一有保护小程序 Bind 与 C/GCC 对比](../bind-gcc-checked-constant-research/README.zh-CN.md)：四档584 oracle记录、20坏载体及4096混合输入对齐，真实8轮各524288次中位 Bind O2 5.126ms / GCC O2 4.644ms（此例GCC约快9.4%），仅本机个例。

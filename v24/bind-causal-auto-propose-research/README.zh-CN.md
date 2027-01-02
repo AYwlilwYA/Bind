@@ -37,3 +37,7 @@
 ```
 
 `REPORT_SHA` 是原真实 `call-flow-reference.json` 的字节摘要；独立意图和实际 current Pin 不可替代。现有 `flow propose` 仍是原 reviewed order proposal。候选根独立真实验收：正例实际10个当前图查询 rc0、N8/N90两个表达式，PROPOSED_NOT_PREVIEWED 输出与原真实助手逐字一致；两缺失来源的不唯一反例 rc2 UNKNOWN且无候选目录；5份原权威文件不变。真实已公开 Git f9ae3a8e 根入口再次正向通过、N8/N90请求与独立真实查询逐字一致，不唯一 UNKNOWN 亦逐字一致；原五项权威文件不变，旧 flow propose --help 保留原 request-file/request-sha256/trace-limit，实际未 preview/审批/提交。
+
+## 公开根身份负控
+
+实际公开 Git 85480b1（与 f9ae3a8 的根、dispatcher、propose.py 逐字相同）分别查询：错误 flow 报告 SHA → rc2 UNKNOWN（exact input changed）；另一真实 G03 工程的 r3 Pin 配 G06 locator → rc2 UNKNOWN（exact original current pure locator）；自己预先创建的输出目录 → rc2 E_SCOPE，哨兵与目录原样。前两例无候选目录。原两个工程的权威文件、旧 WAL、独立意图及 context SHA 均保持，不预览、不批准、不写图。

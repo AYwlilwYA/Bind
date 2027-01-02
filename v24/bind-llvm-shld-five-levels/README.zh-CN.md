@@ -47,3 +47,5 @@ LLVM19的原lower+verify before/after+ELF及新完整机器/栈审计，
 源码根、原Core、原被拒对象和已接受项目均不改。首次独立harness
 误查translate中不存在的effect_mask字段的失败也保留；随后按原
 普通路径仅在check确认这三个纯运行属性，独立check-ir完整重验。
+
+[与 C/GCC 的同保护协议实际对比](../bind-gcc-checked-constant-research/README.zh-CN.md)：同一小图四档各146个正确性记录及5坏载体，另4096混合输入；8轮计时中位 Bind O2 5.126ms、GCC O2 4.644ms。仅此例，并未超过 GCC。

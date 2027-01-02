@@ -32,7 +32,7 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 | 从公开源码创建可编辑的文件图工程 | [文件图初学教程](v24/bind-local-file-project/README.zh-CN.md)：JSON/文本统计/CSV三类文件图同一原Store/CAS、小提交，原独立规则与实际新输出，独立有限本机入口非默认或正式native |
 | 只读文件项目（显式授权） | [统一 bindlang file](v24/bind-toolsets/READONLY-FILE-ENTRY.zh-CN.md)：固定 current521、真实构建收据、既有 v3 Pin；[公开根实际回归](v24/bind-toolsets/PUBLISHED-ENTRY-REGRESSION.zh-CN.md) 与原命令逐字相同，旧工具集正常。 |
 | 反推分支参数（只读） | [统一有限预测接口](v24/bind-root-prediction/README.zh-CN.md)：真实稳定节点/当前证据，显式有限域，预测不代表执行或批准。 [实际独立验证入口](v24/bind-root-prediction/VERIFY-WITNESS.zh-CN.md) 以明确目标运行一个 test-only 新输入，不自动更新 Gate。 |
-| C 兼容转换 | [一个明确六路线入口](v24/bind-v188-static-typed-leaf/hosted-research/C-ENTRY-V2.zh-CN.md)：范围匹配才委托，后四条仍是研究候选，不自动创建接受图。 |
+| C 兼容转换 | [一个明确七路线入口](v24/bind-v188-static-typed-leaf/hosted-research/C-ENTRY-V2.zh-CN.md)：范围匹配才委托，后五条仍是研究候选，不自动创建接受图。 |
 | 从公开源码实际读写 JSON 文件 | [独立本机文件工具教程](v24/bind-public-local-file-core/README.zh-CN.md)：真实原 cursor、独立 checked IR 与五条规则先验算，再明确 grant 发布有限新输出；两次源码从零构建同 ELF，非正式 Store/通用 IO |
 | 检查当前工程是否能真实读写文件 | [文件能力前置诊断](v24/bind-g10-file-preflight/README.zh-CN.md)：原三种公开工具真实核验为纯值路线，正式有限 CSV 工程原查询确认需逐次明确 grant，不代表已取得权限 |
 | 文件处理、C 静态函数和编译内部性能的扩展研究 | [真实跨块 CSV 文件路线](v24/bind-g10-io-edge/FILE-IO-ENTRY-FUTURE.zh-CN.md) · [有限 C 静态叶函数与反向生成](v24/bind-v188-static-typed-leaf/TYPED-LEAF-STATUS.zh-CN.md) · [图转换局部索引](v24/bind-direct-wire-index-research/README.zh-CN.md)；不是默认工具集成 |
