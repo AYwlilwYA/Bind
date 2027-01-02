@@ -1,0 +1,16 @@
+{
+  "base_sha": "ac9c3ce00219bc171ea94f815fcdabd95ccdb7c0ddfe31d85683382b89263385",
+  "scope": "two independent pure conversion research alternatives; no engine hash closure or formal integration",
+  "patches": {
+    "plain-clone": {
+      "patch_sha": "be0d6b4c94ab3cbcc27f38b72d7319b4ce2a812e6d7ac9befe7c9f803b1a93c7",
+      "candidate_sha": "5e85edf04ab57b3d4aae463096e06870401bed6e3a2439a2ed83edb71469b8ff",
+      "exact_reconstruction": true
+    },
+    "atomic-leaf": {
+      "patch_sha": "87b655e304c49e59a58e61d16b9f8178485c3698fe7c36434033a1c3a092be51",
+      "candidate_sha": "cd5f142a58ddd7fb708884aadcf8f72ee722c9261e03ca56093b172679e10c6e",
+      "exact_reconstruction": true
+    }
+  }
+}

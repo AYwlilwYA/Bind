@@ -1,0 +1,72 @@
+--- a/standard_direct_large.py
++++ b/standard_direct_large.py
+@@ -13,6 +13,31 @@
+ ENC='direct-static-v1'
+ INV='named-callable-compat-v1'
+ tn,tp,bn,cr=up.tn,up.tp,up.bn,up.cr
++class _NotPlain(Exception):pass
++def _plain_graph_copy(root):
++    # Any effectful/custom object is delegated to original full deepcopy.
++    # No custom hooks, comparison, hashes or conversions have run at that point.
++    memo={}
++    def clone(x,depth):
++        kind=type(x)
++        if kind is str or kind is int or kind is bool or kind is float or kind is type(None):
++            return x
++        if depth>=128 or (kind is not dict and kind is not list):
++            raise _NotPlain
++        key=id(x)
++        if key in memo:return memo[key]
++        if kind is dict:
++            result={};memo[key]=result
++            for k,v in x.items():
++                if type(k)is not str:raise _NotPlain
++                result[k]=clone(v,depth+1)
++            return result
++        result=[];memo[key]=result
++        for v in x:result.append(clone(v,depth+1))
++        return result
++    try:return clone(root,0)
++    except _NotPlain:return copy.deepcopy(root)
++
+ def defs_raw(s):
+     out={}
+     for p in s['packages']:
+@@ -42,9 +67,9 @@
+     Post-decode real strict semantic walker and exact inverse reject unsupported shape.
+     """
+     if isinstance(x,list):return [visit(v,f,pr,forward,scope,_index)for v in x]
+-    if not isinstance(x,dict):return copy.deepcopy(x)
++    if not isinstance(x,dict):return _plain_graph_copy(x)
+     op=x.get('op')
+-    if op in ('const','const_int')if isinstance(op,str)else False:return copy.deepcopy(x)
++    if op in ('const','const_int')if isinstance(op,str)else False:return _plain_graph_copy(x)
+     local=slots(pr,f)if _index is None else _index[0].get(f,{});by=owner_ports(pr)if _index is None else _index[1]
+     out={k:visit(v,f,pr,forward,scope,_index)for k,v in x.items()}
+     if isinstance(op,str)and op in ('ref','bind','unbind'):
+@@ -79,21 +104,21 @@
+     return out
+ def direct_from_wire(src,pr,labels=None,field_tombstones=None):
+     """Exact deterministic canonicalization of name compatibility source."""
+-    orig,ds=up.views(src);tp.verify(bn.port_view(ds),pr);labels=labels or{};b=copy.deepcopy(src);bd=defs_raw(b);scope=set(ds);index=_complete_port_index(pr)
++    orig,ds=up.views(src);tp.verify(bn.port_view(ds),pr);labels=labels or{};b=_plain_graph_copy(src);bd=defs_raw(b);scope=set(ds);index=_complete_port_index(pr)
+     for f,fn in bd.items():
+         params=fn.pop('params');ps=index[0].get(f,{});need(set(params)==set(ps),'E_DIFF','wire signature PortID coverage differs')
+         for field in ('body','returns','exits','type_params'):
+             if field in fn:fn[field]=visit(fn[field],f,pr,True,scope,index)
+         fn['ports']={ps[n]:{'name':labels.get(ps[n],n),'abi_name':n,'type':visit(t,f,pr,True,scope,index)}for n,t in params.items()}
+-        fn['port_display_order']=copy.deepcopy(pr['display'][f])
+-    b['port_encoding']=ENC;b['invoke_encoding']=INV;b['retired_ports']=copy.deepcopy(pr['retired']);b['next_port_serial']=pr['next_serial'];b['retired_fields']=copy.deepcopy(field_tombstones or {});return b
++        fn['port_display_order']=_plain_graph_copy(pr['display'][f])
++    b['port_encoding']=ENC;b['invoke_encoding']=INV;b['retired_ports']=_plain_graph_copy(pr['retired']);b['next_port_serial']=pr['next_serial'];b['retired_fields']=_plain_graph_copy(field_tombstones or {});return b
+ def exact_imported_name(n):
+     # Existing imported qualified ABI identifiers remain opaque exact data.
+     return isinstance(n,str)and 0<len(n.encode('utf-8'))<=4096 and '\x00'not in n
+ def wire_from_direct(s,check_inverse=True):
+     bn.exact(s,('schema','entry','packages','types','role_scope','port_encoding','invoke_encoding','retired_ports','next_port_serial','retired_fields'))
+     need(s['schema']==SCHEMA and s['port_encoding']==ENC and s['invoke_encoding']==INV,'E_SCHEMA','explicit direct static PortID encoding')
+-    b=copy.deepcopy(s);fr=b.pop('retired_fields');need(isinstance(fr,dict),'E_STORE','explicit retired field identity map')
++    b=_plain_graph_copy(s);fr=b.pop('retired_fields');need(isinstance(fr,dict),'E_STORE','explicit retired field identity map')
+     live={k for v in b['types'].values()for k in v['fields']}
+     for k,v in fr.items():
+         bn.exact(v,('role_id','name','type','revision'));need(cr.fid(k)and k not in live and v['role_id']in b['types']and cr.label(v['name'])and type(v['revision'])is int and v['revision']>=2,'E_STORE','retired FieldID metadata')

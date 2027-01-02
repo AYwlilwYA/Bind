@@ -1,0 +1,14 @@
+--- a/standard_direct_large.py
++++ b/standard_direct_large.py
+@@ -42,7 +42,10 @@
+     Post-decode real strict semantic walker and exact inverse reject unsupported shape.
+     """
+     if isinstance(x,list):return [visit(v,f,pr,forward,scope,_index)for v in x]
+-    if not isinstance(x,dict):return copy.deepcopy(x)
++    if not isinstance(x,dict):
++        kind=type(x)
++        if kind is str or kind is int or kind is bool or kind is float or kind is type(None):return x
++        return copy.deepcopy(x)
+     op=x.get('op')
+     if op in ('const','const_int')if isinstance(op,str)else False:return copy.deepcopy(x)
+     local=slots(pr,f)if _index is None else _index[0].get(f,{});by=owner_ports(pr)if _index is None else _index[1]
