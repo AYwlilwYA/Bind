@@ -2,6 +2,8 @@
 
 这是已有两个有限求解器的统一请求/报告接口，不是新编译器、运行时或正式已注册的 bindlang 子命令。它不自己推断业务目标、不执行或提交图。
 
+**如果你已经有真实当前图，优先使用[自动生成请求的一条命令](GRAPH-PREDICT.zh-CN.md)。** 以下是独立接口契约，供工具集成和审计。
+
 ## 从实际图使用
 
 先用可信原工具对目前接受的 ProgramPin 执行 source-local flow 的只读静态目录查询，得到实际 checked-ir.json、independent-check-ir.stdout 与 catalog 回执；再用同一 Pin 的 source-local query node-list 获取选中根条件语句的 NodeID 和当前 node_sha。不要使用旧快照冒充现 head。本工具检查这些证据相互一致和固定 SHA，不替代原工具的即时 head 查询。

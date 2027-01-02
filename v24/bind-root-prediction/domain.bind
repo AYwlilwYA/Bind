@@ -1,0 +1,7 @@
+# Explicit new independent finite domain; no inferred defaults.
+stock_level i64 -100 100
+account_level i64 -100 100
+audit_level i64 -100 100
+unit_price i64 11 31
+live_required bool both
+quantity_text text "19"
