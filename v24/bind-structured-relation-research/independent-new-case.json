@@ -1,0 +1,1 @@
+{"args":{"ids":[2,2,1]},"expected":{"case":"Ok","value":{"counts":[2,1],"duplicate_count":1,"first_indices":[0,2],"inverse":[0,0,1],"values":[2,1]}},"reference":"Independent small new case: two copies of ID 2 then one ID 1; retain first positions 0 and 2, one duplicate. This observation does not approve or modify Gate."}
