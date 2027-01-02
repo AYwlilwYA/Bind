@@ -167,3 +167,6 @@
 - G01/G06/G08/G13：实际发布后的默认 V180 learn.py、公开工作台三模式及 V181 后继纠错分别进行了真实 Git 字节核验和实际只读/候选复验；V181 公开精确518源码与原97输入，15次 CLI原业务/独立流程复验通过。原已接受工程不变。
 
 - G11：[Python 两向转换惰性条件赋值](../bind-v183-python-conditional-assignment/README.zh-CN.md)：三模块 checked-i64/Bool 条件初始化及再赋值，192个有限独立输入，384次原/反向 CPython与384次源/IR实际一致（明确SDK checked-i64而非任意Python int）；67个未选潜在错误成功，旧V135图/来源/反向逐字节相同，13个拒绝控制。公开精确源码投影536文件，现有匹配原核心的538测试集合，不是普通学习工具或通用Python转换。
+
+- G10/G12：[CSV 新纯依赖库](../bind-csv-pure-local-research/README.zh-CN.md)在不改变旧作用域/Std/旧库/权限的情况下，新增 Bytes.Pure@1、Stream@2、Batch@2明确坐标；真实 V180 本机和 V169 正式各旧Gate5与8次保存运行（256订单）值和步数一致，306 direct actual 命令含176次新旧字节库对照、24对CSV各两核心原/IR，病态长字段四次预算拒绝仍保留。新坐标不是自动迁移或正式自动目录。
+- G09：[checked i64 溢出 intrinsic O2 研究](../bind-checked-i64-overflow-intrinsic-research/README.zh-CN.md)，原与候选实际同源 checked IR、原 ELF/机器栈检查，原宽算 .text517→431B (-16.6%)，50 冻结输入两对象实际100次，原值/状态/燃料/哨兵一致，45正预算原IR对照。未测速度、全1750或其它优化级，未正式集成。

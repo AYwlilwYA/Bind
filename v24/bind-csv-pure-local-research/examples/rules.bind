@@ -1,0 +1,5 @@
+case('select-simple', chunks=[[97, 44, 98, 13, 10], [99, 44, 100]], indices=[1, 0], expected={'case': 'Ok', 'value': [['c', 'd'], ['a', 'b']]})
+case('select-empty', chunks=[], indices=[], expected={'case': 'Ok', 'value': []})
+case('select-index-error', chunks=[[97, 44, 98, 13, 10], [99, 44, 100]], indices=[0, 2], expected={'case': 'SelectionError', 'value': {'case': 'Index', 'value': {'position': 1, 'index': 2, 'length': 2}}})
+case('select-bad-csv', chunks=[[97, 10], [98, 34]], indices=[0], expected={'case': 'CSVError', 'value': {'case': 'Stream', 'value': {'chunk': 1, 'phase': 'feed', 'error': {'case': 'UnexpectedQuote', 'value': {'offset': 3}}}}})
+case('select-finish-error', chunks=[[97, 10], [226], [130]], indices=[0], expected={'case': 'CSVError', 'value': {'case': 'Stream', 'value': {'chunk': 3, 'phase': 'finish', 'error': {'case': 'Encoding', 'value': {'begin': 2, 'end': 4, 'offset': 2, 'kind': {'case': 'InvalidUtf8', 'value': 'truncated'}}}}}})

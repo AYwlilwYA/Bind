@@ -1,0 +1,25 @@
+--- llvm_lower_ordinary_i64_schema1.py
++++ llvm_lower_ordinary_i64_schema1.py
+@@ -48,7 +48,7 @@
+   else:assert op in ('call','jump','jump_false','end'),'unsupported ordinary opcode '+r['path']
+ sym='bind_'+H(fs[entry]['id'].encode())[:24]
+ width={'i32':32,'u32':32,'i64':64,'u64':64,'u8':8,'bool':1}
+-L=['target triple = "x86_64-unknown-linux-gnu"'];proof=[]
++L=['target triple = "x86_64-unknown-linux-gnu"',*(f'declare {{i64, i1}} @llvm.s{op}.with.overflow.i64(i64, i64)'for op in ('add','sub','mul'))];proof=[]
+ def emit(s):L.append(s)
+ def local(n):return f'%l{n}'
+ def stack(n):return f'%s{n}'
+@@ -102,10 +102,10 @@
+     store(dst,canonical(val(f'icmp {pred} i64 {left}, {right}'),1))
+    else:
+     assert operator in ('add','sub','mul')
+-    x=val(f'sext i64 {left} to i128');y=val(f'sext i64 {right} to i128');wide=val(f'{operator} i128 {x}, {y}')
+-    lo=val(f'icmp slt i128 {wide}, {-1<<63}');hi=val(f'icmp sgt i128 {wide}, {(1<<63)-1}');bad=val(f'or i1 {lo}, {hi}')
++    result=val(f'call {{i64, i1}} @llvm.s{operator}.with.overflow.i64(i64 {left}, i64 {right})')
++    bad=val(f'extractvalue {{i64, i1}} {result}, 1')
+     emit(f' br i1 {bad}, label %overflow, label %safe{pc}');emit(f'safe{pc}:')
+-    store(dst,val(f'trunc i128 {wide} to i64'))
++    store(dst,val(f'extractvalue {{i64, i1}} {result}, 0'))
+   elif op=='call':
+    proof[-1]['target_index']=a;proof[-1]['stable_port_edges']=r['edges']
+    target=a;arity=r['b'];vs=[load(n-arity+k)for k in range(arity)];ordered=[None]*arity

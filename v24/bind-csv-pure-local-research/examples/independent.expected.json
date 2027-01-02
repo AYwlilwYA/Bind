@@ -1,0 +1,1 @@
+{"select-bad-csv":{"case":"CSVError","value":{"case":"Stream","value":{"chunk":1,"error":{"case":"UnexpectedQuote","value":{"offset":3}},"phase":"feed"}}},"select-medium":{"case":"Ok","value":[["1","客户 1 \"A\"\n第二行😀","item-1","2"],["128","客户 128 \"A\"\n第二行😀","item-9","3"],["256","客户 256 \"A\"\n第二行😀","item-1","5"]]},"select-simple":{"case":"Ok","value":[["c","d"],["a","b"]]}}

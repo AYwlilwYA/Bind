@@ -12,12 +12,13 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 | AI 了解图、定位节点、提出小提交 | [快速只读查询工具](v24/bind-graph-guide/README.zh-CN.md) / [AI 操作入口](AI-START.md) / [机器可读路线](AI-ROUTES.json) |
 | 只取得 GitHub 源码 | [统一学习入口](LEARN.zh-CN.md)（非正式安装） |
 | 已有工具包，需要查看自己工程支持什么 | 使用实际版本的 "$BIND" project doctor，再查当前 workspace 和 Pin 的能力；入门教程含步骤 |
-| CSV 批量订单解析（新库源码） | [整批成功才返回全部行](v24/bind-csv-batch-portable-research/README.zh-CN.md)，原 V169 正式普通项目实测，当前 V180 本机普通项目仍明确 E_SCOPE；未加入正式自动目录 |
+| CSV 批量订单解析（新库源码） | [新版纯依赖，公开 V180 普通项目可用](v24/bind-csv-pure-local-research/README.zh-CN.md)（正式/本机各 Gate5与8次保存运行均实测）；[旧 Batch@1 路径](v24/bind-csv-batch-portable-research/README.zh-CN.md)仍保留原 E_SCOPE，不自动迁移、不自动入目录 |
 | 查现有库 / 运行或编辑当前工程 / 编译 | 通过实际工具包的 project guide 查询对应主题，再按返回的实际参数操作 |
 | 本机已有图继续开发 | [V172 已有对象图](v24/bind-v172-multifile-typed-locals/OWN-GRAPH.zh-CN.md)（真实公开源码投影与实际复验） |
 | 两家独立库与跨Core源码接收 | [包依赖与本机重新验证](v24/bind-package-source-receive-research/README.zh-CN.md)，旧安装保护不变，真实公开投影及实际40次完整复验 |
 | 本机图形分支观察 | [同一统一学习工具的只读工作台](STUDIO.zh-CN.md)，实际静态目录、旧规则观察和一次明确搜索，不提交 |
 | Python 多模块双向转换（后继兼容源码） | [惰性条件赋值及原检查 SDK](v24/bind-v183-python-conditional-assignment/README.zh-CN.md) · [完整精确源码投影](v24/bind-v183-python-conditional-assignment/PROJECTOR.zh-CN.md)，已有匹配原核心才可执行，不是默认学习入口 |
+| LLVM 整数溢出优化（研究） | [有限 O2 机器尺寸对照](v24/bind-checked-i64-overflow-intrinsic-research/README.zh-CN.md)，本例 .text 517→431B，50冻结输入原/候选各实际运行；未测速度、未正式集成 |
 | 跨平台目标机器码（研究） | [Windows x64、ARM Linux、Android 对象](v24/bind-v181-cross-platform-boundary/README.zh-CN.md) · [Windows 栈展开结构](v24/bind-v182-windows-unwind-research/README.zh-CN.md)，仅 Linux x64 实际运行；其他目标未执行或生产SDK集成 |
 | 独立业务流程对齐 | [本机流程诊断](v24/bind-v180-source-local-flow-reference/README.zh-CN.md)，累计 V180 真实公开源码重投影及16项操作、同一数值结果的错误次序被识别，当前累计 V180 学习工具已实际验证独立流程6例；未集成正式安装 |
 | 流程自动纠错建议（后继源码） | [相邻安全移动，仅预览](v24/bind-v181-source-local-order-repair/README.zh-CN.md)，真实公开 Git 重投影15次复验，原15业务规则及六独立流程重新通过，不自动提交；独立 V181 投影，不混用 V180 默认学习工具 |

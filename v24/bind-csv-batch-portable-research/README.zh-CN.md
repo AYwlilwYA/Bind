@@ -1,5 +1,7 @@
 # CSV 批次：全部解析成功才返回行（实验性普通库源码）
 
+**新项目请看[纯依赖 Batch@2 本机使用教程](../bind-csv-pure-local-research/README.zh-CN.md)**：新坐标已真实通过 V180 普通本机 Gate5/8次保存运行，不放宽旧权限；本页旧 Batch@1 的 E_SCOPE 与原证据仍真实保留。
+
 业务程序不应该一边读订单，一边把已经结束的行当成整份输入成功。例如第一块 `a\n` 已解析，第二块 `b"` 却有非法引号。原流式库的第一块成功结果无法自动撤回。这个新增的纯 Bind 库解决的是**整批一次返回**：
 
 - `Bind.CSV.Batch.Portable@1::parse(chunks)`：输入 `list<list<i64>>`，每个子列表是一个字节块（字节 0–255）。内部由原 `Bind.CSV.Stream.Portable@1` start、逐次 feed、finish 处理，调用者不用管理透明状态，也不用自己累计行。
