@@ -1,0 +1,16 @@
+cause
+goal "Overflow is a distinct parser cause; root rejects the quantity with -40, not MissingDigits or InvalidDigit."
+prior bad_quantity
+callee Bind.Std.Pure.Values@1::text.parse_i64
+root-match $/defs/App.Local@1::main/body/6
+control-cause MissingDigits
+root stock_level i64 2
+root account_level i64 1
+root audit_level i64 2
+root quantity_text text "9223372036854775808"
+root unit_price i64 7
+root live_required bool true
+case new_overflow_quantity
+  expect-root -40
+  expect-cause Overflow
+end

@@ -101,6 +101,35 @@ def parse_search(lines):
     need(len({canonical(z)for z in prior})==len(prior)and all(canonical(z)in ll for z in prior)and all(canonical(z["expected_local"]["args"])in ll for z in rows),"all local references inside declared domain")
     goal={"schema":"bind-independent-root-witness-v1","selected_definition":selected,"branch_source_path":branch,"reference":note,"root_domain":roots,"local_domain":locals_,"previous_local_observed":prior,"cases":rows}
     return {"schema":"bind-finite-root-path-search-intent-v1","goal":goal,"root_to_local_hypothesis":mapping,"priority_root_ports":priority,"branch_port":branchport,"selection":"prefer unseen context/branch combination then unseen local tuple then predicted source conflict; one actual test only"}
+def parse_cause(lines):
+    # Explicit nested parser cause hypothesis, not a program-derived target.
+    note=prior=callee=match=control=None;types={};axes={};cases=[];cur=None
+    causes=("MissingDigits","InvalidDigit","Overflow")
+    for ln,t in lines:
+        try:
+            op,*a=t
+            if op=="goal":need(cur is None and note is None and len(a)==1 and a[0],"one independent causal goal");note=a[0]
+            elif op=="prior":need(cur is None and prior is None and len(a)==1 and name(a[0]),"exact prior observed case");prior=a[0]
+            elif op=="callee":need(cur is None and callee is None and len(a)==1 and definition(a[0]),"exact cause source definition");callee=a[0]
+            elif op=="root-match":need(cur is None and match is None and len(a)==1 and a[0].startswith("$/defs/"),"exact checked root match path");match=a[0]
+            elif op=="control-cause":need(cur is None and control is None and len(a)==1 and a[0]in causes,"explicit different nested cause control");control=a[0]
+            elif op=="root":
+                need(cur is None and not cases and len(a)>=3 and name(a[0])and a[0]not in types and a[1]in("i64","bool","text"),"unique typed root axis")
+                v=[value(a[1],z)for z in a[2:]];need(1<=len(v)<=16 and len({canonical(z)for z in v})==len(v),"distinct explicit domain values");types[a[0]]=a[1];axes[a[0]]=v
+            elif op=="case":
+                need(cur is None and a and name(a[0])and all(c["case_id"]!=a[0]for c in cases),"unique causal root case")
+                fixed={k:v[0]for k,v in axes.items()if len(v)==1};cur={"case_id":a[0],"args":assignment(a[1:],types,fixed)};cases.append(cur)
+            elif op=="expect-root":need(cur is not None and len(a)==1 and "expected_root"not in cur,"explicit root expected result");cur["expected_root"]=integer(a[0])
+            elif op=="expect-cause":need(cur is not None and len(a)==1 and a[0]in causes and "expected_cause"not in cur,"explicit nested cause MissingDigits, InvalidDigit, or Overflow");cur["expected_cause"]=a[0]
+            elif op=="end":need(not a and cur is not None and set(cur)=={"case_id","args","expected_root","expected_cause"},"complete explicit causal case");cur=None
+            else:raise ValueError("unknown causal statement")
+        except ValueError as e:raise ValueError(f"line {ln}: {e}")from None
+    need(cur is None and note and prior and callee and match and control and 1<=len(axes)<=8 and 1<=len(cases)<=8,"complete causal intent")
+    count=1
+    for v in axes.values():count*=len(v)
+    need(count<=8 and count==len(cases) and {canonical(dict(zip(axes,z)))for z in itertools.product(*axes.values())}=={canonical(c["args"])for c in cases},"one explicit causal reference per finite root candidate")
+    return {"schema":"bind-nested-cause-witness-intent-v1","reference":note,"prior_case":prior,"root_args_candidates":cases,"selected_callee":callee,"expected_root_match_path":match,"control_expected_cause":control}
+
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("input",type=Path);p.add_argument("output",type=Path);a=p.parse_args()
     try:
@@ -109,8 +138,8 @@ def main():
             try:t=shlex.split(line,comments=True,posix=True)
             except ValueError as e:raise ValueError(f"line {i}: {e}")from None
             if t:need(len(t)<=128,"bounded line");lines.append((i,t))
-        need(lines and len(lines)<=512 and lines[0][1]in (["flow"],["search"]),"first line flow or search")
-        d=(parse_flow if lines[0][1]==["flow"]else parse_search)(lines[1:])
+        need(lines and len(lines)<=512 and lines[0][1]in (["flow"],["search"],["cause"]),"first line flow, search or cause")
+        d={"flow":parse_flow,"search":parse_search,"cause":parse_cause}[lines[0][1][0]](lines[1:])
         out=a.output;need(out.is_absolute()and out.resolve()==out and out.parent.is_dir()and not os.path.lexists(out),"new exact output path")
         need(bounded(a.input)==raw,"input changed")
         with out.open("x",encoding="utf-8")as f:f.write(canonical(d)+"\n")

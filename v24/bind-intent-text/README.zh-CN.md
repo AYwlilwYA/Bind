@@ -60,3 +60,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B intent-text.py /absolute/example/path-searc
 文档与文本是表达输入而非验证证据；独立真实 Gate、执行和原有 authority 才能决定提交。
 
 [一键业务目标观察](README-GOAL.zh-CN.md) 复用同一真实当前521项目context，自动完成可读意图、原稳定ID查询、真实flow或有限search，不改根launcher/原权限。
+
+### 指定深层错误原因（有限 cause 模式）
+
+参见 [overflow.intent](example/overflow.intent) 与[原因见证](../bind-causal-error-witness/README.zh-CN.md)。明确写出独立根参数、expect-root 和 expect-cause（MissingDigits、InvalidDigit 或 Overflow），生成有限意图，再进行实际 Source/IR 观察，而不是从程序输出反推应有业务结果。实际超范围十进制输入返回 Error.Overflow，根仍返回 -40；与 InvalidDigit、MissingDigits 的来源不同。外层错误载荷未完整观察；不增添原 Gate 或自动批准。
