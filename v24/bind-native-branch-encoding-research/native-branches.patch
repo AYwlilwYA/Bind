@@ -1,0 +1,54 @@
+--- a/bind-native-v88-primitive-scratch-next/typed_large_build_v88.py
++++ b/bind-native-v88-primitive-scratch-next/typed_large_build_v88.py
+@@ -30,7 +30,7 @@
+ V33_CORE='72505742891ee17969691164a8c8d711dd17690e85184164daa7f55d9fc9f6c8'
+ V33_EMITTER='294087944828383e43177b5ac0eab8dfe3e00d1eba1bc16b2ad370cf94b12819'
+ DRIVER='b67debba3501a47966dba276e6d847b4f695f05d253af4d30a90d0535e19c129'
+-COMPONENT_PINS={'direct_host.py': '294087944828383e43177b5ac0eab8dfe3e00d1eba1bc16b2ad370cf94b12819', 'large_module_build.py': 'd72b59834693d4203c93f8a18306267fee3a98a5409151972dc461c8d65b944d', 'stable_module_build.py': '42c68590048a4825495215fa41c6bd541935a6403b88e70f1a67699f57d4f332', 'stable_encoder.py': 'b2d82d67968245721852043e5c2bfd893720bea8dc93e7151668051997699f49', 'shared_link.py': '02910d40ee5646b56a7f4620dafb1d2f3e938541cf5b640d1d7ae58761ee4d4c', 'region_cache.py': 'd3b52c11066bd61cfcc1779a632e8c7dc9fc5288985e712ebc0589096d3c8599', 'module_build.py': '829138bf3502602dce1796b0ac3b041a2c7758d79a8054ddf07e07d4298bd5e5'}
++COMPONENT_PINS={'direct_host.py': '294087944828383e43177b5ac0eab8dfe3e00d1eba1bc16b2ad370cf94b12819', 'large_module_build.py': 'a27bffbea6a1e7fbf9cb297bcfcd045b0f8d05f540206d35dd499a70f908cc35', 'stable_module_build.py': '42c68590048a4825495215fa41c6bd541935a6403b88e70f1a67699f57d4f332', 'stable_encoder.py': '8438113357cfbb355c000b384e93a7ca51ccfb4da1244a6e3393dbbe050f0d0b', 'shared_link.py': '02910d40ee5646b56a7f4620dafb1d2f3e938541cf5b640d1d7ae58761ee4d4c', 'region_cache.py': 'd3b52c11066bd61cfcc1779a632e8c7dc9fc5288985e712ebc0589096d3c8599', 'module_build.py': '829138bf3502602dce1796b0ac3b041a2c7758d79a8054ddf07e07d4298bd5e5'}
+ def verify_components():
+     here=BASE_COMPONENT
+     need(all(link.file_sha(here/n)==h for n,h in COMPONENT_PINS.items()),'E_ENGINE','exact typed/old compiler component differs')
+--- a/bind-v37-restored-large-typed-native/component/large_module_build.py
++++ b/bind-v37-restored-large-typed-native/component/large_module_build.py
+@@ -24,7 +24,7 @@
+ MAX_ELF_BYTES=32*1024*1024
+ PROFILE='bounded-pure-two-bank-v1'
+ MARKER='bind_host_large_module_plan_ir_sha256'
+-COMPONENT_PINS={'build_large_driver.py': 'b81b2244a46139469c52297f7a20c554817a0212d2804b9a8da00423924e55fe', 'module_build.py': '829138bf3502602dce1796b0ac3b041a2c7758d79a8054ddf07e07d4298bd5e5', 'region_cache.py': 'd3b52c11066bd61cfcc1779a632e8c7dc9fc5288985e712ebc0589096d3c8599', 'shared_link.py': '02910d40ee5646b56a7f4620dafb1d2f3e938541cf5b640d1d7ae58761ee4d4c', 'stable_encoder.py': 'b2d82d67968245721852043e5c2bfd893720bea8dc93e7151668051997699f49', 'stable_module_build.py': '42c68590048a4825495215fa41c6bd541935a6403b88e70f1a67699f57d4f332'}
++COMPONENT_PINS={'build_large_driver.py': 'b81b2244a46139469c52297f7a20c554817a0212d2804b9a8da00423924e55fe', 'module_build.py': '829138bf3502602dce1796b0ac3b041a2c7758d79a8054ddf07e07d4298bd5e5', 'region_cache.py': 'd3b52c11066bd61cfcc1779a632e8c7dc9fc5288985e712ebc0589096d3c8599', 'shared_link.py': '02910d40ee5646b56a7f4620dafb1d2f3e938541cf5b640d1d7ae58761ee4d4c', 'stable_encoder.py': '8438113357cfbb355c000b384e93a7ca51ccfb4da1244a6e3393dbbe050f0d0b', 'stable_module_build.py': '42c68590048a4825495215fa41c6bd541935a6403b88e70f1a67699f57d4f332'}
+ def verify_components():
+     here=Path(__file__).resolve().parent
+     need(all(link.file_sha(here/n)==h for n,h in COMPONENT_PINS.items()),'E_ENGINE','exact new and historical compiler component differs')
+--- a/bind-v37-restored-large-typed-native/component/stable_encoder.py
++++ b/bind-v37-restored-large-typed-native/component/stable_encoder.py
+@@ -5,9 +5,28 @@
+ def region_symbol(id):return 'bind_stable_region_'+sha(id)
+ def index_symbol(id):return 'bind_stable_index_'+sha(id)
+ 
++# Only the candidate encoder uses this exact machine-buffer specialization.
++# The frozen independent region emitter retains the original Code class.
++def _branch_code_class(base):
++    cls=_CODE_CLASSES.get(base)
++    if cls is not None:return cls
++    class BranchCode(base):
++        def branch(self,opcode,label):
++            self.b.extend(bytes.fromhex(opcode)if isinstance(opcode,str)else opcode)
++            at=len(self.b)
++            self.b.extend(b'\x00\x00\x00\x00')
++            self.fix.append((at,label))
++        def call(self,idx):
++            self.b.append(0xe8)
++            self.reloc.append((len(self.b),idx))
++            self.b.extend(b'\xfc\xff\xff\xff')
++    _CODE_CLASSES[base]=BranchCode
++    return BranchCode
++_CODE_CLASSES={}
++
+ def emit_relocated(rc,p,f,gates,symbolic):
+     # Copied from the exact prior encode loop (no new opcode semantics).
+-    old=rc.old;Code=rc.Code;u32=rc.u32;WIDTH_OPS=rc.WIDTH_OPS;ASYNC_OPS=rc.ASYNC_OPS;ATOMIC_OPS=rc.ATOMIC_OPS;ASYNC_PRIMS=rc.ASYNC_PRIMS
++    old=rc.old;Code=_branch_code_class(rc.Code);u32=rc.u32;WIDTH_OPS=rc.WIDTH_OPS;ASYNC_OPS=rc.ASYNC_OPS;ATOMIC_OPS=rc.ATOMIC_OPS;ASYNC_PRIMS=rc.ASYNC_PRIMS
+     c=Code();v5=p['schema']==5;async_=old.scheduler_ir(p);resources=old.resource_ir(p);index_relocs=[]
+     def gate(name,*args):
+         c.out('4c89e7') # mov rdi,r12 (Region*)

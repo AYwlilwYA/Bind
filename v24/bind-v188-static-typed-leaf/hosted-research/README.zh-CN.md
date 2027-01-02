@@ -47,3 +47,5 @@
 - test_negative.py af5a75eb32281baa19fb0e7387a5207d714e3b0b896cc5d6ace4864caef6cb7b
 - replay-hosted.sh f9e89051e36eab7b7864a765aa0b3fd856a2c6302e8e96cdc1f547b533413462
 不发布原系统头内容、任何 private raw/生成图/IR/receipt/ELF/ProgramPin/DB/项目/测试结果证据。全部可从公开候选+固定本地工具链实际重新生成；不是把固定原样例SHA replay 冒充通用导入。正式源码仍只读，未提交。
+
+后续：[两个独立 hosted 源的原项目 Gate 与持久运行](PROJECT-GATE-EARLY.zh-CN.md) 已真正通过各8规则并在新已接受项目各运行13次；含独立早退/双分支 C11，仍不是正式转换注册。

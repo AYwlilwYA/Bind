@@ -1,0 +1,7 @@
+def discount_rate() -> i64:
+    return 10
+
+def quote(quantity: i64) -> i64:
+    if quantity < 1 or quantity > 100:
+        return -1
+    return quantity - div(quantity * discount_rate(), 100)

@@ -1,0 +1,7 @@
+use("Bind.Std.Pure.Values@1::text.parse_i64", "parse_quantity")
+def main(q: text) -> i64:
+    match parse_quantity(value=q):
+        case Exit("Error", problem):
+            return -1
+        case Exit("Ok", quantity):
+            return quote(quantity)

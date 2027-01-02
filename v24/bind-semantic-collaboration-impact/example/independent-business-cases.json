@@ -1,0 +1,1 @@
+{"cases":[{"args":{"q":"80"},"expected":64,"reference":"Independent reviewed scope: 1..100 gets 20% discount, price 1"},{"args":{"q":"110"},"expected":99,"reference":"Independent reviewed scope: 101..120 keeps 10%, price 1"},{"args":{"q":"121"},"expected":-1,"reference":"Independent reviewed quantity upper bound 120; -1 is rejection sentinel"}]}

@@ -1,0 +1,5 @@
+case("one", q="1", expected=1)
+case("four", q="4", expected=4)
+case("zero_invalid", q="0", expected=-1)
+case("over_new_limit", q="121", expected=-1)
+case("invalid_digits", q="x", expected=-1)

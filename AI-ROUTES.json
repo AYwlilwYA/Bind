@@ -36,6 +36,8 @@
     "branch_search_once": ["./bindlang", "--context", "{CONTEXT}", "branch", "search", "--request-file", "{INDEPENDENT_BRANCH_REQUEST}", "--output", "{NEW_OUTPUT}"],
     "same_graph_collaboration_guide": "v24/bind-g03-same-graph/README.zh-CN.md",
     "reproposal_advice_guide": "v24/bind-reproposal-guide/README.zh-CN.md",
+    "signature_reproposal_guide": "v24/bind-signature-reproposal-guide/README.zh-CN.md",
+    "signature_reproposal_scope": "Read-only real static footprint, old signature draft never reusable; explicit new per-call PortID or typed constant mappings and full original Gate required",
     "reproposal_advice_tested_scope": "i64 scalar constants and i64 comparator lt-to-le; read-only stable-target guidance, not automatic preview, merge, approval or commit",
     "same_graph_collaboration_scope": "After E_STALE, use the actual accepted head Pin and re-query the original NodeID. Only an unchanged original node fingerprint and still-valid independent business intent permit a fresh proposal and fresh token. Changed or unknown fingerprints require conflict review. Never silently replace the fingerprint, reuse a token, auto-approve or bypass full Gate.",
     "observation_scope": "Original bounded read-only current-Pin operations. Proposal is never commit/approval. Branch search once; unknown witness remains unapproved, no independent truth invented. Original E_SCOPE/E_STALE/etc propagate.",
