@@ -36,6 +36,8 @@
 
 ## 实际功能练习与示例
 
+- [真实 Linux 0.12 兼容边界](v24/bind-v179-linux-compatibility-boundary/README.zh-CN.md) 和 [独立32位值语义研究](v24/bind-v180-ilp32-value-research/README.zh-CN.md)：原 kernel 三文件真实编译/AST 检查发现 GNU89/ILP32 阻塞；独立原创窄值语义源/IR214次运行精确，i386 ELF 链接成功但本机实际执行拒绝。不是完整内核转换或启动。
+
 - [已有 C 工程生成可验证源清单](v24/bind-v178-c-source-manifest/README.zh-CN.md)：明确源文件和编译参数，可读受限 compilation database，不执行其中命令，原清单和实际转换结果精确一致。
 
 - [C→Bind 自动选择原适配器](v24/bind-v177-c-auto-selection/README.zh-CN.md)：明确C11 LP64，三条自动/原显式转换产物与来源逐字一致；源码预览，不猜ABI或失败后回退。

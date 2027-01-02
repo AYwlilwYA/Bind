@@ -1,0 +1,44 @@
+--- bridge.py
++++ bridge.py
+@@ -6,7 +6,7 @@
+ from pathlib import Path
+ from pycparser import c_ast,c_parser
+ H=Path(__file__).resolve().parent
+-PROJECTION='bind-c-fixed-width-projection-v1';PROFILE='c11-fixed-width-lp64-v1'
++PROJECTION='bind-c-fixed-width-projection-v1';PROFILE='research-gnu89-ilp32-i32-u32-value-v1'
+ BASE_SHA='9e95d8192e807fac3a721426c2249bdc735a06b1fb1073e3c6ac690ca12d19bd'
+ RULE_SHA='b3d875927005af8d4a6f352834e2da7f5dd0249bd420a41278c9d1a92c2a159d'
+ def sha_bytes(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+@@ -29,7 +29,7 @@
+ def ref(k):return base.ref(k)
+ def prim(k,*a):return base.prim(k,list(a))
+ def call(fn,args):return base.call(fn,args)
+-ALIASES=tuple((f'{u}int{w}_t',('unsigned 'if u else'')+c) for w,c in [(8,'char'),(16,'short'),(32,'int'),(64,'long')] for u in ('','u'))
++ALIASES=tuple((f'{u}int{w}_t',('unsigned 'if u else'')+c) for w,c in [(8,'char'),(16,'short'),(32,'int'),(64,'long long')] for u in ('','u'))
+ ALIASES=tuple((k,'signed char'if v=='char'else v) for k,v in ALIASES)
+ C_TYPES={('i'if not u else'u')+str(w):f'{u}int{w}_t' for w in (8,16,32,64)for u in ('','u')}
+ C_TYPES['bool']='bool'
+@@ -38,11 +38,11 @@
+ CMP={'eq','ne','lt','le','gt','ge'};AR={'add','sub','mul','div','mod'};BIT={'and','or','xor'}
+ TYPEKEY=re.compile(r'(?:[iu](?:8|16|32|64)|bool)\Z')
+ def abi_for(name):
+- need(name in ('lp64-signed-char','lp64-unsigned-char'),'E_ABI','explicit LP64 char ABI required')
+- return ABI(name=='lp64-signed-char',64,'low_bits',ALIASES)
++ need(name=='ilp32-signed-char','E_ABI','explicit research ILP32 signed-char ABI required')
++ return ABI(name=='ilp32-signed-char',32,'low_bits',ALIASES)
+ def abi_doc(name):
+  a=abi_for(name)
+- return {'id':name,'char_bits':8,'short_bits':16,'int_bits':32,'long_bits':64,'long_long_bits':64,
++ return {'id':name,'char_bits':8,'short_bits':16,'int_bits':32,'long_bits':32,'long_long_bits':64,
+   'plain_char_signed':a.plain_char_signed,'signed_narrowing':'target_low_bits','signed_right_shift':'arithmetic',
+   'execution_charset':'ASCII','typedefs':dict(ALIASES)}
+ def key(t):
+@@ -93,7 +93,7 @@
+   if not s.startswith(('//','/*')):return s
+   comments.append({'line':text.count('\n',0,m.start())+1,'text':s});return ''.join('\n'if c=='\n'else' 'for c in s)
+  body=base.comment_pattern.sub(sub,text);lines=[];headers=set();assertion=0
+- special=f'_Static_assert((CHAR_MIN < 0) == {int(abi_name=="lp64-signed-char")}, "Bind explicit char ABI");'
++ special=f'_Static_assert((CHAR_MIN < 0) == {int(abi_name=="ilp32-signed-char")}, "Bind explicit char ABI");'
+  for i,line in enumerate(body.splitlines()):
+   if line.lstrip().startswith(('#','%:')):
+    m=re.fullmatch(r'\s*#\s*include\s*(<stdint\.h>|<stdbool\.h>|<limits\.h>|"bind_checked_width\.h")\s*',line)
