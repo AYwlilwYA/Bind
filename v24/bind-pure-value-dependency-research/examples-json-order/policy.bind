@@ -1,0 +1,5 @@
+def quantity_limit() -> i64:
+    return 100
+
+def amend_error(reason: text) -> Type({"sum":{"Error":"text","Ok":{"record":{"document":"text","selected_json":"text","selected_kind":"text"}}}}):
+    return variant({"sum":{"Error":"text","Ok":{"record":{"document":"text","selected_json":"text","selected_kind":"text"}}}},"Error",reason)

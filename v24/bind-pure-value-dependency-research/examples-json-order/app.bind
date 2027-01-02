@@ -1,0 +1,2 @@
+def main(document: text, patch: text, pointer: text) -> Type({"sum":{"Error":"text","Ok":{"record":{"document":"text","selected_json":"text","selected_kind":"text"}}}}):
+    return amend_order(document=document,patch=patch,pointer=pointer)

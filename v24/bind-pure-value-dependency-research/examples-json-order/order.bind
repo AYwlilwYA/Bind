@@ -1,0 +1,28 @@
+use("Bind.JSON.MergePatch@2::apply", "merge_order")
+use("Bind.JSON.Pointer@2::select", "select_field")
+use("Bind.JSON.Validate@1::validate", "validate_order")
+
+def amend_order(document: text, patch: text, pointer: text) -> Type({"sum":{"Error":"text","Ok":{"record":{"document":"text","selected_json":"text","selected_kind":"text"}}}}):
+    rules = [
+        {"path":[variant({'sum': {'Each': 'unit', 'Field': 'text', 'Index': 'i64'}}, "Field", 'quantity')], "required":True, "check":variant({'sum': {'ArrayLength': {'record': {'max': 'i64', 'min': 'i64'}}, 'I64Range': {'record': {'max': 'i64', 'min': 'i64'}}, 'ObjectKeys': {'list': 'text'}, 'TextBytes': {'record': {'max': 'i64', 'min': 'i64'}}, 'TextOneOf': {'list': 'text'}, 'Type': 'text'}}, 'I64Range', {"min":1,"max":quantity_limit()})},
+        {"path":[variant({'sum': {'Each': 'unit', 'Field': 'text', 'Index': 'i64'}}, "Field", 'unit_price')], "required":True, "check":variant({'sum': {'ArrayLength': {'record': {'max': 'i64', 'min': 'i64'}}, 'I64Range': {'record': {'max': 'i64', 'min': 'i64'}}, 'ObjectKeys': {'list': 'text'}, 'TextBytes': {'record': {'max': 'i64', 'min': 'i64'}}, 'TextOneOf': {'list': 'text'}, 'Type': 'text'}}, 'TextBytes', {"min":1,"max":128})},
+        {"path":[variant({'sum': {'Each': 'unit', 'Field': 'text', 'Index': 'i64'}}, "Field", 'discount')], "required":True, "check":variant({'sum': {'ArrayLength': {'record': {'max': 'i64', 'min': 'i64'}}, 'I64Range': {'record': {'max': 'i64', 'min': 'i64'}}, 'ObjectKeys': {'list': 'text'}, 'TextBytes': {'record': {'max': 'i64', 'min': 'i64'}}, 'TextOneOf': {'list': 'text'}, 'Type': 'text'}}, 'TextBytes', {"min":1,"max":128})},
+    ]
+    match merge_order(target_text=document,patch_text=patch):
+        case Exit("Error", merge_problem):
+            return amend_error(reason="MergeError")
+        case Exit("Ok", merged):
+            revised = get(merged,"json")
+            match validate_order(text=revised,rules=rules):
+                case Exit("Error", invalid_rules):
+                    return amend_error(reason="ValidationError")
+                case Exit("Ok", check):
+                    match check:
+                        case Exit("Invalid", violations):
+                            return amend_error(reason="InvalidOrder")
+                        case Exit("Valid", parsed_order):
+                            match select_field(text=revised,pointer=pointer):
+                                case Exit("Error", missing):
+                                    return amend_error(reason="PointerError")
+                                case Exit("Ok", selected):
+                                    return variant({"sum":{"Error":"text","Ok":{"record":{"document":"text","selected_json":"text","selected_kind":"text"}}}},"Ok",{"document":revised,"selected_json":get(selected,"json"),"selected_kind":get(selected,"kind")})

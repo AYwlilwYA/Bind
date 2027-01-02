@@ -1,0 +1,3 @@
+module("app", "app.bind")
+module("json", "json.bind")
+module("decimal", "decimal.bind")

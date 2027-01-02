@@ -1,0 +1,71 @@
+use("Bind.JSON.MergePatch@2::apply", "merge_order")
+use("Bind.JSON.Pointer@2::select", "select_field")
+use("Bind.JSON.Schema@1::parse", "parse_json")
+use("Bind.JSON.Schema@1::as_i64", "as_quantity")
+use("Bind.JSON.Schema@1::as_text", "as_string")
+use("Bind.JSON.Validate@1::validate", "validate_invoice")
+def invoice_error(reason: text) -> Type({"sum":{"Error":"text","Ok":{"record":{"document":"text","price":"text","quantity":"i64","discount":"text"}}}}):
+    return variant({"sum":{"Error":"text","Ok":{"record":{"document":"text","price":"text","quantity":"i64","discount":"text"}}}}, "Error", reason)
+
+def string_field(document: text, pointer: text) -> Type({"sum":{"Error":"text","Ok":"text"}}):
+    match select_field(text=document,pointer=pointer):
+        case Exit("Error", selection_problem):
+            return variant({"sum":{"Error":"text","Ok":"text"}},"Error","PointerError")
+        case Exit("Ok", selected):
+            match parse_json(text=get(selected,"json")):
+                case Exit("Error", decode_problem):
+                    return variant({"sum":{"Error":"text","Ok":"text"}},"Error","DecodeError")
+                case Exit("Ok", value):
+                    match as_string(value=value,path=pointer):
+                        case Exit("Error", type_problem):
+                            return variant({"sum":{"Error":"text","Ok":"text"}},"Error","FieldType")
+                        case Exit("Ok", field):
+                            return variant({"sum":{"Error":"text","Ok":"text"}},"Ok",field)
+
+def integer_field(document: text, pointer: text) -> Type({"sum":{"Error":"text","Ok":"i64"}}):
+    match select_field(text=document,pointer=pointer):
+        case Exit("Error", selection_problem):
+            return variant({"sum":{"Error":"text","Ok":"i64"}},"Error","PointerError")
+        case Exit("Ok", selected):
+            match parse_json(text=get(selected,"json")):
+                case Exit("Error", decode_problem):
+                    return variant({"sum":{"Error":"text","Ok":"i64"}},"Error","DecodeError")
+                case Exit("Ok", value):
+                    match as_quantity(value=value,path=pointer):
+                        case Exit("Error", type_problem):
+                            return variant({"sum":{"Error":"text","Ok":"i64"}},"Error","FieldType")
+                        case Exit("Ok", field):
+                            return variant({"sum":{"Error":"text","Ok":"i64"}},"Ok",field)
+
+def prepare_invoice(document: text, patch: text) -> Type({"sum":{"Error":"text","Ok":{"record":{"document":"text","price":"text","quantity":"i64","discount":"text"}}}}):
+    rules = [
+        {"path":[variant({'sum': {'Each': 'unit', 'Field': 'text', 'Index': 'i64'}}, "Field", 'quantity')], "required":True, "check":variant({'sum': {'ArrayLength': {'record': {'max': 'i64', 'min': 'i64'}}, 'I64Range': {'record': {'max': 'i64', 'min': 'i64'}}, 'ObjectKeys': {'list': 'text'}, 'TextBytes': {'record': {'max': 'i64', 'min': 'i64'}}, 'TextOneOf': {'list': 'text'}, 'Type': 'text'}}, 'I64Range', {'min': 1, 'max': 100})},
+        {"path":[variant({'sum': {'Each': 'unit', 'Field': 'text', 'Index': 'i64'}}, "Field", 'unit_price')], "required":True, "check":variant({'sum': {'ArrayLength': {'record': {'max': 'i64', 'min': 'i64'}}, 'I64Range': {'record': {'max': 'i64', 'min': 'i64'}}, 'ObjectKeys': {'list': 'text'}, 'TextBytes': {'record': {'max': 'i64', 'min': 'i64'}}, 'TextOneOf': {'list': 'text'}, 'Type': 'text'}}, 'TextBytes', {'min': 1, 'max': 128})},
+        {"path":[variant({'sum': {'Each': 'unit', 'Field': 'text', 'Index': 'i64'}}, "Field", 'discount')], "required":True, "check":variant({'sum': {'ArrayLength': {'record': {'max': 'i64', 'min': 'i64'}}, 'I64Range': {'record': {'max': 'i64', 'min': 'i64'}}, 'ObjectKeys': {'list': 'text'}, 'TextBytes': {'record': {'max': 'i64', 'min': 'i64'}}, 'TextOneOf': {'list': 'text'}, 'Type': 'text'}}, 'TextBytes', {'min': 1, 'max': 128})},
+    ]
+    match merge_order(target_text=document,patch_text=patch):
+        case Exit("Error", merge_problem):
+            return invoice_error(reason="MergeError")
+        case Exit("Ok", merged):
+            revised = get(merged,"json")
+            match validate_invoice(text=revised,rules=rules):
+                case Exit("Error", rule_problem):
+                    return invoice_error(reason="ValidationError")
+                case Exit("Ok", validation):
+                    match validation:
+                        case Exit("Invalid", violations):
+                            return invoice_error(reason="InvalidInvoice")
+                        case Exit("Valid", accepted_values):
+                            match string_field(document=revised,pointer="/unit_price"):
+                                case Exit("Error", p_error):
+                                    return invoice_error(reason=p_error)
+                                case Exit("Ok", price):
+                                    match integer_field(document=revised,pointer="/quantity"):
+                                        case Exit("Error", q_error):
+                                            return invoice_error(reason=q_error)
+                                        case Exit("Ok", quantity):
+                                            match string_field(document=revised,pointer="/discount"):
+                                                case Exit("Error", d_error):
+                                                    return invoice_error(reason=d_error)
+                                                case Exit("Ok", discount):
+                                                    return variant({"sum":{"Error":"text","Ok":{"record":{"document":"text","price":"text","quantity":"i64","discount":"text"}}}}, "Ok", {"document":revised,"price":price,"quantity":quantity,"discount":discount})

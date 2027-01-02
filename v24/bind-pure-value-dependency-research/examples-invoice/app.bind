@@ -1,0 +1,13 @@
+def app_error(reason: text) -> Type({"sum":{"Error":"text","Ok":{"record":{"document":"text","total":"text"}}}}):
+    return variant({"sum":{"Error":"text","Ok":{"record":{"document":"text","total":"text"}}}}, "Error", reason)
+
+def main(document: text, patch: text) -> Type({"sum":{"Error":"text","Ok":{"record":{"document":"text","total":"text"}}}}):
+    match prepare_invoice(document=document, patch=patch):
+        case Exit("Error", problem):
+            return app_error(reason=problem)
+        case Exit("Ok", invoice):
+            match quote(price=get(invoice,"price"), quantity=get(invoice,"quantity"), discount=get(invoice,"discount")):
+                case Exit("Error", quote_problem):
+                    return app_error(reason=quote_problem)
+                case Exit("Ok", total):
+                    return variant({"sum":{"Error":"text","Ok":{"record":{"document":"text","total":"text"}}}}, "Ok", {"document":get(invoice,"document"),"total":total})

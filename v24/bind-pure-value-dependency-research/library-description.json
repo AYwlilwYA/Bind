@@ -1,0 +1,262 @@
+{
+  "schema": "bind-versioned-pure-library-source-description-v1",
+  "source_status": "actual_v37_and_current_521_522_source_verified_optional_not_installed_catalogue",
+  "packages": {
+    "Bind.Decimal.Fixed@3": {
+      "source_file": "library/Bind.Decimal.Fixed@3.json",
+      "bytes": 105004,
+      "raw_sha256": "bcb550572fabd34046ec41a381f82a0b902183b17ec6e358d2bf739f35c6cd08",
+      "canonical_sha256": "bcb550572fabd34046ec41a381f82a0b902183b17ec6e358d2bf739f35c6cd08",
+      "scope": "pure",
+      "source_dependencies": [
+        "Bind.Std.Pure.Values@1"
+      ],
+      "exports": [
+        "add",
+        "compare",
+        "format",
+        "multiply_integer",
+        "parse",
+        "rescale",
+        "subtract",
+        "multiply_decimal",
+        "divide_decimal"
+      ],
+      "provenance": {
+        "base": "Bind.Decimal.Fixed@2",
+        "exact_changes": [
+          {
+            "path": [
+              "version"
+            ],
+            "old": "2",
+            "new": "3"
+          },
+          {
+            "path": [
+              "modules",
+              "decimal",
+              "defs",
+              "parse",
+              "body",
+              14,
+              "value",
+              "target"
+            ],
+            "old": {
+              "def": "text.parse_i64",
+              "package": "Bind.Std",
+              "version": "9"
+            },
+            "new": {
+              "def": "text.parse_i64",
+              "package": "Bind.Std.Pure.Values",
+              "version": "1"
+            }
+          }
+        ]
+      }
+    },
+    "Bind.JSON.MergePatch@2": {
+      "source_file": "library/Bind.JSON.MergePatch@2.json",
+      "bytes": 9374,
+      "raw_sha256": "8a43c26c15d7c0dda343cd43be39e2ec4a8ce58a74d45630427dab697d5e2d76",
+      "canonical_sha256": "8a43c26c15d7c0dda343cd43be39e2ec4a8ce58a74d45630427dab697d5e2d76",
+      "scope": "pure",
+      "source_dependencies": [
+        "Bind.JSON.Schema@1",
+        "Bind.Std.Pure.Values@1"
+      ],
+      "exports": [
+        "apply"
+      ],
+      "provenance": {
+        "base": "Bind.JSON.MergePatch@1",
+        "exact_changes": [
+          {
+            "path": [
+              "version"
+            ],
+            "old": "1",
+            "new": "2"
+          },
+          {
+            "path": [
+              "modules",
+              "merge_patch",
+              "defs",
+              "apply",
+              "body",
+              5,
+              "value",
+              "target"
+            ],
+            "old": {
+              "def": "json.encode",
+              "package": "Bind.Std",
+              "version": "9"
+            },
+            "new": {
+              "def": "json.encode",
+              "package": "Bind.Std.Pure.Values",
+              "version": "1"
+            }
+          }
+        ]
+      }
+    },
+    "Bind.JSON.Pointer@2": {
+      "source_file": "library/Bind.JSON.Pointer@2.json",
+      "bytes": 18951,
+      "raw_sha256": "fcfff4bf4597abd1e1e84cad6712026a36cd70adb3fd05b3eadba9ff37f16f1a",
+      "canonical_sha256": "fcfff4bf4597abd1e1e84cad6712026a36cd70adb3fd05b3eadba9ff37f16f1a",
+      "scope": "pure",
+      "source_dependencies": [
+        "Bind.JSON.Schema@1",
+        "Bind.Std.Pure.Values@1"
+      ],
+      "exports": [
+        "tokens",
+        "select",
+        "select_many"
+      ],
+      "provenance": {
+        "base": "Bind.JSON.Pointer@1",
+        "exact_changes": [
+          {
+            "path": [
+              "version"
+            ],
+            "old": "1",
+            "new": "2"
+          },
+          {
+            "path": [
+              "modules",
+              "pointer",
+              "defs",
+              "select_value",
+              "body",
+              4,
+              "value",
+              "value",
+              "fields",
+              "json",
+              "target"
+            ],
+            "old": {
+              "def": "json.encode",
+              "package": "Bind.Std",
+              "version": "9"
+            },
+            "new": {
+              "def": "json.encode",
+              "package": "Bind.Std.Pure.Values",
+              "version": "1"
+            }
+          }
+        ]
+      }
+    },
+    "Bind.Std.Pure.Values@1": {
+      "source_file": "library/Bind.Std.Pure.Values@1.json",
+      "bytes": 6091,
+      "raw_sha256": "5817ec0b946a4f2397a30ea478849e61c84828c5587ad32e62fc2507594e755c",
+      "canonical_sha256": "5817ec0b946a4f2397a30ea478849e61c84828c5587ad32e62fc2507594e755c",
+      "scope": "pure",
+      "source_dependencies": [],
+      "exports": [
+        "json.encode",
+        "text.parse_i64"
+      ],
+      "provenance": {
+        "functions": [
+          {
+            "source": "v24/v15-standard-library/stdlib/Bind.Std@9.json",
+            "module": "json",
+            "definition": "json.encode",
+            "exact_definition_sha256": "2c2831945c712ae819383a60c28ac85eeb4acd2aa67b373be422e68ef8fd1fd8",
+            "exact_body_sha256": "d0c737bc2ff488e311e7c0229927d0a0fb39d5be881d2384c16e314cc8273ab4",
+            "canonical_definition_bytes": 141,
+            "params": {
+              "value": "any"
+            },
+            "returns": "text",
+            "scan": {
+              "ops": {
+                "end": 1,
+                "prim": 1,
+                "ref": 1
+              },
+              "prims": {
+                "json_text": 1
+              },
+              "calls": []
+            }
+          },
+          {
+            "source": "v24/v15-standard-library/stdlib/Bind.Std@9.json",
+            "module": "typed_daily",
+            "definition": "text.parse_i64",
+            "exact_definition_sha256": "d082734b4c7a5ad66b23afa406c8d95698303f0f728bfd785dfae5307da9f345",
+            "exact_body_sha256": "9a65191f075f3122f98dd3e1c2a16c1d3a12b674a5b2ac48cdb7854877bdc9fb",
+            "canonical_definition_bytes": 5776,
+            "params": {
+              "value": "text"
+            },
+            "returns": {
+              "sum": {
+                "Error": {
+                  "sum": {
+                    "InvalidDigit": {
+                      "record": {
+                        "byte": "i64",
+                        "offset": "i64"
+                      }
+                    },
+                    "MissingDigits": "unit",
+                    "Overflow": {
+                      "record": {
+                        "offset": "i64"
+                      }
+                    }
+                  }
+                },
+                "Ok": "i64"
+              }
+            },
+            "scan": {
+              "ops": {
+                "bind": 13,
+                "prim": 21,
+                "ref": 32,
+                "activate": 8,
+                "end": 7,
+                "variant": 12,
+                "const": 17,
+                "record": 3
+              },
+              "prims": {
+                "text_bytes": 1,
+                "len": 1,
+                "eq": 3,
+                "get": 2,
+                "select": 1,
+                "div": 1,
+                "or": 1,
+                "lt": 4,
+                "gt": 1,
+                "sub": 3,
+                "mul": 1,
+                "add": 2
+              },
+              "calls": []
+            }
+          }
+        ]
+      }
+    }
+  },
+  "old_coordinates_unchanged": true,
+  "no_core_or_profile_change": true
+}

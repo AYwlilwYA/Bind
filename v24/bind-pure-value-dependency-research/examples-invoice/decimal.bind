@@ -1,0 +1,41 @@
+use("Bind.Decimal.Fixed@3::parse", "parse_decimal")
+use("Bind.Decimal.Fixed@3::multiply_integer", "multiply_quantity")
+use("Bind.Decimal.Fixed@3::multiply_decimal", "multiply_rate")
+use("Bind.Decimal.Fixed@3::subtract", "subtract_discount")
+use("Bind.Decimal.Fixed@3::format", "format_amount")
+def price_scale() -> i64:
+    return 2
+
+def quote_error(reason: text) -> Type({"sum":{"Error":"text","Ok":"text"}}):
+    return variant({"sum":{"Error":"text","Ok":"text"}},"Error",reason)
+
+def quote(price: text, quantity: i64, discount: text) -> Type({"sum":{"Error":"text","Ok":"text"}}):
+    match parse_decimal(text=price,scale=price_scale()):
+        case Exit("Error", price_problem):
+            return quote_error(reason="PriceError")
+        case Exit("Ok", unit_price):
+            if get(unit_price,"units") < 0:
+                return quote_error(reason="NegativePrice")
+            match parse_decimal(text=discount,scale=3):
+                case Exit("Error", discount_problem):
+                    return quote_error(reason="DiscountError")
+                case Exit("Ok", rate):
+                    if get(rate,"units") < 0 or get(rate,"units") > 1000:
+                        return quote_error(reason="DiscountRange")
+                    match multiply_quantity(value=unit_price,factor=quantity):
+                        case Exit("Error", subtotal_problem):
+                            return quote_error(reason="SubtotalError")
+                        case Exit("Ok", subtotal):
+                            match multiply_rate(left=subtotal,right=rate,scale=2,mode=variant({"sum":{"Exact":"unit","HalfAway":"unit","HalfEven":"unit","TowardZero":"unit"}},"HalfEven",None)):
+                                case Exit("Error", rate_problem):
+                                    return quote_error(reason="RateError")
+                                case Exit("Ok", reduction):
+                                    match subtract_discount(left=subtotal,right=reduction):
+                                        case Exit("Error", total_problem):
+                                            return quote_error(reason="TotalError")
+                                        case Exit("Ok", total):
+                                            match format_amount(value=total):
+                                                case Exit("Error", format_problem):
+                                                    return quote_error(reason="FormatError")
+                                                case Exit("Ok", result):
+                                                    return variant({"sum":{"Error":"text","Ok":"text"}},"Ok",result)
