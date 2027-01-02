@@ -16,7 +16,8 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 | 只取得 GitHub 源码 | [统一学习入口](LEARN.zh-CN.md)（非正式安装） |
 | V186 整合现状 / 十四项目标 | [公开源码及范围](v24/bind-v186-cli-studio-guard-repair/README.zh-CN.md) · [当前目标地图](v24/bind-v186-cli-studio-guard-repair/GOAL-MATRIX.zh-CN.md)，开发机已实际全新安装及复验，最终独立物理复核通过；无公开正式二进制下载，默认学习入口身份不变 |
 | 已有正式工具包，需要查看自己工程支持什么 | 使用实际版本的 "$BIND" project doctor；参见[正式工具入门](v24/START-HERE.zh-CN.md)，再查当前 workspace 和 Pin 的能力 |
-| 实用标准库的统一查找与准备 | [路径、时长与UTC](v24/bind-public-library-current-stage-research/FOUNDATIONS.zh-CN.md)，增加四个真实既有公开纯库；23独立规则、23保存运行及23独立IR匹配；根 bindlang 的 current/current-flow 查找11个候选，选库仍明确，旧锁不变 |
+| JSON 校验与定向字段更新 | [真实 Schema + Validate 组合](v24/bind-public-library-current-stage-research/JSON-VALIDATION.zh-CN.md)：521/522各19 Gate、19保存运行与19独立IR一致，根13候选已核验；完整Pointer/MergePatch/Decimal的source-local mixed闭包仍拒绝 |
+| 实用标准库的统一查找与准备 | [路径、时长与UTC](v24/bind-public-library-current-stage-research/FOUNDATIONS.zh-CN.md)，增加四个真实既有公开纯库；23独立规则、23保存运行及23独立IR匹配；根 bindlang 的 current/current-flow 查找13个候选，选库仍明确，旧锁不变 |
 | 当前521源码工具按坐标准备库 | [可选库查找与多模块准备](v24/bind-public-library-current-stage-research/README.zh-CN.md)，实际 Index+Literal 双重原计划和精确锁；原六候选/CSV五库不变、非自动接受 |
 | 查询公开库与为新项目准备依赖 | [按坐标查库、一键生成新库目录与显式锁](v24/bind-public-library-stage-research/README.zh-CN.md)，原本机规划器实际发现依赖；明确候选名单，不是正式安装，不批准业务规则 |
 | Unicode 字面替换（可选纯库源码） | [Bind.Text.Literal@1](v24/bind-text-literal-replace-library-research/README.zh-CN.md)，支持中文/emoji按标量精确替换、明确容量和错误，26 条独立规则实测；未默认收录 |

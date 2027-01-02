@@ -1,0 +1,2 @@
+def main(document: text, proposed_port: i64) -> Type({"sum":{"Error":"text","Ok":{"record":{"old_port":"i64","new_port":"i64","document":"text"}}}}):
+    return update_config(document=document, proposed_port=proposed_port)

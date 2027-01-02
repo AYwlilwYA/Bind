@@ -17,8 +17,8 @@ import sys
 CATALOG = "v24/bind-public-library-stage-research"
 CATALOG_SHA = "95aec5f8f893a936acd7c2822cb8b7d5c6048d8f0b813167aa1e1cba6bffda82"
 CURRENT_CATALOG = "v24/bind-public-library-current-stage-research"
-CURRENT_CATALOG_SHA = "aac977f9e97a03f6c81a41d1eb4c035c6332af6a1ca3be3dbde18ec983edb831"
-CURRENT_LIBRARY_HELPER_SHA = "4dd5352c1fd83d6c71480ab0ee0ba10dc61d255958967e8411d5ee9b0871ddc8"
+CURRENT_CATALOG_SHA = "72636e05dc166154ab20517acc22d186ec977316892ad407d8e7ef4d0e547c24"
+CURRENT_LIBRARY_HELPER_SHA = "150f5dd2b6870d6fcae1686e46093ab50cbf5d4c136a8d3baa1bdf2cb16d8caa"
 SCHEMA = "bindlang-source-local-context-v1"
 ENV = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
 PY = [sys.executable, "-I", "-S", "-B"]
@@ -280,7 +280,7 @@ def main():
         else:
             path = ROOT / CURRENT_CATALOG
             helper = path / "public-libraries-current.py"
-            manifest = path / "catalog-foundations.json"
+            manifest = path / "catalog-json-validation.json"
             code = capture(helper, 1024*1024)
             if hashlib.sha256(code).hexdigest() != CURRENT_LIBRARY_HELPER_SHA or hashlib.sha256(capture(manifest, 65536)).hexdigest() != CURRENT_CATALOG_SHA:
                 return refuse("exact reviewed current library helper/catalog differs; no fallback")

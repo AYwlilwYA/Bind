@@ -43,9 +43,9 @@
 
     ./bindlang --context "$HOME/flow-tools-new.json" libraries find Bind.Time.Duration@1
 
-legacy 保留原六候选及原工具行为；current 和 current-flow 使用11候选的同一份精确公开名单。五个可选坐标（Literal、Path、Duration、Offset、UTC）只有明确 `--require-coordinate` 才加入候选，真实依赖仍由原 planner 决定。用新草案的 `--text-source`（或 current/current-flow 的 `--module-manifest`）、独立 `--rules-text`、每个明确坐标和不存在的新 `--output` 路径执行 prepare。具体例子见 [实用库说明](../bind-public-library-current-stage-research/FOUNDATIONS.zh-CN.md)。不执行返回命令、不自动批准业务、不安装库、不创建 Store。
+legacy 保留原六候选及原工具行为；current 和 current-flow 使用13候选的同一份精确公开名单。七个可选坐标（Literal、Path、Duration、Offset、UTC、JSON.Schema、JSON.Validate）只有明确 `--require-coordinate` 才加入候选，真实依赖仍由原 planner 决定。用新草案的 `--text-source`（或 current/current-flow 的 `--module-manifest`）、独立 `--rules-text`、每个明确坐标和不存在的新 `--output` 路径执行 prepare。具体例子见 [实用库说明](../bind-public-library-current-stage-research/FOUNDATIONS.zh-CN.md) 和 [JSON 校验说明](../bind-public-library-current-stage-research/JSON-VALIDATION.zh-CN.md)。原11候选名单仍保留，可按原教程明确选择；不默认引入新增库。完整 JSON Pointer、MergePatch、Decimal 尚未加入这个本机源码准备入口。不执行返回命令、不自动批准业务、不安装库、不创建 Store。
 
-实际测试 legacy 原六候选的查找与旧 Bytes 准备、521/522 各11候选查找与明确 Duration@1 双 plan 准备；两个新工具实际生成的精确锁字节相同、无自动授权或 Store。这不是完整标准库生态或跨版本任意兼容证明。
+实际测试 legacy 原六候选查找结果与原路径字节不变；521/522 各13候选查找与显式 Schema@1 + Validate@1 的同一新合成草案双 plan 准备，两工具实际精确锁及两个库的原始字节完全相同，无自动授权或 Store。新名单中的旧 Duration@1 单库准备也与此前11候选名单实际锁及原始库字节完全相同。更完整的19条规则/已保存图及独立IR证据见上述 JSON 校验说明。不是完整标准库生态或跨版本任意兼容证明。
 
 ## 实际验证范围
 

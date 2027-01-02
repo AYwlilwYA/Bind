@@ -1,0 +1,2 @@
+def valid_port(port: i64) -> bool:
+    return port >= 1 and port <= 65535

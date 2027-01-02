@@ -1,0 +1,3 @@
+module("app", "app.bind")
+module("guards", "guards.bind")
+module("update", "update.bind")

@@ -1,0 +1,33 @@
+use("Bind.JSON.Validate@1::validate", "check_document")
+use("Bind.JSON.Schema@1::as_i64", "read_port")
+def update_error(reason: text) -> Type({"sum":{"Error":"text","Ok":{"record":{"old_port":"i64","new_port":"i64","document":"text"}}}}):
+    return variant({"sum":{"Error":"text","Ok":{"record":{"old_port":"i64","new_port":"i64","document":"text"}}}}, "Error", reason)
+def update_config(document: text, proposed_port: i64) -> Type({"sum":{"Error":"text","Ok":{"record":{"old_port":"i64","new_port":"i64","document":"text"}}}}):
+    if not valid_port(port=proposed_port):
+        return update_error(reason="NewPortRange")
+    rules = [
+        {"path":[variant({'sum': {'Each': 'unit', 'Field': 'text', 'Index': 'i64'}}, "Field", 'port')], "required":True, "check":variant({'sum': {'ArrayLength': {'record': {'max': 'i64', 'min': 'i64'}}, 'I64Range': {'record': {'max': 'i64', 'min': 'i64'}}, 'ObjectKeys': {'list': 'text'}, 'TextBytes': {'record': {'max': 'i64', 'min': 'i64'}}, 'TextOneOf': {'list': 'text'}, 'Type': 'text'}}, 'I64Range', {'min': 1, 'max': 65535})},
+        {"path":[variant({'sum': {'Each': 'unit', 'Field': 'text', 'Index': 'i64'}}, "Field", 'name')], "required":True, "check":variant({'sum': {'ArrayLength': {'record': {'max': 'i64', 'min': 'i64'}}, 'I64Range': {'record': {'max': 'i64', 'min': 'i64'}}, 'ObjectKeys': {'list': 'text'}, 'TextBytes': {'record': {'max': 'i64', 'min': 'i64'}}, 'TextOneOf': {'list': 'text'}, 'Type': 'text'}}, 'TextBytes', {'min': 1, 'max': 128})},
+    ]
+    match check_document(text=document, rules=rules):
+        case Exit("Error", decode_problem):
+            return update_error(reason="RuleError")
+        case Exit("Ok", validation):
+            match validation:
+                case Exit("Invalid", report):
+                    return update_error(reason="InvalidConfig")
+                case Exit("Valid", config):
+                    match read_port(path="/port", value=get(config, "port")):
+                        case Exit("Error", port_problem):
+                            return update_error(reason="PortType")
+                        case Exit("Ok", old_port):
+                            revised = json_text(put(config, "port", proposed_port))
+                            match check_document(text=revised, rules=rules):
+                                case Exit("Error", revised_error):
+                                    return update_error(reason="RecheckError")
+                                case Exit("Ok", revised_validation):
+                                    match revised_validation:
+                                        case Exit("Invalid", revised_report):
+                                            return update_error(reason="RecheckInvalid")
+                                        case Exit("Valid", verified):
+                                            return variant({"sum":{"Error":"text","Ok":{"record":{"old_port":"i64","new_port":"i64","document":"text"}}}}, "Ok", {"old_port":old_port,"new_port":proposed_port,"document":json_text(verified)})
