@@ -467,6 +467,10 @@
         "--output",
         "{NEW_EXTERNAL_RESULT_DIR}"
       ]
+    },
+    "public_library_stage": {
+      "guide": "v24/bind-public-library-stage-research/README.zh-CN.md",
+      "scope": "optional standalone preparation from finite explicit public catalog; actual original source-local no-lock plan discovers closure; creates only new library directory and lock then original explicit plan exact; no approval, Store, official installation or broad catalog"
     }
   },
   "query_examples": {
