@@ -28,3 +28,5 @@
 本公开源码不含实际生成图/IR、receipt、Pin、authority、二进制和失败原件。
 
 后续 [混合记录窄反向研究](MIXED-RECORD-REVERSE.zh-CN.md) 实际同一 signed int32 字段 literal 编辑、自然 C 和重新导入精确 canonical/IR/身份一致，新目标四路1296次全部通过；原 precise emitter 拒绝证据保留，仍非正式或任意C兼容。
+
+另有[同宽 int32 字段 checked 加减乘独立候选](MIXED-RECORD-ARITHMETIC.zh-CN.md)，实测合法输入四路1296次及三种溢出负控，原宽度保护保持。尚未进入统一入口或支持任意 C promotion。

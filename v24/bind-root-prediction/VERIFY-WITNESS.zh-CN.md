@@ -17,7 +17,7 @@
 
 ## 独立操作（供审计复建）
 
-先走正式 branch predict，保存其完整 JSON stdout 和新证据目录。原独立业务目标必须事先明确：例如公开六模块订单意图里的 audit_denied，明确预期 -30、库存/账户/审计各一次、后续解析与报价不执行。用原已提供独立 case-class 的数字预期，不能从这次程序输出倒推；选择这个 case 只提供业务参考，不把新的 args 当作原批准用例。
+先用实际公开根 branch predict，将完整 JSON stdout 保存到 PRE 文件，并保留新证据目录。PRE_SHA = PRE 文件的真实字节 SHA（`sha256sum "$PRE" | cut -d' ' -f1`）；不要读取 PRE 中的 `prediction_stdout_sha256` 字段来填这个参数，该值绑定下层报告而非 PRE。真实公开根误传该字段实际返回 UNKNOWN、零执行。原独立业务目标必须事先明确：例如公开六模块订单意图里的 audit_denied，明确预期 -30、库存/账户/审计各一次、后续解析与报价不执行。用原已提供独立 case-class 的数字预期，不能从这次程序输出倒推；选择这个 case 只提供业务参考，不把新的 args 当作原批准用例。
 
 使用实际正规原 current521 源 CLI、原 locator/当前 Pin、同一当前图的原只读 flow 静态 catalog/checked transport/IR。以下省略实际绝对路径，所有摘要使用真实文件字节计算：
 

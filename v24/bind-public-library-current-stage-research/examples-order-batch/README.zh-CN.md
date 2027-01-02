@@ -18,8 +18,9 @@
       --review-sha256 "$(sha256sum "$REVIEW" | cut -d' ' -f1)" \
       --accept-reviewed-rules --directory "$DEMO"
 
+    printf '%s\n' '{"ids":[3,1,3,2,1,3]}' > "$DEMO/input.json"
     bindlang --context "$CTX" --locator "$DEMO/locator.json" --pin "$DEMO/pin.json" \
-      run --args-text '{"ids":[3,1,3,2,1,3]}'
+      run --args-file "$DEMO/input.json"
 
 草案仅用于新建项目，接受后操作稳定程序图、版本Pin、独立门禁，不是继续修改文本文件。
 

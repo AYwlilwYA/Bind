@@ -171,6 +171,8 @@ printf '%s\n' 'args(a=23,b=19)' > "$SECOND/input.bind"
 
 ## 接下来
 
+- [会 Hello 以后：用一个库写实用程序](SECOND-PROGRAM.zh-CN.md)
+
 - [语言速查：变量、数据、分支、循环、库](LANGUAGE-REFERENCE.md)
 - [查找和准备路径、时长、UTC 等实用库](v24/bind-public-library-current-stage-research/FOUNDATIONS.zh-CN.md)
 - [JSON 结构校验与固定字段更新](v24/bind-public-library-current-stage-research/JSON-VALIDATION.zh-CN.md)

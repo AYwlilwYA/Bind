@@ -21,8 +21,9 @@
 
 实际运行已接受程序图（草案不是持续修改的源码）：
 
+    printf '%s\n' '{"value":255,"radix":16}' > "$DEMO/input.json"
     bindlang --context "$CTX" --locator "$DEMO/locator.json" --pin "$DEMO/pin.json" \
-      run --args-text '{"value":255,"radix":16}'
+      run --args-file "$DEMO/input.json"
 
 真实新项目在公开79b219c根执行普通start，独立Gate三条全部通过。随后通过公开根从已保存图运行三条输入，再用原真实core独立translate/check-ir/各run-ir执行同三条输入，输出和步数与独立预期一致：
 

@@ -19,8 +19,9 @@
       --review-sha256 "$(sha256sum "$REVIEW" | cut -d' ' -f1)" \
       --accept-reviewed-rules --directory "$DEMO"
 
+    printf '%s\n' '{"text":"+00FF","value":0,"radix":16,"from_text":true}' > "$DEMO/input.json"
     bindlang --context "$CTX" --locator "$DEMO/locator.json" --pin "$DEMO/pin.json" \
-      run --args-text '{"text":"+00FF","value":0,"radix":16,"from_text":true}'
+      run --args-file "$DEMO/input.json"
 
 这不是传统文本文件的长期修改方式；新图接受后，应通过稳定节点、版本Pin、小提交与原Gate操作。无宿主授权。
 

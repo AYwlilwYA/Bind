@@ -98,7 +98,29 @@
 
 **按目标节点反推输入。** [真实当前图预测命令](v24/bind-root-prediction/GRAPH-PREDICT.zh-CN.md) 直接指定根 DefID、条件 NodeID、方向和可读有限域；先查实际指纹和当前 Pin，再生成请求，返回未执行的候选，不手拼整图或猜业务真值。 随后[实际独立 test-only 验证](v24/bind-root-prediction/VERIFY-WITNESS.zh-CN.md)，只对明确独立业务目标给出 MATCH/CONFLICT/UNKNOWN，不自动更新规则。
 
-**日常直接观察流程和分支。** 真实支持的当前学习工具可使用根命令 `flow catalog / observe / propose`、`branch catalog / observe / search`。先明确 context 和目前已接受 Pin，再查询静态目录，提供独立目标请求，观察原结果或最多一次分支探索。具体参数及真实例子见[统一入口教程](v24/bind-toolsets/README.zh-CN.md)。没有独立参考时的新见证仍是 UNKNOWN / REQUIRED_NOT_APPROVED，不能把实际值写进业务规则充作真值；flow propose 不提交、不自动批准，非空 WAL 下不允许借只读观察提交。
+**日常直接观察流程、预测分支和定位修复。** 统一入口仍使用原工程的真实 context、locator 和当前 Pin。先执行 `./bindlang --context "$CTX" tool-info`；已有接受图查单节点用 `./bindlang --context "$CTX" graph node "$NODE"`，不要用不存在的顶层 `node`。`file nodes` 是另一条文件项目路线，需要自己的 context、目录、真实 build receipt 与 Pin；不能拿它代替普通图的 locator/Pin。下面三个新只读入口只在已验证的 current（521）工具范围使用；不能因为 GitHub 有 525/527 源码就假定已安装或可提交。
+
+**一个不手拼图 JSON 的只读工作流**（在仓库根；以[六模块订单练习](v24/bind-g06-flow-collaboration/README.zh-CN.md)实际目标为例，不将示例 ID 或目标套进其他项目）。设 `CTX` 为已有当前 context，`INTENT` 为独立事先给定的业务目标 JSON（可用该练习的 `example/independent-flow-intent.json` 或按[可读意图教程](v24/bind-intent-text/README.zh-CN.md)转出）；`DOMAIN` 为[有限根输入域文件](v24/bind-root-prediction/GRAPH-PREDICT.zh-CN.md)；`OUT` 为新绝对证据目录，必须在工程、学习根、仓库及 intent 所在目录之外。实例命令如下，实际图从查询取得 DEF/NODE，例中为 `App.Local@1::main` / `N60`：
+
+```sh
+sha() { sha256sum "$1" | cut -d' ' -f1; }
+mkdir "$OUT"
+./bindlang --context "$CTX" graph node "$NODE"
+./bindlang --context "$CTX" flow catalog --output "$OUT/catalog" > "$OUT/catalog.stdout"
+# 用完整 STATIC_CATALOG_ONLY 回执与独立目标绑定稳定节点，不手写全图：
+python3 -B v24/bind-g06-flow-collaboration/make-reference.py "$OUT/catalog.stdout" "$INTENT" "$OUT/reference.json" "$OUT/static.json"
+./bindlang --context "$CTX" flow observe --request-file "$OUT/reference.json" --request-sha256 "$(sha "$OUT/reference.json")" --output "$OUT/flow"
+# 对明确独立目标的冲突推导局部修改假设（不是原 flow propose 顺序提案）：
+./bindlang --context "$CTX" flow repair-hypothesis --intent "$INTENT" --intent-sha256 "$(sha "$INTENT")" --flow "$OUT/flow" --flow-sha256 "$(sha "$OUT/flow/call-flow-reference.json")" --output "$OUT/repair"
+# 也可对实际选中根条件反推一个有限域输入，保存完整根 stdout：
+./bindlang --context "$CTX" branch predict --definition "$DEF" --node "$NODE" --condition true --domain "$DOMAIN" --domain-sha256 "$(sha "$DOMAIN")" --catalog "$OUT/catalog.stdout" --checked-ir "$OUT/catalog/checked/checked-ir.json" --output "$OUT/predict" > "$OUT/predict.stdout"
+# 只有预测给出实际候选、且已明确独立预期，才实际只读 test-only 验证：
+./bindlang --context "$CTX" branch verify --prediction "$OUT/predict.stdout" --prediction-sha256 "$(sha "$OUT/predict.stdout")" --prediction-report "$OUT/predict/prediction/report.json" --catalog "$OUT/catalog.stdout" --checked-source "$OUT/catalog/checked/transport.json" --checked-ir "$OUT/catalog/checked/checked-ir.json" --intent "$INTENT" --intent-sha256 "$(sha "$INTENT")" --case audit_denied --expected-i64 -30 --test-only --output "$OUT/verify"
+```
+
+逐步人工/AI核对返回状态，再进行下一步；不要整体脚本盲跑。特别是 `--catalog` 要完整目录命令 stdout（不是输出目录内同名 `catalog.json` 内层表）；`--prediction-sha256` 要根 stdout 文件的字节 SHA，不能取其 JSON 内 `prediction_stdout_sha256` 字段（那是下层报告的摘要）。两种错误已用实际公开根验证均拒绝，原图不改。 `PROPOSED_NOT_PREVIEWED` 是假设、`PREDICTED_NOT_EXECUTED` 是未执行见证，`MATCH` 仅代表本次明确有限独立测试匹配，不是批准或全输入正确。 `UNKNOWN` / `CONFLICT` 不视为通过，新证据不能自动改原独立规则或 Pin；接受新版本后必须重新查图、生成同一新 Pin 的目录和证据。当前正式复合批次仍 HOLD，不能拼两个模板/令牌来提交。
+
+原 `flow catalog / observe / propose`、`branch catalog / observe / search` 仍按真实工具支持范围执行，原顺序提案不自动提交；完整帮助、适用范围见[统一入口教程](v24/bind-toolsets/README.zh-CN.md)、[根预测](v24/bind-root-prediction/GRAPH-PREDICT.zh-CN.md)、[真实独立验证](v24/bind-root-prediction/VERIFY-WITNESS.zh-CN.md)、[因果修复假设](v24/bind-causal-auto-propose-research/README.zh-CN.md)。
 
 ## 4. 新项目：草案只用于起盘
 

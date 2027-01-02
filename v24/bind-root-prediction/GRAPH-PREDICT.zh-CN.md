@@ -2,7 +2,7 @@
 
 predict-graph.py 将原 graph query、真实 checked IR 证据和已经验证的统一 predict.py 连接为一条命令。你只选择实际根 DefID、条件语句 NodeID、要达到的条件方向、明确有限根输入域。它自动查对应真实指纹、确认当前 Pin、检查已有静态目录与实际 live call anchors、重新核对当前 checked IR、用实际 attested Core 单独 check-ir，再生成原统一 JSON 请求并调用原两个求解器。最后重新查询同一当前节点，确保原输入和图权威未变化。
 
-这是只读研究接口，不是正式注册的 bindlang 命令，不运行生成的输入、不自动批准、不推测业务目标、不修改 Store。源码此版本锁定已真实验证的原 source-local CLI、统一 predictor 和两个原求解器精确 SHA，不冒用其他编译器版本。
+这是有固定 current521 公开根命令的只读有限研究能力，不是正式安装或批准/提交接口；不运行生成的输入、不自动批准、不推测业务目标、不修改 Store。源码此版本锁定已真实验证的原 source-local CLI、统一 predictor 和两个原求解器精确 SHA，不冒用其他编译器版本。
 
 ## 根统一命令（固定 current521，只读）
 
@@ -15,7 +15,7 @@ predict-graph.py 将原 graph query、真实 checked IR 证据和已经验证的
   --catalog "$CATALOG" --checked-ir "$IR" --output "$NEW_EVIDENCE"
 ```
 
-域与静态目录是独立输入；预测不运行程序或提交。输出必须是外部新目录。
+域与静态目录是独立输入；预测不运行程序或提交。输出必须是外部新目录。先用 `./bindlang --context "$CTX" flow catalog --output "$OUT/catalog" > "$OUT/catalog.stdout"`，`--catalog` 指向完整 STATIC_CATALOG_ONLY 的 stdout 文件，不是 `$OUT/catalog/catalog.json` 内层目录；`--checked-ir` 指向 `$OUT/catalog/checked/checked-ir.json`。实际传内层文件会返回 E_INPUT/UNKNOWN，不能称为预测成功。
 
 ## 原独立命令（供审计与复现）
 
@@ -37,7 +37,7 @@ predict-graph.py 将原 graph query、真实 checked IR 证据和已经验证的
       --definition '实际根DefID' --node 实际条件语句NodeID \
       --condition true --domain /absolute/domain.bind \
       --domain-sha256 DOMAIN_SHA \
-      --catalog /absolute/actual/catalog.json \
+      --catalog /absolute/actual/catalog.stdout \
       --checked-ir /absolute/actual/checked/checked-ir.json \
       --predict /absolute/predict.py \
       --root-solver /absolute/root-invert.py \
