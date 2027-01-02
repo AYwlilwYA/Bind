@@ -24,3 +24,5 @@
 也可在普通草案明确 use("Bind.Sequence.UniqueI64@1::group_stable","group_ids")；以精确依赖锁、独立规则和普通plan/start建立新图。本次未加入默认目录或新建Store。
 
 公开已有库能排序/merge/equal_ranges、gather/splice/partition、histogram或Data.Index，但未找到本稳定四字段去重接口。原实际521工具check，原精确包组装、原真实Core translate/check-ir；22组独立参考输入各运行Source及独立checked IR，共44次全部相符。包含空、负数、极值、全相同、128全不同/交错/尾部新值、129错误。独立参考以Python字典分组，不按同一线性扫描算法。实际checkedIR SHA6d7ecb41d868a18e01c9b75bf91eaa4de93d3c8cea0653b7d9a8385d9b4e72a8，effect0，不是全域证明。
+
+[真实普通订单批次项目](../bind-public-library-current-stage-research/examples-order-batch/README.zh-CN.md)：新图 Gate6、保存图 Source 与独立 IR 各6次均匹配独立规则，计算重复项总数，精确锁，可复建。

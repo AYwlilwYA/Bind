@@ -1,0 +1,9 @@
+use("Bind.Sequence.UniqueI64@1::group_stable", "group_ids")
+
+def reconcile(ids:list[i64]) -> Type({"sum":{"Error":{"record":{"actual":"i64","limit":"i64"}},"Ok":{"record":{"values":{"list":"i64"},"counts":{"list":"i64"},"first_indices":{"list":"i64"},"inverse":{"list":"i64"},"duplicate_count":"i64"}}}}):
+    match group_ids(items=ids):
+        case Exit("Error", problem):
+            return variant({"sum":{"Error":{"record":{"actual":"i64","limit":"i64"}},"Ok":{"record":{"values":{"list":"i64"},"counts":{"list":"i64"},"first_indices":{"list":"i64"},"inverse":{"list":"i64"},"duplicate_count":"i64"}}}}, "Error", problem)
+        case Exit("Ok", groups):
+            values = get(groups, "values")
+            return variant({"sum":{"Error":{"record":{"actual":"i64","limit":"i64"}},"Ok":{"record":{"values":{"list":"i64"},"counts":{"list":"i64"},"first_indices":{"list":"i64"},"inverse":{"list":"i64"},"duplicate_count":"i64"}}}}, "Ok", {"values":values,"counts":get(groups,"counts"),"first_indices":get(groups,"first_indices"),"inverse":get(groups,"inverse"),"duplicate_count":len(ids)-len(values)})
