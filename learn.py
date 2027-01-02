@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Bind learning entry: exact public V178 unified source and genuine local compiler.
+"""Bind learning entry: exact public V180 cumulative unified source and genuine local compiler.
 No formal install, authority fabrication, host grant, or automatic rule approval.
 Run from a complete public clone: python3 -I -S -B learn.py --directory DIR setup
 """
 import argparse,copy,hashlib,json,os,pathlib,re,shutil,stat,subprocess,sys,tempfile
 P=pathlib.Path
-COMMIT='cd41da9816d1105ad9183d88aa2b7d6a711685a1'
-TREE='ba53435771cbea2c1f527ecc636f71f5adbd32b7'
-FINAL_AGG='549c512ce6fbbdb607fdf88f4c3abc4f5ad4a91ec766d6b11e8a892fa0652063'
-CLI='4f7f12c4df0555d16e104d60d124f7a9041517ffa72f08a47bd54f1dfc64d7d8'
+COMMIT='61bbfedbc34303156fb592cf34b28336afa37c0c'
+TREE='285425104f93f55761a5f6ac6aa5f485bf05a637'
+FINAL_AGG='470d487cec811f3ec7ad3a4343a77985c0f94d730f62543bc2dc4e29ab3ec2e7'
+CLI='cdc317f9364e17fe116a9aa1e29c08a57143822f360d78b4129f1cfe2d621574'
 INPUTS='374457c92d398ad8accf878bcebd2e0ad9c4c4e7f6ce3e3e36815e2e20f36ef5'
 VM='bd41344809ce74628cb87319178e90313224ff88eaf6986d9d8d595d3df6ac99'
 ACTIVE='bind-public-cli-release-v169-next'
@@ -22,7 +22,9 @@ PROJECTORS={
  'v24/bind-v174-explicit-site-signature/projector.py':'6b58c085c7fcd0d4a1369cee0a1c233db86c6287d7a4459b96aca64fc32d81e8',
  'v24/bind-v176-source-local-branch/projector.py':'bd4758498cc2c039e78249e8fa6171e4d683be745e586fd1568ecff62d6a1d2a',
  'v24/bind-v177-package-source-receive/project-current-source.py':'7de9a7f942f1440a6e234029ae0edfdde1b7fb127349419760374757bb07ca10',
- 'v24/bind-v178-unified-source-local/projector.py':'e802c99cf81fa70ca8294ec20d89e3068ee54bee7bf3229c03bd3465d9fa18be'}
+ 'v24/bind-v178-unified-source-local/projector.py':'e802c99cf81fa70ca8294ec20d89e3068ee54bee7bf3229c03bd3465d9fa18be',
+ 'v24/bind-v179-source-local-finite-relation/project-current-source.py':'9bfc2924234762f0bb5337bfbba262d4cdc6fc6be50045e603aff787e2f658aa',
+ 'v24/bind-v180-source-local-flow-reference/project-current-source.py':'ff3d0985fab9d403a3fdafd25070db94be24a2d8b0cf0181fda4d20f1f9ed3b5'}
 # V175 is a side branch; V178 includes its verified exact semantic overlay.
 COMPILER={'v': 168, 'projector': 'v24/bind-v168-public-source-learning/projector.py', 'commit': '0bc9ecde8f9fa150777bafb88f74cb9d36c9885e', 'tree': '08270b58b76cc99df4cccab329fb2489840b4bf4', 'count': 512, 'bytes': 7891136, 'aggregate': '32d28b91310bf7a6f4b48db765baa48574f9c672f9447bd31d35450a354d984c', 'cli': '4eb89b10fa0d2d2e3c816e5c6ff9c4491e09a88470b935d19b61ffd252251f18', 'receipt': 'source-learning-projection.json', 'receipt_sha': 'f769212139653d044ac2fc2a277a71eeb99b1d4d5c0f6eafcc14d17d462fc8f2', 'schema': 'bind-public-current-source-local-projection-v168-v1'}
 STAGES=[
@@ -32,7 +34,9 @@ STAGES=[
  {'v': 174, 'projector': 'v24/bind-v174-explicit-site-signature/projector.py', 'commit': '45e5c869934c1ebff923bf63c5974f76ccad6be9', 'tree': '7afcb4bebf60c26da625409160833bf088572e06', 'count': 513, 'bytes': 7934150, 'aggregate': '1ec5c7055e13fbce47bce872bb773e83c4f407ba704f6490856753c8e82b559d', 'cli': '60a771008909faf62e84a1ac2a72af83cc5f06b249a53e9308acf683a69b1419', 'receipt': 'source-learning-v174.json', 'receipt_sha': 'de5c73e804b99a93f505d9d63a8758cb6e8ce2a34c84e4aa784d6a8e85e5aedb', 'schema': 'bind-public-v174-explicit-site-signature-overlay-v1'},
  {'v': 176, 'projector': 'v24/bind-v176-source-local-branch/projector.py', 'commit': 'eaa3010c5a048e99808cc727da87e0105c509f4e', 'tree': '1a376be9f978157ea4851f3d0a10f16075fe5821', 'count': 514, 'bytes': 7947862, 'aggregate': 'b96781ee79d7ab78df58664c0108af548612990863a5c4c82e80608d25d47185', 'cli': 'e7487f5febce35afe003205714b0335e43dfc1a3c0f507a42797cd4909703684', 'receipt': 'source-learning-v176.json', 'receipt_sha': 'e5fbb241e58f8da4a2b63a7a4e519fbbcec986b881fe9d70af6ae13996e8fc2a', 'schema': 'bind-public-v176-source-local-branch-overlay-v1'},
  {'v': 177, 'projector': 'v24/bind-v177-package-source-receive/project-current-source.py', 'commit': '975dd98230c815c4807e2910b07dd006ed7e8751', 'tree': 'fd55e955f3ac30aebaa4bf75548cdeb363f984b4', 'count': 515, 'bytes': 7954264, 'aggregate': 'bf4f73c5df0397d938180af477537971e3424504ab69968a0456c7a39bc12ce2', 'cli': 'b3266dc83a189c4cf4ff35f133acc5d2beccf38e08040e4c8d2a5cbb7431c760', 'receipt': 'source-learning-v177.json', 'receipt_sha': '090e59fa0d15bc41fcb3c208173b0f46cba4556757ef71c55a38a6d3839de224', 'schema': 'bind-public-v177-package-source-receive-overlay-v1'},
- {'v': 178, 'projector': 'v24/bind-v178-unified-source-local/projector.py', 'commit': 'cd41da9816d1105ad9183d88aa2b7d6a711685a1', 'tree': 'ba53435771cbea2c1f527ecc636f71f5adbd32b7', 'count': 515, 'bytes': 7962210, 'aggregate': '549c512ce6fbbdb607fdf88f4c3abc4f5ad4a91ec766d6b11e8a892fa0652063', 'cli': '4f7f12c4df0555d16e104d60d124f7a9041517ffa72f08a47bd54f1dfc64d7d8', 'receipt': 'source-learning-v178.json', 'receipt_sha': '380f5689b9c213fb8ca6948d2340f0f6aa5ce43a6809991c1e1cfac269572c9b', 'schema': 'bind-public-v178-unified-source-local-overlay-v1'}
+ {'v': 178, 'projector': 'v24/bind-v178-unified-source-local/projector.py', 'commit': 'cd41da9816d1105ad9183d88aa2b7d6a711685a1', 'tree': 'ba53435771cbea2c1f527ecc636f71f5adbd32b7', 'count': 515, 'bytes': 7962210, 'aggregate': '549c512ce6fbbdb607fdf88f4c3abc4f5ad4a91ec766d6b11e8a892fa0652063', 'cli': '4f7f12c4df0555d16e104d60d124f7a9041517ffa72f08a47bd54f1dfc64d7d8', 'receipt': 'source-learning-v178.json', 'receipt_sha': '380f5689b9c213fb8ca6948d2340f0f6aa5ce43a6809991c1e1cfac269572c9b', 'schema': 'bind-public-v178-unified-source-local-overlay-v1'},
+ {'v': 179, 'projector': 'v24/bind-v179-source-local-finite-relation/project-current-source.py', 'commit': '7974aa942373e3f7d02bccff80080fc026f23675', 'tree': '902362b188515f08e4bce530ebfc0f66b643ce17', 'count': 516, 'bytes': 7973681, 'aggregate': '708fb9deb0a5986edf23bc4c6cd36e8c27cb30c6a9d6fca5276bb938a1f73959', 'cli': '38edc241cc108ad4bb3069bb00c26f2b636ddd9b3c7f8ca31340f6fe477248fe', 'receipt': 'source-learning-v179.json', 'receipt_sha': '12b735ad88c8373687ef14ffa127911c3cf5443559c78df767c19c5633d88acb', 'schema': 'bind-public-v179-source-local-finite-relation-overlay-v1'},
+ {'v': 180, 'projector': 'v24/bind-v180-source-local-flow-reference/project-current-source.py', 'commit': '61bbfedbc34303156fb592cf34b28336afa37c0c', 'tree': '285425104f93f55761a5f6ac6aa5f485bf05a637', 'count': 517, 'bytes': 7989002, 'aggregate': '470d487cec811f3ec7ad3a4343a77985c0f94d730f62543bc2dc4e29ab3ec2e7', 'cli': 'cdc317f9364e17fe116a9aa1e29c08a57143822f360d78b4129f1cfe2d621574', 'receipt': 'source-learning-v180.json', 'receipt_sha': '9f5bf56b2427a9260bfe0745c7c4e4104b8dc7f8ac08d019a288af901b43107f', 'schema': 'bind-public-v180-source-local-flow-reference-overlay-v1'}
 ]
 RENAME_ANCESTOR=('a1284d90dc2ce4c8b31ab65446d4b445e23376ea','f1c4fbabd886a2993836bd71aa28f4938b220044')
 LIBS={'Bind.Data.Index@1.json':'298133fa76d3f65a1f49274ba3070fc72e15643ca2154e68b2708d3625b5a2ab','Bind.Data.MapPatch@1.json':'0b677499f68f45bd5860cacd927eaea0786d23917b674327895db2b337da5ab9'}
@@ -108,7 +112,7 @@ def projector(repo,name,args):
  verify_projectors(repo)
  return p.stdout
 def stage_dir(root,s):
- return root/('base'if s['v']==169 else 'tool'if s['v']==178 else '.projections/v'+str(s['v']))
+ return root/('base'if s['v']==169 else 'tool'if s['v']==180 else '.projections/v'+str(s['v']))
 def stage_receipt(d,s,prior=None):
  raw=cap(d/s['receipt'],65536)
  need(H(raw)==s['receipt_sha'],'E_PIN','exact published projection receipt V'+str(s['v']))

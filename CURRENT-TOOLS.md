@@ -6,8 +6,8 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 
 | 如果你要做什么 | 从哪里开始 |
 | --- | --- |
-| 统一公开本机工具（图、分支、源码包接收） | [统一CLI源码入口](v24/bind-v178-unified-source-local/README.zh-CN.md)，515文件合并候选真实255项工具操作与核心IR复验，真实公开重投影及219次实际复验通过；不是正式安装 |
-| 完全零基础，从 Hello 到自己编写程序 | [新手第一课](LEARN.zh-CN.md)：公开 V178 统一源码一条命令学习入口；真实 Git 七阶段、515 文件，35+9 次实际复验；复用既有真实本机核，不是新正式安装 |
+| 历史 V178 统一基线（图、分支、源码包接收） | [统一CLI源码入口](v24/bind-v178-unified-source-local/README.zh-CN.md)，515文件合并候选真实255项工具操作与核心IR复验，真实公开重投影及219次实际复验通过；不是正式安装 |
+| 完全零基础，从 Hello 到自己编写程序 | [新手第一课](LEARN.zh-CN.md)：公开累计 V180 一条命令学习入口；真实 Git 九阶段、517 文件，43 次实际复验；复用既有真实本机核，不是新正式安装 |
 | 第一次写程序或修改一个节点 | [零基础教程](v24/START-HERE.zh-CN.md) |
 | AI 了解图、定位节点、提出小提交 | [快速只读查询工具](v24/bind-graph-guide/README.zh-CN.md) / [AI 操作入口](AI-START.md) / [机器可读路线](AI-ROUTES.json) |
 | 只取得 GitHub 源码 | [统一学习入口](LEARN.zh-CN.md)（非正式安装） |
@@ -17,8 +17,9 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 | 两家独立库与跨Core源码接收 | [包依赖与本机重新验证](v24/bind-package-source-receive-research/README.zh-CN.md)，旧安装保护不变，真实公开投影及实际40次完整复验 |
 | 本机图形分支观察 | [同一统一学习工具的只读工作台](STUDIO.zh-CN.md)，实际静态目录、旧规则观察和一次明确搜索，不提交 |
 | 跨平台目标机器码（研究） | [Windows x64、ARM Linux、Android 对象](v24/bind-v181-cross-platform-boundary/README.zh-CN.md) · [Windows 栈展开结构](v24/bind-v182-windows-unwind-research/README.zh-CN.md)，仅 Linux x64 实际运行；其他目标未执行或生产SDK集成 |
-| 独立业务流程对齐 | [本机流程诊断](v24/bind-v180-source-local-flow-reference/README.zh-CN.md)，累计 V180 真实公开源码重投影及16项操作、同一数值结果的错误次序被识别，未集成正式安装或默认学习入口 |
-| 独立业务关系观察 | [有限关系诊断](v24/bind-finite-relation-research/README.zh-CN.md)，V178 后续源码扩展，实际发现原 Gate 未覆盖的报价/库存反例，只读，不自动审批；[直接写可读规则草案](v24/bind-relation-draft-research/README.zh-CN.md) |
+| 独立业务流程对齐 | [本机流程诊断](v24/bind-v180-source-local-flow-reference/README.zh-CN.md)，累计 V180 真实公开源码重投影及16项操作、同一数值结果的错误次序被识别，当前累计 V180 学习工具已实际验证独立流程6例；未集成正式安装 |
+| 流程自动纠错建议（后继源码） | [相邻安全移动，仅预览](v24/bind-v181-source-local-order-repair/README.zh-CN.md)，原15业务规则及六独立流程重新通过，不自动提交；独立 V181 投影，不混用 V180 默认学习工具 |
+| 独立业务关系观察 | [有限关系诊断](v24/bind-finite-relation-research/README.zh-CN.md)，现累计 V180 同一学习入口，实际发现原 Gate 未覆盖的报价/库存反例，只读，不自动审批；[直接写可读规则草案](v24/bind-relation-draft-research/README.zh-CN.md) |
 | 本机自动分支组合探索 | [真实本机 CLI](v24/bind-v176-source-local-branch/README.zh-CN.md)，有界源/IR对照、预算未知明确显示，真实公开重投影已实际复验 |
 | 本机静态调用定位 | [调用跳转、反向引用、逐级返回](v24/bind-v176-source-local-call-navigation/README.zh-CN.md)，真实只读HTTP/CLI与模拟DOM，不是实际执行流 |
 | 本机私有参数显示名 | [改变显示名，保留ABI/PortID](v24/bind-v175-private-port-display/README.zh-CN.md)，真实公开投影实际52操作及独立check/translate一致 |
@@ -27,7 +28,7 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 | 本机直接更改比较符号 | [图形比较编辑](v24/bind-v175-source-local-comparator-studio/README.zh-CN.md)，原身份及操作数保留，真实 HTTP/CLI 与模拟 DOM |
 | 本机图复制粘贴 | [复制计算并连接真实端口](v24/bind-v174-source-local-graph-clipboard/README.zh-CN.md)，同图范围显式映射和原门禁；真实 HTTP/CLI 与模拟 DOM 已验证 |
 | 本机图便签 | [稳定节点、函数、端口的独立便签](v24/bind-v173-source-local-sticky-notes/README.zh-CN.md)（实际 HTTP/CLI 与模拟 DOM） |
-| 本机项目图形工作台 | [同一统一学习工具：看图、编辑、调用导航、只读分支](STUDIO.zh-CN.md)，239 次实际 HTTP/CLI 及 JavaScript 模拟 DOM 通过，真实浏览器及正式安装待验证 |
+| 本机项目图形工作台 | [同一统一学习工具：看图、编辑、调用导航、只读分支与独立流程](STUDIO.zh-CN.md)，V178 历史239次实际 HTTP/CLI；同一实际 V180 tool-info 的普通/分支启动回归、逐调用签名预览13次、流程面板41次及模拟 DOM 实际通过；真实浏览器及正式安装待验证 |
 | 查看图形复制粘贴及有界小提交 | [已实际验证的图形工作台示例](v24/bind-v142-real-browser-graph-clipboard/README-GUI.zh-CN.md) |
 
 V169 是当前实际有限核验的 Linux x86-64 工具实现，语言标准仍是 Bind 0.1；真正持有 V169 工具包时，在解压根目录执行：

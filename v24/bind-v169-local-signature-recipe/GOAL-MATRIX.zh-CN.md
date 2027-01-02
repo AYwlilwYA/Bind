@@ -159,3 +159,6 @@
 - G02/G03/G04：新增[AI 快速查图工具](../bind-graph-guide/README.zh-CN.md)，25次实际外层命令五模块图中比较、表达式、逐调用同步，另六组只读查询原 CLI 字节一致；[可读关系草案](../bind-relation-draft-research/README.zh-CN.md)37次实际外层命令，五个原公开请求字节不变，八个实际关系观察56对源/IR 跨边界；不替用户批准。V180 后继公开流程/关系真实重投影均再次通过（G06 16、G04 26及原 Studio 构造），517 文件仍精确。
 
 - G09/G11/G12：[跨平台目标对象](../bind-v181-cross-platform-boundary/README.zh-CN.md)真实 LLVM 19.1.7 产生 Windows x64 COFF、Linux/Android AArch64 ELF，与 Linux x64 实际24例+4错误控制区别；24次实际 libclang 跨目标 AST 显示 Windows LLP64 不兼容 LP64。后续[Windows 栈展开](../bind-v182-windows-unwind-research/README.zh-CN.md)O0四框/O2根，由 LLVM 生成真实 .pdata/.xdata，独立核对556个可达机器指令、13返回、4调用和10错误拒绝；未真实Windows执行/系统展开/SDK，不是正式多平台能力。
+
+- G01/G03/G06/G13：累计 V180 统一学习入口实际九阶段517文件、43项命令，新手自写乘法、原图编辑、20输入关系、七模块双库流程15原始Gate/六独立MATCH。真实 tool-info 同一 CLI 的新只读流程界面41次真实HTTP/CLI及模拟DOM，普通/分支启动回归、逐调用签名预览13次；真浏览器未执行。
+- G06/G08：[后继 V181 相邻纠错建议](../bind-v181-source-local-order-repair/README.zh-CN.md)独立合成项目真实20项命令：独立冲突推导一稳定语句移动，原15业务规则重跑、六流程全MATCH，普通 preview 独立返回一致；非相邻/矛盾/截断UNKNOWN、旧Pin/非法移动拒绝。仅预览，不新增提交路径，不声称任意纠错。

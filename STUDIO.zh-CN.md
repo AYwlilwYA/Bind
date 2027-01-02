@@ -1,6 +1,6 @@
 # 从根目录学习工具，打开 Bind 图工作台
 
-只需要一套实际公开源码学习工具。普通图编辑和只读分支观察使用同一个经过验证的 Bind 可执行文件；不必为了不同功能重新下载不同历史版本的编译器。
+只需要一套实际公开源码学习工具。普通图编辑、只读分支观察与独立流程对照使用同一个经过验证的 Bind 可执行文件；不必为了不同功能重新下载不同历史版本的编译器。
 
 ## 1. 只准备一次
 
@@ -10,7 +10,7 @@
 
 ```bash
 REPO="$(pwd -P)"
-LEARN="$HOME/BindLearn"  # 改为上一步真正成功的目录
+LEARN="$HOME/BindLearn180"  # 改为上一步真正成功的目录
 python3 -I -S -B learn.py --directory "$LEARN" tool-info
 ```
 
@@ -28,7 +28,7 @@ ATT="$(field attestation)"
 ASHA="$(field attestation_sha256)"
 LIB="$(field library_dir)"
 test -x "$BIND"; test -f "$ATT"; test -d "$LIB"
-STUDIO="$REPO/v24/bind-v179-source-local-branch-freshness"
+STUDIO="$REPO/v24/bind-v181-source-local-flow-studio"
 ```
 
 新开终端时再运行这段即可。若输出错误，先修复原学习工具，不猜旧版路径。
@@ -109,6 +109,23 @@ python3 -B "$STUDIO/source_local_studio.py" \
 
 不要添加任何图/便签写入权限。先点静态目录，不执行；自己明确输入范围后，选择只观察旧独立规则，或者明确勾选同意一次新见证后执行搜索。新输入不会自动批准。真实图仍不变。需要了解完整使用与报告的旧范围标记，请看 [分支面板教程](v24/bind-v178-source-local-branch-studio/README.zh-CN.md) 和 [范围变化说明](v24/bind-v179-source-local-branch-freshness/README.zh-CN.md)；同样跳过其中的历史工具安装步骤。
 
-当前只读分支只支持原工具实际接受的特定纯标量无环图，普通编辑也有原图能力范围，不能把一个项目不支持的操作误当新权限。两种模式使用同一个统一源码学习工具，但采用各自实际项目的真实身份，不混用。不会替用户批准规则或迁移旧工作区。
+## 4. 同一个工具，独立流程对照
 
-已实际从公开学习工具取得真实 `tool-info`，用输出的同一 BIND 启动两个独立真实合成项目的普通图及分支图。统一 CLI 的签名修改、复制、比较、调用导航及只读分支实际回归也使用同一最新界面；真实 HTTP/CLI 与 JavaScript 模拟 DOM 通过。只读启动与分支/导航观察均保持原程序图、独立规则及 Pin 不变；真实编辑必须由原规则通过后产生实际后继 Pin。实际浏览器渲染尚未验证；这不是正式安装包。
+想检查“结果一样，但程序实际先后顺序是否有问题”，按[七模块库存流程练习第 1 节](v24/bind-v180-source-local-flow-reference/README.zh-CN.md)新建 good 与 bad 独立合成图，使用本页同一真实 BIND、ATT、LIB 完成计划及明确原数值规则。无需重复旧版投影，也无需手工拼流程请求。
+
+使用要观察的实际本机锁定项目 locator/Pin，在新会话中启动严格只读流程模式：
+
+```bash
+"$BIND" project source-local check --locator "$LOC" --local-pin "$PIN"
+FLOW="$LEARN/studio-flow-view"
+mkdir "$FLOW"
+python3 -B "$STUDIO/source_local_studio.py" \
+  --bind "$BIND" --locator "$LOC" --local-pin "$PIN" \
+  --session-dir "$FLOW/session" --flow-observation-only --port 0
+```
+
+先读取静态调用目录，不执行；选择预先独立写好的 intent 文件，明确把每个角色接到当前实际调用点。确认自己的目标与真实连接后，才明确执行只读对照。工作台显示原独立次数与顺序要求、实际调用树、冲突节点和真实启动/返回事件。没有独立目标不比较，证据不足就是 UNKNOWN，不自动修复、审批或提交。详细步骤见[图形独立流程对照](v24/bind-v181-source-local-flow-studio/README.zh-CN.md)。
+
+当前只读分支只支持原工具实际接受的特定纯标量无环图；独立流程对照只支持原正常本机锁定图的同步 checked IR 范围；普通编辑也有原图能力范围。不能把一个项目不支持的操作误当新权限。三种模式使用同一个统一源码学习工具，但采用各自实际项目的真实身份，不混用。不会替用户批准规则或迁移旧工作区。
+
+统一 V178 CLI 的签名修改、复制、比较、调用导航及只读分支已经实际回归，后继 V180 使用真实学习工具同一 `tool-info` 导出的 BIND 完成独立流程真实对照及普通/分支模式的实际启动与回归。只读观察保持原程序图、独立规则及 Pin，真正编辑必须原规则通过后产生实际后继 Pin。实际 HTTP/CLI 与 JavaScript 模拟 DOM 已验证；真实浏览器渲染尚未验证。这不是正式安装包。

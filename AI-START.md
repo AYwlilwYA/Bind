@@ -2,7 +2,7 @@
 
 **已有程序先用[图编辑快捷引导](v24/bind-graph-guide/README.zh-CN.md)（[简短机器路线](v24/bind-graph-guide/AI-QUICK.json)），只读查询实际操作、节点与调用端口，不猜 JSON 模板或权限。**
 
-**统一的源码本机工具：** [一套CLI支持当前签名、分支、库接收](v24/bind-v178-unified-source-local/README.zh-CN.md)。合并候选完整实际回归，真实公开Git重投影和219项实际操作复验已通过；[统一一命令学习入口](LEARN.zh-CN.md)已从真实 Git 七阶段实际验证；使用 tool-info 读取工具绝对路径。
+**统一的源码本机工具：** [一套CLI支持当前签名、分支、库接收](v24/bind-v178-unified-source-local/README.zh-CN.md)。合并候选完整实际回归，真实公开Git重投影和219项实际操作复验已通过；[当前累计 V180 一命令学习入口](LEARN.zh-CN.md)已从真实 Git 九阶段、517文件、43次操作实际验证；使用 tool-info 读取工具绝对路径。
 
 **Bind 是图语言，不是文件语言。** 程序本体是已接受的带版本对象图；函数、节点和端口拥有稳定身份。可读文字是新建程序的草案或查看图的投影。已有工程不要用 `sed` 修改导出文字、重写整张 JSON 或直接修改 SQLite。只提取任务相关的节点、定义、端口和调用关系。
 
@@ -67,7 +67,7 @@
 
 本机源码版本使用对应的 `project source-local preview/commit/run`，明确 `--locator "$LOC" --local-pin "$PIN"`；[精确实际命令与 JSON 模板](v24/bind-v168-public-source-learning/EXPRESSION.zh-CN.md)。原 Gate 与原 CAS（提交时核对当前版本）均保留。旧 Pin 不可用于新编辑。只在新 Pin 实际成功发布后使用它。
 
-类型正确不意味着业务正确，Gate 全通过也仅证明已列规则。有限只读影响分析可以提供独立参考用例，不修改图或规则：[公开本机复合输入影响分析](v24/bind-v167-public-source-learning/README.zh-CN.md)。没有参考答案的变化标记 UNKNOWN，不将程序自己的输出作为业务真值。另有[独立有限业务关系观察](v24/bind-finite-relation-research/README.zh-CN.md)：源/IR 比较显式有限输入域，不修改原 Gate，不把 UNKNOWN 当作通过；可以先用[可读关系草案](v24/bind-relation-draft-research/README.zh-CN.md)转换独立请求，避免手写 JSON。 可选[独立业务边界探查](v24/bind-v171-independent-boundary-probes/README.zh-CN.md)生成有限明确输入与独立预期，然后用原 source-local impact 比较，不把旧输出当真值。程序最终结果相同也不代表执行顺序正确；独立流程目标需另外证明。[本机独立流程对齐](v24/bind-v180-source-local-flow-reference/README.zh-CN.md)已在独立累计源码候选中用真实源/IR比较调用发生和先后；不是默认学习入口或正式安装版的新能力。参见[正式流程诊断实操](v24/bind-v174-nonadjacent-flow-repair/README.zh-CN.md)；新非相邻纠错目前只在隔离源码中实际验证，不是已安装能力。另见[分支组合探索](v24/bind-v175-complete-branch-path/README.zh-CN.md)，边级已覆盖不等于组合已覆盖；新自动目标尚未集成正式 CLI。另有实际[本机源码 CLI 分支组合探索](v24/bind-v176-source-local-branch/README.zh-CN.md)，只可在原检查支持的无环纯标量范围执行；遇到 UNKNOWN 不得自行批准。人类可用[同一工具的只读分支工作台](STUDIO.zh-CN.md)明确输入域和一次探索。
+类型正确不意味着业务正确，Gate 全通过也仅证明已列规则。有限只读影响分析可以提供独立参考用例，不修改图或规则：[公开本机复合输入影响分析](v24/bind-v167-public-source-learning/README.zh-CN.md)。没有参考答案的变化标记 UNKNOWN，不将程序自己的输出作为业务真值。另有[独立有限业务关系观察](v24/bind-finite-relation-research/README.zh-CN.md)：源/IR 比较显式有限输入域，不修改原 Gate，不把 UNKNOWN 当作通过；可以先用[可读关系草案](v24/bind-relation-draft-research/README.zh-CN.md)转换独立请求，避免手写 JSON。 可选[独立业务边界探查](v24/bind-v171-independent-boundary-probes/README.zh-CN.md)生成有限明确输入与独立预期，然后用原 source-local impact 比较，不把旧输出当真值。程序最终结果相同也不代表执行顺序正确；独立流程目标需另外证明。[本机独立流程对齐](v24/bind-v180-source-local-flow-reference/README.zh-CN.md)已在独立累计源码候选中用真实源/IR比较调用发生和先后；当前累计 V180 本机学习入口已实际可用，不是正式安装版。另有[相邻顺序自动纠错建议](v24/bind-v181-source-local-order-repair/README.zh-CN.md)：后继独立 V181 源码预览，实际独立目标与原 Gate 检查，不自动提交，旧学习工具不冒充支持。参见[正式流程诊断实操](v24/bind-v174-nonadjacent-flow-repair/README.zh-CN.md)；新非相邻纠错目前只在隔离源码中实际验证，不是已安装能力。另见[分支组合探索](v24/bind-v175-complete-branch-path/README.zh-CN.md)，边级已覆盖不等于组合已覆盖；新自动目标尚未集成正式 CLI。另有实际[本机源码 CLI 分支组合探索](v24/bind-v176-source-local-branch/README.zh-CN.md)，只可在原检查支持的无环纯标量范围执行；遇到 UNKNOWN 不得自行批准。人类可用[同一工具的只读分支工作台](STUDIO.zh-CN.md)明确输入域和一次探索。
 
 ## 4. 新项目：草案只用于起盘
 
