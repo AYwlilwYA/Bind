@@ -18,6 +18,7 @@
 
 - **[第一次使用 Bind（零基础）](v24/START-HERE.zh-CN.md)**：安装核验、Hello、自己写程序、查节点、提交一次修改并运行。
 - **[已有项目：直接按稳定节点修改图（V168 公开源码）](v24/bind-v168-public-source-learning/EXPRESSION.zh-CN.md)**：查询表达式和端口、提交结构操作，类型正确但业务错误的候选被独立规则拒绝；公开 V168 全新本机构建并实际复验，非正式安装。
+- **[删除未使用参数，同步所有调用（V173 公开源码）](v24/bind-v173-unused-formal-retirement/README.zh-CN.md)**：真实公开源码46次操作通过，保留剩余调用身份与求值顺序。
 - **[改一次私有函数签名，同步跨模块调用（V169 公开图工具）](v24/bind-v169-local-signature-recipe/README.zh-CN.md)**：精确参数配方、稳定调用身份、独立规则；公开投影复用真实 V168 新构建核心，不是正式 V169。
 - **[在稳定对象上贴便签（V173）](v24/bind-v173-source-local-sticky-notes/README.zh-CN.md)**：函数、端口、节点可备注，独立历史及回读，修改图之后仍保留历史；实际 HTTP/CLI 和模拟 DOM 已通过。
 - **[图形工作台：打开图、选节点、预览和提交](v24/bind-v171-connected-graph-studio/README.zh-CN.md)**：本机源码扩展，真实 HTTP/CLI 图操作、端口与调用关系和独立新版本检查通过；模拟 DOM 已验证，真实浏览器渲染和正式安装待验证。
@@ -38,6 +39,7 @@
 
 - **[用 Bind 维护自己的编译器](v24/bind-mother-compiler-maintenance/MAINTENANCE.md)**：五包 118 定义的历史母编译器真实图编辑，原 19,731 个节点身份保留，两个类型检查错判修复。仅源图示例，不是全自举或新工具包。
 
+- [金额精确权重分摊](v24/bind-decimal-allocation-library-research/README.zh-CN.md)：纯固定尺度整数值、精确保留总额、稳定余数排序，真实两路验证；未收录正式目录。
 - [不可变 Map 的差异、更新与撤销](v24/bind-map-patch-plan-library-research/README.zh-CN.md)：@2 独立纯值库源码，显式锁或本机源码实际复验，未收录到正式目录。
 - [母编译器生成的四个目标实际原生运行](v24/bind-mother-compiler-maintenance/NATIVE-TARGETS.md)：生成 C++ 再经 GCC 14.2 运行 Linux AMD64 ELF，有限目标，不是完整自举。
 

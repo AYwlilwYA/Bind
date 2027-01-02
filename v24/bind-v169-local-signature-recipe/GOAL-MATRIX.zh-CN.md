@@ -95,3 +95,6 @@
 
 - G02/G03/G14：[公开已有图起盘](../bind-v172-multifile-typed-locals/OWN-GRAPH.zh-CN.md) 真实公开 513 源码、五包 118 定义、347 端口，36 次命令和 3 个真实版本，9 项独立规则运行、12 次保存后运行原样匹配；旧 Pin 和业务错改拒绝，原 19,792 个身份保留，仅新增 2 个。不是全自举或生产长期多智能体证明。
 - G02/G13：[稳定图便签](../bind-v173-source-local-sticky-notes/README.zh-CN.md) 53 个真实 HTTP/CLI 操作及模拟 DOM 通过，便签侧车独立版本及历史，程序 Pin 和核心结果不变；图变更提示复审或退休，重新关联明确操作，真实浏览器渲染待验证。
+
+- G03：[安全删除未使用私有参数](../bind-v173-unused-formal-retirement/README.zh-CN.md) 完整公开再物化并实际46次操作，两次Gate16、5次保存运行、3处真实调用同步且剩余求值顺序与身份保留；使用中/复杂实参拒绝，非动态或一般任意删除。
+- G10：[金额按权重分摊](../bind-decimal-allocation-library-research/README.zh-CN.md) 102实际命令，116值独立模型核对，正负、最大i64、128/256项和显式容量错误；两真实显式库路线通过，尚未正式目录收录。

@@ -1,0 +1,23 @@
+use("Bind.Decimal.Allocation@1::allocate", "allocate_amount")
+def main(total: Param("allocate_amount", "total"), lines: Type({'list': {'record': {'line_id': 'text', 'weight': 'i64'}}})) -> Type({'sum': {'Error': {'record': {'kind': 'text', 'index': 'i64', 'value': 'i64'}}, 'Ok': {'list': {'record': {'line_id': 'text', 'amount': {'record': {'scale': 'i64', 'units': 'i64'}}}}}}}):
+    if get(total, "scale") < 0 or get(total, "scale") > 18:
+        return variant({'sum': {'Error': {'record': {'kind': 'text', 'index': 'i64', 'value': 'i64'}}, 'Ok': {'list': {'record': {'line_id': 'text', 'amount': {'record': {'scale': 'i64', 'units': 'i64'}}}}}}}, "Error", {"kind":"Scale","index":-1,"value":get(total,"scale")})
+    if len(lines) > 256:
+        return variant({'sum': {'Error': {'record': {'kind': 'text', 'index': 'i64', 'value': 'i64'}}, 'Ok': {'list': {'record': {'line_id': 'text', 'amount': {'record': {'scale': 'i64', 'units': 'i64'}}}}}}}, "Error", {"kind":"InputCapacity","index":-1,"value":len(lines)})
+    weights = []
+    pos = 0
+    while pos < len(lines):
+        item = get(lines, pos)
+        weights = append(weights, get(item, "weight"))
+        pos = pos + 1
+    match allocate_amount(total=total, weights=weights):
+        case Exit("Error", problem):
+            return variant({'sum': {'Error': {'record': {'kind': 'text', 'index': 'i64', 'value': 'i64'}}, 'Ok': {'list': {'record': {'line_id': 'text', 'amount': {'record': {'scale': 'i64', 'units': 'i64'}}}}}}}, "Error", problem)
+        case Exit("Ok", shares):
+            out = []
+            pos2 = 0
+            while pos2 < len(lines):
+                item2 = get(lines, pos2)
+                out = append(out, {"line_id":get(item2,"line_id"),"amount":get(shares,pos2)})
+                pos2 = pos2 + 1
+            return variant({'sum': {'Error': {'record': {'kind': 'text', 'index': 'i64', 'value': 'i64'}}, 'Ok': {'list': {'record': {'line_id': 'text', 'amount': {'record': {'scale': 'i64', 'units': 'i64'}}}}}}}, "Ok", out)
