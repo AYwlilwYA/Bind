@@ -25,3 +25,5 @@
 草案仅用于新建项目，接受后操作稳定程序图、版本Pin、独立门禁，不是继续修改文本文件。
 
 公开85480b1精确源码，普通auto/explicit双plan 12字段一致，真实start原独立Gate6/6；保存图Source与另独立checked IR各运行6次，空、交错重复、全唯一、signed min/max、128重复、129超限均与独立预期逐项一致。原checkedIR SHA9eb9585dd6414118b69cd487562addf4b2ecb721590ec36bf83b73666703dd52，effect0，无宿主授权。真实现场前后数据库/Pin/策略/locator SHA相同，原验证脚本实际rc0；仅释放逐字节可重建的成功临时IR和传输源，完整压缩原回执保留。此例不是默认目录注册或通用无限规模去重证明。
+
+[独立结构化关系观察候选](../../bind-structured-relation-research/README.zh-CN.md) 对本工程原6对真实记录重核跨字段、计数、逆向映射和首次位置等型化关系；另3个合成冲突与6个未知边界。未重新执行或加入正式 Gate。
