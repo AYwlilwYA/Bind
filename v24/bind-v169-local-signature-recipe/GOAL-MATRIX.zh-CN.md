@@ -146,6 +146,6 @@
 
 - G11：[已有 C 工程源清单辅助](../bind-v178-c-source-manifest/README.zh-CN.md)，两种原三TU清单（明确参数/手列）逐字一致，4原真实AST转换图、来源及IR不变；30实际命令14成功16拒绝，另同字节换inode E_STALE。只读选定文件、不执行数据库命令，不自动猜ABI或完整C转换。
 
-- G01/G02/G03/G07/G12/G14：[统一公开本机CLI](../bind-v178-unified-source-local/README.zh-CN.md)，515源及97原核心构建输入不变，真实合并候选经255项工具操作、原Core2 check/2 translate审查；签名增删显示、branch、源接收、typed和118定义母图三版维护通过。正式归档发现仍正式工具，本机不冒充；公开重投影待复验，非正式安装。
+- G01/G02/G03/G07/G12/G14：[统一公开本机CLI](../bind-v178-unified-source-local/README.zh-CN.md)，515源及97原核心构建输入不变，真实合并候选经255项工具操作、原Core2 check/2 translate审查；签名增删显示、branch、源接收、typed和118定义母图三版维护通过。正式归档发现仍正式工具，本机不冒充；公开真实重投影与219项实际操作复验通过，非正式安装。
 
 - G11/G12：[Linux 0.12真实边界](../bind-v179-linux-compatibility-boundary/README.zh-CN.md)，GNU89/i386两原文件 GCC 汇编成功、bitmap旧内联asm现代GCC拒绝，当前 Bind 自动入口对真实ABI全部 E_FOREIGN_DIALECT。 [窄ILP32值语义研究](../bind-v180-ilp32-value-research/README.zh-CN.md) 13原创函数214源/IR运行及12错误控制精确，原/反向C真实 ELF32链接；本机实际i386执行 errno8，不冒充 native。非正式接入或整个内核。

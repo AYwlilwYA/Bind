@@ -6,7 +6,7 @@
 
 ## 1. 只选一套工具
 
-统一源码投影器以真实公开 V177 的 515 文件投影为唯一基底，精确叠加 7 个现有文件，最终仍为 515 文件。它核验旧/新源码哈希、模式、公开 Git 对象和原公共库，不生成正式安装清单，不授予权限。
+统一源码投影器以真实公开 V177 的 515 文件投影为唯一基底，精确叠加 7 个现有文件，最终仍为 515 文件。它核验旧/新源码哈希、模式、公开 Git 对象和原公共库，不生成正式安装清单，不授予权限。 已从真实公开 Git 提交 `cd41da9816d1105ad9183d88aa2b7d6a711685a1` 全新独立投影，逐字节核验 515 个源文件及原 97 个实际核心构建输入，真实重跑 219 次工具操作（含正式归档生产与本机接收的不同 Core），另 3 次原正式归档发现、4 次独立本机 Core 检查或翻译及原 Studio 只读构造器。原五包 118 定义母图的 36 次完整回归在字节完全相同的统一候选上已实际通过，本次公开重投影未重复整套大图测试。
 
 在已经得到真实本机构建证明且有精确 V177 投影的情况下：
 
@@ -15,7 +15,7 @@ set -eu
 export PYTHONDONTWRITEBYTECODE=1
 # REPO 为完整公开 Git 克隆；V177 为实际公开 V177 投影。
 # V178 为尚不存在的新目录；ATT 为自己真实本机构建的 attestation.json。
-PUBLISHED_V178_COMMIT="$(git -C "$REPO" log -1 --format=%H -- v24/bind-v178-unified-source-local/current-v178-source-overlay)"
+PUBLISHED_V178_COMMIT=cd41da9816d1105ad9183d88aa2b7d6a711685a1
 python3 -I -S -B "$REPO/v24/bind-v178-unified-source-local/projector.py" \
   --checkout "$REPO" --base-projection "$V177" \
   --overlay-commit "$PUBLISHED_V178_COMMIT" --directory "$V178"

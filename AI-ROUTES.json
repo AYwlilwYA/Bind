@@ -12,7 +12,7 @@
     "rule": "先读当前公开工具说明并按所持真实工具运行 doctor/guide，核对对应版本；历史实现索引不用于选当前工具。不得从版本号猜路径或把源候选冒充安装。",
     "binary_download": false,
     "local_source_docs": "v24/bind-v178-unified-source-local/README.zh-CN.md",
-    "local_source_fixed_preview": "实际 V168 公开源码真实全新 GCC14.2 构建核心；V178 统一本机源码候选复用原核心、实际255项回归通过，公开重投影待复验。不是正式安装，初学入口目前仍旧版。",
+    "local_source_fixed_preview": "实际 V168 公开源码真实全新 GCC14.2 构建核心；V178 统一本机源码候选复用原核心、实际255项回归通过，公开Git重投影及219项实际操作复验通过。不是正式安装，初学入口目前仍旧版。",
     "formal_tool": "V169 actual fresh scoped install, 23022 exact files; actual verified private static signature recipe, concurrent independent project and bounded C local callback plus original locked regression; no public binary download."
   },
   "shell": {
