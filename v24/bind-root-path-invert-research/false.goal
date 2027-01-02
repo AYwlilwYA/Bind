@@ -1,0 +1,1 @@
+{"branch_source_path":"$/defs/Inverse.Short@1::main/body/0","condition":false,"definition":"Inverse.Short@1::main","max_control_paths":4,"root_domain":{"account":{"max":1000,"min":-1000,"type":"i64"},"override":{"allowed":[false,true],"type":"bool"},"stock":{"max":1000,"min":-1000,"type":"i64"}},"schema":"bind-root-path-inverse-goal-v1"}

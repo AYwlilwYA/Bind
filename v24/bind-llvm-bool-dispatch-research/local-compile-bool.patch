@@ -1,0 +1,21 @@
+--- a/local_llvm_compile.py
++++ b/local_llvm_compile.py
+@@ -44,7 +44,17 @@
+   if signed:original.signed_check_ir(x,ih,need)
+   fs=ir['functions']
+   if signed:
+-   scope,data,build,proof,obj=original.compile_signed_i64_schema4(root=root,here=here,w=w,ir=ir,ih=ih,level=level,captured=captured,files=None,parse=parse,canon=canon,need=need)
++   if any(f.get('returns')=={'kind':'bool'} for f in fs):
++    # New explicit detached research branch, only actual independently checked schema4.
++    adapter=here/'llvm_local_bool_return.py'
++    _,zi=capture(adapter,MiB,need,'73f54fcbcf2710043456bdf2e9aceafef9b90bbc0df2aa79ac8bc9cc98e98ace',keep=False)
++    need(adapter not in captured and zi[0][:2] not in {v[0][:2]for v in captured.values()},'E_ENGINE','distinct exact Boolean optimizer adapter')
++    captured[adapter]=zi
++    import llvm_local_bool_return as bool_adapter
++    need(Path(bool_adapter.__file__).resolve()==adapter and bool_adapter.original is original,'E_ENGINE','exact independent Boolean optimizer adapter')
++    scope,data,build,proof,obj=bool_adapter.compile_bool(root=root,here=here,w=w,ir=ir,ih=ih,level=level,captured=captured,parse=parse,canon=canon,need=need)
++   else:
++    scope,data,build,proof,obj=original.compile_signed_i64_schema4(root=root,here=here,w=w,ir=ir,ih=ih,level=level,captured=captured,files=None,parse=parse,canon=canon,need=need)
+   elif len(fs)>1:
+    scope,data,build,proof,obj=original.compile_call_dag(root=root,here=here,w=w,ir=ir,ih=ih,level=level,captured=captured,files=None,parse=parse,canon=canon,need=need)
+   else:
