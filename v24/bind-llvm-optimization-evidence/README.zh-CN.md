@@ -62,3 +62,5 @@ manifest，不保证保存临时LLVM文本或逐pass日志。不能为了优化
 后续应优先补普通可审计的优化报告和同负载长期验证，而不是用
 理论pass列表代替实测。原正规525 setup保护HOLD与本说明无关；
 未做新注册或增加源码身份。
+
+后续真实常量、重复表达式与恒定分支例子见[当前机器审核缺口](../bind-llvm-constant-optimization-research/README.zh-CN.md)：实际 optimizer 已生成具体优化，但原 O2 最终机器审核拒绝 SHLD，未执行，不计为 O2 成功。
