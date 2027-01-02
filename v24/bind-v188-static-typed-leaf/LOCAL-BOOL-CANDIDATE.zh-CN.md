@@ -24,3 +24,5 @@ pinned core SHA72505742891ee17969691164a8c8d711dd17690e85184164daa7f55d9fc9f6c8�
 
 ## 候选公开白名单（仅原创脚本、本文，仍需 independent review）
 replay-local-bool.sh（复用加固后输出路径验证）、local_bool_candidate.py（原 pinned parser/lower 的 exact anchor diff 内存候选）、local_bool_negative.py（内存诊断）、run-local-bool.py（独立自编输入/测试 oracle）、probe.c（include 已公开源的原 C 测试 fixture）；及本说明。不要公开 private AST/SSA、生成图/IR、ELF、Pin/DB/authority、旧 receipts、其他试验输出。不复制原 C 函数体。正式源文件均未修改，不推送。
+
+后续：[真实 hosted C11 窄入口](hosted-research/README.zh-CN.md) 使用第二个独立 C 源、实际固定编译器和头依赖，自行捕获 AST/SSA，生成普通 Bind 标准候选源并通过真实正式静态预检；仍需独立 Gate 接受，原正式转换注册不变。
