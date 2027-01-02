@@ -1,0 +1,59 @@
+{
+  "cli_sha256": "a680df673e565d88096972354b107337245e82ea9e074cb38e16d0b4f7d814d2",
+  "files": {
+    "source_local_flow_panel.py": {
+      "bytes": 14370,
+      "mode": "0o644",
+      "new_sha256": "6560579e924f49792de0bcec98dfa0105f802d2d7588e7aa9749f34779379448",
+      "old_sha256": "f0e6d4647bb9294d66ed96222e83ec30ae675a7ebb58222561b6a92901a8e524",
+      "source": "wal-studio-overlay/source_local_flow_panel.py"
+    },
+    "source_local_graph_clipboard.py": {
+      "bytes": 9694,
+      "mode": "0o644",
+      "new_sha256": "700b44b4a1fedb38da127f43e6f3754b4ace469e9efd624617109428bc4c0b32",
+      "old_sha256": "700b44b4a1fedb38da127f43e6f3754b4ace469e9efd624617109428bc4c0b32",
+      "source": "v24/bind-v181-source-local-flow-studio/source_local_graph_clipboard.py"
+    },
+    "source_local_sticky_notes.py": {
+      "bytes": 15501,
+      "mode": "0o644",
+      "new_sha256": "37f1acd2eb735ed83049a38566ac4ac3457a1ddc9ac7f541d41d731e12618ed0",
+      "old_sha256": "37f1acd2eb735ed83049a38566ac4ac3457a1ddc9ac7f541d41d731e12618ed0",
+      "source": "v24/bind-v181-source-local-flow-studio/source_local_sticky_notes.py"
+    },
+    "source_local_studio.py": {
+      "bytes": 38999,
+      "mode": "0o644",
+      "new_sha256": "e9cba9b64e7d356cea697e54fde7e5f1086d51ff70b9ed0c68270b44218aacd3",
+      "old_sha256": "1453ecb1b916d3cc7c60d5181d50dc138e16eb583f75b14b3ef33129108d828b",
+      "source": "wal-studio-overlay/source_local_studio.py"
+    },
+    "studio.css": {
+      "bytes": 4918,
+      "mode": "0o644",
+      "new_sha256": "d7fd696dd712fd1001d447aa038b80255a536f3a631c7a74708ef48ab5849746",
+      "old_sha256": "d7fd696dd712fd1001d447aa038b80255a536f3a631c7a74708ef48ab5849746",
+      "source": "v24/bind-v181-source-local-flow-studio/studio.css"
+    },
+    "studio.html": {
+      "bytes": 8616,
+      "mode": "0o644",
+      "new_sha256": "c61efdcc403e467038313406bdf13cbf65487495681921fc627a284f6f9ab8ee",
+      "old_sha256": "c61efdcc403e467038313406bdf13cbf65487495681921fc627a284f6f9ab8ee",
+      "source": "v24/bind-v181-source-local-flow-studio/studio.html"
+    },
+    "studio.js": {
+      "bytes": 47159,
+      "mode": "0o644",
+      "new_sha256": "e25967cdb26f8b960683047ae3ff0aca3f3b9374ae84bb7588b98a7951db76fe",
+      "old_sha256": "e25967cdb26f8b960683047ae3ff0aca3f3b9374ae84bb7588b98a7951db76fe",
+      "source": "v24/bind-v181-source-local-flow-studio/studio.js"
+    }
+  },
+  "public_anchor_commit": "960cf420dca546ffa6fc545f7d86aa81512c94bd",
+  "public_anchor_tree": "5e5d0c6fdc36ea1e7ef5547030ee26239893e873",
+  "schema": "bind-exact-current-flow-wal-physical-readonly-ui-addon-v1",
+  "scope": "independent optional read-only WAL addon; actual CLI retains Store/Pin and original acceptance authority",
+  "wal_guard_sha256": "12959be25c110c8f3f07d564a37215b5d0b874756f6c2f9a1b2e5cb3787d9e83"
+}

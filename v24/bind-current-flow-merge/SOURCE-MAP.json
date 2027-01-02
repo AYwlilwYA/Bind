@@ -1,0 +1,112 @@
+{
+  "base_aggregate": "09323715f697dce7248789717c8419b815e7865ce937f5d059abb259f8370345",
+  "base_files": 521,
+  "component_edges": [
+    {
+      "count": 1,
+      "owner": "bind",
+      "sha256": "61cb904638fe05bf36d6fee7b8de4d4cce08a2468de0c202ebf5b4c4660cf20e",
+      "target": "source_local_workspace.py"
+    },
+    {
+      "count": 2,
+      "owner": "bind",
+      "sha256": "050b8fdf4a9981dadf82f0a893d159e4726a69f4c4fcf8d961cc720fc5062f5a",
+      "target": "ordinary_readable_run.py"
+    },
+    {
+      "count": 1,
+      "owner": "project_quickstart.py",
+      "sha256": "61cb904638fe05bf36d6fee7b8de4d4cce08a2468de0c202ebf5b4c4660cf20e",
+      "target": "source_local_workspace.py"
+    },
+    {
+      "count": 1,
+      "owner": "ordinary_readable_run.py",
+      "sha256": "61cb904638fe05bf36d6fee7b8de4d4cce08a2468de0c202ebf5b4c4660cf20e",
+      "target": "source_local_workspace.py"
+    },
+    {
+      "count": 1,
+      "owner": "studio.py",
+      "sha256": "a680df673e565d88096972354b107337245e82ea9e074cb38e16d0b4f7d814d2",
+      "target": "bind"
+    },
+    {
+      "count": 1,
+      "owner": "source_local_workspace.py",
+      "sha256": "471ee78dd533f2bb8a1bf960d4eeeb38b195df575c8abdd418084891e551abf6",
+      "target": "source_local_flow_repair.py"
+    },
+    {
+      "count": 1,
+      "owner": "source_local_workspace.py",
+      "sha256": "a1e7aa58b3078b6477b0cadc2a4beeed5afcd909f208062677cb305007548b9f",
+      "target": "source_local_dependency.py"
+    },
+    {
+      "count": 1,
+      "owner": "source_local_flow_repair.py",
+      "sha256": "675f7ccc66b775ab10f5de157197987d6d6b26b6428d4a1b73710fb4e11df0fa",
+      "target": "bounded_nonadjacent_call_swap.py"
+    }
+  ],
+  "new_aggregate": "be34f2f07e225e22a5bac4aca766687506801201baeb949d7c54433092aa2ec3",
+  "new_files": 522,
+  "public_anchor_commit": "960cf420dca546ffa6fc545f7d86aa81512c94bd",
+  "public_anchor_tree": "5e5d0c6fdc36ea1e7ef5547030ee26239893e873",
+  "schema": "bind-current-source-successor-overlay-v1",
+  "scope": "independent source-only current-learning successor candidate, not default or new formal installation",
+  "source_bytes": 8050977,
+  "source_overlay": {
+    "bind-public-cli-release-v169-next/bind": {
+      "bytes": 306966,
+      "mode": "0o755",
+      "old_sha256": "0b8232e0cdb3ba50e059ce60429721252e59de98fb06538ccb25c820c4faf2cd",
+      "sha256": "a680df673e565d88096972354b107337245e82ea9e074cb38e16d0b4f7d814d2",
+      "source": "source-overlay/bind"
+    },
+    "bind-public-cli-release-v169-next/bounded_nonadjacent_call_swap.py": {
+      "bytes": 18663,
+      "mode": "0o644",
+      "old_sha256": null,
+      "sha256": "675f7ccc66b775ab10f5de157197987d6d6b26b6428d4a1b73710fb4e11df0fa",
+      "source": "v24/bind-v174-nonadjacent-flow-repair/source-overlay/bind-public-cli-release-v169-next/ordinary_locked_call_swap.py"
+    },
+    "bind-public-cli-release-v169-next/ordinary_readable_run.py": {
+      "bytes": 11845,
+      "mode": "0o644",
+      "old_sha256": "b789f53148d31a2f0c402bcd09e6154ef90aa2fbb0e495a9983a618bbc6fedb9",
+      "sha256": "050b8fdf4a9981dadf82f0a893d159e4726a69f4c4fcf8d961cc720fc5062f5a",
+      "source": "source-overlay/ordinary_readable_run.py"
+    },
+    "bind-public-cli-release-v169-next/project_quickstart.py": {
+      "bytes": 77123,
+      "mode": "0o644",
+      "old_sha256": "1cc2e6b1b2ab9afa3c46bf5b4b6c1cb70aa9d90da5865fd91f56911ed9db2da3",
+      "sha256": "7a91d6884299ad47c142f70a633d987183d5fe330389fa06576e7071ad7a00a0",
+      "source": "source-overlay/project_quickstart.py"
+    },
+    "bind-public-cli-release-v169-next/source_local_flow_repair.py": {
+      "bytes": 15061,
+      "mode": "0o644",
+      "old_sha256": "e36d1325a5456319d95023c8c112afd8b8c7b854683f9b85e095e978f0ba803c",
+      "sha256": "471ee78dd533f2bb8a1bf960d4eeeb38b195df575c8abdd418084891e551abf6",
+      "source": "v24/bind-v187-source-local-nonadjacent/source-overlay/source_local_flow_repair.py"
+    },
+    "bind-public-cli-release-v169-next/source_local_workspace.py": {
+      "bytes": 72013,
+      "mode": "0o644",
+      "old_sha256": "b5150954c54f4d1126512532cf22b066d33a4baa351516635c92d19348656618",
+      "sha256": "61cb904638fe05bf36d6fee7b8de4d4cce08a2468de0c202ebf5b4c4660cf20e",
+      "source": "source-overlay/source_local_workspace.py"
+    },
+    "bind-public-cli-release-v169-next/studio.py": {
+      "bytes": 139604,
+      "mode": "0o644",
+      "old_sha256": "7bb5dfcf3094375b94b13b67be08041e86667347965fd53a3ca4ffa5d202cba5",
+      "sha256": "f5ac9b1f8ce7b5c45ed87779b03489d4e28d1a4cf8366e5ec6a0f2c2950dd282",
+      "source": "source-overlay/studio.py"
+    }
+  }
+}
