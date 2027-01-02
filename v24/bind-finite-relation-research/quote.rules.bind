@@ -1,0 +1,3 @@
+case('low', price=38, tier=1, expected=37)
+case('high', price=42, tier=2, expected=40)
+case('middle', price=40, tier=1, expected=39)

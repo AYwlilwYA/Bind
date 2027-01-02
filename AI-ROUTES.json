@@ -350,7 +350,55 @@
       "guide": "v24/bind-v169-local-signature-recipe/README.zh-CN.md",
       "scope": "Actual graph-only public projection, actual V168 fresh-built local core, private same-app complete static signature recipe, explicit safe copy or literal, original Gate/CAS. No official/host/native or arbitrary signature edits."
     },
-    "signature_recipe": "Query actual standard-definition, standard-ports, standard-refs and standard-signature-recipe using current local Pin and exact stable identity; use actual returned request_template, explicit literal or safe copy recipe, original preview/commit. No file rewriting or guessed PortID."
+    "signature_recipe": "Query actual standard-definition, standard-ports, standard-refs and standard-signature-recipe using current local Pin and exact stable identity; use actual returned request_template, explicit literal or safe copy recipe, original preview/commit. No file rewriting or guessed PortID.",
+    "unified_learning": {
+      "guide": "LEARN.zh-CN.md",
+      "setup": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "learn.py",
+        "--directory",
+        "{NEW_LEARNING_DIRECTORY}",
+        "setup",
+        "--cc",
+        "{ACTUAL_GCC_14_2}",
+        "--cxx",
+        "{ACTUAL_GXX_14_2}"
+      ],
+      "tool_info": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "learn.py",
+        "--directory",
+        "{LEARNING_DIRECTORY}",
+        "tool-info"
+      ],
+      "scope": "actual public Git seven fixed stages to unified V178 515 files; existing genuinely built V168 local core retested; not formal installation or claim of a fresh core compilation in this replay"
+    },
+    "finite_relation_source_extension": {
+      "guide": "v24/bind-finite-relation-research/README.zh-CN.md",
+      "command": [
+        "{BIND}",
+        "project",
+        "source-local",
+        "relation",
+        "--locator",
+        "{LOC}",
+        "--local-pin",
+        "{PIN}",
+        "--request-file",
+        "{INDEPENDENT_RELATION_FILE}",
+        "--request-sha256",
+        "{EXACT_RELATION_SHA256}",
+        "--output",
+        "{NEW_EXTERNAL_RESULT_DIRECTORY}"
+      ],
+      "scope": "separate V178 successor source overlay; pure i64 1–4 inputs, explicit domain at most 64 combinations; readonly source and independent IR; not Gate approval or universal proof; no formal install"
+    }
   },
   "query_examples": {
     "definition": {

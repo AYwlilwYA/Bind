@@ -1,0 +1,2 @@
+def main(available: i64, requested: i64) -> i64:
+    return available - requested

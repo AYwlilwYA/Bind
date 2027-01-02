@@ -7,7 +7,7 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 | 如果你要做什么 | 从哪里开始 |
 | --- | --- |
 | 统一公开本机工具（图、分支、源码包接收） | [统一CLI源码入口](v24/bind-v178-unified-source-local/README.zh-CN.md)，515文件合并候选真实255项工具操作与核心IR复验，真实公开重投影及219次实际复验通过；不是正式安装 |
-| 完全零基础，从 Hello 到自己编写程序 | [新手第一课](LEARN.zh-CN.md)：公开 V172 源码学习入口，已用真实本机核心实际验证 |
+| 完全零基础，从 Hello 到自己编写程序 | [新手第一课](LEARN.zh-CN.md)：公开 V178 统一源码一条命令学习入口；真实 Git 七阶段、515 文件，35+9 次实际复验；复用既有真实本机核，不是新正式安装 |
 | 第一次写程序或修改一个节点 | [零基础教程](v24/START-HERE.zh-CN.md) |
 | AI 了解图、定位节点、提出小提交 | [AI 操作入口](AI-START.md) / [机器可读路线](AI-ROUTES.json) |
 | 只取得 GitHub 源码 | [真实公开 V167 源码学习、本机构建](v24/bind-v167-public-source-learning/README.zh-CN.md)（非正式安装）；[V165 从零入门](v24/bind-v165-public-source-learning/README.zh-CN.md) |
@@ -16,6 +16,7 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 | 本机已有图继续开发 | [V172 已有对象图](v24/bind-v172-multifile-typed-locals/OWN-GRAPH.zh-CN.md)（真实公开源码投影与实际复验） |
 | 两家独立库与跨Core源码接收 | [包依赖与本机重新验证](v24/bind-package-source-receive-research/README.zh-CN.md)，旧安装保护不变，真实公开投影及实际40次完整复验 |
 | 本机图形分支观察 | [专用只读图工作台](v24/bind-v179-source-local-branch-freshness/README.zh-CN.md)，实际静态目录、旧规则观察和一次明确搜索，不提交 |
+| 独立业务关系观察 | [有限关系诊断](v24/bind-finite-relation-research/README.zh-CN.md)，V178 后续源码扩展，实际发现原 Gate 未覆盖的报价/库存反例，只读，不自动审批 |
 | 本机自动分支组合探索 | [真实本机 CLI](v24/bind-v176-source-local-branch/README.zh-CN.md)，有界源/IR对照、预算未知明确显示，真实公开重投影已实际复验 |
 | 本机静态调用定位 | [调用跳转、反向引用、逐级返回](v24/bind-v176-source-local-call-navigation/README.zh-CN.md)，真实只读HTTP/CLI与模拟DOM，不是实际执行流 |
 | 本机私有参数显示名 | [改变显示名，保留ABI/PortID](v24/bind-v175-private-port-display/README.zh-CN.md)，真实公开投影实际52操作及独立check/translate一致 |

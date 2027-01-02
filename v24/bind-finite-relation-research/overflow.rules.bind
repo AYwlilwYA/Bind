@@ -1,0 +1,1 @@
+case('small', price=2, tier=1, expected=3)

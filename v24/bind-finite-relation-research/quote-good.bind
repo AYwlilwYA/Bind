@@ -1,0 +1,2 @@
+def main(price: i64, tier: i64) -> i64:
+    return price - tier

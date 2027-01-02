@@ -1,0 +1,4 @@
+def main(available: i64, requested: i64) -> i64:
+    if available == 5 and requested == 2:
+        return available - requested + 1
+    return available - requested

@@ -149,3 +149,6 @@
 - G01/G02/G03/G07/G12/G14：[统一公开本机CLI](../bind-v178-unified-source-local/README.zh-CN.md)，515源及97原核心构建输入不变，真实合并候选经255项工具操作、原Core2 check/2 translate审查；签名增删显示、branch、源接收、typed和118定义母图三版维护通过。正式归档发现仍正式工具，本机不冒充；公开真实重投影与219项实际操作复验通过，非正式安装。
 
 - G11/G12：[Linux 0.12真实边界](../bind-v179-linux-compatibility-boundary/README.zh-CN.md)，GNU89/i386两原文件 GCC 汇编成功、bitmap旧内联asm现代GCC拒绝，当前 Bind 自动入口对真实ABI全部 E_FOREIGN_DIALECT。 [窄ILP32值语义研究](../bind-v180-ilp32-value-research/README.zh-CN.md) 13原创函数214源/IR运行及12错误控制精确，原/反向C真实 ELF32链接；本机实际i386执行 errno8，不冒充 native。非正式接入或整个内核。
+
+- G01/G02/G03：统一 V178 新学习入口真实 Git 七阶段、515 文件，35+9 次实际操作；新手自写乘法和独立四条业务规则实际通过，旧 Pin 和错误修改实际拒绝。复用既有真实本机核心，未声称本轮重编译核心。
+- G04/G07：[独立有限业务关系](../bind-finite-relation-research/README.zh-CN.md)后续源码增量实际验证26次；报价和库存故障版本旧 Gate 都通过，但独立有限关系检测到违规；46 个输入各执行源/IR；溢出、空域、过大域明确 UNKNOWN。不是普遍证明，也未改变原规则或权限。
