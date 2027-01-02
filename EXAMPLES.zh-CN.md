@@ -4,6 +4,7 @@
 
 ## 图开发和实际工具
 
+- **[用图工作台观察旧规则并探索未知分支组合](v24/bind-v178-source-local-branch-studio/README.zh-CN.md)**：明确输入域后可选择一次搜索，实际HTTP/CLI与模拟DOM验证，不自动批准见证、修改图或假称真实浏览器。
 - **[在图工作台给各调用点分别选参数](v24/bind-v177-source-local-explicit-site-studio/README.zh-CN.md)**：无需手写 JSON，原真实调用点与端口明确选择；61项实际HTTP/CLI和独立模拟DOM通过。
 - **[参数显示名称变化，调用与ABI不变](v24/bind-v175-private-port-display/README.zh-CN.md)**：四份真实人类投影同步更新，原IR及稳定身份不变，真实公开重投影及52次实际复验通过。
 - **[本机自动找未测试的分支组合](v24/bind-v176-source-local-branch/README.zh-CN.md)**：正常 source-local CLI 已在两独立项目实际探索，原规则与图不变；真实公开重投影与9次CLI复验已通过，尚非正式安装。
@@ -36,7 +37,7 @@
 
 - [C 固定数组循环扫描、库存更新与提前退出](v24/bind-v176-c-array-scan/README.zh-CN.md)：真实三文件 AST 双向转换及完整数组状态独立对照；源码预览，不是任意C/指针兼容。
 
-- **[两家独立库如何共用依赖与重新验证源码](v24/bind-package-source-receive-research/README.zh-CN.md)**：明确版本并存、共享库同哈希复用、冲突不覆盖；本机源接收重新检查，不迁移或伪造原证明，实际40次验证。公开独立投影待复验。
+- **[两家独立库如何共用依赖与重新验证源码](v24/bind-package-source-receive-research/README.zh-CN.md)**：明确版本并存、共享库同哈希复用、冲突不覆盖；本机源接收重新检查，不迁移或伪造原证明，真实公开独立投影与实际40次验证均已复验。
 
 - [C 保护分支惰性返回的双向转换](v24/bind-v175-c-guard-return/README.zh-CN.md)：实际三文件 Clang AST、稳定图编辑及自然反向C重导入，定义域与独立参考一致；适配器源码预览，非正式安装。
 

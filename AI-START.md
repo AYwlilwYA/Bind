@@ -63,7 +63,7 @@
 
 本机源码版本使用对应的 `project source-local preview/commit/run`，明确 `--locator "$LOC" --local-pin "$PIN"`；[精确实际命令与 JSON 模板](v24/bind-v168-public-source-learning/EXPRESSION.zh-CN.md)。原 Gate 与原 CAS（提交时核对当前版本）均保留。旧 Pin 不可用于新编辑。只在新 Pin 实际成功发布后使用它。
 
-类型正确不意味着业务正确，Gate 全通过也仅证明已列规则。有限只读影响分析可以提供独立参考用例，不修改图或规则：[公开本机复合输入影响分析](v24/bind-v167-public-source-learning/README.zh-CN.md)。没有参考答案的变化标记 UNKNOWN，不将程序自己的输出作为业务真值。 可选[独立业务边界探查](v24/bind-v171-independent-boundary-probes/README.zh-CN.md)生成有限明确输入与独立预期，然后用原 source-local impact 比较，不把旧输出当真值。程序最终结果相同也不代表执行顺序正确；独立流程目标需另外证明。参见[正式流程诊断实操](v24/bind-v174-nonadjacent-flow-repair/README.zh-CN.md)；新非相邻纠错目前只在隔离源码中实际验证，不是已安装能力。另见[分支组合探索](v24/bind-v175-complete-branch-path/README.zh-CN.md)，边级已覆盖不等于组合已覆盖；新自动目标尚未集成正式 CLI。另有实际[本机源码 CLI 分支组合探索](v24/bind-v176-source-local-branch/README.zh-CN.md)，只可在原检查支持的无环纯标量范围执行；遇到 UNKNOWN 不得自行批准。
+类型正确不意味着业务正确，Gate 全通过也仅证明已列规则。有限只读影响分析可以提供独立参考用例，不修改图或规则：[公开本机复合输入影响分析](v24/bind-v167-public-source-learning/README.zh-CN.md)。没有参考答案的变化标记 UNKNOWN，不将程序自己的输出作为业务真值。 可选[独立业务边界探查](v24/bind-v171-independent-boundary-probes/README.zh-CN.md)生成有限明确输入与独立预期，然后用原 source-local impact 比较，不把旧输出当真值。程序最终结果相同也不代表执行顺序正确；独立流程目标需另外证明。参见[正式流程诊断实操](v24/bind-v174-nonadjacent-flow-repair/README.zh-CN.md)；新非相邻纠错目前只在隔离源码中实际验证，不是已安装能力。另见[分支组合探索](v24/bind-v175-complete-branch-path/README.zh-CN.md)，边级已覆盖不等于组合已覆盖；新自动目标尚未集成正式 CLI。另有实际[本机源码 CLI 分支组合探索](v24/bind-v176-source-local-branch/README.zh-CN.md)，只可在原检查支持的无环纯标量范围执行；遇到 UNKNOWN 不得自行批准。人类可用[只读分支工作台](v24/bind-v178-source-local-branch-studio/README.zh-CN.md)明确输入域和一次探索。
 
 ## 4. 新项目：草案只用于起盘
 

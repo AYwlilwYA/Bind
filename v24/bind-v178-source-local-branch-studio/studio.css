@@ -1,0 +1,27 @@
+body{font:16px system-ui,sans-serif;color:#17233b;background:#f4f6fa;margin:20px}header{margin-bottom:20px}main{display:grid;grid-template-columns:minmax(170px,1fr) minmax(270px,2fr) minmax(230px,1.5fr);gap:16px}section{background:white;border:1px solid #dce2ec;border-radius:10px;padding:16px;min-width:0}button,input,select{font:inherit;padding:7px;margin:3px;border:1px solid #aebbd0;border-radius:5px}button{cursor:pointer;background:#edf3ff}button:disabled{cursor:default;opacity:.5}label{display:block}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px ui-monospace,monospace;background:#f5f7fc;padding:10px}#definitions button,#nodes button,#calls button{display:block;text-align:left;width:95%;overflow-wrap:anywhere}.port{display:inline-block;padding:8px;background:#e7efff;border-radius:5px;margin:3px}.locked{color:#58657b}@media(max-width:850px){main{grid-template-columns:1fr}}.graph-node{display:inline-flex;flex-direction:column;align-items:center;gap:8px;vertical-align:top;max-width:100%;margin:4px}.graph-label{border:1px solid #9db3da;background:#e7efff;padding:6px;border-radius:6px;overflow-wrap:anywhere}.graph-children{display:flex;flex-wrap:wrap;justify-content:center;border-top:2px solid #9db3da;padding-top:8px;gap:4px}
+#pin-filename{user-select:all;display:inline-block;padding:4px 8px;background:#e7efff;overflow-wrap:anywhere}
+/* Structure view: visible ancestor edges are not execution-order claims. */
+#connected-graph{overflow:auto;max-height:65vh;padding:12px 4px;border:1px solid #dce2ec;border-radius:10px;background:linear-gradient(90deg,#f6f9ff,#fff)}
+.connected-root,.connected-children{margin:0;padding:0 0 0 16px;list-style:none}
+.connected-children{border-left:2px solid #9bb2db;margin-left:14px;padding-left:18px}
+.connected-node{position:relative;margin:8px 0;min-width:170px}
+.connected-children>.connected-node::before{content:"";position:absolute;left:-18px;top:19px;width:18px;border-top:2px solid #9bb2db}
+.node-card{display:inline-flex;flex-wrap:wrap;align-items:center;gap:5px;padding:4px;border:1px solid #c5d4eb;border-radius:8px;background:white;max-width:100%}
+.graph-pick{font-weight:600;border:0;background:#e7efff;text-align:left;max-width:100%;overflow-wrap:anywhere}
+.graph-pick.selected{outline:3px solid #3166b4;background:#dbeaff}
+.graph-pick.highlight{outline:2px solid #bd7200;background:#fff0d2}
+.graph-link{font-size:12px;background:#e5f6ee;color:#24543f;border-radius:4px;padding:4px}
+.graph-target{font-size:12px;background:#eef0fc}
+.graph-note{color:#58657b;font-size:13px}
+.call-card{border:1px solid #dce2ec;border-radius:8px;margin:8px 0;padding:8px;background:#f9fbff}
+.call-edge{font:12px ui-monospace,monospace;padding:5px;color:#254c65;overflow-wrap:anywhere}
+#graph-search{max-width:95%}
+.port{cursor:pointer}
+
+#note-list{max-height:280px;overflow:auto}.sticky-card{background:#fff7d8;border:1px solid #dfcf8a;border-radius:6px;padding:9px;margin:6px 0;overflow-wrap:anywhere}.sticky-card p{white-space:pre-wrap;margin:4px 0}.sticky-status{font-size:12px;color:#615329}.sticky-detached{background:#f4f4f4;border-color:#c6c6c6}.sticky-card.selected{outline:2px solid #986300}textarea{font:inherit;width:95%;box-sizing:border-box;padding:8px;border:1px solid #acb9c7;border-radius:6px}#note-history-view{max-height:180px;overflow:auto}
+#clipboard-bindings{padding:8px;border:1px solid #dce2ec;border-radius:8px;background:#f5f9ff}#clipboard-bindings:empty{display:none}#clipboard-status{font-size:13px;color:#315169}#clipboard-bindings select{max-width:95%}
+.call-step{display:block;overflow-wrap:anywhere;padding:.25rem;border-left:2px solid #718096;margin:.25rem 0}.call-step:last-child{font-weight:600}
+
+.site-card{padding:.5rem;margin:.5rem 0;border:1px solid #718096;border-radius:6px;overflow-wrap:anywhere}.site-card label,.site-card select{display:block;margin:.3rem 0}.site-card small{display:block;color:var(--muted,#777)}
+
+[hidden]{display:none!important}#branch-panel{max-width:1000px;margin:1rem auto;padding:1rem}.branch-row,.branch-case{padding:.5rem;margin:.5rem 0;border:1px solid #718096;border-radius:6px}.branch-row label{display:inline-block;margin:.25rem}.branch-step{overflow-wrap:anywhere;border-left:2px solid #718096;padding:.25rem;margin:.25rem 0}
