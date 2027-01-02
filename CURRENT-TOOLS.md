@@ -32,7 +32,7 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 | 从公开源码创建可编辑的文件图工程 | [文件图初学教程](v24/bind-local-file-project/README.zh-CN.md)：JSON/文本统计/CSV三类文件图同一原Store/CAS、小提交，原独立规则与实际新输出，独立有限本机入口非默认或正式native |
 | 只读文件项目（显式授权） | [统一 bindlang file](v24/bind-toolsets/READONLY-FILE-ENTRY.zh-CN.md)：固定 current521、真实构建收据、既有 v3 Pin；[公开根实际回归](v24/bind-toolsets/PUBLISHED-ENTRY-REGRESSION.zh-CN.md) 与原命令逐字相同，旧工具集正常。 |
 | 反推分支参数（只读） | [统一有限预测接口](v24/bind-root-prediction/README.zh-CN.md)：真实稳定节点/当前证据，显式有限域，预测不代表执行或批准。 [实际独立验证入口](v24/bind-root-prediction/VERIFY-WITNESS.zh-CN.md) 以明确目标运行一个 test-only 新输入，不自动更新 Gate。 |
-| C 兼容转换 | [一个明确五路线入口](v24/bind-v188-static-typed-leaf/hosted-research/C-ENTRY-V2.zh-CN.md)：范围匹配才委托，后三条仍是研究候选，不自动创建接受图。 |
+| C 兼容转换 | [一个明确六路线入口](v24/bind-v188-static-typed-leaf/hosted-research/C-ENTRY-V2.zh-CN.md)：范围匹配才委托，后四条仍是研究候选，不自动创建接受图。 |
 | 从公开源码实际读写 JSON 文件 | [独立本机文件工具教程](v24/bind-public-local-file-core/README.zh-CN.md)：真实原 cursor、独立 checked IR 与五条规则先验算，再明确 grant 发布有限新输出；两次源码从零构建同 ELF，非正式 Store/通用 IO |
 | 检查当前工程是否能真实读写文件 | [文件能力前置诊断](v24/bind-g10-file-preflight/README.zh-CN.md)：原三种公开工具真实核验为纯值路线，正式有限 CSV 工程原查询确认需逐次明确 grant，不代表已取得权限 |
 | 文件处理、C 静态函数和编译内部性能的扩展研究 | [真实跨块 CSV 文件路线](v24/bind-g10-io-edge/FILE-IO-ENTRY-FUTURE.zh-CN.md) · [有限 C 静态叶函数与反向生成](v24/bind-v188-static-typed-leaf/TYPED-LEAF-STATUS.zh-CN.md) · [图转换局部索引](v24/bind-direct-wire-index-research/README.zh-CN.md)；不是默认工具集成 |
@@ -50,6 +50,7 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 | 查询公开库与为新项目准备依赖 | [按坐标查库、一键生成新库目录与显式锁](v24/bind-public-library-stage-research/README.zh-CN.md)，原本机规划器实际发现依赖；明确候选名单，不是正式安装，不批准业务规则 |
 | Unicode 字面替换（可选纯库源码） | [Bind.Text.Literal@1](v24/bind-text-literal-replace-library-research/README.zh-CN.md)，支持中文/emoji按标量精确替换、明确容量和错误，26 条独立规则实测；未默认收录 |
 | CSV 批量订单解析（新库源码） | [新版纯依赖，公开 V180 普通项目可用](v24/bind-csv-pure-local-research/README.zh-CN.md)（正式/本机各 Gate5与8次保存运行均实测）；[旧 Batch@1 路径](v24/bind-csv-batch-portable-research/README.zh-CN.md)仍保留原 E_SCOPE，不自动迁移、不自动入目录 |
+| 编译入口实测范围 | [真实命令矩阵](COMPILE.zh-CN.md)，默认学习根不支持普通机器码编译，独立524真实有限五档，注册525和统一527仍未完整物化 |
 | 查现有库 / 运行或编辑当前工程 / 编译 | 公开本机先用[图编辑快速引导](v24/bind-graph-guide/README.zh-CN.md)查询当前支持操作；正式工具包用原 project guide；不同身份不混用 |
 | 本机已有图继续开发 | [V172 已有对象图](v24/bind-v172-multifile-typed-locals/OWN-GRAPH.zh-CN.md)（真实公开源码投影与实际复验） |
 | 两家独立库与跨Core源码接收 | [包依赖与本机重新验证](v24/bind-package-source-receive-research/README.zh-CN.md)，旧安装保护不变，真实公开投影及实际40次完整复验 |

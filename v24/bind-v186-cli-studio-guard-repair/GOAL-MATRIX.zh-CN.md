@@ -80,3 +80,5 @@
 扩展入口：[独立有限关系](../bind-finite-relation-research/README.zh-CN.md) · [源图与独立流程](../bind-v180-source-local-flow-reference/README.zh-CN.md) · [分支观察](../bind-v176-source-local-branch/README.zh-CN.md) · [经明确接受的相邻修复与 WAL](../bind-v183-source-local-reviewed-order-commit/README.zh-CN.md) · [历史目标现状](../bind-v169-local-signature-recipe/GOAL-MATRIX.zh-CN.md)。
 
 - 补充实测：[同一独立常量图 O0/O1/O2/O3/Os 五档](../bind-llvm-shld-five-levels/README.zh-CN.md) 共730条机器记录与独立数学预期一致（每档146），仅限原 O0 与新独立 SHLD 审核；正式后端未替换。C [mixed signed-long/int32 记录](../bind-v188-static-typed-leaf/hosted-research/MIXED-RECORD.zh-CN.md) 真实保留成员宽度和显式宽化，C/GCC、UBSan、Source、独立 IR 共1296次一致及类型错误拒绝，未正式注册。
+
+- [独立因果目标自动定位稳定根修复候选](../bind-causal-auto-propose-research/README.zh-CN.md)：实际原 flow8 证据与当前图查询，未输入 N8/N90，得到两份 canonical 请求与先前独立已验证候选相同；不唯一/单向意图 UNKNOWN。此次为 PROPOSED_NOT_PREVIEWED，不执行候选、不自动批准或提交，正式批次仍 HOLD。
