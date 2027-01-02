@@ -241,6 +241,13 @@ def parser():
                 q.add_argument("--" + v, required=True)
             q.add_argument("--condition", choices=("true", "false"), required=True)
             q.add_argument("--max-control-paths", type=int, choices=(4, 8), default=4)
+            q = modes.add_parser("verify", allow_abbrev=False, help="actually verify one predicted root witness, read-only test-only execution")
+            for v in ("prediction", "prediction-sha256", "prediction-report", "catalog", "checked-source", "checked-ir",
+                      "intent", "intent-sha256", "case", "output"):
+                q.add_argument("--" + v, required=True)
+            q.add_argument("--expected-i64", type=int, required=True)
+            q.add_argument("--witness", type=int, default=0)
+            q.add_argument("--test-only", action="store_true", required=True, help="explicit new test input; not an approved Gate case or commit")
     f = s.add_parser("file", allow_abbrev=False, help="explicit current521 readonly v3 file project; no implicit grant")
     for flag in ("directory", "build-receipt", "build-receipt-sha256"):
         f.add_argument("--"+flag, required=True)
@@ -457,6 +464,23 @@ def main():
             argv += ["--" + n, str(picked[n][0])]
         argv += flags(a, ("definition", "node", "condition", "domain", "domain-sha256", "catalog", "checked-ir", "output", "max-control-paths"))
         return call(argv)
+    if a.action == "branch" and a.observation == "verify":
+        # Exact current521 read-only witness helper. The user supplies the
+        # independent case/expected value and explicitly requests test-only.
+        # The original helper owns current Pin, checked IR and execution guards.
+        if toolset != "current" or repo != ROOT:
+            return refuse("branch verify requires its exact current521 context in this checkout", code="E_SCOPE")
+        dest = Path(a.output).absolute()
+        if dest.resolve() != dest or not dest.parent.is_dir() or os.path.lexists(dest) or any(dest.is_relative_to(Path(z)) for z in [repo, c["learning"], *protected]):
+            return refuse("fresh explicit branch verification output outside checkout and learning roots", code="E_SCOPE")
+        path = ROOT / "v24/bind-root-prediction/verify-witness.py"
+        code = capture(path, 1024 * 1024)
+        if hashlib.sha256(code).hexdigest() != "3e85e0ac9535bd6fd9b7fc10cb9b1bb2ecb11d0ba81880a9195145225e5e56c8":
+            return refuse("exact published branch witness verifier differs; no fallback", code="E_ENGINE")
+        argv = PY + ["-c", RUNNER, code.decode("utf8"), str(path), "--bind", bind, "--locator", loc, "--local-pin", pin]
+        argv += flags(a, ("prediction", "prediction-sha256", "prediction-report", "catalog", "checked-source", "checked-ir",
+                          "intent", "intent-sha256", "case", "expected-i64", "witness", "output"))
+        return call(argv + ["--test-only"])
     base += ["--locator", loc, "--local-pin", pin]
     if a.action in ("flow", "branch"):
         # Deliberately omit review/next-pin/commit options. Never form an

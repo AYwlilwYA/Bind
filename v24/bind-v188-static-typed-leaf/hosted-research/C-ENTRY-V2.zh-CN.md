@@ -1,4 +1,4 @@
-# C 兼容开发：一个明确入口，四条已实测路线
+# C 兼容开发：一个明确入口，五条已实测路线
 
 c_research_entry_v2.py 只负责选项、精确源 SHA、明确 manifest schema、重复键拦截和委托，不发明 C 语义，不自动猜测、降级、换适配器或放行错误。原正式工具和各自 proof/类型/输出路径边界完全保留。选错路线或该路径证明失败直接拒绝。
 
@@ -8,12 +8,13 @@ c_research_entry_v2.py 只负责选项、精确源 SHA、明确 manifest schema�
 | byte-region-manifest | 原已注册 bounded byte-region 适配器，局部固定数组经已有 pointer add/read 等 | 原正式 standard.json 候选及 origin 文件 |
 | array-ref-read-manifest | 新独立 root-local u8 固定数组直接 array_ref 读取，严格已证u64索引/边界/初始化/生命周期 | 原核心checked研究 source.json / map / compiler evidence 目录 |
 | pure-record-manifest | 新独立纯 signed-long具名记录，实际 GCC+官方libclang字段/布局验证、非逃逸借用及初始化 | standard.json / origin.json 研究候选目录 |
+| pure-record-reverse-manifest | 明确原 manifest + checked base + detached new，真实重验纯 record 的同一已存在字段单标量表达式编辑，再生成自然 C 并重新导入 | 新外部 C 项目及 research-receipt.json |
 
-后两者仍未正式注册为普通 translate-language；新数组入口不是任意写指针、记录入口不是任意 struct/union/ABI。各路线都不签发真实业务批准，不自动创建Store或接受Pin。直接数组入口仍是研究核心图而非普通标准项目；纯记录输出标准预检仍需要独立用户规则/原 plan/start/Gate。
+后三者仍未正式注册为普通 translate-language；新数组入口不是任意写指针、记录入口不是任意 struct/union/ABI。各路线都不签发真实业务批准，不自动创建Store或接受Pin。直接数组入口仍是研究核心图而非普通标准项目；纯记录输出标准预检仍需要独立用户规则/原 plan/start/Gate。
 
 ## 使用
 
-脚本与三个精确委托源 c_research_entry.py、c_array_ref_read.py、c_pure_record.py 放同一 hosted-research 根。固定既有 V186 kit/GCC14，纯记录额外需该原libclang19依赖；所有输出全新外部目录。
+脚本与四个精确委托源 c_research_entry.py、c_array_ref_read.py、c_pure_record.py、reverse_pure_record_manifest.py 放同一 hosted-research 根。固定既有 V186 kit/GCC14，纯记录额外需该原libclang19依赖；所有输出全新外部目录。
 
     export PYTHONDONTWRITEBYTECODE=1
     R="$(realpath hosted-research)"
@@ -36,3 +37,15 @@ c_research_entry_v2.py 只负责选项、精确源 SHA、明确 manifest schema�
 另见[实际纯 record 图修改→自然 C→真实再导入](PURE-RECORD-REVERSE.zh-CN.md)，仅固定已验证 fixture 与单表达式编辑，不是通用反向转换。
 
 [可复用纯 record 的实际 manifest 重验和反向转换](PURE-RECORD-MANIFEST-REVERSE.zh-CN.md) 新增第二个独立结构体闭环，不信任 caller origin；限定同一已存在字段的单标量表达式编辑，当前仍属研究。
+
+
+## 同一入口的反向路线
+
+    python3 -B "$R/c_research_entry_v2.py" pure-record-manifest "$KIT" "$R/reusable-record/src/project.json" Box.Record 1 "$T/box-base"
+    mkdir "$T/box-edit"
+    python3 -B "$R/reusable-record/edit_box_demo.py" "$T/box-base/standard.json" "$T/box-base/origin.json" "$T/box-edit/standard.json"
+    python3 -B "$R/c_research_entry_v2.py" pure-record-reverse-manifest "$KIT" "$R/reusable-record/src/project.json" Box.Record 1 "$T/box-base/standard.json" "$T/box-edit/standard.json" "$T/derived"
+
+反向 CLI 无 caller-origin/自动推断/fallback，精确 child SHA06e834e19f1f8fec1e5a5f26350d9b5df36e6276557eb89f1cd414955d403b3f。显式 manifest schema、重复键、两个真实 regular 输入先由入口核对，实际源/图身份、类型/单字段限制、检查器与重新导入全由原 child 保留。
+
+实际正常CLI以公开 Box 原源和已真实验证的新旧标准输入重新运行完整 GCC/libclang、原 checker、独立 IR 和 canonical reimport。由此新生成的四个 C项目成员及 research receipt 与此前真实成功逐字相同；新 canonical 标准 SHA17f783da8791acb42b0aca3f3132c21eef6234daceb627107591e99f6c9df862、独立 IR SHA93e8356c12aae2ae0a5cd0f22e17ce6aa9792a2a4931561dc6c54ec819eb7c0e。原 manifest 配旧 Pair base 实际重编后拒绝；错 manifest schema 当场拒绝；都未产生输出目录。旧四 route 在真实现有参数上的委托命令逐字一致，此轮没有重复其运行矩阵，也没有重复 Box 的1944实际执行。不是正式注册、任意C兼容或业务接受。

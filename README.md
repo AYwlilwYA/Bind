@@ -64,7 +64,7 @@ def main(a: i64, b: i64) -> i64:
 | 查类型、运算、循环、库 | [语言速查](LANGUAGE-REFERENCE.md) |
 | 选择正确工具、安装或编译 | [当前工具与使用路线](CURRENT-TOOLS.md) |
 | 使用更多标准库（可选源码目录，不是正式安装） | [从零建立两库普通工程](v24/bind-public-library-current-stage-research/ORDINARY-TEXT24.zh-CN.md) · [明确选择 17/21/22/24/25 项库目录](v24/bind-public-library-current-stage-research/CATALOG-ENTRY.zh-CN.md) · [Unicode @2](v24/bind-public-library-current-stage-research/UNICODE-CATALOG.zh-CN.md) |
-| 试验 C 双向转换、LLVM 原生优化 | [四条明确兼容路线](v24/bind-v188-static-typed-leaf/hosted-research/C-ENTRY-V2.zh-CN.md) · [两个限定 C 示例](v24/bind-v188-static-typed-leaf/hosted-research/START-C-ROUNDTRIP.zh-CN.md) · [独立 LLVM 源码构建](v24/bind-llvm-source-524-research/README.zh-CN.md) · [真实优化证据](v24/bind-llvm-optimization-evidence/README.zh-CN.md) |
+| 试验 C 双向转换、LLVM 原生优化 | [五条明确兼容路线](v24/bind-v188-static-typed-leaf/hosted-research/C-ENTRY-V2.zh-CN.md) · [两个限定 C 示例](v24/bind-v188-static-typed-leaf/hosted-research/START-C-ROUNDTRIP.zh-CN.md) · [独立 LLVM 源码构建](v24/bind-llvm-source-524-research/README.zh-CN.md) · [真实优化证据](v24/bind-llvm-optimization-evidence/README.zh-CN.md) |
 
 ## 当前使用边界
 

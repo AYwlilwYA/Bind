@@ -2,7 +2,20 @@
 
 根 bindlang branch predict 的 PREDICTED_NOT_EXECUTED 不是测试通过。本只读研究桥消费真实当前图的已产生预测，重新查询当前 Pin/NodeID、重新用原 checked IR 校验，并实际运行一个明确的 test-only 根输入，比较独立业务目标。不是重新播放旧收据，也不把新输入添加到原 Gate，不自动批准或提交。
 
-## 操作
+## 统一根入口（固定 current521）
+
+显式当前 context、locator 与 Pin；以下均须为真实已核验的目标、输入及新证据目录，不能让程序的实际输出成为独立预期。候选根接入真实复验 MATCH 双路及 UNKNOWN 拒绝，公开根需发布后回归。
+
+```sh
+./bindlang --context "$CTX" --locator "$LOC" --pin "$PIN" branch verify \
+  --prediction "$PRE" --prediction-sha256 "$PRE_SHA" \
+  --prediction-report "$EVIDENCE/prediction/report.json" \
+  --catalog "$CATALOG" --checked-source "$TRANSPORT" --checked-ir "$IR" \
+  --intent "$INTENT" --intent-sha256 "$INTENT_SHA" \
+  --case audit_denied --expected-i64 -30 --test-only --output "$NEW"
+```
+
+## 独立操作（供审计复建）
 
 先走正式 branch predict，保存其完整 JSON stdout 和新证据目录。原独立业务目标必须事先明确：例如公开六模块订单意图里的 audit_denied，明确预期 -30、库存/账户/审计各一次、后续解析与报价不执行。用原已提供独立 case-class 的数字预期，不能从这次程序输出倒推；选择这个 case 只提供业务参考，不把新的 args 当作原批准用例。
 

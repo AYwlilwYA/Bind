@@ -55,3 +55,5 @@ python3 -B merge-source.py --checkout /absolute/public/Bind \
 未来需要一棵合法独立新源码树与真实完整原Core/IR、普通项目Gate、
 批次CAS、旧/异Pin拒绝、Bool后端原生、旧i64与普通库接口等实际
 验证才可称为合并工具资格通过；旧正式根和旧接受项目保持不变。
+
+**同一527候选的进一步收敛：** [严格 SHLD 审核十件依赖闭包](../bind-unified-source-527-shld-research/README.zh-CN.md)，源文件数仍527，原 batch/Bool/signed lowering 保持；两已有机器对象原证明字段逐项同，仅新增空 SHLD proof，未物化正式工具。
