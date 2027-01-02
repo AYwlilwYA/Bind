@@ -68,3 +68,5 @@
 本轮实际复验仍为原后端 in-process 验证和 JavaScript 语法检查；页面关联按钮是新增源码，尚未真实浏览器点击验收。
 
 六模块同一旧图 r1 的实际具体例子：打开 cached N87，当前原真实参数 N86 → price:i64（port:3）；独立旁注要求 cached_order 出现1次，另外七例0次；关联导航实际校验 upstream choose N77 与同定义 verified N93。通过后端关联导航打开 choose N77，原真实端口连线两条（price 与 live_required）；篡改 verified 指纹后，此关联实际标 UNKNOWN，试图直接打开该错误指纹则拒绝，图模式提交同样拒绝。原 DB/WAL/locator/Pin/policy 五项 SHA 不变。
+
+真实控制 stock_denied 原运行次数/顺序全部 MATCH，但禁止静态边 cached_price→legacy_source 存在，故综合 CONFLICT。运行时状态和静态状态区分，不是业务批准。

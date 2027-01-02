@@ -22,7 +22,7 @@ el('compare').addEventListener('click',()=>execute(async()=>{
  if(!prefill||!el('confirm').checked)throw Error('必须明确确认只读对照');
  const g=generation,p=prefill;el('confirm').checked=false;
  const x=await api('/api/flow-compare',{catalog_token:p.catalog_token||'' ,intent_token:p.intent_token,mapping:p.mapping,trace_limit:16384,confirm_readonly_compare:true});
- if(g!==generation)return;show('flow-result',x);show('status',x.status+' · 只读观察；未授权或提交。');
+ if(g!==generation)return;show('flow-result',x);show('status','综合 '+x.goal_status+' · 运行时 '+x.runtime_status+' · 独立静态 '+x.independent_static_status+' · 只读观察；未授权或提交。');
 }));
 async function openRole(role){
  const g=generation;const x=await api('/api/goal-open-node',{package:bundle,role});if(g!==generation)return;

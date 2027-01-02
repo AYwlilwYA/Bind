@@ -66,7 +66,10 @@ def make_session_class(orig,watch):
                 if path=="/api/flow-compare":
                     need(self.prefill is not None and b.get("mapping")==self.prefill["mapping"] and b.get("intent_token")==self.prefill["intent_token"],"explicit current goal prefill must match; compare still requires separate confirmation")
                     z=super().route(path,b)
-                    return {**z,"independent_static_checks":self.prefill["static_checks"],"independent_static_status":self.prefill["static_status"],"goal_package_sha256":self.prefill["package_sha256"],"static_scope":"checked current static catalogue only; original runtime receipt unchanged"}
+                    runtime=z["status"];static=self.prefill["static_status"]
+                    need(runtime in ("MATCH","CONFLICT","UNKNOWN") and static in ("MATCH","CONFLICT","UNKNOWN"),"explicit original runtime/static observation statuses")
+                    overall="CONFLICT" if "CONFLICT" in (runtime,static) else "UNKNOWN" if "UNKNOWN" in (runtime,static) else "MATCH"
+                    return {**z,"runtime_status":runtime,"independent_static_checks":self.prefill["static_checks"],"independent_static_status":static,"goal_status":overall,"goal_package_sha256":self.prefill["package_sha256"],"static_scope":"checked current static catalogue only; original runtime receipt unchanged"}
                 if path=="/api/check":return super().route(path,b)
                 raise ValueError("goal flow-only mode exposes no graph/edit routes")
             if path=="/api/goal-open-node":return self.goal_open(b)
