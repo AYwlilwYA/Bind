@@ -39,3 +39,5 @@
 [一次认证查询多个局部图对象的源码候选](../bind-graph-navigation-batch-research/README.zh-CN.md) 已有纯fixture 2正14负，原实际旧工具 E_SCOPE，未物化/注册/大图实跑；不报告提速。它不是本图的当前可用命令。
 
 [Own-graph 反向影响分析最小语义设计](../bind-own-affected-design/OWN-AFFECTED-DESIGN.zh-CN.md)：仅三份精确源设计与语法检查，尚无完整身份闭包、新引擎或真实查询验证。新 engine 必须正规建立独立新工程；不可使用此处旧 Mother Pin。
+
+[同一527件源码候选已在内存收敛导航批组及own影响设计](../bind-unified-source-527-navigation-research/README.zh-CN.md)；尚未形成正规新工具，不使用本旧Mother的Pin试用。

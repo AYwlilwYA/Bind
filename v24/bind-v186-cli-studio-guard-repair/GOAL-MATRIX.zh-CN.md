@@ -102,3 +102,5 @@
 - [有界独立结构化关系观察](../bind-structured-relation-research/README.zh-CN.md)：代替只比较完整 expected 的候选检查跨字段/列表量化，实际订单原6对真实保存记录重新核验匹配、3合成CONFLICT和6合成UNKNOWN；未新执行、批准或接入正式Gate。
 
 - [实际新结构化独立观察](../bind-structured-relation-research/LIVE-OBSERVATION.zh-CN.md)：此前原6对真实记录外的新输入，既有r1原正常 Source 与独立IR 两次各224步，独立期望吻合、公开关系检查均MATCH，原数据库/Pin/策略/locator哈希不变；非新Gate或批准。
+
+- [同一527件内存源码收敛导航批组与自有图静态影响](../bind-unified-source-527-navigation-research/README.zh-CN.md)：两独立闭包全字节/模式同，7改520保持，原身份和门禁检查未删除；另有[own影响纯布局13项](../bind-own-affected-design/README-FIXTURE.zh-CN.md)，均非正规新引擎/大图/原子批次实际验收，新own身份必须真新工程。

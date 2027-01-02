@@ -27,3 +27,5 @@ python3 -B inspect_linux_dupfd.py "$SOURCE_ROOT" "$T/fcntl.ssa" "$T/fcntl.o"
 脚本仅接受本次实际固定字节的 captures，不是任意 SSA 分析器、翻译器或完整内核验收。
 
 后续[独立严格 GNU89/ILP32 纯值研究 CLI](../bind-v180-ilp32-value-research/ILP32-VALUE-CLI.zh-CN.md) 已真实验证原和反向 C 的 ELF32 relocatable 及新 Source/IR 执行；拒绝全局、指针和越界语义。因此它不是本真实 dupfd 的转换，仍需补上述外部全局与同对象 alias 等语义。
+
+[外部借用对象与现有能力复用设计](FOREIGN-BORROW-DESIGN.zh-CN.md) 明确下一层 ABI、实际对象身份、可空借用及真实状态访问；尚无这组已验收组合，未新增语言底层。

@@ -21,3 +21,5 @@
 3. 原旧 own/normal Pin、错 locator/engine/historical Pin 或新提交后旧 Pin、篡改 origin/组件均真实拒绝；已接受新图 DB/WAL/policy/Pin SHA 不改。普通 locked affected 在原适配正常新项目中与旧合法工具同一独立公开源、规则的语义输出逐项对照（StoreID等真实身份不假作相同）。不跳过现有任何 Gate，不复用预览 token。最后实测同一正式新引擎一次完整有界请求，确认返回大小、实际时间、原后验身份；不把静态闭包当实际全部业务影响。
 
 原依据：公开大型 Mother 维护例与其真实 r2 refs/ports/node/affected 只读证据；原 current-flow 精确源组件。当前状态为设计候选，非已实现的正式命令。
+
+[后续纯布局测试](README-FIXTURE.zh-CN.md) 已在真实原布局函数生成的合成两包图上13项实测通过，仍不实例化正式引擎、Gate 或 Store；原真实大图及完整正规注册验收未做。
