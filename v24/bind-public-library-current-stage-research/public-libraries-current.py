@@ -11,7 +11,8 @@ NEW_COORD='Bind.Text.Literal@1'
 NEW_MANIFEST_SHA='1ea04ec84df6831a8a8f991ca3d4acbc0ccba67df59c6c8b3ddab3117f0bcbe8'
 FOUNDATION_MANIFEST_SHA='aac977f9e97a03f6c81a41d1eb4c035c6332af6a1ca3be3dbde18ec983edb831'
 JSON_VALIDATION_MANIFEST_SHA='72636e05dc166154ab20517acc22d186ec977316892ad407d8e7ef4d0e547c24'
-OPTIONAL_COORDS=frozenset({NEW_COORD,'Bind.Path.Portable@1','Bind.Time.Duration@1','Bind.Time.Offset@1','Bind.Time.UTC@1','Bind.JSON.Schema@1','Bind.JSON.Validate@1'})
+PURE_VALUES_MANIFEST_SHA='17e801209991ae2dba8a44b841d2a141534cc08403e02c716cfd9f391daf6829'
+OPTIONAL_COORDS=frozenset({'Bind.Decimal.Fixed@3','Bind.JSON.MergePatch@2','Bind.JSON.Pointer@2','Bind.Std.Pure.Values@1',NEW_COORD,'Bind.Path.Portable@1','Bind.Time.Duration@1','Bind.Time.Offset@1','Bind.Time.UTC@1','Bind.JSON.Schema@1','Bind.JSON.Validate@1'})
 MAX_MODULES=16
 NAME=re.compile(r'[A-Za-z_][A-Za-z0-9_]{0,127}\Z')
 FILE=re.compile(r'[A-Za-z0-9_.-]{1,128}\.bind\Z')
@@ -131,9 +132,9 @@ def main():
         o.need(H(mb)==PREVIOUS_CATALOG_SHA,'E_PIN','unchanged original public catalogue required')
         old=o.parse(mb)
         repo,m,mb,d,src=o.catalog(a)
-        o.need(H(mb) in (PREVIOUS_CATALOG_SHA,NEW_MANIFEST_SHA,FOUNDATION_MANIFEST_SHA,JSON_VALIDATION_MANIFEST_SHA),'E_PIN','exact original or reviewed additive public candidate manifest required')
+        o.need(H(mb) in (PREVIOUS_CATALOG_SHA,NEW_MANIFEST_SHA,FOUNDATION_MANIFEST_SHA,JSON_VALIDATION_MANIFEST_SHA,PURE_VALUES_MANIFEST_SHA),'E_PIN','exact original or reviewed additive public candidate manifest required')
         o.need([r for r in d['rows'] if r['coordinate'] not in OPTIONAL_COORDS]==old['rows'],'E_PIN','unchanged original six public library rows required')
-        o.need(len([r for r in d['rows'] if r['coordinate'] in OPTIONAL_COORDS]) in (0,1,5,7),'E_PIN','bounded optional library extension')
+        o.need(len([r for r in d['rows'] if r['coordinate'] in OPTIONAL_COORDS]) in (0,1,5,7,11),'E_PIN','bounded optional library extension')
         if a.action=='find':
             query=a.query.casefold();o.need(0<len(query)<=128,'E_INPUT','bounded query')
             result={'ok':True,'scope':'verified explicit public source metadata only; no installed catalogue or approval','matches':[r for r in d['rows']if query in ' '.join([r['coordinate'],*r['exports']]).casefold()],'approval_granted':False,'workspace_created':False}

@@ -69,4 +69,4 @@ printf '%s\n' '{"document":"{\"unit_price\":\"19.95\",\"quantity\":3,\"discount\
 
 实际521、522均建立独立新 Store：JSON order 各19 Gate、19 保存Pin、19 独立 IR 值/ticks全匹配；invoice 各18 Gate、18 保存Pin、18 独立 IR 全匹配。两路线独立完整验证摘要一致。521 JSON order 修改稳定量上限100→1、invoice 价格scale2→3 均为真实结构 preview 通过但原独立 Gate E_VALIDATOR，旧 Pin、Store等四文件SHA不变，未生成新Pin。
 
-此处没有生产业务批准、全输入证明、宿主能力扩张、跨平台或本批原生验证。它是经过实际验证的可选源码候选，统一目录17坐标的录入和真实根导航绑定是另一步，未宣称在本批已经完成。
+此处没有生产业务批准、全输入证明、宿主能力扩张、跨平台或本批原生验证。它是经过实际验证的可选源码候选，后续同一根 bindlang 统一库入口已经接入精确17候选，521/522以完整六库 invoice 真实双计划核对原锁一致；仍须显式选择所有确切坐标、独立审查业务规则。旧13及其锁保持。参见[统一入口说明](../bind-toolsets/README.zh-CN.md)。

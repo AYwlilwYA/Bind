@@ -66,9 +66,9 @@ FLOW_REQ 和 BRANCH_REQ 分别是原工具接受的具体独立请求；FLOW_SHA
 
     ./bindlang --context "$HOME/flow-tools-new.json" libraries find Bind.Time.Duration@1
 
-legacy 保留原六候选及原工具行为；current 和 current-flow 使用13候选的同一份精确公开名单。七个可选坐标（Literal、Path、Duration、Offset、UTC、JSON.Schema、JSON.Validate）只有明确 `--require-coordinate` 才加入候选，真实依赖仍由原 planner 决定。用新草案的 `--text-source`（或 current/current-flow 的 `--module-manifest`）、独立 `--rules-text`、每个明确坐标和不存在的新 `--output` 路径执行 prepare。具体例子见 [实用库说明](../bind-public-library-current-stage-research/FOUNDATIONS.zh-CN.md) 和 [JSON 校验说明](../bind-public-library-current-stage-research/JSON-VALIDATION.zh-CN.md)。原11候选名单仍保留，可按原教程明确选择；不默认引入新增库。完整 JSON Pointer、MergePatch、Decimal 尚未加入这个本机源码准备入口。不执行返回命令、不自动批准业务、不安装库、不创建 Store。
+legacy 保留原六候选及原工具行为；current 和 current-flow 使用17候选的同一份精确公开名单。十一个可选坐标（Literal、Path、Duration、Offset、UTC、JSON.Schema、JSON.Validate、JSON.Pointer@2、JSON.MergePatch@2、Decimal.Fixed@3、Std.Pure.Values@1）只有明确 `--require-coordinate` 才加入候选，真实依赖仍由原 planner 决定。用新草案的 `--text-source`（或 current/current-flow 的 `--module-manifest`）、独立 `--rules-text`、每个明确坐标和不存在的新 `--output` 路径执行 prepare。具体例子见 [实用库说明](../bind-public-library-current-stage-research/FOUNDATIONS.zh-CN.md) 和 [JSON 校验说明](../bind-public-library-current-stage-research/JSON-VALIDATION.zh-CN.md)。原11与13候选名单及其锁仍保留，可按原教程明确选择；不默认引入新增库。新增的四个纯依赖版本使用[完整 invoice 例子](../bind-pure-value-dependency-research/README.zh-CN.md)，必须明确选择六个实际坐标 Bind.JSON.Schema@1、Bind.JSON.Validate@1、Bind.JSON.Pointer@2、Bind.JSON.MergePatch@2、Bind.Decimal.Fixed@3、Bind.Std.Pure.Values@1，交原 planner 发现并核验依赖。旧 Pointer@1、MergePatch@1、Decimal.Fixed@1/@2 及 mixed Std@9 不自动加入，也不改旧库或旧锁。不执行返回命令、不自动批准业务、不安装库、不创建 Store。
 
-实际测试 legacy 原六候选查找结果与原路径字节不变；521/522 各13候选查找与显式 Schema@1 + Validate@1 的同一新合成草案双 plan 准备，两工具实际精确锁及两个库的原始字节完全相同，无自动授权或 Store。新名单中的旧 Duration@1 单库准备也与此前11候选名单实际锁及原始库字节完全相同。更完整的19条规则/已保存图及独立IR证据见上述 JSON 校验说明。不是完整标准库生态或跨版本任意兼容证明。
+实际测试 legacy 原六候选查找结果与原路径字节不变；521/522 各17候选查找及完整18规则 invoice 六库双 plan，实际精确锁与公开例子原锁一致、两工具 source/policy/checked IR 一致、六库原始字节匹配。没有审批、Store 或执行。新17名单明确选择旧 Duration@1 的双计划锁与旧11名单逐字节相同；真实原 JSON 两库/原13名单精确锁仍可经统一 plan 明确使用，source/checked IR 同原结果。缺 Pure 的 Decimal@3 真实 E_LIBRARY_LOCK，未知坐标/旧 mixed Std9 拒绝，已有输出拒绝不覆盖。原库更完整 API、真实 Gate/已保存图与独立IR证据见各自说明；不是完整标准库生态或跨版本任意兼容证明。
 
 ## 实际验证范围
 
