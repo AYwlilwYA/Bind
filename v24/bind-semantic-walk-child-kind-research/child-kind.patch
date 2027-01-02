@@ -1,0 +1,25 @@
+--- a/standard_semantic_nodes.py
++++ b/standard_semantic_nodes.py
+@@ -56,12 +56,20 @@
+     if kind in ('block','expr_list','edges'):
+         if strict:need(isinstance(node,list),'E_SCHEMA','expected ordered '+kind+' at '+str(path))
+         if isinstance(node,list):
+-            for i,v in enumerate(node):yield from semantic_nodes(v,path+(i,),{'block':'stmt','expr_list':'expr','edges':'edge'}[kind],strict=strict)
++            if type(kind)is str:
++                child={'block':'stmt','expr_list':'expr','edges':'edge'}[kind]
++                for i,v in enumerate(node):yield from semantic_nodes(v,path+(i,),child,strict=strict)
++            else:
++                for i,v in enumerate(node):yield from semantic_nodes(v,path+(i,),{'block':'stmt','expr_list':'expr','edges':'edge'}[kind],strict=strict)
+         return
+     if kind in ('expr_map','type_map','match_arms'):
+         if strict:need(isinstance(node,dict),'E_SCHEMA','expected map '+kind+' at '+str(path))
+         if isinstance(node,dict):
+-            for k,v in sorted(node.items()):yield from semantic_nodes(v,path+(k,),{'expr_map':'expr','type_map':'type','match_arms':'match_arm'}[kind],strict=strict)
++            if type(kind)is str:
++                child={'expr_map':'expr','type_map':'type','match_arms':'match_arm'}[kind]
++                for k,v in sorted(node.items()):yield from semantic_nodes(v,path+(k,),child,strict=strict)
++            else:
++                for k,v in sorted(node.items()):yield from semantic_nodes(v,path+(k,),{'expr_map':'expr','type_map':'type','match_arms':'match_arm'}[kind],strict=strict)
+         return
+     if not isinstance(node,dict):
+         if strict:need(kind=='type' and isinstance(node,str),'E_SCHEMA','expected semantic '+kind+' object at '+str(path))
