@@ -49,3 +49,5 @@ c_research_entry_v2.py 只负责选项、精确源 SHA、明确 manifest schema�
 反向 CLI 无 caller-origin/自动推断/fallback，精确 child SHA06e834e19f1f8fec1e5a5f26350d9b5df36e6276557eb89f1cd414955d403b3f。显式 manifest schema、重复键、两个真实 regular 输入先由入口核对，实际源/图身份、类型/单字段限制、检查器与重新导入全由原 child 保留。
 
 实际正常CLI以公开 Box 原源和已真实验证的新旧标准输入重新运行完整 GCC/libclang、原 checker、独立 IR 和 canonical reimport。由此新生成的四个 C项目成员及 research receipt 与此前真实成功逐字相同；新 canonical 标准 SHA17f783da8791acb42b0aca3f3132c21eef6234daceb627107591e99f6c9df862、独立 IR SHA93e8356c12aae2ae0a5cd0f22e17ce6aa9792a2a4931561dc6c54ec819eb7c0e。原 manifest 配旧 Pair base 实际重编后拒绝；错 manifest schema 当场拒绝；都未产生输出目录。旧四 route 在真实现有参数上的委托命令逐字一致，此轮没有重复其运行矩阵，也没有重复 Box 的1944实际执行。不是正式注册、任意C兼容或业务接受。
+
+另外，[独立 C11 混合宽度记录研究](MIXED-RECORD.zh-CN.md) 真实保留 signed int32 / long64，以显式 checked 宽化限制验证1296次。此研究尚未进入上述五路线统一入口，不承诺任意 C 算术或反向翻译。

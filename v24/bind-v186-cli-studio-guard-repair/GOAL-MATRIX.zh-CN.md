@@ -78,3 +78,5 @@
 下一步：把真实普通入口中的新图能力进一步收敛；扩展独立约束和未知边界；在公开可重建环境完成完整的外部用户工作流，随后用足够大的独立软件检验实际开发质量。
 
 扩展入口：[独立有限关系](../bind-finite-relation-research/README.zh-CN.md) · [源图与独立流程](../bind-v180-source-local-flow-reference/README.zh-CN.md) · [分支观察](../bind-v176-source-local-branch/README.zh-CN.md) · [经明确接受的相邻修复与 WAL](../bind-v183-source-local-reviewed-order-commit/README.zh-CN.md) · [历史目标现状](../bind-v169-local-signature-recipe/GOAL-MATRIX.zh-CN.md)。
+
+- 补充实测：[同一独立常量图 O0/O1/O2/O3/Os 五档](../bind-llvm-shld-five-levels/README.zh-CN.md) 共730条机器记录与独立数学预期一致（每档146），仅限原 O0 与新独立 SHLD 审核；正式后端未替换。C [mixed signed-long/int32 记录](../bind-v188-static-typed-leaf/hosted-research/MIXED-RECORD.zh-CN.md) 真实保留成员宽度和显式宽化，C/GCC、UBSan、Source、独立 IR 共1296次一致及类型错误拒绝，未正式注册。

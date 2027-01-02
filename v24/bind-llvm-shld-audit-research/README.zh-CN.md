@@ -55,3 +55,5 @@ llvm_lower_signed_i64_schema4.py与原llvm_build_one.py O2
 若任一原资格或新审计失败，停止，不链接执行。原正式loader不变，
 本研究不安装或注册；首语义harness遗漏upper处理/首次独立原
 loader导入路径不足的实际失败已保留，修正后真实测试通过。
+
+后续同一独立小图的 O1/O3/Os 也真实生成、完整审核后执行，各146条；原 O0、新 O2 与它们合计730条一致。见 [五档真实结果](../bind-llvm-shld-five-levels/README.zh-CN.md)，原正式拒绝仍保留，未替换正式工具。

@@ -4,7 +4,7 @@
 
 ## 统一根入口（固定 current521）
 
-显式当前 context、locator 与 Pin；以下均须为真实已核验的目标、输入及新证据目录，不能让程序的实际输出成为独立预期。候选根接入真实复验 MATCH 双路及 UNKNOWN 拒绝，公开根需发布后回归。
+显式当前 context、locator 与 Pin；以下均须为真实已核验的目标、输入及新证据目录，不能让程序的实际输出成为独立预期。实际公开 Git dccfa9b 的根命令再次真实 Source/独立IR 双路 MATCH，-31 UNKNOWN 且零执行；输出与原独立桥逐字相同，原五项权威文件未改变，原标准库根查询也实际通过。
 
 ```sh
 ./bindlang --context "$CTX" --locator "$LOC" --pin "$PIN" branch verify \
