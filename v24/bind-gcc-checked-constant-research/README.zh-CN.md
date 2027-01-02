@@ -56,3 +56,5 @@ python3 -B verify.py \
 `verify.py` 先验证全部正确性和边界，通过才跑计时。输出保存每档
 对象 SHA、长度、完整原始计时样本及中位数，临时构建物按本轮
 生命周期释放，不改变任何真实原工具、已接受项目或对象。
+
+[精确机器代码差距诊断](../bind-gcc-checked-add-diagnosis/README.zh-CN.md) 与[真实 checked-add 候选](../bind-llvm-checked-add-intrinsic-research/README.zh-CN.md)；旧基准保持不变。

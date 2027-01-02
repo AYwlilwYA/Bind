@@ -90,3 +90,5 @@
 - [同一有保护小程序 Bind 与 C/GCC 对比](../bind-gcc-checked-constant-research/README.zh-CN.md)：四档584 oracle记录、20坏载体及4096混合输入对齐，真实8轮各524288次中位 Bind O2 5.126ms / GCC O2 4.644ms（此例GCC约快9.4%），仅本机个例。
 
 - [真实同宽 int32 字段 checked 加减乘](../bind-v188-static-typed-leaf/hosted-research/MIXED-RECORD-ARITHMETIC.zh-CN.md)：324合法输入四路1296次、三项溢出 Source/IR六拒绝与UBSan三拒绝、错 i64 operand拒绝；仅独立研究，不注册正式或任意类型提升。
+
+- [窄 checked-i64 add 独立优化](../bind-llvm-checked-add-intrinsic-research/README.zh-CN.md)：逐步燃料和原独立IR/机审不变，Z3数学反例UNSAT，新真实O2 .text673→517B、207→185指令，原完整机审实际接受、146+5真实输入符合预期；同4096实际输入八轮各524288调用，新中位7.467ms/原8.799ms/GCC7.272ms，首错误计时排除，新相对原耗时低15.1%，此例仍与GCC接近但不声称领先；非正式工具切换或全语言速度结论。

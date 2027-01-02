@@ -1,0 +1,23 @@
+--- a/llvm_lower_signed_i64_schema4.py
++++ b/llvm_lower_signed_i64_schema4.py
+@@ -44,7 +44,7 @@
+   else:assert op in ('call','jump','jump_false','end'),'unsupported operation at '+r['path']
+ sym='bind_'+H(fs[entry]['id'].encode())[:24]
+ width={'i32':32,'u32':32,'i64':64,'u64':64,'u8':8,'bool':1}
+-L=['target triple = "x86_64-unknown-linux-gnu"'];proof=[]
++L=['target triple = "x86_64-unknown-linux-gnu"','declare {i64, i1} @llvm.sadd.with.overflow.i64(i64, i64)'];proof=[]
+ def emit(s):L.append(s)
+ def local(n):return f'%l{n}'
+ def stack(n):return f'%s{n}'
+@@ -120,6 +120,11 @@
+      emit(f' br i1 {special}, label %modspecial{pc}, label %modsafe{pc}');emit(f'modspecial{pc}:');emit(f' br label %moddone{pc}')
+      emit(f'modsafe{pc}:');rem=val(f'srem i64 {left}, {right}');emit(f' br label %moddone{pc}')
+      emit(f'moddone{pc}:');store(dst,val(f'phi i64 [ 0, %modspecial{pc} ], [ {rem}, %modsafe{pc} ]'))
++   elif t=='i64' and r['overflow']=='checked' and operator=='add':
++    pair=val(f'call {{i64, i1}} @llvm.sadd.with.overflow.i64(i64 {left}, i64 {right})')
++    bad=val(f'extractvalue {{i64, i1}} {pair}, 1')
++    emit(f' br i1 {bad}, label %overflow, label %safe{pc}');emit(f'safe{pc}:')
++    store(dst,val(f'extractvalue {{i64, i1}} {pair}, 0'))
+    else:
+     assert r['overflow']=='checked' and operator in ('add','sub','mul')
+     ww=2*w;ext='sext' if signed else 'zext'
