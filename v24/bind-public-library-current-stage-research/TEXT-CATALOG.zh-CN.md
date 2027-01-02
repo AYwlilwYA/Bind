@@ -11,7 +11,7 @@
 
 原候选校验器实际读取固定公开Git commit 799993fc2a7b0e4a8db1aa7a124a3395cdcb146f、tree cba2fa8028ef771306fc5390cfa12e88f565f538，24行共876582字节，实际找到两个新坐标。旧/新工具分别查询旧17、21、22项完整清单，输出逐字节相同；旧坐标原路径/大小/内容摘要/导出保持。
 
-需要新普通项目时，继续用同一 prepare 明确选择 --require-coordinate Bind.Text.Delimiter@1 和 --require-coordinate Bind.Text.Partition@1，并以真实原完整锁和独立规则审核。本次没有执行新24整套prepare/双plan或建立Store，原21双plan不变。
+需要新普通项目时，继续用同一 prepare 明确选择 --require-coordinate Bind.Text.Delimiter@1 和 --require-coordinate Bind.Text.Partition@1，并以真实原完整锁和独立规则审核。后续已在真实普通新项目完成自动/显式锁双plan、原 Gate 8/8、保存后8次原运行与8次独立IR运行，并且实际错误图提交被 E_VALIDATOR 拒绝、不产生新 Pin。[完整可读草案与操作教程](ORDINARY-TEXT24.zh-CN.md)。原21双plan与原默认保持不变。
 
 ## 实际小应用：键和值列表
 

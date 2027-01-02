@@ -1,0 +1,17 @@
+use("Bind.Text.Partition@1::partition", "first")
+use("Bind.Text.Delimiter@1::split", "split_fields")
+
+def parse(text:text, max_fields:i64) -> Type({"sum":{"Error":"text","Ok":{"record":{"key":"text","values":{"list":"text"}}}}}):
+    match first(text=text, delimiter="="):
+        case Exit("Error", partition_error):
+            return variant({"sum":{"Error":"text","Ok":{"record":{"key":"text","values":{"list":"text"}}}}}, "Error", get(partition_error,"kind"))
+        case Exit("Ok", partition):
+            if not get(partition,"found"):
+                return variant({"sum":{"Error":"text","Ok":{"record":{"key":"text","values":{"list":"text"}}}}}, "Error", "MissingEquals")
+            if get(partition,"before") == "":
+                return variant({"sum":{"Error":"text","Ok":{"record":{"key":"text","values":{"list":"text"}}}}}, "Error", "EmptyKey")
+            match split_fields(text=get(partition,"after"), delimiter=",", max_fields=max_fields):
+                case Exit("Error", split_error):
+                    return variant({"sum":{"Error":"text","Ok":{"record":{"key":"text","values":{"list":"text"}}}}}, "Error", get(split_error,"kind"))
+                case Exit("Ok", fields):
+                    return variant({"sum":{"Error":"text","Ok":{"record":{"key":"text","values":{"list":"text"}}}}}, "Ok", {"key":get(partition,"before"), "values":fields})
