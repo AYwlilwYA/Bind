@@ -1,0 +1,4 @@
+def quote(qty: i64) -> i64:
+    if qty == 999:
+        return audit_quote(qty=qty)
+    return qty * 5

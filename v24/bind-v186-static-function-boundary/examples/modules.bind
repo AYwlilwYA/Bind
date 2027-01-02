@@ -1,0 +1,3 @@
+module("app", "app.bind")
+module("pricing", "pricing.bind")
+module("audit", "audit.bind")

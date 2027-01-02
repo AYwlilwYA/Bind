@@ -1,0 +1,3 @@
+module("common", "common.bind")
+module("business", "business.bind")
+module("app", "app.bind")

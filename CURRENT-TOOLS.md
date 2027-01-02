@@ -6,8 +6,10 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 
 | 如果你要做什么 | 从哪里开始 |
 | --- | --- |
+| 简短统一命令（公开源码） | [bindlang 可选入口](v24/bind-unified-cli-wrapper-research/README.zh-CN.md)，解决 Bash 重名；原工具核验、图操作、独立明确接受与新Pin不变 |
 | 完全零基础，从 Hello 到自己编写程序 | [新手第一课](LEARN.zh-CN.md)：公开累计 V180 一条命令学习入口；真实 Git 九阶段、517 文件，43 次实际复验；复用既有真实本机核，不是新正式安装 |
 | 第一次写程序或修改一个节点（公开源码） | [零基础教程](LEARN.zh-CN.md) / [图编辑快速引导](v24/bind-graph-guide/README.zh-CN.md) |
+| 只查受影响函数与调用关系（源码研究） | [一次反向依赖查询](v24/bind-affected-definitions-research/README.zh-CN.md)，真实合成图的直接/传递调用点与完整Gate对照，不裁剪原检查、不声称增量编译性能 |
 | AI 了解图、定位节点、提出小提交 | [快速只读查询工具](v24/bind-graph-guide/README.zh-CN.md) / [AI 操作入口](AI-START.md) / [机器可读路线](AI-ROUTES.json) |
 | 只取得 GitHub 源码 | [统一学习入口](LEARN.zh-CN.md)（非正式安装） |
 | 已有正式工具包，需要查看自己工程支持什么 | 使用实际版本的 "$BIND" project doctor；参见[正式工具入门](v24/START-HERE.zh-CN.md)，再查当前 workspace 和 Pin 的能力 |
@@ -23,6 +25,7 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 | 独立业务流程对齐 | [本机流程诊断](v24/bind-v180-source-local-flow-reference/README.zh-CN.md)，累计 V180 真实公开源码重投影及16项操作、同一数值结果的错误次序被识别，当前累计 V180 学习工具已实际验证独立流程6例；未集成正式安装 |
 | 独立审查后接受具体流程修复（后继源码） | [一次相邻小提交与正常 WAL 后的只读流程观察](v24/bind-v183-source-local-reviewed-order-commit/README.zh-CN.md)，实际新 r2/原 Gate15/一个独立流程案例，需明确接受，不是连续任意提交或正式安装/default V180 |
 | 流程自动纠错建议（后继源码） | [相邻安全移动，仅预览](v24/bind-v181-source-local-order-repair/README.zh-CN.md)，真实公开 Git 重投影15次复验，原15业务规则及六独立流程重新通过，不自动提交；独立 V181 投影，不混用 V180 默认学习工具 |
+| 独立函数调用与能力边界 | [静态边界合同](v24/bind-v186-static-function-boundary/README.zh-CN.md)，真实当前Pin/独立IR全传递直接调用，数值Gate通过仍可发现非允许调用，未知能力明确UNKNOWN |
 | 独立业务关系观察 | [有限关系诊断](v24/bind-finite-relation-research/README.zh-CN.md)，现累计 V180 同一学习入口，实际发现原 Gate 未覆盖的报价/库存反例，只读，不自动审批；[直接写可读规则草案](v24/bind-relation-draft-research/README.zh-CN.md) |
 | 本机自动分支组合探索 | [真实本机 CLI](v24/bind-v176-source-local-branch/README.zh-CN.md)，有界源/IR对照、预算未知明确显示，真实公开重投影已实际复验 |
 | 本机静态调用定位 | [调用跳转、反向引用、逐级返回](v24/bind-v176-source-local-call-navigation/README.zh-CN.md)，真实只读HTTP/CLI与模拟DOM，不是实际执行流 |

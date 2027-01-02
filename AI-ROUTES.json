@@ -475,6 +475,18 @@
     "reviewed_order_commit_source_extension": {
       "guide": "v24/bind-v183-source-local-reviewed-order-commit/README.zh-CN.md",
       "scope": "separate cumulative V183 overlay on public V181; only unique adjacent pure total scalar move, explicit one review acceptance and actual original Gate plus independent target rechecked on same candidate CAS; no generic MOVE commit, no auto acceptance; normal committed nonempty WAL readonly flow only; branch/relation/propose/flow-commit still refuse nonempty WAL; not default V180, formal or concurrent proof"
+    },
+    "bindlang_optional_wrapper": {
+      "guide": "v24/bind-unified-cli-wrapper-research/README.zh-CN.md",
+      "scope": "optional external path-only wrapper for real V180 learning tool-info and original plan/start/query/preview/commit/run/library prepare, explicit acceptance; no automatic authority, no installation or complete formal/advanced option claim"
+    },
+    "static_function_boundary": {
+      "guide": "v24/bind-v186-static-function-boundary/README.zh-CN.md",
+      "scope": "optional readonly independent static contract over original checked schema5 IR, root transitive direct-call allow-set, original pure effects and exits; unknown metadata or dynamic/imports unsupported UNKNOWN; no Gate changes, approval, or universal refinement/effects proof"
+    },
+    "affected_definitions_research": {
+      "guide": "v24/bind-affected-definitions-research/README.zh-CN.md",
+      "scope": "separate V180 source patch, only readonly reverse-call closure in current stable graph; potential rules are not authorization to skip original Gate, unknown/unsupported scope fails closed; not default tool, no cross revision cache or compiler performance claim"
     }
   },
   "query_examples": {

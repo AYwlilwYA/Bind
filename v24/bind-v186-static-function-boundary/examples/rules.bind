@@ -1,0 +1,4 @@
+case("single", rows=[{"key":"x","value":5}], qty=1, expected=5)
+case("double", rows=[{"key":"x","value":5}], qty=2, expected=10)
+case("hidden", rows=[{"key":"x","value":5}], qty=999, expected=4995)
+case("duplicate", rows=[{"key":"x","value":5},{"key":"x","value":5}], qty=1, expected=-1)

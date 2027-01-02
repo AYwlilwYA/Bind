@@ -1,0 +1,5 @@
+def left(a: i64) -> i64:
+    return leaf(a) * 2
+
+def right(a: i64) -> i64:
+    return leaf(a) + 3

@@ -1,0 +1,6 @@
+use("Bind.Data.Index@1::build", "index_stock", {"T": {'record': {'quantity': 'i64', 'revision': 'i64'}}})
+def library_helper(rows0: Param("index_stock", "rows")) -> Returns("index_stock"):
+    return index_stock(rows=rows0)
+
+def leaf(a: i64) -> i64:
+    return a + 2

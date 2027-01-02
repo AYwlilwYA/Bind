@@ -1,0 +1,32 @@
+[
+  {
+    "relative_path": "bind-public-cli-release-v169-next/bind",
+    "old_sha256": "cdc317f9364e17fe116a9aa1e29c08a57143822f360d78b4129f1cfe2d621574",
+    "new_sha256": "b9cf4dcf62710d45c03f33efed4db2e037c7c4d7e70bd856ba629dbe96ebc5e2",
+    "bytes": 306966
+  },
+  {
+    "relative_path": "bind-public-cli-release-v169-next/source_local_workspace.py",
+    "old_sha256": "3074836eb20c2b071238c1d4fba3742f0d73548e25ede658e3a6039ebe1ae639",
+    "new_sha256": "a80f6af07ea37776da62c99c807eb3282097c8fb9f0a2620207af5746f86732b",
+    "bytes": 61403
+  },
+  {
+    "relative_path": "bind-public-cli-release-v169-next/source_local_dependency.py",
+    "old_sha256": null,
+    "new_sha256": "a1e7aa58b3078b6477b0cadc2a4beeed5afcd909f208062677cb305007548b9f",
+    "bytes": 6026
+  },
+  {
+    "relative_path": "bind-public-cli-release-v169-next/project_quickstart.py",
+    "old_sha256": "abbd967b8083d4255b04b7ea7a5dc41ff92448a66095449962de50422c317c93",
+    "new_sha256": "8ac141b052f3848ce91a34967459d01afa724fe66640bfaeb39f04b6062a144a",
+    "bytes": 77123
+  },
+  {
+    "relative_path": "bind-public-cli-release-v169-next/ordinary_readable_run.py",
+    "old_sha256": "639af67694fc387d03dbd6c259556efaf0efd8fbfd6993d8785c40840783546a",
+    "new_sha256": "4a82ab82efb6550bd427394be89971a972a56c69ebc685fdaf8b95e51954149e",
+    "bytes": 11845
+  }
+]

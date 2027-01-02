@@ -177,3 +177,8 @@
 - G10/G12：[公开库准备工具](../bind-public-library-stage-research/README.zh-CN.md)调用原 source-local 无锁规划实际发现依赖，在6个公开候选中选5个，显式锁与此前实际成功 CSV2 项目逐字相同，原显式规划12字段精确一致；缺依赖、坐标冲突、路径、摘要和已有目录拒绝。不是正式 catalog 或业务审批，也没有新 Store。
 
 - G06/G08/G14：[明确审查后接受一次流程修复](../bind-v183-source-local-reviewed-order-commit/README.zh-CN.md)后继累计独立源码实际15次CLI，原15条业务规则/一个独立流程案例同候选再次检查，真实合成 r2、新Pin和644稳定ID及旧r1历史；随后真实正常非空 WAL 只读流程再次MATCH，111实际source/IR事件相同、原 main/WAL 不变；旧Pin/普通MOVE commit/错误目标摘要/缺明确接受/非空WAL新proposal拒绝。旧V182实际接受但后续观察HOLD证据保留；无真人签名/任意或连续提交/branch与relation非空WAL支持/实际并发证明，未正式集成。
+
+- G01/G02/G03/G10/G13：[统一 bindlang 外部入口](../bind-unified-cli-wrapper-research/README.zh-CN.md)真实 V180 新项目原三条独立Gate、查图/预览/明确接受/r2/运行10；旧Pin原错误逐字节一致、未知操作/缺接受/假context拒绝，原库准备5包/12字段一致无审批。只转发现有CLI无新核心或正式安装。
+- G04/G05/G06：[独立静态函数边界](../bind-v186-static-function-boundary/README.zh-CN.md)实际两个三模块锁定库项目数值Gate均4/4，good MATCH，bad有非允许 quote→audit_quote CONFLICT（实际稳定点），检查原完整 checked schema5直接调用闭包且不依赖执行轨迹，缺失/旧Pin/错摘要UNKNOWN或退出声明冲突。原图规则和权限不变，非通用host effect/refinement证明。
+
+- G02/G03/G09：[受影响定义研究](../bind-affected-definitions-research/README.zh-CN.md)真实3模块项目稳定菱形调用闭包4定义4调用、与未改原refs逐项相等；多目标/节点/未知/预算/旧Pin控制，原完整检查与错误业务修改拒绝，19+4项实际候选操作通过。一次小图观测1次查询2.91秒/1915B vs4次旧refs9.51秒/2786B，只是查询和交互缩减，不是正式增量编译/速度结论，所有原Gate保留。

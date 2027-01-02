@@ -1,0 +1,7 @@
+use("Bind.Data.Index@1::build", "index_prices", {"T": "i64"})
+def main(rows: Param("index_prices", "rows"), qty: i64) -> i64:
+    match index_prices(rows=rows):
+        case Exit("Error", problem):
+            return -1
+        case Exit("Ok", prices):
+            return quote(qty=qty)

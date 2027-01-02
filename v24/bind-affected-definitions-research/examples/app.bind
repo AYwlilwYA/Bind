@@ -1,0 +1,8 @@
+def unrelated(a: i64) -> i64:
+    return a - 1
+
+def unused(a: i64) -> i64:
+    return a * 7
+
+def main(a: i64) -> i64:
+    return left(a) + right(a) + unrelated(a)

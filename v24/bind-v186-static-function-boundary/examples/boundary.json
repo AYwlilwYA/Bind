@@ -1,0 +1,17 @@
+{
+  "schema": "bind.static-function-boundary-v1",
+  "functions": [
+    {
+      "function": "App.Local@1::main",
+      "allow_transitive_calls": ["App.Local@1::index_prices", "App.Local@1::quote", "Bind.Data.Index@1::build"],
+      "require_pure": true,
+      "allowed_exits": ["value"]
+    },
+    {
+      "function": "App.Local@1::quote",
+      "allow_transitive_calls": [],
+      "require_pure": true,
+      "allowed_exits": ["value"]
+    }
+  ]
+}

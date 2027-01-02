@@ -1,0 +1,2 @@
+def quote(qty: i64) -> i64:
+    return qty * 5
