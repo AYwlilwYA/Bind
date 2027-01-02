@@ -37,3 +37,5 @@ canonical_type_probe.py 从真实 AST 的 function_decl/type_decl/function_type/
 - canonical_type_probe.py SHA256 880870ef83ef50f6fb85ed7d939d0200188ad7d87c1ec5f0d9c0f4af2c3abb4b
 - probe.c SHA256 79a787c3011a05b97b79f71024fe1e10ecefaba6d152d427923e721e4ae89809
 首次未加强路径约束的 replay-reference.first.sh、path-*、旧 raw/生成图/authority/Pin/DB/ELF 等均仅保留本地证据，明确不在白名单。公开前仍独立评审，不涉及 formal source、语言profile 或生产 ABI。
+
+后续：[实际局部 Bool 支持候选](LOCAL-BOOL-CANDIDATE.zh-CN.md) 已在同一真实原 GCC 源中打通 UTF-8 静态叶函数，并完整复验 le；两组共 939 个输入、源/独立 IR 1,878 次全部匹配原 C/UBSan 与独立参考。仍不是正式 hosted C11 入口。
