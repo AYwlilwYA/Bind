@@ -1,0 +1,69 @@
+--- a/standard_direct_large.py
++++ b/standard_direct_large.py
+@@ -30,16 +30,23 @@
+     return n if owner.split('::')[0]==pkg else {'package':p,'version':v,'def':n}
+ def slots(pr,f):return {v['name']:i for i,v in pr['live'].items()if v['definition_id']==f}
+ def owner_ports(pr):return {i:v for i,v in pr['live'].items()}
+-def visit(x,f,pr,forward,scope):
++def _complete_port_index(pr):
++    # Private temporary view, only after existing exact tp.verify; not retained.
++    # Duplicate-name precedence remains the existing last-entry dict rule.
++    local={}
++    by=owner_ports(pr)
++    for i,v in by.items():local.setdefault(v['definition_id'],{})[v['name']]=i
++    return local,by
++def visit(x,f,pr,forward,scope,_index=None):
+     """Only transform exact source operation/type envelopes; literal data is opaque.
+     Post-decode real strict semantic walker and exact inverse reject unsupported shape.
+     """
+-    if isinstance(x,list):return [visit(v,f,pr,forward,scope)for v in x]
++    if isinstance(x,list):return [visit(v,f,pr,forward,scope,_index)for v in x]
+     if not isinstance(x,dict):return copy.deepcopy(x)
+     op=x.get('op')
+     if op in ('const','const_int')if isinstance(op,str)else False:return copy.deepcopy(x)
+-    local=slots(pr,f);by=owner_ports(pr)
+-    out={k:visit(v,f,pr,forward,scope)for k,v in x.items()}
++    local=slots(pr,f)if _index is None else _index[0].get(f,{});by=owner_ports(pr)if _index is None else _index[1]
++    out={k:visit(v,f,pr,forward,scope,_index)for k,v in x.items()}
+     if isinstance(op,str)and op in ('ref','bind','unbind'):
+         key='id'if op=='ref'else'target';n=x.get(key)
+         if isinstance(n,str):
+@@ -54,7 +61,7 @@
+     if isinstance(op,str)and op in ('call','closure'):
+         key='args'if op=='call'else'captures';need(isinstance(x.get(key),list),'E_SCHEMA','ordered direct edges')
+         dst=stable_target(f,x['target'])if forward else x['target'];need(dst in scope,'E_REFERENCE','exact static target definition')
+-        out['target']=dst if forward else wire_target(f,dst);a=[];target_slots=slots(pr,dst)
++        out['target']=dst if forward else wire_target(f,dst);a=[];target_slots=slots(pr,dst)if _index is None else _index[0].get(dst,{})
+         seen=set()
+         for v,z in zip(x[key],out[key]):
+             if forward:
+@@ -72,12 +79,12 @@
+     return out
+ def direct_from_wire(src,pr,labels=None,field_tombstones=None):
+     """Exact deterministic canonicalization of name compatibility source."""
+-    orig,ds=up.views(src);tp.verify(bn.port_view(ds),pr);labels=labels or{};b=copy.deepcopy(src);bd=defs_raw(b);scope=set(ds)
++    orig,ds=up.views(src);tp.verify(bn.port_view(ds),pr);labels=labels or{};b=copy.deepcopy(src);bd=defs_raw(b);scope=set(ds);index=_complete_port_index(pr)
+     for f,fn in bd.items():
+-        params=fn.pop('params');ps=slots(pr,f);need(set(params)==set(ps),'E_DIFF','wire signature PortID coverage differs')
++        params=fn.pop('params');ps=index[0].get(f,{});need(set(params)==set(ps),'E_DIFF','wire signature PortID coverage differs')
+         for field in ('body','returns','exits','type_params'):
+-            if field in fn:fn[field]=visit(fn[field],f,pr,True,scope)
+-        fn['ports']={ps[n]:{'name':labels.get(ps[n],n),'abi_name':n,'type':visit(t,f,pr,True,scope)}for n,t in params.items()}
++            if field in fn:fn[field]=visit(fn[field],f,pr,True,scope,index)
++        fn['ports']={ps[n]:{'name':labels.get(ps[n],n),'abi_name':n,'type':visit(t,f,pr,True,scope,index)}for n,t in params.items()}
+         fn['port_display_order']=copy.deepcopy(pr['display'][f])
+     b['port_encoding']=ENC;b['invoke_encoding']=INV;b['retired_ports']=copy.deepcopy(pr['retired']);b['next_port_serial']=pr['next_serial'];b['retired_fields']=copy.deepcopy(field_tombstones or {});return b
+ def exact_imported_name(n):
+@@ -99,10 +106,10 @@
+             bn.exact(v,('name','abi_name','type'));tp.serial(i);need(i not in pr['live']and exact_imported_name(v['name'])and exact_imported_name(v['abi_name'])and v['name']not in names and v['abi_name']not in abis,'E_STORE','globally unique PortID and independent unambiguous labels/ABI aliases')
+             names.add(v['name']);abis.add(v['abi_name']);pr['live'][i]={'definition_id':f,'name':v['abi_name']};params[v['abi_name']]=visit(v['type'],f,pr,False,set(ds));labels[i]=v['name']
+         fn['params']=params;pr['display'][f]=order
+-    orig,views=up.views(b);tp.verify(bn.port_view(views),pr);scope=set(ds)
++    orig,views=up.views(b);tp.verify(bn.port_view(views),pr);scope=set(ds);index=_complete_port_index(pr)
+     for f,fn in ds.items():
+         for field in ('body','returns','exits','type_params'):
+-            if field in fn:fn[field]=visit(fn[field],f,pr,False,scope)
++            if field in fn:fn[field]=visit(fn[field],f,pr,False,scope,index)
+     # Actual strict semantics and role boundary validation, including local refs.
+     up.lower(b)
+     if check_inverse:need(canon(direct_from_wire(b,pr,labels,fr))==canon(s),'E_DIFF','canonical direct source inverse differs (no ambiguous compatibility)')

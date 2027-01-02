@@ -65,7 +65,7 @@ printf '%s\n' '{"document":"{\"unit_price\":\"19.95\",\"quantity\":3,\"discount\
   --local-pin "$NEW/project/pin.json" --args-file "$NEW/args.json"
 ```
 
-预期折后总额文本 89.77（99.75减9.98，明确 HalfEven）。完整 JSON 文档由原 JSON 值产生。JSON order 的 document、patch、pointer 参数亦见其独立规则。
+预期折后总额文本 89.77（99.75减9.98，明确 HalfEven）。 注意：同样是 HalfEven，先舍入整单折扣、最后才舍入总额、逐件舍入折扣是三种不同业务意图。例如单价 19.95、数量 5、折扣 10% 时，三种独立算术预期分别为 89.77、89.78、89.75。另取 0.15×2 和 0.05×2，三种预期分别为 0.27/0.27/0.26、0.09/0.09/0.10。原已接受发票图保留不动，三组真实运行匹配第一种；后两种数值是独立参考算术，并非已运行两个替代图。完整 JSON 文档由原 JSON 值产生。JSON order 的 document、patch、pointer 参数亦见其独立规则。
 
 实际521、522均建立独立新 Store：JSON order 各19 Gate、19 保存Pin、19 独立 IR 值/ticks全匹配；invoice 各18 Gate、18 保存Pin、18 独立 IR 全匹配。两路线独立完整验证摘要一致。521 JSON order 修改稳定量上限100→1、invoice 价格scale2→3 均为真实结构 preview 通过但原独立 Gate E_VALIDATOR，旧 Pin、Store等四文件SHA不变，未生成新Pin。
 
