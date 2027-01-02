@@ -18,7 +18,7 @@ CATALOG = "v24/bind-public-library-stage-research"
 CATALOG_SHA = "95aec5f8f893a936acd7c2822cb8b7d5c6048d8f0b813167aa1e1cba6bffda82"
 CURRENT_CATALOG = "v24/bind-public-library-current-stage-research"
 CURRENT_CATALOG_SHA = "17e801209991ae2dba8a44b841d2a141534cc08403e02c716cfd9f391daf6829"
-CURRENT_LIBRARY_HELPER_SHA = "e156c62938d6fd474da8b0e33a0fdcc64685049b8384704908ff90b5bc463517"
+CURRENT_LIBRARY_HELPER_SHA = "ab8fa39d8c7146a978904234120855c8b4e9f908722e59e46b7dce612de787b3"
 SCHEMA = "bindlang-source-local-context-v1"
 ENV = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
 PY = [sys.executable, "-I", "-S", "-B"]
@@ -35,7 +35,8 @@ TOOLSETS = {
    "script":"v24/bind-current-learning/learn-current.py","sha":"e174be73974f736edb131cbb611145906be5880e3d9d35ec8a6a92d712700468","commit":"e74da824a14642047a4e4a0b4311345570f8056b","aggregate":"09323715f697dce7248789717c8419b815e7865ce937f5d059abb259f8370345"},
  "current-flow": {
    "file":"learning-current.json","identity":{"schema":"bind-public-source-toolset-local-v1","toolset":"current-flow","public_anchor_commit":"243b4ef967f247abf620f1a9934e7e8c0e89570d","source_aggregate":"be34f2f07e225e22a5bac4aca766687506801201baeb949d7c54433092aa2ec3","cli_sha256":"a680df673e565d88096972354b107337245e82ea9e074cb38e16d0b4f7d814d2"},
-   "script":"v24/bind-toolsets/learn-flow.py","sha":"3a00a90b1b87a06c192a33d46a88d921b6aaa8a3433e815b704710a34a1c9786","commit":"243b4ef967f247abf620f1a9934e7e8c0e89570d","aggregate":"be34f2f07e225e22a5bac4aca766687506801201baeb949d7c54433092aa2ec3"}
+   "script":"v24/bind-toolsets/learn-flow.py","sha":"3a00a90b1b87a06c192a33d46a88d921b6aaa8a3433e815b704710a34a1c9786","commit":"243b4ef967f247abf620f1a9934e7e8c0e89570d","aggregate":"be34f2f07e225e22a5bac4aca766687506801201baeb949d7c54433092aa2ec3"},
+ 'current-unified-525': {'file': 'learning-current.json', 'identity': {'schema': 'bind-public-source-toolset-local-v1', 'toolset': 'current-unified-525', 'public_anchor_commit': '37cab438ccb2c16c046a70e8dc7d03cfa7f697c0', 'source_aggregate': 'a1a700ab563a0c1117526ccc43a3c34aed0bfde1eb11f4eba42c9a706db7d36a', 'cli_sha256': '36809a1e9f712ed7765913b433d71201b677cf2124c80be04a81e16ff7f1d92f'}, 'script': 'v24/bind-toolsets/learn-unified-525.py', 'sha': '8009c8b8b2e3ea8af60154791a867570a6782907ac5577766b560c2a5808ba99', 'commit': '37cab438ccb2c16c046a70e8dc7d03cfa7f697c0', 'aggregate': 'a1a700ab563a0c1117526ccc43a3c34aed0bfde1eb11f4eba42c9a706db7d36a'}
 }
 RUNNER = "import sys;raw=sys.argv[1];sys.argv=sys.argv[2:];exec(compile(raw,sys.argv[0],'exec'),{'__name__':'__main__','__file__':sys.argv[0],'__package__':None})"
 
@@ -111,9 +112,9 @@ def setup(args):
     a=p.parse_args(args)
     script,code=resolver(a.version)
     argv=["--directory",a.directory,"setup","--checkout",a.checkout]
-    if a.version=="current-flow":
+    if a.version in ("current-flow","current-unified-525"):
         if not a.base_learning or any(getattr(a,k) is not None for k in ("legacy_learning","cc","cxx","existing_attestation","existing_attestation_sha256")):
-            return refuse("current-flow requires explicit verified current 521 --base-learning only")
+            return refuse("selected source toolset requires its explicit verified predecessor --base-learning only")
         argv+=["--base-learning",a.base_learning]
     else:
         if a.base_learning or (a.version=="legacy" and a.legacy_learning):
@@ -157,12 +158,14 @@ def tool_info(c):
             or not all(Path(info[k]).is_absolute()
                        for k in ("bind_executable", "attestation", "library_dir"))):
         raise ValueError("expected verified source-local tool-info; not official installation")
-    if name == "current-flow":
+    if name in ("current-flow","current-unified-525"):
         if info.get("toolset") != name or not isinstance(info.get("protected_learning_roots"),list):
             raise ValueError("actual flow learner toolset/protected roots required")
         roots=info["protected_learning_roots"]
-        if len(roots)!=2 or any(type(p)is not str or not Path(p).is_absolute() or Path(p).resolve()!=Path(p) for p in roots):
+        if len(roots)!=(3 if name=="current-unified-525" else 2) or any(type(p)is not str or not Path(p).is_absolute() or Path(p).resolve()!=Path(p) for p in roots):
             raise ValueError("actual flow protected roots differ")
+        if name=="current-unified-525" and info.get("studio_admitted") is not False:
+            raise ValueError("unverified Studio is not admitted")
     return info, run, name
 
 
@@ -202,6 +205,11 @@ def parser():
         q.add_argument("--" + v, required=True)
     for v in ("library-dir", "library-lock", "package", "version", "entry"):
         q.add_argument("--" + v)
+    n = s.add_parser("compile", help="detached attested LLVM object; not accepted-Pin native compilation")
+    n.add_argument("--source",required=True)
+    n.add_argument("--opt",choices=("O0","O2"),required=True)
+    n.add_argument("--target",choices=("x86_64",),default="x86_64")
+    n.add_argument("--output",required=True)
     t = s.add_parser("start", help="original reviewed new project start")
     for v in ("review", "review-sha256", "directory"):
         t.add_argument("--" + v, required=True)
@@ -248,8 +256,8 @@ def main():
     if args[:1]==["setup"]:
         return setup(args[1:])
     if args in (["-h"],["--help"]):
-        print("bindlang setup --directory DIR [--version legacy|current|current-flow]\n"
-              "current-flow requires an explicit verified current --base-learning; default remains current.\n",flush=True)
+        print("bindlang setup --directory DIR [--version legacy|current|current-flow|current-unified-525]\n"
+              "current-flow and current-unified-525 require their explicit verified predecessor --base-learning; default remains current.\n",flush=True)
     a = parser().parse_args()
     if a.action == "context":
         if a.context or bool(a.locator) != bool(a.pin):
@@ -291,10 +299,12 @@ def main():
                 return refuse("original legacy library helper accepts only --text-source")
         else:
             path = ROOT / CURRENT_CATALOG
-            helper = path / "public-libraries-current.py"
+            unified = toolset=="current-unified-525"
+            helper = path / ("public-libraries-unified-525.py" if unified else "public-libraries-current.py")
+            expected_helper = 'e7f8c9b264d4fd80025bedc3f30fd4ac810ee2122a92d40e24a0e8c591fda522' if unified else CURRENT_LIBRARY_HELPER_SHA
             manifest = path / "catalog-pure-values.json"
             code = capture(helper, 1024*1024)
-            if hashlib.sha256(code).hexdigest() != CURRENT_LIBRARY_HELPER_SHA or hashlib.sha256(capture(manifest, 65536)).hexdigest() != CURRENT_CATALOG_SHA:
+            if hashlib.sha256(code).hexdigest() != expected_helper or hashlib.sha256(capture(manifest, 65536)).hexdigest() != CURRENT_CATALOG_SHA:
                 return refuse("exact reviewed current library helper/catalog differs; no fallback")
             # The original helper owns its actual CLI identity guard and
             # all real dependency/approval checks (unsupported identities are refused).
@@ -314,6 +324,13 @@ def main():
                             "--library-dir", a.library_dir or info["library_dir"]]
                     + flags(a, ("text-source", "module-manifest", "rules-text", "directory", "review",
                                 "library-lock", "package", "version", "entry")))
+    if a.action == "compile":
+        if toolset!="current-unified-525" or a.locator or a.pin or c.get("locator") or c.get("pin") :
+            return refuse("detached compile requires explicit unified525 context without locator/Pin overrides",code="E_SCOPE")
+        # No native release/approval assertion; original detached compiler owns admission.
+        if a.opt not in ("O0","O2"):
+            return refuse("only actually reviewed O0/O2 in this initial source route",code="E_SCOPE")
+        return call(base + ["--source", a.source, "--attestation",info["attestation"],"--attestation-sha256",info["attestation_sha256"],"-O",a.opt[1:],"--target",a.target,"-o",a.output])
     if a.action == "start":
         return call(base + flags(a, ("review", "review-sha256", "directory")) + ["--accept-reviewed-rules"] + (["--module-review"] if a.module_review else []))
     loc, pin = a.locator or c.get("locator"), a.pin or c.get("pin")
