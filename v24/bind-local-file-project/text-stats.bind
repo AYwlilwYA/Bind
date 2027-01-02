@@ -1,0 +1,20 @@
+use("Bind.Config.Input@1::read_text", "read_input")
+use("Bind.Std@9::json.encode", "encode_report")
+use("Bind.IO.OutputCursor@1::write_text", "write_report")
+
+def summarize() -> Type({"sum":{"Error":"text","Ok":{"record":{"bytes":"i64","newlines":"i64","written":"i64"}}}}):
+    match read_input(chunk_size=4096, limit=65536):
+        case Exit("Error", read_error):
+            return variant({"sum":{"Error":"text","Ok":{"record":{"bytes":"i64","newlines":"i64","written":"i64"}}}}, "Error", "input")
+        case Exit("Ok", original):
+            data = primitive("text_bytes", original)
+            total = len(data)
+            index = 0
+            lines = 0
+            while index < total:
+                if get(data, index) == 10:
+                    lines = lines + 1
+                index = index + 1
+            result = encode_report(value={"bytes":total,"newlines":lines})
+            written = write_report(text=result)
+            return variant({"sum":{"Error":"text","Ok":{"record":{"bytes":"i64","newlines":"i64","written":"i64"}}}}, "Ok", {"bytes":total,"newlines":lines,"written":written})

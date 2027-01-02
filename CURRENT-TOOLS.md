@@ -18,6 +18,7 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 | 改函数参数、同步所有真实调用 | [同图签名小提交](v24/bind-signature-reproposal-guide/README.zh-CN.md)：三模块 add 增参及三处明确类型映射真正接受；静态足迹冲突拒绝，不复用旧签名草案 |
 | 检查不同节点修改是否冲突业务意图 | [真实同图独立影响对照](v24/bind-semantic-collaboration-impact/README.zh-CN.md)：旧门禁全通过仍查出 q110 的错误值，不提交候选 |
 | 多个 AI 同时修改同一张图 | [同图小提交与冲突处理](v24/bind-g03-same-graph/README.zh-CN.md)：真实三模块工程已接受 r3，独立节点经重新提案与完整 Gate 接纳，旧 Pin 或被修改节点的旧指纹被拒；也可使用[只读重提案助手](v24/bind-reproposal-guide/README.zh-CN.md)，目前不是自动合并 |
+| 从公开源码创建可编辑的文件图工程 | [文件图初学教程](v24/bind-local-file-project/README.zh-CN.md)：JSON/文本统计/CSV三类文件图同一原Store/CAS、小提交，原独立规则与实际新输出，独立有限本机入口非默认或正式native |
 | 从公开源码实际读写 JSON 文件 | [独立本机文件工具教程](v24/bind-public-local-file-core/README.zh-CN.md)：真实原 cursor、独立 checked IR 与五条规则先验算，再明确 grant 发布有限新输出；两次源码从零构建同 ELF，非正式 Store/通用 IO |
 | 检查当前工程是否能真实读写文件 | [文件能力前置诊断](v24/bind-g10-file-preflight/README.zh-CN.md)：原三种公开工具真实核验为纯值路线，正式有限 CSV 工程原查询确认需逐次明确 grant，不代表已取得权限 |
 | 文件处理、C 静态函数和编译内部性能的扩展研究 | [真实跨块 CSV 文件路线](v24/bind-g10-io-edge/FILE-IO-ENTRY-FUTURE.zh-CN.md) · [有限 C 静态叶函数与反向生成](v24/bind-v188-static-typed-leaf/TYPED-LEAF-STATUS.zh-CN.md) · [图转换局部索引](v24/bind-direct-wire-index-research/README.zh-CN.md)；不是默认工具集成 |

@@ -1,0 +1,48 @@
+use("Bind.Config.Input@1::read_text", "read_input")
+use("Bind.Std@9::csv.parse_utf8", "parse_csv")
+use("Bind.Std@9::text.parse_i64", "parse_qty")
+use("Bind.Std@9::json.encode", "encode_report")
+use("Bind.IO.OutputCursor@1::write_text", "write_report")
+
+def failed(reason:text) -> Type({"sum":{"Error":"text","Ok":{"record":{"count":"i64","total":"i64","written":"i64"}}}}):
+    return variant({"sum":{"Error":"text","Ok":{"record":{"count":"i64","total":"i64","written":"i64"}}}}, "Error", reason)
+
+def summarize() -> Type({"sum":{"Error":"text","Ok":{"record":{"count":"i64","total":"i64","written":"i64"}}}}):
+    match read_input(chunk_size=4096, limit=65536):
+        case Exit("Error", read_error):
+            return failed("input")
+        case Exit("Ok", data):
+            match parse_csv(bytes=primitive("text_bytes", data), limit=65536):
+                case Exit("Error", parse_error):
+                    return failed("csv")
+                case Exit("Ok", rows):
+                    if len(rows) == 0:
+                        return failed("header")
+                    header = get(rows, 0)
+                    if len(header) != 2:
+                        return failed("header")
+                    if get(header, 0) != "sku" or get(header, 1) != "quantity":
+                        return failed("header")
+                    index = 1
+                    total = 0
+                    seen = typed_record({"map":"bool"}, {})
+                    while index < len(rows):
+                        row = get(rows, index)
+                        if len(row) != 2:
+                            return failed("row")
+                        sku = get(row, 0)
+                        if sku == "" or has(seen, sku):
+                            return failed("sku")
+                        seen = put(seen, sku, True)
+                        match parse_qty(value=get(row, 1)):
+                            case Exit("Error", quantity_error):
+                                return failed("quantity")
+                            case Exit("Ok", qty):
+                                if qty < 0 or qty > 1000000:
+                                    return failed("quantity")
+                                total = total + qty
+                        index = index + 1
+                    count = len(rows) - 1
+                    result = encode_report(value={"count":count,"total":total})
+                    written = write_report(text=result)
+                    return variant({"sum":{"Error":"text","Ok":{"record":{"count":"i64","total":"i64","written":"i64"}}}}, "Ok", {"count":count,"total":total,"written":written})
