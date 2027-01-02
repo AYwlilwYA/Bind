@@ -1,0 +1,5 @@
+relation minimum-i64
+reference "Independent draft syntax boundary only."
+domain price=-9223372036854775808..-9223372036854775808, tier=1..1
+when true
+must result >= -9223372036854775808

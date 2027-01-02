@@ -40,7 +40,7 @@ def main(a: i64, b: i64) -> i64:
 | 我想做什么 | 入口 |
 | --- | --- |
 | 第一次写程序 | [零基础教程](LEARN.zh-CN.md) |
-| 让 AI 维护现有程序图 | [AI 图优先指南](AI-START.md) · [机器可读路线](AI-ROUTES.json) |
+| 让 AI 维护现有程序图 | [AI 图优先指南](AI-START.md) · [快速查图](v24/bind-graph-guide/AI-QUICK.json) · [机器可读路线](AI-ROUTES.json) |
 | 直接查节点、改表达式、同步函数调用 | [真实图操作练习](EXAMPLES.zh-CN.md) |
 | 图形工作台：查看、编辑、只读分支 | [同一工具的图工作台](STUDIO.zh-CN.md) |
 | 查类型、运算、循环、库 | [语言速查](LANGUAGE-REFERENCE.md) |

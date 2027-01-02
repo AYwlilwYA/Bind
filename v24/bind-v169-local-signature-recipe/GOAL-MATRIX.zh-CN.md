@@ -155,3 +155,7 @@
 
 - G02/G03/G05/G13：[统一图形工作台](../../STUDIO.zh-CN.md)实测签名61/复制72/比较47/导航41/分支18（合计239次 HTTP/CLI），分别通过实际 JavaScript 模拟 DOM，并以统一 learn.py tool-info 的真实输出另启两种工作台。无浏览器渲染或新正式安装声明。
 - G04/G06：[累计流程诊断源码](../bind-v180-source-local-flow-reference/README.zh-CN.md)在真公开 V179 基础上实际复验既有 G04（26次）与 G06（16次）。两个七模块、两库项目旧15项数值相同，六例独立流程分别 MATCH 与 CONFLICT，源/IR 事件一致；截断 UNKNOWN，旧 Pin/错误目标拒绝。只读观察非自动修复或全域证明。
+
+- G02/G03/G04：新增[AI 快速查图工具](../bind-graph-guide/README.zh-CN.md)，25次实际外层命令五模块图中比较、表达式、逐调用同步，另六组只读查询原 CLI 字节一致；[可读关系草案](../bind-relation-draft-research/README.zh-CN.md)37次实际外层命令，五个原公开请求字节不变，八个实际关系观察56对源/IR 跨边界；不替用户批准。V180 后继公开流程/关系真实重投影均再次通过（G06 16、G04 26及原 Studio 构造），517 文件仍精确。
+
+- G09/G11/G12：[跨平台目标对象](../bind-v181-cross-platform-boundary/README.zh-CN.md)真实 LLVM 19.1.7 产生 Windows x64 COFF、Linux/Android AArch64 ELF，与 Linux x64 实际24例+4错误控制区别；24次实际 libclang 跨目标 AST 显示 Windows LLP64 不兼容 LP64。后续[Windows 栈展开](../bind-v182-windows-unwind-research/README.zh-CN.md)O0四框/O2根，由 LLVM 生成真实 .pdata/.xdata，独立核对556个可达机器指令、13返回、4调用和10错误拒绝；未真实Windows执行/系统展开/SDK，不是正式多平台能力。

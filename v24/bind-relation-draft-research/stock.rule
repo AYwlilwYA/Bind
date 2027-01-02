@@ -1,0 +1,5 @@
+relation stock-conservation
+reference "Independent fictional inventory rule: when request is nonnegative and at most available, returned remaining plus request equals original available."
+domain available=1..5, requested=1..3
+when requested <= available
+must result + requested == available

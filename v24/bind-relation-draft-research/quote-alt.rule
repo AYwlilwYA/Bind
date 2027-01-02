@@ -1,0 +1,5 @@
+relation quote-no-markup
+reference "Independent fictional business rule: discounted quote is nonnegative and must not exceed original listed price."
+domain price=38..42, tier=1..2
+when true
+must 0 <= result and result <= price

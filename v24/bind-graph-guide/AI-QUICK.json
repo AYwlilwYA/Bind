@@ -1,0 +1,123 @@
+{
+  "schema": "bind-graph-first-quick-routes-v1",
+  "scope": "Optional read-only query shortcuts for actual normal source-local workspaces. Actual output, capability, type check, independent Gate and CAS govern. No installation or permission claims.",
+  "rule": "Accepted graph with stable identities is authoritative, not its text projection, SQLite or whole JSON. New text is only a draft until accepted.",
+  "tools": [
+    "python3",
+    "-I",
+    "-S",
+    "-B",
+    "learn.py",
+    "--directory",
+    "{ACTUAL_LEARNING_DIRECTORY}",
+    "tool-info"
+  ],
+  "path": "tool-info.bind_executable is the actual absolute BIND. Use actual accepted locator and current Pin, never guessed paths or the Bash builtin.",
+  "query_prefix": [
+    "python3",
+    "-I",
+    "-S",
+    "-B",
+    "v24/bind-graph-guide/graph-guide.py",
+    "--bind",
+    "{BIND}",
+    "--locator",
+    "{LOC}",
+    "--pin",
+    "{PIN}"
+  ],
+  "query_suffix": {
+    "discover_operations": [
+      "ops"
+    ],
+    "definition_page": [
+      "defs",
+      "--cursor",
+      "{ACTUAL_CURSOR_OR_0}"
+    ],
+    "find_comparison": [
+      "find",
+      "{DEF}",
+      "{\"op\":\"prim\",\"name\":\"lt\"}"
+    ],
+    "one_node": [
+      "node",
+      "{NODE}"
+    ],
+    "compare_template": [
+      "operator",
+      "{NODE}"
+    ],
+    "expression_template": [
+      "expression",
+      "{NODE}"
+    ],
+    "ports": [
+      "ports",
+      "{DEF}"
+    ],
+    "callers": [
+      "refs",
+      "{DEF}"
+    ],
+    "private_add_parameter": [
+      "signature-add",
+      "{DEF}",
+      "{NEW_PORT_NAME}",
+      "{SCALAR_TYPE}",
+      "{DISPLAY_INDEX}",
+      "--body-node",
+      "{OPTIONAL_ACTUAL_BODY_NODE}"
+    ]
+  },
+  "query_usage": "Prefix plus exactly one suffix. Omit the two optional --body-node tokens if not replacing an explicit body leaf. Each result is original JSON. Use next_cursor until null. Select a unique actual node, or ask if business intent is ambiguous. No edit template means stop. Do not assume every operation is supported.",
+  "templates": {
+    "operator": "operator_edit_supported must be true; fill request_template.new_operator from actual allowed_operators",
+    "expression": "fill replace_expression.request_template.value with explicit canonical expression of same exact root type; target ports from actual ports query",
+    "signature_add": "request_template includes exact complete bindings and draft hash; fill every bindings[].value from explicit independently justified scalar literal or actual caller formal shown in binding_choices. Do not infer literals or sources, change scope, or omit callsites"
+  },
+  "preview": [
+    "{BIND}",
+    "project",
+    "source-local",
+    "preview",
+    "--locator",
+    "{LOC}",
+    "--local-pin",
+    "{PIN}",
+    "--request-file",
+    "{MINIMAL_FILLED_EDIT}"
+  ],
+  "verify": "Original preview is not approval or acceptance. Static checks don't prove business behavior. Review actual candidate and independent rules; unknown inputs remain unknown.",
+  "commit_after_explicit_approval_only": [
+    "{BIND}",
+    "project",
+    "source-local",
+    "commit",
+    "--locator",
+    "{LOC}",
+    "--local-pin",
+    "{PIN}",
+    "--request-file",
+    "{SAME_EDIT}",
+    "--preview-token",
+    "{ACTUAL_PREVIEW.preview_token}",
+    "--next-pin",
+    "{NEW_PIN_PATH}"
+  ],
+  "run": [
+    "{BIND}",
+    "project",
+    "source-local",
+    "run",
+    "--locator",
+    "{LOC}",
+    "--local-pin",
+    "{NEW_ACCEPTED_PIN}",
+    "--args-text",
+    "{INPUT_DATA_FILE}"
+  ],
+  "success": "Confirm original committed receipt and actual newly written Pin. Use new Pin only when accepted, not preview or ambiguous head. E_STALE: obtain verified current head. E_VALIDATOR: keep old accepted head and do not change rules automatically. Unconfirmed commit: recover read-only; never blind retry.",
+  "guide": "README.zh-CN.md",
+  "original_full_routes": "../../AI-ROUTES.json"
+}

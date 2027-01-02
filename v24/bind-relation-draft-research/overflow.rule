@@ -1,0 +1,5 @@
+relation overflow-observation
+reference "Independent arithmetic bound for a permitted example; overflowing program input is unobserved, not a relation pass."
+domain price=9223372036854775806..9223372036854775807, tier=1..1
+when true
+must result >= price
