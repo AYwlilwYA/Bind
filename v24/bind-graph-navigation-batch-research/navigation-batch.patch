@@ -1,0 +1,60 @@
+--- a/source_local_workspace.py
++++ b/source_local_workspace.py
+@@ -192,6 +192,33 @@
+  def close(self):
+   os.close(self.fd);os.close(self.parent)
+ 
++def navigation_batch(snap,req,selected,read_one,watch,need,canonical):
++ # This is only invoked after the original Project has authenticated the
++ # current head, the locator's historical r1 Gate and original origin/pins.
++ # No cached verdict, no query substitution, no new write or approval path.
++ need(type(req)is dict and set(req)=={'relation','requests','max_bytes'} and req['relation']=='standard-navigation-batch','E_INPUT','exact navigation batch request')
++ budget=req['max_bytes'];requests=req['requests']
++ need(type(budget)is int and 512<=budget<=65536,'E_BUDGET','bounded whole navigation result')
++ need(type(requests)is list and 2<=len(requests)<=3,'E_INPUT','two or three original read-only navigation requests')
++ watch()
++ baseline=canonical(snap);seen=set();results=[]
++ for item in requests:
++  need(type(item)is dict and item.get('relation')in ('standard-ports','standard-refs','node'),'E_SCOPE','navigation batch only permits original ports/refs/node')
++  key='node_id' if item['relation']=='node' else 'definition_id'
++  need(set(item)in ({'relation',key},{'relation',key,'max_bytes'})and type(item.get(key))is str and 0<len(item[key])<=512,'E_INPUT','exact navigation selector')
++  limit=item.get('max_bytes',65536)
++  need(type(limit)is int and 512<=limit<=65536,'E_BUDGET','bounded individual navigation result')
++  identity=canonical(item);need(identity not in seen,'E_INPUT','duplicate navigation request');seen.add(identity)
++  # No successful prefix leaks when any later query, budget or watcher fails.
++  watch();answer=read_one(snap,item)
++  need(canonical(snap)==baseline,'E_STALE','navigation query changed selected snapshot')
++  need(type(answer)is dict and answer.get('ok')is True and canonical(answer.get('program'))==canonical(selected),'E_PIN','original navigation receipt current Pin differs')
++  need(len(canonical(answer))+1<=limit,'E_BUDGET','individual navigation result exceeds limit')
++  results.append(answer);watch()
++  need(len(canonical({'ok':True,'program':selected,'relation':'standard-navigation-batch','results':results}))+1<=budget,'E_BUDGET','whole navigation receipt exceeds limit; no partial result')
++ watch()
++ return {'ok':True,'program':selected,'relation':'standard-navigation-batch','results':results}
++
+ def invoke(a,*,root,cli,get_flat_project,read_json,pin_validate,need,publish_files,reviewed=None):
+  from source_core_build import build,raw,exact_file,canonical,digest
+  import re
+@@ -427,6 +454,11 @@
+   else:args=parse(rows[argpath][0])if argpath else None
+   req=parse(rows[reqpath][0])if reqpath else None
+   impact_cases=parse(rows[impactpath][0])if impactpath else None
++  navigation_batch_requested=action=='query' and type(req)is dict and req.get('relation')=='standard-navigation-batch'
++  if navigation_batch_requested:
++   need(cap is None and not recovery and (own_graph or type(profile)is LocalProfile),'E_SCOPE','exact normal read-only source-local navigation only')
++   q=exact_file(cli.parent/'source_local_workspace.py');need(Path(__file__).resolve()==q,'E_ENGINE','exact active navigation workspace module')
++   add_capture(rows,[q for q in (cli,q)if q not in rows]);unchanged(rows)
+   graph_ops=None;find_ops=None;dev_ops=None
+   dependency_ops=None
+   if not own_graph and action=='query' and type(req)is dict and req.get('relation')=='standard-affected-definitions':
+@@ -637,7 +669,10 @@
+     arg_receipt={'args_raw_sha256':bh(rows[argpath][0]),'args_sha256':digest(args)}if args_text_path is None else {'args_input_format':'bind-readable-args-v1','args_text_raw_sha256':bh(rows[argpath][0]),'args_canonical_json_sha256':bh(canonical(args)),'args_sha256':digest(args)}
+     result={'ok':True,'program':selected,'core':x,**arg_receipt,'host_granted':False}
+    elif action=='query':
+-    if own_graph:result=own_query(snap,req)
++    if navigation_batch_requested:
++     need(p.readonly is True and p.db.execute('PRAGMA query_only').fetchone()==(1,),'E_SCOPE','actual original read-only navigation Project required')
++     result=navigation_batch(snap,req,selected,own_query if own_graph else locked.query,watch,need,canonical)
++    elif own_graph:result=own_query(snap,req)
+     elif dependency_ops is not None:
+      need(p.readonly is True and p.db.execute('PRAGMA query_only').fetchone()==(1,),'E_SCOPE','actual original readonly project required');watch()
+      result=dependency_ops.query(snap,req);watch()

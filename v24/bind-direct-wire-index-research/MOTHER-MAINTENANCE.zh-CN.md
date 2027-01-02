@@ -35,3 +35,5 @@
 当前旧根代理每个 `graph` 查询只启动一次真正的 `project source-local query` 并传实际 Pin，返回体小但原 workspace 查询路径前后各做 head 验证，另有原 historical anchor 的 head。own-graph 原验证、多次 direct wire/registry/inverse 及全表扫描仍发生。原历史同118定义 profile 中，一次查询的24.223秒自身统计里4次 wire 累计19.307秒、3次 head 累计18.983秒（相互嵌套，不相加）；另一个实际独立候选 Mother profile 查询逻辑自身累计0.104秒，完整验证仍占主要部分。上述是历史或独立候选的实测 profile，不把全部当前旧根27秒精确归因。
 
 已有独立索引候选在两个分别真实接受的118定义工程对照：query 四对中位16.445→10.165秒、preview 三对42.917→21.708秒、commit一对100.788→36.360秒，原 Gate/IR/哈希与逆转换检查保持。还没接入本次实际旧图；候选和旧引擎 Pin 不互换。下一阶段可先尝试同一真实只读、完整认证快照内的少量有界多查询，末尾仍复核原 head、引擎、DB/Pin。不能省去身份或授权验证来换速度。原 `affected` 的 own-graph relation 目前不允许，未来需从实际 `local_graph_origin` 及稳定身份核对全拥有范围，而不是伪装应用库锁。尚未实现新批量或新传递索引。
+
+[一次认证查询多个局部图对象的源码候选](../bind-graph-navigation-batch-research/README.zh-CN.md) 已有纯fixture 2正14负，原实际旧工具 E_SCOPE，未物化/注册/大图实跑；不报告提速。它不是本图的当前可用命令。
