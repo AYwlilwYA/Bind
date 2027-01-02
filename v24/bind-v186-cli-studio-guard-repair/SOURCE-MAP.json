@@ -1,0 +1,466 @@
+{
+  "schema": "bind-v186-public-source-integration-repair-map-v1",
+  "status": "SOURCE_PROVENANCE_ONLY_NOT_FORMAL_INSTALL",
+  "observed_public_git_commit": "d95349541c36d0cfb510a8992dce548bcba1b0c8",
+  "observed_public_git_tree": "1577b68d7ea264deeed97cee9452563ca00698e5",
+  "source_overlay_rows": [
+    {
+      "target": "bind-public-cli-release-v186-next/bind",
+      "sha256": "8c11a275dcf11eaaeb93aabf6e61d23d53a8b77d8c2f37dc2ba6d1220d4ad01f",
+      "bytes": 306966,
+      "mode": "0o755",
+      "git_blob": "b339d27789f13fadb015d387c0f9ab1a61a73812",
+      "already_public_paths": [],
+      "proposed_public_path": "v24/bind-v186-cli-studio-guard-repair/source-overlay/bind"
+    },
+    {
+      "target": "bind-public-cli-release-v186-next/ordinary_graph_development.py",
+      "sha256": "4de0c9f4ffb920983ce18adbfea6c4294da25f3cde35bf4bf85a09ad94de183b",
+      "bytes": 70999,
+      "mode": "0o644",
+      "git_blob": "5b69b6c6e7ab7957d964d9f24cbf2c61a4651149",
+      "already_public_paths": [
+        {
+          "path": "v24/bind-v175-private-port-display/current-v175-source-overlay/ordinary_graph_development.py",
+          "git_mode": "100644"
+        },
+        {
+          "path": "v24/bind-v178-unified-source-local/current-v178-source-overlay/ordinary_graph_development.py",
+          "git_mode": "100644"
+        }
+      ]
+    },
+    {
+      "target": "bind-public-cli-release-v186-next/ordinary_project_branch.py",
+      "sha256": "9f5e0677f7da157d9a741930caafe2d12f92064c7c3b5c6ee1f09b5190d51839",
+      "bytes": 31845,
+      "mode": "0o644",
+      "git_blob": "e885b733acd6f0adf8ff973928cfd91e35f185c1",
+      "already_public_paths": [
+        {
+          "path": "v24/bind-v176-source-local-branch/current-v176-source-overlay/ordinary_project_branch.py",
+          "git_mode": "100644"
+        }
+      ]
+    },
+    {
+      "target": "bind-public-cli-release-v186-next/ordinary_project_impact.py",
+      "sha256": "51ec6dede31f3814fd1d3581150370a892eb064a93296ec2a99b89d2ac02c933",
+      "bytes": 14536,
+      "mode": "0o644",
+      "git_blob": "1bc9158e660e184ec702c6528cf6b4296779d3a6",
+      "already_public_paths": [
+        {
+          "path": "v24/bind-v175-private-port-display/current-v175-source-overlay/ordinary_project_impact.py",
+          "git_mode": "100644"
+        },
+        {
+          "path": "v24/bind-v178-unified-source-local/current-v178-source-overlay/ordinary_project_impact.py",
+          "git_mode": "100644"
+        }
+      ]
+    },
+    {
+      "target": "bind-public-cli-release-v186-next/ordinary_readable_run.py",
+      "sha256": "3b782afe0e86ab62943711a5a673aa469d682afc1d8718536e4b0f8547c69caa",
+      "bytes": 11845,
+      "mode": "0o644",
+      "git_blob": "388fe7336003f06e66ed0a8a5c20bf24a5bacb8d",
+      "already_public_paths": [
+        {
+          "path": "v24/bind-v183-source-local-reviewed-order-commit/current-v183-source-overlay/ordinary_readable_run.py",
+          "git_mode": "100644"
+        }
+      ]
+    },
+    {
+      "target": "bind-public-cli-release-v186-next/package_source_receive.py",
+      "sha256": "cb9d5a5ac4b75405cfb42decdcc6ae8e928b94a7ba15cee77bbdceb02636eee9",
+      "bytes": 5762,
+      "mode": "0o644",
+      "git_blob": "f6702e6ac0b1f4e3632866f11036fde47268ece4",
+      "already_public_paths": [
+        {
+          "path": "v24/bind-v177-package-source-receive/current-v177-source-overlay/package_source_receive.py",
+          "git_mode": "100644"
+        }
+      ]
+    },
+    {
+      "target": "bind-public-cli-release-v186-next/project_multifile_catalogue.py",
+      "sha256": "87ba80cd756d35d9643e2e39ca0fefde375f7353c80fcd6327c6c1ab234b0cf1",
+      "bytes": 7402,
+      "mode": "0o644",
+      "git_blob": "a6d82c3199fc56b9544ffd25bbfc4c2687147b99",
+      "already_public_paths": [
+        {
+          "path": "v24/bind-v172-multifile-typed-locals/current-v172-source-overlay/project_multifile_catalogue.py",
+          "git_mode": "100644"
+        }
+      ]
+    },
+    {
+      "target": "bind-public-cli-release-v186-next/project_multifile_text.py",
+      "sha256": "90a0f52cf478c1ab5a5b45cd313a8ddc8bda195effb761052101eb95dae26565",
+      "bytes": 37141,
+      "mode": "0o644",
+      "git_blob": "3cd4c782a0f8044890917bc503ee77839ca7703b",
+      "already_public_paths": [
+        {
+          "path": "v24/bind-v172-multifile-typed-locals/current-v172-source-overlay/project_multifile_text.py",
+          "git_mode": "100644"
+        }
+      ]
+    },
+    {
+      "target": "bind-public-cli-release-v186-next/project_quickstart.py",
+      "sha256": "29c5db2ffaaa1538bf15da491fa33ec61356fa0d481354f42110ebda2d1041ea",
+      "bytes": 77123,
+      "mode": "0o644",
+      "git_blob": "a1e1648867ac1a1d3f1ce151b8b8c356fd83051a",
+      "already_public_paths": [
+        {
+          "path": "v24/bind-v183-source-local-reviewed-order-commit/current-v183-source-overlay/project_quickstart.py",
+          "git_mode": "100644"
+        }
+      ]
+    },
+    {
+      "target": "bind-public-cli-release-v186-next/source_local_branch.py",
+      "sha256": "5ee2679c914a4fd8a7412fb4b09c5b0115f715411f4c46d5577d7cf165cc3e64",
+      "bytes": 5865,
+      "mode": "0o644",
+      "git_blob": "77b4202c317c25af0e615b105903325d2810b6ea",
+      "already_public_paths": [
+        {
+          "path": "v24/bind-v176-source-local-branch/current-v176-source-overlay/source_local_branch.py",
+          "git_mode": "100644"
+        }
+      ]
+    },
+    {
+      "target": "bind-public-cli-release-v186-next/source_local_flow.py",
+      "sha256": "4314ef4c10a90c087ee4b161fa04e91c01dc4b2c73f2a433061266a994031c04",
+      "bytes": 13594,
+      "mode": "0o644",
+      "git_blob": "a7202c57a0bf4c100527d8bb98b718f02f6b461f",
+      "already_public_paths": [
+        {
+          "path": "v24/bind-v183-source-local-reviewed-order-commit/current-v183-source-overlay/source_local_flow.py",
+          "git_mode": "100644"
+        }
+      ]
+    },
+    {
+      "target": "bind-public-cli-release-v186-next/source_local_flow_commit.py",
+      "sha256": "ea907bd9c6ce29bf5ebdd8c0a471b691781fff94c931a1238a16762871758f07",
+      "bytes": 7093,
+      "mode": "0o644",
+      "git_blob": "7160d345437c32de7f171162e2982dff6b309c40",
+      "already_public_paths": [
+        {
+          "path": "v24/bind-v183-source-local-reviewed-order-commit/current-v183-source-overlay/source_local_flow_commit.py",
+          "git_mode": "100644"
+        }
+      ]
+    },
+    {
+      "target": "bind-public-cli-release-v186-next/source_local_flow_repair.py",
+      "sha256": "e36d1325a5456319d95023c8c112afd8b8c7b854683f9b85e095e978f0ba803c",
+      "bytes": 9855,
+      "mode": "0o644",
+      "git_blob": "28b16965f742261e16723c836b9af8d7668f4e37",
+      "already_public_paths": [
+        {
+          "path": "v24/bind-v183-source-local-reviewed-order-commit/current-v183-source-overlay/source_local_flow_repair.py",
+          "git_mode": "100644"
+        }
+      ]
+    },
+    {
+      "target": "bind-public-cli-release-v186-next/source_local_multimodule.py",
+      "sha256": "7377908209d00c8230d5d9ff5c24bb5a3606414c4a32e9ea74bfcdf98c89862f",
+      "bytes": 14963,
+      "mode": "0o644",
+      "git_blob": "ec5b0017915893183935ee7bbea7afb63c1b7e07",
+      "already_public_paths": [
+        {
+          "path": "v24/bind-v172-multifile-typed-locals/current-v172-source-overlay/source_local_multimodule.py",
+          "git_mode": "100644"
+        }
+      ]
+    },
+    {
+      "target": "bind-public-cli-release-v186-next/source_local_own_graph.py",
+      "sha256": "f6ef2a8f217331bf4c89a2bd78e68988e24a536bf9871763bdcf19225ad817c5",
+      "bytes": 12198,
+      "mode": "0o644",
+      "git_blob": "8b53c1b9db1dfee753da94f8abd9110cba22b48c",
+      "already_public_paths": [
+        {
+          "path": "v24/bind-v172-multifile-typed-locals/current-v172-source-overlay/source_local_own_graph.py",
+          "git_mode": "100644"
+        }
+      ]
+    },
+    {
+      "target": "bind-public-cli-release-v186-next/source_local_relation.py",
+      "sha256": "d9e3a06813c3dc86f9d765e8e2e32f3d76ab6904613e84fc057e488ffc5c4932",
+      "bytes": 9043,
+      "mode": "0o644",
+      "git_blob": "6acf79598056840a53a8d25b1250b5585ea8203f",
+      "already_public_paths": [
+        {
+          "path": "v24/bind-v179-source-local-finite-relation/current-v179-source-overlay/source_local_relation.py",
+          "git_mode": "100644"
+        }
+      ]
+    },
+    {
+      "target": "bind-public-cli-release-v186-next/source_local_wal_read_guard.py",
+      "sha256": "12959be25c110c8f3f07d564a37215b5d0b874756f6c2f9a1b2e5cb3787d9e83",
+      "bytes": 3043,
+      "mode": "0o644",
+      "git_blob": "fff959396b3906b5e85e1773cce66cb8525621e1",
+      "already_public_paths": [
+        {
+          "path": "v24/bind-v183-source-local-reviewed-order-commit/current-v183-source-overlay/source_local_wal_read_guard.py",
+          "git_mode": "100644"
+        }
+      ]
+    },
+    {
+      "target": "bind-public-cli-release-v186-next/source_local_workspace.py",
+      "sha256": "d390130cd214258584bf94099534085c99f7563550a29e6b60e9ee0333db5b1e",
+      "bytes": 70826,
+      "mode": "0o644",
+      "git_blob": "68e767e10d77f05952fa99069ebc0ca765b758ce",
+      "already_public_paths": [
+        {
+          "path": "v24/bind-v183-source-local-reviewed-order-commit/current-v183-source-overlay/source_local_workspace.py",
+          "git_mode": "100644"
+        }
+      ]
+    },
+    {
+      "target": "bind-public-cli-release-v186-next/studio.py",
+      "sha256": "839c3cad0c041e8470efe6b256c5455bc95c9ae16cad71ed457a3abccb2e1090",
+      "bytes": 139604,
+      "mode": "0o644",
+      "git_blob": "d56a126d7854d5a5f2b31bef538b8132bd12315d",
+      "already_public_paths": [],
+      "proposed_public_path": "v24/bind-v186-cli-studio-guard-repair/source-overlay/studio.py"
+    }
+  ],
+  "retained_verified_C_source_anchors": [
+    {
+      "path": "bind-public-cli-release-v169-next/c_closed_callback_project_cli.py",
+      "sha256": "fb7d6c3c197c6761c798bee7533f9a375f95b6a33ab747be41267d325eb9865a",
+      "git_blob": "d19be7abef0d4cd0983b80947171db6105ca48b7",
+      "already_public_paths": [
+        {
+          "path": "v24/bind-v169-c-callback-local-rebind/source-overlay/bind-public-cli-release-v169-next/c_closed_callback_project_cli.py",
+          "git_mode": "100644"
+        }
+      ]
+    },
+    {
+      "path": "bind-public-cli-release-v169-next/c_embedded_array_cli.py",
+      "sha256": "7e7e2c2df6f03f7099ea4488e7975f142cfe7eea79fa5836fa4efc66f482e94f",
+      "git_blob": "e5c21283bfa0c3e94b8cd22c484dba6ee01ebc7b",
+      "already_public_paths": [
+        {
+          "path": "v24/bind-v167-c-partial-initializers/source-overlay/bind-public-cli-release-v167-next/c_embedded_array_cli.py",
+          "git_mode": "100644"
+        }
+      ]
+    },
+    {
+      "path": "bind-public-cli-release-v169-next/language_translation.py",
+      "sha256": "09f562d503bc0d416aa842038c1bc761f156673a965961e5a951ab2f00901107",
+      "git_blob": "064763e30493a0d3517988489c2c6359c4747cde",
+      "already_public_paths": [
+        {
+          "path": "v24/bind-v169-c-callback-local-rebind/source-overlay/bind-public-cli-release-v169-next/language_translation.py",
+          "git_mode": "100644"
+        }
+      ]
+    },
+    {
+      "path": "bind-public-cli-release-v169-next/standard_language_translation.py",
+      "sha256": "8dfd3040c8d3cc71375fba687ade8917bdc1be9492e2e9924eee23801a163112",
+      "git_blob": "8ea7dd1620f8192b2c8ab6a45c967915c43d713e",
+      "already_public_paths": [
+        {
+          "path": "v24/bind-v169-c-callback-local-rebind/source-overlay/bind-public-cli-release-v169-next/standard_language_translation.py",
+          "git_mode": "100644"
+        }
+      ]
+    },
+    {
+      "path": "bind-c-closed-callback-project-v169/clang_meta.py",
+      "sha256": "48e73315a01c91d9784a01d1e4214d7207b354f3157f8e45c3052858d41a4697",
+      "git_blob": "8c4d2e8d2a8985993400a76391f2238555a20260",
+      "already_public_paths": [
+        {
+          "path": "v24/bind-c-closed-callback-project-v133/clang_meta.py",
+          "git_mode": "100644"
+        },
+        {
+          "path": "v24/bind-c-closed-callback-project-v80/clang_meta.py",
+          "git_mode": "100644"
+        },
+        {
+          "path": "v24/bind-c-structured-control-project-v102/clang_meta.py",
+          "git_mode": "100644"
+        },
+        {
+          "path": "v24/bind-c-structured-control-project-v126/clang_meta.py",
+          "git_mode": "100644"
+        },
+        {
+          "path": "v24/bind-c-structured-control-project-v136/clang_meta.py",
+          "git_mode": "100644"
+        },
+        {
+          "path": "v24/bind-c-structured-switch-project-v81/clang_meta.py",
+          "git_mode": "100644"
+        },
+        {
+          "path": "v24/bind-cpp-pod-project-v112/clang_meta.py",
+          "git_mode": "100644"
+        },
+        {
+          "path": "v24/bind-cpp-pod-project-v76/clang_meta.py",
+          "git_mode": "100644"
+        },
+        {
+          "path": "v24/bind-cpp-pod-project-v79/clang_meta.py",
+          "git_mode": "100644"
+        },
+        {
+          "path": "v24/bind-cpp-pod-project-v95/clang_meta.py",
+          "git_mode": "100644"
+        },
+        {
+          "path": "v24/bind-cpp-pod-project-v97/clang_meta.py",
+          "git_mode": "100644"
+        },
+        {
+          "path": "v24/bind-cpp-role-template-project-v78/clang_meta.py",
+          "git_mode": "100644"
+        },
+        {
+          "path": "v24/bind-cpp-template-project-v77/clang_meta.py",
+          "git_mode": "100644"
+        },
+        {
+          "path": "v24/bind-cpp-template-project-v79/clang_meta.py",
+          "git_mode": "100644"
+        },
+        {
+          "path": "v24/bind-v169-c-callback-local-rebind/source-overlay/bind-c-closed-callback-project-v169/clang_meta.py",
+          "git_mode": "100644"
+        }
+      ]
+    },
+    {
+      "path": "bind-c-closed-callback-project-v169/closed_callback.py",
+      "sha256": "f126916fa07a17e4889ccc8e62b63ed992ecd98fd264262dd5b2abd659c65bd5",
+      "git_blob": "3b3878497b3a1ecac665deacd97123297a16a385",
+      "already_public_paths": [
+        {
+          "path": "v24/bind-v169-c-callback-local-rebind/source-overlay/bind-c-closed-callback-project-v169/closed_callback.py",
+          "git_mode": "100644"
+        }
+      ]
+    },
+    {
+      "path": "bind-c-embedded-array-v167/embedded_c_adapter.py",
+      "sha256": "1b7ee54c99faf4159aed3924c7eaff484ac5684dcd660a188455f0d29323e541",
+      "git_blob": "a92166a00c74d8696fb04234febad006a5773e86",
+      "already_public_paths": [
+        {
+          "path": "v24/bind-c-embedded-array-v72/embedded_c_adapter.py",
+          "git_mode": "100644"
+        },
+        {
+          "path": "v24/bind-v167-c-partial-initializers/source-overlay/bind-c-embedded-array-v167/embedded_c_adapter.py",
+          "git_mode": "100644"
+        }
+      ]
+    },
+    {
+      "path": "bind-c-embedded-array-v167/embedded_c_bridge.py",
+      "sha256": "bf0a2569e30b47e9b7d9942dbc70530dacef622782cd173397c729d43475d654",
+      "git_blob": "eb3e242821930e88700cd5b023a47987e328ea96",
+      "already_public_paths": [
+        {
+          "path": "v24/bind-v167-c-partial-initializers/source-overlay/bind-c-embedded-array-v167/embedded_c_bridge.py",
+          "git_mode": "100644"
+        }
+      ]
+    },
+    {
+      "path": "bind-c-embedded-array-v167/embedded_c_clang.py",
+      "sha256": "9d7c688611fc102a7a92c830d440dff31a5234b163be7280f8c51139bc9bcd82",
+      "git_blob": "4b03938a683a0e5ae50fa9bce2fa2ee52f8b97b2",
+      "already_public_paths": [
+        {
+          "path": "v24/bind-c-embedded-array-v72/embedded_c_clang.py",
+          "git_mode": "100644"
+        },
+        {
+          "path": "v24/bind-v167-c-partial-initializers/source-overlay/bind-c-embedded-array-v167/embedded_c_clang.py",
+          "git_mode": "100644"
+        }
+      ]
+    },
+    {
+      "path": "bind-c-embedded-array-v167/embedded_c_compiler.py",
+      "sha256": "43fcdd74c772a4603eff903c37f26d2cb50a69441aeef78e8cf2c3987cae0368",
+      "git_blob": "2f1bd12517cce4f845d38f77b64bc68d60977af6",
+      "already_public_paths": [
+        {
+          "path": "v24/bind-c-embedded-array-v72/embedded_c_compiler.py",
+          "git_mode": "100644"
+        },
+        {
+          "path": "v24/bind-v167-c-partial-initializers/source-overlay/bind-c-embedded-array-v167/embedded_c_compiler.py",
+          "git_mode": "100644"
+        }
+      ]
+    },
+    {
+      "path": "bind-c-embedded-array-v167/embedded_c_deps.py",
+      "sha256": "3b5fd10267b440dce62b99c18bc92e0081a5394e91c4efbe655b042abedec7c3",
+      "git_blob": "6d8d8de84afd8f0b70309be53e6db9fca6c586b5",
+      "already_public_paths": [
+        {
+          "path": "v24/bind-c-embedded-array-v72/embedded_c_deps.py",
+          "git_mode": "100644"
+        },
+        {
+          "path": "v24/bind-v167-c-partial-initializers/source-overlay/bind-c-embedded-array-v167/embedded_c_deps.py",
+          "git_mode": "100644"
+        }
+      ]
+    },
+    {
+      "path": "bind-c-embedded-array-v167/embedded_c_reverse.py",
+      "sha256": "01f890da6745814eba8128e976fee6c976614543485bc311a8fdf9be20b37669",
+      "git_blob": "16e119f6cc6cf25143f5ea42a5747427eaa152ac",
+      "already_public_paths": [
+        {
+          "path": "v24/bind-c-embedded-array-v72/embedded_c_reverse.py",
+          "git_mode": "100644"
+        },
+        {
+          "path": "v24/bind-v167-c-partial-initializers/source-overlay/bind-c-embedded-array-v167/embedded_c_reverse.py",
+          "git_mode": "100644"
+        }
+      ]
+    }
+  ],
+  "scope": "Exact source-only V183 CLI and Studio guard repair and source anchors for separate V169-compatible formal-integration merge; no binary package, private manifest, DB, Pin, or authorization."
+}
