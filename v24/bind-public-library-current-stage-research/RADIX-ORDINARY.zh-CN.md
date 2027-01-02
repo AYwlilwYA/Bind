@@ -31,3 +31,5 @@
 - 12/37 → Error({max:36,min:2,radix:37})。
 
 所有执行effect0、无宿主授权、原独立checked IR SHA dbdbace4f89fc9acb0c0cea3fb3d33ab3d523daefd1df50a58c65ba3f032d8b2。新工程r1实际已接受，其数据库、Pin、策略、locator经过现场执行后逐字节不变。这里只验证这个新合成工程的三条规则，不意味着所有输入证明，也未使用完整25目录的prepare或新核心。
+
+整数反向解析另见[原创 Bind.Int.ParseRadix@1](../bind-int-parse-radix-library/README.zh-CN.md)，已实际验证 30组 Source/IR，尚未纳入本项目库锁。
