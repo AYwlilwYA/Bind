@@ -19,6 +19,7 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 | 检查不同节点修改是否冲突业务意图 | [真实同图独立影响对照](v24/bind-semantic-collaboration-impact/README.zh-CN.md)：旧门禁全通过仍查出 q110 的错误值；[只读业务审查助手](v24/bind-business-review-guide/README.zh-CN.md) 同候选/独立目标核对，冲突或 UNKNOWN 拒绝 |
 | 多个 AI 同时修改同一张图 | [同图小提交与冲突处理](v24/bind-g03-same-graph/README.zh-CN.md)：真实三模块工程已接受 r3，独立节点经重新提案与完整 Gate 接纳，旧 Pin 或被修改节点的旧指纹被拒；也可使用[只读重提案助手](v24/bind-reproposal-guide/README.zh-CN.md)，目前不是自动合并 |
 | 两个实际文件输入、封印角色与独立游标 | [文件图入门中的双文件对账](v24/bind-local-file-project/README.zh-CN.md)：真实跨块两输入、稳定节点提交r2、原单输入Pin兼容；需明确有限规则、角色与授权 |
+| 自动查漏测分支组合及局部真实枝边 | [分支覆盖练习](v24/bind-g07-flow-branch-coverage/README.zh-CN.md)：真实新路径预测并执行，旧规则遗漏的错误候选修复；schema5局部观察未知保留 |
 | 从业务意图检查真实流程及来源 | [六模块流程协作练习](v24/bind-g06-flow-collaboration/README.zh-CN.md)：同数值原Gate通过仍发现排序/来源错误，原安全相邻修复实际接受 |
 | 文件图中改比较符和表达式结构 | [受限结构化文件编辑教程](v24/bind-local-file-project/README.zh-CN.md)：真实CSV r1→r3稳定根节点/后代退休新编号、调用参数影响、坏修改原Gate拒绝；新业务边界必须独立明确接受 |
 | 大型 Mother 编译器自己的图编辑 | [实际完整命令对照](v24/bind-direct-wire-index-research/LARGE-MOTHER-WORKFLOW.zh-CN.md)：118定义，原/候选分别新建真实工程，query/preview多轮、commit单对、全Gate与IR实测一致，不迁移旧工程 |

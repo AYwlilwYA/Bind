@@ -1,0 +1,193 @@
+{
+  "schema": "bind-fulfillment-independent-branch-intent-v1",
+  "intent": "Every approved live order uses authoritative price, regardless of account category. Cached order uses one-unit lower cached price. At stock1/account1..2/audit2/quantity2/unit7, live result14, cached12. The legacy override branch must never select cache under a live requirement; when it is reached in account2 live, its intent is false.",
+  "roles": {
+    "stock_denied": {
+      "definition_id": "App.FulfillmentPaths@1::main",
+      "source_path": "$/defs/App.FulfillmentPaths@1::main/body/3"
+    },
+    "account_denied": {
+      "definition_id": "App.FulfillmentPaths@1::main",
+      "source_path": "$/defs/App.FulfillmentPaths@1::main/body/4"
+    },
+    "audit_denied": {
+      "definition_id": "App.FulfillmentPaths@1::main",
+      "source_path": "$/defs/App.FulfillmentPaths@1::main/body/5"
+    },
+    "invalid_quantity": {
+      "definition_id": "App.FulfillmentPaths@1::main",
+      "source_path": "$/defs/App.FulfillmentPaths@1::main/body/6"
+    },
+    "live_required": {
+      "definition_id": "App.FulfillmentPaths@1::select_price",
+      "source_path": "$/defs/App.FulfillmentPaths@1::select_price/body/0"
+    },
+    "account_two": {
+      "definition_id": "App.FulfillmentPaths@1::select_price",
+      "source_path": "$/defs/App.FulfillmentPaths@1::select_price/body/0/body/0"
+    },
+    "legacy_override": {
+      "definition_id": "App.FulfillmentPaths@1::select_price",
+      "source_path": "$/defs/App.FulfillmentPaths@1::select_price/body/0/body/0/body/0"
+    }
+  },
+  "domain": {
+    "stock_level": {
+      "min": 1,
+      "max": 1
+    },
+    "account_level": {
+      "min": 1,
+      "max": 2
+    },
+    "audit_level": {
+      "min": 2,
+      "max": 2
+    },
+    "quantity": {
+      "min": 2,
+      "max": 2
+    },
+    "unit_price": {
+      "min": 7,
+      "max": 7
+    },
+    "live_required": {
+      "values": [
+        false,
+        true
+      ]
+    }
+  },
+  "references": [
+    {
+      "args": {
+        "stock_level": 1,
+        "account_level": 1,
+        "audit_level": 2,
+        "quantity": 2,
+        "unit_price": 7,
+        "live_required": false
+      },
+      "expected_value": 12,
+      "branches": {
+        "stock_denied": [
+          false
+        ],
+        "account_denied": [
+          false
+        ],
+        "audit_denied": [
+          false
+        ],
+        "invalid_quantity": [
+          false
+        ],
+        "live_required": [
+          false
+        ],
+        "account_two": [],
+        "legacy_override": []
+      }
+    },
+    {
+      "args": {
+        "stock_level": 1,
+        "account_level": 2,
+        "audit_level": 2,
+        "quantity": 2,
+        "unit_price": 7,
+        "live_required": false
+      },
+      "expected_value": 12,
+      "branches": {
+        "stock_denied": [
+          false
+        ],
+        "account_denied": [
+          false
+        ],
+        "audit_denied": [
+          false
+        ],
+        "invalid_quantity": [
+          false
+        ],
+        "live_required": [
+          false
+        ],
+        "account_two": [],
+        "legacy_override": []
+      }
+    },
+    {
+      "args": {
+        "stock_level": 1,
+        "account_level": 1,
+        "audit_level": 2,
+        "quantity": 2,
+        "unit_price": 7,
+        "live_required": true
+      },
+      "expected_value": 14,
+      "branches": {
+        "stock_denied": [
+          false
+        ],
+        "account_denied": [
+          false
+        ],
+        "audit_denied": [
+          false
+        ],
+        "invalid_quantity": [
+          false
+        ],
+        "live_required": [
+          true
+        ],
+        "account_two": [
+          false
+        ],
+        "legacy_override": []
+      }
+    },
+    {
+      "args": {
+        "stock_level": 1,
+        "account_level": 2,
+        "audit_level": 2,
+        "quantity": 2,
+        "unit_price": 7,
+        "live_required": true
+      },
+      "expected_value": 14,
+      "branches": {
+        "stock_denied": [
+          false
+        ],
+        "account_denied": [
+          false
+        ],
+        "audit_denied": [
+          false
+        ],
+        "invalid_quantity": [
+          false
+        ],
+        "live_required": [
+          true
+        ],
+        "account_two": [
+          true
+        ],
+        "legacy_override": [
+          false
+        ]
+      }
+    }
+  ],
+  "target": {
+    "mode": "unobserved_complete_branch_path"
+  }
+}

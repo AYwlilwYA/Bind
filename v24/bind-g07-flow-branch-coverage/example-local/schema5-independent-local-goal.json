@@ -1,0 +1,70 @@
+{
+  "schema": "bind-schema5-scalar-observation-intent-v1",
+  "definition_id": "App.Local@1::select_price",
+  "domain": {
+    "live_required": {
+      "values": [
+        false,
+        true
+      ]
+    },
+    "price": {
+      "min": 0,
+      "max": 7
+    }
+  },
+  "references": [
+    {
+      "args": {
+        "live_required": true,
+        "price": 7
+      },
+      "branches": {
+        "$/defs/App.Local@1::select_price/body/0": [
+          true
+        ]
+      },
+      "expected_direct_callees": [
+        "App.Local@1::verified_price"
+      ],
+      "expected_return": 7
+    },
+    {
+      "args": {
+        "live_required": false,
+        "price": 5
+      },
+      "branches": {
+        "$/defs/App.Local@1::select_price/body/0": [
+          false
+        ]
+      },
+      "expected_direct_callees": [
+        "App.Local@1::cached_price"
+      ],
+      "expected_return": 5
+    },
+    {
+      "args": {
+        "live_required": true,
+        "price": 0
+      },
+      "branches": {
+        "$/defs/App.Local@1::select_price/body/0": [
+          true
+        ]
+      },
+      "expected_direct_callees": [
+        "App.Local@1::verified_price"
+      ],
+      "expected_return": 0
+    }
+  ],
+  "no_activation_cases": [
+    "stock_denied",
+    "account_denied",
+    "audit_denied",
+    "bad_quantity",
+    "zero_quantity"
+  ]
+}

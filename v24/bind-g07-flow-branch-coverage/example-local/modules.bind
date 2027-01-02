@@ -1,0 +1,2 @@
+module("pricing", "pricing.bind")
+module("sources", "sources.bind")

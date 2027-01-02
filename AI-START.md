@@ -90,6 +90,8 @@
 
 **真实六模块联合流程练习：** [从独立意图绑定实际流图并审查修复](v24/bind-g06-flow-collaboration/README.zh-CN.md)，原8数值规则全过仍查出流程顺序和价格来源错误；真实安全相邻移动经明确接受至r2，八情景MATCH。错误来源和截断观察仍拒绝/UNKNOWN。
 
+[真实漏测分支和受限 schema5 局部观察](v24/bind-g07-flow-branch-coverage/README.zh-CN.md)：独立标量 sibling 原solver发现未覆盖实际路径、源与IR一致、独立目标冲突，明确修复。原schema5真实受限闭包观察及独立schema1模型仅在实际checked闭包精确一致时使用，不宣称全根路径预测。
+
 **日常直接观察流程和分支。** 真实支持的当前学习工具可使用根命令 `flow catalog / observe / propose`、`branch catalog / observe / search`。先明确 context 和目前已接受 Pin，再查询静态目录，提供独立目标请求，观察原结果或最多一次分支探索。具体参数及真实例子见[统一入口教程](v24/bind-toolsets/README.zh-CN.md)。没有独立参考时的新见证仍是 UNKNOWN / REQUIRED_NOT_APPROVED，不能把实际值写进业务规则充作真值；flow propose 不提交、不自动批准，非空 WAL 下不允许借只读观察提交。
 
 ## 4. 新项目：草案只用于起盘

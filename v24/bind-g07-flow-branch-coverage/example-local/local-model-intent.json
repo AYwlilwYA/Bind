@@ -1,0 +1,63 @@
+{
+  "schema": "bind-fulfillment-independent-branch-intent-v1",
+  "intent": "Detached local scalar model of actual selected closure only. Branch truth equals explicit live flag and numerical return equals price; provenance intent is separately observed in original root, not implied by these local numerical rules.",
+  "roles": {
+    "live": {
+      "definition_id": "App.Local@1::select_price",
+      "source_path": "$/defs/App.Local@1::select_price/body/0"
+    }
+  },
+  "domain": {
+    "live_required": {
+      "values": [
+        false,
+        true
+      ]
+    },
+    "price": {
+      "min": 0,
+      "max": 7
+    }
+  },
+  "references": [
+    {
+      "args": {
+        "live_required": true,
+        "price": 7
+      },
+      "expected_value": 7,
+      "branches": {
+        "live": [
+          true
+        ]
+      }
+    },
+    {
+      "args": {
+        "live_required": false,
+        "price": 5
+      },
+      "expected_value": 5,
+      "branches": {
+        "live": [
+          false
+        ]
+      }
+    },
+    {
+      "args": {
+        "live_required": true,
+        "price": 0
+      },
+      "expected_value": 0,
+      "branches": {
+        "live": [
+          true
+        ]
+      }
+    }
+  ],
+  "target": {
+    "mode": "unobserved_complete_branch_path"
+  }
+}

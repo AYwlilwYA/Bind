@@ -1,0 +1,5 @@
+def check_stock(level: i64) -> bool:
+    return level >= 0
+
+def check_account(level: i64) -> bool:
+    return level >= 1

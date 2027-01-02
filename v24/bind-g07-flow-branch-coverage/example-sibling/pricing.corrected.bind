@@ -1,0 +1,7 @@
+def select_price(price: i64, live_required: bool, account_level: i64) -> i64:
+    if live_required:
+        if account_level == 2:
+            if False:
+                return cache_source(price)
+        return authoritative_source(price)
+    return cache_source(price)

@@ -1,0 +1,3 @@
+case("live_order_local", price=7, live_required=True, expected=7)
+case("cached_order_local", price=5, live_required=False, expected=5)
+case("live_zero_local", price=0, live_required=True, expected=0)

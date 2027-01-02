@@ -1,0 +1,6 @@
+module("eligibility", "eligibility.bind")
+module("audit", "audit.bind")
+module("sources", "sources.bind")
+module("pricing", "pricing.bind")
+module("calculation", "calculation.bind")
+module("app", "app.bind")
