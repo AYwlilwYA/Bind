@@ -2,7 +2,7 @@
 
 Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本机源码构建身份不能混用，文本投影不能当成另一份权威源码。
 
-**首先检查命令名：Bash 自带 bind，并不是 Bind 编译器。** 运行 type -a bind 查看；实际使用始终写 "$BIND"，BIND 指向真正的工具程序绝对路径。当前正式 V169 和公开本机学习路线的实际 plan 返回的 start_command 已使用真实 CLI 绝对路径。更早回执若仍生成裸 bind 命令，只替换第一个词。
+**首先检查命令名：Bash 自带 bind，并不是 Bind 编译器。** 运行 type -a bind 查看；实际使用始终写 "$BIND"，BIND 指向真正的工具程序绝对路径。已验证的正式工具与公开本机学习路线的实际 plan 返回的 start_command 已使用真实 CLI 绝对路径。更早回执若仍生成裸 bind 命令，只替换第一个词。
 
 | 如果你要做什么 | 从哪里开始 |
 | --- | --- |
@@ -13,6 +13,7 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 | 只查受影响函数与调用关系（独立本机源码） | [一次查清调用影响](v24/bind-affected-v183-integration/README.zh-CN.md) · [补齐公开只读网页资源](v24/bind-affected-v183-integration/STUDIO-ASSETS.zh-CN.md)。原 Gate 和流程诊断实测保留，不改默认 V180、不声称持久增量编译或正式安装 |
 | AI 了解图、定位节点、提出小提交 | [快速只读查询工具](v24/bind-graph-guide/README.zh-CN.md) / [AI 操作入口](AI-START.md) / [机器可读路线](AI-ROUTES.json) |
 | 只取得 GitHub 源码 | [统一学习入口](LEARN.zh-CN.md)（非正式安装） |
+| V186 整合现状 / 十四项目标 | [公开源码及范围](v24/bind-v186-cli-studio-guard-repair/README.zh-CN.md) · [当前目标地图](v24/bind-v186-cli-studio-guard-repair/GOAL-MATRIX.zh-CN.md)，开发机已实际全新安装及复验，最终独立物理复核通过；无公开正式二进制下载，默认学习入口身份不变 |
 | 已有正式工具包，需要查看自己工程支持什么 | 使用实际版本的 "$BIND" project doctor；参见[正式工具入门](v24/START-HERE.zh-CN.md)，再查当前 workspace 和 Pin 的能力 |
 | 查询公开库与为新项目准备依赖 | [按坐标查库、一键生成新库目录与显式锁](v24/bind-public-library-stage-research/README.zh-CN.md)，原本机规划器实际发现依赖；明确候选名单，不是正式安装，不批准业务规则 |
 | CSV 批量订单解析（新库源码） | [新版纯依赖，公开 V180 普通项目可用](v24/bind-csv-pure-local-research/README.zh-CN.md)（正式/本机各 Gate5与8次保存运行均实测）；[旧 Batch@1 路径](v24/bind-csv-batch-portable-research/README.zh-CN.md)仍保留原 E_SCOPE，不自动迁移、不自动入目录 |
@@ -40,7 +41,7 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 | 本机项目图形工作台 | [同一统一学习工具：看图、编辑、调用导航、只读分支与独立流程](STUDIO.zh-CN.md)，V178 历史239次实际 HTTP/CLI；同一实际 V180 tool-info 的普通/分支启动回归、逐调用签名预览13次、流程面板41次及模拟 DOM 实际通过；真实浏览器及正式安装待验证 |
 | 查看图形复制粘贴及有界小提交 | [已实际验证的图形工作台示例](v24/bind-v142-real-browser-graph-clipboard/README-GUI.zh-CN.md) |
 
-V169 是当前实际有限核验的 Linux x86-64 工具实现，语言标准仍是 Bind 0.1；真正持有 V169 工具包时，在解压根目录执行：
+V169 是已实际有限核验的历史 Linux x86-64 正式工具。开发机的新 V186 已完成独立封存、全新安装和要求的有限运行回归，最终独立物理复核实际通过；没有公开二进制下载。语言标准仍是 Bind 0.1。真正持有原 V169 工具包时，仍使用以下原路径，不需改名：
 
 ~~~bash
 set -eu
@@ -55,10 +56,10 @@ python3 "$KIT/verify-scoped-kit.py"
 
 任何一步失败就停，不修改验证文件或选错版本。旧工具包用其真实路径（见入门教程），不自动迁移现有工程。
 
-当前正式 V169 已独立全新安装 23,022 文件；新旧真实工具各自保留，已接受程序不自动迁移。跨模块签名同步、原锁定表达式编辑、C 局部回调、独立多模块并发实际复验。 GitHub 没有公开完整机器安装包。
+V169 历史全新安装为 23,022 文件；V186 已独立全新安装并核验 23,632 文件，跨模块签名、原锁定表达式编辑、C 局部回调、独立多工程并发、普通项目及工作台接口在新安装再次实际通过。新旧真实工具各自保留，已接受程序不自动迁移。这不是全语言成熟证明；GitHub 没有公开完整机器安装包。
 
 只有源码：**默认只用[累计 V180 一命令学习入口](LEARN.zh-CN.md)**，从完整公开 Git 核验源码并使用真实本机核心。按实际 tool-info 路径使用当前图工具；[同一工具的工作台](STUDIO.zh-CN.md)支持普通编辑和明确只读的分支、独立流程对照。不是正式安装。
 
 历史源码核验（非默认使用步骤）：[V168 本机构建](v24/bind-v168-public-source-learning/README.zh-CN.md)曾实际全新编译；[V169 私有函数签名同步](v24/bind-v169-local-signature-recipe/README.zh-CN.md)曾从真实公开 Git 投影并复验；正式 V169 与公开图投影权限仍不同。另有[有限 C 回调局部重绑源码预览](v24/bind-v169-c-callback-local-rebind/README.zh-CN.md)，和公开图投影是两个范围。历史 V178 [统一CLI源码入口](v24/bind-v178-unified-source-local/README.zh-CN.md)曾完成 515 文件、合并候选真实 255 项工具操作与核心 IR 复验，真实公开重投影及 219 次实际复验通过；不必为当前 V180 重复安装。
 
-[普通独立流程诊断与非相邻修复源码预览](v24/bind-v174-nonadjacent-flow-repair/README.zh-CN.md)（正式诊断可用，扩展尚未集成） · [十四项原始目标逐一现状与缺口](v24/bind-v169-local-signature-recipe/GOAL-MATRIX.zh-CN.md) · [历史开发与试验证据](DEVELOPMENT-HISTORY.md) · [历史工具范围](DEVELOPMENT-TOOLS-HISTORY.md)。
+[普通独立流程诊断与非相邻修复源码预览](v24/bind-v174-nonadjacent-flow-repair/README.zh-CN.md)（正式诊断可用，扩展尚未集成） · [十四项原始目标逐一现状与缺口](v24/bind-v186-cli-studio-guard-repair/GOAL-MATRIX.zh-CN.md) · [历史 V169 目标现状](v24/bind-v169-local-signature-recipe/GOAL-MATRIX.zh-CN.md) · [历史开发与试验证据](DEVELOPMENT-HISTORY.md) · [历史工具范围](DEVELOPMENT-TOOLS-HISTORY.md)。

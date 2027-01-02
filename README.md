@@ -50,7 +50,7 @@ def main(a: i64, b: i64) -> i64:
 
 Bind 0.1 是稳定设计方向，当前仍是实验语言。能实际编写和维护有限的多模块软件，也有本机编译、图编辑和有限原生执行能力。GitHub 目前公开源码，并无完整正式二进制安装包。文本投影可编辑范围、跨平台、生态、原生优化和自动纠错仍有明确边界。
 
-**[十四项目标与实际进度](v24/bind-v169-local-signature-recipe/GOAL-MATRIX.zh-CN.md)** · [内部开发记录](DEVELOPMENT-HISTORY.md) · [License](LICENSE)
+**[十四项目标与当前实际进度](v24/bind-v186-cli-studio-guard-repair/GOAL-MATRIX.zh-CN.md)** · [内部开发记录](DEVELOPMENT-HISTORY.md) · [License](LICENSE)
 
 ## English
 
