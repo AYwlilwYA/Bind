@@ -1,0 +1,291 @@
+{
+  "roots": [
+    "/usr/lib/gcc/x86_64-linux-gnu/14/include",
+    "/usr/include/x86_64-linux-gnu",
+    "/usr/include"
+  ],
+  "headers": [
+    {
+      "include_root": 2,
+      "relative": "stdc-predef.h",
+      "actual_local_path": "/usr/include/stdc-predef.h",
+      "sha256": "82975831ea2d1f95b60225f37ddd6130225f0c3de2318674cb178fea661ad87b"
+    },
+    {
+      "include_root": 0,
+      "relative": "stdint.h",
+      "actual_local_path": "/usr/lib/gcc/x86_64-linux-gnu/14/include/stdint.h",
+      "sha256": "86a7914ab7d6a18465a6fb9a7b54f945cad604fdbf3ca0d10e4e0254e0037911"
+    },
+    {
+      "include_root": 2,
+      "relative": "stdint.h",
+      "actual_local_path": "/usr/include/stdint.h",
+      "sha256": "38751c3803361248b73bba3d8b48aa7015ccb94c2c31f247f587b157c4ee344a"
+    },
+    {
+      "include_root": 1,
+      "relative": "bits/libc-header-start.h",
+      "actual_local_path": "/usr/include/x86_64-linux-gnu/bits/libc-header-start.h",
+      "sha256": "06256b79e2535489e5dce8c21854d3b0bd72d5479a3d013170f09261defc0a4f"
+    },
+    {
+      "include_root": 2,
+      "relative": "features.h",
+      "actual_local_path": "/usr/include/features.h",
+      "sha256": "20c5358da5ab2353b26bda1b36e66400290fbd2b16d30a6a21dc16f4f22ab280"
+    },
+    {
+      "include_root": 2,
+      "relative": "features-time64.h",
+      "actual_local_path": "/usr/include/features-time64.h",
+      "sha256": "89036fa88ac19881ddfb07d4e65beb620a083d770cbf1c925f148c9ea1ce5a63"
+    },
+    {
+      "include_root": 1,
+      "relative": "bits/wordsize.h",
+      "actual_local_path": "/usr/include/x86_64-linux-gnu/bits/wordsize.h",
+      "sha256": "948177c0fc84c4746588f62252029880ec4c6f88b743ba55d952f980303ebfbb"
+    },
+    {
+      "include_root": 1,
+      "relative": "bits/timesize.h",
+      "actual_local_path": "/usr/include/x86_64-linux-gnu/bits/timesize.h",
+      "sha256": "d949eed9646ca5916b338e1f02ffaf31a4c62907738805aba4ffa329a365f8f2"
+    },
+    {
+      "include_root": 1,
+      "relative": "sys/cdefs.h",
+      "actual_local_path": "/usr/include/x86_64-linux-gnu/sys/cdefs.h",
+      "sha256": "69a3c3625bac01b58ab781d02c7800592b5082c4ea962a456260dcf288216f68"
+    },
+    {
+      "include_root": 1,
+      "relative": "bits/long-double.h",
+      "actual_local_path": "/usr/include/x86_64-linux-gnu/bits/long-double.h",
+      "sha256": "30f74e9207fbbbe7fafb7b5e3e54124997abc44549506c514f2adae054ee3d56"
+    },
+    {
+      "include_root": 1,
+      "relative": "gnu/stubs.h",
+      "actual_local_path": "/usr/include/x86_64-linux-gnu/gnu/stubs.h",
+      "sha256": "ef444295a0a9e8f5c40918399a00cc91ba0bd79774110cdf6e652baa6cfadb2e"
+    },
+    {
+      "include_root": 1,
+      "relative": "gnu/stubs-64.h",
+      "actual_local_path": "/usr/include/x86_64-linux-gnu/gnu/stubs-64.h",
+      "sha256": "0b6ab3e2ed3ba79b30fe6ba81a68fc41f57965b8d56662763633431b703c9289"
+    },
+    {
+      "include_root": 1,
+      "relative": "bits/types.h",
+      "actual_local_path": "/usr/include/x86_64-linux-gnu/bits/types.h",
+      "sha256": "74d92766725404961cc2908de587aeaf24a5a8ef49a0103c5d3fb9f9fe9dead0"
+    },
+    {
+      "include_root": 1,
+      "relative": "bits/typesizes.h",
+      "actual_local_path": "/usr/include/x86_64-linux-gnu/bits/typesizes.h",
+      "sha256": "49656ffcee2a7091ae16f8ad737c63c1d3e06ecdb84c3fa1c6f65b0b6784262a"
+    },
+    {
+      "include_root": 1,
+      "relative": "bits/time64.h",
+      "actual_local_path": "/usr/include/x86_64-linux-gnu/bits/time64.h",
+      "sha256": "b0c5f25ce84037dda2c42408543a4616e129d70d6ebf10bd3ecc8b756466582a"
+    },
+    {
+      "include_root": 1,
+      "relative": "bits/wchar.h",
+      "actual_local_path": "/usr/include/x86_64-linux-gnu/bits/wchar.h",
+      "sha256": "169453a3eb0c5e504b513fb3bad0bda7780bb84c7139c501e3deeb75ac731f35"
+    },
+    {
+      "include_root": 1,
+      "relative": "bits/stdint-intn.h",
+      "actual_local_path": "/usr/include/x86_64-linux-gnu/bits/stdint-intn.h",
+      "sha256": "88f639a4e588077b6edfad36b3bb045f0cc052b5f9d194f8e706ee27cd846f67"
+    },
+    {
+      "include_root": 1,
+      "relative": "bits/stdint-uintn.h",
+      "actual_local_path": "/usr/include/x86_64-linux-gnu/bits/stdint-uintn.h",
+      "sha256": "8ce3858074e8073db1eed4d25d69b3c14d41e826fa2351c5fc5246bb546161f8"
+    },
+    {
+      "include_root": 1,
+      "relative": "bits/stdint-least.h",
+      "actual_local_path": "/usr/include/x86_64-linux-gnu/bits/stdint-least.h",
+      "sha256": "f2f6cc431ef00e9182f7367cd06fb1130740c41a1f4dd1c61f146a1e761a4474"
+    },
+    {
+      "include_root": 0,
+      "relative": "stdbool.h",
+      "actual_local_path": "/usr/lib/gcc/x86_64-linux-gnu/14/include/stdbool.h",
+      "sha256": "7b9c438a5b2f082a560a72da8d752da51062cc6f84d1c4acec45ff0a68e8d037"
+    },
+    {
+      "include_root": 0,
+      "relative": "limits.h",
+      "actual_local_path": "/usr/lib/gcc/x86_64-linux-gnu/14/include/limits.h",
+      "sha256": "bc572350077d8caa24f82d5439119aa2dc184e72cc4ea325b4cd0137db51580f"
+    },
+    {
+      "include_root": 0,
+      "relative": "syslimits.h",
+      "actual_local_path": "/usr/lib/gcc/x86_64-linux-gnu/14/include/syslimits.h",
+      "sha256": "22dd0ab81baadd5a8d455b445855f341d419c7b0267beca235de00b7ec78e529"
+    },
+    {
+      "include_root": 2,
+      "relative": "limits.h",
+      "actual_local_path": "/usr/include/limits.h",
+      "sha256": "59dccd0e0f84037a0be75a01efe840b7b1ebe8502cdfb49742697c49290ce18f"
+    },
+    {
+      "include_root": 2,
+      "relative": "stdio.h",
+      "actual_local_path": "/usr/include/stdio.h",
+      "sha256": "e5094b40bd7ab3bea3a4e80a4071069882c2e9a4488ff2b1b03174352a0db0b1"
+    },
+    {
+      "include_root": 0,
+      "relative": "stddef.h",
+      "actual_local_path": "/usr/lib/gcc/x86_64-linux-gnu/14/include/stddef.h",
+      "sha256": "c93f57f1538121cdbc27b59a47f1ed82b078d40e404b46481c83bafadd5deada"
+    },
+    {
+      "include_root": 0,
+      "relative": "stdarg.h",
+      "actual_local_path": "/usr/lib/gcc/x86_64-linux-gnu/14/include/stdarg.h",
+      "sha256": "7ead4a2428691baf94bec3fd2db8984dbb1c5f597edf0f9bc3068fb43dad22f7"
+    },
+    {
+      "include_root": 1,
+      "relative": "bits/types/__fpos_t.h",
+      "actual_local_path": "/usr/include/x86_64-linux-gnu/bits/types/__fpos_t.h",
+      "sha256": "603e58ab31ed75b7e0ab09a2ca94e99955f7fbc63310466321ce27c906227eb4"
+    },
+    {
+      "include_root": 1,
+      "relative": "bits/types/__mbstate_t.h",
+      "actual_local_path": "/usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h",
+      "sha256": "c561df72d5b987ccbd022059fdb1bcb6899c3e94b403997a0576ef3e1afb0f94"
+    },
+    {
+      "include_root": 1,
+      "relative": "bits/types/__fpos64_t.h",
+      "actual_local_path": "/usr/include/x86_64-linux-gnu/bits/types/__fpos64_t.h",
+      "sha256": "8afae3abf006beb39fd9d4d4bae38745cdf08a91e6217ddf25833c8d4b04751b"
+    },
+    {
+      "include_root": 1,
+      "relative": "bits/types/__FILE.h",
+      "actual_local_path": "/usr/include/x86_64-linux-gnu/bits/types/__FILE.h",
+      "sha256": "26c909942e8a6bc82725e9c402f393aed9e32d94190257ddf71e1b5f819b4e5e"
+    },
+    {
+      "include_root": 1,
+      "relative": "bits/types/FILE.h",
+      "actual_local_path": "/usr/include/x86_64-linux-gnu/bits/types/FILE.h",
+      "sha256": "37515f78be386f2edad4746f2947c928f480728c56d9a94e25302ebbdaef3c96"
+    },
+    {
+      "include_root": 1,
+      "relative": "bits/types/struct_FILE.h",
+      "actual_local_path": "/usr/include/x86_64-linux-gnu/bits/types/struct_FILE.h",
+      "sha256": "5b1e0312496e150398e71409ffd203e00cdff92365772ffa6aa4a198c3b8ea53"
+    },
+    {
+      "include_root": 1,
+      "relative": "bits/stdio_lim.h",
+      "actual_local_path": "/usr/include/x86_64-linux-gnu/bits/stdio_lim.h",
+      "sha256": "436ad57abe906d460631967c822c0622dc100da1e1bd3e0fa8879b6f7f2c6654"
+    },
+    {
+      "include_root": 1,
+      "relative": "bits/floatn.h",
+      "actual_local_path": "/usr/include/x86_64-linux-gnu/bits/floatn.h",
+      "sha256": "959a6fafb663ca665daa89066124c126291603e14d727d8a1d59823e9fd92451"
+    },
+    {
+      "include_root": 1,
+      "relative": "bits/floatn-common.h",
+      "actual_local_path": "/usr/include/x86_64-linux-gnu/bits/floatn-common.h",
+      "sha256": "a8a1a20b3e3c9811b348f9f7c4a3825d0eae6b27615991d1ca50dd1338e32a00"
+    },
+    {
+      "include_root": 1,
+      "relative": "bits/stdio.h",
+      "actual_local_path": "/usr/include/x86_64-linux-gnu/bits/stdio.h",
+      "sha256": "182891bcd563185c52e7c01f4fdbd885f943f70682dd758ceab319eeaf917c08"
+    },
+    {
+      "include_root": 2,
+      "relative": "stdlib.h",
+      "actual_local_path": "/usr/include/stdlib.h",
+      "sha256": "999cb2acafbb64984f99ee410a42dfd79815de184a0312d7c136e31795a952d2"
+    },
+    {
+      "include_root": 1,
+      "relative": "bits/stdlib-bsearch.h",
+      "actual_local_path": "/usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h",
+      "sha256": "231afa57a5d88ab4ede48d5d0808f7343986405ee89f85505dd06e1d31971a88"
+    },
+    {
+      "include_root": 1,
+      "relative": "bits/stdlib-float.h",
+      "actual_local_path": "/usr/include/x86_64-linux-gnu/bits/stdlib-float.h",
+      "sha256": "fdd6c94e471e2aa2e03bae449f993392a6593044490fc82601b77d7116381201"
+    },
+    {
+      "include_root": 2,
+      "relative": "inttypes.h",
+      "actual_local_path": "/usr/include/inttypes.h",
+      "sha256": "551dfff797d3f445de7045e134e5e7b057320febea176f9e5e0fb33ece1b8d69"
+    },
+    {
+      "include_root": 2,
+      "relative": "errno.h",
+      "actual_local_path": "/usr/include/errno.h",
+      "sha256": "2b170be13aeb5a0ec9443803cea7fc4ce31ceae6708e0405b1afdae9300ac278"
+    },
+    {
+      "include_root": 1,
+      "relative": "bits/errno.h",
+      "actual_local_path": "/usr/include/x86_64-linux-gnu/bits/errno.h",
+      "sha256": "d6875c7a15ed169ab16e706bf2af52bd8d48ea067f02adbdb34e8bb9198fb014"
+    },
+    {
+      "include_root": 2,
+      "relative": "linux/errno.h",
+      "actual_local_path": "/usr/include/linux/errno.h",
+      "sha256": "a47fb2f49bce0546a1e88805cec954338abb1b2ac87de042166e8e3a74b23261"
+    },
+    {
+      "include_root": 1,
+      "relative": "asm/errno.h",
+      "actual_local_path": "/usr/lib/linux/uapi/x86/asm/errno.h",
+      "sha256": "4ee384515a4325315992e61dd957f0fa91f3858fe7c079de59f56edded51de86"
+    },
+    {
+      "include_root": 2,
+      "relative": "asm-generic/errno.h",
+      "actual_local_path": "/usr/include/asm-generic/errno.h",
+      "sha256": "fb7b5a504015f3a9074c641e7371b250d867d751d90e4a22a8ac17fced3d50af"
+    },
+    {
+      "include_root": 2,
+      "relative": "asm-generic/errno-base.h",
+      "actual_local_path": "/usr/include/asm-generic/errno-base.h",
+      "sha256": "2c148e92b8318deeb767fabd60822113e575ee664ff09a1873aed8f7a495793c"
+    },
+    {
+      "include_root": 2,
+      "relative": "string.h",
+      "actual_local_path": "/usr/include/string.h",
+      "sha256": "2829e08094d8e97155e863a0aa5ea37cf09d4ffcd6ce86e572571276c2e21a8a"
+    }
+  ]
+}
