@@ -6,7 +6,7 @@ predict-graph.py 将原 graph query、真实 checked IR 证据和已经验证的
 
 ## 根统一命令（固定 current521，只读）
 
-与原普通图命令一样，先选择真实 context、locator 和当前 Pin，不再填写四个求解器的路径。当前候选入口已使用真实现有图验证，公开根入口仍待发布后回归。
+与原普通图命令一样，先选择真实 context、locator 和当前 Pin，不再填写四个求解器的路径。实际公开根 Git 93e4e44 已在同一真实当前 N60 运行，底层预测结果逐字一致；错误节点原样 E_REFERENCE，旧 branch catalog 的非空 WAL 保护仍原样 E_STALE（不是正向目录回归）。两工程原数据库、票据和策略均未改变。
 
 ```sh
 ./bindlang --context "$CTX" --locator "$LOC" --pin "$PIN" branch predict \

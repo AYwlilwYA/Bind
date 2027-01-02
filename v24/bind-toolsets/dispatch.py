@@ -18,6 +18,14 @@ CATALOG = "v24/bind-public-library-stage-research"
 CATALOG_SHA = "95aec5f8f893a936acd7c2822cb8b7d5c6048d8f0b813167aa1e1cba6bffda82"
 CURRENT_CATALOG = "v24/bind-public-library-current-stage-research"
 CURRENT_CATALOG_SHA = "17e801209991ae2dba8a44b841d2a141534cc08403e02c716cfd9f391daf6829"
+# Explicit additive catalog choice, not a language/profile or a new default.
+CATALOG_CHOICES = {
+    "default": ("catalog-pure-values.json", CURRENT_CATALOG_SHA),
+    "values-21": ("catalog-extended-values.json", "5e86e5513796fe2eea128ef417deee81453a2e51d5246972b7515f6b21eceedc"),
+    "unicode-22": ("catalog-extended-unicode.json", "ba9d0d17df3b0f26a56432b772d031e7de74ad6025ce27e3d73b68da77006780"),
+    "text-24": ("catalog-extended-text.json", "ea407a407c871524bd99c31ea32902a4f2879ca9431cb391febf7dfd739d7ff5"),
+    "radix-25": ("catalog-extended-radix.json", "2a567a5fb4cb820f409bcee28fde64741d02ca328e5b1d0e042f065e94e575ca"),
+}
 CURRENT_LIBRARY_HELPER_SHA = "ab8fa39d8c7146a978904234120855c8b4e9f908722e59e46b7dce612de787b3"
 SCHEMA = "bindlang-source-local-context-v1"
 ENV = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
@@ -262,6 +270,8 @@ def parser():
                 q.add_argument("--preview-token", required=True)
                 q.add_argument("--accept-edit", required=True, action="store_true")
     b = s.add_parser("libraries", help="original fixed public-candidate helper")
+    b.add_argument("--catalog", choices=tuple(CATALOG_CHOICES), default="default",
+                   help="explicit fixed additive source catalog; original default unchanged")
     k = b.add_subparsers(dest="library_action", required=True)
     k.add_parser("find").add_argument("query")
     t = k.add_parser("prepare", help="prepare exact lock and independent review, no acceptance")
@@ -358,6 +368,8 @@ def main():
     base = [bind, "project", "source-local", a.action]
     if a.action == "libraries":
         if toolset == "legacy":
+            if a.catalog != "default":
+                return refuse("selected additive catalog requires a verified current toolset; use original legacy default", code="E_SCOPE")
             # Preserve the original legacy helper invocation and catalog exactly.
             path = repo / CATALOG
             argv = PY + [path / "public-libraries.py", "--repo", repo, "--manifest", path / "catalog.json",
@@ -369,14 +381,15 @@ def main():
             unified = toolset=="current-unified-525"
             helper = path / ("public-libraries-unified-525.py" if unified else "public-libraries-current.py")
             expected_helper = 'e7f8c9b264d4fd80025bedc3f30fd4ac810ee2122a92d40e24a0e8c591fda522' if unified else CURRENT_LIBRARY_HELPER_SHA
-            manifest = path / "catalog-pure-values.json"
+            manifest_name, manifest_sha = CATALOG_CHOICES[a.catalog]
+            manifest = path / manifest_name
             code = capture(helper, 1024*1024)
-            if hashlib.sha256(code).hexdigest() != expected_helper or hashlib.sha256(capture(manifest, 65536)).hexdigest() != CURRENT_CATALOG_SHA:
+            if hashlib.sha256(code).hexdigest() != expected_helper or hashlib.sha256(capture(manifest, 65536)).hexdigest() != manifest_sha:
                 return refuse("exact reviewed current library helper/catalog differs; no fallback")
             # The original helper owns its actual CLI identity guard and
             # all real dependency/approval checks (unsupported identities are refused).
             argv = PY + ["-c", RUNNER, code.decode("utf8"), str(helper), "--repo", repo, "--manifest", manifest,
-                         "--manifest-sha256", CURRENT_CATALOG_SHA, a.library_action]
+                         "--manifest-sha256", manifest_sha, a.library_action]
         if a.library_action == "find":
             return call(argv + [a.query])
         argv += ["--bind", bind, "--attestation", info["attestation"],

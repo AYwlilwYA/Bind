@@ -1,0 +1,4 @@
+use("Bind.Int.Radix@1::format", "radix_format")
+
+def identifier(value:i64, radix:i64) -> Type({"sum":{"Error":{"record":{"max":"i64","min":"i64","radix":"i64"}},"Ok":"text"}}):
+    return radix_format(value=value, radix=radix)
