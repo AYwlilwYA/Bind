@@ -92,3 +92,6 @@
 - G01/G10/G13：[多模块显式标量局部类型](../bind-v172-multifile-typed-locals/README.zh-CN.md) 四模块报价的完整公开投影与实际复验，10模块双库候选实际验证与原无标注兼容。
 - G11：[惰性嵌套 C 条件和已有局部变量赋值](../bind-v173-c-conditional-tree/README.zh-CN.md) 118 组定义域输入，236 次 Source/IR 与 236 次 GCC/UBSan 原/反向 C 执行一致；7个超范围语法拒绝，源代码预览非通用 C。
 - G09：[现有原生区域增量缓存实测](../bind-v172-native-cache-measurement/README.zh-CN.md) 修改后25/27区复用，结果与无缓存一致；本次增量编译略慢，热编略快，未证明全面加速。
+
+- G02/G03/G14：[公开已有图起盘](../bind-v172-multifile-typed-locals/OWN-GRAPH.zh-CN.md) 真实公开 513 源码、五包 118 定义、347 端口，36 次命令和 3 个真实版本，9 项独立规则运行、12 次保存后运行原样匹配；旧 Pin 和业务错改拒绝，原 19,792 个身份保留，仅新增 2 个。不是全自举或生产长期多智能体证明。
+- G02/G13：[稳定图便签](../bind-v173-source-local-sticky-notes/README.zh-CN.md) 53 个真实 HTTP/CLI 操作及模拟 DOM 通过，便签侧车独立版本及历史，程序 Pin 和核心结果不变；图变更提示复审或退休，重新关联明确操作，真实浏览器渲染待验证。
