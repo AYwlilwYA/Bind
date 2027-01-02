@@ -7,6 +7,7 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 | 如果你要做什么 | 从哪里开始 |
 | --- | --- |
 | 简短统一命令（公开源码） | [bindlang 可选入口](v24/bind-unified-cli-wrapper-research/README.zh-CN.md)，解决 Bash 重名；原工具核验、图操作、独立明确接受与新Pin不变 |
+| 新建工程的一键最新源码工具（可选） | [独立当前学习入口](v24/bind-current-learning/README.zh-CN.md)，一条命令准备组合521源码；真实旧核心复用、图查询与流程工作台实测，既有V180工程不迁移 |
 | 完全零基础，从 Hello 到自己编写程序 | [新手第一课](LEARN.zh-CN.md)：公开累计 V180 一条命令学习入口；真实 Git 九阶段、517 文件，43 次实际复验；复用既有真实本机核，不是新正式安装 |
 | 新建草案少写重复的返回类型（可选） | [声明类型自动展开 variant](v24/bind-return-variant-authoring/README.zh-CN.md)，原解析器与5条业务规则实测通过；只生成新草案，不编辑接受图或改变语言核心 |
 | 第一次写程序或修改一个节点（公开源码） | [零基础教程](LEARN.zh-CN.md) / [图编辑快速引导](v24/bind-graph-guide/README.zh-CN.md) |
