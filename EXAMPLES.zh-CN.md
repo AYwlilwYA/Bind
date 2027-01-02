@@ -30,6 +30,8 @@
 
 ## 实际功能练习与示例
 
+- **[大型母编译器直接生成机器码并运行](v24/bind-mother-compiler-maintenance/DIRECT-NATIVE.zh-CN.md)**：115个可达函数、20,877条指令、7个实际原生分区，独立源/IR/机器码27次输出一致；不是完整自举。
+
 - [HMAC-SHA256 纯值消息标记](v24/bind-hmac-sha256-library-research/README.zh-CN.md)：两路明确库依赖、RFC 公开向量和有界批次实际验证；未正式目录收录，未进行恒时及生产安全审核。
 - [原生编译时间实际花在哪里](v24/bind-v172-native-cache-measurement/BOTTLENECKS.zh-CN.md)：真实分段计时，暂不以缩减验证换取速度，无新性能改进声明。
 

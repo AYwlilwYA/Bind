@@ -113,3 +113,5 @@
 
 - G03/G13：[图形直接比较修改](../bind-v175-source-local-comparator-studio/README.zh-CN.md) 47真实操作，真实两版原Gate16及独立模拟DOM运行，稳定身份/两侧操作数与便签历史保持，错误比较拒绝。非真实浏览器或正式安装。
 - G07：[完整分支组合探索](../bind-v175-complete-branch-path/README.zh-CN.md) 原真实四模块五函数项目9/10边但只有2条完整序列；新隔离候选模型24序列（2观察、14 SAT、8有限公式UNSAT），实际Source/IR新组合一致、新边0、新序列1，无独立新预期仍UNKNOWN。原正式自动目标E_INPUT；未集成、未提交。
+
+- G09/G14：[较大母编译器直接原生 ELF 实测](../bind-mother-compiler-maintenance/DIRECT-NATIVE.zh-CN.md)，118源定义115可达、20,877 checked IR指令、778调用、5包7原生分区，27次实际源/独立IR/native-required对照完整结果与步数相同，独立Gate3及六原目标；6.964秒单样本。非完整自举、未实际重跑母编译器工作区封装入口，不扩大平台及全输入证明。
