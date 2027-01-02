@@ -96,3 +96,5 @@
 - [同宽 i32 字段算术单 literal 操作数反向](../bind-v188-static-typed-leaf/hosted-research/MIXED-I32-ARITHMETIC-REVERSE.zh-CN.md)：真实改1→4，生成自然 C 并再导入 canonical/IR/身份精确，24次合法独立测试及9次保护拒绝；原逆向拒绝保留，未注册任意 promotion 或 ABI。
 
 - [同一个527件候选源码闭包再收敛 checked-add](../bind-unified-source-527-shld-add-research/README.zh-CN.md)：1实际源码变更、6依赖SHA变化、520原样；两种内存闭包精确一致。原固定当前工作树校验拒绝保留，新独立基于真实历史Git源码，不物化或注册，不承诺旧普通行为重新验收。
+
+- [真实118定义Mother局部维护导航](../bind-direct-wire-index-research/MOTHER-MAINTENANCE.zh-CN.md)：真实旧current-flow r2 两跨模块直接调用/稳定PortID/下游非叶关系查询正向，原七权威文件不变；实际有界输出约24–28秒，原 affected E_SCOPE，不能宣称大图增量或长期维护已过。

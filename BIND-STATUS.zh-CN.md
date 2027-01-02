@@ -9,7 +9,7 @@
 - **预测并验证：** `branch predict` 从真实根条件和明确有限输入域反推见证，不必枚举每个输入；`branch verify` 真实执行 Source 与独立 IR，比较独立业务期望，输出 MATCH、CONFLICT 或 UNKNOWN。预测本身不是运行结果。[预测](v24/bind-root-prediction/GRAPH-PREDICT.zh-CN.md) · [验证](v24/bind-root-prediction/VERIFY-WITNESS.zh-CN.md)
 - **定位修复：** `flow repair-hypothesis` 从给定独立目标和真实观察自动定位两个错误根，取得当前稳定节点与类型正确的修改模板。目标不唯一则拒绝。它只输出待审查假设，不预览、不批准、不提交。[实际工具](v24/bind-causal-auto-propose-research/README.zh-CN.md)
 
-- **库和普通项目：** 默认目录17项不变，明确可选26项源码目录已真实查询；整数双向进制普通工程 Gate7、订单批次稳定去重普通工程 Gate6，实际保存图和独立 IR 均与各自独立规则一致。[第二课](SECOND-PROGRAM.zh-CN.md) · [订单批次工程](v24/bind-public-library-current-stage-research/examples-order-batch/README.zh-CN.md)
+- **库和普通项目：** 默认目录17项不变，明确可选27项源码目录已真实查询；整数双向进制普通工程 Gate7、订单批次稳定去重普通工程 Gate6，实际保存图和独立 IR 均与各自独立规则一致。[第二课](SECOND-PROGRAM.zh-CN.md) · [订单批次工程](v24/bind-public-library-current-stage-research/examples-order-batch/README.zh-CN.md)
 
 ## 有真实证据，但尚未进入普通正式路线
 
@@ -24,3 +24,5 @@
 有限 Gate 通过不证明所有输入正确，静态目录不是实际轨迹，未知分支和未知效果不能当作安全。统一的复杂所有权/资源/并发语义、通用分支求解、全语言原生优化及增量编译、完整标准库和工具链、任意 C/C++/Python 双向转换、Android/Windows/Rust 生态、完整 Linux 内核启动（[下一条真实内核闭包与缺口](v24/bind-v179-linux-compatibility-boundary/DUPFD-NEXT.zh-CN.md)）、大型软件长期维护均未达到成熟标准。自举和内核移植是能力验证而非最终目标。
 
 **下一步最重要：** 把已验证的复合编辑走通同一正规入口和真实新工程的原子提交、拒绝与回滚；随后用独立中大型真实项目长期维护，把每项缺口转成普通开发者能直接使用的能力，而不是增加演示版本。原 [14 项冻结语言目标](v24/bind-v120-docs/LANGUAGE-GOALS.md) 不变，[完整缺口表](v24/bind-v186-cli-studio-guard-repair/GOAL-MATRIX.zh-CN.md) 可查。
+
+[真实大型 Mother 编译器局部维护查询](v24/bind-direct-wire-index-research/MOTHER-MAINTENANCE.zh-CN.md) 补充：118定义原工程两个跨模块调用及下游调用可准确定位，但有界局部查询仍约24–28秒，传递影响查询 E_SCOPE。必须解决真实局部索引与调用闭包，不能当作长期大型软件维护完成。
