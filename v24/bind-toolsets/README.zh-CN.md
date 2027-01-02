@@ -37,6 +37,29 @@
 
 新522上下文明确拒绝选择其前驱521/V180学习根内的旧项目。外部目录的项目仍需本人用原 context、真实 locator、真实当前 Pin 选择适配工具；原 CLI 验证身份，不宣称能辨识所有外部旧项目的工具历史。升级工具是新根、新 context；尚不提供自动图迁移。不要转写旧 Pin/locator、复用旧 review/token、或混用两个学习 descriptor。
 
+## 在同一入口观察独立流程、探索分支
+
+从已经接受的程序图取得真实 locator 和当前 Pin，使用原有 project context；不需要新 profile，也不要把导出的文本文件当权威。下面 OUTPUT 必须为新的不存在目录。
+
+    ./bindlang --context "$CTX" flow catalog --output "$OUT/catalog"
+    ./bindlang --context "$CTX" branch catalog --output "$OUT/branch-catalog"
+
+目录只列出实际稳定身份及当前静态模型，不执行程序，也不推导业务目标。依据真实目录和本人独立业务规则编写原请求。原 schema 和完整的合成示例见 [流程目标](../bind-v180-source-local-flow-reference/README.zh-CN.md)、[分支探索](../bind-v176-source-local-branch/README.zh-CN.md)、[有界非相邻提案](../bind-current-flow-merge/README.zh-CN.md)。不要根据观察到的结果倒写业务预期。
+
+    ./bindlang --context "$CTX" flow observe --request-file "$FLOW_REQ" --request-sha256 "$FLOW_SHA" --output "$OUT/flow"
+    ./bindlang --context "$CTX" branch observe --request-file "$BRANCH_REQ" --output "$OUT/observed"
+    ./bindlang --context "$CTX" branch search --request-file "$BRANCH_REQ" --output "$OUT/search"
+
+FLOW_REQ 和 BRANCH_REQ 分别是原工具接受的具体独立请求；FLOW_SHA 是你核读该文件后实际计算的 SHA256。branch observe 使用原搜索次数0，search 只探索一次（原搜索次数1），不自动产生或批准业务真值，不会将见证写入业务规则或 Store。FLOW/branch可选明确 trace-limit（原 flow 1..16384、branch 1..640）；证据不完整会由原工具标为 UNKNOWN。
+
+若独立流程结果有真实次序冲突且明确需要有限只读候选：
+
+    ./bindlang --context "$CTX" flow propose --request-file "$FLOW_REQ" --request-sha256 "$FLOW_SHA" --output "$OUT/preview"
+
+它只转发原 --propose-order。旧 legacy 工具没有此原参数，明确拒绝；current仅有原有界相邻能力，current-flow 可用原有界非相邻提案。具体作用域、完整原 Gate、稳定身份及其他拒绝均由当前真实 CLI 决定。正常已提交非空 WAL 的只读 flow observe 依原版本及严格条件执行；不允许借此做新的提案或提交。根入口不提供 flow-commit、review、next-pin、任意额外 flags，也不会迁图或自动接受目标。旧 Pin、未知作用域或错误请求摘要原样拒绝。
+
+实际既有合成图复验：521分支目录、零次搜索观察及一次见证探索的真实源码/独立IR结果与原CLI逐项一致。新见证输入 qty=2、tier=1、zone=1、coupon=true 实际得到204，但没有独立业务预期，仍为 UNKNOWN_MISSING_INDEPENDENT_REFERENCE / REQUIRED_NOT_APPROVED。522非相邻流程冲突得唯一 detached 只读提案（原完整Gate实际通过、并未提交）；真实正常40帧非空WAL的r2观察 MATCH，原真实记录一致。旧Pin和非空WAL提案实际 E_STALE、错误摘要 E_PIN。原数据库、WAL、SHM、Pin及独立规则字节保持不变；没有业务批准、写入规则或证明全输入正确。
+
 ## 找库、为新草案准备精确库锁
 
 同一入口的 `libraries find` 与 `libraries prepare` 按已经实际核验的工具根选择固定公开候选名单：

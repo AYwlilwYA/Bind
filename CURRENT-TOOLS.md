@@ -36,6 +36,7 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 | 中型原生编译性能实测 | [27定义/645指令完整编译基准](v24/bind-native-medium-benchmark-research/README.zh-CN.md)，暖缓存全命中但此次中位仍慢4.8%；记录实际分项、保持全部Gate/独立原生验证 |
 | LLVM 整数溢出优化（研究） | [有限 O1/O2/O3/Os 机器尺寸对照](v24/bind-checked-i64-overflow-intrinsic-research/README.zh-CN.md)，本例 O2 .text 517→431B，O1/O3/Os 也实测缩小；同一50输入四级原/候选实际运行，O0候选验证器拒绝。未测速度、未正式集成 |
 | 跨平台目标机器码（研究） | [Windows x64、ARM Linux、Android 对象](v24/bind-v181-cross-platform-boundary/README.zh-CN.md) · [Windows 栈展开结构](v24/bind-v182-windows-unwind-research/README.zh-CN.md)，仅 Linux x64 实际运行；其他目标未执行或生产SDK集成 |
+| 统一命令中的独立流程/分支观察 | [根 bindlang flow / branch](v24/bind-toolsets/README.zh-CN.md)，实际521分支观察与一次探索、522有界非相邻提案和正常非空WAL只读观察均与原CLI一致；UNKNOWN不是审批，不提交 |
 | 独立业务流程对齐 | [本机流程诊断](v24/bind-v180-source-local-flow-reference/README.zh-CN.md)，累计 V180 真实公开源码重投影及16项操作、同一数值结果的错误次序被识别，当前累计 V180 学习工具已实际验证独立流程6例；未集成正式安装 |
 | V183 后继源码使用修正 | [运行与工作台严格身份绑定](v24/bind-v186-cli-studio-guard-repair/README.zh-CN.md)，从完整 V183 源码投影精确更新三个过期组件哈希；保留原检查，非正式安装/完整网页静态资源 |
 | 独立审查后接受具体流程修复（后继源码） | [一次相邻小提交与正常 WAL 后的只读流程观察](v24/bind-v183-source-local-reviewed-order-commit/README.zh-CN.md)，实际新 r2/原 Gate15/一个独立流程案例，需明确接受，不是连续任意提交或正式安装/default V180 |

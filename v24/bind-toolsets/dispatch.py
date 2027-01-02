@@ -207,6 +207,18 @@ def parser():
         t.add_argument("--" + v, required=True)
     t.add_argument("--accept-reviewed-rules", action="store_true", required=True)
     t.add_argument("--module-review", action="store_true", help="only for an actual reviewed module plan")
+    for family, operations in (("flow", ("catalog", "observe", "propose")),
+                               ("branch", ("catalog", "observe", "search"))):
+        group = s.add_parser(family, allow_abbrev=False, help="original bounded read-only observation; no approval or commit")
+        modes = group.add_subparsers(dest="observation", required=True)
+        for mode in operations:
+            q = modes.add_parser(mode, allow_abbrev=False, help="original current-Pin " + mode)
+            q.add_argument("--output", required=True, help="new evidence directory; original CLI verifies")
+            if mode != "catalog":
+                q.add_argument("--request-file", required=True, help="explicit independent request")
+                if family == "flow":
+                    q.add_argument("--request-sha256", required=True, help="explicit reviewed request digest")
+                q.add_argument("--trace-limit", type=int, help="original bounded trace limit; may yield UNKNOWN")
     b = s.add_parser("libraries", help="original fixed public-candidate helper")
     k = b.add_subparsers(dest="library_action", required=True)
     k.add_parser("find").add_argument("query")
@@ -321,6 +333,21 @@ def main():
         return call(PY + [repo / "v24/bind-graph-guide/graph-guide.py", "--bind", bind,
                           "--locator", loc, "--pin", pin, "--max-bytes", str(a.max_bytes), a.operation] + a.arguments)
     base += ["--locator", loc, "--local-pin", pin]
+    if a.action in ("flow", "branch"):
+        # Deliberately omit review/next-pin/commit options. Never form an
+        # accepting command for a proposal or substitute another toolset.
+        base += ["--output", a.output]
+        if a.observation != "catalog":
+            base += flags(a, ("request-file", "trace-limit"))
+            if a.action == "flow":
+                base += flags(a, ("request-sha256",))
+                if a.observation == "propose":
+                    if toolset == "legacy":
+                        return refuse("selected original legacy CLI has no order proposal option", code="E_SCOPE")
+                    base += ["--propose-order"]
+            else:
+                base += ["--searches", "1" if a.observation == "search" else "0"]
+        return call(base)
     if a.action in ("query", "preview", "commit"):
         base += flags(a, ("request-file",))
     if a.action == "commit":
