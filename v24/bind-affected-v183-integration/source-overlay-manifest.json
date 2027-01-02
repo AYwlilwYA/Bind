@@ -1,0 +1,50 @@
+[
+  {
+    "relative_path": "bind-public-cli-release-v169-next/source_local_dependency.py",
+    "old_sha256": null,
+    "new_sha256": "a1e7aa58b3078b6477b0cadc2a4beeed5afcd909f208062677cb305007548b9f",
+    "bytes": 6026,
+    "mode": "0o644",
+    "git_blob": "fc2574163dad352f3e2bd1b072ade5ae0af950f4"
+  },
+  {
+    "relative_path": "bind-public-cli-release-v169-next/source_local_workspace.py",
+    "old_sha256": "d390130cd214258584bf94099534085c99f7563550a29e6b60e9ee0333db5b1e",
+    "new_sha256": "b5150954c54f4d1126512532cf22b066d33a4baa351516635c92d19348656618",
+    "bytes": 71818,
+    "mode": "0o644",
+    "git_blob": "bab6704554aeb56c96654e6a6c6c0b1e6c4ca878"
+  },
+  {
+    "relative_path": "bind-public-cli-release-v169-next/bind",
+    "old_sha256": "92ce8fea2ee766b4704de884f411bcef20690e5d35a48d7e89295507f5e8af68",
+    "new_sha256": "0b8232e0cdb3ba50e059ce60429721252e59de98fb06538ccb25c820c4faf2cd",
+    "bytes": 306966,
+    "mode": "0o755",
+    "git_blob": "617a710aa2cdb605dd5257ff3a74b959be910014"
+  },
+  {
+    "relative_path": "bind-public-cli-release-v169-next/ordinary_readable_run.py",
+    "old_sha256": "3b782afe0e86ab62943711a5a673aa469d682afc1d8718536e4b0f8547c69caa",
+    "new_sha256": "b789f53148d31a2f0c402bcd09e6154ef90aa2fbb0e495a9983a618bbc6fedb9",
+    "bytes": 11845,
+    "mode": "0o644",
+    "git_blob": "c6e93a2821914cabd41ef3db586bfef97d7e0f22"
+  },
+  {
+    "relative_path": "bind-public-cli-release-v169-next/project_quickstart.py",
+    "old_sha256": "29c5db2ffaaa1538bf15da491fa33ec61356fa0d481354f42110ebda2d1041ea",
+    "new_sha256": "1cc2e6b1b2ab9afa3c46bf5b4b6c1cb70aa9d90da5865fd91f56911ed9db2da3",
+    "bytes": 77123,
+    "mode": "0o644",
+    "git_blob": "f403d74a02c1e9e733e88317a86bedd4b2403bce"
+  },
+  {
+    "relative_path": "bind-public-cli-release-v169-next/studio.py",
+    "old_sha256": "1bebe2a009b1e4d6a92772ced4e46e0a9024cb67ac0a4135fdf09994c7803c3c",
+    "new_sha256": "7bb5dfcf3094375b94b13b67be08041e86667347965fd53a3ca4ffa5d202cba5",
+    "bytes": 139604,
+    "mode": "0o644",
+    "git_blob": "ef2bd37729d569ec534008cbbde8e4a165323fd4"
+  }
+]

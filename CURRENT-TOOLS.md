@@ -9,7 +9,7 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 | 简短统一命令（公开源码） | [bindlang 可选入口](v24/bind-unified-cli-wrapper-research/README.zh-CN.md)，解决 Bash 重名；原工具核验、图操作、独立明确接受与新Pin不变 |
 | 完全零基础，从 Hello 到自己编写程序 | [新手第一课](LEARN.zh-CN.md)：公开累计 V180 一条命令学习入口；真实 Git 九阶段、517 文件，43 次实际复验；复用既有真实本机核，不是新正式安装 |
 | 第一次写程序或修改一个节点（公开源码） | [零基础教程](LEARN.zh-CN.md) / [图编辑快速引导](v24/bind-graph-guide/README.zh-CN.md) |
-| 只查受影响函数与调用关系（源码研究） | [一次反向依赖查询](v24/bind-affected-definitions-research/README.zh-CN.md)，真实合成图的直接/传递调用点与完整Gate对照，不裁剪原检查、不声称增量编译性能 |
+| 只查受影响函数与调用关系（独立本机源码） | [一次查清调用影响](v24/bind-affected-v183-integration/README.zh-CN.md) · [补齐公开只读网页资源](v24/bind-affected-v183-integration/STUDIO-ASSETS.zh-CN.md)。原 Gate 和流程诊断实测保留，不改默认 V180、不声称持久增量编译或正式安装 |
 | AI 了解图、定位节点、提出小提交 | [快速只读查询工具](v24/bind-graph-guide/README.zh-CN.md) / [AI 操作入口](AI-START.md) / [机器可读路线](AI-ROUTES.json) |
 | 只取得 GitHub 源码 | [统一学习入口](LEARN.zh-CN.md)（非正式安装） |
 | 已有正式工具包，需要查看自己工程支持什么 | 使用实际版本的 "$BIND" project doctor；参见[正式工具入门](v24/START-HERE.zh-CN.md)，再查当前 workspace 和 Pin 的能力 |

@@ -68,6 +68,13 @@
       "{DISPLAY_INDEX}",
       "--body-node",
       "{OPTIONAL_ACTUAL_BODY_NODE}"
+    ],
+    "affected_definitions": [
+      "affected",
+      "--definition-id",
+      "{DEF}",
+      "--node-id",
+      "{NODE}"
     ]
   },
   "query_usage": "Prefix plus exactly one suffix. Omit the two optional --body-node tokens if not replacing an explicit body leaf. Each result is original JSON. Use next_cursor until null. Select a unique actual node, or ask if business intent is ambiguous. No edit template means stop. Do not assume every operation is supported.",
@@ -119,5 +126,6 @@
   ],
   "success": "Confirm original committed receipt and actual newly written Pin. Use new Pin only when accepted, not preview or ambiguous head. E_STALE: obtain verified current head. E_VALIDATOR: keep old accepted head and do not change rules automatically. Unconfirmed commit: recover read-only; never blind retry.",
   "guide": "README.zh-CN.md",
-  "original_full_routes": "../../AI-ROUTES.json"
+  "original_full_routes": "../../AI-ROUTES.json",
+  "affected_availability": "Only use with an actual backend explicitly supporting standard-affected-definitions. Supply one to sixteen exact DefID/NodeID flags. V180 default does not support it; original refusal is propagated. Advisory current static reverse calls only; complete original checker/Gate/independent flow remain required."
 }

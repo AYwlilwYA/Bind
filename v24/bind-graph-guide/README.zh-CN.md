@@ -75,6 +75,17 @@ ACTUAL_PORT_ID 和 BODY_NODE 都必须替换为当前查询返回的真实值；
 
 读取 `request_template` 和 `binding_choices`。对每个实际调用点，在返回的 bindings 元素中填入明确的 value：`{"op":"const","value":1}` 或 `{"op":"ref","id":"实际同类型调用者形参PortID"}`。不要把示例值当业务选择。必须保留全部原调用点和旧哈希；原工具拒绝缺失、不匹配、动态或范围外的编辑。详细示例见[逐调用点签名同步](../bind-v174-explicit-site-signature/README.zh-CN.md)。
 
+## 规划局部影响（只限已验证支持此查询的后继源码工具）
+
+```bash
+guide affected --definition-id 'App.Local@1::leaf'
+guide affected --node-id "$NODE" --definition-id 'App.Local@1::unrelated'
+```
+
+可重复传明确 NodeID/DefID，最多16项。此查询一次返回当前接受图的全部静态反向调用闭包、稳定调用身份、最短调用者跳数、可能受影响原规则入口。静态可达不是执行，不等同于独立业务或流程目标，不获得批准，不减少原完整 checker/Gate。原 V180 默认学习工具未支持；只在真实后继源码投影已核实支持时调用，原 E_SCOPE 等错误原样返回，不自动换工具。没有持久增量编译缓存或编译性能证明。
+
+如果手头是 V183 的 reviewed order repair，局部影响查询不能继续使用旧工具生成但尚未提交的 review/token：源码工具版本已变，原审查绑定 CLI 及候选证据，须由新工具重新生成精确 review 并独立确认。已接受图的 Pin 不变，不重写旧 Store/规则。普通 flow、flow-commit、独立 static-contract 各走其现有入口；反向查询不能替代 checked IR 的独立前向边界检查。
+
 ## 提案、独立审查、提交、运行
 
 把填写后的**小型请求**保存为新 edit.json，不重写程序：

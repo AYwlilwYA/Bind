@@ -38,6 +38,9 @@ def cli_args():
         s.add_parser(name,help=hint).add_argument("node")
     for name,hint in (("ports","actual definition ports"),("refs","actual static call references")):
         s.add_parser(name,help=hint).add_argument("definition")
+    f=s.add_parser("affected",help="current static reverse-call closure (requires backend with affected-definitions)")
+    f.add_argument("--definition-id", action="append", default=[])
+    f.add_argument("--node-id", action="append", default=[])
     d=s.add_parser("signature-add",help="exact private definition draft; each caller still needs an explicit value")
     d.add_argument("definition");d.add_argument("new_port")
     d.add_argument("type",choices=("i64","bool","text","unit"))
@@ -95,6 +98,10 @@ def main():
             r={"relation":{"node":"node","operator":"standard-edit-options","expression":"standard-development-options"}[x],
                "node_id":a.node}
         elif x in ("ports","refs"):r={"relation":"standard-"+x,"definition_id":a.definition}
+        elif x=="affected":
+            targets=[{"definition_id": v} for v in a.definition_id]+[{"node_id": v} for v in a.node_id]
+            if not 1<=len(targets)<=16:die("E_GUIDE_INPUT","one to sixteen exact DefID/NodeID selectors required")
+            r={"relation":"standard-affected-definitions","targets":targets}
         elif x=="signature-add":
             d=query({"relation":"standard-definition","definition_id":a.definition})
             if d.get("definition_id")!=a.definition or not isinstance(d.get("definition_sha256"),str):
