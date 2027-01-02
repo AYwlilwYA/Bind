@@ -6,7 +6,7 @@
 
 - **[在图上直接更改比较符号](v24/bind-v175-source-local-comparator-studio/README.zh-CN.md)**：原运算两边和所有稳定节点身份不变，原业务规则拒绝错误比较；实际HTTP/CLI及模拟DOM通过。
 - **[检测未覆盖的完整分支组合](v24/bind-v175-complete-branch-path/README.zh-CN.md)**：保留明确的未知状态；实际隔离候选发现边级覆盖未发现的新组合，非正式 CLI。
-- **[修改函数参数，各调用方明确不同输入](v24/bind-v174-explicit-site-signature/README.zh-CN.md)**：候选实际59项操作通过，三个跨模块调用点各使用真实端口或确定常量；公开投影复验待完成。
+- **[修改函数参数，各调用方明确不同输入](v24/bind-v174-explicit-site-signature/README.zh-CN.md)**：实际公开重投影59项操作通过，三个跨模块调用点各使用真实端口或确定常量。
 - **[像复制粘贴一样复制图中的计算](v24/bind-v174-source-local-graph-clipboard/README.zh-CN.md)**：明确将原参数接到目标函数同型端口，先预览再由原规则接受；真实本机 HTTP/CLI 与模拟 DOM 已验证。
 - **[当程序返回正确结果但调用顺序错误](v24/bind-v174-nonadjacent-flow-repair/README.zh-CN.md)**：现有正式工具的流程诊断步骤；非相邻修复为隔离实测源码预览，未集成正式 CLI。
 - **[第一次使用 Bind（零基础）](v24/START-HERE.zh-CN.md)**：安装核验、Hello、自己写程序、查节点、提交一次修改并运行。
