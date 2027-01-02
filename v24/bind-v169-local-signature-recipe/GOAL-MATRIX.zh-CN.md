@@ -86,3 +86,9 @@
 
 - G07/G08：[独立业务边界探查](../bind-v171-independent-boundary-probes/README.zh-CN.md) 九模块合成报价中原4规则都通过，但16个独立新探查发现8处真实冲突，无独立预期标 UNKNOWN，不自动批准，未证明完整覆盖。
 - G10/G12：[MapPatch@2 显式归档](../bind-map-patch-plan-library-research/ARCHIVE.zh-CN.md) 真实打包、显式发现及接收后另一个项目的5条 Gate 和11次保存运行通过，错误摘要拒绝；不等于正式目录收录。
+
+### V172–V173 公开源码进展（正式工具包仍为 V169）
+
+- G01/G10/G13：[多模块显式标量局部类型](../bind-v172-multifile-typed-locals/README.zh-CN.md) 四模块报价的完整公开投影与实际复验，10模块双库候选实际验证与原无标注兼容。
+- G11：[惰性嵌套 C 条件和已有局部变量赋值](../bind-v173-c-conditional-tree/README.zh-CN.md) 118 组定义域输入，236 次 Source/IR 与 236 次 GCC/UBSan 原/反向 C 执行一致；7个超范围语法拒绝，源代码预览非通用 C。
+- G09：[现有原生区域增量缓存实测](../bind-v172-native-cache-measurement/README.zh-CN.md) 修改后25/27区复用，结果与无缓存一致；本次增量编译略慢，热编略快，未证明全面加速。
