@@ -145,3 +145,5 @@
 - G13：[分支报告范围新旧标记](../bind-v179-source-local-branch-freshness/README.zh-CN.md)，真实响应延迟故障复现与修复，原报告24域与修改后32域明确区分、实际原图不变，完整分支流程另回归；不是真实浏览器验证。
 
 - G11：[已有 C 工程源清单辅助](../bind-v178-c-source-manifest/README.zh-CN.md)，两种原三TU清单（明确参数/手列）逐字一致，4原真实AST转换图、来源及IR不变；30实际命令14成功16拒绝，另同字节换inode E_STALE。只读选定文件、不执行数据库命令，不自动猜ABI或完整C转换。
+
+- G01/G02/G03/G07/G12/G14：[统一公开本机CLI](../bind-v178-unified-source-local/README.zh-CN.md)，515源及97原核心构建输入不变，真实合并候选经255项工具操作、原Core2 check/2 translate审查；签名增删显示、branch、源接收、typed和118定义母图三版维护通过。正式归档发现仍正式工具，本机不冒充；公开重投影待复验，非正式安装。
