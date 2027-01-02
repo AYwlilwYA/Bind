@@ -34,6 +34,8 @@
 
 替换 ACTUAL_DEF_ID 为真实查询所得，不猜名字或节点编号。若 E_SCOPE，按实际工具能力继续，不自动改工具身份。
 
+当真实 current 521 context 已经可用时，可选择[单次局部查询](v24/bind-intent-text/README-FOCUS.zh-CN.md)，取得一张不超过 16 KiB 的节点/端口/反向引用/静态影响卡片；仅在显式给定当前独立目标包时附业务期望。若超限须缩小查询，不读整图。该候选不改变根 bindlang 或批准权限。需要记录解释而非修改程序时，用[独立便签](v24/bind-intent-text/README-NOTES.zh-CN.md)：便签 CAS 和程序 CAS 不同。
+
 正式工作区，先查能力（路径均来自实际项目）：
 
 ```bash

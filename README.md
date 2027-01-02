@@ -56,11 +56,15 @@ def main(a: i64, b: i64) -> i64:
 | 让 AI 维护现有程序图 | [AI 图优先指南](AI-START.md) · [快速查图](v24/bind-graph-guide/AI-QUICK.json) · [机器可读路线](AI-ROUTES.json) |
 | 多个 AI 同时维护同一程序 | [同图小提交与冲突处理](v24/bind-g03-same-graph/README.zh-CN.md)：两个不同节点依次接受、同节点冲突拒绝 |
 | 直接查节点、改表达式、同步函数调用 | [真实图操作练习](EXAMPLES.zh-CN.md) |
+| 一次查清节点、端口、调用、业务目标（当前521源码工具） | [AI 局部查询](v24/bind-intent-text/README-FOCUS.zh-CN.md) · [独立便签](v24/bind-intent-text/README-NOTES.zh-CN.md) |
+| 写独立业务目标、发现未覆盖分支 | [可读目标与只读观察](v24/bind-intent-text/README-GOAL.zh-CN.md) · [目标工作台候选](v24/bind-intent-text/README-STUDIO.zh-CN.md) |
 | 图形工作台：查看、编辑、只读分支与流程 | [同一工具的图工作台](STUDIO.zh-CN.md) |
 | 建真实可编辑的文件图，处理 JSON、文本或 CSV | [文件图入门](v24/bind-local-file-project/README.zh-CN.md) |
 | 从公开源码实际读写 JSON 文件 | [独立有界文件执行教程](v24/bind-public-local-file-core/README.zh-CN.md) |
 | 查类型、运算、循环、库 | [语言速查](LANGUAGE-REFERENCE.md) |
 | 选择正确工具、安装或编译 | [当前工具与使用路线](CURRENT-TOOLS.md) |
+| 使用更多标准库（可选源码目录，不是正式安装） | [库查询与 Unicode @2](v24/bind-public-library-current-stage-research/UNICODE-CATALOG.zh-CN.md) |
+| 试验 C 双向转换、LLVM 原生优化 | [两个限定 C 示例](v24/bind-v188-static-typed-leaf/hosted-research/START-C-ROUNDTRIP.zh-CN.md) · [独立 LLVM 源码构建](v24/bind-llvm-source-524-research/README.zh-CN.md) |
 
 ## 当前使用边界
 
