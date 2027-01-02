@@ -100,7 +100,41 @@ def make_session_class(orig,watch):
             checked=self.call("check")["core"];need(checked["checked_ir_sha256"]==p["checked_ir_sha256"],"current checked graph differs")
             x=super().route("/api/query",{"action":"node","node_id":z["node_id"]});n=x["node"]
             need(n["node_id"]==z["node_id"]and n["node_sha"]==z["node_sha256"]and n["definition_id"]==z["definition_id"]and n["value"]["op"]=="call"and n["value"]["target"]==z["callee"],"actual current graph node identity differs")
-            return {"ok":True,"program":self.pin,"role":z["role"],"node":n,"readonly":True,"approval_granted":False}
+            # Resolve the actual source-to-parameter edges through original static
+            # reverse refs and actual callee ports, not pretty-path guessing.
+            refs=super().route("/api/query",{"action":"refs","definition_id":z["callee"]})
+            ports=super().route("/api/query",{"action":"ports","definition_id":z["callee"]})
+            need(refs["program"]==ports["program"]==self.pin and refs.get("next_cursor")is None,"complete current static reference inventory required")
+            matches=[r for r in refs["calls"]if r["call_node_id"]==z["node_id"]]
+            need(len(matches)==1 and matches[0]["owner"]==z["definition_id"]and matches[0]["old_node_sha"]==z["node_sha256"],"exact stable current call reference")
+            portmap={r["port_identity"]:r for r in ports["ports"]};edges=matches[0]["evaluation_edges"]
+            need(len(portmap)==len(ports["ports"])and len(edges)==len(n["value"]["args"])and all(e["port_identity"]in portmap for e in edges),"complete current argument-to-port identity")
+            connections=[{"argument_node_id":e["argument_node_id"],"evaluation_index":e["evaluation_index"],"port_id":e["port_identity"],"port_name":portmap[e["port_identity"]]["abi_name"],"port_type":portmap[e["port_identity"]]["type"]}for e in edges]
+            # Independent targets are supplied, not computed from implementation.
+            # Show their case counts/order beside the currently opened node.
+            expected=[]
+            for cid,c in sorted(p["intent"].items()):
+                count=c["counts"][z["role"]];need(type(count)is int and 0<=count<=1024,"explicit independent role count")
+                rels=[]
+                for edge in c["relations"]:
+                    need(type(edge)is list and len(edge)==2 and all(k in links for k in edge),"explicit independent role order")
+                    if z["role"]in edge:rels.append(edge)
+                expected.append({"case_id":cid,"required_count":count,"independent_order_pairs":rels})
+            related=[]
+            for k,l in sorted(links.items()):
+                if k==z["role"]:continue
+                relation="caller_of_current_definition"if l["callee"]==z["definition_id"]else"same_def"if l["definition_id"]==z["definition_id"]else"inside_callee"if l["definition_id"]==z["callee"]else None
+                if relation is None:continue
+                # A supplied role relation is not sufficient. Check the
+                # actual current stable node before offering navigation.
+                try:r=super().route("/api/query",{"action":"node","node_id":l["node_id"]})["node"]
+                except orig.EngineError as ex:
+                    if ex.result.get("code")=="E_REFERENCE" and not self.halted:
+                        related.append({"role":k,"status":"UNKNOWN","reason":"current node unavailable"});continue
+                    raise
+                ok=(r["node_id"]==l["node_id"]and r["node_sha"]==l["node_sha256"]and r["definition_id"]==l["definition_id"]and r["value"].get("op")=="call"and r["value"].get("target")==l["callee"])
+                related.append({"role":k,"relation":relation,"status":"VERIFIED_CURRENT_STATIC"if ok else"UNKNOWN","node_id":l["node_id"],"node_sha256":l["node_sha256"],"definition_id":l["definition_id"],"callee":l["callee"]}if ok else{"role":k,"status":"UNKNOWN","reason":"supplied stable link no longer matches"})
+            return {"ok":True,"program":self.pin,"role":z["role"],"node":n,"readonly":True,"approval_granted":False,"goal_note":{"scope":"explicit supplied independent expectations, not current runtime proof","role":z["role"],"cases":expected},"verified_connections":connections,"related_goal_nodes":related,"navigation_scope":"current static nodes and argument ports only; no execution or business-equivalence claim"}
     return GoalSession
 def main():
     a=argparse.ArgumentParser(description=__doc__)

@@ -55,4 +55,16 @@
 
 页面 HTML/JS 已提供且 JS 通过语法检查，但没有启动 HTTP 或浏览器验证，不宣称实际页面渲染或完整原 Studio 界面已改造。这个只读同伴不是产品级 IDE，也尚未接通 G07 search 图形观察。
 
-本机浏览器验收暂未完成：实际 chromium 启动壳缺少其浏览器可执行文件，Playwright三种浏览器二进制亦未安装。上述独立后端实测和网页语法结果不冒充真实浏览器渲染或点击。
+## 节点旁注、参数连线和关联导航
+
+在独立 graph 只读模式打开角色时，页面同时展示：
+
+- 独立业务目标旁注：该角色在每个明确案例中应出现多少次、哪些角色间的先后顺序与它相关。这是原用户供给的期望，不是当前运行结果或新用户可写便签。没有新增可写权限或业务程序节点。
+- 实际静态参数连线：原图当前调用点、真实 reverse refs 调用关系和真实 callee ports 共同确认的 argument NodeID、参数名、PortID、类型、求值次序。不是扫描普通文本猜测。
+- 关联的真实目标调用点：同一定义的其他角色、与当前定义直接调用的角色、当前 callee 内角色。每个导航链接都先查询当前原图稳定 NodeID、指纹、DefID、callee，验证失败显示 UNKNOWN，不产生可点击跳转。点击上游/同级链接再次执行原检查及真实节点查询，不改变程序或其他角色。
+
+浏览器验收目前仍为 HOLD。执行实际本机 /usr/bin/chromium --version 返回 /usr/lib/chromium/chromium: not found；已安装的 Playwright 仅工具包，Chromium、Firefox、WebKit 三个 executable_path 均不存在/不可执行。没有安装依赖、没有关闭沙箱、没有启动 HTTP 服务、没有假装真实浏览器渲染。
+
+本轮实际复验仍为原后端 in-process 验证和 JavaScript 语法检查；页面关联按钮是新增源码，尚未真实浏览器点击验收。
+
+六模块同一旧图 r1 的实际具体例子：打开 cached N87，当前原真实参数 N86 → price:i64（port:3）；独立旁注要求 cached_order 出现1次，另外七例0次；关联导航实际校验 upstream choose N77 与同定义 verified N93。通过后端关联导航打开 choose N77，原真实端口连线两条（price 与 live_required）；篡改 verified 指纹后，此关联实际标 UNKNOWN，试图直接打开该错误指纹则拒绝，图模式提交同样拒绝。原 DB/WAL/locator/Pin/policy 五项 SHA 不变。
