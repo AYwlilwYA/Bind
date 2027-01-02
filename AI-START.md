@@ -4,7 +4,7 @@
 
 ## 1. 先确定真实工具和项目
 
-- Bash 内建 `bind` 与本工具重名。所有命令使用实际可执行文件的绝对路径 `"$BIND"`。先执行 `export PYTHONDONTWRITEBYTECODE=1`，避免在工具目录生成临时 Python 缓存。回执中的裸 `bind` 首词仅换成这一路径，其余审核参数保持原样；不要 `eval`。
+- Bash 内建 `bind` 与本工具重名。所有命令使用实际可执行文件的绝对路径 `"$BIND"`。先执行 `export PYTHONDONTWRITEBYTECODE=1`，避免在工具目录生成临时 Python 缓存。当前正式 V169 和公开本机学习路线的实际 plan 已返回真实 CLI 绝对路径开头的 start_command，无需手工替换。历史回执若仍以裸 `bind` 开头，只换首词为真实路径，其余审核参数保持原样；不要 `eval`。
 - 持有正式 Linux x86-64 工具包：先按[当前工具说明](CURRENT-TOOLS.md)核验真实包，运行 `"$BIND" project doctor` 和 `"$BIND" project guide --topic graph --limit 4`。以真实版本、能力和 Pin 为准。
 - 只有公开 GitHub 源码：[从零本机构建](v24/bind-v165-public-source-learning/README.zh-CN.md)；[多模块与双库真实开发路径](v24/bind-v167-public-source-learning/README.zh-CN.md)；[真实 V168 本机编译及图表达式编辑](v24/bind-v168-public-source-learning/README.zh-CN.md)；[V169 跨模块签名同步（公开图工具）](v24/bind-v169-local-signature-recipe/README.zh-CN.md)。本机认证核心不是正式安装，不能替换已有正式工程的权限。
 - 已有工程：先取得其真实当前 Pin、workspace 或 locator，不另建工程冒充修改。只有新项目才使用 plan/start。 如果你只有导出的纯对象图、还没有已接受工作区，可以使用[已有图的本机起盘路线](v24/bind-v172-multifile-typed-locals/OWN-GRAPH.zh-CN.md)，独立规则需要你自己确认。
@@ -72,6 +72,7 @@
 - `E_STALE`：重新确认当前头和局部图，再提案；不用旧指纹/令牌。正式 `project current-pin --output NEW` 仅从实际包含 `workspace.json` 的已明确工作区目录使用。
 - `E_TYPE` / `E_EDIT` / `E_SCOPE`：实际类型或操作范围不支持。查当前能力，不切换身份或绕过门禁。
 - `E_VALIDATOR`：独立规则拒绝，保留旧版本，不自动改规则。
+- `E_OUTPUT`：先阅读实际错误文字。当前正式 V169 的实际 plan 在审核文件已存在时返回明确的 `review output already exists; no overwrite`，并保留原文件。换新的审核文件名，不覆盖或删除旧证据。
 - `E_PIN_PUBLISH_AFTER_COMMIT` / `E_POSTCOMMIT` / `E_LOCAL_COMMIT_UNCONFIRMED` 或丢失回执：可能已提交，禁止盲重试。正式在实际工作区读取当前 Pin；本机按实际返回的只读 recovery locator 执行 `project source-local read --locator "$RECOVERY"`，不能用恢复 locator 编辑。无法确认就保留 UNKNOWN。
 - 旧命令 `program` / `new_program` 定义曾有差异：正式 graph commit 和本机 source-local commit 的 `program` 为新 Pin，旧正式 text commit 的 `program` 是旧 Pin、`new_program` 是新 Pin。优先实际成功发布的 `--next-pin` 文件及确认后的 `head_program`（若提供），预览不是头。
 
