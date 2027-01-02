@@ -6,6 +6,7 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 
 | 如果你要做什么 | 从哪里开始 |
 | --- | --- |
+| 完全零基础，从 Hello 到自己编写程序 | [新手第一课](LEARN.zh-CN.md)：公开 V172 源码学习入口，已用真实本机核心实际验证 |
 | 第一次写程序或修改一个节点 | [零基础教程](v24/START-HERE.zh-CN.md) |
 | AI 了解图、定位节点、提出小提交 | [AI 操作入口](AI-START.md) / [机器可读路线](AI-ROUTES.json) |
 | 只取得 GitHub 源码 | [真实公开 V167 源码学习、本机构建](v24/bind-v167-public-source-learning/README.zh-CN.md)（非正式安装）；[V165 从零入门](v24/bind-v165-public-source-learning/README.zh-CN.md) |
