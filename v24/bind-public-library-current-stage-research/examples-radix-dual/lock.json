@@ -1,0 +1,1 @@
+{"packages":[{"id":"Bind.Int.ParseRadix","sha256":"796b6150ace182a4ded6060e2cf109754ce68daf9c9fc87b2bc24c012431cb89","version":"1"},{"id":"Bind.Int.Radix","sha256":"ea49ee1cce2a8d9cc7e9e016a7fa6efcdd4ee011f4c89be50dd9c3223f198e19","version":"1"}],"schema":"bind-library-lock-v1"}

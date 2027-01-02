@@ -1,0 +1,7 @@
+case("hex-format", text="", value=255, radix=16, from_text=False, expected={"case":"Ok","value":{"number":255,"canonical":"ff"}})
+case("min-format", text="", value=-9223372036854775808, radix=16, from_text=False, expected={"case":"Ok","value":{"number":-9223372036854775808,"canonical":"-8000000000000000"}})
+case("canonicalize", text="+00FF", value=0, radix=16, from_text=True, expected={"case":"Ok","value":{"number":255,"canonical":"ff"}})
+case("negative-text", text="-101", value=0, radix=2, from_text=True, expected={"case":"Ok","value":{"number":-5,"canonical":"-101"}})
+case("invalid-digit", text="f中", value=0, radix=16, from_text=True, expected={"case":"Error","value":{"kind":"InvalidDigit","index":1}})
+case("overflow", text="8000000000000000", value=0, radix=16, from_text=True, expected={"case":"Error","value":{"kind":"Overflow","index":15}})
+case("invalid-radix", text="", value=12, radix=37, from_text=False, expected={"case":"Error","value":{"kind":"InvalidRadix","index":-1}})

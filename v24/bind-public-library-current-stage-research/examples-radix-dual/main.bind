@@ -1,0 +1,22 @@
+use("Bind.Int.Radix@1::format", "format_num")
+use("Bind.Int.ParseRadix@1::parse", "parse_num")
+
+def normalize(text:text, radix:i64) -> Type({"sum":{"Error":{"record":{"kind":"text","index":"i64"}},"Ok":{"record":{"number":"i64","canonical":"text"}}}}):
+    match parse_num(text=text, radix=radix):
+        case Exit("Error", parse_error):
+            return variant({"sum":{"Error":{"record":{"kind":"text","index":"i64"}},"Ok":{"record":{"number":"i64","canonical":"text"}}}}, "Error", parse_error)
+        case Exit("Ok", number):
+            match format_num(value=number, radix=radix):
+                case Exit("Error", _):
+                    return variant({"sum":{"Error":{"record":{"kind":"text","index":"i64"}},"Ok":{"record":{"number":"i64","canonical":"text"}}}}, "Error", {"kind":"InvalidRadix","index":-1})
+                case Exit("Ok", canonical):
+                    return variant({"sum":{"Error":{"record":{"kind":"text","index":"i64"}},"Ok":{"record":{"number":"i64","canonical":"text"}}}}, "Ok", {"number":number,"canonical":canonical})
+
+def codec(text:text, value:i64, radix:i64, from_text:bool) -> Type({"sum":{"Error":{"record":{"kind":"text","index":"i64"}},"Ok":{"record":{"number":"i64","canonical":"text"}}}}):
+    if from_text:
+        return normalize(text=text, radix=radix)
+    match format_num(value=value, radix=radix):
+        case Exit("Error", _):
+            return variant({"sum":{"Error":{"record":{"kind":"text","index":"i64"}},"Ok":{"record":{"number":"i64","canonical":"text"}}}}, "Error", {"kind":"InvalidRadix","index":-1})
+        case Exit("Ok", encoded):
+            return normalize(text=encoded, radix=radix)
