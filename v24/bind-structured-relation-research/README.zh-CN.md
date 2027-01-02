@@ -13,3 +13,5 @@ test_recorded.py 从原已真实验过的订单批次项目接受记录及原完
 需要已有原保存运行和独立IR gzip记录、原ledger/start/accepted Pin及独立规则。不能把其他工程或合成结果冒称原真实运行。首次手写JSON的括号遗漏已保留在独立失败证据，修正后真实重放通过；成功报告以逐字复核gzip保留。未来先做原引擎结构化值只读观察接口，再经独立审批+类型/版本绑定接入原Gate，不静默迁移。
 
 后续[明确新输入的实际只读观察](LIVE-OBSERVATION.zh-CN.md)：原已接受 r1 上的新 [2,2,1] 独立目标，真实保存图 Source/独立IR 两次224步、结构关系两次MATCH，原权威前后保持，未接入Gate。
+
+[参数化真实只读新输入观察研究入口](../bind-structured-relation-live-research/README.zh-CN.md)：真实原正常 current521 认证、同一真实图重新翻译与独立 IR、新 Source/IR 共两次匹配、关系 MATCH；错真实 Pin 和错 case 结构零执行拒绝。不接入正式Gate。

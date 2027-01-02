@@ -1,0 +1,1 @@
+{"args":{"ids":[8,4,8,0]},"expected":{"case":"Ok","value":{"values":[8,4,0],"counts":[2,1,1],"first_indices":[0,1,3],"inverse":[0,1,0,2],"duplicate_count":1}},"reference":"Independent test-only order sequence: first 8, then 4, repeat 8, finally 0. Exactly one duplicate."}
