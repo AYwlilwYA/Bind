@@ -1,0 +1,51 @@
+--- a/bind-public-cli-release-v169-next/source_local_locked.py
++++ b/bind-public-cli-release-v169-next/source_local_locked.py
+@@ -92,6 +92,11 @@
+   need({k:v for k,v in self.pins.items()if k!='core_sha256'}==EXPECTED,'E_ENGINE','original locked direct source components differ from exact reviewed identity')
+   import source_core_build
+   new={'local_source_adapter':Path(__file__).resolve(),'local_source_builder':Path(source_core_build.__file__).resolve(),'local_source_build_inputs':Path(source_core_build.__file__).resolve().parent/'SOURCE-CORE-INPUTS.json','local_source_attestation':p,'local_source_compatibility':proof,'local_source_vm':vm}
++  # Explicit fresh source identity. Do not rebind any existing locator/Pin.
++  editor=exact_file(Path(__file__).resolve().with_name('source_local_expression_batch.py'))
++  dev=exact_file(Path(__file__).resolve().with_name('ordinary_graph_development.py'))
++  need(raw(editor)=='52c9173a7cc238888e637ab0c3b6fac74a7167576e37eeb914826d0241e0ce54' and raw(dev)=='4de0c9f4ffb920983ce18adbfea6c4294da25f3cde35bf4bf85a09ad94de183b','E_ENGINE','exact atomic expression and original graph planner bytes')
++  new.update(local_expression_batch_editor=editor,local_graph_development_editor=dev)
+   self.components.update(new);self.pins.update({k:file_sha(v)for k,v in new.items()})
+   need(self.pins['local_source_attestation']==expected,'E_PIN','local source attestation changed')
+   self.verify_pins()
+--- a/bind-public-cli-release-v169-next/source_local_workspace.py
++++ b/bind-public-cli-release-v169-next/source_local_workspace.py
+@@ -437,7 +437,7 @@
+    import source_local_dependency as dependency_ops
+    need(Path(dependency_ops.__file__).resolve()==dep and dependency_ops.direct is direct,'E_ENGINE','exact active original direct graph adapter');unchanged(rows)
+ 
+-  if not own_graph and type(req)is dict and (action=='query'and req.get('relation')in ('standard-development-capabilities','standard-development-options','standard-signature-recipe','standard-signature-delete-draft','standard-signature-draft')or action in ('preview','commit')and req.get('op')in ('standard_replace_expression_v1','standard_signature_add_recipe_v1','standard_signature_delete_v1','standard_signature_add_v1','standard_port_display_rename_v1')):
++  if not own_graph and type(req)is dict and (action=='query'and req.get('relation')in ('standard-development-capabilities','standard-development-options','standard-signature-recipe','standard-signature-delete-draft','standard-signature-draft')or action in ('preview','commit')and req.get('op')in ('standard_replace_expression_v1','standard_replace_expressions_v1','standard_signature_add_recipe_v1','standard_signature_delete_v1','standard_signature_add_v1','standard_port_display_rename_v1')):
+    # Exact existing locked expression and compact signature algorithms, original local engine only.
+    # Do not widen source-local generic impact or authoring capability routes.
+    need(cap is None and type(profile)is LocalProfile,'E_SCOPE','exact normal source-local locator and original profile required')
+@@ -455,8 +455,13 @@
+     lifecycle=dev_ops.move.prev;modules.update({'standard_signature_lifecycle':lifecycle,'standard_control_clipboard_project':lifecycle.prev,'standard_definition_project':lifecycle.v,'standard_existing_definition_project':lifecycle.previous,'standard_large_project':lifecycle.base.up})
+    if explicit_scope:modules['standard_large_project']=dev_ops.direct.up
+    need(all(Path(m.__file__).absolute()==paths[n]for n,m in modules.items())and modules['source_local_locked'].LocalProfile is LocalProfile,'E_ENGINE','exact original graph and local profile modules');unchanged(rows)
++   if req.get('relation')=='standard-development-capabilities' or req.get('op')=='standard_replace_expressions_v1':
++    ep=exact_file(cli.parent/'source_local_expression_batch.py');add_capture(rows,[ep])
++    need(bh(rows[ep][0])=='52c9173a7cc238888e637ab0c3b6fac74a7167576e37eeb914826d0241e0ce54' and profile.engine.pins.get('local_expression_batch_editor')=='52c9173a7cc238888e637ab0c3b6fac74a7167576e37eeb914826d0241e0ce54' and profile.engine.pins.get('local_graph_development_editor')==pins['ordinary_graph_development'],'E_ENGINE','exact registered atomic expression source identity')
++    import source_local_expression_batch as expr_batch
++    need(Path(expr_batch.__file__).resolve()==ep and expr_batch.dev is dev_ops,'E_ENGINE','exact original and registered atomic expression modules');unchanged(rows)
+    if action in ('preview','commit'):
+-    profile=dev_ops.LocalExpressionPlanner(policy,at,d['local_build_attestation_sha256'])
++    profile=(expr_batch.Profile if req.get('op')=='standard_replace_expressions_v1' else dev_ops.LocalExpressionPlanner)(policy,at,d['local_build_attestation_sha256'])
+     need(type(profile.engine)is modules['source_local_locked'].LocalEngine and profile.engine.core_sha==d['core_sha256']and digest(profile.engine.pins)==d['engine_pins_sha256'],'E_PIN','original local execution engine unchanged')
+   if not own_graph and action=='query' and type(req)is dict and req.get('relation')=='standard-find-expression':
+    # Reuse the exact existing ordinary read-only finder on the original
+@@ -641,7 +646,9 @@
+     elif dependency_ops is not None:
+      need(p.readonly is True and p.db.execute('PRAGMA query_only').fetchone()==(1,),'E_SCOPE','actual original readonly project required');watch()
+      result=dependency_ops.query(snap,req);watch()
+-    elif dev_ops is not None:result=dev_ops.local_development_query(snap,req)
++    elif dev_ops is not None:
++     result=dev_ops.local_development_query(snap,req)
++     if req.get('relation')=='standard-development-capabilities':result=expr_batch.capabilities(snap,result,req.get('max_bytes',8192))
+     elif find_ops is not None:result=find_ops.query(snap,req)
+     elif graph_ops is not None:result=graph_ops.query(snap,req)
+     else:
