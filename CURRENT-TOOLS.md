@@ -27,9 +27,11 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 | 本机已有图继续开发 | [V172 已有对象图](v24/bind-v172-multifile-typed-locals/OWN-GRAPH.zh-CN.md)（真实公开源码投影与实际复验） |
 | 两家独立库与跨Core源码接收 | [包依赖与本机重新验证](v24/bind-package-source-receive-research/README.zh-CN.md)，旧安装保护不变，真实公开投影及实际40次完整复验 |
 | 本机图形分支观察 | [同一统一学习工具的只读工作台](STUDIO.zh-CN.md)，实际静态目录、旧规则观察和一次明确搜索，不提交 |
+| 多目录 C 工程来源核对（独立研究） | [真实三编译单元/142依赖](v24/bind-c-source-intake-research/README.zh-CN.md)，固定原参数、文件哈希及观察依赖核对，26项解析及2项目录替换控制；尚不重新编译、重放或转换 |
 | 条件初始化的独立 C 转换入口（研究） | [显式 C→Bind→C 命令](v24/bind-c-conditional-initializer-cli-research/README.zh-CN.md)，实际原标准直接构造与独立IR对照，输出非已接受图，不升级正式入口 |
 | C11 新局部变量的条件初始化（研究） | [惰性三元声明双向转换](v24/bind-c-conditional-initializer-research/README.zh-CN.md)，实际两编译单元 C/Bind/独立IR 往返；严格限域、未对普通项目入口集成 |
 | Python 多模块双向转换（后继兼容源码） | [惰性条件赋值及原检查 SDK](v24/bind-v183-python-conditional-assignment/README.zh-CN.md) · [完整精确源码投影](v24/bind-v183-python-conditional-assignment/PROJECTOR.zh-CN.md)，已有匹配原核心才可执行，不是默认学习入口 |
+| 实际编辑后完整原生编译基准（未采用候选） | [真实r2 24次完整编译](v24/bind-declaration-import-whole-benchmark-research/README.zh-CN.md)，机器码、所有检查一致，配对中位不缓存快9.82%、冷快1.40%、暖慢0.26%，总体4.07%低于预设，不合并 |
 | 原生命令参数构造对照（未采用） | [真实原/候选18次编译](v24/bind-native-parser-construction-research/README.zh-CN.md)，机器码和检查相同，但三组无可靠提速，默认未合并 |
 | 中型原生编译性能实测 | [27定义/645指令完整编译基准](v24/bind-native-medium-benchmark-research/README.zh-CN.md)，暖缓存全命中但此次中位仍慢4.8%；记录实际分项、保持全部Gate/独立原生验证 |
 | LLVM 整数溢出优化（研究） | [有限 O1/O2/O3/Os 机器尺寸对照](v24/bind-checked-i64-overflow-intrinsic-research/README.zh-CN.md)，本例 O2 .text 517→431B，O1/O3/Os 也实测缩小；同一50输入四级原/候选实际运行，O0候选验证器拒绝。未测速度、未正式集成 |

@@ -1,0 +1,301 @@
+--- bind
++++ bind
+@@ -630,7 +630,64 @@
+ import typed_signature
+ import typed_signature_delete
+ 
+-def parser():
++# Source-only G09 detached candidate: full argparse construction, deferred
++# implementation imports for exact compile-large only. No old check removed.
++_GOAL_DECLARATION_INPUTS={
++    'atomic_serial_prediction.py':'0ead802de318f7dc6520c266f03433edc50c252f4520f40da37d55b7a36185f2',
++    'fixed_int_trace_witness.py':'803c4ff6b069bce3cafafea65d1d50f8d65b46dc669f0c8ffbff9de3f62ab44c',
++    'observed_alignment.py':'2281e48a98bb41386515ca44c2decb76f11946c89b603242f33a7d08b8969661',
++    'standard_affected_goal_review.py':'3493cf1217130fe0052ab1a77d3c982e4fb4545de21d6d680a120e1acd7ad0f1',
++    'standard_atomic_goal_workflow.py':'659ccb6e4f01f2bd80131c02836674b8d241f870dad7d685cef367cecf7e5b0d',
++    'standard_branch_coverage.py':'83ce93d960444efdfddd0d6814804ced6af21c3b9a6cdb2c2586d5530fc1698a',
++    'standard_checked_generic_concrete.py':'da14d09ab510fd984f4a7c8f39ca368360e4c8d79aa8e25918dc38e65ed0c913',
++    'standard_fixed_int_goal_review.py':'aa4e89f7be098cb2e387f152170211548bbf840c91d6d069e8bf03c38400a0ee',
++    'standard_goal_revision_review.py':'20e0050673d90f98abe5e539240993c066e1ccd7216a6e9f5048b4a90e63f3ed',
++    'standard_goal_wizard.py':'bdff05a66e15c495831b91d6e46896979a81affb7a1d03a19b84e5776c09033d',
++    'standard_graph_order_goal_repair.py':'6b3377100b1dd14d11204f7294a51c7a5c73e1913095135bff63092802ff891d',
++    'standard_link_boundary_workflow.py':'d87ae6d96d30d0411c242c9a40f407371a80f10a185d1e33ae8dfdf705163a32',
++    'standard_locked_auto_dual_guard.py':'5b3ad08c46f2ee49402b07171ccb66deb99fa2820539eb33a9911a0d2db189f4',
++    'standard_locked_current_guard_repair.py':'868e82a730af783dbfac5bdc41b8ea9c0acd51661ced44c7955157552bee5c86',
++    'standard_locked_local_branch_witness.py':'439a4cd4400a7112d47f48ba5b005812bce43a9b12c150850589ab61bd569265',
++    'standard_locked_local_guard_repair.py':'a3a8fb38e3a797a3409f0d2496c2f2f79330ad62be4aff702ff92207084dc2f2',
++    'standard_locked_observed_connection_repair.py':'bf7d130098459227f4a18d1f10821a64c57ad41f801ec8816838791d9c6d30b8',
++    'standard_locked_structured_rule_witness.py':'438ae320112b2a3033e5bd479c58e4ae5195f025889f75f7e69408fe7a86e1f9',
++    'standard_locked_workflow_goal_repair.py':'8a0058ea143b7796d678d22adaeba2dc19c49e79ea37d2665e494aff97ed6f1a',
++    'standard_multi_connection_goal_repair.py':'c11b86774b897224c5b312ea3d22601bcee08a359f98e323aba1a83e1f6ea03a',
++    'standard_multi_data_distinguishing_witness.py':'8e2f2498d43c7af48fda32d496ca677847a5f8662afd0aaad23ce9b7cba1ff66',
++    'standard_multi_data_generic_catalog.py':'feaf3740ea006b12d981c543be630ec91a9b7ae248e4c73018c1fe0a3e84ccd2',
++    'standard_multi_data_generic_witness.py':'dbbf155ad51408ea4bfdba6dbcafce1e07317c3b0d79adb7d9f2307d50b49b78',
++    'standard_multi_data_prefix_coverage.py':'b3dc882c042ac92938dfab8907ee7aee2838fedbca6dbf667ec128cce139461d',
++    'standard_multi_data_workflow_goal_alignment.py':'95055d2143919bd7486995755975e849ff50bba42b8f137e45edb0ede37d8a21',
++    'standard_multi_data_workflow_goal_repair.py':'f715787a1c962e7404cf6b8b98dc994dc11d5b67e5e2946cd5d884d857678585',
++    'standard_multi_goal_workbench.py':'42a8a95a5e159598a4b9d27784bb782d0bde077fd3e56cf9bb0e75a76a4869ea',
++    'standard_multi_goal_workflow.py':'81ef32d34ea48bed1de16e8e3c1f7196f85888d684d25a4c25653d0a6ab6a026',
++    'standard_multi_threshold_goal_repair.py':'09a666b6e5e9671408df72adcb1dd365c420ee027d08f17a4bace16eebcfa4a3',
++    'standard_nested_fixed_goal_review.py':'be074641296e1eb02e7c15e44bd2de7fd22e262918505cee52b2768d8cf96838',
++    'standard_ordinary_connection_goal_repair.py':'80d90e132180055274a4d1d5848c30e7985d4602406fc55da6120a6f5785add8',
++    'standard_role_goal_workflow.py':'fdbb7d83d2ed0aa9291503f62e950eb3a15461f72acb5e9d69c977b70ab8366f',
++    'standard_root_goal_impact.py':'27528c596f980a4053ebe7ad7a0af3fb94dbeee9193c7e027b681628f7637c64',
++    'standard_virtual_counterexample.py':'641ab12eb524ba3943b9a92bfd504fd92a76573e16d7b54e2d9e91477e578f3f',
++}
++_GOAL_DECLARATIONS_SHA='9da7cddcf39de5c25625e4d32e810713d6e011f471cf093a2becfa7be2b86a65'
++_GOAL_DECLARATION_ARGPARSE_SHA='7cc582dcb3b76e2c957f78a3f74e9809d6c311d6aab7bcaa2c9954d0cbff5f30'
++def _goal_declarations_for_cli(argv):
++    if not argv or argv[0]!='compile-large' or any(x in ('-h','--help','--help-full')for x in argv[1:]):return None
++    if sys.implementation.name!='cpython' or sys.version_info[:3]!=(3,12,16):return None
++    try:
++        if rawsha(Path(argparse.__file__))!=_GOAL_DECLARATION_ARGPARSE_SHA:return None
++        for n,h in _GOAL_DECLARATION_INPUTS.items():
++            p=HERE/n
++            if not p.is_file()or p.resolve()!=p or rawsha(p)!=h:return None
++        p=HERE/'goal_cli_declarations.py'
++        if not p.is_file()or p.resolve()!=p or rawsha(p)!=_GOAL_DECLARATIONS_SHA:return None
++        # Exact physical local helper only; not an import path override.
++        sp=importlib.util.spec_from_file_location('_goal_cli_declarations',p)
++        m=importlib.util.module_from_spec(sp);sp.loader.exec_module(m)
++        if Path(m.__file__).resolve()!=p or rawsha(p)!=_GOAL_DECLARATIONS_SHA:return None
++        return m
++    except Exception:return None
++
++def parser(declarations=None):
+     p=Parser(description=__doc__)
+     subs=p.add_subparsers(dest='command',required=True)
+     legacy_schema1_cli.register(subs)
+@@ -816,14 +873,18 @@
+     finite_exploration.register(subs,CORE_DEFAULT)
+     import standard_goal_workflow
+     standard_goal_workflow.register(subs)
+-    import standard_goal_wizard
+-    standard_goal_wizard.register(subs)
++    if declarations is not None:declarations.declare_standard_goal_wizard(subs)
++    else:
++        import standard_goal_wizard
++        standard_goal_wizard.register(subs)
+     import standard_connection_goal_context
+     standard_connection_goal_context.register(subs)
+     import standard_connection_goal_repair
+     standard_connection_goal_repair.register(subs)
+-    import standard_ordinary_connection_goal_repair
+-    standard_ordinary_connection_goal_repair.register(subs)
++    if declarations is not None:declarations.declare_standard_ordinary_connection_goal_repair(subs)
++    else:
++        import standard_ordinary_connection_goal_repair
++        standard_ordinary_connection_goal_repair.register(subs)
+     import standard_structured_root_goal_repair
+     standard_structured_root_goal_repair.register(subs)
+     import standard_locked_typed_goal_review
+@@ -832,28 +893,42 @@
+     standard_locked_workflow_goal_review.register(subs)
+     import standard_locked_branch_goal_review
+     standard_locked_branch_goal_review.register(subs)
+-    import standard_locked_local_branch_witness
+-    standard_locked_local_branch_witness.register(subs)
+-    import standard_locked_workflow_goal_repair
+-    standard_locked_workflow_goal_repair.register(subs)
++    if declarations is not None:declarations.declare_standard_locked_local_branch_witness(subs)
++    else:
++        import standard_locked_local_branch_witness
++        standard_locked_local_branch_witness.register(subs)
++    if declarations is not None:declarations.declare_standard_locked_workflow_goal_repair(subs)
++    else:
++        import standard_locked_workflow_goal_repair
++        standard_locked_workflow_goal_repair.register(subs)
+     import standard_locked_paired_connection_diagnosis
+     standard_locked_paired_connection_diagnosis.register(subs)
+     import standard_locked_rule_coverage_gap
+     standard_locked_rule_coverage_gap.register(subs)
+-    import standard_locked_structured_rule_witness
+-    standard_locked_structured_rule_witness.register(subs)
++    if declarations is not None:declarations.declare_standard_locked_structured_rule_witness(subs)
++    else:
++        import standard_locked_structured_rule_witness
++        standard_locked_structured_rule_witness.register(subs)
+     import standard_locked_dual_guard_repair
+     standard_locked_dual_guard_repair.register(subs)
+     import standard_locked_dual_guard_alignment
+     standard_locked_dual_guard_alignment.register(subs)
+-    import standard_locked_auto_dual_guard
+-    standard_locked_auto_dual_guard.register(subs)
+-    import standard_locked_current_guard_repair
+-    standard_locked_current_guard_repair.register(subs)
+-    import standard_locked_local_guard_repair
+-    standard_locked_local_guard_repair.register(subs)
+-    import standard_locked_observed_connection_repair
+-    standard_locked_observed_connection_repair.register(subs)
++    if declarations is not None:declarations.declare_standard_locked_auto_dual_guard(subs)
++    else:
++        import standard_locked_auto_dual_guard
++        standard_locked_auto_dual_guard.register(subs)
++    if declarations is not None:declarations.declare_standard_locked_current_guard_repair(subs)
++    else:
++        import standard_locked_current_guard_repair
++        standard_locked_current_guard_repair.register(subs)
++    if declarations is not None:declarations.declare_standard_locked_local_guard_repair(subs)
++    else:
++        import standard_locked_local_guard_repair
++        standard_locked_local_guard_repair.register(subs)
++    if declarations is not None:declarations.declare_standard_locked_observed_connection_repair(subs)
++    else:
++        import standard_locked_observed_connection_repair
++        standard_locked_observed_connection_repair.register(subs)
+     import standard_locked_catalog_classification
+     standard_locked_catalog_classification.register(subs)
+     import standard_multi_data_root_flow
+@@ -868,46 +943,86 @@
+     standard_local_closed_capture_repair.register(subs)
+     import standard_goal_diagnose
+     standard_goal_diagnose.register(subs)
+-    import standard_multi_data_prefix_coverage
+-    standard_multi_data_prefix_coverage.register(subs)
+-    import standard_multi_data_generic_witness
+-    standard_multi_data_generic_witness.register(subs)
+-    import standard_multi_data_generic_catalog
+-    standard_multi_data_generic_catalog.register(subs)
+-    import standard_multi_data_distinguishing_witness
+-    standard_multi_data_distinguishing_witness.register(subs)
+-    import standard_multi_data_workflow_goal_alignment
+-    standard_multi_data_workflow_goal_alignment.register(subs)
+-    import standard_fixed_int_goal_review
+-    standard_fixed_int_goal_review.register(subs)
+-    import standard_nested_fixed_goal_review
+-    standard_nested_fixed_goal_review.register(subs)
+-    import standard_multi_data_workflow_goal_repair
+-    standard_multi_data_workflow_goal_repair.register(subs)
+-    import standard_graph_order_goal_repair
+-    standard_graph_order_goal_repair.register(subs)
+-    import standard_multi_connection_goal_repair
+-    standard_multi_connection_goal_repair.register(subs)
+-    import standard_branch_coverage
+-    standard_branch_coverage.register(subs)
+-    import standard_multi_goal_workflow
+-    standard_multi_goal_workflow.register(subs)
+-    import standard_multi_threshold_goal_repair
+-    standard_multi_threshold_goal_repair.register(subs)
+-    import standard_affected_goal_review
+-    standard_affected_goal_review.register(subs)
+-    import standard_goal_revision_review
+-    standard_goal_revision_review.register(subs)
+-    import standard_role_goal_workflow
+-    standard_role_goal_workflow.register(subs)
+-    import standard_multi_goal_workbench
+-    standard_multi_goal_workbench.register(subs)
+-    import standard_link_boundary_workflow
+-    standard_link_boundary_workflow.register(subs)
+-    import standard_atomic_goal_workflow
+-    standard_atomic_goal_workflow.register(subs)
+-    import standard_virtual_counterexample
+-    standard_virtual_counterexample.register(subs)
++    if declarations is not None:declarations.declare_standard_multi_data_prefix_coverage(subs)
++    else:
++        import standard_multi_data_prefix_coverage
++        standard_multi_data_prefix_coverage.register(subs)
++    if declarations is not None:declarations.declare_standard_multi_data_generic_witness(subs)
++    else:
++        import standard_multi_data_generic_witness
++        standard_multi_data_generic_witness.register(subs)
++    if declarations is not None:declarations.declare_standard_multi_data_generic_catalog(subs)
++    else:
++        import standard_multi_data_generic_catalog
++        standard_multi_data_generic_catalog.register(subs)
++    if declarations is not None:declarations.declare_standard_multi_data_distinguishing_witness(subs)
++    else:
++        import standard_multi_data_distinguishing_witness
++        standard_multi_data_distinguishing_witness.register(subs)
++    if declarations is not None:declarations.declare_standard_multi_data_workflow_goal_alignment(subs)
++    else:
++        import standard_multi_data_workflow_goal_alignment
++        standard_multi_data_workflow_goal_alignment.register(subs)
++    if declarations is not None:declarations.declare_standard_fixed_int_goal_review(subs)
++    else:
++        import standard_fixed_int_goal_review
++        standard_fixed_int_goal_review.register(subs)
++    if declarations is not None:declarations.declare_standard_nested_fixed_goal_review(subs)
++    else:
++        import standard_nested_fixed_goal_review
++        standard_nested_fixed_goal_review.register(subs)
++    if declarations is not None:declarations.declare_standard_multi_data_workflow_goal_repair(subs)
++    else:
++        import standard_multi_data_workflow_goal_repair
++        standard_multi_data_workflow_goal_repair.register(subs)
++    if declarations is not None:declarations.declare_standard_graph_order_goal_repair(subs)
++    else:
++        import standard_graph_order_goal_repair
++        standard_graph_order_goal_repair.register(subs)
++    if declarations is not None:declarations.declare_standard_multi_connection_goal_repair(subs)
++    else:
++        import standard_multi_connection_goal_repair
++        standard_multi_connection_goal_repair.register(subs)
++    if declarations is not None:declarations.declare_standard_branch_coverage(subs)
++    else:
++        import standard_branch_coverage
++        standard_branch_coverage.register(subs)
++    if declarations is not None:declarations.declare_standard_multi_goal_workflow(subs)
++    else:
++        import standard_multi_goal_workflow
++        standard_multi_goal_workflow.register(subs)
++    if declarations is not None:declarations.declare_standard_multi_threshold_goal_repair(subs)
++    else:
++        import standard_multi_threshold_goal_repair
++        standard_multi_threshold_goal_repair.register(subs)
++    if declarations is not None:declarations.declare_standard_affected_goal_review(subs)
++    else:
++        import standard_affected_goal_review
++        standard_affected_goal_review.register(subs)
++    if declarations is not None:declarations.declare_standard_goal_revision_review(subs)
++    else:
++        import standard_goal_revision_review
++        standard_goal_revision_review.register(subs)
++    if declarations is not None:declarations.declare_standard_role_goal_workflow(subs)
++    else:
++        import standard_role_goal_workflow
++        standard_role_goal_workflow.register(subs)
++    if declarations is not None:declarations.declare_standard_multi_goal_workbench(subs)
++    else:
++        import standard_multi_goal_workbench
++        standard_multi_goal_workbench.register(subs)
++    if declarations is not None:declarations.declare_standard_link_boundary_workflow(subs)
++    else:
++        import standard_link_boundary_workflow
++        standard_link_boundary_workflow.register(subs)
++    if declarations is not None:declarations.declare_standard_atomic_goal_workflow(subs)
++    else:
++        import standard_atomic_goal_workflow
++        standard_atomic_goal_workflow.register(subs)
++    if declarations is not None:declarations.declare_standard_virtual_counterexample(subs)
++    else:
++        import standard_virtual_counterexample
++        standard_virtual_counterexample.register(subs)
+     tm=subs.add_parser('typed-match-observe',help='actual typed-exit and match payload causal trace, independently checked source and IR')
+     tm.add_argument('--source',type=Path,required=True);tm.add_argument('--args',required=True);tm.add_argument('--output',type=Path,required=True);tm.add_argument('--trace-limit',type=int,default=2048)
+     tc=subs.add_parser('typed-case-witness',help='predict actual unused match case within an explicit finite typed input domain, then verify source+IR')
+@@ -1769,11 +1884,23 @@
+     return {'ok':True,'program':program,'query':result}
+ 
+ def main():
+-    main_parser=parser()
++    declarations=_goal_declarations_for_cli(sys.argv[1:])
++    if declarations is None:main_parser=parser()
++    else:
++        try:main_parser=parser(declarations)
++        except Exception:
++            declarations=None
++            main_parser=parser()
+     need(rawsha(HERE/'cli_receipt_help.py')=='fdd35cce5c14b5ce37cf274376377d476bad7a6a9af7b9d66a87f9b5888e03b9','E_ENGINE','exact public receipt/help adapter differs')
+     import cli_receipt_help
+     if cli_receipt_help.show_help(main_parser,sys.argv[1:]):raise SystemExit(0)
+-    args=main_parser.parse_args()
++    try:args=main_parser.parse_args()
++    except Error:
++        if declarations is None:raise
++        # Original full parser/import route owns every malformed input.
++        declarations=None
++        main_parser=parser()
++        args=main_parser.parse_args()
+     if (args.command=='text' and getattr(args,'text_command',None) in ('preview','commit')) or (args.command=='project' and args.project_action=='source-local' and args.source_local_action=='text' and args.local_text_action in ('preview','commit')):
+         need(getattr(args,'full_receipt',None)is None or args.receipt=='compact','E_INPUT','--full-receipt requires explicit --receipt compact')
+         if args.receipt=='compact':
