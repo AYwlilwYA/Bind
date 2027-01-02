@@ -12,7 +12,18 @@
 2. 写出程序，独立写下正确结果应该是什么。
 3. 检查、接受并运行。以后改变程序时，直接修改当前图，而不是改旧的文本草案。
 
-注意：Bash 内建的 `bind` 不是 Bind 编译器。第一课使用一条 `learn.py setup` 命令准备累计 V180 本机源码工具（需实际构建依赖），其他工具始终用实际可执行文件的绝对路径 `"$BIND"`。
+**统一日常命令：`./bindlang`**。不要裸用 Bash 的内建 `bind`。Linux x86-64（或合适 WSL2）从完整 Git 仓库根目录、按[构建依赖说明](LEARN.zh-CN.md)准备真实 GCC/G++ 14.2 后，选择从未存在的新学习目录与 context 文件，下面命令逐条成功后再继续：
+
+```bash
+LEARN="$HOME/BindCurrent-New"
+./bindlang setup --directory "$LEARN" --cc /usr/bin/gcc-14 --cxx /usr/bin/g++-14
+(set -C; ./bindlang context --repo "$(pwd -P)" --learning "$LEARN" > "$HOME/bind-tools-new.json")
+./bindlang --context "$HOME/bind-tools-new.json" tool-info
+```
+
+已有成功的旧 V180 学习环境时，可用 `./bindlang setup --directory "$LEARN" --legacy-learning "$HOME/BindLearn180"` **替代**上面第一条 setup，复用实际原核心，不改旧工程。随后按[图优先操作教程](v24/bind-current-wrapper/README.zh-CN.md)运行 `./bindlang` 的 plan/start、run、graph affected、preview/commit；把教程中的 WRAPPER 设置为当前仓库根目录的 bindlang 绝对路径即可。原根 `learn.py` 与旧项目的原 context 仍可独立使用；不自动迁移、批准或选择当前 Pin。
+
+已实际核验复用真实旧核心的新目录 setup：521项源码文件、原三段公开投影回执、context / tool-info 一致；新加法练习通过3条独立规则，23+19 得到42。该结果是本机源码学习路线，不是新编译核心或正式安装；旧程序与原工具保持不变。
 
 ## 一个小程序
 
@@ -62,4 +73,4 @@ Bind is an object-graph programming language for collaborative human and AI deve
 - [AI graph-first guide](AI-START.md) · [Machine-readable routes](AI-ROUTES.json)
 - [Practical examples](EXAMPLES.zh-CN.md) · [Current tools](CURRENT-TOOLS.md) · [Studio (Chinese)](STUDIO.zh-CN.md)
 
-Bash has a built-in command named `bind`. Always use the actual executable's absolute path. The public source is experimental, not a mature cross-platform installation.
+Use the root `./bindlang` entry with an explicitly selected learning context; Bash has a built-in command named `bind`. The public source is experimental, not a mature cross-platform installation.

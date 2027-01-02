@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""Bind's optional graph-first command entry. No automatic project selection."""
+import argparse, hashlib, json, os, stat, subprocess, sys
+from pathlib import Path
+
+LEARN = ("v24/bind-current-learning/learn-current.py",
+         "e174be73974f736edb131cbb611145906be5880e3d9d35ec8a6a92d712700468")
+WRAPPER = ("v24/bind-current-wrapper/bindlang",
+           "f4dd3305c4e567fcec294cff35d645d12f2e26fd6e80afcfd18fcda60718c318")
+RUNNER = "import sys;raw=sys.argv[1];sys.argv=sys.argv[2:];exec(compile(raw,sys.argv[0],'exec'),{'__name__':'__main__','__file__':sys.argv[0],'__package__':None})"
+ENV = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
+
+
+def exact_script(root, lock):
+    path = root / lock[0]
+    if path.resolve() != path:
+        raise ValueError("exact published helper path required")
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC)
+    key = lambda x: (x.st_dev, x.st_ino, x.st_mode, x.st_size,
+                     x.st_mtime_ns, x.st_ctime_ns, x.st_nlink)
+    try:
+        a = os.fstat(fd)
+        if not stat.S_ISREG(a.st_mode) or not 0 < a.st_size <= 1024 * 1024 or a.st_nlink != 1:
+            raise ValueError("bounded regular helper required")
+        with os.fdopen(fd, "rb", closefd=False) as f:
+            raw = f.read(1024 * 1024 + 1)
+        if len(raw) != a.st_size or key(a) != key(os.fstat(fd)) or key(a) != key(path.lstat()) or path.resolve() != path:
+            raise ValueError("published helper changed")
+        if hashlib.sha256(raw).hexdigest() != lock[1]:
+            raise ValueError("exact published helper SHA differs; no fallback")
+        return path, raw
+    finally:
+        os.close(fd)
+
+
+def delegate(root, lock, args):
+    path, raw = exact_script(root, lock)
+    return subprocess.run([sys.executable, "-I", "-S", "-B", "-c", RUNNER,
+                           raw.decode("utf8"), str(path), *map(str, args)],
+                          env=ENV).returncode
+
+
+def setup(root, args):
+    p = argparse.ArgumentParser(prog="bindlang setup", allow_abbrev=False,
+                                description="Prepare a new independent current source-learning root; never migrate old projects.")
+    p.add_argument("--directory", required=True)
+    p.add_argument("--checkout", default=str(root),
+                   help="explicit complete public checkout; defaults to this launcher checkout")
+    p.add_argument("--legacy-learning", help="explicit existing verified V180 learning root")
+    p.add_argument("--cc", default="/usr/bin/gcc")
+    p.add_argument("--cxx", default="/usr/bin/g++")
+    p.add_argument("--existing-attestation")
+    p.add_argument("--existing-attestation-sha256")
+    a = p.parse_args(args)
+    argv = ["--directory", a.directory, "setup", "--checkout", a.checkout,
+            "--cc", a.cc, "--cxx", a.cxx]
+    for flag in ("legacy-learning", "existing-attestation", "existing-attestation-sha256"):
+        value = getattr(a, flag.replace("-", "_"))
+        if value is not None:
+            argv += ["--" + flag, value]
+    return delegate(root, LEARN, argv)
+
+
+def main(args):
+    root = Path(__file__).resolve(strict=True).parent
+    if args[:1] == ["setup"]:
+        return setup(root, args[1:])
+    if args in (["--help"], ["-h"]):
+        print("bindlang setup --directory DIR [--legacy-learning EXISTING_V180]\n"
+              "Prepare the independent current source-learning tool once, then use an explicit context.\n"
+              "bindlang --context CONTEXT graph affected --definition-id ACTUAL_DEF_ID\n", flush=True)
+    # All ordinary parsing, explicitly reviewed start/commit and exact
+    # context/locator/Pin checks remain those of the published wrapper.
+    return delegate(root, WRAPPER, args)
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main(sys.argv[1:]))
+    except (OSError, ValueError, subprocess.SubprocessError) as e:
+        print(json.dumps({"ok": False, "code": "E_BINDLANG_LAUNCHER", "error": str(e)}, ensure_ascii=False))
+        raise SystemExit(2)
