@@ -92,3 +92,5 @@
 - [真实同宽 int32 字段 checked 加减乘](../bind-v188-static-typed-leaf/hosted-research/MIXED-RECORD-ARITHMETIC.zh-CN.md)：324合法输入四路1296次、三项溢出 Source/IR六拒绝与UBSan三拒绝、错 i64 operand拒绝；仅独立研究，不注册正式或任意类型提升。
 
 - [窄 checked-i64 add 独立优化](../bind-llvm-checked-add-intrinsic-research/README.zh-CN.md)：逐步燃料和原独立IR/机审不变，Z3数学反例UNSAT，新真实O2 .text673→517B、207→185指令，原完整机审实际接受、146+5真实输入符合预期；同4096实际输入八轮各524288调用，新中位7.467ms/原8.799ms/GCC7.272ms，首错误计时排除，新相对原耗时低15.1%，此例仍与GCC接近但不声称领先；非正式工具切换或全语言速度结论。
+
+- [同宽 i32 字段算术单 literal 操作数反向](../bind-v188-static-typed-leaf/hosted-research/MIXED-I32-ARITHMETIC-REVERSE.zh-CN.md)：真实改1→4，生成自然 C 并再导入 canonical/IR/身份精确，24次合法独立测试及9次保护拒绝；原逆向拒绝保留，未注册任意 promotion 或 ABI。

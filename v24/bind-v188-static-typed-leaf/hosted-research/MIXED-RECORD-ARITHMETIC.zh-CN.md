@@ -20,3 +20,5 @@ gcc-14 -std=c11 -O1 -pipe -Dquote=compute -fsanitize=undefined -fno-sanitize-rec
 ```
 
 普通 GCC 只用于合法输入；溢出输入必须用已启用 UBSan 版本或已检查 Bind Source/IR。独立新目录，不覆盖历史产物。这里只公开原创源码与说明，实际测试原回执和生成图证据均保留但不公开。
+
+[同宽 i32 字段算术单 literal 操作数反向](MIXED-I32-ARITHMETIC-REVERSE.zh-CN.md)：后续真实 base/new canonical 与自然 C 重新导入精确相同，24次合法实跑一致，6次 Source/IR overflow和3次UBSan溢出拒绝；实际错误宽度拒绝。仍只窄研究。
