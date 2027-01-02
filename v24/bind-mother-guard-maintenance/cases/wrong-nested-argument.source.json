@@ -1,0 +1,1 @@
+{"entry":{"def":"f","package":"example","version":"1"},"packages":[{"defs":{"f":{"body":[{"op":"end","value":{"args":[{"args":[{"op":"const","value":3},{"op":"const","value":"bad"}],"name":"mul","op":"prim"},{"op":"const","value":2}],"name":"add","op":"prim"}}],"params":{},"returns":"i64"}},"exports":["f"],"id":"example","version":"1"}],"schema":"bind-bundle-v1"}

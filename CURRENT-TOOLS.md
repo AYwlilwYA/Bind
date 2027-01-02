@@ -9,6 +9,7 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 | 简短统一命令（公开源码） | [根 bindlang 与固定工具版本](v24/bind-toolsets/README.zh-CN.md)，默认 current、显式 current-flow 或 legacy，同一 context 与原真实查询/Gate，不迁移旧图；[图优先实操](v24/bind-current-wrapper/README.zh-CN.md) |
 | 新建工程的一键最新源码工具（可选） | [独立当前学习入口](v24/bind-current-learning/README.zh-CN.md)，一条命令准备组合521源码；真实旧核心复用、图查询与流程工作台实测，既有V180工程不迁移 |
 | 完全零基础，从 Hello 到自己编写程序 | [新手第一课](LEARN.zh-CN.md)：根 bindlang 的真实 Hello 两条规则、图编辑；旧 V180 原43项实测学习入口见[旧教程](LEARN-LEGACY.zh-CN.md)，不自动升级 |
+| 用 Bind 维护自己的编译器（真实独立小提交） | [母编译器重复守卫删除](v24/bind-mother-guard-maintenance/README.zh-CN.md)，原五包118定义不变、仅8子树节点退役，原Gate3与5目标20源/IR等值，解释步数减少；不是正式编译器升级或整体提速 |
 | 新建草案少写重复的返回类型（可选） | [声明类型自动展开 variant](v24/bind-return-variant-authoring/README.zh-CN.md)，原解析器与5条业务规则实测通过；只生成新草案，不编辑接受图或改变语言核心 |
 | 第一次写程序或修改一个节点（公开源码） | [零基础教程](LEARN.zh-CN.md) / [图编辑快速引导](v24/bind-graph-guide/README.zh-CN.md) |
 | 只查受影响函数与调用关系（独立本机源码） | [一次查清调用影响](v24/bind-affected-v183-integration/README.zh-CN.md) · [补齐公开只读网页资源](v24/bind-affected-v183-integration/STUDIO-ASSETS.zh-CN.md)。原 Gate 和流程诊断实测保留，不改默认 V180、不声称持久增量编译或正式安装 |
