@@ -1,0 +1,31 @@
+use("Bind.IO.InputCursor@1::read_next", "read_bytes")
+use("Bind.Text.Partition@1::partition", "first")
+use("Bind.Text.Delimiter@1::split", "split_fields")
+use("Bind.Bytes.Pure@1::bytes.decode_utf8", "decode_bytes")
+
+def parse_file() -> Type({"sum":{"Error":"text","Ok":{"record":{"key":"text","values":{"list":"text"}}}}}):
+    data = literal([])
+    block = read_bytes(max=64)
+    while len(block) > 0:
+        if len(data) + len(block) > 1024:
+            return variant({"sum":{"Error":"text","Ok":{"record":{"key":"text","values":{"list":"text"}}}}}, "Error", "InputLimit")
+        index = 0
+        while index < len(block):
+            data = append(data, get(block,index))
+            index = index + 1
+        block = read_bytes(max=64)
+    match decode_bytes(bytes=data):
+        case Exit("Error", decode_error):
+            return variant({"sum":{"Error":"text","Ok":{"record":{"key":"text","values":{"list":"text"}}}}}, "Error", "Encoding")
+        case Exit("Ok", original):
+            match first(text=original, delimiter="="):
+                case Exit("Error", partition_error):
+                    return variant({"sum":{"Error":"text","Ok":{"record":{"key":"text","values":{"list":"text"}}}}}, "Error", get(partition_error,"kind"))
+                case Exit("Ok", part):
+                    if not get(part,"found"):
+                        return variant({"sum":{"Error":"text","Ok":{"record":{"key":"text","values":{"list":"text"}}}}}, "Error", "MissingEquals")
+                    match split_fields(text=get(part,"after"), delimiter=",", max_fields=4):
+                        case Exit("Error", split_error):
+                            return variant({"sum":{"Error":"text","Ok":{"record":{"key":"text","values":{"list":"text"}}}}}, "Error", get(split_error,"kind"))
+                        case Exit("Ok", fields):
+                            return variant({"sum":{"Error":"text","Ok":{"record":{"key":"text","values":{"list":"text"}}}}}, "Ok", {"key":get(part,"before"),"values":fields})

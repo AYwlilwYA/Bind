@@ -1,0 +1,1 @@
+{"defines":{},"entry":"run","files":["local.c"],"include_dirs":[],"project_id":"LocalArray","schema":"bind-c-gcc14-byte-memory-project-v1","units":[{"id":"Local","path":"local.c"}]}
