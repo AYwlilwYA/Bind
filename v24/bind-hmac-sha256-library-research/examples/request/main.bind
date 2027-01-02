@@ -1,0 +1,3 @@
+use("Bind.Hash.HMACSHA256@1::digest", "message_tag")
+def main(key: Param("message_tag", "key"), message: Param("message_tag", "message")) -> Returns("message_tag"):
+    return message_tag(key=key, message=message)

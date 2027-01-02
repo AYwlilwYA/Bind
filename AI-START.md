@@ -41,6 +41,7 @@
 | 同类型常量替换 | `standard_replace_leaf_v1`，实际节点与旧指纹 |
 | 受限 i64 比较符替换 | `standard_replace_operator_v1`，按 `standard-edit-options` 返回的模板和操作符 |
 | 受限纯表达式替换成其他表达式或已有函数调用 | `standard_replace_expression_v1`，按 `standard-development-capabilities`、`standard-development-options` 和实际 `standard-ports` |
+| 私有函数新增参数，逐调用点明确自己的输入 | `standard-signature-draft` → `standard_signature_add_v1`；[V174 本机候选及真实例子](v24/bind-v174-explicit-site-signature/README.zh-CN.md)，当前能力查询必须支持，不能猜每个调用点的参数 |
 | 私有函数新增参数、同步完整同应用静态调用 | `standard-signature-recipe` 查询真实草案与配方，`standard_signature_add_recipe_v1`；[实际例子](v24/bind-v169-local-signature-recipe/README.zh-CN.md)，仅安全复制或明确常量 |
 | 语句移动、参数删除或其他结构操作 | 选择实际 `project guide` / 当前 `standard-development-options` 公开并允许的操作；无支持则停止，不以重写图替代 |
 

@@ -1,0 +1,1 @@
+{"packages":[{"id":"Bind.Hash.HMACSHA256","sha256":"c46f0bf3fae79491ab6c046171b8f1dfc64530330f69d6bcf5d9993a27addd50","version":"1"},{"id":"Bind.Hash.SHA256","sha256":"2f4e108fc289d0d44c4affbf404258011952571e9207585370cf2ab89154dd2d","version":"1"}],"schema":"bind-library-lock-v1"}

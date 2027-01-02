@@ -4,6 +4,7 @@
 
 ## 图开发和实际工具
 
+- **[修改函数参数，各调用方明确不同输入](v24/bind-v174-explicit-site-signature/README.zh-CN.md)**：候选实际59项操作通过，三个跨模块调用点各使用真实端口或确定常量；公开投影复验待完成。
 - **[像复制粘贴一样复制图中的计算](v24/bind-v174-source-local-graph-clipboard/README.zh-CN.md)**：明确将原参数接到目标函数同型端口，先预览再由原规则接受；真实本机 HTTP/CLI 与模拟 DOM 已验证。
 - **[当程序返回正确结果但调用顺序错误](v24/bind-v174-nonadjacent-flow-repair/README.zh-CN.md)**：现有正式工具的流程诊断步骤；非相邻修复为隔离实测源码预览，未集成正式 CLI。
 - **[第一次使用 Bind（零基础）](v24/START-HERE.zh-CN.md)**：安装核验、Hello、自己写程序、查节点、提交一次修改并运行。
@@ -26,6 +27,9 @@
 - **[语言速查](LANGUAGE-REFERENCE.md)**：实际支持的类型、运算、函数、循环、容器和边界规则。
 
 ## 实际功能练习与示例
+
+- [HMAC-SHA256 纯值消息标记](v24/bind-hmac-sha256-library-research/README.zh-CN.md)：两路明确库依赖、RFC 公开向量和有界批次实际验证；未正式目录收录，未进行恒时及生产安全审核。
+- [原生编译时间实际花在哪里](v24/bind-v172-native-cache-measurement/BOTTLENECKS.zh-CN.md)：真实分段计时，暂不以缩减验证换取速度，无新性能改进声明。
 
 - **[用 Bind 维护自己的编译器](v24/bind-mother-compiler-maintenance/MAINTENANCE.md)**：五包 118 定义的历史母编译器真实图编辑，原 19,731 个节点身份保留，两个类型检查错判修复。仅源图示例，不是全自举或新工具包。
 
