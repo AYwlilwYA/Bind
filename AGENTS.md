@@ -2,7 +2,7 @@
 
 ## 用 Bind 编写或维护程序
 
-先读 [用户起步](v24/START-HERE.zh-CN.md)、[AI 图优先指南](AI-START.md) 和短路线 [AI-ROUTES.json](AI-ROUTES.json)，再选择真实工具及当前工程。**Bash 的 `bind` 是内建命令。所有调用用已经核验的 CLI 绝对路径 `"$BIND"`。** 实际生成的启动/提交命令若以裸 `bind` 开头，只替换该首词，核对其余参数，不自动执行回执。
+AI 先读 [AI 图优先指南](AI-START.md) 和短路线 [AI-ROUTES.json](AI-ROUTES.json)，再选择真实工具及当前工程。完全零基础的人从[第一课](LEARN.zh-CN.md)开始。**Bash 的 `bind` 是内建命令。所有调用用已经核验的 CLI 绝对路径 `"$BIND"`。** 实际生成的启动/提交命令若以裸 `bind` 开头，只替换该首词，核对其余参数，不自动执行回执。
 
 - 无已接受工程时，才从独立小程序草案和独立正确规则创建新工作区；人明确审阅规则。不能倒推规则让实现通过。
 - 有已接受工程时，只使用实际 workspace/locator 和当前 Pin；程序本体是稳定对象图，文本只是投影。先查 DefID、NodeID、PortID 和局部反向引用。不要全量读写源 JSON、重写导出的文本、访问 SQLite 或猜造 ID/指纹/新 Pin。

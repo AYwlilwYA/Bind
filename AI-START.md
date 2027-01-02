@@ -65,7 +65,7 @@
 
 ## 4. 新项目：草案只用于起盘
 
-没有已接受图时，用[零基础教程](v24/START-HERE.zh-CN.md)新建可读程序和独立业务规则；正式工具执行 `project plan --text-source main.bind --rules-text rules.bind --review review.json`。审查完整规则后再按真实生成的 start 命令建立项目。公开本机单/多模块分别按[本机真实教程](v24/bind-v167-public-source-learning/README.zh-CN.md)，使用真实本机证明和库锁。成功接受后立即转到第 2 节，不继续维护草案并期望图自动同步。
+没有已接受图时，只有公开源码的新手先用[第一课](LEARN.zh-CN.md)新建可读程序和独立业务规则；已有正式工具的用户看[正式工具入门](v24/START-HERE.zh-CN.md)。正式工具执行 `project plan --text-source main.bind --rules-text rules.bind --review review.json`。审查完整规则后再按真实生成的 start 命令建立项目。公开本机单/多模块分别按[本机真实教程](v24/bind-v167-public-source-learning/README.zh-CN.md)，使用真实本机证明和库锁。成功接受后立即转到第 2 节，不继续维护草案并期望图自动同步。
 
 ## 5. 失败、并发和输出读取
 
