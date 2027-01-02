@@ -1,0 +1,310 @@
+#!/usr/bin/env python3
+"""Standalone local graph UI adapter. No Store/database access; bind CLI owns authority."""
+import argparse, hashlib, hmac, json, pathlib, re, secrets, stat, subprocess, threading, time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+_NOTES_COMPONENT=pathlib.Path(__file__).resolve().parent/'source_local_sticky_notes.py'
+if _NOTES_COMPONENT.resolve()!=_NOTES_COMPONENT or hashlib.sha256(_NOTES_COMPONENT.read_bytes()).hexdigest()!='37f1acd2eb735ed83049a38566ac4ac3457a1ddc9ac7f541d41d731e12618ed0':raise RuntimeError('exact sidecar notes component differs')
+from source_local_sticky_notes import StickyNotes, StickyNoteError
+_CLIPBOARD_COMPONENT=pathlib.Path(__file__).resolve().parent/'source_local_graph_clipboard.py'
+if _CLIPBOARD_COMPONENT.resolve()!=_CLIPBOARD_COMPONENT or hashlib.sha256(_CLIPBOARD_COMPONENT.read_bytes()).hexdigest()!='700b44b4a1fedb38da127f43e6f3754b4ace469e9efd624617109428bc4c0b32':raise RuntimeError('exact graph clipboard component differs')
+from source_local_graph_clipboard import GraphClipboard, ClipboardError
+
+HERE=pathlib.Path(__file__).resolve().parent
+MAX=131072
+PIN_FIELDS={'store_id','revision','snapshot_sha256','source_sha256','source_schema'}
+DOMAIN={'definitions':('standard-definitions',(),('cursor',)),
+ 'definition':('standard-definition',('definition_id',),()),
+ 'ports':('standard-ports',('definition_id',),()),
+ 'refs':('standard-refs',('definition_id',),()),
+ 'nodes':('node-list',('definition_id',),('cursor',)),
+ 'node':('node',('node_id',),()),
+ 'options':('standard-development-options',('node_id',),()),
+ 'comparator-options':('standard-edit-options',('node_id',),()),
+ 'caps':('standard-development-capabilities',(),())}
+def j(x):return json.dumps(x,ensure_ascii=False,separators=(',',':'),sort_keys=True).encode()
+def sha(x):return hashlib.sha256(x).hexdigest()
+def need(ok,msg):
+ if not ok:raise ValueError(msg)
+def exact(x,required=(),optional=()):
+ need(type(x) is dict and set(required)<=set(x)<=set(required)|set(optional),'invalid fields')
+def strict_json(b):
+ def pairs(xs):
+  r={}
+  for k,v in xs:
+   need(k not in r,'duplicate field');r[k]=v
+  return r
+ return json.loads(b,object_pairs_hook=pairs,parse_constant=lambda _: (_ for _ in ()).throw(ValueError('invalid number')))
+def ident(x):
+ need(type(x)is str and 0<len(x)<=512,'invalid identity');return x
+def i64(x):
+ need(type(x)is str and re.fullmatch(r'-?(0|[1-9][0-9]{0,18})',x),'exact signed decimal required')
+ n=int(x);need(-(1<<63)<=n<(1<<63),'i64 overflow');return n
+class EngineError(Exception):
+ def __init__(self,result):self.result=result
+
+class Session:
+ def __init__(self,cli,loc,pin,work,allow,notes_dir=None,allow_note_edit=False):
+  self.cli=pathlib.Path(cli).resolve(strict=True);self.cli_sha=sha(self.cli.read_bytes())
+  self.loc=pathlib.Path(loc).resolve(strict=True);self.pin_file=pathlib.Path(pin).resolve(strict=True)
+  self.pin=strict_json(self.pin_file.read_bytes());need(set(self.pin)==PIN_FIELDS,'not exact local Pin')
+  self.work=pathlib.Path(work).absolute();self.work.mkdir(mode=0o700,parents=False,exist_ok=False)
+  wstat=self.work.stat();self.work_identity=(wstat.st_dev,wstat.st_ino)
+  self.seq=0;self.token=secrets.token_urlsafe(32);self.allow=allow;self.halted=False
+  self.pending=None;self.ticket=None;self.ticket_expiry=0;self.current_pin_filename=None;self.lock=threading.Lock()
+  self.query({'relation':'standard-development-capabilities'})
+  need(not allow_note_edit or notes_dir is not None,'explicit note sidecar required')
+  self.notes=StickyNotes(notes_dir,self,allow_note_edit)if notes_dir is not None else None
+  self.clipboard=GraphClipboard(self)
+ def fresh(self,prefix,data=None):
+  self.seq+=1;p=self.work/(prefix+'-'+str(self.seq)+'.json')
+  if data is not None:
+   with p.open('xb') as f:f.write(j(data)+b'\n')
+  return p
+ def call(self,action,req=None,extra=()):
+  need(not self.halted,'session stopped; explicit recovery or fresh session required')
+  need(sha(self.cli.read_bytes())==self.cli_sha,'CLI changed')
+  need(strict_json(self.pin_file.read_bytes())==self.pin,'pinned input changed')
+  cmd=[str(self.cli),'project','source-local',action,'--locator',str(self.loc),'--local-pin',str(self.pin_file)]
+  if req is not None:cmd+=['--request-file',str(self.fresh('request',req))]
+  cmd+=list(extra)
+  try:
+   p=subprocess.run(cmd,capture_output=True,timeout=120,check=False)
+   out=strict_json(p.stdout)
+   need(type(out)is dict,'malformed CLI receipt')
+  except Exception:
+   if action=='commit':self.halted=True
+   raise
+  try:self.fresh('receipt',out)
+  except Exception:
+   if action=='commit':self.halted=True
+   raise
+  if p.returncode or out.get('ok') is not True:
+   if out.get('do_not_retry') or out.get('committed') or out.get('code') in ('E_STALE','E_PIN') or action=='commit' and out.get('code')!='E_VALIDATOR':self.halted=True
+   raise EngineError(out)
+  if action!='commit':need(out.get('program')==self.pin,'CLI did not confirm exact current Pin')
+  return out
+ def query(self,req):return self.call('query',req)
+ def graph_page(self,body):
+  # Read-only projection from two original current-Pin graph queries. Paths are
+  # presentation coordinates only, not editing authority or stable identity.
+  exact(body,('action','definition_id'),('cursor',))
+  f=ident(body['definition_id']);cur=body.get('cursor',0)
+  need(type(cur)is int and 0<=cur<=1000000,'invalid cursor')
+  nodes=self.query({'relation':'node-list','definition_id':f,'cursor':cur,'max_bytes':12288})
+  try:
+   d=self.query({'relation':'standard-definition','definition_id':f,'max_bytes':65536})
+   source=d['source_object'];need(d['definition_id']==f and type(source)is dict,'exact definition required')
+   ports=source['ports'];need(type(ports)is dict,'exact port catalog required')
+   detail=True
+  except EngineError as e:
+   if e.result.get('code')!='E_BUDGET':raise
+   # Never broaden to a whole-project read. Large definitions retain exact
+   # NodeID/path grouping; individual nodes can still be opened separately.
+   source=None;ports={};detail=False
+  def at(path):
+   x=source
+   for key in path:
+    if type(x)is list:need(type(key)is int and 0<=key<len(x),'invalid original graph path')
+    elif type(x)is dict:need(type(key)is str and key in x,'invalid original graph path')
+    else:raise ValueError('invalid original graph path')
+    x=x[key]
+   return x
+  def clip(x):
+   return x if len(x)<=96 else x[:93]+'…'
+  rows=[]
+  for n in nodes['nodes']:
+   need(n['definition_id']==f and type(n['path'])is list,'node page owner/path mismatch')
+   out={k:n[k]for k in ('node_id','node_sha','kind','path')}
+   if detail:
+    x=at(n['path'])
+    if type(x)is list:out['label']='语句块'
+    elif type(x)is dict:
+     op=x.get('op')
+     out['label']=clip(str(op or n['kind']))
+     if op=='prim':out['label']=clip(str(x.get('name',op)))
+     if op=='const':out['label']='常量 '+clip(json.dumps(x.get('value'),ensure_ascii=False,separators=(',',':')))
+     if op=='ref' and type(x.get('id'))is str:
+      ref=x['id'];out['label']='引用 '+clip(ref)
+      if ref in ports:
+       out['input_port_id']=ref;out['label']='输入 '+clip(str(ports[ref].get('abi_name',ref)))
+     if op=='call' and type(x.get('target'))is str:
+      out['call_target']=x['target'];out['label']='调用 '+clip(x['target'].split('::')[-1])
+     if op=='activate':out['label']='分支/循环 '+clip(str(x.get('mode','')))
+     if op=='end':out['label']='结束并返回'
+    else:out['label']=clip(str(n['kind']))
+    path=n['path']
+    if len(path)>=3 and path[-3]=='args' and type(path[-2])is int and path[-1]=='value':
+     parent=at(path[:-3]);i=path[-2]
+     if type(parent)is dict and parent.get('op')=='call':
+      arg=parent['args'][i]
+      if type(arg)is dict and type(arg.get('port_id'))is str:out['argument_port_id']=arg['port_id']
+   rows.append(out)
+  result={'ok':True,'program':self.pin,'definition_id':f,'node_rows':rows,'total':nodes['total'],'next_cursor':nodes['next_cursor'],'semantic_labels_available':detail,'edge_scope':'structural ownership and exact input/call references only; not runtime sequence'}
+  need(len(j(result))<=65536,'bounded graph page; use existing nodes query')
+  return result
+ def public_query(self,body):
+  exact(body,('action',),('definition_id','node_id','cursor'))
+  action=body['action']
+  if action=='graph-page':return self.graph_page(body)
+  need(action in DOMAIN,'unknown graph action')
+  rel,must,opt=DOMAIN[action];args={k:v for k,v in body.items()if k!='action'}
+  exact(args,must,opt)
+  for k,v in args.items():
+   if k=='cursor':need(type(v)is int and 0<=v<=1000000,'invalid cursor')
+   else:ident(v)
+  out=self.query({'relation':rel,'max_bytes':65536,**args})
+  if action=='node':out['exact_node_text']=json.dumps(out['node'],ensure_ascii=False,indent=2)
+  return out
+ def node(self,n):return self.query({'relation':'node','node_id':ident(n),'max_bytes':65536})['node']
+ def invalidate(self):self.pending=None;self.ticket=None;self.ticket_expiry=0
+ def signature(self,b):
+  self.invalidate()
+  exact(b,('definition_id','new_port','display_index','kind'),('source_port_id','literal','body_leaf_id'))
+  f=ident(b['definition_id']);name=ident(b['new_port']);idx=b['display_index']
+  need(type(idx)is int and idx>=0,'invalid display index')
+  need(re.fullmatch('[A-Za-z_][A-Za-z0-9_]*',name),'invalid port name')
+  d=self.query({'relation':'standard-definition','definition_id':f,'max_bytes':65536})
+  ports=self.query({'relation':'standard-ports','definition_id':f,'max_bytes':65536})
+  refs=self.query({'relation':'standard-refs','definition_id':f,'max_bytes':65536})
+  need(refs.get('next_cursor') is None,'full calls must fit one bounded response')
+  need(not refs['closures'] and not refs['dynamic'] and not refs['type_refs'],'private static callers required')
+  design={'definition_id':f,'expected_definition_sha':d['definition_sha256'],'new_port':name,'type':'i64','display_index':idx}
+  if 'body_leaf_id'in b:
+   n=self.node(b['body_leaf_id']);need(n['definition_id']==f,'body leaf outside definition')
+   design.update(body_leaf_id=n['node_id'],old_body_leaf_sha=n['node_sha'])
+  if b['kind']=='copy_argument':
+   need('source_port_id'in b and 'literal'not in b,'select exact existing port')
+   pid=ident(b['source_port_id']);need(any(x['port_identity']==pid and x['type']=='i64' for x in ports['ports']),'unknown i64 PortID')
+   recipe={'kind':'copy_argument','source_port_id':pid}
+  else:
+   need(b['kind']=='literal' and 'literal'in b and 'source_port_id'not in b,'choose literal or copy')
+   recipe={'kind':'literal','value':i64(b['literal'])}
+  q=self.query({'relation':'standard-signature-recipe','design':design,'recipe':recipe,'max_bytes':65536})
+  need(q['static_call_count']==len(refs['calls']),'incomplete call inventory')
+  return self.preview(q['request_template'],{'calls':refs['calls'],'recipe_static_call_count':q['static_call_count']})
+ def comparator(self,b):
+  # Exact original operator plan preserves existing root and both operands.
+  # This UI never constructs a replacement expression or changes node identity.
+  self.invalidate();exact(b,('node_id','expected_node_sha','new_operator'))
+  nid=ident(b['node_id']);expected=ident(b['expected_node_sha']);op=ident(b['new_operator'])
+  o=self.query({'relation':'standard-edit-options','node_id':nid,'max_bytes':65536})
+  need(o.get('node_id')==nid and o.get('node_sha')==expected,'selected comparator fingerprint changed; query again')
+  need(o.get('operator_edit_supported') is True,'original comparator edit is not available: '+str(o.get('reason')))
+  need(op in o['allowed_operators'],'choose an original listed different comparator')
+  req=o['request_template'].copy();need(req=={'op':'standard_replace_operator_v1','node_id':nid,'old_node_sha':expected,'new_operator':None},'exact original comparator template required')
+  req['new_operator']=op
+  p=self.preview(req,{'comparator':{'node_id':nid,'definition_id':o['definition_id'],'old_operator':o['current_operator'],'new_operator':op,'scope':o['scope']}})
+  c=p['change']
+  if not (c.get('operation')=='replace_operator' and c.get('node_id')==nid and c.get('old_operator')==o['current_operator'] and c.get('new_operator')==op and c.get('preserved_node_identity') is True and c.get('operand_order_unchanged') is True and c.get('allocated_node_ids')==[] and c.get('retired_node_ids')==[] and c.get('unrelated_source_unchanged') is True):
+   self.invalidate();raise ValueError('original identity-preserving comparator proof not confirmed')
+  return p
+ def expression(self,b):
+  self.invalidate();exact(b,('node_id','kind','child_index'),('operator',))
+  n=self.node(b['node_id']);x=n['value']
+  o=self.query({'relation':'standard-development-options','node_id':n['node_id'],'max_bytes':65536})
+  need(o.get('app_owned') and 'replace_expression'in o and o['node_sha']==n['node_sha'],'unsupported expression root')
+  need(type(x)is dict and type(x.get('args'))is list,'select expression with existing children')
+  k=b['child_index'];need(type(k)is int and 0<=k<len(x['args']),'invalid existing child')
+  z=x['args'][k]
+  if b['kind']=='binary_child':
+   need(b.get('operator')in ('add','sub','mul') and type(z)is dict and z.get('op')=='prim' and len(z.get('args',[]))==2,'select an existing binary child')
+   z={'op':'prim','name':b['operator'],'args':z['args']}
+  else:need(b['kind']=='use_child' and 'operator'not in b,'select child')
+  req=o['replace_expression']['request_template'].copy();req['value']=z
+  return self.preview(req,{'old_value':x,'new_value':z,'root_node_id':n['node_id']})
+ def preview(self,req,info):
+  p=self.call('preview',req)['preview']
+  need(p['program']==self.pin and p['status']=='checked_candidate_execution_pending' and p['runtime_cases']=='not_run_in_preview','not checked preview')
+  self.pending={'id':secrets.token_urlsafe(24),'program':self.pin.copy(),'request':req,'preview_token':p['preview_token'],'candidate_source_sha256':p['candidate_source_sha256']}
+  # Identity registry stays in original on-disk receipt; browser only sees local change.
+  return {'ok':True,'program':self.pin,'preview_id':self.pending['id'],'request_sha256':sha(j(req)),'candidate_source_sha256':p['candidate_source_sha256'],'change':p['change'],'runtime_cases':p['runtime_cases'],'commit_available':self.allow,**info}
+ def review(self,b):
+  exact(b,('preview_id',));need(self.allow,'preview-only session')
+  p=self.pending;need(p and p['id']==b['preview_id'] and p['program']==self.pin,'stale preview')
+  q=self.call('preview',p['request'])['preview']
+  need(q['preview_token']==p['preview_token'] and q['candidate_source_sha256']==p['candidate_source_sha256'],'review differs')
+  self.ticket=secrets.token_urlsafe(24);self.ticket_expiry=time.monotonic()+300
+  return {'ok':True,'ticket':self.ticket,'program':self.pin,'request_sha256':sha(j(p['request'])),'candidate_source_sha256':p['candidate_source_sha256']}
+ def confirm(self,b):
+  exact(b,('ticket',));need(self.allow and self.ticket and time.monotonic()<=self.ticket_expiry and hmac.compare_digest(ident(b['ticket']),self.ticket),'missing or stale review ticket')
+  p=self.pending;need(p and p['program']==self.pin,'stale preview')
+  self.invalidate();dest=self.fresh('accepted-pin')
+  r=self.call('commit',p['request'],('--preview-token',p['preview_token'],'--next-pin',str(dest)))
+  try:
+   new=r['program']
+   wstat=self.work.stat()
+   need((wstat.st_dev,wstat.st_ino)==self.work_identity and dest.parent.resolve(strict=True)==self.work.resolve(strict=True) and re.fullmatch(r'accepted-pin-[1-9][0-9]*\.json',dest.name) and stat.S_ISREG(dest.lstat().st_mode),'unexpected successor Pin destination; do not retry')
+   need(r['committed'] and r['next_pin_written'] and r['current_head_matches'] and r['previous_program']==self.pin and r['actual_current_head']==new and set(new)==PIN_FIELDS and new['store_id']==self.pin['store_id'] and new['revision']==self.pin['revision']+1 and new['source_sha256']==p['candidate_source_sha256'] and strict_json(dest.read_bytes())==new,'commit publication uncertain; do not retry')
+  except Exception:
+   self.halted=True;raise
+  try:case_count=len(r['gate']['cases'])
+  except Exception:self.halted=True;raise
+  self.pin=new;self.pin_file=dest;self.current_pin_filename=dest.name
+  return {'ok':True,'program':new,'previous_program':r['previous_program'],'gate_cases':case_count,'gate_passed':True,'next_pin_filename':self.current_pin_filename}
+ def route(self,path,b):
+  if path=='/api/graph-copy':return self.clipboard.copy(b)
+  if path=='/api/graph-paste-options':return self.clipboard.paste_options(b)
+  if path=='/api/graph-paste-preview':return self.clipboard.paste_preview(b)
+  if path in ('/api/notes-list','/api/notes-history','/api/notes-mutate'):
+   if self.notes is None:raise StickyNoteError('E_NOTE_READONLY','explicit note sidecar is not enabled')
+   if path=='/api/notes-list':return self.notes.list(b)
+   if path=='/api/notes-history':return self.notes.history(b)
+   return self.notes.mutate(b)
+  if path=='/api/query':return self.public_query(b)
+  if path=='/api/signature-preview':return self.signature(b)
+  if path=='/api/expression-preview':return self.expression(b)
+  if path=='/api/comparator-preview':return self.comparator(b)
+  if path=='/api/review':return self.review(b)
+  if path=='/api/confirm':return self.confirm(b)
+  if path=='/api/invalidate':exact(b);self.invalidate();return {'ok':True}
+  if path=='/api/check':exact(b);return self.call('check')
+  raise ValueError('unknown route')
+
+class Handler(BaseHTTPRequestHandler):
+ def log_message(self,*a):pass
+ def reply(self,code,body,mime='application/json'):
+  self.send_response(code);self.send_header('Content-Type',mime);self.send_header('Content-Length',str(len(body)));self.send_header('Cache-Control','no-store');self.send_header('X-Content-Type-Options','nosniff');self.send_header('Content-Security-Policy',"default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");self.end_headers();self.wfile.write(body)
+ def authorized(self,write):
+  origin=self.headers.get('Origin');expected='http://'+self.server.host
+  return all(len(self.headers.get_all(k,[]))<=1 for k in ('Host','Origin','Sec-Fetch-Site','X-Editor-Token','Content-Length','Content-Type','Transfer-Encoding')) and self.client_address[0]=='127.0.0.1' and self.headers.get('Host')==self.server.host and origin in (None,expected) and self.headers.get('Sec-Fetch-Site')in (None,'same-origin','none') and (not write or (origin==expected and hmac.compare_digest(self.headers.get('X-Editor-Token',''),self.server.session.token)))
+ def do_GET(self):
+  if not self.authorized(False):return self.reply(403,j({'ok':False,'code':'E_AUTH'}))
+  if self.path=='/api/session':
+   s=self.server.session
+   with s.lock:body=j({'ok':True,'program':s.pin,'mode':'source-local-graph','official_equivalence_claimed':False,'commit_available':s.allow,'halted':s.halted,'current_pin_filename':s.current_pin_filename,'notes_enabled':s.notes is not None,'note_edit_available':bool(s.notes and s.notes.allow),'token':s.token})
+   return self.reply(200,body)
+  files={'/':('studio.html','text/html; charset=utf-8'),'/studio.js':('studio.js','application/javascript; charset=utf-8'),'/studio.css':('studio.css','text/css; charset=utf-8')}
+  if self.path not in files:return self.reply(404,j({'ok':False,'code':'E_ROUTE'}))
+  name,mime=files[self.path];return self.reply(200,(HERE/name).read_bytes(),mime)
+ def do_POST(self):
+  if not self.authorized(True):return self.reply(403,j({'ok':False,'code':'E_AUTH'}))
+  if not self.server.session.lock.acquire(blocking=False):return self.reply(429,j({'ok':False,'code':'E_BUSY'}))
+  s=self.server.session
+  try:
+   need(self.headers.get('Content-Type')=='application/json','JSON required')
+   need(self.headers.get('Transfer-Encoding')is None,'transfer encoding forbidden')
+   n=int(self.headers.get('Content-Length','0'));need(0<n<=MAX,'bounded request')
+   self.connection.settimeout(10)
+   b=strict_json(self.rfile.read(n));response=(200,j(s.route(self.path,b)))
+  except EngineError as e:
+   o=e.result
+   response=(409,j({'ok':False,'code':o.get('code','E_ENGINE'),'error':o.get('error','original CLI refused'),'halted':s.halted,'do_not_retry':s.halted,'independent_case_mismatch':o.get('independent_case_mismatch')}))
+  except ClipboardError as e:
+   response=(409,j({'ok':False,'code':e.code,'error':str(e),'halted':s.halted,'do_not_retry':False}))
+  except StickyNoteError as e:
+   response=(403 if e.code=='E_NOTE_READONLY' else 409,j({'ok':False,'code':e.code,'error':str(e),'halted':s.halted,'do_not_retry':e.code=='E_NOTE_UNCONFIRMED'}))
+  except Exception as e:response=(400,j({'ok':False,'code':'E_UI','error':str(e),'halted':s.halted,'do_not_retry':s.halted}))
+  finally:s.lock.release()
+  # Original CLI/state transition and response serialization are now complete.
+  # Release before sending bytes: a sequential client may otherwise receive
+  # the prior response and hit E_BUSY while this handler is still unwinding.
+  return self.reply(*response)
+def main():
+ a=argparse.ArgumentParser(description=__doc__)
+ for n in ('bind','locator','local-pin','session-dir'):a.add_argument('--'+n,required=True)
+ a.add_argument('--port',type=int,default=0);a.add_argument('--allow-graph-commit',action='store_true');a.add_argument('--notes-dir');a.add_argument('--allow-note-edit',action='store_true')
+ x=a.parse_args();s=Session(x.bind,x.locator,x.local_pin,x.session_dir,x.allow_graph_commit,x.notes_dir,x.allow_note_edit)
+ with ThreadingHTTPServer(('127.0.0.1',x.port),Handler)as server:
+  server.session=s;server.host='127.0.0.1:'+str(server.server_port)
+  print('http://'+server.host,flush=True);server.serve_forever()
+if __name__=='__main__':main()

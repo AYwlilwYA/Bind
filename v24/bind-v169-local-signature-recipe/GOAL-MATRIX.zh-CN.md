@@ -110,3 +110,6 @@
 ### V175 公开源码进展（正式工具包仍为 V169）
 
 - G10：[HMAC-SHA256](../bind-hmac-sha256-library-research/README.zh-CN.md) 原纯SHA库组合，83实际命令、90独立类型结果，两路明确库绑定、RFC4231及有界批量实际验证，非正式标准目录、非恒时或生产安全审核。
+
+- G03/G13：[图形直接比较修改](../bind-v175-source-local-comparator-studio/README.zh-CN.md) 47真实操作，真实两版原Gate16及独立模拟DOM运行，稳定身份/两侧操作数与便签历史保持，错误比较拒绝。非真实浏览器或正式安装。
+- G07：[完整分支组合探索](../bind-v175-complete-branch-path/README.zh-CN.md) 原真实四模块五函数项目9/10边但只有2条完整序列；新隔离候选模型24序列（2观察、14 SAT、8有限公式UNSAT），实际Source/IR新组合一致、新边0、新序列1，无独立新预期仍UNKNOWN。原正式自动目标E_INPUT；未集成、未提交。

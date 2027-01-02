@@ -1,0 +1,160 @@
+'use strict';
+const el=id=>document.getElementById(id);
+const state={token:null,program:null,currentPinFilename:null,canCommit:false,halted:false,definition:null,node:null,preview:null,ticket:null,defsCursor:0,nodesCursor:0,graphRows:[],graphTotal:0,graphDetail:true,graphButtons:new Map(),highlightPort:null,graphWindowStart:0,notesEnabled:false,noteEditable:false,notePin:null,noteOffset:0,noteSelected:null,clipboard:null,pasteTarget:null,pasteInputs:[],comparator:null};
+const pretty=x=>JSON.stringify(x,null,2);
+function out(id,x){el(id).textContent=typeof x==='string'?x:pretty(x);}
+function status(x){out('status',x);}
+function item(parent,label,fn,cls=''){const b=document.createElement('button');b.textContent=label;b.className=cls;b.addEventListener('click',()=>execute(fn));parent.appendChild(b);return b;}
+function option(parent,value,label){const x=document.createElement('option');x.value=String(value);x.textContent=label;parent.appendChild(x);}
+function version(){out('version','本机构建 · revision '+state.program.revision+' · '+state.program.store_id+(state.canCommit?' · 可以审核提交':' · 仅预览'));}
+function displayPin(){out('pin-filename',state.currentPinFilename||'');out('pin-hint',state.currentPinFilename?'真实后继 Pin 文件（位于本次启动的会话目录，可选择复制）：':'已选择原 Pin；新提交后此处显示实际后继文件名。');}
+function reset(){state.preview=null;state.ticket=null;el('review').disabled=true;el('confirm').disabled=true;out('proposal','未审核新提案');}
+async function api(path,body){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','X-Editor-Token':state.token},body:JSON.stringify(body)});const x=await r.json();if(!x.ok){if(x.halted){state.halted=true;reset();}throw Error((x.code||'E_UI')+': '+(x.error||'拒绝')+(x.do_not_retry?'。会话已停止；不要重试。':''));}return x;}
+const query=(action,args={})=>api('/api/query',{action,...args});
+let busy=false,generation=0;
+async function execute(fn){if(busy||state.halted)return;busy=true;try{await fn();}catch(e){status(e.message);}finally{busy=false;}}
+async function invalidate(){reset();await api('/api/invalidate',{});}
+async function definitions(clear=false){if(clear){el('definitions').replaceChildren();state.defsCursor=0;}if(state.defsCursor===null)return;const x=await query('definitions',{cursor:state.defsCursor});for(const d of x.definitions)item(el('definitions'),(d.app_owned?'':'锁定库 · ')+d.definition_id,()=>openDefinition(d.definition_id),d.app_owned?'':'locked');state.defsCursor=x.next_cursor;el('more').disabled=x.next_cursor===null;}
+async function openDefinition(f){await invalidate();state.definition=f;state.node=null;clearPaste();clearComparator();state.nodesCursor=0;state.graphRows=[];state.graphWindowStart=0;state.graphButtons=new Map();state.highlightPort=null;el('graph-search').value='';el('nodes').replaceChildren();el('connected-graph').replaceChildren();out('graph-count','正在读取当前定义图');out('node-detail','请选择表达式');el('expression-graph').replaceChildren();el('child-index').replaceChildren();out('definition-title',f);
+ const p=await query('ports',{definition_id:f});
+ el('ports').replaceChildren();el('copy-port').replaceChildren();el('note-port').replaceChildren();
+ for(const z of p.ports){const s=document.createElement('button');s.className='port';s.textContent=z.abi_name+' : '+z.type+' · '+z.port_identity;s.addEventListener('click',()=>{state.highlightPort=state.highlightPort===z.port_identity?null:z.port_identity;markGraph();});el('ports').appendChild(s);if(z.type==='i64')option(el('copy-port'),z.port_identity,z.abi_name+' · '+z.port_identity);option(el('note-port'),z.port_identity,z.abi_name+' · '+z.port_identity);}
+ el('calls').replaceChildren();
+ try{
+  const r=await query('refs',{definition_id:f});
+  for(const c of r.calls){
+   const card=document.createElement('div');card.className='call-card';
+   const label=document.createElement('div');label.textContent=c.module+' · '+c.owner;card.appendChild(label);
+   item(card,'调用节点 '+c.call_node_id,async()=>{await openDefinition(c.owner);await openNode(c.call_node_id);},'graph-target');
+   for(const e of c.evaluation_edges){const row=document.createElement('div');row.className='call-edge';row.textContent=(e.evaluation_index+1)+'. '+e.argument_node_id+' → '+e.name+' ('+e.port_identity+')';card.appendChild(row);}
+   el('calls').appendChild(card);
+  }
+  if(r.closures.length||r.dynamic.length||r.type_refs.length){const p=document.createElement('p');p.className='graph-note';p.textContent='另有闭包/动态/类型引用；以上只显示真实静态调用。';el('calls').appendChild(p);}
+ }catch(e){if(!e.message.startsWith('E_BUDGET:'))throw e;out('calls','调用表超出原有有界查询，未完整显示；不能从不完整列表批准签名。');}
+ await nodes();await notesRefresh(true);
+}
+function markGraph(){
+ const term=el('graph-search').value.toLowerCase().trim();
+ for(const row of state.graphRows){const node=state.graphButtons.get(row.node_id);if(!node)continue;const selected=state.node&&state.node.node_id===row.node_id;const hit=(term&&([row.node_id,row.label,row.call_target,row.input_port_id].filter(Boolean).join(' ').toLowerCase().includes(term)))||(state.highlightPort&&row.input_port_id===state.highlightPort);node.className='graph-pick'+(selected?' selected':'')+(hit?' highlight':'');}
+}
+function renderConnected(){
+ el('connected-graph').replaceChildren();state.graphButtons=new Map();
+ const paths=new Map(state.graphRows.map(n=>[JSON.stringify(n.path),n]));const descendants=new Map();const roots=[];
+ for(const n of state.graphRows){let parent=null;for(let i=n.path.length-1;i>=0;i--){const p=paths.get(JSON.stringify(n.path.slice(0,i)));if(p){parent=p;break;}}if(parent){if(!descendants.has(parent.node_id))descendants.set(parent.node_id,[]);descendants.get(parent.node_id).push(n);}else roots.push(n);}
+ function render(n){
+  const li=document.createElement('li');li.className='connected-node';
+  const card=document.createElement('div');card.className='node-card';
+  const btn=item(card,(n.label||n.kind)+' · '+n.node_id,()=>openNode(n.node_id),'graph-pick');state.graphButtons.set(n.node_id,btn);
+  if(n.input_port_id){const link=document.createElement('span');link.className='graph-link';link.textContent='输入 '+n.input_port_id+' → 引用';card.appendChild(link);}
+  if(n.argument_port_id){const link=document.createElement('span');link.className='graph-link';link.textContent='实参 → '+n.argument_port_id;card.appendChild(link);}
+  if(n.call_target)item(card,'跳到 '+n.call_target,()=>openDefinition(n.call_target),'graph-target');
+  li.appendChild(card);
+  const kids=descendants.get(n.node_id)||[];if(kids.length){const ul=document.createElement('ul');ul.className='connected-children';for(const k of kids)ul.appendChild(render(k));li.appendChild(ul);}
+  return li;
+ }
+ const graph=document.createElement('ul');graph.className='connected-root';for(const r of roots)graph.appendChild(render(r));el('connected-graph').appendChild(graph);markGraph();
+ out('graph-count','本窗口 '+state.graphRows.length+' 个真实节点；定义总计 '+state.graphTotal+'；'+(state.nodesCursor===null?'已到末页':'还有后续节点')+(state.graphWindowStart?'（前页已收起）':'')+(state.graphDetail?'':'；定义过大，仅显示稳定节点类型与路径'));
+}
+async function nodes(){
+ if(state.nodesCursor===null)return;
+ if(state.graphRows.length>=240){state.graphRows=[];state.graphWindowStart=state.nodesCursor;el('nodes').replaceChildren();}
+ const x=await query('graph-page',{definition_id:state.definition,cursor:state.nodesCursor});state.graphDetail=x.semantic_labels_available;state.graphTotal=x.total;
+ for(const n of x.node_rows){state.graphRows.push(n);item(el('nodes'),n.node_id+' · '+(n.label||n.kind)+' · '+pretty(n.path),()=>openNode(n.node_id));}
+ state.nodesCursor=x.next_cursor;el('more-nodes').disabled=x.next_cursor===null;el('more-nodes').textContent=state.graphRows.length>=240?'打开下一窗口':'更多节点';renderConnected();
+}
+function expressionTree(value){const tree=document.createElement('div');tree.className='graph-node';const label=document.createElement('span');label.className='graph-label';label.textContent=value&&typeof value==='object'?(value.name||value.op||'图')+(value.id?' · '+value.id:'')+(value.op==='const'?' · 常量':''):String(value);tree.appendChild(label);if(value&&Array.isArray(value.args)){const branch=document.createElement('div');branch.className='graph-children';for(const child of value.args)branch.appendChild(expressionTree(child));tree.appendChild(branch);}return tree;}
+async function openNode(n){await invalidate();const q=await query('node',{node_id:n});state.node=q.node;clearPaste();clearComparator();clipboardButtons();markGraph();out('node-detail',q.exact_node_text||state.node);el('expression-graph').replaceChildren(expressionTree(state.node.value));el('child-index').replaceChildren();for(const [i,v] of ((state.node.value&&state.node.value.args)||[]).entries())option(el('child-index'),i,pretty(v));}
+async function showPreview(path,b){reset();const g=generation;const p=await api(path,b);if(g!==generation){await api('/api/invalidate',{});return;}state.preview=p.preview_id;out('proposal',p);el('review').disabled=!p.commit_available;status('静态候选已检查；独立运行规则尚未执行。');}
+async function expression(kind){if(!state.node)throw Error('先选图节点');const b={node_id:state.node.node_id,kind,child_index:Number(el('child-index').value)};if(kind==='binary_child')b.operator=el('operator').value;await showPreview('/api/expression-preview',b);}
+async function signature(){if(!state.definition)throw Error('先选函数');const b={definition_id:state.definition,new_port:el('port-name').value,display_index:Number(el('display-index').value),kind:el('recipe-kind').value};if(b.kind==='literal')b.literal=el('literal').value;else b.source_port_id=el('copy-port').value;if(el('use-leaf').checked){if(!state.node)throw Error('请选择真实叶节点');b.body_leaf_id=state.node.node_id;}await showPreview('/api/signature-preview',b);}
+async function review(){if(!state.preview)return;const g=generation;const x=await api('/api/review',{preview_id:state.preview});if(g!==generation){await api('/api/invalidate',{});return;}state.ticket=x.ticket;el('confirm').disabled=false;status('已审核精确提案；尚未提交。');}
+async function confirm(){if(!state.ticket)return;const t=state.ticket;reset();const x=await api('/api/confirm',{ticket:t});state.program=x.program;state.currentPinFilename=x.next_pin_filename||null;state.clipboard=null;clearPaste();out('clipboard-status','程序版本已更新；如需粘贴，请重新复制。');clipboardButtons();version();displayPin();const f=state.definition;if(f)await openDefinition(f);status('原独立规则通过 '+x.gate_cases+' 项；当前新版本 '+x.program.revision);}
+async function start(){const x=await (await fetch('/api/session')).json();state.token=x.token;state.program=x.program;state.currentPinFilename=x.current_pin_filename||null;state.canCommit=x.commit_available;state.halted=x.halted;state.notesEnabled=x.notes_enabled;state.noteEditable=x.note_edit_available;version();displayPin();noteButtons();clipboardButtons();comparatorButtons();await definitions(true);}
+const comparatorNames={eq:'等于 (=)',ne:'不等于 (≠)',lt:'小于 (<)',le:'小于等于 (≤)',gt:'大于 (>)',ge:'大于等于 (≥)'};
+function comparatorButtons(){el('comparator-options').disabled=!(state.node&&!state.halted);el('comparator-select').disabled=!(state.comparator&&!state.halted);el('comparator-preview').disabled=!(state.comparator&&!state.halted&&state.comparator.allowed_operators.includes(el('comparator-select').value));}
+function clearComparator(){state.comparator=null;el('comparator-select').replaceChildren();out('comparator-status','请选择已有比较节点。');comparatorButtons();}
+async function comparatorOptions(){
+ if(!state.node)throw Error('请选择真实比较节点');
+ await invalidate();clearComparator();
+ const x=await query('comparator-options',{node_id:state.node.node_id});
+ if(x.node_id!==state.node.node_id||x.node_sha!==state.node.node_sha)throw Error('当前节点不一致；重新选择');
+ if(!x.operator_edit_supported){out('comparator-status','原工具未允许直接修改：'+x.reason);return;}
+ if(!x.allowed_operators.every(op=>Object.hasOwn(comparatorNames,op)))throw Error('原工具返回未知比较运算');
+ state.comparator=x;option(el('comparator-select'),'','请选择新运算');el('comparator-select').value='';
+ for(const op of x.allowed_operators)option(el('comparator-select'),op,comparatorNames[op]+' · '+op);
+ out('comparator-status',x.node_id+' 当前 '+comparatorNames[x.current_operator]+'；两边原节点不动。');comparatorButtons();
+}
+async function comparatorPreview(){
+ const x=state.comparator,op=el('comparator-select').value;
+ if(!x||!state.node||state.node.node_id!==x.node_id||!x.allowed_operators.includes(op))throw Error('先明确选择原工具允许的比较运算');
+ await showPreview('/api/comparator-preview',{node_id:x.node_id,expected_node_sha:x.node_sha,new_operator:op});
+ out('comparator-status','原工具确认节点身份与操作数保持；尚未提交，必须审核与独立规则通过。');
+}
+function clipboardButtons(){el('graph-copy').disabled=!(state.node&&!state.halted);el('graph-paste-options').disabled=!(state.node&&state.clipboard&&!state.halted);el('graph-paste-preview').disabled=!(state.pasteTarget&&!state.halted);}
+function clearPaste(){state.pasteTarget=null;state.pasteInputs=[];el('clipboard-bindings').replaceChildren();clipboardButtons();}
+async function graphCopy(){if(!state.node)throw Error('请选择真实表达式节点');state.clipboard=null;clearPaste();reset();
+ try{const x=await api('/api/graph-copy',{node_id:state.node.node_id});state.clipboard=x;out('clipboard-status','已复制 '+x.source_definition_id+' · '+x.source_node_id+' · '+x.result_type+' · '+x.expression_nodes+' 个表达式节点；请选择目标，不会立即提交。');clipboardButtons();}
+ catch(e){out('clipboard-status',e.message);}
+}
+async function graphPasteOptions(){if(!state.node||!state.clipboard)throw Error('先复制表达式并选择目标');clearPaste();reset();await api('/api/invalidate',{});
+ try{const x=await api('/api/graph-paste-options',{clipboard_id:state.clipboard.clipboard_id,node_id:state.node.node_id});state.pasteTarget=x;
+  for(const r of x.bindings){const l=document.createElement('label');l.textContent='原输入 '+r.source_port.abi_name+' ('+r.source_port.port_identity+'，'+r.source_port.type+') → 目标端口';const sel=document.createElement('select');option(sel,'','请选择明确目标');for(const p of r.destination_choices)option(sel,p.port_identity,p.abi_name+' · '+p.port_identity+' · '+p.type);sel.addEventListener('change',()=>{generation++;reset();execute(()=>api('/api/invalidate',{}));});l.appendChild(sel);el('clipboard-bindings').appendChild(l);state.pasteInputs.push({source_port_id:r.source_port.port_identity,control:sel});}
+  out('clipboard-status','粘贴目标 '+x.destination_definition_id+' · '+x.destination_node_id+'；必须逐个确认输入绑定。便签和节点原身份不会复制。');clipboardButtons();}
+ catch(e){out('clipboard-status',e.message);}
+}
+async function graphPastePreview(){if(!state.pasteTarget)throw Error('先准备目标绑定');const x=state.pasteTarget;const bindings=state.pasteInputs.map(p=>({source_port_id:p.source_port_id,destination_port_id:p.control.value}));if(bindings.some(p=>!p.destination_port_id))throw Error('每个原输入都需要明确的目标端口');
+ try{await showPreview('/api/graph-paste-preview',{clipboard_id:x.clipboard_id,node_id:x.destination_node_id,destination_node_sha:x.destination_node_sha,bindings});out('clipboard-status','已送交原表达式替换检查；审核和提交仍需独立操作。');}
+ catch(e){out('clipboard-status',e.message);}
+}
+function shortcut(e){
+ const t=e.target;const tag=(t&&t.tagName||'').toUpperCase();
+ if(['INPUT','TEXTAREA','SELECT'].includes(tag)||(t&&t.isContentEditable)||(document.getSelection&&document.getSelection()&&!document.getSelection().isCollapsed))return;
+ if(!(e.ctrlKey||e.metaKey)||e.altKey||e.shiftKey||!state.node)return;
+ const key=e.key.toLowerCase();
+ if(key==='c'){e.preventDefault();execute(graphCopy);}
+ if(key==='v'&&state.clipboard){e.preventDefault();execute(graphPasteOptions);}
+}
+document.addEventListener('keydown',shortcut);
+function noteButtons(){
+ const can=!!(state.notesEnabled&&state.noteEditable&&state.definition&&!state.halted);
+ el('note-create').disabled=!can;el('note-edit').disabled=!(can&&state.noteSelected);el('note-reanchor').disabled=!(can&&state.noteSelected);el('note-delete').disabled=!(can&&state.noteSelected);el('note-history').disabled=!(state.notesEnabled&&state.noteSelected);
+}
+function noteAnchor(){
+ if(!state.definition)throw Error('先选真实定义');const k=el('note-anchor').value;
+ const a={kind:k,definition_id:state.definition};
+ if(k==='port'){if(!el('note-port').value)throw Error('先选真实端口');a.port_identity=el('note-port').value;}
+ if(k==='node'){if(!state.node)throw Error('先选真实图节点');a.node_id=state.node.node_id;}
+ return a;
+}
+const attachmentNames={attached_exact:'当前版本',attached_unchanged:'稳定身份与内容仍相同',same_identity_changed_needs_review:'对象已变更，旧备注待审核',retired:'真实节点已退休，仅保留历史',missing_or_unknown_current_target:'当前目标不存在或未确认',owner_changed_needs_review:'所属定义改变，待审核',current_target_not_verified_budget:'当前查询预算不足',deleted:'已移除'};
+function chooseNote(n,card){state.noteSelected=n;el('note-text').value=n.text;for(const x of el('note-list').children)x.className=x.className.replace(' selected','');card.className+=' selected';noteButtons();}
+async function notesRefresh(clear=false){
+ if(clear){state.noteSelected=null;state.noteOffset=0;el('note-list').replaceChildren();el('note-history-view').textContent='';el('note-text').value='';}
+ noteButtons();
+ if(!state.notesEnabled){out('notes-status','没有启用便签目录。');return;}
+ if(state.noteOffset===null)return;
+ try{
+  const x=await api('/api/notes-list',{definition_id:state.definition,offset:state.noteOffset});
+  state.notePin=x.notes_pin;state.noteOffset=x.next_offset;
+  for(const row of x.rows){const n=row.note;const card=document.createElement('div');card.className='sticky-card'+(row.attachment.attached?'':' sticky-detached');
+   const title=document.createElement('div');title.className='sticky-status';title.textContent=n.anchor.kind+' · '+(n.anchor.node_id||n.anchor.port_identity||n.anchor.definition_id)+' · 写于 r'+n.anchor.program.revision+' · '+(attachmentNames[row.attachment.status]||row.attachment.status);card.appendChild(title);
+   const text=document.createElement('p');text.textContent=n.text;card.appendChild(text);
+   item(card,'选中便签',()=>chooseNote(n,card));el('note-list').appendChild(card);}
+  el('notes-more').disabled=x.next_offset===null;out('notes-status','独立便签版本 '+x.notes_pin.revision+' · '+x.total+' 张 · '+(state.noteEditable?'可编辑':'仅查看'));
+ }catch(e){out('notes-status',e.message);noteButtons();}
+}
+async function noteMutate(op){
+ if(!state.noteEditable||!state.notePin)throw Error('未启用便签写入');const req={op};
+ if(op==='create'){req.anchor=noteAnchor();req.text=el('note-text').value;}
+ else{if(!state.noteSelected)throw Error('先选便签');req.note_id=state.noteSelected.note_id;req.expected_note_version=state.noteSelected.version;if(op==='edit')req.text=el('note-text').value;if(op==='reanchor')req.anchor=noteAnchor();}
+ try{const x=await api('/api/notes-mutate',{expected_notes_pin:state.notePin,request:req});state.notePin=x.notes_pin;
+  if(!x.current_program_still_verified){state.halted=true;noteButtons();out('notes-status','便签已写到先前确认版本；程序当前状态待恢复，不要重试。');return;}
+  await notesRefresh(true);out('notes-status','便签已单独保存；程序与独立规则未改变。');
+ }catch(e){out('notes-status',e.message);if(e.message.startsWith('E_NOTE_UNCONFIRMED:')){state.noteEditable=false;noteButtons();}}
+}
+async function noteHistory(){if(!state.noteSelected)return;const x=await api('/api/notes-history',{note_id:state.noteSelected.note_id,offset:0});out('note-history-view',x.rows.map(e=>({version:e.note.version,operation:e.op,program_revision:e.program.revision,text:e.note.text})));if(x.next_offset!==null)out('notes-status','历史超过本次16条展示，请使用原本地历史接口分页。');}
+for(const [id,fn] of Object.entries({'more':()=>definitions(),'more-nodes':nodes,'signature-preview':signature,'use-child':()=>expression('use_child'),'binary-child':()=>expression('binary_child'),'review':review,'confirm':confirm,'check':async()=>{await api('/api/check',{});status('当前图检查通过');},'notes-more':()=>notesRefresh(),'note-create':()=>noteMutate('create'),'note-edit':()=>noteMutate('edit'),'note-reanchor':()=>noteMutate('reanchor'),'note-delete':()=>noteMutate('delete'),'note-history':noteHistory,'comparator-options':comparatorOptions,'comparator-preview':comparatorPreview,'graph-copy':graphCopy,'graph-paste-options':graphPasteOptions,'graph-paste-preview':graphPastePreview}))el(id).addEventListener('click',()=>execute(fn));
+for(const id of ['port-name','display-index','recipe-kind','copy-port','literal','use-leaf','child-index','operator'])el(id).addEventListener('input',()=>{generation++;reset();execute(()=>api('/api/invalidate',{}));});
+el('comparator-select').addEventListener('change',()=>{generation++;reset();comparatorButtons();execute(()=>api('/api/invalidate',{}));});
+el('graph-search').addEventListener('input',markGraph);
+execute(start);
