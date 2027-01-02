@@ -1,0 +1,36 @@
+{
+  "schema": "bind-nested-cause-witness-intent-v1",
+  "reference": "Empty text means MissingDigits; numeric text outside signed i64 means Overflow. Both should return -40 from root parse-error handling. An InvalidDigit tag for empty text is a distinct causal mismatch even though root numeric result agrees.",
+  "prior_case": "bad_quantity",
+  "selected_callee": "Bind.Std.Pure.Values@1::text.parse_i64",
+  "expected_root_match_path": "$/defs/App.Local@1::main/body/6",
+  "control_expected_cause": "InvalidDigit",
+  "root_args_candidates": [
+    {
+      "case_id": "new_empty_quantity",
+      "args": {
+        "stock_level": 2,
+        "account_level": 1,
+        "audit_level": 2,
+        "quantity_text": "",
+        "unit_price": 7,
+        "live_required": true
+      },
+      "expected_root": -40,
+      "expected_cause": "MissingDigits"
+    },
+    {
+      "case_id": "new_overflow_quantity",
+      "args": {
+        "stock_level": 2,
+        "account_level": 1,
+        "audit_level": 2,
+        "quantity_text": "9223372036854775808",
+        "unit_price": 7,
+        "live_required": true
+      },
+      "expected_root": -40,
+      "expected_cause": "Overflow"
+    }
+  ]
+}
