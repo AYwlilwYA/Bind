@@ -2,13 +2,14 @@
 
 假设仓储系统要求**库存检查先于权限检查**，但是现在程序图把两步反过来了。数值结果可能一模一样，旧数值测试全通过。Bind 可以从当前接受的稳定调用节点、独立输入的先后要求和真实执行轨迹，找出一个适用的安全相邻移动，再把候选的旧业务规则与独立流程目标都重跑。不会让 AI 重写整个文件，也不会读一份正确实现照抄。
 
-本页是基于真正公开 V180 本机源码的可复核累计源预览。独立候选已真实通过下述测试；不等于正式安装包。仍用原本机 Core、原独立业务规则和原锁定项目，未新增持久语言 profile 或底层原语。
+本页是基于真正公开 V180 本机源码的可复核累计源预览。独立候选已真实通过下述测试；并已从真实公开 Git 提交 `493b6d21dfe06e77cfe68ab4c36b7d9b9e210d0d` 全新投影 518 个精确源文件，核对原实际 97 个核心构建输入与 Git 对象，从公开 Git 重新取 12 个实际示例文件（未读取正确程序），使用公开请求生成器，完整重跑 15 次普通 CLI。候选原 Gate15、独立流程6项、普通 preview 与非相邻/矛盾/截断/过期拒绝均真实通过。未重新完整编译核心，不等于正式安装包。仍用原本机 Core、原独立业务规则和原锁定项目，未新增持久语言 profile 或底层原语。
 
 ## 准备本机源码
 
-[先按 V180 图流程对齐教程](../bind-v180-source-local-flow-reference/README.zh-CN.md) 获得真实 V180 投影、实际本机构建的 attestation 与两个公开库。待本页源码实际进入公开提交之后，取该确切 Git 提交（应含本页投影器与七个精确源文件），生成全新 V181 源投影：
+[先按 V180 图流程对齐教程](../bind-v180-source-local-flow-reference/README.zh-CN.md) 获得真实 V180 投影、实际本机构建的 attestation 与两个公开库。下面使用已核验的真实公开提交（含本页投影器与七个精确源文件），生成一个全新的 V181 源投影：
 
 ```bash
+PUBLISHED_V181_COMMIT=493b6d21dfe06e77cfe68ab4c36b7d9b9e210d0d
 python3 -I -S -B "$REPO/v24/bind-v181-source-local-order-repair/project-current-source.py" \
   --checkout "$REPO" --base-projection "$V180" \
   --overlay-commit "$PUBLISHED_V181_COMMIT" --directory "$V181"
@@ -73,7 +74,7 @@ fi
 
 - 两个全新七模块本机锁定工程，各有两个真实公开库和 15 条独立原业务规则。
 - 相邻错误项目的六个独立流程案例都真实冲突；候选仅移动一个 existing statement，稳定 NodeID 不分配、不退役，原 15 条 Gate 全重跑成功；六条独立流程匹配，各自完整源程序/独立 checked IR 事件一致。普通 preview 独立再执行，精确候选报告相同。
-- 同组 fixture 另一项目要跨越中间语句才可修复，当前本机路线诚实返回 UNKNOWN。参考要求自身相反、截断实际 trace 也返回 UNKNOWN。过期 Pin 被拒，旧 V180 无该移动 preview。
+- 同组 fixture 另一项目要跨越中间语句才可修复，当前本机路线诚实返回 UNKNOWN。参考要求自身相反、截断实际 trace 也返回 UNKNOWN。过期 Pin 被拒，旧 V180 无该移动 preview。独立候选额外三次真实控制：旧 block hash E_STALE；无独立目标 E_INPUT；非法相邻间隙 E_SCOPE。
 - 有限相邻范围：同一 app 的同一 block、两条独立新 bind 语句，直接纯 total scalar（i64/bool）callee，参数仅同类型不可变 formal 或 literal，原 checked schema5、原词法身份和锁约束全保留。并非任意代码自动修复，不推导数据依赖，不保证全部输入、不跨 block、不自动移动库/宿主操作，不使用另一个正确程序作为 oracle。
 - 原不带 proposal 的 flow 已用同一新 r1、真旧/新 CLI 完整重跑，报告逐字节一致（43653 bytes）；不影响原只读比较。
 
