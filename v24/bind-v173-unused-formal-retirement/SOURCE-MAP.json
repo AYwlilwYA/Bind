@@ -1,0 +1,60 @@
+{
+  "base_source_aggregate_sha256": "9631134479bbcff60fe221eb2f54a486226943565fa3f948f9a2141277a3b8ef",
+  "base_source_count": 513,
+  "current_release": "V173",
+  "files": [
+    {
+      "bytes": 306326,
+      "mode": "0o755",
+      "old_sha256": "47d037b909f723308601a63b76ed40348acaa5939cfe8116c6b72f87866be0b2",
+      "sha256": "db810f1837687b72ce8f25418807be215f1e00cac22950abc0e39a77851602a6",
+      "source": "bind"
+    },
+    {
+      "bytes": 52458,
+      "mode": "0o644",
+      "old_sha256": "3b6eaba81db0e608a6140839ec12f2f370f4db1139c8cb76fcd26b1fc2ba6e6f",
+      "sha256": "d4783d38f0425cbe1c33c60419380fd3d079a5a0d7dbe4f4fede464352048d30",
+      "source": "ordinary_graph_development.py"
+    },
+    {
+      "bytes": 14536,
+      "mode": "0o644",
+      "old_sha256": "6f7ce03ebb8dbc3f71fcbae1e540aa2fbaae3e146a7abcbde44500537a3b4d65",
+      "sha256": "b98cc08d4108ec0708203aa64a2700e53eebad69e387af6d6e57485be7d96c33",
+      "source": "ordinary_project_impact.py"
+    },
+    {
+      "bytes": 11845,
+      "mode": "0o644",
+      "old_sha256": "af1c8b442af5c64ca9949ea0572868e7b47801bf90468d2517ab32e00dc34563",
+      "sha256": "e537d396cfc26055cb22a5907b045f5445a74ffc08d8df49d61a014a91ee0ad7",
+      "source": "ordinary_readable_run.py"
+    },
+    {
+      "bytes": 77123,
+      "mode": "0o644",
+      "old_sha256": "37201057001f7b42662b817e875ac57cb7cac07a2fca1a0a3300968ac139616b",
+      "sha256": "1ff34790ed774cabef909acd349143cd95ac0c92e2f28d8dfae379df02215db0",
+      "source": "project_quickstart.py"
+    },
+    {
+      "bytes": 52825,
+      "mode": "0o644",
+      "old_sha256": "cfdbc41557e905356f874a3e4bebc0fffdd65b53308aecc48fb7b6845ae38680",
+      "sha256": "1c26352ce92b2f3bbf5bf582e5500322d33414f38575d84c5e4b45e14bbc047e",
+      "source": "source_local_workspace.py"
+    },
+    {
+      "bytes": 139604,
+      "mode": "0o644",
+      "old_sha256": "7c3a28687635f35b9300de853431a55de5919040f340c93d57830abdea6b0159",
+      "sha256": "a18447bd24a416fa5bd64b3faf85f8de5608ccdf867eda7891ac7098ff2b3189",
+      "source": "studio.py"
+    }
+  ],
+  "final_source_aggregate_sha256": "e80f4096602f5a5f418ebc6d38ef0502e6e56e1a9be80b85c9bfc34c12f08981",
+  "final_source_count": 513,
+  "previous_public_commit": "63f65a20fd6628565c36c6f118768e1e6154996b",
+  "schema": "bind-v173-public-v172-private-unused-formal-overlay-v1"
+}
