@@ -56,3 +56,5 @@ python3 -B merge-shld.py --checkout /absolute/public/Bind \
 完整CLI、原Core/IR/Gate、批次CAS、旧Pin拒绝、各原LLVM/O级别、
 新SHLD与Bool真实验收，保留旧正式权威与目录保护。当前不做
 物化或注册，不提供绕过原保护的办法。
+
+[后续同一527件的窄 checked-add 历史源码闭包](../bind-unified-source-527-shld-add-research/README.zh-CN.md) 已独立按固定Git字节重建，不是旧当前工作树校验通过或新注册。

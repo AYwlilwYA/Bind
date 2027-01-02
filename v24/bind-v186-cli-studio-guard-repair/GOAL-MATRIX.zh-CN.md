@@ -94,3 +94,5 @@
 - [窄 checked-i64 add 独立优化](../bind-llvm-checked-add-intrinsic-research/README.zh-CN.md)：逐步燃料和原独立IR/机审不变，Z3数学反例UNSAT，新真实O2 .text673→517B、207→185指令，原完整机审实际接受、146+5真实输入符合预期；同4096实际输入八轮各524288调用，新中位7.467ms/原8.799ms/GCC7.272ms，首错误计时排除，新相对原耗时低15.1%，此例仍与GCC接近但不声称领先；非正式工具切换或全语言速度结论。
 
 - [同宽 i32 字段算术单 literal 操作数反向](../bind-v188-static-typed-leaf/hosted-research/MIXED-I32-ARITHMETIC-REVERSE.zh-CN.md)：真实改1→4，生成自然 C 并再导入 canonical/IR/身份精确，24次合法独立测试及9次保护拒绝；原逆向拒绝保留，未注册任意 promotion 或 ABI。
+
+- [同一个527件候选源码闭包再收敛 checked-add](../bind-unified-source-527-shld-add-research/README.zh-CN.md)：1实际源码变更、6依赖SHA变化、520原样；两种内存闭包精确一致。原固定当前工作树校验拒绝保留，新独立基于真实历史Git源码，不物化或注册，不承诺旧普通行为重新验收。

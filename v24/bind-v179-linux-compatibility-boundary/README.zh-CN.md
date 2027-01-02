@@ -33,3 +33,5 @@
 较新的 Linux 同样不是当前 helper 的普通 C11 相邻源文件配置：[Linux programming language](https://docs.kernel.org/6.6/process/programming-language.html) 说明 GNU11 扩展，[Kbuild Makefiles](https://docs.kernel.org/6.10/kbuild/makefiles.html) 说明配置和实际编译参数参与构建。对于来自构建数据库的未知命令，Bind 仍必须明确拒绝，不执行任意 shell 指令。
 
 这个审查不增加任何语言 profile，不更改已发布原生后端、权限或正式工具集，也没有声称支持任意 GNU C。下一步以独立原创通用系统算法逐项扩大真实语义能力，不把上游 GPL 代码复制进 Bind。
+
+[后续真实小闭包 sys_dup → dupfd](DUPFD-NEXT.zh-CN.md)：原 i386 文件重新实际编译逐字同旧证据；正式入口按正确 GNU89/ILP32 继续拒绝，完整内核启动未实现。

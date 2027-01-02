@@ -4,6 +4,8 @@
 
 ## 第一次使用
 
+**[现在能做什么、还差什么](BIND-STATUS.zh-CN.md)**
+
 **[零编程基础：写出你的第一个程序](LEARN.zh-CN.md)** · [会 Hello 以后：用一个库写实用程序](SECOND-PROGRAM.zh-CN.md)
 
 [一键准备当前图开发工具（独立源码路线）](v24/bind-current-learning/README.zh-CN.md)：现有 V180 学习环境可直接复用，无需手动串联后继源码版本。
