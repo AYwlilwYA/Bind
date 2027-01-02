@@ -1,4 +1,4 @@
-# C 兼容开发：一个明确入口，七条已实测路线
+# C 兼容开发：一个明确入口，八条已实测路线
 
 c_research_entry_v2.py 只负责选项、精确源 SHA、明确 manifest schema、重复键拦截和委托，不发明 C 语义，不自动猜测、降级、换适配器或放行错误。原正式工具和各自 proof/类型/输出路径边界完全保留。选错路线或该路径证明失败直接拒绝。
 
@@ -11,8 +11,9 @@ c_research_entry_v2.py 只负责选项、精确源 SHA、明确 manifest schema�
 | pure-record-reverse-manifest | 明确原 manifest + checked base + detached new，真实重验纯 record 的同一已存在字段单标量表达式编辑，再生成自然 C 并重新导入 | 新外部 C 项目及 research-receipt.json |
 | mixed-record-manifest | 真实 GCC/libclang 混合具名 signed long64 / int32 成员，i32 字段保持原类型、显式 checked 宽化读取 | standard.json / origin.json 研究候选目录 |
 | mixed-record-reverse-manifest | 同一实际混合记录原 manifest、checked base、detached new，精确同字段 i32 literal 单值编辑、自然 C 与实际再导入 | 新外部 C 项目及 research-receipt.json |
+| ilp32-value-research | 明确原 GNU89/i386 ILP32 纯 i32/u32/Bool、严格源与原 guard、真实 GCC ELF32 relocatable / checker / natural C reimport | 独立 graph/map/IR/对象与研究回执 |
 
-后五者仍未正式注册为普通 translate-language；新数组入口不是任意写指针、记录入口不是任意 struct/union/ABI。各路线都不签发真实业务批准，不自动创建Store或接受Pin。直接数组入口仍是研究核心图而非普通标准项目；纯记录输出标准预检仍需要独立用户规则/原 plan/start/Gate。
+后六者仍未正式注册为普通 translate-language；新数组入口不是任意写指针、记录入口不是任意 struct/union/ABI。各路线都不签发真实业务批准，不自动创建Store或接受Pin。直接数组入口仍是研究核心图而非普通标准项目；纯记录输出标准预检仍需要独立用户规则/原 plan/start/Gate。
 
 ## 使用
 
@@ -59,3 +60,5 @@ c_research_entry_v2.py 只负责选项、精确源 SHA、明确 manifest schema�
 [独立 C11 混合宽度记录研究](MIXED-RECORD.zh-CN.md) 真实保留 signed int32 / long64，严格同宽字段写读及显式 checked 宽化。精确 child SHA12f73766c2851fbf1dd6b2502d43f80b9998eeba78456468bf177d58a0ce4e20。显式普通CLI使用实际公开 Mixed source-set  fresh GCC14/libclang19/原checker，标准文件及 origin 与原成功逐字相同；标准SHA40d826d0175c3fba564b8efb2fd03e934546584d33985f8f2bd83e2c37a7f35c，独立IR SHA5cbf10ef8ec81d4f5c80bcac371bf74dd613dce43a2be76b2af7ba1d108d022a。错误 manifest schema 在入口拒绝；同 schema 纯 long Pair 经真实编译后被原 mixed child 拒绝，均未建输出目录。原五路实际参数委托argv逐字一致，未重复1296四路线执行。无自动推断或fallback，该前向路线不执行反向翻译；不支持任意C算术、i32窄化、正式注册或业务接受。
 
 [混合宽度记录反向路线](MIXED-REVERSE-ENTRY.zh-CN.md)：第七显式入口已真实重新编译/检查/再导入，结果与上次实际成功逐字一致；错误 i64 替换拒绝，原六路委托 argv 不变。
+
+第八 [独立 GNU89/ILP32 纯值入口](ILP32-ENTRY.zh-CN.md) 的精确 child 位于公开 V180 研究目录，真实普通CLI原和反向对象/图/IR与先前实证逐字相同，错误 GNU11/LP64 拒绝，原七路不变。未执行 i386 原生，不是 Linux/full C 正式兼容。

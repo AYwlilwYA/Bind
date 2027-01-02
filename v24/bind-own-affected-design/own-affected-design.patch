@@ -1,0 +1,180 @@
+--- a/source_local_dependency.py
++++ b/source_local_dependency.py
+@@ -12,7 +12,7 @@
+ MAX_NODES = 100000
+ MAX_DEFINITIONS = 4096
+ 
+-def query(snap, req):
++def query(snap, req, *, own_origin=None):
+     direct.bn.exact(req, ('relation', 'targets'), ('max_bytes',))
+     need(req['relation'] == RELATION, 'E_QUERY', 'exact dependency query')
+     budget = req.get('max_bytes', 8192)
+@@ -23,12 +23,33 @@
+     # Original direct-to-wire inverse and state validate the canonical source,
+     # stable NodeID and PortID registry. Build all reverse edges in one walk.
+     v, _ = direct.compat(snap)
+-    src, orig, defs, registry, _ = direct.up.state(v)
++    src, orig, defs, registry, port_registry = direct.up.state(v)
+     live = registry['live']
+     canonical = direct.canonical_defs(snap)
+     need(len(defs) <= MAX_DEFINITIONS and len(live) <= MAX_NODES, 'E_RESOURCE', 'bounded complete dependency index')
+-    app = snap['relation_report']['library_lock_provenance']['app']
+-    prefix = app['id'] + '@' + app['version'] + '::'
++    # The public caller cannot select ownership. Ordinary locked graphs retain
++    # their original branch exactly; the verified own adapter supplies its
++    # *actual* accepted origin object after checking the initial/current head.
++    if own_origin is None:
++        app = snap['relation_report']['library_lock_provenance']['app']
++        prefix = app['id'] + '@' + app['version'] + '::'
++        owned = lambda f: f.startswith(prefix)
++    else:
++        need(own_origin is snap['relation_report'].get('local_graph_origin') and
++             type(own_origin) is dict and own_origin.get('schema') ==
++             'bind-local-source-own-graph-origin-v1', 'E_PIN', 'actual accepted own origin')
++        coords = sorted({p['id']+'@'+p['version'] for p in src['packages']})
++        entry = src['entry']['package']+'@'+src['entry']['version']+'::'+src['entry']['def']
++        need(coords == own_origin['owned_coordinates'] and len(coords) ==
++             len(src['packages']) and 1 <= len(coords) <= 64 and entry ==
++             own_origin['entry'] and {f.split('::',1)[0] for f in defs} == set(coords)
++             and set(canonical)==set(defs), 'E_PIN', 'exact accepted all-owned graph scope')
++        owned_coords = frozenset(coords)
++        owned = lambda f: f.split('::',1)[0] in owned_coords
++        inverse = {direct.tn.loc(row): i for i,row in live.items()}
++        ports_by_def = defaultdict(dict)
++        for i,row in port_registry['live'].items():
++            ports_by_def[row['definition_id']][row['name']] = i
+     selected = []
+     seeds = set()
+     for target in targets:
+@@ -44,7 +65,7 @@
+             f = target['definition_id']
+             need(type(f) is str and f in defs, 'E_REFERENCE', 'exact definition')
+             item = {'definition_id': f}
+-        item['app_owned'] = f.startswith(prefix)
++        item['app_owned'] = owned(f)
+         need(item not in selected, 'E_INPUT', 'duplicate selector')
+         selected.append(item)
+         seeds.add(f)
+@@ -85,8 +106,24 @@
+     edges = []
+     for callee in sorted(dist):
+         for caller, i, path in sorted(reverse.get(callee, ())):
+-            edges.append({'caller': caller, 'callee': callee, 'call_node_id': i,
+-                          'call_node_sha256': sha(at(canonical[caller], path))})
++            node = at(canonical[caller], path)
++            edge = {'caller': caller, 'callee': callee, 'call_node_id': i,
++                    'call_node_sha256': sha(node)}
++            if own_origin is not None:
++                # Same stable argument locations and ABI->PortID mapping used
++                # by the original refs projection, no scan of arbitrary JSON.
++                wire = at(defs[caller], path)
++                need(node['op'] == 'call' and node['target'] == callee and
++                     len(node['args']) == len(wire['args']), 'E_PIN', 'exact direct static caller')
++                actual = []
++                for j,arg in enumerate(wire['args']):
++                    port = ports_by_def[callee][arg['port']]
++                    need(node['args'][j]['port_id'] == port, 'E_PIN', 'exact evaluation port')
++                    actual.append({'evaluation_index': j, 'port_identity': port,
++                                   'argument_node_id': inverse[caller,path+('args',j,'value')],
++                                   'name': canonical[callee]['ports'][port]['name']})
++                edge['evaluation_edges'] = actual
++            edges.append(edge)
+     # Gate roots are fixed by the original independent policy. Unreached
+     # roots are NOT automatically safe: future edits can introduce edges.
+     cases = snap['gate']['cases']
+@@ -113,11 +150,15 @@
+            'targets': selected,
+            'affected_definitions': [
+                {'definition_id': f, 'minimum_caller_hops': dist[f],
+-                'app_owned': f.startswith(prefix)}
++                'app_owned': owned(f)}
+                for f in sorted(dist, key=lambda x: (dist[x], x))],
+            'call_sites': edges,
+            'index_stats': {'definitions': len(defs), 'live_nodes': len(live),
+                            'static_call_edges': total_edges,
+                            'reverse_index_builds': 1}}
++    if own_origin is not None:
++        out['scope'] = 'accepted_own_graph_static_reverse_calls_only'
++        out['ownership_scope'] = 'explicit_all_owned_graph'
++        out['owned_coordinates'] = own_origin['owned_coordinates']
+     need(len(canon(out))+1 <= budget, 'E_BUDGET', 'complete impact result does not fit; no partial closure')
+     return out
+--- a/source_local_own_graph.py
++++ b/source_local_own_graph.py
+@@ -18,7 +18,8 @@
+  'project_multifile_text':'90a0f52cf478c1ab5a5b45cd313a8ddc8bda195effb761052101eb95dae26565',
+  'project_policy_transition_review':'73a1db0f9c4f5db375a83d1acce3420d2095655d856f4d0d428639fe0ae9648a',
+  'source_core_build':'79d783401d9fefd4dca8d6dda2c3e823edb119bc0b2e598a0365ccd82d7cbfa6',
+- 'standard_direct_large':'2cd8e8ccbeb450fc5507bad493c531cadbbaacde67ecbd85c42b8db574bb0d08'}
++ 'standard_direct_large':'2cd8e8ccbeb450fc5507bad493c531cadbbaacde67ecbd85c42b8db574bb0d08',
++ 'source_local_dependency':'2cb1e3cf408850116b3f1b91f51e64ac9e79119b0ab1f82db32c89922fe46421'}
+ KEYS=dict(zip(list(PINS)[:6],('stable_statement_editor','definition_lifecycle_editor','existing_definition_migration_editor','graph_control_clipboard_editor','static_signature_lifecycle','graph_relocation_editor')))
+ INPUTS_SHA='374457c92d398ad8accf878bcebd2e0ad9c4c4e7f6ce3e3e36815e2e20f36ef5'
+ MAX=8*1024*1024
+@@ -39,6 +40,8 @@
+  exact(Path(__file__).resolve(),adapter_sha)
+  L=ms['source_local_locked'];G=ms['standard_graph_move'];D=ms['standard_direct_large'];M=ms['project_multifile_text'];C=ms['project_policy_transition_review']
+  need(G.base is D and G.prev is ms['standard_signature_lifecycle'] and G.clip is ms['standard_control_clipboard_project'] and G.st is ms['standard_statement_project'] and G.prev.prev is G.clip and G.clip.previous is ms['standard_existing_definition_project'] and G.clip.v is ms['standard_definition_project'] and G.clip.previous.v is G.clip.v and G.clip.v.st is G.st and G.st.base is D and G.clip.v.base is D and G.clip.previous.base is D,'E_ENGINE','exact graph move chain')
++ dep=ms['source_local_dependency']
++ need(dep.direct is D,'E_ENGINE','exact shared direct dependency adapter')
+  def scope(s):
+   L.require_scope(s)
+   ds=D.defs_raw(s);e=s['entry'];root=e['package']+'@'+e['version']+'::'+e['def']
+@@ -54,6 +57,7 @@
+    extra={KEYS[n]:paths[n]for n in KEYS}
+    self.components.update(extra);self.pins.update({KEYS[n]:PINS[n]for n in KEYS})
+    self.components['local_own_graph_adapter']=Path(__file__).resolve();self.pins['local_own_graph_adapter']=adapter_sha
++   self.components['local_own_graph_dependency_analysis']=paths['source_local_dependency'];self.pins['local_own_graph_dependency_analysis']=PINS['source_local_dependency']
+    self.verify_pins()
+   def prepare(self,s,rev):
+    scope(s);return super().prepare(s,rev)
+@@ -79,6 +83,9 @@
+    if self.before_snapshot is not None:self.before_snapshot(s)
+    return s
+  def query(s,req):
++  if req.get('relation')==dep.RELATION:
++   origin=s['relation_report']['local_graph_origin'];validate(s['source'],origin)
++   return dep.query(s,req,own_origin=origin)
+   need(req.get('relation') in ('standard-project','standard-definition','standard-ports','standard-refs','node','node-list','standard-block','standard-graph-edit-history'),'E_SCOPE','bounded original own-graph queries only')
+   return G.query(s,req)
+  return Profile,scope,query,M,C
+--- a/source_local_workspace.py
++++ b/source_local_workspace.py
+@@ -58,7 +58,7 @@
+ RECOVERY='bind-local-source-development-recovery-v1'
+ GRAPH_LOCATOR='bind-local-source-own-graph-locator-v1'
+ GRAPH_RECOVERY='bind-local-source-own-graph-recovery-v1'
+-GRAPH_SHA='f6ef2a8f217331bf4c89a2bd78e68988e24a536bf9871763bdcf19225ad817c5'
++GRAPH_SHA='f6dbb9ead2fddd0c7575cdd62611a76af59e679ec2b974f92c492bead82c475b'
+ PIN_FIELDS={'store_id','revision','snapshot_sha256','source_sha256','source_schema'}
+ FIELDS={'schema','language_standard','local_build_attestation','local_build_attestation_sha256','core_sha256','store_id','approved_spec_sha256','policy_raw_sha256','engine_pins_sha256','program','previous_program','gate_sha256','official_workspace_compatible'}
+ def captured_inputs_still_exact(unchanged,rows,reviewed):
+@@ -429,11 +429,11 @@
+   impact_cases=parse(rows[impactpath][0])if impactpath else None
+   graph_ops=None;find_ops=None;dev_ops=None
+   dependency_ops=None
+-  if not own_graph and action=='query' and type(req)is dict and req.get('relation')=='standard-affected-definitions':
+-   need(cap is None and not recovery and type(profile)is LocalProfile,'E_SCOPE','exact ordinary current source-local profile only')
++  if action=='query' and type(req)is dict and req.get('relation')=='standard-affected-definitions':
++   need(cap is None and not recovery and (type(profile)is GP if own_graph else type(profile)is LocalProfile),'E_SCOPE','exact current source-local graph profile only')
+    dep=exact_file(cli.parent/'source_local_dependency.py')
+    add_capture(rows,[q for q in (cli,dep)if q not in rows])
+-   need(bh(rows[dep][0])=='a1e7aa58b3078b6477b0cadc2a4beeed5afcd909f208062677cb305007548b9f','E_ENGINE','exact additive read-only dependency adapter')
++   need(bh(rows[dep][0])=='2cb1e3cf408850116b3f1b91f51e64ac9e79119b0ab1f82db32c89922fe46421','E_ENGINE','exact additive read-only dependency adapter')
+    import source_local_dependency as dependency_ops
+    need(Path(dependency_ops.__file__).resolve()==dep and dependency_ops.direct is direct,'E_ENGINE','exact active original direct graph adapter');unchanged(rows)
+ 
+@@ -637,10 +637,10 @@
+     arg_receipt={'args_raw_sha256':bh(rows[argpath][0]),'args_sha256':digest(args)}if args_text_path is None else {'args_input_format':'bind-readable-args-v1','args_text_raw_sha256':bh(rows[argpath][0]),'args_canonical_json_sha256':bh(canonical(args)),'args_sha256':digest(args)}
+     result={'ok':True,'program':selected,'core':x,**arg_receipt,'host_granted':False}
+    elif action=='query':
+-    if own_graph:result=own_query(snap,req)
+-    elif dependency_ops is not None:
++    if dependency_ops is not None:
+      need(p.readonly is True and p.db.execute('PRAGMA query_only').fetchone()==(1,),'E_SCOPE','actual original readonly project required');watch()
+-     result=dependency_ops.query(snap,req);watch()
++     result=own_query(snap,req) if own_graph else dependency_ops.query(snap,req);watch()
++    elif own_graph:result=own_query(snap,req)
+     elif dev_ops is not None:result=dev_ops.local_development_query(snap,req)
+     elif find_ops is not None:result=find_ops.query(snap,req)
+     elif graph_ops is not None:result=graph_ops.query(snap,req)
