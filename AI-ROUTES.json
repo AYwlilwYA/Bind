@@ -471,6 +471,10 @@
     "public_library_stage": {
       "guide": "v24/bind-public-library-stage-research/README.zh-CN.md",
       "scope": "optional standalone preparation from finite explicit public catalog; actual original source-local no-lock plan discovers closure; creates only new library directory and lock then original explicit plan exact; no approval, Store, official installation or broad catalog"
+    },
+    "reviewed_order_commit_source_extension": {
+      "guide": "v24/bind-v183-source-local-reviewed-order-commit/README.zh-CN.md",
+      "scope": "separate cumulative V183 overlay on public V181; only unique adjacent pure total scalar move, explicit one review acceptance and actual original Gate plus independent target rechecked on same candidate CAS; no generic MOVE commit, no auto acceptance; normal committed nonempty WAL readonly flow only; branch/relation/propose/flow-commit still refuse nonempty WAL; not default V180, formal or concurrent proof"
     }
   },
   "query_examples": {

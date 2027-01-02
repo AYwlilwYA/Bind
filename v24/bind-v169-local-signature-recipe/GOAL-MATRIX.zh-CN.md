@@ -175,3 +175,5 @@
 - G02/G03/G13：外部公开文档走查六项实际节点/操作查询通过；修正学习目录变量、当前 Pin 获取、实际多模块类型/闭合泛型范围以及工作台流程例完整路径，历史投影明确移入附录。所有相对链接与JSON/裸bind命令静态检查通过。
 
 - G10/G12：[公开库准备工具](../bind-public-library-stage-research/README.zh-CN.md)调用原 source-local 无锁规划实际发现依赖，在6个公开候选中选5个，显式锁与此前实际成功 CSV2 项目逐字相同，原显式规划12字段精确一致；缺依赖、坐标冲突、路径、摘要和已有目录拒绝。不是正式 catalog 或业务审批，也没有新 Store。
+
+- G06/G08/G14：[明确审查后接受一次流程修复](../bind-v183-source-local-reviewed-order-commit/README.zh-CN.md)后继累计独立源码实际15次CLI，原15条业务规则/一个独立流程案例同候选再次检查，真实合成 r2、新Pin和644稳定ID及旧r1历史；随后真实正常非空 WAL 只读流程再次MATCH，111实际source/IR事件相同、原 main/WAL 不变；旧Pin/普通MOVE commit/错误目标摘要/缺明确接受/非空WAL新proposal拒绝。旧V182实际接受但后续观察HOLD证据保留；无真人签名/任意或连续提交/branch与relation非空WAL支持/实际并发证明，未正式集成。

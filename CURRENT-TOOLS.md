@@ -21,6 +21,7 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 | LLVM 整数溢出优化（研究） | [有限 O1/O2/O3/Os 机器尺寸对照](v24/bind-checked-i64-overflow-intrinsic-research/README.zh-CN.md)，本例 O2 .text 517→431B，O1/O3/Os 也实测缩小；同一50输入四级原/候选实际运行，O0候选验证器拒绝。未测速度、未正式集成 |
 | 跨平台目标机器码（研究） | [Windows x64、ARM Linux、Android 对象](v24/bind-v181-cross-platform-boundary/README.zh-CN.md) · [Windows 栈展开结构](v24/bind-v182-windows-unwind-research/README.zh-CN.md)，仅 Linux x64 实际运行；其他目标未执行或生产SDK集成 |
 | 独立业务流程对齐 | [本机流程诊断](v24/bind-v180-source-local-flow-reference/README.zh-CN.md)，累计 V180 真实公开源码重投影及16项操作、同一数值结果的错误次序被识别，当前累计 V180 学习工具已实际验证独立流程6例；未集成正式安装 |
+| 独立审查后接受具体流程修复（后继源码） | [一次相邻小提交与正常 WAL 后的只读流程观察](v24/bind-v183-source-local-reviewed-order-commit/README.zh-CN.md)，实际新 r2/原 Gate15/一个独立流程案例，需明确接受，不是连续任意提交或正式安装/default V180 |
 | 流程自动纠错建议（后继源码） | [相邻安全移动，仅预览](v24/bind-v181-source-local-order-repair/README.zh-CN.md)，真实公开 Git 重投影15次复验，原15业务规则及六独立流程重新通过，不自动提交；独立 V181 投影，不混用 V180 默认学习工具 |
 | 独立业务关系观察 | [有限关系诊断](v24/bind-finite-relation-research/README.zh-CN.md)，现累计 V180 同一学习入口，实际发现原 Gate 未覆盖的报价/库存反例，只读，不自动审批；[直接写可读规则草案](v24/bind-relation-draft-research/README.zh-CN.md) |
 | 本机自动分支组合探索 | [真实本机 CLI](v24/bind-v176-source-local-branch/README.zh-CN.md)，有界源/IR对照、预算未知明确显示，真实公开重投影已实际复验 |
