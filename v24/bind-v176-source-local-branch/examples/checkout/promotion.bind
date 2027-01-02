@@ -1,0 +1,4 @@
+def coupon_credit(coupon: bool) -> i64:
+    if coupon:
+        return 2
+    return 0

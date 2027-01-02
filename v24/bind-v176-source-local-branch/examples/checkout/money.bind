@@ -1,0 +1,5 @@
+def subtotal(qty: i64) -> i64:
+    return qty * 100
+
+def finalize(subtotal_amount: i64, member: i64, bulk_credit: i64, coupon_amount: i64, freight: i64, tax_amount: i64) -> i64:
+    return subtotal_amount - member - bulk_credit - coupon_amount + freight + tax_amount

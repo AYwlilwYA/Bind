@@ -1,0 +1,4 @@
+def shipping(zone: i64) -> i64:
+    if zone == 2:
+        return 20
+    return 5

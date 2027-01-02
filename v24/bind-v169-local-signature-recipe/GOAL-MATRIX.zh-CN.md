@@ -122,3 +122,5 @@
 
 - G05/G13：[静态调用定位与返回](../bind-v176-source-local-call-navigation/README.zh-CN.md)，真实十模块两库四级节点跳转、三个反向调用、41项HTTP/CLI和独立模拟DOM，原程序检查前后完全一致，无修改或运行轨迹宣称。
 - G09/G14：[正常接受母图→ELF](../bind-mother-compiler-maintenance/DIRECT-NATIVE.zh-CN.md)，公开源与原3规则实际正式新r1，完整 compile-large-workspace 原生Gate3、额外六目标、普通保存运行通过；相同IR/transport/ELF，工作区不变，42.777秒含完整核验。不是完整自举。
+
+- G07：[正常本机只读分支探索 CLI](../bind-v176-source-local-branch/README.zh-CN.md) 已真实接通同一接受图、原本机核心与独立IR。八函数六模块四规则的实际例子48模型类，其中12预算UNKNOWN，新实际见证204、70步，原图与IR一致且独立参考缺失仍UNKNOWN；旧Pin/轨迹不全/不支持图明确拒绝或未知。公开投影复验待完成，非正式安装。

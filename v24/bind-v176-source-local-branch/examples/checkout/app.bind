@@ -1,0 +1,8 @@
+def main(qty: i64, tier: i64, zone: i64, coupon: bool) -> i64:
+    gross = subtotal(qty)
+    member = membership(tier)
+    freight = shipping(zone)
+    bulk_credit = bulk(qty)
+    coupon_amount = coupon_credit(coupon)
+    tax_amount = tax(qty)
+    return finalize(gross, member, bulk_credit, coupon_amount, freight, tax_amount)

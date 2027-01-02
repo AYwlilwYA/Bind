@@ -1,0 +1,4 @@
+case("independent-0", qty=1, tier=1, zone=1, coupon=False, expected=106)
+case("independent-1", qty=3, tier=2, zone=2, coupon=True, expected=312)
+case("independent-2", qty=2, tier=2, zone=1, coupon=False, expected=199)
+case("independent-3", qty=1, tier=1, zone=2, coupon=True, expected=119)

@@ -1,0 +1,11 @@
+def membership(tier: i64) -> i64:
+    if tier == 2:
+        if tier == 1:
+            return 999
+        return 7
+    return 0
+
+def bulk(qty: i64) -> i64:
+    if qty >= 2:
+        return 3
+    return 0
