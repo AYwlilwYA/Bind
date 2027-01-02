@@ -34,6 +34,8 @@
 
 ## 实际功能练习与示例
 
+- **[两家独立库如何共用依赖与重新验证源码](v24/bind-package-source-receive-research/README.zh-CN.md)**：明确版本并存、共享库同哈希复用、冲突不覆盖；本机源接收重新检查，不迁移或伪造原证明，实际40次验证。公开独立投影待复验。
+
 - [C 保护分支惰性返回的双向转换](v24/bind-v175-c-guard-return/README.zh-CN.md)：实际三文件 Clang AST、稳定图编辑及自然反向C重导入，定义域与独立参考一致；适配器源码预览，非正式安装。
 
 - [读取多环境服务分区配置](v24/bind-ini-text-library-research/README.zh-CN.md)：严格 INI 子集，完整 Map 与定位错误，空值/缺失键区分，明确依赖锁两路验证；非正式目录收录。

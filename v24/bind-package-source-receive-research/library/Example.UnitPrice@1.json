@@ -1,0 +1,1 @@
+{"exports":["subtotal"],"id":"Example.UnitPrice","modules":{"pricing":{"defs":{"subtotal":{"body":[{"op":"end","value":{"args":[{"id":"price","op":"ref"},{"id":"qty","op":"ref"}],"name":"mul","op":"prim"}}],"params":{"price":"i64","qty":"i64"},"returns":"i64"}}}},"version":"1"}

@@ -1,0 +1,12 @@
+use("Example.VendorA@1::quote", "a_quote")
+use("Example.VendorB@1::quote", "b_quote")
+def main(rows: Type({'list': {'record': {'price': 'i64', 'qty': 'i64'}}})) -> Type({'list': {'record': {'a': 'i64', 'b': 'i64'}}}):
+    i = 0
+    out = []
+    while i < len(rows):
+        row = get(rows, i)
+        a = a_quote(price=get(row, "price"), qty=get(row, "qty"))
+        b = b_quote(price=get(row, "price"), qty=get(row, "qty"))
+        out = append(out, {"a":a,"b":b})
+        i = i + 1
+    return out

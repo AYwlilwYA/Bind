@@ -1,0 +1,4 @@
+case('empty', rows=[], expected={'sum_a': 0, 'sum_b': 0, 'difference': 0})
+case('one', rows=[{'price': 200, 'qty': 3}], expected={'sum_a': 603, 'sum_b': 605, 'difference': 2})
+case('zero', rows=[{'price': 0, 'qty': 99}, {'price': 25, 'qty': 0}], expected={'sum_a': 6, 'sum_b': 10, 'difference': 4})
+case('mixed', rows=[{'price': 30, 'qty': 1}, {'price': 999, 'qty': 17}, {'price': 500, 'qty': 2}], expected={'sum_a': 18022, 'sum_b': 18028, 'difference': 6})

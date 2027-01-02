@@ -1,0 +1,1 @@
+{"exports":["quote"],"id":"Example.VendorA","modules":{"pricing":{"defs":{"quote":{"body":[{"op":"end","value":{"args":[{"port":"price","value":{"id":"price","op":"ref"}},{"port":"qty","value":{"id":"qty","op":"ref"}}],"op":"call","target":{"def":"quote","package":"Example.Tariff","version":"1"}}}],"params":{"price":"i64","qty":"i64"},"returns":"i64"}}}},"version":"1"}

@@ -131,3 +131,5 @@
 ### V177 公开源码进展（正式工具包仍为 V169）
 
 - G03/G13：[图形逐调用点签名面板](../bind-v177-source-local-explicit-site-studio/README.zh-CN.md)，61次实际HTTP/CLI与独立模拟DOM，原三调用和六旧实参保留，错误同型业务值拒绝，正确r2原16规则通过；Bool/text/unit仅实际预览，不宣称这些提交或真实浏览器。
+
+- G12：[多库间接依赖及跨Core源接收](../bind-package-source-receive-research/README.zh-CN.md)，真实 V176 公开底重锚后40命令，两个独立订单工程Gate4×2/保存5×2，128行数值一致；同坐标改内容拒绝，旧正式归档直接本机安装仍 E_LIBRARY_LOCK。新路线产生独立本机静态复验归档，不执行、安装、授予权限或冒充原发布者。独立公开投影待复验，非正式目录。
