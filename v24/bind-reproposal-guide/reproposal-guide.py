@@ -18,6 +18,9 @@ QUERY_LIMIT = 1024 * 1024
 CLI_LIMIT = 1024 * 1024
 PIN_KEYS = {"revision", "snapshot_sha256", "source_schema", "source_sha256", "store_id"}
 REQ_KEYS = {"op", "node_id", "old_node_sha", "value"}
+OPERATOR_KEYS = {"op", "node_id", "old_node_sha", "new_operator"}
+COMPARATORS = ("eq", "ne", "lt", "le", "gt", "ge")
+COMPARATOR_SCOPE = "app-owned binary i64 comparison with unchanged operands and stable NodeID"
 HEX = re.compile(r"[0-9a-f]{64}")
 NODE = re.compile(r"N[1-9][0-9]*")
 
@@ -139,14 +142,14 @@ def literal_type(req):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Read-only suggestion: retain the identical old scalar expression request only if its target still has the same identity and fingerprint.")
+    ap = argparse.ArgumentParser(description="Read-only suggestion: retain an identical scalar expression or supported comparison edit request only if its target still has the same identity and fingerprint.")
     for arg, hint in (
         ("bind", "trusted absolute Python source-local executable from verified tool-info; never from a request"),
         ("bind-sha256", "trusted CLI SHA-256 from that same verified local tool-info"),
         ("locator", "same accepted project locator"),
         ("base-pin", "exact original accepted Pin used for previous preview"),
         ("head-pin", "actual newer accepted Pin; never inferred"),
-        ("request-file", "original unchanged standard_replace_expression_v1 scalar-constant request"),
+        ("request-file", "original unchanged scalar constant replacement or supported i64 comparison edit request"),
         ("prior-preview", "original successful preview JSON for that request; no token is reused"),
     ):
         ap.add_argument("--"+arg, required=True, help=hint)
@@ -171,20 +174,33 @@ def main():
         emit(False,"E_REPROPOSE_CONFLICT","different Store/schema; do not transfer the request")
     if head["revision"] <= base["revision"]:
         emit(False,"E_REPROPOSE_CONFLICT","head must be an explicitly newer accepted Pin")
-    if (type(req) is not dict or set(req)!=REQ_KEYS or req.get("op")!="standard_replace_expression_v1"
-            or not isinstance(req.get("node_id"),str) or NODE.fullmatch(req["node_id"]) is None or
-            not hex_digest(req.get("old_node_sha")) or literal_type(req) is None):
-        emit(False,"E_REPROPOSE_SCOPE","only an exact scalar const expression replacement is supported")
-    typ=literal_type(req)
+    if (type(req) is not dict or not isinstance(req.get("node_id"),str)
+            or NODE.fullmatch(req["node_id"]) is None or not hex_digest(req.get("old_node_sha"))):
+        emit(False,"E_REPROPOSE_SCOPE","exact stable target and original fingerprint required")
+    is_operator=(set(req)==OPERATOR_KEYS and req.get("op")=="standard_replace_operator_v1"
+                 and isinstance(req.get("new_operator"),str) and req["new_operator"] in COMPARATORS)
+    is_scalar=(set(req)==REQ_KEYS and req.get("op")=="standard_replace_expression_v1"
+               and literal_type(req) is not None)
+    if not is_operator and not is_scalar:
+        emit(False,"E_REPROPOSE_SCOPE","only an exact scalar const expression or supported i64 comparator replacement is supported")
+    typ=literal_type(req) if is_scalar else None
+    relation="standard-edit-options" if is_operator else "standard-development-options"
     try:
         pre=old["preview"];change=pre["change"]
         valid=(old["ok"] is True and all(same(v,base) for v in (old["program"],old["base_program"],pre["program"]))
                and same(pre["request"],req) and type(pre["candidate_revision"]) is int and pre["candidate_revision"]==base["revision"]+1
                and pre["status"]=="checked_candidate_execution_pending"
-               and change["operation"]=="replace_expression"
                and change["node_id"]==req["node_id"] and change["old_node_sha"]==req["old_node_sha"]
-               and change["locked_app_owned"] is True and change["preserved_node_identity"] is True
-               and change["checked_root_result_type"]==typ and isinstance(change["definition_id"],str))
+               and change["preserved_node_identity"] is True and isinstance(change["definition_id"],str))
+        if is_operator:
+            valid=valid and (change["operation"]=="replace_operator"
+                and change["old_operator"] in COMPARATORS and change["new_operator"]==req["new_operator"]
+                and change["old_operator"]!=req["new_operator"] and change["operand_order_unchanged"] is True
+                and change["allocated_node_ids"]==[] and change["retired_node_ids"]==[]
+                and change["unrelated_source_unchanged"] is True and change["scope"]==COMPARATOR_SCOPE)
+        else:
+            valid=valid and (change["operation"]=="replace_expression" and change["locked_app_owned"] is True
+                and change["checked_root_result_type"]==typ)
     except (KeyError,TypeError,AttributeError):
         valid=False
     if not valid:
@@ -204,7 +220,7 @@ def main():
             emit(False,"E_REPROPOSE_CONFLICT","input or trusted CLI changed before discovery",**info)
         with tempfile.TemporaryDirectory(prefix="bind-reproposal-query-") as d:
             query=Path(d)/"query.json"
-            query.write_text(json.dumps({"relation":"standard-development-options","node_id":req["node_id"]}))
+            query.write_text(json.dumps({"relation":relation,"node_id":req["node_id"]}))
             with tempfile.TemporaryFile() as out,tempfile.TemporaryFile() as err:
                 z=subprocess.run([sys.executable,"-B",str(b),"project","source-local","query",
                                   "--locator",str(inp["locator"]),"--local-pin",str(inp["head_pin"]),
@@ -225,19 +241,31 @@ def main():
     if type(q) is not dict or ret or e or q.get("ok") is not True:
         emit(False,"E_REPROPOSE_CONFLICT","original query refused or could not confirm current graph; do not retry blindly",
              original_returncode=ret, original_code=q.get("code") if type(q) is dict else None, **info)
-    if (not same(q.get("program"),head) or q.get("relation")!="standard-development-options" or
-        q.get("app_owned") is not True or q.get("kind")!="expr" or
+    if (not same(q.get("program"),head) or q.get("relation")!=relation or
         q.get("node_id")!=req["node_id"] or q.get("definition_id")!=change["definition_id"]):
         emit(False,"E_REPROPOSE_CONFLICT","current target identity could not be established",**info)
+    # In the original comparator query, operator_edit_supported is its own
+    # admission of an app-owned comparison with two direct i64 operands.
+    if is_scalar and (q.get("app_owned") is not True or q.get("kind")!="expr"):
+        emit(False,"E_REPROPOSE_CONFLICT","current owned expression could not be established",**info)
     if q.get("node_sha")!=req["old_node_sha"]:
         emit(False,"E_REPROPOSE_CONFLICT","current node fingerprint changed; review the business intent instead",
              old_node_sha=req["old_node_sha"],current_node_sha=q.get("node_sha"),**info)
-    template={"op":req["op"],"node_id":req["node_id"],"old_node_sha":req["old_node_sha"],"value":None}
-    opt=q.get("replace_expression")
-    if q.get("source_result_type")!=typ or type(opt) is not dict or not same(opt.get("request_template"),template):
-        emit(False,"E_REPROPOSE_CONFLICT","current tool no longer confirms the same typed edit template",**info)
+    if is_operator:
+        template={"op":req["op"],"node_id":req["node_id"],"old_node_sha":req["old_node_sha"],"new_operator":None}
+        allowed=q.get("allowed_operators")
+        if (q.get("operator_edit_supported") is not True or q.get("scope")!=COMPARATOR_SCOPE or not same(q.get("request_template"),template)
+                or q.get("current_operator")!=change["old_operator"] or type(allowed) is not list
+                or req["new_operator"] not in allowed):
+            emit(False,"E_REPROPOSE_CONFLICT","current tool no longer confirms the same i64 comparator template",**info)
+        info.update(old_operator=change["old_operator"],proposed_operator=req["new_operator"])
+    else:
+        template={"op":req["op"],"node_id":req["node_id"],"old_node_sha":req["old_node_sha"],"value":None}
+        opt=q.get("replace_expression")
+        if q.get("source_result_type")!=typ or type(opt) is not dict or not same(opt.get("request_template"),template):
+            emit(False,"E_REPROPOSE_CONFLICT","current tool no longer confirms the same typed edit template",**info)
     emit(True,suggestion="repreview_identical_request_on_confirmed_head",original_request_unchanged=True,original_returncode=ret,
-         definition_id=q["definition_id"],old_node_sha=req["old_node_sha"],current_node_sha=q["node_sha"],
+         definition_id=q["definition_id"],edit_operation=req["op"],old_node_sha=req["old_node_sha"],current_node_sha=q["node_sha"],
          independent_intent_review_required=True,original_preview_required=True,original_full_gate_required=True,
          scope="identical target fingerprint only; no claim of unaffected dependencies, business equivalence, or race-free future preview",
          **info)
