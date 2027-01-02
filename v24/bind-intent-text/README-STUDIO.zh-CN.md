@@ -28,3 +28,31 @@
 4. 新生成器对错误目标摘要或不同 Pin 拒绝，不生成预览。旧 DB/WAL/locator/Pin/policy 五项内容不变。
 
 上述是原后端合同的真实复验，不是网页渲染、浏览器交互、自动导入角色选择或 Studio 正式集成。生成预览是同一原 Pin 的既有证据视图，仍需重查当前图。对未观察路径、静态边支持缺口及 G07 search 专属模型，当前 Studio 不能宣称已接通。
+
+## 可选的新只读 companion：角色预填与节点直达
+
+上面的原 V181 Studio 保持不变，仍按原方式手动选角色。新增可选的 studio-goal.py 同伴页面，使用相同原 V181 后端、当前证据和会话保护；不改变原 Studio、CLI 或根工具身份。更新后的 studio-preview.py 同时生成一个 studio-goal-package.json，原三个输出保持不变。
+
+### 预填模式
+
+在已有真实 current Pin、经验证的本地 CLI 与原 V181 Studio 源目录时，使用一个新会话目录：
+
+    PYTHONDONTWRITEBYTECODE=1 python3 -B v24/bind-intent-text/studio-goal.py \
+      --original-studio /absolute/repo/v24/bind-v181-source-local-flow-studio \
+      --bind /absolute/trusted/bind --bind-sha256 <verified-cli-sha> \
+      --locator /absolute/project/locator.json --pin /absolute/accepted-pin.json \
+      --session-dir /absolute/new-flow-session --mode flow
+
+程序启动时打印本机回环地址。打开后选 studio-goal-package.json，这一包是明确供给的目标与映射，不是授权或可信真值。原当前 Pin/checked IR、八个角色实际 NodeID、指纹、调用定义和额外静态边检查均重新核对，成功才预填。不会自动执行对照；界面仍有独立的明确确认复选框，核对后点击运行。后端原 FlowPanel.compare 同样检查确认、当前 token、真实指纹；静态边冲突单独显示，不能被原运行时结果覆盖或丢失。
+
+### 节点直达模式
+
+另启动 mode graph，新独立会话目录、同一原 Pin。导入同一个包，选择角色，再点击打开。后端用原当前检查与原真实图节点查询，验证稳定 NodeID、指纹、所属 DefID 和调用 target，返回只读精确节点资料。不通过 flow-only 会话查询图，不在 graph-only 会话运行流程，两个模式都拒绝预览编辑、审核或提交。不会随角色导航更改其它节点或规则。非空 WAL、错误 Pin、错误身份或不适配输入拒绝；不恢复或迁移 Store。
+
+### 实证边界
+
+旧六模块采购图 r1：新后端在同一原 V181 真实 in-process Session.route 中预填8个角色，不运行、不确认；明确只读确认后原完整8对 Source/独立 IR，5 MATCH/3 CONFLICT，与上一 CLI 同一原参考 SHA；静态来源 CONFLICT 原样保留。独立 graph 模式实际打开 cached N87，原指纹和实际 call target 一致。错误 Pin/指纹/静态检查、未确认、改映射、跨模式、提交、错误 callee 等10种请求实际拒绝，原 DB/WAL/locator/Pin/policy 不变。
+
+页面 HTML/JS 已提供且 JS 通过语法检查，但没有启动 HTTP 或浏览器验证，不宣称实际页面渲染或完整原 Studio 界面已改造。这个只读同伴不是产品级 IDE，也尚未接通 G07 search 图形观察。
+
+本机浏览器验收暂未完成：实际 chromium 启动壳缺少其浏览器可执行文件，Playwright三种浏览器二进制亦未安装。上述独立后端实测和网页语法结果不冒充真实浏览器渲染或点击。

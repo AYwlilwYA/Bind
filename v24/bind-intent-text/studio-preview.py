@@ -76,8 +76,9 @@ def main():
             graph.append(r)
         preview={"schema":"bind-studio-readonly-goal-preview-v1","program":pin,"checked_ir_sha256":cat["catalog"]["checked_ir_sha256"],"as_of_completed_goal_sha256":a.goal_result_sha256,"flow_status":report["status"],"static_status":st["status"],"static_edges_not_expressed_by_studio_flow_panel":st["checks"],"roles":graph,"studio_preview_only":True,"current_graph_recheck_required":True,"approval_granted":False,"committed":False,"database_write":False,"live_browser_or_api_used":False,"automatic_mapping_confirmation":False}
         need(all(capture(files[k])==v for k,v in raw.items()),"captured goal evidence changed")
+        package={"schema":"bind-studio-goal-package-v1","program":pin,"checked_ir_sha256":cat["catalog"]["checked_ir_sha256"],"goal_result_sha256":a.goal_result_sha256,"intent":cases,"mapping":mapping,"graph_links":[{"role":z["role"],"node_id":z["node_id"],"node_sha256":z["expected_node_sha256"],"definition_id":z["caller"],"callee":z["callee"]}for z in graph],"static_checks":st["checks"],"approval_granted":False}
         out.mkdir(mode=0o700)
-        for name,obj in (("studio-intent.json",cases),("studio-mapping.json",mapping),("graph-preview.json",preview)):
+        for name,obj in (("studio-intent.json",cases),("studio-mapping.json",mapping),("graph-preview.json",preview),("studio-goal-package.json",package)):
             with (out/name).open("xb")as f:f.write(enc(obj)+b"\n")
         print(enc({"ok":True,"program":pin,"status":"AS_OF_PREVIEW","flow_status":report["status"],"roles":len(graph),"cases":len(cases),"approval_granted":False,"output":str(out)}).decode());return 0
     except (OSError,ValueError,KeyError,TypeError)as e:

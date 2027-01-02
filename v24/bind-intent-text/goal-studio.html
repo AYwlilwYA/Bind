@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>Bind 独立业务目标 · 只读</title><link rel="stylesheet" href="/studio.css"><script defer src="/goal-studio.js"></script></head>
+<body><header><h1>Bind 同图独立业务目标</h1><p id="version">连接中</p><p>只读：不会批准、提交或编辑程序。图和流程使用独立模式。</p></header><main>
+<section><h2>当前项目的目标文件</h2><p>选择由同图预览工具生成的 studio-goal-package.json。</p><input id="package" type="file" accept=".json,application/json"><button id="load">读取并校验</button><p id="status" role="status">尚未读取。</p></section>
+<section id="flow" hidden><h2>流程角色预填</h2><p>下列是根据当前真实稳定指纹验证的预填，不是批准。请核对独立目标，再明确运行只读对照。</p><pre id="mapping"></pre><h3>独立静态边要求（不混入运行时规则）</h3><pre id="static"></pre><h3>独立期望</h3><pre id="intent"></pre><label><input type="checkbox" id="confirm">我已核对目标与角色，同意只读运行对照</label><button id="compare" disabled>运行只读对照</button><pre id="flow-result"></pre></section>
+<section id="graph" hidden><h2>只读打开真实目标节点</h2><select id="role"></select><button id="open" disabled>打开所选稳定调用节点</button><pre id="node"></pre></section></main></body></html>

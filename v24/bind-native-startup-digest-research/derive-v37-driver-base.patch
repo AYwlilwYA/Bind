@@ -1,0 +1,57 @@
+--- a/bind-v37-restored-large-typed-native/source/src/host_driver.cpp
++++ b/bind-v37-restored-large-typed-native/source/src/host_driver.cpp
+@@ -3,7 +3,6 @@
+ #include "ir.hpp"
+ #include "selfhost_ir.hpp"
+ #include "semantic_int.hpp"
+-#include "semantic_float.hpp"
+ #include "vm.hpp"
+ #include "managed_gc.hpp"
+ #include "scheduler.hpp"
+@@ -149,7 +148,6 @@
+     }catch(...){info["trace"]=Obj{{"schema","bind.actual-flow-trace-v1"},{"status","report_unavailable"},{"coverage_complete",false},{"event_stream_complete",false}};}
+ }
+ Json canonical_scalar(const Json& t){
+-    if(auto f=bind::float_type(t))return bind::canonical_float_json(*f);
+     if(auto k=bind::integer_type(t))return bind::canonical_integer_json(*k);
+     if(t==Json("bool")||bind::canonical_bool(t))return Obj{{"kind","bool"}};
+     return nullptr;
+@@ -195,12 +193,6 @@
+ };
+ bind::Value arg_value(const Json& v,const Json& t,const std::string& p,ArgWitnessBudget& budget,size_t depth=0){
+     need(depth<=128,"E_RESOURCE","typed argument nesting exceeds bound",p);
+-    if(auto f=bind::float_type(t)){
+-        need(literal_shape(v),"E_TYPE","float parameter requires exact typed {type,bits_hex} literal",p);
+-        auto actual=bind::float_type(v.at("type"));
+-        need(actual&&*actual==*f&&bind::valid_hex_bits(v.at("bits_hex"),*f),"E_TYPE","float argument width/bits do not match parameter",p);
+-        return bind::fixed_float_literal(v);
+-    }
+     if(auto k=bind::integer_type(t)){
+         need(bind::executable_int(*k),"E_UNSUPPORTED","integer parameter type not executable",p);
+         if(*k==bind::Int64S&&v.is_int())return bind::Value::i64(v.as_int());
+@@ -420,16 +412,7 @@
+                 // The plan verifier reconstructs required capabilities
+                 // from independently checked metadata. Missing markers
+                 // fail even when the other marker is valid.
+-                const char* fp=bind::host_direct::bind_host_float_plan_ir_sha256;
+-                if(fp){
+-                    need(!scheduler&&!o.scheduler&&!o.trace_limit&&!o.heap_objects&&o.grants.empty()&&
+-                         o.cells=="{}"&&o.posts=="[]"&&o.cancels=="[]"&&!o.stdlib_input&&!o.stdlib_output,
+-                         "E_TARGET_UNSUPPORTED","Float native is exact pure synchronous plan");
+-                    verified_v5=bind::verify_native_v5_float_plan(input,bind::host_direct::bind_host_ir_sha256,marker(fp),marker(width));
+-                    need(o.entry.empty()||o.entry==verified_v5->program()->functions.at(verified_v5->program()->entry).id,
+-                         "E_TARGET_UNSUPPORTED","Float native root fixed by checked Program");
+-                    info["native_float_plan"]="same_shared_checked_float_kernel_v1";
+-                }else verified_v5=bind::verify_native_v5_plan(
++                verified_v5=bind::verify_native_v5_plan(
+                     input,bind::host_direct::bind_host_ir_sha256,marker(width),marker(scheduler));
+                 if(width)info["native_width_plan"]="same_shared_checked_integer_kernel_v1";
+                 program=verified_v5->program();
+@@ -642,7 +625,6 @@
+         bind::VM vm(program,bind::Limits{o.budget,size_t(o.max_frames)},nullptr,o.revision,{},native,hosts);
+         if(!hosts&&bind::managed_gc_eligible(*program))vm.enable_owned_managed_gc(o.heap_objects.value_or(bind::managed_heap_default_objects));
+         else need(!o.heap_objects,"E_TARGET_UNSUPPORTED","managed heap limit requires no foreign capabilities");
+-        if(verified_v5&&verified_v5->managed_float_plan())vm.set_verified_native_float(verified_v5);
+         if(trace)vm.set_verified_native_trace(trace,verified_v5);
+         auto record_gc=[&]{auto mc=vm.managed_gc_report();
+             if(!mc.is_null()&&(o.heap_objects||mc.at("sweeps").as_int()>0||mc.at("deferred_pressure_sites").as_int()>0))info["managed_gc"]=std::move(mc);};

@@ -1,0 +1,12 @@
+{
+  "public_base_commit": "cc1756fedb1e65aebf173556775904fe4f5f3964",
+  "public_base_path": "v24/bind-v112-repeated-generic-callable-verifier/source/src/host_driver.cpp",
+  "public_base_git_blob": "9ff9bf5985037d70496dd6f75bc0e137cec6f497",
+  "public_base_sha256": "a7052ee715bab3fb49009cca48b0138b6efe75f1aa18335d47094569d3550d48",
+  "independent_logical_source_path": "bind-v37-restored-large-typed-native/source/src/host_driver.cpp",
+  "derive_base_patch_sha256": "0a8ccf27e5d408ec54b73843612fd0b199d937f3dff838efea3d158a8bb3bc6b",
+  "exact_v37_driver_base_sha256": "cd59d68110220582c736bb4b052143e617316ca658edb9f6bcf6b7443f430d68",
+  "raw_sha_patch_sha256": "ba7822a264bb13265b0d512aef9f227ec7d09df7d76085fce81a7ee99d6702d5",
+  "candidate_driver_sha256": "9f81fc7c8123341bbd4338d499cbd0dfc3c95b250dcdd3b804de61107b87a455",
+  "scope": "only own source reconstruction; no old or new runtime identities or attestations created"
+}

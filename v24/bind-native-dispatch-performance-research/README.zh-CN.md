@@ -78,3 +78,5 @@ assert proof["whole_u64_domain_verified"]
 不能拿原冻结字节相等冒充不同机器的语义证明。
 
 [真实独立新后端完整链接](../bind-native-dispatch-linked-research/README.zh-CN.md) 已以原相同checked仓储图、独立新dispatcher进行真实原生验证：14业务规则、每边1421实际重定位和错误/跨身份对照；5对整程序耗时未获益，不默认合并。
+
+[原生启动中不可变IR摘要复用研究](../bind-native-startup-digest-research/README.zh-CN.md) 实测局部三次vs一次SHA，原源和新源码可从公开基复现；原始canonical及独立检查保留、语法/依赖核对完成，尚未完整重建后端，不声称整体启动提速。

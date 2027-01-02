@@ -1,0 +1,31 @@
+--- a/bind-v37-restored-large-typed-native/source/src/host_driver.cpp
++++ b/bind-v37-restored-large-typed-native/source/src/host_driver.cpp
+@@ -378,15 +378,16 @@
+         info["revision"]=count(o.revision);info["revision_scope"]="caller_runtime_label_not_store_authority";
+         need(!o.scheduler&&!o.trace_limit&&o.grants.empty(),"E_TARGET_UNSUPPORTED",
+              "large typed module profile forbids host/scheduler/trace authority");
+-        auto raw=std::string(bind::host_direct::bind_host_ir);
++        const auto raw=std::string(bind::host_direct::bind_host_ir);
+         need(raw.size()<=bind::host_direct::large_ir_bytes,"E_RESOURCE","large typed checked IR byte bound");
+-        need(bind::sha256_bytes(raw)==bind::host_direct::bind_host_ir_sha256,
++        const auto raw_sha=bind::sha256_bytes(raw);
++        need(raw_sha==bind::host_direct::bind_host_ir_sha256,
+              "E_VERSION","embedded checked IR identity mismatch");
+         Json input=bind::parse(raw);
+         need(input.is_object()&&input.contains("schema")&&(input.at("schema")==Json(1)||input.at("schema")==Json(5)),
+              "E_TARGET_UNSUPPORTED","expected lossless checked schema1 or verified pure v5 with ordinary guards");
+         need(input.is_object()&&input.contains("schema"),"E_SCHEMA","input requires declared schema");
+-        info["input_raw_sha256"]=bind::sha256_bytes(raw);
++        info["input_raw_sha256"]=raw_sha;
+         std::shared_ptr<const bind::Program> program;Json checked_descriptor=nullptr;
+         std::shared_ptr<const bind::NativeV5Admission> verified_v5;
+         info["source_schema"]=nullptr;info["source_sha256"]=nullptr;info["resolved_graph_sha256"]=nullptr;
+@@ -395,7 +396,7 @@
+             info["source_kind"]="checked_ir_only";info["input_schema"]=input.at("schema");
+             if(input.at("schema")==Json(3))fail("E_UNSUPPORTED","schema3 readonly layout not merged into the public unified Value/VM profile");
+             auto canonical=bind::sha256_bytes(bind::identity_dump(input,o.identity_profile));info["checked_ir_sha256"]=canonical;
+-            info["checked_ir_raw_sha256"]=bind::sha256_bytes(raw);
++            info["checked_ir_raw_sha256"]=raw_sha;
+             if(!o.expected_ir.empty())need(canonical==o.expected_ir,"E_VERSION","checked IR digest mismatch");
+             if(input.at("schema")==Json(5)){
+                 // Only genuinely emitted new width plans have this weak
