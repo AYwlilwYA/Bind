@@ -142,3 +142,67 @@ PROJECT 必须原本不存在。原独立规则实际全部通过后，才建立
 实际得到 {"actual":14,"delta":6,"planned":8}。计划与实际不能调换：如果仍选 normal 案例，交换输入被独立角色 SHA 和字节检查拒绝；不能把同一个文件或两个指向同一 inode 的文件作为两角色。每次执行原 provider 实际建立两份密封快照、两个独立读取 cursor，原 checked IR 必须正好包含三个已知外部 ABI：read_first/read_second/write_next；没有图内文件路径、任意宿主权限或 Python 业务逻辑替代。两份文件分别在独立角色受控捕获，不承诺两个文件在物理同一瞬间读取。
 
 仍可按第三节同样的 nodes、preview、commit 操作显式 --provider pair 的工程。稳定节点属于实际 pair 图，不借用单文件 Pin。双输入已批准的业务案例只在原 Gate 全部通过后才由原 Project CAS 接受新 revision；旧 pin 和破坏业务的图修改照原规则拒绝。实际跨块案例计划 5252 字节、实盘 5253 字节，各发生三次真实读取，计划总量 2080、实盘 2144、差 64（输出 41 字节）；两个密封角色快照和 source/checked IR 结果严格一致。实际把 total_csv 内 CSV 限额从 65536 改为 32768，稳定节点保持、原 CAS 接受 r2，旧 Pin 拒绝，跨块结果不变；随后数量上限错误改为 1 被独立 Gate E_VALIDATOR 拒绝，HEAD 仍为 r2。合法跨块读取与现场输出是实际的原 provider 能力，当前两个输入各最大 65536 字节，并且只运行那些事前独立批准的有限案例。不能因此宣称开放任意文件系统、多输入任意并发、原生编译或无限流式处理。
+
+## 6. 在真实文件工程里修改比较符与子表达式
+
+这项独立本地编辑能力只适用于新单输入工程：明确选择 --editor structural。旧 leaf 和 pair 工程不迁移，也不改变原 core、旧 lock 或语言底层。稳定图节点是程序主体，不需要把工程 JSON 全部展开。
+
+新例程 reservation.bind：读取 CSV 数量，根据 eligible(qty,cap) 判断是否可接受，统计接受数量并输出 JSON 报告。先阅读独立 reservation.rules.json 的四个案例；用新 PROJECT 路径，明确审批草案和规则摘要：
+
+    PROJECT="$HOME/BindReservation-New"
+    DRAFT_SHA="$(sha256sum "$TOOL/reservation.bind" | cut -d' ' -f1)"
+    RULES_SHA="$(sha256sum "$TOOL/reservation.rules.json" | cut -d' ' -f1)"
+    pf --editor structural init --text-source "$TOOL/reservation.bind" \
+      --approved-draft-sha256 "$DRAFT_SHA" \
+      --policy "$TOOL/reservation.rules.json" --approved-rules-sha256 "$RULES_SHA" \
+      --package Local.ReservationCSV --entry reserve
+
+    printf '3\n12\n' > "$PROJECT/work/normal.input"
+    pf --editor structural run --pin pin.json --case normal \
+      --input normal.input --output r1.output --grant stdlib-stream
+
+原四条独立规则全部实际 Gate 通过，结果 {"count":1,"total":3}。
+
+### 比较符：先找节点、再看调用影响
+
+    pf --editor structural nodes --pin pin.json \
+      --definition Local.ReservationCSV@1::eligible > "$PROJECT/nodes.json"
+    pf --editor structural affected --pin pin.json \
+      --definition Local.ReservationCSV@1::eligible > "$PROJECT/affected.json"
+
+affected 返回已知静态调用点 reserve→eligible，含稳定参数 PortID、调用 NodeID、参数表达式 NodeID 和实际求值顺序。它不是全部动态目标分析；其他锁库动态站点不跟踪，完整原 Gate 仍实际执行。
+
+用真实查到的比较节点（不要猜编号）生成局部请求：
+
+    python3 -B - "$PROJECT" <<'PY'
+    import json, sys
+    from pathlib import Path
+    p=Path(sys.argv[1])
+    rows=[x for x in json.load(open(p/"nodes.json"))["nodes"]
+          if x["value"].get("name")=="le"]
+    assert len(rows)==1 and rows[0]["operator_edit_supported"]
+    node=rows[0]
+    req={"op":"standard_replace_operator_v1","node_id":node["node_id"],
+         "old_node_sha":node["node_sha"],"new_operator":"lt"}
+    with open(p/"compare.json","x") as f: json.dump(req,f)
+    PY
+
+    pf --editor structural preview --pin pin.json --request "$PROJECT/compare.json" > "$PROJECT/compare-preview.json"
+
+阅读预览，确认要把 <= 替换为 <，操作数顺序与稳定 NodeID 保持不变；预览不能改变程序。确定接受后：
+
+    TOKEN="$(python3 -B -c 'import json,sys;print(json.load(open(sys.argv[1]))["preview"]["preview_token"])' "$PROJECT/compare-preview.json")"
+    pf --editor structural commit --pin pin.json --request "$PROJECT/compare.json" \
+      --preview-token "$TOKEN" --next-pin pin2.json --accept-edit
+
+独立四规则实际通过，才发布 r2。原规则里的正常输入没有恰好等于 cap 的案例，旧规则不会证明额外边界行为正确。当前有限批准明确拒绝把未批准的边界文件作为正常现场输入。若把比较符改成 >，原独立 Gate 拒绝，会保留 r2 的原 Pin 和已接受图。
+
+### 子表达式：保留根节点，明确重建后代
+
+当前候选支持有限闭合标量表达式，操作数来自声明明确的 i64/bool 参数或字面量，使用已知算术、比较、布尔运算，不接收任意调用、动态对象、Any、未声明本地变量或新宿主效果。
+
+先用 nodes 或 node-options 对 pin2 查真实新值及新摘要。可将同一个比较节点的表达式改成 and(原比较, true)，用 standard_replace_expression_v1 请求提供新的 canonical expression 对象。新图由原检查器实际验证；已实测同一稳定根的两个旧子节点退役、四个新后代分配新 NodeID，并由原 CAS 提升 r3。选中根 NodeID 保持，原后代明确退役，新增后代使用原编号分配器新编号，不依赖文本匹配或数组位置猜测身份。提交仍必须走原 preview/commit、完整独立 source 和 checked IR Gate；若改成 and(原比较,false) 破坏已批准规则，提交拒绝且 HEAD 不变。
+
+### 规则边界是一件不同的事
+
+业务修改、独立规则批准、宿主文件授权分别是独立事项。这里的 boundary-old.rules.json、boundary-new.rules.json 是事前独立定义的合成边界案例，用来区分 <= 与 <；不是对当前 Store 的追加权限。比较符修改后的新图可以另建一个明确独立批准新规则的新 authority，不能偷偷重写已有 authority 的批准规则，现有这一文件编辑入口不提供隐式规则迁移。实际旧图在独立私有边界规则下输入 10、9 得到 {"count":2,"total":19}；修改后的实际新图在另一个独立私有边界规则下得到 {"count":1,"total":9}。使用原新图的确切逆向程序表示和明确批准的新边界规则，新建另一独立 Store 后实际现场输出后者；原 Store r3 与原批准规则不变。这证明真实业务边界改变，不宣称原有限规则已覆盖新边界。

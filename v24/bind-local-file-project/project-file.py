@@ -44,12 +44,14 @@ def main():
  p=argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
  for k in ('repo','context','build-receipt','core-sha256','build-receipt-sha256','directory'):p.add_argument('--'+k,required=True)
  p.add_argument('--provider',choices=('single','pair'),default='single',help='explicit provider scope; never migration')
+ p.add_argument('--editor',choices=('leaf','structural'),default='leaf',help='explicit new local structural authority; no automatic migration')
  sub=p.add_subparsers(dest='action',required=True)
  a=sub.add_parser('init',allow_abbrev=False)
  for k in ('text-source','approved-draft-sha256','policy','approved-rules-sha256','package','entry'):a.add_argument('--'+k,required=True)
- for n in ('nodes','preview','commit','run'):
+ for n in ('nodes','node-options','affected','preview','commit','run'):
   q=sub.add_parser(n,allow_abbrev=False);q.add_argument('--pin',required=True,help='explicit local project pin filename')
-  if n=='nodes':q.add_argument('--definition',required=True)
+  if n in ('nodes','affected'):q.add_argument('--definition',required=True)
+  if n=='node-options':q.add_argument('--node-id',required=True)
   if n in ('preview','commit'):q.add_argument('--request',required=True)
   if n=='commit':
    q.add_argument('--preview-token',required=True);q.add_argument('--next-pin',required=True);q.add_argument('--accept-edit',required=True,action='store_true')
@@ -61,7 +63,10 @@ def main():
  # Must be explicit new independent context, never discover or migrate old Store.
  cli=L.original(repo,a.context)
  adapter=L
- if a.provider=='pair':
+ if a.editor=='structural':
+  if a.provider!='single':raise ValueError('structural editor currently admitted only for new single-stream projects')
+  import structural_file_project as adapter
+ elif a.provider=='pair':
   import pair_file_project as adapter
  P,Q,Project,pin,fs,lib=adapter.make_adapter(cli,a.build_receipt,a.core_sha256,a.build_receipt_sha256)
  from flat_profile import sha,canon,need
@@ -103,6 +108,10 @@ def main():
  try:
   s=project.head(locator['store_id']);need(pin(s)==pp,'E_STALE','explicit current local file Pin required')
   if a.action=='nodes':r={'ok':True,'local_file_pin':pp,'nodes':q.nodes(s,a.definition)}
+  elif a.action=='node-options':
+   need(a.editor=='structural','E_SCOPE','explicit new structural authority required');r={'ok':True,'local_file_pin':pp,'options':q.node_options(s,a.node_id)}
+  elif a.action=='affected':
+   need(a.editor=='structural','E_SCOPE','explicit new structural authority required');r={'ok':True,'local_file_pin':pp,'impact':q.affected(s,a.definition)}
   elif a.action=='preview':
    req=strict(read(a.request));report=project.preview(pp['store_id'],pp['revision'],pp['snapshot_sha256'],req)
    r={'ok':True,'local_file_pin':pp,'preview':report}
