@@ -23,6 +23,7 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 | 自动查漏测分支组合及局部真实枝边 | [分支覆盖练习](v24/bind-g07-flow-branch-coverage/README.zh-CN.md)：真实新路径预测并执行，旧规则遗漏的错误候选修复；schema5局部观察未知保留 |
 | 从业务意图检查真实流程及来源 | [六模块流程协作练习](v24/bind-g06-flow-collaboration/README.zh-CN.md)：同数值原Gate通过仍发现排序/来源错误，原安全相邻修复实际接受 |
 | 文件图中改比较符和表达式结构 | [受限结构化文件编辑教程](v24/bind-local-file-project/README.zh-CN.md)：真实CSV r1→r3稳定根节点/后代退休新编号、调用参数影响、坏修改原Gate拒绝；新业务边界必须独立明确接受 |
+| 使用已真实构建的独立优化源码 | [只读身份核验和新项目入口](v24/bind-direct-wire-index-research/EXISTING-SOURCE-WORKFLOW.zh-CN.md)：不创建或伪造 learning receipt，同一真实优化源码上的新手小提交已验证；默认/注册不变 |
 | 大型 Mother 编译器自己的图编辑 | [实际完整命令对照](v24/bind-direct-wire-index-research/LARGE-MOTHER-WORKFLOW.zh-CN.md)：118定义，原/候选分别新建真实工程，query/preview多轮、commit单对、全Gate与IR实测一致，不迁移旧工程 |
 | 从公开源码创建可编辑的文件图工程 | [文件图初学教程](v24/bind-local-file-project/README.zh-CN.md)：JSON/文本统计/CSV三类文件图同一原Store/CAS、小提交，原独立规则与实际新输出，独立有限本机入口非默认或正式native |
 | 从公开源码实际读写 JSON 文件 | [独立本机文件工具教程](v24/bind-public-local-file-core/README.zh-CN.md)：真实原 cursor、独立 checked IR 与五条规则先验算，再明确 grant 发布有限新输出；两次源码从零构建同 ELF，非正式 Store/通用 IO |

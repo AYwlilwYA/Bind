@@ -48,3 +48,5 @@ Bind 的内部 direct PortID 源转换在每个表达式字典上调用 slots（
 [普通完整只读命令和预览的实际耗时](WHOLE-COMMAND-PERFORMANCE.zh-CN.md) 保留不利结果及真实耗时定位。
 
 [大型 Mother 完整实际图编辑](LARGE-MOTHER-WORKFLOW.zh-CN.md)：真实较大工程完整定义查询4对和预览3对全部较快，完整真实提交单对100.788→36.360秒。双Store/原身份、完整Gate和后续控制精确核验；首次物理断言HOLD保留。不是整个编译器或普遍加速。
+
+[明确选择已有的真实独立优化源码](EXISTING-SOURCE-WORKFLOW.zh-CN.md)：只读入口验证实际已有候选、新工程真实小白流程；未注册统一工具和默认setup仍HOLD，不冒充正式安装。
