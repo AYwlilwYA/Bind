@@ -15,6 +15,7 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 | 本机已有图继续开发 | [V172 已有对象图](v24/bind-v172-multifile-typed-locals/OWN-GRAPH.zh-CN.md)（真实公开源码投影与实际复验） |
 | 本机自动分支组合探索 | [真实本机 CLI](v24/bind-v176-source-local-branch/README.zh-CN.md)，有界源/IR对照、预算未知明确显示，公开投影复验待完成 |
 | 本机静态调用定位 | [调用跳转、反向引用、逐级返回](v24/bind-v176-source-local-call-navigation/README.zh-CN.md)，真实只读HTTP/CLI与模拟DOM，不是实际执行流 |
+| 本机私有参数显示名 | [改变显示名，保留ABI/PortID](v24/bind-v175-private-port-display/README.zh-CN.md)，源候选实际52操作，公开投影复验待完成 |
 | 本机签名按调用点联动 | [每个调用点明确不同参数来源](v24/bind-v174-explicit-site-signature/README.zh-CN.md)，真实公开重投影及实际59次操作通过 |
 | 本机直接更改比较符号 | [图形比较编辑](v24/bind-v175-source-local-comparator-studio/README.zh-CN.md)，原身份及操作数保留，真实 HTTP/CLI 与模拟 DOM |
 | 本机图复制粘贴 | [复制计算并连接真实端口](v24/bind-v174-source-local-graph-clipboard/README.zh-CN.md)，同图范围显式映射和原门禁；真实 HTTP/CLI 与模拟 DOM 已验证 |

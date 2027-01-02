@@ -4,6 +4,7 @@
 
 ## 图开发和实际工具
 
+- **[参数显示名称变化，调用与ABI不变](v24/bind-v175-private-port-display/README.zh-CN.md)**：四份真实人类投影同步更新，原IR及稳定身份不变，候选实测通过；公开投影复验待完成。
 - **[本机自动找未测试的分支组合](v24/bind-v176-source-local-branch/README.zh-CN.md)**：正常 source-local CLI 已在两独立项目实际探索，原规则与图不变；公开投影复验待完成，尚非正式安装。
 - **[从调用跳转定义，再返回原节点](v24/bind-v176-source-local-call-navigation/README.zh-CN.md)**：只读静态调用定位、真实反向调用表；41项HTTP/CLI和独立模拟DOM实际通过，不是实际运行流。
 - **[在图上直接更改比较符号](v24/bind-v175-source-local-comparator-studio/README.zh-CN.md)**：原运算两边和所有稳定节点身份不变，原业务规则拒绝错误比较；实际HTTP/CLI及模拟DOM通过。
@@ -31,6 +32,8 @@
 - **[语言速查](LANGUAGE-REFERENCE.md)**：实际支持的类型、运算、函数、循环、容器和边界规则。
 
 ## 实际功能练习与示例
+
+- [C 保护分支惰性返回的双向转换](v24/bind-v175-c-guard-return/README.zh-CN.md)：实际三文件 Clang AST、稳定图编辑及自然反向C重导入，定义域与独立参考一致；适配器源码预览，非正式安装。
 
 - [读取多环境服务分区配置](v24/bind-ini-text-library-research/README.zh-CN.md)：严格 INI 子集，完整 Map 与定位错误，空值/缺失键区分，明确依赖锁两路验证；非正式目录收录。
 

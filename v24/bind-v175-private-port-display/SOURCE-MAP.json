@@ -1,0 +1,60 @@
+{
+  "base_source_aggregate_sha256": "1ec5c7055e13fbce47bce872bb773e83c4f407ba704f6490856753c8e82b559d",
+  "base_source_count": 513,
+  "current_release": "V175",
+  "files": [
+    {
+      "bytes": 306326,
+      "mode": "0o755",
+      "old_sha256": "60a771008909faf62e84a1ac2a72af83cc5f06b249a53e9308acf683a69b1419",
+      "sha256": "c3121c78546a1b8e0c0857901463c9ff3ead02fdf616a3a0e74f0982efd1110f",
+      "source": "bind"
+    },
+    {
+      "bytes": 70999,
+      "mode": "0o644",
+      "old_sha256": "070c7c76f422860da62bccc8a204268e8fb53bc016bef37ebab7c6b6c44a17cb",
+      "sha256": "4de0c9f4ffb920983ce18adbfea6c4294da25f3cde35bf4bf85a09ad94de183b",
+      "source": "ordinary_graph_development.py"
+    },
+    {
+      "bytes": 14536,
+      "mode": "0o644",
+      "old_sha256": "58392e052da491c5454dcba5913d2708a0b3615001f158974fb78801868e9513",
+      "sha256": "51ec6dede31f3814fd1d3581150370a892eb064a93296ec2a99b89d2ac02c933",
+      "source": "ordinary_project_impact.py"
+    },
+    {
+      "bytes": 11845,
+      "mode": "0o644",
+      "old_sha256": "4f7807510323f4677014e87614a02bc7278dac969c7ce5d2224c11c6ef9124c4",
+      "sha256": "41900a05f0186425eab6498f8f0c1be77f8b17d9bf2aa4eff6fb2729d367965d",
+      "source": "ordinary_readable_run.py"
+    },
+    {
+      "bytes": 77123,
+      "mode": "0o644",
+      "old_sha256": "74051614eed68cbe4c1713cc734862dc54c52364768929e7d8333725d9394bb0",
+      "sha256": "95c5dd785bc0b81edae8489f2252366ab1bf35584dfee2a70e1af6998fd32515",
+      "source": "project_quickstart.py"
+    },
+    {
+      "bytes": 53217,
+      "mode": "0o644",
+      "old_sha256": "f0a3ab52a780ff81bc8a4845f0c42dc1f524a5788c22891a398df082d6a751aa",
+      "sha256": "a3907510694cbdfc40e28bb9055a9982f1278ecb19fc1efc3c7083433c7c6a94",
+      "source": "source_local_workspace.py"
+    },
+    {
+      "bytes": 139604,
+      "mode": "0o644",
+      "old_sha256": "4192ce183c5da20ff3a6e5f32fbb1ef5ac7d1dcbeba7c789748f3727ba143cf1",
+      "sha256": "ce34c20007e5215550e73db03acb5913d88bdeb326014fc8b9226b0b04a00509",
+      "source": "studio.py"
+    }
+  ],
+  "final_source_aggregate_sha256": "5dd2773aac6dbed074047626ec31cea2a08bbb6955067a695533b98317a8fdab",
+  "final_source_count": 513,
+  "previous_public_commit": "45e5c869934c1ebff923bf63c5974f76ccad6be9",
+  "schema": "bind-v175-public-v174-private-port-display-overlay-v1"
+}

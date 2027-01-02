@@ -124,3 +124,6 @@
 - G09/G14：[正常接受母图→ELF](../bind-mother-compiler-maintenance/DIRECT-NATIVE.zh-CN.md)，公开源与原3规则实际正式新r1，完整 compile-large-workspace 原生Gate3、额外六目标、普通保存运行通过；相同IR/transport/ELF，工作区不变，42.777秒含完整核验。不是完整自举。
 
 - G07：[正常本机只读分支探索 CLI](../bind-v176-source-local-branch/README.zh-CN.md) 已真实接通同一接受图、原本机核心与独立IR。八函数六模块四规则的实际例子48模型类，其中12预算UNKNOWN，新实际见证204、70步，原图与IR一致且独立参考缺失仍UNKNOWN；旧Pin/轨迹不全/不支持图明确拒绝或未知。公开投影复验待完成，非正式安装。
+
+- G03：[私有参数显示名](../bind-v175-private-port-display/README.zh-CN.md)，真实十模块两库源候选52操作、原Gate16×2与5保存运行，只有显示字段改变，原ABI/PortID、完整IR/三调用及求值顺序不动，4份投影视图同步。公开投影复验待完成，不支持任意DefID改名。
+- G11：[C 保护分支条件返回](../bind-v175-c-guard-return/README.zh-CN.md)，实际三TU/57定义域两版、228次源与独立IR、342个GCC/UBSan输出及8次UB拒绝，稳定叶改动和双版AST反向重导入一致。初次摘要脚本错误保留，独立逐记录复审通过；源码预览非完整C或正式安装。
