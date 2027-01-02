@@ -1,0 +1,15 @@
+use("Bind.Data.Index@1::lookup", "find_rate", {"T": "i64"})
+def base_fee(amount: i64, rates: Param("find_rate", "index")) -> i64:
+    if amount >= 100:
+        return get_fee(rates, "high")
+    return get_fee(rates, "basic")
+def get_fee(rates: Param("find_rate", "index"), key: text) -> i64:
+    match find_rate(index=rates, key=key):
+        case Exit("Error", missing):
+            return 0
+        case Exit("Ok", fee):
+            return fee
+def service_fee(priority: bool) -> i64:
+    if priority:
+        return 5
+    return 1

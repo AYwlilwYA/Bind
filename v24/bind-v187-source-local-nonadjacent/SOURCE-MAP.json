@@ -1,0 +1,58 @@
+{
+  "authority": "none; no installed kit or production commit",
+  "base_aggregate_sha256": "8b6c9105854b21498f94b0a8047b39b6aaba1aa8d0f825613d4cfa003b99566c",
+  "base_source_files": 520,
+  "overlay": {
+    "bind": {
+      "bytes": 306966,
+      "mode": "0o755",
+      "new_git_blob": "744c667fb1daf8fea576c8a473b395652152421c",
+      "old_sha256": "92ce8fea2ee766b4704de884f411bcef20690e5d35a48d7e89295507f5e8af68",
+      "sha256": "a5de171ddbc37ea661ed6a729d2b911f46c8bd752776c87919e9e9ed92b0971e",
+      "source": "source-overlay/bind"
+    },
+    "bounded_nonadjacent_call_swap.py": {
+      "bytes": 18663,
+      "mode": "0o644",
+      "new_git_blob": "bee47abcecb259dc7364a159c6981802d88581d1",
+      "old_sha256": null,
+      "sha256": "675f7ccc66b775ab10f5de157197987d6d6b26b6428d4a1b73710fb4e11df0fa",
+      "source": "v24/bind-v174-nonadjacent-flow-repair/source-overlay/bind-public-cli-release-v169-next/ordinary_locked_call_swap.py"
+    },
+    "ordinary_readable_run.py": {
+      "bytes": 11845,
+      "mode": "0o644",
+      "new_git_blob": "eeb4e5ff110b8656b05bc61aa03f805cea4443c0",
+      "old_sha256": "3b782afe0e86ab62943711a5a673aa469d682afc1d8718536e4b0f8547c69caa",
+      "sha256": "fd79dc37d4071ddd026f31d460bd6da5ef97dad18f3d648dc84883628fe1ee1b",
+      "source": "source-overlay/ordinary_readable_run.py"
+    },
+    "project_quickstart.py": {
+      "bytes": 77123,
+      "mode": "0o644",
+      "new_git_blob": "75121fe6d7961bb514f0a2ec613f580b5f565f94",
+      "old_sha256": "29c5db2ffaaa1538bf15da491fa33ec61356fa0d481354f42110ebda2d1041ea",
+      "sha256": "8e290fa964ce1cb44b962631a9dd76bb0e21801b28f5994f8bd727b08b0ca973",
+      "source": "source-overlay/project_quickstart.py"
+    },
+    "source_local_flow_repair.py": {
+      "bytes": 15061,
+      "mode": "0o644",
+      "new_git_blob": "b48fa37beb17aa05670605f6b0de2de2b2a17dc4",
+      "old_sha256": "e36d1325a5456319d95023c8c112afd8b8c7b854683f9b85e095e978f0ba803c",
+      "sha256": "471ee78dd533f2bb8a1bf960d4eeeb38b195df575c8abdd418084891e551abf6",
+      "source": "source-overlay/source_local_flow_repair.py"
+    },
+    "source_local_workspace.py": {
+      "bytes": 71021,
+      "mode": "0o644",
+      "new_git_blob": "eec75a52ea897616331d34c73298214b775b34e7",
+      "old_sha256": "d390130cd214258584bf94099534085c99f7563550a29e6b60e9ee0333db5b1e",
+      "sha256": "54bc661e52fc88edfb0232cf9ad5569301ec80cefa84caa1075ab4629ba8c5c2",
+      "source": "source-overlay/source_local_workspace.py"
+    }
+  },
+  "schema": "bind-source-only-bounded-nonadjacent-overlay-v1",
+  "target_aggregate_sha256": "15d26fd66801d18aab093eca16c41be55a4fbc07fcae62e7c8129d438f4681ca",
+  "target_source_files": 521
+}

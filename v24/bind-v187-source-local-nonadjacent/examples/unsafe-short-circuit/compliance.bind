@@ -1,0 +1,2 @@
+def check_compliance(region: i64) -> bool:
+    return region >= 0 and region < 4

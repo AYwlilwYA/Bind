@@ -1,0 +1,7 @@
+module("app", "app.bind")
+module("coverage", "coverage.bind")
+module("eligibility", "eligibility.bind")
+module("compliance", "compliance.bind")
+module("risk", "risk.bind")
+module("quote", "quote.bind")
+module("pricing", "pricing.bind")

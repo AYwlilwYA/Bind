@@ -25,11 +25,13 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 | 本机图形分支观察 | [同一统一学习工具的只读工作台](STUDIO.zh-CN.md)，实际静态目录、旧规则观察和一次明确搜索，不提交 |
 | C11 新局部变量的条件初始化（研究） | [惰性三元声明双向转换](v24/bind-c-conditional-initializer-research/README.zh-CN.md)，实际两编译单元 C/Bind/独立IR 往返；严格限域、未对普通项目入口集成 |
 | Python 多模块双向转换（后继兼容源码） | [惰性条件赋值及原检查 SDK](v24/bind-v183-python-conditional-assignment/README.zh-CN.md) · [完整精确源码投影](v24/bind-v183-python-conditional-assignment/PROJECTOR.zh-CN.md)，已有匹配原核心才可执行，不是默认学习入口 |
+| 中型原生编译性能实测 | [27定义/645指令完整编译基准](v24/bind-native-medium-benchmark-research/README.zh-CN.md)，暖缓存全命中但此次中位仍慢4.8%；记录实际分项、保持全部Gate/独立原生验证 |
 | LLVM 整数溢出优化（研究） | [有限 O1/O2/O3/Os 机器尺寸对照](v24/bind-checked-i64-overflow-intrinsic-research/README.zh-CN.md)，本例 O2 .text 517→431B，O1/O3/Os 也实测缩小；同一50输入四级原/候选实际运行，O0候选验证器拒绝。未测速度、未正式集成 |
 | 跨平台目标机器码（研究） | [Windows x64、ARM Linux、Android 对象](v24/bind-v181-cross-platform-boundary/README.zh-CN.md) · [Windows 栈展开结构](v24/bind-v182-windows-unwind-research/README.zh-CN.md)，仅 Linux x64 实际运行；其他目标未执行或生产SDK集成 |
 | 独立业务流程对齐 | [本机流程诊断](v24/bind-v180-source-local-flow-reference/README.zh-CN.md)，累计 V180 真实公开源码重投影及16项操作、同一数值结果的错误次序被识别，当前累计 V180 学习工具已实际验证独立流程6例；未集成正式安装 |
 | V183 后继源码使用修正 | [运行与工作台严格身份绑定](v24/bind-v186-cli-studio-guard-repair/README.zh-CN.md)，从完整 V183 源码投影精确更新三个过期组件哈希；保留原检查，非正式安装/完整网页静态资源 |
 | 独立审查后接受具体流程修复（后继源码） | [一次相邻小提交与正常 WAL 后的只读流程观察](v24/bind-v183-source-local-reviewed-order-commit/README.zh-CN.md)，实际新 r2/原 Gate15/一个独立流程案例，需明确接受，不是连续任意提交或正式安装/default V180 |
+| 有界非相邻流程纠错（独立源码） | [候选端点移动的真实因果复验](v24/bind-v187-source-local-nonadjacent/README.zh-CN.md)，同结果但次序冲突、完整Gate后唯一候选，未知和歧义拒绝，仅只读提案、不自动提交 |
 | 流程自动纠错建议（后继源码） | [相邻安全移动，仅预览](v24/bind-v181-source-local-order-repair/README.zh-CN.md)，真实公开 Git 重投影15次复验，原15业务规则及六独立流程重新通过，不自动提交；独立 V181 投影，不混用 V180 默认学习工具 |
 | 独立函数调用与能力边界 | [静态边界合同](v24/bind-v186-static-function-boundary/README.zh-CN.md)，真实当前Pin/独立IR全传递直接调用，数值Gate通过仍可发现非允许调用，未知能力明确UNKNOWN |
 | 独立业务关系观察 | [有限关系诊断](v24/bind-finite-relation-research/README.zh-CN.md)，现累计 V180 同一学习入口，实际发现原 Gate 未覆盖的报价/库存反例，只读，不自动审批；[直接写可读规则草案](v24/bind-relation-draft-research/README.zh-CN.md) |

@@ -1,0 +1,14 @@
+def main(amount: i64, age: i64, region: i64, fraud: i64, coverage: i64, priority: bool, rates: Param("index_rates", "rows")) -> i64:
+    eligible = check_eligibility(age)
+    compliant = check_compliance(region)
+    safe = check_risk(fraud)
+    covered = check_coverage(coverage)
+    if not covered:
+        return -4
+    if not eligible:
+        return -1
+    if not compliant:
+        return -2
+    if not safe:
+        return -3
+    return price_quote(amount, priority, rates)

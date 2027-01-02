@@ -1,0 +1,2 @@
+def check_eligibility(age: i64) -> bool:
+    return age >= 18

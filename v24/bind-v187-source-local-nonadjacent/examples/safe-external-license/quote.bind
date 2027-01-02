@@ -1,0 +1,7 @@
+use("Bind.Data.Index@1::build", "index_rates", {"T": "i64"})
+def price_quote(amount: i64, priority: bool, rates: Param("index_rates", "rows")) -> i64:
+    match index_rates(rows=rates):
+        case Exit("Error", problem):
+            return -5
+        case Exit("Ok", rate_map):
+            return amount + base_fee(amount, rate_map) + service_fee(priority)

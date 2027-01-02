@@ -1,0 +1,2 @@
+def check_compliance(licensed: bool) -> bool:
+    return licensed == True

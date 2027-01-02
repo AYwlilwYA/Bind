@@ -1,0 +1,2 @@
+def check_risk(fraud: i64) -> bool:
+    return fraud <= 2
