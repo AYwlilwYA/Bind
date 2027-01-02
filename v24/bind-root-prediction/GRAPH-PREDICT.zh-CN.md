@@ -4,7 +4,20 @@ predict-graph.py 将原 graph query、真实 checked IR 证据和已经验证的
 
 这是只读研究接口，不是正式注册的 bindlang 命令，不运行生成的输入、不自动批准、不推测业务目标、不修改 Store。源码此版本锁定已真实验证的原 source-local CLI、统一 predictor 和两个原求解器精确 SHA，不冒用其他编译器版本。
 
-## 一条命令
+## 根统一命令（固定 current521，只读）
+
+与原普通图命令一样，先选择真实 context、locator 和当前 Pin，不再填写四个求解器的路径。当前候选入口已使用真实现有图验证，公开根入口仍待发布后回归。
+
+```sh
+./bindlang --context "$CTX" --locator "$LOC" --pin "$PIN" branch predict \
+  --definition "$DEF" --node "$NODE" --condition true \
+  --domain "$DOMAIN" --domain-sha256 "$(sha256sum "$DOMAIN" | cut -d' ' -f1)" \
+  --catalog "$CATALOG" --checked-ir "$IR" --output "$NEW_EVIDENCE"
+```
+
+域与静态目录是独立输入；预测不运行程序或提交。输出必须是外部新目录。
+
+## 原独立命令（供审计与复现）
 
 先按照普通 graph 工作流在当前真实工作区取得原 locator、明确当前 local-pin、实际原 flow 静态目录回执和该目录的 checked-ir 文件。用户若已接受新版本，应使用原返回的新 Pin；此工具不会替换或制造 Pin。域可用简短数据文件书写，例如随附 domain.bind：
 

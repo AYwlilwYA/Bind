@@ -227,6 +227,12 @@ def parser():
                 if family == "flow":
                     q.add_argument("--request-sha256", required=True, help="explicit reviewed request digest")
                 q.add_argument("--trace-limit", type=int, help="original bounded trace limit; may yield UNKNOWN")
+        if family == "branch":
+            q = modes.add_parser("predict", allow_abbrev=False, help="read-only finite root prediction from the current stable graph target")
+            for v in ("definition", "node", "domain", "domain-sha256", "catalog", "checked-ir", "output"):
+                q.add_argument("--" + v, required=True)
+            q.add_argument("--condition", choices=("true", "false"), required=True)
+            q.add_argument("--max-control-paths", type=int, choices=(4, 8), default=4)
     f = s.add_parser("file", allow_abbrev=False, help="explicit current521 readonly v3 file project; no implicit grant")
     for flag in ("directory", "build-receipt", "build-receipt-sha256"):
         f.add_argument("--"+flag, required=True)
@@ -410,6 +416,34 @@ def main():
             return refuse("graph identity flags belong before the operation, not in helper arguments")
         return call(PY + [repo / "v24/bind-graph-guide/graph-guide.py", "--bind", bind,
                           "--locator", loc, "--pin", pin, "--max-bytes", str(a.max_bytes), a.operation] + a.arguments)
+    if a.action == "branch" and a.observation == "predict":
+        # Exact current521 helper only; do not silently grant other engine
+        # identities or substitute a domain/target. Original live query,
+        # checked IR and independent test semantics remain authoritative.
+        if toolset != "current" or repo != ROOT:
+            return refuse("branch predict requires its exact current521 context in this checkout", code="E_SCOPE")
+        dest = Path(a.output).absolute()
+        if dest.resolve() != dest or not dest.parent.is_dir() or os.path.lexists(dest) or any(dest.is_relative_to(Path(z)) for z in [repo, c["learning"], *protected]):
+            return refuse("fresh explicit branch prediction output outside checkout and learning roots", code="E_SCOPE")
+        helpers = {
+            "builder": ("v24/bind-root-prediction/predict-graph.py", "b273d5c5caa3d57d35369787d66db8ae9105aa33b93cb8b0ab9d6b73d40279ac"),
+            "predict": ("v24/bind-root-prediction/predict.py", "380ef6c0344d36b6442baf47a693e67c3e1b6d43210549f049f1a799f95e79e4"),
+            "root-solver": ("v24/bind-root-invert-research/root-invert.py", "300ad5075f7b85ba05320a3e9574b4f96b01f621a330fc5c910e9b7043ca437d"),
+            "path-solver": ("v24/bind-root-path-invert-research/path-invert.py", "96e0dcef94a749a0465279cb582899b3cbc7f5009ecca9a094d5c2c63e6f45d2"),
+        }
+        picked = {}
+        for n, (p, expected) in helpers.items():
+            path = ROOT / p
+            code = capture(path, 1024 * 1024)
+            if hashlib.sha256(code).hexdigest() != expected:
+                return refuse("exact published branch prediction helper differs; no fallback", code="E_ENGINE")
+            picked[n] = (path, code)
+        path, code = picked["builder"]
+        argv = PY + ["-c", RUNNER, code.decode("utf8"), str(path), "--bind", bind, "--locator", loc, "--local-pin", pin]
+        for n in ("predict", "root-solver", "path-solver"):
+            argv += ["--" + n, str(picked[n][0])]
+        argv += flags(a, ("definition", "node", "condition", "domain", "domain-sha256", "catalog", "checked-ir", "output", "max-control-paths"))
+        return call(argv)
     base += ["--locator", loc, "--local-pin", pin]
     if a.action in ("flow", "branch"):
         # Deliberately omit review/next-pin/commit options. Never form an

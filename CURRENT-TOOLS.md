@@ -30,7 +30,7 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 | 使用已真实构建的独立优化源码 | [只读身份核验和新项目入口](v24/bind-direct-wire-index-research/EXISTING-SOURCE-WORKFLOW.zh-CN.md)：不创建或伪造 learning receipt，同一真实优化源码上的新手小提交已验证；默认/注册不变 |
 | 大型 Mother 编译器自己的图编辑 | [实际完整命令对照](v24/bind-direct-wire-index-research/LARGE-MOTHER-WORKFLOW.zh-CN.md)：118定义，原/候选分别新建真实工程，query/preview多轮、commit单对、全Gate与IR实测一致，不迁移旧工程 |
 | 从公开源码创建可编辑的文件图工程 | [文件图初学教程](v24/bind-local-file-project/README.zh-CN.md)：JSON/文本统计/CSV三类文件图同一原Store/CAS、小提交，原独立规则与实际新输出，独立有限本机入口非默认或正式native |
-| 只读文件项目（显式授权） | [统一 bindlang file](v24/bind-toolsets/READONLY-FILE-ENTRY.zh-CN.md)：固定 current521、真实构建收据、既有 v3 Pin；薄入口候选已实际对照原命令，公开根回归待执行。 |
+| 只读文件项目（显式授权） | [统一 bindlang file](v24/bind-toolsets/READONLY-FILE-ENTRY.zh-CN.md)：固定 current521、真实构建收据、既有 v3 Pin；[公开根实际回归](v24/bind-toolsets/PUBLISHED-ENTRY-REGRESSION.zh-CN.md) 与原命令逐字相同，旧工具集正常。 |
 | 反推分支参数（只读） | [统一有限预测接口](v24/bind-root-prediction/README.zh-CN.md)：真实稳定节点/当前证据，显式有限域，预测不代表执行或批准。 |
 | C 兼容转换 | [一个明确四路线入口](v24/bind-v188-static-typed-leaf/hosted-research/C-ENTRY-V2.zh-CN.md)：范围匹配才委托，后两条仍是研究候选，不自动创建接受图。 |
 | 从公开源码实际读写 JSON 文件 | [独立本机文件工具教程](v24/bind-public-local-file-core/README.zh-CN.md)：真实原 cursor、独立 checked IR 与五条规则先验算，再明确 grant 发布有限新输出；两次源码从零构建同 ELF，非正式 Store/通用 IO |

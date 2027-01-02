@@ -32,3 +32,5 @@ c_research_entry_v2.py 只负责选项、精确源 SHA、明确 manifest schema�
 - 两 delegate 的真实 signed index/错误字段反例仍拒，无图；原 byte-region-manifest raw C 仍原 E_INPUT。交换两 manifest schema 或未知 route 在调用前拒绝。
 
 首次 record smoke 在公开推送前使用实际同一SHA原创候选文件；公开4fd7a6e后另以普通CLI参数、精确公开候选源码和正式公开的 pure-record/src/project.json 重新真实编译/核验，标准源与首次逐字完全相同、IR f505bd6b…，无测试路径覆盖。array smoke 始终使用精确公开源码/正常委托参数，其正常CLI交叉manifest也已真实拒。CLI只读取同一目录中的精确候选，无提供覆盖路径的CLI。已在之前单项实验完成实际运行/错域矩阵；本次只重复两真实 compiler/checker smoke，无重复四路线全测试，无正式注册或core改动。公开仅这个薄入口和本文，原各自语义候选、fixtures、测试照旧。
+
+另见[实际纯 record 图修改→自然 C→真实再导入](PURE-RECORD-REVERSE.zh-CN.md)，仅固定已验证 fixture 与单表达式编辑，不是通用反向转换。
