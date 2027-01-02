@@ -1,0 +1,1 @@
+{"schema": "bind-c-structured-switch-project-v1", "header": "billing.h", "files": {"billing.h": "f711b0fdf77d556edc1dc01cb613535a7716ea6fe78e14cdbee545388430b520", "rate.c": "f4637b8f95e93477127bcf48d76582a020078198f8847e4e1eb3b786fa7b7649", "settle.c": "4258ae00033f2ee22c6ca1d00f9dda81d4b61dad37b43216bfe44f7709a54008"}}

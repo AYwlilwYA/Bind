@@ -1,0 +1,59 @@
+--- original-v175/structured_switch.py
++++ candidate/structured_switch.py
+@@ -355,7 +355,18 @@
+    z=k(x);a=children(x)
+    if z=='DeclStmt':
+     need(len(a)==1 and k(a[0])=='VarDecl','E_C_SCOPE','single initialized local');v=a[0];need(STORAGE(v)==1 and TLS(v)==0,'E_C_SCOPE','automatic local only');u=uid(v);name=ident(nm(v));t=self.type(ctype(v),True);parts=children(v);need(u and u not in self.env and name not in labels and len(parts)==1,'E_C_SCOPE','unique explicit scalar initializer')
+-    e,et,_=self.expr(parts[0],f);need(et==t,'E_C_TYPE','exact local type');p={'id':'l'+str(len(ls)),'name':name,'type':t,'mutable':not bool(CONST(canonical(ctype(v))))};ls.append(p);self.env[u]=p;labels.add(name);out.append(bind(p['id'],e));layout.append({'kind':'decl','id':p['id']})
++    p={'id':'l'+str(len(ls)),'name':name,'type':t,'mutable':not bool(CONST(canonical(ctype(v))))}
++    if k(self.conditional_cursor(parts[0]))=='ConditionalOperator':
++     # Source-local C declaration: no target in env until the complete
++     # initializer has been checked, so C self-initialization is refused.
++     # The bound zero is private scaffold, never a source-visible value.
++     need(t=='i64' and p['mutable'],'E_C_SCOPE','conditional declaration requires ordinary mutable signed-long local')
++     tree=self.conditional_tree(parts[0],f,lambda value:bind(p['id'],value))
++     out.extend([bind(p['id'],const(0)),tree]);layout.append({'kind':'conditional-decl','id':p['id']})
++    else:
++     e,et,_=self.expr(parts[0],f);need(et==t,'E_C_TYPE','exact local type')
++     out.append(bind(p['id'],e));layout.append({'kind':'decl','id':p['id']})
++    ls.append(p);self.env[u]=p;labels.add(name)
+    elif z in ('BinaryOperator','CompoundAssignOperator','UnaryOperator'):
+     v,m=self.assignment_control(x,f);out.append(v);layout.append(m)
+    elif z=='IfStmt' and len(a)==2 and k(a[1])=='ReturnStmt':
+@@ -420,6 +431,8 @@
+   def has_guard_return(rows,nested=False):return any(q['kind']=='if-conditional-return' or nested and q['kind']=='conditional-return' or has_guard_return(q.get('body',[]),True) or has_guard_return(q.get('else',[]),True) for q in rows)
+   if any(has_guard_return(f['layout']) or any(has_guard_return(a.get('compound_layout',[]),True) for sw in f['switches'] for a in sw['arms']) for f in self.functions.values()):
+    o['scope']+='; lazy signed-long conditional guard return or terminal compound return; exact selected branch only'
++  if any(q['kind']=='conditional-decl' for f in self.functions.values() for q in f['layout']):
++   o['scope']+='; ordinary mutable signed-long conditional declaration with inaccessible exact zero scaffold and complete lazy initialization before use'
+   return wire,o
+ def identity(o):
+  return {'header':o['header'],'translation_units':o['translation_units'],'definition_files':o['definition_files'],'functions':[{k:v for k,v in f.items()if k!='ports'}|{'ports':[{k:v for k,v in p.items()if k!='usr'}for p in f['ports']]}for f in o['functions']],'actual_tu_evidence':{n:{k:v for k,v in x.items()if k!='actual_header_sha256'}for n,x in o['actual_tu_evidence'].items()}}
+@@ -458,6 +471,19 @@
+   p=next((p for p in f['locals'] if p['id']==q['id']),None)
+   need(p and p['mutable'] and p['type']=='i64' and x.get('op')=='activate','E_C_SCOPE','exact original initialized mutable local conditional assignment')
+   return ident(p['name'])+' = '+conditional_value(x,f,p['id'])+';'
++ def conditional_decl(pair,q,f):
++  p=next((p for p in f['locals'] if p['id']==q['id']),None)
++  need(p and p['mutable'] and p['type']=='i64' and len(pair)==2 and pair[0]==bind(p['id'],const(0))
++       and pair[1].get('op')=='activate','E_C_SCOPE','exact original inaccessible conditional declaration scaffold')
++  # An edited graph must not read the scaffold through a self-reference.
++  # Match by stable ID, not spelling, including every selector and leaf.
++  def reads_target(z):
++   if isinstance(z,dict):
++    return (z.get('op')=='ref' and z.get('id')==p['id']) or any(reads_target(v) for v in z.values())
++   if isinstance(z,list):return any(reads_target(v) for v in z)
++   return False
++  need(not reads_target(pair[1]),'E_C_ID','conditional declaration initializer cannot read its own target')
++  return 'long '+ident(p['name'])+' = '+conditional_value(pair[1],f,p['id'])+';'
+  def assign(x,f):
+   p=next((p for p in f['locals']if p['id']==x.get('target')),None);need(x.get('op')=='bind'and p and p['mutable'],'E_C_SCOPE','only exact predeclared mutable scalar user local, generated state not editable');return ident(p['name'])+' = '+expr(x['value'],f)+';'
+  def trans_switch(xs,meta,f):
+@@ -568,6 +594,7 @@
+    if q['kind']=='switch':
+     m=f['switches'][q['index']];n=m['derived_statement_count'];lines+=trans_switch(st[i:i+n],m,f);i+=n;continue
+    if q['kind']=='for':lines+=trans_for(st[i:i+2],q,f,1);i+=2;continue
++   if q['kind']=='conditional-decl':lines.append('  '+conditional_decl(st[i:i+2],q,f));i+=2;continue
+    need(i<len(st),'E_C_SCOPE','exact original body statement count');x=st[i];i+=1
+    if q['kind']=='decl':
+     p=loc[q['id']];need(x.get('op')=='bind'and x['target']==p['id'],'E_C_ID','exact original local init');lines.append('  '+(''if p['mutable']else'const ')+'long '+ident(p['name'])+' = '+expr(x['value'],f)+';')
