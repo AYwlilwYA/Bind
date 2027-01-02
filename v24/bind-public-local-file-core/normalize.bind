@@ -1,0 +1,17 @@
+use("Bind.Config.Input@1::read_text", "read_json_file")
+use("Bind.Std@9::json.try_decode", "parse_json")
+use("Bind.Std@9::json.encode", "encode_json")
+use("Bind.IO.OutputCursor@1::write_text", "write_json_file")
+
+def normalize() -> Type({"sum":{"Error":"text","Ok":"i64"}}):
+    match read_json_file(chunk_size=4096, limit=65536):
+        case Exit("Error", read_error):
+            return variant({"sum":{"Error":"text","Ok":"i64"}}, "Error", "input")
+        case Exit("Ok", raw_text):
+            match parse_json(value=raw_text):
+                case Exit("Error", parse_error):
+                    return variant({"sum":{"Error":"text","Ok":"i64"}}, "Error", "json")
+                case Exit("Ok", data):
+                    canonical = encode_json(value=data)
+                    written = write_json_file(text=canonical)
+                    return variant({"sum":{"Error":"text","Ok":"i64"}}, "Ok", written)

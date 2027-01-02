@@ -57,6 +57,7 @@ def main(a: i64, b: i64) -> i64:
 | 多个 AI 同时维护同一程序 | [同图小提交与冲突处理](v24/bind-g03-same-graph/README.zh-CN.md)：两个不同节点依次接受、同节点冲突拒绝 |
 | 直接查节点、改表达式、同步函数调用 | [真实图操作练习](EXAMPLES.zh-CN.md) |
 | 图形工作台：查看、编辑、只读分支与流程 | [同一工具的图工作台](STUDIO.zh-CN.md) |
+| 从公开源码实际读写 JSON 文件 | [独立有界文件执行教程](v24/bind-public-local-file-core/README.zh-CN.md) |
 | 查类型、运算、循环、库 | [语言速查](LANGUAGE-REFERENCE.md) |
 | 选择正确工具、安装或编译 | [当前工具与使用路线](CURRENT-TOOLS.md) |
 
