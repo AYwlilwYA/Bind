@@ -59,3 +59,5 @@ PY
     "$BIND" project source-local commit --locator "$LOC" --local-pin "$PIN"       --request-file "$DEMO/edit.request.json" --preview-token "$TOKEN" --next-pin "$DEMO/should-not-exist.json"
 
 本次真实结果 E_VALIDATOR，原因 mixed-empty-fields 的实际值不符合独立预期；没有新Pin，数据库、原Pin、locator、政策文件逐字节保持不变。不要因预期错误被拒就绕过门禁或修改规则；此例证明这个被原独立规则覆盖的具体绑定错误会被提交闸门拦下，不代表任何错误都能被发现。
+
+通过错误拒绝控制后，请继续[真正的正向图小提交 r1→r2](POSITIVE-TEXT24.zh-CN.md)：对布尔条件进行等价结构重构，原 Gate 8/8，保存后 Source 与独立 IR 全部一致，旧 Pin 真实失效。
