@@ -1,0 +1,134 @@
+--- a/machine_cfg.py
++++ b/machine_cfg.py
+@@ -93,6 +93,12 @@
+    _,r,q=modrm(w);need(isinstance(q,Reg),'CMOVcc register');op='cmov'+COND[z&15];args=(q,r)
+   elif z==0xaf:
+    _,r,q=modrm(w);need(isinstance(q,Reg),'IMUL register');op='imul';args=(q,r)
++  elif z==0xa4:
++   # Narrow 64-bit SHLD reg,reg,imm8=1. No CL, memory, RSP or ignored REX.X.
++   need(w==64 and not X,'SHLD64 exact REX.W register form')
++   _,r,q=modrm(64);k=imm(1,8)
++   need(isinstance(q,Reg) and r.n!=q.n and r.n!=4 and q.n!=4 and k.value==1,'SHLD64 distinct non-RSP registers and immediate one')
++   op='shld';args=(k,r,q)
+   else:raise Hold('unsupported 0f opcode')
+  elif 0x70<=o<=0x7f:
+   v=si(1);op='j'+COND[o&15];target=pc+i+v
+@@ -114,6 +120,19 @@
+  if op in ('adc','sbb','sar','shr','mul','imul','not','cmovle','idiv','div') or op.startswith('set'):
+   need(all(not isinstance(a,Mem) and not (isinstance(a,Reg) and a.n==4) for a in args),'new register-only form')
+  return Ins(pc,raw,op,args,target)
++def prove_shld_flag_overwrite(rows):
++ # Original symbolic fact engine only models ZF. Other SHLD flags may
++ # not escape to a consumer. Require an actual immediate fallthrough to
++ # a full flag-defining, flag-independent 64-bit register ADD.
++ # The actual entire CFG and instruction encodings are checked separately.
++ out=[]
++ for pc,x in sorted(rows.items()):
++  if x.op!='shld':continue
++  nxt=rows.get(x.nxt)
++  need(nxt is not None and nxt.op=='add' and len(nxt.args)==2 and all(isinstance(a,Reg) and a.width==64 and a.offset==0 and a.n!=4 for a in nxt.args),'SHLD must immediately overwrite all arithmetic flags using exact independent ADD64 register form')
++  need(successors(x)==(nxt.pc,),'SHLD flags cannot escape fallthrough')
++  out.append({'pc':pc,'overwrite_pc':nxt.pc,'flags_written':['CF','OF','SF','ZF','PF'],'AF':'undefined','all_flags_overwritten_before_any_use':True})
++ return out
+ def successors(ins):
+  if ins.op=='ret':return ()
+  if ins.op=='jmp':return (ins.target,)
+--- a/machine_facts.py
++++ b/machine_facts.py
+@@ -57,6 +57,22 @@
+  if isconst(a):return const(width(a),a[2]>>n)
+  if n==0:return a
+  return limited(('lshr',width(a),a,n))
++def boolxor(a,b):
++ # Exact bounded shared symbolic XOR, not a guessed opaque predicate.
++ if a==b:return False
++ if isinstance(a,bool):return bnot(b) if a else b
++ if isinstance(b,bool):return bnot(a) if b else a
++ return limited(('xor_bool',a,b))
++def shld1_effects(dst,src):
++ need(width(dst)==width(src)==64,'SHLD64 operand width')
++ # (old dst << 1) | (old src >> 63), modulo 2^64.
++ v=op2('or',op2('add',dst,dst),lshr(src,63))
++ cf=eq(extract(dst,63,1),const(1,1))
++ sf=eq(extract(v,63,1),const(1,1))
++ parity=False
++ for bit in range(8):parity=boolxor(parity,eq(extract(v,bit,1),const(1,1)))
++ flags={'CF':cf,'OF':boolxor(sf,cf),'SF':sf,'ZF':eq(v,const(64,0)),'PF':bnot(parity),'AF':None}
++ return v,flags
+ def upper(a,n):
+  if n>=width(a):return True
+  if isconst(a):return a[2]>>n==0
+@@ -83,11 +99,13 @@
+  if isinstance(f,bool):return set()
+  if f[0]=='not':return atoms(f[1])
+  if f[0]=='and':return set().union(*(atoms(x) for x in f[1:]))
++ if f[0]=='xor_bool':return atoms(f[1])|atoms(f[2])
+  return {f}
+ def evalf(f,d):
+  if isinstance(f,bool):return f
+  if f[0]=='not':return not evalf(f[1],d)
+  if f[0]=='and':return all(evalf(x,d) for x in f[1:])
++ if f[0]=='xor_bool':return evalf(f[1],d)!=evalf(f[2],d)
+  return d[f]
+ def implies(facts,claim,charge,record):
+  if claim is True:
+@@ -168,6 +186,13 @@
+   if o=='not':return self.write(s,a[0],bitnot(self.read(s,a[0])))
+   if o=='shr':
+    v=lshr(self.read(s,a[1]),a[0].value);return self.z(self.write(s,a[1],v),None if a[0].value==0 else eq(v,const(width(v),0)))
++  if o=='shld':
++   need(len(a)==3 and isinstance(a[0],Imm) and a[0].value==1 and all(isinstance(r,Reg) and r.width==64 and r.offset==0 and r.n!=4 for r in a[1:]) and a[1].n!=a[2].n,'exact admitted SHLD64 transfer')
++   v,flags=shld1_effects(self.read(s,a[2]),self.read(s,a[1]))
++   # ZF is the existing proof engine's sole modeled flag. The mandatory
++   # machine CFG proof separately requires every arithmetic flag to be
++   # overwritten immediately by ADD64 before any possible read.
++   return self.z(self.write(s,a[2],v),flags['ZF'])
+   if o.startswith('set'):
+    f=s.zf if o=='sete' else bnot(s.zf) if o=='setne' and s.zf is not None else None
+    v=self.fresh(8) if f is None else const(8,int(f)) if isinstance(f,bool) else ('bool',8,f)
+--- a/llvm_signed_i64_optimized_stack.py
++++ b/llvm_signed_i64_optimized_stack.py
+@@ -7,7 +7,7 @@
+ if not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode and not sys.flags.optimize):raise ValueError('isolated fact verifier')
+ _here=pathlib.Path(__file__).absolute().parent
+ if _here.resolve()!=_here:raise ValueError('exact verifier directory')
+-_module_pins={'machine_cfg':'47ae456df7c9307f3cc6e5f4c17f63c0b3fbe822e4306fdd39d043325030eeb8','machine_facts':'7f9f3fce942e1a0ea20fe630ee9bf86ec860c3b61e4db29172f434a8d900fc75'}
++_module_pins={'machine_cfg':'2abf7009bcd0e4051cf3e70ae7f385c4cba8c11905f74b0e67df46c16ba6014c','machine_facts':'9526eb6360e55dd62c1efbbc4cccf6c637471bb2ec0bc21a67f96e994c6152d0'}
+ for _name,_sha in _module_pins.items():
+  _path=_here/(_name+'.py');_st=_path.lstat()
+  if _path.resolve()!=_path or not stat.S_ISREG(_st.st_mode) or _st.st_nlink!=1 or _name in sys.modules:raise ValueError('exact pure module identity')
+@@ -15,7 +15,7 @@
+  if hashlib.sha256(_raw).hexdigest()!=_sha or _path.lstat()!=_st:raise ValueError('exact pure module bytes')
+  _mod=types.ModuleType(_name);_mod.__file__=str(_path);sys.modules[_name]=_mod
+  exec(compile(_raw,str(_path),'exec'),_mod.__dict__)
+-from machine_cfg import decode as decode_semantics
++from machine_cfg import decode as decode_semantics,prove_shld_flag_overwrite
+ from machine_facts import prove_function,clobber_summaries
+ P=pathlib.Path;H=lambda b:hashlib.sha256(b).hexdigest()
+ def need(x,m):
+@@ -145,6 +145,7 @@
+  for f in fs:
+   start=f['offset'];end=start+f['bytes']
+   decoded[start]={pc:decode_semantics(pc,b,op,arg) for pc,(b,op,arg) in allins.items() if start<=pc<end}
++ shld_proofs={start:prove_shld_flag_overwrite(rows) for start,rows in decoded.items()}
+  summaries=clobber_summaries(decoded)
+  facts={start:prove_function(rows,start,summaries) for start,rows in decoded.items()}
+  computed={};edges={};callsites={};signed_divisions=[]
+@@ -181,6 +182,8 @@
+    elif op=='jmp'or op in cond:
+     target=intrel(pc,b,op);need(re.fullmatch(r'[0-9a-f]+ <[^>]+>',arg)and int(arg.split()[0],16)==target and target in ins,'only actual direct intra-function branches')
+     succ=[target]if op=='jmp'else [target,nxt]
++   elif op=='shld':
++    need(decoded[start][pc].op==op and any(v['pc']==pc for v in shld_proofs[start]),'exact register SHLD64 with all flags overwritten before use')
+    elif op in ('cqto','idiv','div','adc','sbb','sar','mul','not','cmovle') or (op=='imul' and len(ops)==1):
+     # Encoding-family decoder already established register-only operands and exact implicit effects.
+     # Each hardware divide independently discharged by the complete abstract path proof above.
+@@ -207,7 +210,7 @@
+   val=max([computed[j]['local_bytes_below_entry'],*(d+8+depth(k,active|{j})for _,d,k in callsites[j])]);memo[j]=val;return val
+  bound=depth(root[0],set())+8 # caller return address
+  need(len(reached)==len(fs)and bound<=4096,'closed machine graph and bounded stack')
+- return {'schema':'bind-llvm-scalar-dag-stack-proof-v1','object_sha256':H(raw),'maximum_bytes_including_root_return':bound,'functions':[computed[k]for k in sorted(computed)],'signed_division_guards':signed_divisions,'scope':'machine stack depth/direct control and explicit rsp access plus bounded symbolic division fault and signed nonnegative fastpath proof; trusted checked lowering, not arbitrary machine memory safety','division_fact_proofs':facts}
++ return {'schema':'bind-llvm-scalar-dag-stack-proof-v1','object_sha256':H(raw),'maximum_bytes_including_root_return':bound,'functions':[computed[k]for k in sorted(computed)],'signed_division_guards':signed_divisions,'scope':'machine stack depth/direct control and explicit rsp access plus bounded symbolic division fault and signed nonnegative fastpath proof; trusted checked lowering, not arbitrary machine memory safety','division_fact_proofs':facts,'shld_complete_flag_overwrite_proof':shld_proofs}
+ if __name__=='__main__':
+  need(len(sys.argv)==4 and sys.flags.isolated and sys.dont_write_bytecode and not sys.flags.optimize,'isolated exact stack verifier')
+  raw=P(sys.argv[1]).read_bytes();report=json.loads(P(sys.argv[2]).read_bytes());dis=P(sys.argv[3]).read_text('ascii')

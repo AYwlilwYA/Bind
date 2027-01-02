@@ -14,3 +14,5 @@
 同一当前公开根已经真实用唯一公开Radix库目录进行普通合成草案plan，从实际use自动发现唯一库，第二次以同一精确锁重新plan；12项关键字段逐项完全相等，3条独立规则真实读入，checked IR SHA dbdbace4f89fc9acb0c0cea3fb3d33ab3d523daefd1df50a58c65ba3f032d8b2，effect0、原独立transport验真。没有执行业务Gate/运行/批准。也没有改变旧默认和旧项目。
 
 [精确合并候选复验](CATALOG-REBASE-REGRESSION.zh-CN.md)；普通双 plan 的真实原创草案和规则在 [radix-plan-example](radix-plan-example/)。
+
+**已公开后的真实回归：** [公开根实际目录查询](PUBLISHED-CATALOG-REGRESSION.zh-CN.md)，默认17与原根逐字一致，显式25与原固定 helper 逐字一致；文件图原 head 与旧入口相同。完整新 prepare/Gate 未执行。

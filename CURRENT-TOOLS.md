@@ -45,7 +45,7 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 | 标准依赖锁预检（独立候选） | [稳定 bind-0.1 选项](v24/bind-standard-package-lock-preflight/README.zh-CN.md)，27实际命令14成功13拒绝，旧V19与显式V37边界保持；默认工具未接入 |
 | JSON 校验与定向字段更新 | [真实 Schema + Validate 组合](v24/bind-public-library-current-stage-research/JSON-VALIDATION.zh-CN.md)：521/522各19 Gate、19保存运行与19独立IR一致，此前13候选及当前17兼容均已核验；完整Pointer/MergePatch/Decimal的source-local mixed闭包仍拒绝 |
 | 实用标准库的统一查找与准备 | [路径、时长与UTC](v24/bind-public-library-current-stage-research/FOUNDATIONS.zh-CN.md)，增加四个真实既有公开纯库；23独立规则、23保存运行及23独立IR匹配；根 bindlang 的 current/current-flow 查找17个候选，选库仍明确，旧锁不变 |
-| 明确选择额外可选库目录 | [统一 libraries --catalog](v24/bind-public-library-current-stage-research/CATALOG-ENTRY.zh-CN.md)：原默认17，显式21/22/24/25候选；实际候选查询与原工具一致，完整新 prepare 尚未执行。 |
+| 明确选择额外可选库目录 | [统一 libraries --catalog](v24/bind-public-library-current-stage-research/CATALOG-ENTRY.zh-CN.md)：原默认17，显式21/22/24/25候选；[公开根真实查询](v24/bind-public-library-current-stage-research/PUBLISHED-CATALOG-REGRESSION.zh-CN.md) 与原工具逐字一致，完整新 prepare 尚未执行。 |
 | 当前521源码工具按坐标准备库 | [可选库查找与多模块准备](v24/bind-public-library-current-stage-research/README.zh-CN.md)，实际 Index+Literal 双重原计划和精确锁；原六候选/CSV五库不变、非自动接受 |
 | 查询公开库与为新项目准备依赖 | [按坐标查库、一键生成新库目录与显式锁](v24/bind-public-library-stage-research/README.zh-CN.md)，原本机规划器实际发现依赖；明确候选名单，不是正式安装，不批准业务规则 |
 | Unicode 字面替换（可选纯库源码） | [Bind.Text.Literal@1](v24/bind-text-literal-replace-library-research/README.zh-CN.md)，支持中文/emoji按标量精确替换、明确容量和错误，26 条独立规则实测；未默认收录 |

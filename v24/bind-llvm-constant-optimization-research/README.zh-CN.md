@@ -29,3 +29,5 @@ python3 -B verify-o0.py --core "$CORE" --source "$SRC" --ir "$IR" \
 ```
 
 脚本固定实际 admitted O0 对象 SHA，读取原 manifest 及机器栈证明，绝不加载被拒的 O2 诊断对象。新工具/新对象需要重新独立核验，不伪造原摘要。
+
+**后继独立新审计候选真实通过：** [严格 SHLD64 imm1 审核](../bind-llvm-shld-audit-research/README.zh-CN.md) 完整新三组件审核、实际 flags 覆盖证明后重新生成新物理对象并运行 146 次均一致。旧被拒对象从未加载；不是原普通工具默认升级。
