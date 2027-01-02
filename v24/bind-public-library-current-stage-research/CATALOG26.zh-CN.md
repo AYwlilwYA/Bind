@@ -7,3 +7,5 @@
     bindlang --context "$CTX" libraries --catalog radix-26 find Bind.Int.ParseRadix
 
 实际两个独立当前helper候选调用原完整公开对象验证：原17和25项完整find分别与各自旧helper逐字节相等；新26项都真实返回同一完整输出，原25行保持、新行精确。尚未从新公开root实际回归（需先合并固定新helper、dispatcher SHA和根launcher SHA）。普通双库工程已有独立7规则真实通过；本次新增仅目录发现，不重新执行全目录prepare、不新建Store、不自动接受任何工作区或变更默认。
+
+[正式公开根66实际回归](PUBLISHED-66-REGRESSION.zh-CN.md)：默认17、25、26及唯一 ParseRadix 查询实际全部通过，与候选输出逐字一致，原 branch/file 帮助不变；未执行新审批、创建工程或修改已有图。

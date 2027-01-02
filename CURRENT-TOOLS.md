@@ -51,6 +51,7 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 | Unicode 字面替换（可选纯库源码） | [Bind.Text.Literal@1](v24/bind-text-literal-replace-library-research/README.zh-CN.md)，支持中文/emoji按标量精确替换、明确容量和错误，26 条独立规则实测；未默认收录 |
 | CSV 批量订单解析（新库源码） | [新版纯依赖，公开 V180 普通项目可用](v24/bind-csv-pure-local-research/README.zh-CN.md)（正式/本机各 Gate5与8次保存运行均实测）；[旧 Batch@1 路径](v24/bind-csv-batch-portable-research/README.zh-CN.md)仍保留原 E_SCOPE，不自动迁移、不自动入目录 |
 | 编译入口实测范围 | [真实命令矩阵](COMPILE.zh-CN.md)，默认学习根不支持普通机器码编译，独立524真实有限五档，注册525和统一527仍未完整物化 |
+| 独立流程因果纠错 | [自动定位局部修复假设](v24/bind-causal-auto-propose-research/README.zh-CN.md)，真实 current521 查询与既有 flow 证据，结果仅 PROPOSED_NOT_PREVIEWED 或 UNKNOWN，不批准或提交 |
 | 查现有库 / 运行或编辑当前工程 / 编译 | 公开本机先用[图编辑快速引导](v24/bind-graph-guide/README.zh-CN.md)查询当前支持操作；正式工具包用原 project guide；不同身份不混用 |
 | 本机已有图继续开发 | [V172 已有对象图](v24/bind-v172-multifile-typed-locals/OWN-GRAPH.zh-CN.md)（真实公开源码投影与实际复验） |
 | 两家独立库与跨Core源码接收 | [包依赖与本机重新验证](v24/bind-package-source-receive-research/README.zh-CN.md)，旧安装保护不变，真实公开投影及实际40次完整复验 |

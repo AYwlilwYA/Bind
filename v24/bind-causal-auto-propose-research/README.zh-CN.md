@@ -28,3 +28,12 @@
 最终两份原表达式请求与之前独立实验中真实已审查两根请求逐字 canonical 相同；此前实验的联合候选 Gate8、独立flow8/static3通过，仅证明那次真实候选，本站不重播为本次候选执行。正式批次 CLI 仍 HOLD。本入口输出 PROPOSED_NOT_PREVIEWED，不能将这两份模板拼成正式 token 或宣称已提交。
 
 真实反例：省略缓存方向的独立业务案例，只有单向对照则 UNKNOWN；另提供两个都缺失的必需来源，没有唯一替换目标，也 UNKNOWN。均不输出可接受候选、不申请批准。原权威保持。
+
+## 统一根入口候选（固定 current521）
+
+```sh
+./bindlang --context "$CTX" flow repair-hypothesis --intent "$INTENT" --intent-sha256 "$INTENT_SHA" \
+  --flow "$ACTUAL_FLOW_DIR" --flow-sha256 "$REPORT_SHA" --output "$NEW"
+```
+
+`REPORT_SHA` 是原真实 `call-flow-reference.json` 的字节摘要；独立意图和实际 current Pin 不可替代。现有 `flow propose` 仍是原 reviewed order proposal。候选根独立真实验收：正例实际10个当前图查询 rc0、N8/N90两个表达式，PROPOSED_NOT_PREVIEWED 输出与原真实助手逐字一致；两缺失来源的不唯一反例 rc2 UNKNOWN且无候选目录；5份原权威文件不变。正式根待发布后回归。

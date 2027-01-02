@@ -236,6 +236,10 @@ def parser():
                 if family == "flow":
                     q.add_argument("--request-sha256", required=True, help="explicit reviewed request digest")
                 q.add_argument("--trace-limit", type=int, help="original bounded trace limit; may yield UNKNOWN")
+        if family == "flow":
+            q = modes.add_parser("repair-hypothesis", allow_abbrev=False, help="read-only bounded causal repair hypotheses; not previewed or approved")
+            for v in ("intent", "intent-sha256", "flow", "flow-sha256", "output"):
+                q.add_argument("--" + v, required=True)
         if family == "branch":
             q = modes.add_parser("predict", allow_abbrev=False, help="read-only finite root prediction from the current stable graph target")
             for v in ("definition", "node", "domain", "domain-sha256", "catalog", "checked-ir", "output"):
@@ -437,6 +441,23 @@ def main():
             return refuse("graph identity flags belong before the operation, not in helper arguments")
         return call(PY + [repo / "v24/bind-graph-guide/graph-guide.py", "--bind", bind,
                           "--locator", loc, "--pin", pin, "--max-bytes", str(a.max_bytes), a.operation] + a.arguments)
+    if a.action == "flow" and a.observation == "repair-hypothesis":
+        # This is a hypothesis over independent intent and actual prior flow,
+        # not the original reviewed order proposal or an accepting command.
+        if toolset != "current" or repo != ROOT:
+            return refuse("flow repair-hypothesis requires its exact current521 context in this checkout", code="E_SCOPE")
+        dest = Path(a.output).absolute()
+        protected_outputs = [repo, c["learning"], *protected, Path(loc).parent,
+                             Path(a.flow).absolute(), Path(a.intent).absolute().parent]
+        if dest.resolve() != dest or not dest.parent.is_dir() or os.path.lexists(dest) or any(dest.is_relative_to(Path(z).resolve()) for z in protected_outputs):
+            return refuse("fresh explicit causal hypothesis output outside input, checkout and learning roots", code="E_SCOPE")
+        path = ROOT / "v24/bind-causal-auto-propose-research/propose.py"
+        code = capture(path, 1024 * 1024)
+        if hashlib.sha256(code).hexdigest() != "d9f210b6c10445d84a7b0feb8333776aa556895be341fab25eae4cbc5c4be86b":
+            return refuse("exact published causal hypothesis helper differs; no fallback", code="E_ENGINE")
+        argv = PY + ["-c", RUNNER, code.decode("utf8"), str(path), "--bind", bind, "--locator", loc, "--pin", pin]
+        argv += flags(a, ("intent", "intent-sha256", "flow", "flow-sha256", "output"))
+        return call(argv)
     if a.action == "branch" and a.observation == "predict":
         # Exact current521 helper only; do not silently grant other engine
         # identities or substitute a domain/target. Original live query,
