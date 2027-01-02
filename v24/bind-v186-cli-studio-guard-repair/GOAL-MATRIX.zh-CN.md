@@ -16,7 +16,7 @@
 
 | 关联目标 | 已实际公开的进展 |
 | --- | --- |
-| G07、G04、G08 | [真实漏测分支及schema5局部观察](../bind-g07-flow-branch-coverage/README.zh-CN.md)：独立六模块标量图原solver自动发现遗漏账户2实时根路径，源/IR实际12≠独立14；修复图与独立4规则正确图同SHA，原3规则Gate接受r2，真实新输入14。原schema5/WAL拒绝保留；真实schema5五函数纯局部闭包16值中仅观察3，13未知，独立schema1局部模型checked指令归一化等值，不声称根预测或全域。 |
+| G07、G04、G08 | [真实漏测分支及schema5局部观察](../bind-g07-flow-branch-coverage/README.zh-CN.md)：独立六模块标量图原solver自动发现遗漏账户2实时根路径，源/IR实际12≠独立14；修复图与独立4规则正确图同SHA，原3规则Gate接受r2，真实新输入14。原schema5/WAL拒绝保留；真实schema5五函数纯局部闭包16值中仅观察3，13未知，独立schema1局部模型checked指令归一化等值，不声称根预测或全域。[根输入实际有限见证](../bind-g07-root-witness/README.zh-CN.md) 在新独立有限8根规则全过的项目，真实源/IR轨迹发现4个此前未知局部激活均来源冲突，另4实际拒绝路径无局部激活；未到达与全域不可达分开、截断8例UNKNOWN、原未批准根和非空WAL拒绝。 |
 | G05、G06、G08 | [真实六模块流程协作](../bind-g06-flow-collaboration/README.zh-CN.md)：两独立项目原8数值规则相同全过，但顺序/来源实际冲突，静态依赖变化由原affected查实。相邻安全移动经独立目标、原Gate明确接受r2，保存后八流程情景全MATCH；截断和不支持来源修复仍UNKNOWN。 |
 | G04、G06 | [同图不同节点的业务冲突](../bind-semantic-collaboration-impact/README.zh-CN.md)：A真实接受后 B 结构性重预览成功，旧独立5规则 replay 全绿，但原实际 impact 对同一候选 q110=88 违反独立业务预期99，保存 r2 实际仍99；[只读业务审查助手](../bind-business-review-guide/README.zh-CN.md) 已实际验证冲突拒绝、独立正确范围的有限通过建议、候选身份不一致和 UNKNOWN 拒绝。没有自动批准、自动推断规则或全输入证明。 |
 | G03、G14 | [同图三模块并发小提交](../bind-g03-same-graph/README.zh-CN.md)：三个 r1 候选，接受 A 后两个旧票据均拒绝；B 在 r2 重提案后原 18 条独立规则全部通过并接受至 r3，C 的旧节点指纹仍拒绝。[只读重提案助手](../bind-reproposal-guide/README.zh-CN.md) 在真实独立项目给出未变节点建议，新原预览成功；常量路径16个实际正反对照。另真实比较符两次小提交 `<`→`<=` 原规则14/14、9个预定边界运行正确，仍不执行自动预览、批准或合并。[同图签名迁移](../bind-signature-reproposal-guide/README.zh-CN.md) 实际三模块三调用 add 增参至 r4，原三个新 Gate 15/15；新草案和逐点映射，稳定 Port/Node ID，调用指纹变动拒绝旧提案。 |

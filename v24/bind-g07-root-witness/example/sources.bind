@@ -1,0 +1,8 @@
+def authoritative_source(price: i64) -> i64:
+    return price
+
+def cache_source(price: i64) -> i64:
+    return price
+
+def legacy_source(price: i64) -> i64:
+    return price

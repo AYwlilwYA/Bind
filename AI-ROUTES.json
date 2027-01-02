@@ -28,6 +28,7 @@
     "defs": ["./bindlang", "--context", "{CONTEXT}", "graph", "defs"],
     "affected_if_supported": ["./bindlang", "--context", "{CONTEXT}", "graph", "affected", "--definition-id", "{DEF}"],
     "libraries_find": ["./bindlang", "--context", "{CONTEXT}", "libraries", "find", "{QUERY}"],
+    "root_witness_example": "v24/bind-g07-root-witness/README.zh-CN.md",
     "branch_coverage_example": "v24/bind-g07-flow-branch-coverage/README.zh-CN.md",
     "flow_collaboration_example": "v24/bind-g06-flow-collaboration/README.zh-CN.md",
     "flow_catalog": ["./bindlang", "--context", "{CONTEXT}", "flow", "catalog", "--output", "{NEW_OUTPUT}"],

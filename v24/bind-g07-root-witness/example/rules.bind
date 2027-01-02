@@ -1,0 +1,8 @@
+case("root_00", stock_level=-1, account_level=1, audit_level=2, quantity_text="2", unit_price=3, live_required=False, expected=-10)
+case("root_01", stock_level=-1, account_level=1, audit_level=2, quantity_text="2", unit_price=3, live_required=True, expected=-10)
+case("root_02", stock_level=-1, account_level=1, audit_level=2, quantity_text="2", unit_price=6, live_required=False, expected=-10)
+case("root_03", stock_level=-1, account_level=1, audit_level=2, quantity_text="2", unit_price=6, live_required=True, expected=-10)
+case("root_04", stock_level=2, account_level=1, audit_level=2, quantity_text="2", unit_price=3, live_required=False, expected=6)
+case("root_05", stock_level=2, account_level=1, audit_level=2, quantity_text="2", unit_price=3, live_required=True, expected=6)
+case("root_06", stock_level=2, account_level=1, audit_level=2, quantity_text="2", unit_price=6, live_required=False, expected=12)
+case("root_07", stock_level=2, account_level=1, audit_level=2, quantity_text="2", unit_price=6, live_required=True, expected=12)
