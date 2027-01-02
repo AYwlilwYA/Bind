@@ -1,0 +1,34 @@
+# C 兼容开发：一个明确入口，四条已实测路线
+
+c_research_entry_v2.py 只负责选项、精确源 SHA、明确 manifest schema、重复键拦截和委托，不发明 C 语义，不自动猜测、降级、换适配器或放行错误。原正式工具和各自 proof/类型/输出路径边界完全保留。选错路线或该路径证明失败直接拒绝。
+
+| 显式 route | 当前实际覆盖 | 输出 |
+| --- | --- | --- |
+| hosted | 只读 bounded span、原有循环/位移/固定偏移/静态 helper DAG | 研究候选目录 |
+| byte-region-manifest | 原已注册 bounded byte-region 适配器，局部固定数组经已有 pointer add/read 等 | 原正式 standard.json 候选及 origin 文件 |
+| array-ref-read-manifest | 新独立 root-local u8 固定数组直接 array_ref 读取，严格已证u64索引/边界/初始化/生命周期 | 原核心checked研究 source.json / map / compiler evidence 目录 |
+| pure-record-manifest | 新独立纯 signed-long具名记录，实际 GCC+官方libclang字段/布局验证、非逃逸借用及初始化 | standard.json / origin.json 研究候选目录 |
+
+后两者仍未正式注册为普通 translate-language；新数组入口不是任意写指针、记录入口不是任意 struct/union/ABI。各路线都不签发真实业务批准，不自动创建Store或接受Pin。直接数组入口仍是研究核心图而非普通标准项目；纯记录输出标准预检仍需要独立用户规则/原 plan/start/Gate。
+
+## 使用
+
+脚本与三个精确委托源 c_research_entry.py、c_array_ref_read.py、c_pure_record.py 放同一 hosted-research 根。固定既有 V186 kit/GCC14，纯记录额外需该原libclang19依赖；所有输出全新外部目录。
+
+    export PYTHONDONTWRITEBYTECODE=1
+    R="$(realpath hosted-research)"
+    KIT="/actual/exact-kit"
+    T="$(mktemp -d /tmp/bind-c-routes.XXXXXX)"
+    python3 -B "$R/c_research_entry_v2.py" hosted "$KIT" "$R/second.c" tally 64 "$T/readonly"
+    python3 -B "$R/c_research_entry_v2.py" byte-region-manifest "$KIT" "$R/local-array/project.json" "$T/standard.json"
+    python3 -B "$R/c_research_entry_v2.py" array-ref-read-manifest "$KIT" "$R/rejected-array-ref/project.json" "$T/array-direct"
+    python3 -B "$R/c_research_entry_v2.py" pure-record-manifest "$KIT" "$R/pure-record/src/project.json" Pure.Record 1 "$T/record"
+
+## 本次实际委托 smoke
+
+实际重新运行两条新路线真实 compiler+checker：
+- direct array_ref 新源码、图、map、compiler evidence raw AST/SSA 与原成功研究输出逐字节相同，wire SHA45ee0ff9cd1593aadb3eff7d3d27453b0ec16a51180d77937a33427c1e76800c；
+- pure record 新 standard.json 与原成功文件逐字相同（raw SHA10adb071ead2f2e908ea758a5267c20aaf90c89073e47a89a91778125c92f166），实际字段身份/offset/record size/align保持，原正式预检 checked IR f505bd6b616195406693b9abc90f08d17b76d5843a438cc180efbcba71e9df69、非 business acceptance；
+- 两 delegate 的真实 signed index/错误字段反例仍拒，无图；原 byte-region-manifest raw C 仍原 E_INPUT。交换两 manifest schema 或未知 route 在调用前拒绝。
+
+首次 record smoke 在公开推送前使用实际同一SHA原创候选文件；公开4fd7a6e后另以普通CLI参数、精确公开候选源码和正式公开的 pure-record/src/project.json 重新真实编译/核验，标准源与首次逐字完全相同、IR f505bd6b…，无测试路径覆盖。array smoke 始终使用精确公开源码/正常委托参数，其正常CLI交叉manifest也已真实拒。CLI只读取同一目录中的精确候选，无提供覆盖路径的CLI。已在之前单项实验完成实际运行/错域矩阵；本次只重复两真实 compiler/checker smoke，无重复四路线全测试，无正式注册或core改动。公开仅这个薄入口和本文，原各自语义候选、fixtures、测试照旧。

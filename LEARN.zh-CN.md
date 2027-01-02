@@ -174,6 +174,7 @@ printf '%s\n' 'args(a=23,b=19)' > "$SECOND/input.bind"
 - [语言速查：变量、数据、分支、循环、库](LANGUAGE-REFERENCE.md)
 - [查找和准备路径、时长、UTC 等实用库](v24/bind-public-library-current-stage-research/FOUNDATIONS.zh-CN.md)
 - [JSON 结构校验与固定字段更新](v24/bind-public-library-current-stage-research/JSON-VALIDATION.zh-CN.md)
+- [明确授权读取项目文件](v24/bind-toolsets/READONLY-FILE-ENTRY.zh-CN.md)（源码工具可选路径，不是第一课前置条件）
 - [让 AI 直接操作程序图](AI-START.md)
 - [图形工作台](STUDIO.zh-CN.md)
 - [当前公开工具及实际范围](CURRENT-TOOLS.md)

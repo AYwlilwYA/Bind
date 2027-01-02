@@ -18,7 +18,7 @@
 
 v3 固定只读权限/完整锁与Gate逻辑保留，新的 profile 和组件pins不接受旧v2 Store。旧v2恢复需要合法、完整的原固定 root launcher/dispatcher 及原真实旧学习上下文（不能以别名/假descriptor冒充或修改旧项目）。若历史环境无法恢复，应使用明确新项目、独立规则与真实重新验收；不得静默迁移已有Pin。
 
-初次只读诊断完成原版本化 verifier 和18个真实旧r2 semantic pin 对照；后续实际新v3验证见下节。旧Store保持原样，post-CAS竞态仍待真正验证。
+初次只读诊断完成原版本化 verifier 和18个真实旧r2 semantic pin 对照；后续实际新v3验证见下节。旧Store保持原样；后续真实post-CAS竞态验证见下节。
 
 ## 新v3实际验证（追加）
 
@@ -26,4 +26,16 @@ v3 固定只读权限/完整锁与Gate逻辑保留，新的 profile 和组件pin
 
 v3的22个组件pins包括旧v2的17个相同底层组件、不同的新v3 adapter，以及新增resolver/verifier/真实descriptor/attestation四项。无旧入口重绑。实际原图稳定N446 64→32，preview成功（业务Gate在commit），真实commit Gate3通过，原CAS接受r2并原子no-replace+fsync发布pin2.json。新r2现场再次Gate3、原Source及独立IR同结果，真实完整读取100字节且无输出授权；旧r1 Pin真实 E_STALE；N446仍在，新值32；r2现场读操作没有改变数据库、原Pin、现Pin、独立规则、locator和库锁字节。
 
-新独立v3的上述例程已经实际通过，但不意味着默认正式注册、任意文件权限、广泛结构编辑或旧v2可以恢复执行。后CAS真实竞争仍未执行，不作已通过声称。
+新独立v3的上述例程已经实际通过，但不意味着默认正式注册、任意文件权限、广泛结构编辑或旧v2可以恢复执行。后CAS真实竞争详见下节。
+
+## 实际后CAS竞争与恢复（同一自造v3 r2→r3）
+
+再次将稳定N446的首次读取块32改为16（读取至EOF、批准业务结果不变），原真实preview后执行原commit。独立进程以Linux inotify观察同目录临时Pin的实际写入事件（代码仅在原Project.commit完成后写入该Pin），随即使用O_CREAT|O_EXCL创建竞争目标 collision-r3.json，写入自己的哨兵。没有插入延迟、修改或注入核心/发布逻辑；没重试旧Pin。真实commit返回 E_PIN_PUBLICATION、committed=true、真实新HEAD为r3、目标未获发布、完整暂存Pin仍在；独立进程成功先占目标，哨兵未被覆盖。
+
+显式恢复步骤：
+
+    pf head
+    pf recover-pin --next-pin recovered-r3.json
+    pf run --pin recovered-r3.json --case long-cross-chunk --input long.input --grant stdlib-readonly
+
+真实HEAD、错误回执里的committed_pin/actual_current_head、完整暂存Pin、恢复新Pin及现场回执全部相等；现场重新通过独立Gate3，原Source/独立checked IR相等，完整UTF8读取100字节，无输出权限，旧r2 pin真实E_STALE。N446仍为同一NodeID、新值16。恢复/只读现场后DB、旧Pins、规则、locator、锁、竞争哨兵及暂存Pin原字节均未改动。这个真实Linux竞态表明后CAS文件发布失败不等于数据库回滚，应明确查HEAD并选择新名字恢复凭证，不能重试旧版本或覆盖竞争者；不是任意进程崩溃、并发编辑或平台的完整证明。

@@ -227,6 +227,34 @@ def parser():
                 if family == "flow":
                     q.add_argument("--request-sha256", required=True, help="explicit reviewed request digest")
                 q.add_argument("--trace-limit", type=int, help="original bounded trace limit; may yield UNKNOWN")
+    f = s.add_parser("file", allow_abbrev=False, help="explicit current521 readonly v3 file project; no implicit grant")
+    for flag in ("directory", "build-receipt", "build-receipt-sha256"):
+        f.add_argument("--"+flag, required=True)
+    v = f.add_subparsers(dest="file_action", required=True)
+    for action in ("plan", "start"):
+        q = v.add_parser(action, allow_abbrev=False)
+        for flag in ("text-source", "policy", "review"):
+            q.add_argument("--"+flag, required=True)
+        if action == "start":
+            q.add_argument("--review-sha256", required=True)
+            q.add_argument("--accept-reviewed-rules", action="store_true", required=True)
+    v.add_parser("head", allow_abbrev=False)
+    v.add_parser("recover-pin", allow_abbrev=False).add_argument("--next-pin", required=True)
+    for action in ("nodes", "run", "preview", "commit"):
+        q = v.add_parser(action, allow_abbrev=False)
+        q.add_argument("--pin", dest="file_pin", required=True)
+        if action == "nodes":
+            q.add_argument("--definition", required=True)
+        elif action == "run":
+            q.add_argument("--case", required=True)
+            q.add_argument("--input", required=True)
+            q.add_argument("--grant", choices=("stdlib-readonly",), required=True)
+        else:
+            q.add_argument("--request", required=True)
+            if action == "commit":
+                q.add_argument("--next-pin", required=True)
+                q.add_argument("--preview-token", required=True)
+                q.add_argument("--accept-edit", required=True, action="store_true")
     b = s.add_parser("libraries", help="original fixed public-candidate helper")
     k = b.add_subparsers(dest="library_action", required=True)
     k.add_parser("find").add_argument("query")
@@ -287,6 +315,39 @@ def main():
         sys.stdout.buffer.write(run.stdout)
         sys.stderr.buffer.write(run.stderr)
         return 0
+    if a.action == "file":
+        # Do not use the mutable dispatcher's identity as a file graph engine pin.
+        # This route only selects the exact published v3 wrapper. Its original
+        # versioned verifier, file-build receipt, Gate, permissions and CAS remain authoritative.
+        if toolset != "current" or repo != ROOT or a.locator or a.pin or c.get("locator") or c.get("pin"):
+            return refuse("file v3 requires exact current521 context in this checkout without ordinary locator/Pin", code="E_SCOPE")
+        directory, receipt = map(lambda x: Path(x).absolute(), (a.directory, a.build_receipt))
+        if directory.resolve() != directory or receipt.resolve() != receipt or not directory.parent.is_dir():
+            return refuse("exact explicit non-symlink file project and file-build receipt paths required")
+        path = ROOT / "v24/bind-file-readonly-pin-v3/project-file-readonly.py"
+        code = capture(path, 1024*1024)
+        if hashlib.sha256(code).hexdigest() != "79ff56547b985a15744ba7d505f62a966e6668d50527eb5ee0e18413682c070b":
+            return refuse("exact published readonly v3 wrapper required; no fallback")
+        argv = PY + ["-c", RUNNER, code.decode("utf8"), str(path),
+                     "--repo", repo, "--learning", c["learning"], "--directory", directory,
+                     "--build-receipt", receipt, "--build-receipt-sha256", a.build_receipt_sha256, a.file_action]
+        if a.file_action in ("plan", "start"):
+            argv += flags(a, ("text-source", "policy", "review"))
+            if a.file_action == "start":
+                argv += flags(a, ("review-sha256",)) + ["--accept-reviewed-rules"]
+        elif a.file_action == "recover-pin":
+            argv += flags(a, ("next-pin",))
+        elif a.file_action != "head":
+            argv += ["--pin", a.file_pin]
+            if a.file_action == "nodes":
+                argv += flags(a, ("definition",))
+            elif a.file_action == "run":
+                argv += flags(a, ("case", "input", "grant"))
+            else:
+                argv += flags(a, ("request",))
+                if a.file_action == "commit":
+                    argv += flags(a, ("preview-token", "next-pin")) + ["--accept-edit"]
+        return call(argv)
     bind = info["bind_executable"]
     base = [bind, "project", "source-local", a.action]
     if a.action == "libraries":
