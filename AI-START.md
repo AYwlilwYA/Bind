@@ -67,6 +67,8 @@
 | 私有函数新增参数、同步完整同应用静态调用 | `standard-signature-recipe` 查询真实草案与配方，`standard_signature_add_recipe_v1`；[实际例子](v24/bind-v169-local-signature-recipe/README.zh-CN.md)，仅安全复制或明确常量 |
 | 语句移动、参数删除或其他结构操作 | 选择实际 `project guide` / 当前 `standard-development-options` 公开并允许的操作；无支持则停止，不以重写图替代 |
 
+**多 AI 同图协作：** [真实同图小提交教程](v24/bind-g03-same-graph/README.zh-CN.md)。若其他人先提交导致 E_STALE，从新接受回执取得真实 Pin，再查询原 NodeID 与指纹。不同节点且原指纹、独立业务意图均有效，才重新 preview 取得新 token；若同节点已改，停止冲突提案，不能把新指纹静默替换进旧请求。原 Gate 仍完整重检。
+
 **别猜 `--request-file` 格式。** 用工具返回的模板，保留真实 NodeID/旧哈希，填入经过类型检查的表达式值和实际 PortID。示范：[同类型常量和比较符](v24/bind-v167-public-source-learning/README.zh-CN.md)；[把比较换成函数调用：真实五模块双库完整请求](v24/bind-v168-public-source-learning/EXPRESSION.zh-CN.md)；[正式锁定工程结构编辑](v24/bind-v166-locked-expression-and-compile/LOCKED-EXPRESSION.zh-CN.md)。后者的权限和本机路线不同。
 
 如果人类希望通过图形工作台操作，使用[同一工具的图工作台教程](STUDIO.zh-CN.md)。它与原 source-local CLI 使用同一图查询、预览与提交，不是文件编辑器；当前实际 HTTP/CLI 与模拟 DOM 已验证，真实浏览器及正式安装待验证。查看并逐级返回实际静态调用节点参见[调用导航](v24/bind-v176-source-local-call-navigation/README.zh-CN.md)，不要把静态边当运行轨迹。直接修改比较符号参见[图形比较编辑](v24/bind-v175-source-local-comparator-studio/README.zh-CN.md)，保留原操作数与身份。跨函数复制同型表达式可用[本地图剪贴板](v24/bind-v174-source-local-graph-clipboard/README.zh-CN.md)，明确绑定真实 PortID，不复制源身份、便签或权限。
