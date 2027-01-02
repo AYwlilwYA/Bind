@@ -25,8 +25,9 @@ CATALOG_CHOICES = {
     "unicode-22": ("catalog-extended-unicode.json", "ba9d0d17df3b0f26a56432b772d031e7de74ad6025ce27e3d73b68da77006780"),
     "text-24": ("catalog-extended-text.json", "ea407a407c871524bd99c31ea32902a4f2879ca9431cb391febf7dfd739d7ff5"),
     "radix-25": ("catalog-extended-radix.json", "2a567a5fb4cb820f409bcee28fde64741d02ca328e5b1d0e042f065e94e575ca"),
+    "radix-26": ("catalog-extended-radix26.json", "03dd4905556ac84589ee5a3f09e34a4ca3099175231c2cb690340efadf2b108d"),
 }
-CURRENT_LIBRARY_HELPER_SHA = "ab8fa39d8c7146a978904234120855c8b4e9f908722e59e46b7dce612de787b3"
+CURRENT_LIBRARY_HELPER_SHA = "432219af37e118cfdef27c08ae73ca66f86fb5fddd855e7fbf57c3fa5e87ccf5"
 SCHEMA = "bindlang-source-local-context-v1"
 ENV = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
 PY = [sys.executable, "-I", "-S", "-B"]
@@ -387,7 +388,7 @@ def main():
             path = ROOT / CURRENT_CATALOG
             unified = toolset=="current-unified-525"
             helper = path / ("public-libraries-unified-525.py" if unified else "public-libraries-current.py")
-            expected_helper = 'e7f8c9b264d4fd80025bedc3f30fd4ac810ee2122a92d40e24a0e8c591fda522' if unified else CURRENT_LIBRARY_HELPER_SHA
+            expected_helper = '9108ff8bf49c64fb4a740227ca8d9a38d8cc5d7ad0267da1f3ace24e3c21ffbc' if unified else CURRENT_LIBRARY_HELPER_SHA
             manifest_name, manifest_sha = CATALOG_CHOICES[a.catalog]
             manifest = path / manifest_name
             code = capture(helper, 1024*1024)
