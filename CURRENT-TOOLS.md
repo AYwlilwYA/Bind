@@ -16,7 +16,7 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 | AI 了解图、定位节点、提出小提交 | [快速只读查询工具](v24/bind-graph-guide/README.zh-CN.md) / [AI 操作入口](AI-START.md) / [机器可读路线](AI-ROUTES.json) |
 | 只取得 GitHub 源码 | [统一学习入口](LEARN.zh-CN.md)（非正式安装） |
 | 改函数参数、同步所有真实调用 | [同图签名小提交](v24/bind-signature-reproposal-guide/README.zh-CN.md)：三模块 add 增参及三处明确类型映射真正接受；静态足迹冲突拒绝，不复用旧签名草案 |
-| 检查不同节点修改是否冲突业务意图 | [真实同图独立影响对照](v24/bind-semantic-collaboration-impact/README.zh-CN.md)：旧门禁全通过仍查出 q110 的错误值，不提交候选 |
+| 检查不同节点修改是否冲突业务意图 | [真实同图独立影响对照](v24/bind-semantic-collaboration-impact/README.zh-CN.md)：旧门禁全通过仍查出 q110 的错误值；[只读业务审查助手](v24/bind-business-review-guide/README.zh-CN.md) 同候选/独立目标核对，冲突或 UNKNOWN 拒绝 |
 | 多个 AI 同时修改同一张图 | [同图小提交与冲突处理](v24/bind-g03-same-graph/README.zh-CN.md)：真实三模块工程已接受 r3，独立节点经重新提案与完整 Gate 接纳，旧 Pin 或被修改节点的旧指纹被拒；也可使用[只读重提案助手](v24/bind-reproposal-guide/README.zh-CN.md)，目前不是自动合并 |
 | 从公开源码创建可编辑的文件图工程 | [文件图初学教程](v24/bind-local-file-project/README.zh-CN.md)：JSON/文本统计/CSV三类文件图同一原Store/CAS、小提交，原独立规则与实际新输出，独立有限本机入口非默认或正式native |
 | 从公开源码实际读写 JSON 文件 | [独立本机文件工具教程](v24/bind-public-local-file-core/README.zh-CN.md)：真实原 cursor、独立 checked IR 与五条规则先验算，再明确 grant 发布有限新输出；两次源码从零构建同 ELF，非正式 Store/通用 IO |

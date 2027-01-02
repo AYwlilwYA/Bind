@@ -36,6 +36,8 @@
     "branch_search_once": ["./bindlang", "--context", "{CONTEXT}", "branch", "search", "--request-file", "{INDEPENDENT_BRANCH_REQUEST}", "--output", "{NEW_OUTPUT}"],
     "same_graph_collaboration_guide": "v24/bind-g03-same-graph/README.zh-CN.md",
     "reproposal_advice_guide": "v24/bind-reproposal-guide/README.zh-CN.md",
+    "business_review_guide": "v24/bind-business-review-guide/README.zh-CN.md",
+    "business_review_scope": "Explicit independent cases and reference; original impact must match actual current preview/head/policy/source. Conflict, UNKNOWN or identity mismatch refuses; all finite cases pass only suggests further review, never approval or commit",
     "signature_reproposal_guide": "v24/bind-signature-reproposal-guide/README.zh-CN.md",
     "signature_reproposal_scope": "Read-only real static footprint, old signature draft never reusable; explicit new per-call PortID or typed constant mappings and full original Gate required",
     "reproposal_advice_tested_scope": "i64 scalar constants and i64 comparator lt-to-le; read-only stable-target guidance, not automatic preview, merge, approval or commit",

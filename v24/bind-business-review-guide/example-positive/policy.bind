@@ -1,0 +1,15 @@
+def old_range_rate() -> i64:
+    return 10
+
+def new_range_rate() -> i64:
+    return 10
+
+def discount_rate(quantity: i64) -> i64:
+    if quantity <= 100:
+        return old_range_rate()
+    return new_range_rate()
+
+def quote(quantity: i64) -> i64:
+    if quantity < 1 or quantity > 100:
+        return -1
+    return quantity - div(quantity * discount_rate(quantity), 100)
