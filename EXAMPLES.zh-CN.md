@@ -4,6 +4,8 @@
 
 ## 图开发和实际工具
 
+- **[像复制粘贴一样复制图中的计算](v24/bind-v174-source-local-graph-clipboard/README.zh-CN.md)**：明确将原参数接到目标函数同型端口，先预览再由原规则接受；真实本机 HTTP/CLI 与模拟 DOM 已验证。
+- **[当程序返回正确结果但调用顺序错误](v24/bind-v174-nonadjacent-flow-repair/README.zh-CN.md)**：现有正式工具的流程诊断步骤；非相邻修复为隔离实测源码预览，未集成正式 CLI。
 - **[第一次使用 Bind（零基础）](v24/START-HERE.zh-CN.md)**：安装核验、Hello、自己写程序、查节点、提交一次修改并运行。
 - **[已有项目：直接按稳定节点修改图（V168 公开源码）](v24/bind-v168-public-source-learning/EXPRESSION.zh-CN.md)**：查询表达式和端口、提交结构操作，类型正确但业务错误的候选被独立规则拒绝；公开 V168 全新本机构建并实际复验，非正式安装。
 - **[删除未使用参数，同步所有调用（V173 公开源码）](v24/bind-v173-unused-formal-retirement/README.zh-CN.md)**：真实公开源码46次操作通过，保留剩余调用身份与求值顺序。

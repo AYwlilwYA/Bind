@@ -46,7 +46,7 @@
 
 **别猜 `--request-file` 格式。** 用工具返回的模板，保留真实 NodeID/旧哈希，填入经过类型检查的表达式值和实际 PortID。示范：[同类型常量和比较符](v24/bind-v167-public-source-learning/README.zh-CN.md)；[把比较换成函数调用：真实五模块双库完整请求](v24/bind-v168-public-source-learning/EXPRESSION.zh-CN.md)；[正式锁定工程结构编辑](v24/bind-v166-locked-expression-and-compile/LOCKED-EXPRESSION.zh-CN.md)。后者的权限和本机路线不同。
 
-如果人类希望通过图形工作台操作，使用[本地图工作台教程](v24/bind-v171-connected-graph-studio/README.zh-CN.md)。它与原 source-local CLI 使用同一图查询、预览与提交，不是文件编辑器；当前实际 HTTP/CLI 与模拟 DOM 已验证，真实浏览器及正式安装待验证。
+如果人类希望通过图形工作台操作，使用[本地图工作台教程](v24/bind-v171-connected-graph-studio/README.zh-CN.md)。它与原 source-local CLI 使用同一图查询、预览与提交，不是文件编辑器；当前实际 HTTP/CLI 与模拟 DOM 已验证，真实浏览器及正式安装待验证。跨函数复制同型表达式可用[本地图剪贴板](v24/bind-v174-source-local-graph-clipboard/README.zh-CN.md)，明确绑定真实 PortID，不复制源身份、便签或权限。
 
 ## 3. 预览、独立规则、提交
 
@@ -61,7 +61,7 @@
 
 本机源码版本使用对应的 `project source-local preview/commit/run`，明确 `--locator "$LOC" --local-pin "$PIN"`；[精确实际命令与 JSON 模板](v24/bind-v168-public-source-learning/EXPRESSION.zh-CN.md)。原 Gate 与原 CAS（提交时核对当前版本）均保留。旧 Pin 不可用于新编辑。只在新 Pin 实际成功发布后使用它。
 
-类型正确不意味着业务正确，Gate 全通过也仅证明已列规则。有限只读影响分析可以提供独立参考用例，不修改图或规则：[公开本机复合输入影响分析](v24/bind-v167-public-source-learning/README.zh-CN.md)。没有参考答案的变化标记 UNKNOWN，不将程序自己的输出作为业务真值。 可选[独立业务边界探查](v24/bind-v171-independent-boundary-probes/README.zh-CN.md)生成有限明确输入与独立预期，然后用原 source-local impact 比较，不把旧输出当真值。程序最终结果相同也不代表执行顺序正确；独立流程目标需另外证明。
+类型正确不意味着业务正确，Gate 全通过也仅证明已列规则。有限只读影响分析可以提供独立参考用例，不修改图或规则：[公开本机复合输入影响分析](v24/bind-v167-public-source-learning/README.zh-CN.md)。没有参考答案的变化标记 UNKNOWN，不将程序自己的输出作为业务真值。 可选[独立业务边界探查](v24/bind-v171-independent-boundary-probes/README.zh-CN.md)生成有限明确输入与独立预期，然后用原 source-local impact 比较，不把旧输出当真值。程序最终结果相同也不代表执行顺序正确；独立流程目标需另外证明。参见[正式流程诊断实操](v24/bind-v174-nonadjacent-flow-repair/README.zh-CN.md)；新非相邻纠错目前只在隔离源码中实际验证，不是已安装能力。
 
 ## 4. 新项目：草案只用于起盘
 

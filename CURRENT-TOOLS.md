@@ -13,6 +13,7 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 | 已有工具包，需要查看自己工程支持什么 | 使用实际版本的 "$BIND" project doctor，再查当前 workspace 和 Pin 的能力；入门教程含步骤 |
 | 查现有库 / 运行或编辑当前工程 / 编译 | 通过实际工具包的 project guide 查询对应主题，再按返回的实际参数操作 |
 | 本机已有图继续开发 | [V172 已有对象图](v24/bind-v172-multifile-typed-locals/OWN-GRAPH.zh-CN.md)（真实公开源码投影与实际复验） |
+| 本机图复制粘贴 | [复制计算并连接真实端口](v24/bind-v174-source-local-graph-clipboard/README.zh-CN.md)，同图范围显式映射和原门禁；真实 HTTP/CLI 与模拟 DOM 已验证 |
 | 本机图便签 | [稳定节点、函数、端口的独立便签](v24/bind-v173-source-local-sticky-notes/README.zh-CN.md)（实际 HTTP/CLI 与模拟 DOM） |
 | 本机项目图形工作台（源代码扩展） | [打开图、选节点、修改签名和表达式](v24/bind-v171-connected-graph-studio/README.zh-CN.md)，实际 HTTP/CLI 与模拟 DOM 已通过，真实浏览器及正式安装待验证 |
 | 查看图形复制粘贴及有界小提交 | [已实际验证的图形工作台示例](v24/bind-v142-real-browser-graph-clipboard/README-GUI.zh-CN.md) |
@@ -38,4 +39,4 @@ python3 "$KIT/verify-scoped-kit.py"
 
 最新公开图工具：[V169 私有函数签名自动同步](v24/bind-v169-local-signature-recipe/README.zh-CN.md)，已从真实公开 Git 投影并复验，复用真实新构建的 V168 核心。正式 V169 与公开图投影权限仍不同。另有[有限 C 回调局部重绑源码预览](v24/bind-v169-c-callback-local-rebind/README.zh-CN.md)，和公开图投影是两个范围。
 
-[十四项原始目标逐一现状与缺口](v24/bind-v169-local-signature-recipe/GOAL-MATRIX.zh-CN.md) · [历史开发与试验证据](DEVELOPMENT-HISTORY.md) · [历史工具范围](DEVELOPMENT-TOOLS-HISTORY.md)。
+[普通独立流程诊断与非相邻修复源码预览](v24/bind-v174-nonadjacent-flow-repair/README.zh-CN.md)（正式诊断可用，扩展尚未集成） · [十四项原始目标逐一现状与缺口](v24/bind-v169-local-signature-recipe/GOAL-MATRIX.zh-CN.md) · [历史开发与试验证据](DEVELOPMENT-HISTORY.md) · [历史工具范围](DEVELOPMENT-TOOLS-HISTORY.md)。
