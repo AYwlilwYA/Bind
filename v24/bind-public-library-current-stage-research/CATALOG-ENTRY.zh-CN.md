@@ -20,3 +20,5 @@
 **真实单库普通项目：** [Radix 从草案到 Gate3 与保存图运行](RADIX-ORDINARY.zh-CN.md)，无需复制完整25项目录，独立三规则及三次 Source/checked IR 均一致。
 
 新增明确可选 [radix-26 目录](CATALOG26.zh-CN.md)，包含原25项和 ParseRadix；[真实根候选回归](CANDIDATE-64-REGRESSION.zh-CN.md) 已完成，默认17及旧25保持原输出。
+
+[新增明确可选 extended-27 目录](CATALOG27.zh-CN.md) 保留原26，含稳定ID分组库，实际候选根回归已通过。

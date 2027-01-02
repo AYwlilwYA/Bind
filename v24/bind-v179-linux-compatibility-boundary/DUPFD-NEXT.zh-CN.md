@@ -9,3 +9,19 @@
 历史独立 `fcntl/open/file_table` 三 TU 的真实 i386 对象曾成功构建和闭合链接（ELF32 13716B），但宿主执行 errno8 `Exec format error`，没有运行该历史场景。本次环境亦未找到可用 qemu-i386 或 system-i386/system-x86_64。历史 mktime 单点替换的报告不等于重新验收了内核启动。
 
 下一步应在明确合法的 i386 执行环境，先运行 C 真实闭包测试，再从原真实 SSA 和头布局提取全局/alias/index/位运算证明，按原编译配置对齐 Bind 的图及独立 IR 对照。首要原入口硬缺口 GNU89/ILP32。不能更换成 LP64 或模拟 `current` 为纯输入然后宣称真实内核已迁移。只公开本说明和证据边界，不复制发布上游代码、SSA、对象或原始执行回执。
+
+## 已实际核验的只读语义清单
+
+`inspect_linux_dupfd.py` 锁定原三源文件、SSA 与 ELF SHA，实际 readelf/objdump 与 GIMPLE 数据流交叉核对。实际 `sys_dup` 18字节→局部 `dupfd` 217字节、6次 current 读取/重定位、4次 filp 索引读与1次写、14个 CFG 块和稳定状态前提下的最多20次循环。mask RMW→pointer slot copy→同slot重读→16位计数RMW，退出为选中索引或 -9/-22/-24。错误输入 Open SSA 实际 SHA 拒绝。未证明 current 重读稳定或调度/中断/生命周期/alias 权限，不能称已转成 Bind。
+
+复建时用真实同一原树 `SOURCE_ROOT` 与独立新临时目录：
+
+```sh
+T="$(mktemp -d)"
+gcc-14 -std=gnu89 -m32 -ffreestanding -nostdinc -I"$SOURCE_ROOT/include" \
+  -fno-pic -fno-pie -ffunction-sections -fdata-sections -O0 \
+  -fdump-tree-ssa-raw="$T/fcntl.ssa" -c "$SOURCE_ROOT/fs/fcntl.c" -o "$T/fcntl.o"
+python3 -B inspect_linux_dupfd.py "$SOURCE_ROOT" "$T/fcntl.ssa" "$T/fcntl.o"
+```
+
+脚本仅接受本次实际固定字节的 captures，不是任意 SSA 分析器、翻译器或完整内核验收。

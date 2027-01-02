@@ -1,0 +1,5 @@
+## 74公开清单的真实候选入口查验
+
+公开Git 43583695b71172ce1dc65a55e6ef186f07bf4b6f/treea440929d04580bfd640fe06b0881257075cce866 已实际检出，27清单公开SHAeefec2d9…0205。原四文件精确patch在真实Git上 apply --check 通过。没有替换实际root，在独立小候选根运行实际候选dispatcher SHA53fb1084…f19f、候选helper SHAfab4e0a0…6501、固定真实旧521 verifier与真实既有context、公开manifest的精确临时副本。原capture/Git对象核验均真实执行；默认17/7305B、旧26/11158B、新27/11553B及唯一UniqueI64查询均与实际候选helper精确输出或原真实库行一致，明确无审批、未建工作区。原branch verify、flow、file帮助逐字相同。
+
+临时成功副本逐字重建校验后才清除；压缩实际回执中保留恢复来源、哈希、inode、mode、mtime/ctime及前后状态。未改真实root、未执行prepare或建Store。更新后的公开root仍待合并后实际复验。
