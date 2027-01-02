@@ -1,0 +1,27 @@
+{
+  "test_scope": "isolated nondefault research engine real link and execution; canonical fix not relinked",
+  "tested": {
+    "bind-native-v88-primitive-scratch-next/typed_large_build_v88.py": [
+      "4e9891b418cb7de9ea71f6b4f4f246807c0bf14a73b17a153029f60d2db20ab5",
+      "455ebcff277d813eb60e1778ded1f8e43c96fff9baa95b4b4f6a87e31c33f7f7"
+    ],
+    "bind-v37-restored-large-typed-native/component/native_dispatch_tree.py": [
+      null,
+      "c2fe169928955e3bad45c86a5d00627263bdb8ea1df1489e225321cc28ba6813"
+    ]
+  },
+  "canonical_key_fix": {
+    "bind-native-v88-primitive-scratch-next/typed_large_build_v88.py": [
+      "455ebcff277d813eb60e1778ded1f8e43c96fff9baa95b4b4f6a87e31c33f7f7",
+      "c127d9de272f507839c109a34865f0ee2e810941caafe5e217c2d8d53037c334"
+    ],
+    "bind-v37-restored-large-typed-native/component/native_dispatch_tree.py": [
+      "c2fe169928955e3bad45c86a5d00627263bdb8ea1df1489e225321cc28ba6813",
+      "0c6e92ce5972e2b4e02d59d828a50ef8fd88ce932270e1948908ed5d4974faa9"
+    ]
+  },
+  "patches": {
+    "canonical-proof-key-fix.patch": "3c4c6dfcb5c3d49505780ffcb9c39f3a11ea682cae345da46a5c7cf8f5d0e31d",
+    "dispatch-engine-tested.patch": "59238618f8bc79c206681156865dc480fa176fc3d1691958758787fd9e25e7d7"
+  }
+}

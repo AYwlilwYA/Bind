@@ -1,0 +1,69 @@
+--- a/bind-native-v88-primitive-scratch-next/typed_large_build_v88.py
++++ b/bind-native-v88-primitive-scratch-next/typed_large_build_v88.py
+@@ -13,11 +13,12 @@
+ import stable_encoder as E
+ import shared_link as link
+ import large_module_build as L
++import native_dispatch_tree as DT
+ need=V.need;sha=V.sha
+ MAX_SOURCE=L.MAX_SOURCE;MAX_IR=L.MAX_IR;MAX_FUNCTIONS=L.MAX_FUNCTIONS;MAX_TOTAL_OPS=L.MAX_TOTAL_OPS;MAX_REGION_OPS=L.MAX_REGION_OPS
+ MAX_PARTITION_BYTES=L.MAX_PARTITION_BYTES;MAX_LINK_INPUT_BYTES=L.MAX_LINK_INPUT_BYTES;MAX_ELF_BYTES=L.MAX_ELF_BYTES
+ partitions=L.partitions
+-PROFILE='bounded-typed-v33-two-bank-v1'
++PROFILE='bounded-typed-v33-two-bank-dispatch-tree-research-v1'
+ MARKER='bind_host_large_typed_plan_ir_sha256'
+ V33_KIT_SHA='006d9265e158eac10e25f53b08e40972f52958bc3a86bde40cdca0756d9e9856'
+ PREVIOUS_KIT_SHA='a5a998406bde2bbc393c25295e775a0d91e8e85d7e36098819d62e4eab23c41f'
+@@ -30,7 +31,7 @@
+ V33_CORE='72505742891ee17969691164a8c8d711dd17690e85184164daa7f55d9fc9f6c8'
+ V33_EMITTER='294087944828383e43177b5ac0eab8dfe3e00d1eba1bc16b2ad370cf94b12819'
+ DRIVER='b67debba3501a47966dba276e6d847b4f695f05d253af4d30a90d0535e19c129'
+-COMPONENT_PINS={'direct_host.py': '294087944828383e43177b5ac0eab8dfe3e00d1eba1bc16b2ad370cf94b12819', 'large_module_build.py': 'd72b59834693d4203c93f8a18306267fee3a98a5409151972dc461c8d65b944d', 'stable_module_build.py': '42c68590048a4825495215fa41c6bd541935a6403b88e70f1a67699f57d4f332', 'stable_encoder.py': 'b2d82d67968245721852043e5c2bfd893720bea8dc93e7151668051997699f49', 'shared_link.py': '02910d40ee5646b56a7f4620dafb1d2f3e938541cf5b640d1d7ae58761ee4d4c', 'region_cache.py': 'd3b52c11066bd61cfcc1779a632e8c7dc9fc5288985e712ebc0589096d3c8599', 'module_build.py': '829138bf3502602dce1796b0ac3b041a2c7758d79a8054ddf07e07d4298bd5e5'}
++COMPONENT_PINS={'native_dispatch_tree.py': 'c2fe169928955e3bad45c86a5d00627263bdb8ea1df1489e225321cc28ba6813', 'direct_host.py': '294087944828383e43177b5ac0eab8dfe3e00d1eba1bc16b2ad370cf94b12819', 'large_module_build.py': 'd72b59834693d4203c93f8a18306267fee3a98a5409151972dc461c8d65b944d', 'stable_module_build.py': '42c68590048a4825495215fa41c6bd541935a6403b88e70f1a67699f57d4f332', 'stable_encoder.py': 'b2d82d67968245721852043e5c2bfd893720bea8dc93e7151668051997699f49', 'shared_link.py': '02910d40ee5646b56a7f4620dafb1d2f3e938541cf5b640d1d7ae58761ee4d4c', 'region_cache.py': 'd3b52c11066bd61cfcc1779a632e8c7dc9fc5288985e712ebc0589096d3c8599', 'module_build.py': '829138bf3502602dce1796b0ac3b041a2c7758d79a8054ddf07e07d4298bd5e5'}
+ def verify_components():
+     here=BASE_COMPONENT
+     need(all(link.file_sha(here/n)==h for n,h in COMPONENT_PINS.items()),'E_ENGINE','exact typed/old compiler component differs')
+@@ -117,11 +118,12 @@
+     if len(fs)<=old.MAX_FUNCTIONS and sum(len(f['code'])for f in fs)<=old.MAX_OPS and len(link.canon(ir))<=old.MAX_IR_BYTES:old.validate(ir)
+ class TypedObjects(S.StableObjects):
+     def dispatch(self,ir):
+-        text=bytearray();rel=[]
+-        for f in ir['functions']:
+-            text.extend(bytes.fromhex('4881fe')+struct.pack('<I',f['index'])+bytes.fromhex('0f84'))
+-            rel.append((len(text),E.region_symbol(f['id']),4));text.extend(bytes(4))
+-        text.extend(bytes.fromhex('41544989fc4c89e7e8'));rel.append((len(text),'bind_host_invalid',4));text.extend(bytes.fromhex('00000000415cc3'))
++        ids=[f['id']for f in ir['functions']]
++        need([f['index']for f in ir['functions']]==list(range(len(ids))),'E_PIN','actual dense checked dispatcher index table differs')
++        text,rel=DT.binary_dispatch(ids,self.rc.Code,self.rc.u32,E.region_symbol)
++        try:proof=DT.prove(text,rel,ids,E.region_symbol)
++        except (AssertionError,KeyError,struct.error) as e:need(False,'E_LINK','independent generated binary dispatcher proof failed: '+str(e))
++        need(proof['whole_u64_domain_verified'],'E_LINK','complete unsigned dispatcher domain required')
+         raw=link.canon(ir);h=link.digest(raw).encode();ro=bytearray(raw+b'\0'+h+b'\0');rd=[('bind_host_ir',0,len(raw)+1),('bind_host_ir_sha256',len(raw)+1,len(h)+1)]
+         if self.old.v5_width_ir(ir):rd.append(('bind_host_width_plan_ir_sha256',len(ro),65));ro.extend(h+b'\0')
+         rd.append((MARKER,len(ro),65));ro.extend(h+b'\0')
+@@ -161,7 +163,24 @@
+     def audit(self,binary,ir):
+         audit=super().audit(binary,ir);im=S.Image(binary);addr,size=im.symbol(MARKER);h=link.digest(link.canon(ir))
+         need(size==65 and im.bytes_at(addr,size,'data')==h.encode()+b'\0','E_LINK','typed large profile marker differs')
+-        audit['typed_large_profile_marker_sha256']=h;return audit
++        audit['typed_large_profile_marker_sha256']=h
++        # Keep all original immutable segments, frozen regions, checked index
++        # table, actual linked relocation and template audits in super().audit.
++        # Independently decode the ACTUAL linked dispatch after proving each
++        # machine displacement resolves to the exact checked symbol. No
++        # generated tree/labels/cache are inputs to the independent verifier.
++        ids=[f['id']for f in ir['functions']];addr,size=im.symbol('bind_host_dispatch')
++        actual=bytearray(im.bytes_at(addr,size,'code'));raw,rel=self.last_dispatch
++        for at,symbol,kind in rel:
++            target,_=im.symbol(symbol)
++            need(kind==4 and type(at)is int and 0<=at<=size-4 and addr+at+4+struct.unpack_from('<i',actual,at)[0]==target,'E_LINK','actual binary dispatcher relocation differs')
++            struct.pack_into('<i',actual,at,0)
++        try:proof=DT.prove(bytes(actual),rel,ids,E.region_symbol)
++        except (AssertionError,KeyError,struct.error) as e:need(False,'E_LINK','independent actual linked binary dispatcher proof failed: '+str(e))
++        need(proof['whole_u64_domain_verified'],'E_LINK','actual linked binary dispatcher does not cover entire unsigned domain')
++        audit['independent_binary_dispatcher_proof']=proof
++        return audit
++
+ 
+ def build(root,typed,kit,mods,source,ir,tr,core,driver,runtime,work):
+     timers={}

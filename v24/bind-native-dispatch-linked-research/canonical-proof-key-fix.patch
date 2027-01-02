@@ -1,0 +1,22 @@
+--- a/bind-native-v88-primitive-scratch-next/typed_large_build_v88.py
++++ b/bind-native-v88-primitive-scratch-next/typed_large_build_v88.py
+@@ -31,7 +31,7 @@
+ V33_CORE='72505742891ee17969691164a8c8d711dd17690e85184164daa7f55d9fc9f6c8'
+ V33_EMITTER='294087944828383e43177b5ac0eab8dfe3e00d1eba1bc16b2ad370cf94b12819'
+ DRIVER='b67debba3501a47966dba276e6d847b4f695f05d253af4d30a90d0535e19c129'
+-COMPONENT_PINS={'native_dispatch_tree.py': 'c2fe169928955e3bad45c86a5d00627263bdb8ea1df1489e225321cc28ba6813', 'direct_host.py': '294087944828383e43177b5ac0eab8dfe3e00d1eba1bc16b2ad370cf94b12819', 'large_module_build.py': 'd72b59834693d4203c93f8a18306267fee3a98a5409151972dc461c8d65b944d', 'stable_module_build.py': '42c68590048a4825495215fa41c6bd541935a6403b88e70f1a67699f57d4f332', 'stable_encoder.py': 'b2d82d67968245721852043e5c2bfd893720bea8dc93e7151668051997699f49', 'shared_link.py': '02910d40ee5646b56a7f4620dafb1d2f3e938541cf5b640d1d7ae58761ee4d4c', 'region_cache.py': 'd3b52c11066bd61cfcc1779a632e8c7dc9fc5288985e712ebc0589096d3c8599', 'module_build.py': '829138bf3502602dce1796b0ac3b041a2c7758d79a8054ddf07e07d4298bd5e5'}
++COMPONENT_PINS={'native_dispatch_tree.py': '0c6e92ce5972e2b4e02d59d828a50ef8fd88ce932270e1948908ed5d4974faa9', 'direct_host.py': '294087944828383e43177b5ac0eab8dfe3e00d1eba1bc16b2ad370cf94b12819', 'large_module_build.py': 'd72b59834693d4203c93f8a18306267fee3a98a5409151972dc461c8d65b944d', 'stable_module_build.py': '42c68590048a4825495215fa41c6bd541935a6403b88e70f1a67699f57d4f332', 'stable_encoder.py': 'b2d82d67968245721852043e5c2bfd893720bea8dc93e7151668051997699f49', 'shared_link.py': '02910d40ee5646b56a7f4620dafb1d2f3e938541cf5b640d1d7ae58761ee4d4c', 'region_cache.py': 'd3b52c11066bd61cfcc1779a632e8c7dc9fc5288985e712ebc0589096d3c8599', 'module_build.py': '829138bf3502602dce1796b0ac3b041a2c7758d79a8054ddf07e07d4298bd5e5'}
+ def verify_components():
+     here=BASE_COMPONENT
+     need(all(link.file_sha(here/n)==h for n,h in COMPONENT_PINS.items()),'E_ENGINE','exact typed/old compiler component differs')
+--- a/bind-v37-restored-large-typed-native/component/native_dispatch_tree.py
++++ b/bind-v37-restored-large-typed-native/component/native_dispatch_tree.py
+@@ -62,7 +62,7 @@
+   if tag=='cmp':walk(a[2],lo,hi,a[1],seen,cost+1)
+   elif tag=='equal_external':
+    assert cmp is not None
+-   if lo<=cmp<=hi:assert a[1]==cmp;out.append((cmp,cost));steps[cmp]=cost
++   if lo<=cmp<=hi:assert a[1]==cmp;out.append((cmp,cost));steps[str(cmp)]=cost
+    walk(a[2],lo,min(hi,cmp-1),cmp,seen,cost)
+    walk(a[2],max(lo,cmp+1),hi,cmp,seen,cost)
+   elif tag=='unsigned_below':
