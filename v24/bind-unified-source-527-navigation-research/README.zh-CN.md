@@ -57,3 +57,5 @@ refs/node 单项与批组、own affected 静态闭包与独立原 refs 遍历、
 独立规则对照，不用旧工程冒充。
 
 [独立 own affected 纯布局fixture](../bind-own-affected-design/README-FIXTURE.zh-CN.md) 另有真实13项合成布局控制执行；它不构成此合并工具的正规引擎、真实新Pin或大图验收。
+
+[独立源码投影准备器](../bind-unified-source-527-projector/README.zh-CN.md) 提供已真实预检的复建入口；物理输出、真实新工程仍待独立环境。

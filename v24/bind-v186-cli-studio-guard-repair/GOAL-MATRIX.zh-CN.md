@@ -106,3 +106,5 @@
 - [同一527件内存源码收敛导航批组与自有图静态影响](../bind-unified-source-527-navigation-research/README.zh-CN.md)：两独立闭包全字节/模式同，7改520保持，原身份和门禁检查未删除；另有[own影响纯布局13项](../bind-own-affected-design/README-FIXTURE.zh-CN.md)，均非正规新引擎/大图/原子批次实际验收，新own身份必须真新工程。
 
 - [参数化结构化关系真实只读观察入口](../bind-structured-relation-live-research/README.zh-CN.md)：原current521认证、真实新 Source/IR各310步和关系MATCH720步；错误Pin/结构两实测零执行拒绝。未自动批准、未改变既有Gate，仍非统一正式新命令。
+
+- [独立527源码投影准备器](../bind-unified-source-527-projector/README.zh-CN.md)：真实原独立522/524身份核验及527件内存完整预检通过；保持原外部路径守卫，不产生安装权限。尚未物化或运行新引擎。
