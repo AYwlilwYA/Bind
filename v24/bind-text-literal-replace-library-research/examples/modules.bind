@@ -1,0 +1,3 @@
+module("app", "app.bind")
+module("labels", "labels.bind")
+module("rules", "rules_helper.bind")

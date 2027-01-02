@@ -1,0 +1,3 @@
+use("Bind.Text.Literal@1::replace_all", "literal_replace")
+def normalize_label(label: text, marker: text, replacement: text, max_matches: i64, max_output_scalars: i64) -> Returns("literal_replace"):
+    return literal_replace(text=label, needle=marker, replacement=replacement, max_matches=max_matches, max_output_scalars=max_output_scalars)

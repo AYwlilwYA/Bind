@@ -1,0 +1,268 @@
+#!/usr/bin/env python3
+"""Optional short front door for two verified published source-local learning workflows.
+
+This is a dispatcher, not a compiler, installer, authority or new graph API.
+An explicit context names the trusted checkout, verified learning directory,
+and (optionally) an actual locator and accepted Pin. Never discover a head.
+"""
+import argparse
+import hashlib
+import stat
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+CATALOG = "v24/bind-public-library-stage-research"
+CATALOG_SHA = "95aec5f8f893a936acd7c2822cb8b7d5c6048d8f0b813167aa1e1cba6bffda82"
+SCHEMA = "bindlang-source-local-context-v1"
+ENV = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
+PY = [sys.executable, "-I", "-S", "-B"]
+LEARNERS = {
+    "learning.json": ("bind-public-learning-local-v2", "learn.py",
+                      "5a8a2d984046ffc46f9b521d8a77388243e5da8a92419c981045edeb27df8c7b",
+                      "61bbfedbc34303156fb592cf34b28336afa37c0c",
+                      "470d487cec811f3ec7ad3a4343a77985c0f94d730f62543bc2dc4e29ab3ec2e7"),
+    "learning-current.json": ("bind-public-combined-learning-local-v1", "v24/bind-current-learning/learn-current.py",
+                              "e174be73974f736edb131cbb611145906be5880e3d9d35ec8a6a92d712700468",
+                              "e74da824a14642047a4e4a0b4311345570f8056b",
+                              "09323715f697dce7248789717c8419b815e7865ce937f5d059abb259f8370345"),
+}
+RUNNER = "import sys;raw=sys.argv[1];sys.argv=sys.argv[2:];exec(compile(raw,sys.argv[0],'exec'),{'__name__':'__main__','__file__':sys.argv[0],'__package__':None})"
+
+
+def capture(path, limit):
+    if path.resolve() != path:
+        raise ValueError("exact non-symlink path required")
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC)
+    key = lambda q: (q.st_dev, q.st_ino, q.st_size, q.st_mode, q.st_mtime_ns, q.st_ctime_ns, q.st_nlink)
+    try:
+        a = os.fstat(fd)
+        if not stat.S_ISREG(a.st_mode) or a.st_nlink != 1 or not 0 < a.st_size <= limit:
+            raise ValueError("bounded regular single-link file required")
+        with os.fdopen(fd, "rb", closefd=False) as f:
+            raw = f.read(limit + 1)
+        if len(raw) != a.st_size or key(a) != key(os.fstat(fd)) or key(a) != key(path.lstat()) or path.resolve() != path:
+            raise ValueError("file changed during capture")
+        return raw
+    finally:
+        os.close(fd)
+
+
+def strict_json(raw):
+    def pairs(rows):
+        d = {}
+        for k, v in rows:
+            if k in d:
+                raise ValueError("duplicate JSON field")
+            d[k] = v
+        return d
+    return json.loads(raw, object_pairs_hook=pairs,
+                      parse_constant=lambda _: (_ for _ in ()).throw(ValueError("nonfinite JSON")))
+
+
+def selected_learner(c):
+    repo, root = Path(c["repo"]), Path(c["learning"])
+    if not repo.is_absolute() or repo.resolve() != repo or not root.is_absolute() or root.resolve() != root:
+        raise ValueError("exact explicitly selected checkout and learning root required")
+    found = [n for n in LEARNERS if os.path.lexists(root / n)]
+    if len(found) != 1:
+        raise ValueError("one known learning descriptor required; ambiguous/missing descriptors refused")
+    name = found[0]
+    schema, script, digest, commit, aggregate = LEARNERS[name]
+    raw = capture(root / name, 65536)
+    descriptor = strict_json(raw)
+    if not isinstance(descriptor, dict) or descriptor.get("schema") != schema:
+        raise ValueError("unknown learning descriptor schema; no fallback")
+    if name == "learning-current.json" and descriptor.get("repo") != str(repo):
+        raise ValueError("current learning descriptor belongs to another checkout")
+    path = repo / script
+    code = capture(path, 1024 * 1024)
+    if hashlib.sha256(code).hexdigest() != digest:
+        raise ValueError("exact published learning resolver differs; no fallback")
+    return name, raw, path, code, commit, aggregate
+
+
+def refuse(message, code="E_BINDLANG_CONTEXT"):
+    print(json.dumps({"ok": False, "code": code, "error": message}, ensure_ascii=False))
+    return 2
+
+
+def absolute(value):
+    # Keep symlink validation to original tools; do not silently change identity.
+    return str(Path(value).absolute())
+
+
+def call(argv):
+    return subprocess.run(list(map(str, argv)), env=ENV).returncode
+
+
+def tool_info(c):
+    name, raw, path, code, commit, aggregate = selected_learner(c)
+    run = subprocess.run(PY + ["-c", RUNNER, code.decode("utf8"), str(path),
+                               "--directory", c["learning"], "tool-info"],
+                         env=ENV, capture_output=True, timeout=120)
+    if run.returncode:
+        sys.stdout.buffer.write(run.stdout)
+        sys.stderr.buffer.write(run.stderr)
+        raise SystemExit(run.returncode)
+    # Do not trust a path selected by a changed/ambiguous descriptor.
+    if selected_learner(c) != (name, raw, path, code, commit, aggregate):
+        raise ValueError("learning descriptor or published resolver changed")
+    info = strict_json(run.stdout)
+    if (info.get("ok") is not True
+            or info.get("public_commit") != commit or info.get("source_aggregate") != aggregate or info.get("official_install") is not False
+            or info.get("authority_granted") is not False
+            or not all(Path(info[k]).is_absolute()
+                       for k in ("bind_executable", "attestation", "library_dir"))):
+        raise ValueError("expected verified source-local tool-info; not official installation")
+    return info, run
+
+
+def parser():
+    p = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    p.add_argument("--context", help="explicit context JSON; never searches cwd or guesses HEAD")
+    p.add_argument("--locator", help="override with actual project locator")
+    p.add_argument("--pin", help="override with confirmed accepted Pin; never auto-updated")
+    s = p.add_subparsers(dest="action", required=True)
+    c = s.add_parser("context", help="print a new path-only context; redirect to a new file")
+    c.add_argument("--repo", required=True)
+    c.add_argument("--learning", required=True)
+    s.add_parser("tool-info", help="verify selected original or current combined learning tool")
+    s.add_parser("check", help="check selected accepted project")
+    g = s.add_parser("graph", help="original graph-guide lookup: ops/defs/find/node/ports/refs/...")
+    g.add_argument("--max-bytes", type=int, default=8192, metavar="512..65536")
+    g.add_argument("operation", choices=("ops", "defs", "find", "node", "ports", "refs",
+                                         "operator", "expression", "signature-add", "affected"))
+    g.add_argument("arguments", nargs=argparse.REMAINDER)
+    for name in ("query", "preview", "commit"):
+        q = s.add_parser(name, help=f"original source-local {name}; exact request file")
+        q.add_argument("--request-file", required=True)
+        if name == "commit":
+            q.add_argument("--preview-token", required=True)
+            q.add_argument("--next-pin", required=True)
+            q.add_argument("--accept-reviewed-edit", action="store_true", required=True,
+                           help="explicit human decision for this candidate; original Gate still applies")
+    r = s.add_parser("run", help="run current confirmed Pin")
+    m = r.add_mutually_exclusive_group(required=True)
+    m.add_argument("--args-text")
+    m.add_argument("--args-file")
+    q = s.add_parser("plan", help="original draft plan; no approval")
+    m = q.add_mutually_exclusive_group(required=True)
+    m.add_argument("--text-source")
+    m.add_argument("--module-manifest")
+    for v in ("rules-text", "directory", "review"):
+        q.add_argument("--" + v, required=True)
+    for v in ("library-dir", "library-lock", "package", "version", "entry"):
+        q.add_argument("--" + v)
+    t = s.add_parser("start", help="original reviewed new project start")
+    for v in ("review", "review-sha256", "directory"):
+        t.add_argument("--" + v, required=True)
+    t.add_argument("--accept-reviewed-rules", action="store_true", required=True)
+    t.add_argument("--module-review", action="store_true", help="only for an actual reviewed module plan")
+    b = s.add_parser("libraries", help="original fixed public-candidate helper")
+    k = b.add_subparsers(dest="library_action", required=True)
+    k.add_parser("find").add_argument("query")
+    t = k.add_parser("prepare", help="prepare exact lock and independent review, no acceptance")
+    for v in ("text-source", "rules-text", "output"):
+        t.add_argument("--" + v, required=True)
+    for v in ("package", "version", "entry"):
+        t.add_argument("--" + v)
+    t.add_argument("--require-coordinate", action="append", default=[])
+    return p
+
+
+def flags(a, names):
+    out = []
+    for name in names:
+        value = getattr(a, name.replace("-", "_"))
+        if value is not None:
+            out += ["--" + name, value]
+    return out
+
+
+def main():
+    a = parser().parse_args()
+    if a.action == "context":
+        if a.context or bool(a.locator) != bool(a.pin):
+            return refuse("context creation needs explicit repo/learning; locator and pin together or neither")
+        c = {"schema": SCHEMA, "repo": absolute(a.repo), "learning": absolute(a.learning)}
+        if a.locator:
+            c.update(locator=absolute(a.locator), pin=absolute(a.pin))
+        tool_info(c)
+        print(json.dumps(c, indent=2, ensure_ascii=False))
+        return 0
+    if not a.context:
+        return refuse("explicit --context is required; run context --help first")
+    with open(a.context, "rb") as f:
+        raw = f.read(16385)
+    if len(raw) > 16384:
+        return refuse("context exceeds 16 KiB")
+    c = strict_json(raw)
+    if (type(c) is not dict or c.get("schema") != SCHEMA
+            or set(c) not in ({"schema", "repo", "learning"},
+                              {"schema", "repo", "learning", "locator", "pin"})
+            or any(type(v) is not str or not Path(v).is_absolute()
+                   for k, v in c.items() if k != "schema")):
+        return refuse("exact path-only context required; no executable/token/approval fields")
+    repo = Path(c["repo"])
+    info, run = tool_info(c)
+    if a.action == "tool-info":
+        sys.stdout.buffer.write(run.stdout)
+        sys.stderr.buffer.write(run.stderr)
+        return 0
+    bind = info["bind_executable"]
+    base = [bind, "project", "source-local", a.action]
+    if a.action == "libraries":
+        path = repo / CATALOG
+        argv = PY + [path / "public-libraries.py", "--repo", repo, "--manifest", path / "catalog.json",
+                     "--manifest-sha256", CATALOG_SHA, a.library_action]
+        if a.library_action == "find":
+            return call(argv + [a.query])
+        argv += ["--bind", bind, "--attestation", info["attestation"],
+                 "--attestation-sha256", info["attestation_sha256"]]
+        argv += flags(a, ("text-source", "rules-text", "output", "package", "version", "entry"))
+        for coordinate in a.require_coordinate:
+            argv += ["--require-coordinate", coordinate]
+        return call(argv)
+    if a.action == "plan":
+        return call(base + ["--attestation", info["attestation"],
+                            "--attestation-sha256", info["attestation_sha256"],
+                            "--library-dir", a.library_dir or info["library_dir"]]
+                    + flags(a, ("text-source", "module-manifest", "rules-text", "directory", "review",
+                                "library-lock", "package", "version", "entry")))
+    if a.action == "start":
+        return call(base + flags(a, ("review", "review-sha256", "directory")) + ["--accept-reviewed-rules"] + (["--module-review"] if a.module_review else []))
+    loc, pin = a.locator or c.get("locator"), a.pin or c.get("pin")
+    if not loc or not pin or (a.locator and not a.pin):
+        return refuse("explicit actual locator and accepted Pin required; changing locator requires matching --pin")
+    loc, pin = absolute(loc), absolute(pin)
+    # A current resolver must not automatically attach projects inside
+    # the explicitly preserved V180 learning root. External project identity
+    # remains an explicit locator/Pin and original CLI authority check.
+    if "legacy_learning" in info:
+        legacy = Path(info["legacy_learning"])
+        if any(Path(p).resolve().is_relative_to(legacy) for p in (loc, pin)):
+            return refuse("legacy learning project: use its original V180 context")
+    # Pass identities separately. The original command checks them and refuses stale versions.
+    if a.action == "graph":
+        if any(x.startswith(("--bind", "--locator", "--pin")) for x in a.arguments):
+            return refuse("graph identity flags belong before the operation, not in helper arguments")
+        return call(PY + [repo / "v24/bind-graph-guide/graph-guide.py", "--bind", bind,
+                          "--locator", loc, "--pin", pin, "--max-bytes", str(a.max_bytes), a.operation] + a.arguments)
+    base += ["--locator", loc, "--local-pin", pin]
+    if a.action in ("query", "preview", "commit"):
+        base += flags(a, ("request-file",))
+    if a.action == "commit":
+        base += flags(a, ("preview-token", "next-pin"))
+    if a.action == "run":
+        base += flags(a, ("args-file", "args-text"))
+    return call(base)
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
+        raise SystemExit(refuse(str(exc)))

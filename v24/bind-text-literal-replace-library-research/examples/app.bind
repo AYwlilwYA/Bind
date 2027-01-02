@@ -1,0 +1,10 @@
+def main(rows: Param("index_rules", "rows"), label: text, marker: text, max_matches: i64, max_output_scalars: i64) -> Returns("literal_replace"):
+    match index_rules(rows=rows):
+        case Exit("Error", index_problem):
+            return rule_error(kind="RuleIndex", at=get(index_problem, "index"))
+        case Exit("Ok", rules):
+            match lookup_rule(index=rules, key=marker):
+                case Exit("Error", lookup_problem):
+                    return rule_error(kind="RuleMissing", at=get(lookup_problem, "index"))
+                case Exit("Ok", replacement):
+                    return normalize_label(label=label, marker=marker, replacement=replacement, max_matches=max_matches, max_output_scalars=max_output_scalars)

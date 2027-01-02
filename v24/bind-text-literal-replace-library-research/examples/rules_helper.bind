@@ -1,0 +1,4 @@
+use("Bind.Data.Index@1::build", "index_rules", {"T": "text"})
+use("Bind.Data.Index@1::lookup", "lookup_rule", {"T": "text"})
+def rule_error(kind: text, at: i64) -> Returns("literal_replace"):
+    return variant({"sum":{"Error":{"record":{"kind":"text","at":"i64","actual":"i64","limit":"i64"}},"Ok":{"record":{"text":"text","count":"i64"}}}}, "Error", {"kind":kind,"at":at,"actual":-1,"limit":-1})

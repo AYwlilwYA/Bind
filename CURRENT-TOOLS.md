@@ -6,7 +6,7 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 
 | 如果你要做什么 | 从哪里开始 |
 | --- | --- |
-| 简短统一命令（公开源码） | [bindlang 可选入口](v24/bind-unified-cli-wrapper-research/README.zh-CN.md)，解决 Bash 重名；原工具核验、图操作、独立明确接受与新Pin不变 |
+| 简短统一命令（公开源码） | [bindlang 当前可选入口](v24/bind-current-wrapper/README.zh-CN.md)，新旧实际学习根按真实身份区分，图查询支持 affected 时走原工具，原规则与新Pin不变；[原 V180 包装器](v24/bind-unified-cli-wrapper-research/README.zh-CN.md)保留 |
 | 新建工程的一键最新源码工具（可选） | [独立当前学习入口](v24/bind-current-learning/README.zh-CN.md)，一条命令准备组合521源码；真实旧核心复用、图查询与流程工作台实测，既有V180工程不迁移 |
 | 完全零基础，从 Hello 到自己编写程序 | [新手第一课](LEARN.zh-CN.md)：公开累计 V180 一条命令学习入口；真实 Git 九阶段、517 文件，43 次实际复验；复用既有真实本机核，不是新正式安装 |
 | 新建草案少写重复的返回类型（可选） | [声明类型自动展开 variant](v24/bind-return-variant-authoring/README.zh-CN.md)，原解析器与5条业务规则实测通过；只生成新草案，不编辑接受图或改变语言核心 |
@@ -17,6 +17,7 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 | V186 整合现状 / 十四项目标 | [公开源码及范围](v24/bind-v186-cli-studio-guard-repair/README.zh-CN.md) · [当前目标地图](v24/bind-v186-cli-studio-guard-repair/GOAL-MATRIX.zh-CN.md)，开发机已实际全新安装及复验，最终独立物理复核通过；无公开正式二进制下载，默认学习入口身份不变 |
 | 已有正式工具包，需要查看自己工程支持什么 | 使用实际版本的 "$BIND" project doctor；参见[正式工具入门](v24/START-HERE.zh-CN.md)，再查当前 workspace 和 Pin 的能力 |
 | 查询公开库与为新项目准备依赖 | [按坐标查库、一键生成新库目录与显式锁](v24/bind-public-library-stage-research/README.zh-CN.md)，原本机规划器实际发现依赖；明确候选名单，不是正式安装，不批准业务规则 |
+| Unicode 字面替换（可选纯库源码） | [Bind.Text.Literal@1](v24/bind-text-literal-replace-library-research/README.zh-CN.md)，支持中文/emoji按标量精确替换、明确容量和错误，26 条独立规则实测；未默认收录 |
 | CSV 批量订单解析（新库源码） | [新版纯依赖，公开 V180 普通项目可用](v24/bind-csv-pure-local-research/README.zh-CN.md)（正式/本机各 Gate5与8次保存运行均实测）；[旧 Batch@1 路径](v24/bind-csv-batch-portable-research/README.zh-CN.md)仍保留原 E_SCOPE，不自动迁移、不自动入目录 |
 | 查现有库 / 运行或编辑当前工程 / 编译 | 公开本机先用[图编辑快速引导](v24/bind-graph-guide/README.zh-CN.md)查询当前支持操作；正式工具包用原 project guide；不同身份不混用 |
 | 本机已有图继续开发 | [V172 已有对象图](v24/bind-v172-multifile-typed-locals/OWN-GRAPH.zh-CN.md)（真实公开源码投影与实际复验） |

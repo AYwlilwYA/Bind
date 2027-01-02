@@ -1,0 +1,17 @@
+{
+  "schema": "bind-optional-library-source-description-v1",
+  "installation_status": "source_validated_not_installed_catalog",
+  "coordinate": "Bind.Text.Literal@1",
+  "scope": "pure",
+  "exports": [
+    "replace_all"
+  ],
+  "exact_imports": [],
+  "exact_source_dependencies": [],
+  "purpose_zh": "有界 Unicode 标量字面非重叠文字替换，无宿主权限，明确匹配及输出容量错误。",
+  "file": "library/Bind.Text.Literal@1.json",
+  "bytes": 9026,
+  "raw_sha256": "2432d98132aee64ff8537e3071c1abcc2388473430cb91763d1dcf85e51c3fc5",
+  "canonical_sha256": "fa8ea6c1d9be49878fb5e14ef057e9a2c436087ce985dd6b26b3bae480711a2f",
+  "mode": "0o644"
+}
