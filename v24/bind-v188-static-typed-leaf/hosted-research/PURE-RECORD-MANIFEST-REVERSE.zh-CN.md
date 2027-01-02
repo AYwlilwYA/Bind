@@ -23,3 +23,5 @@ reverse_pure_record_manifest.py 不再固定此前 Pair fixture 或信任 caller
     python3 -B "$R/reverse_pure_record_manifest.py" "$KIT" "$D/src/project.json" Box.Record 1 "$T/base/standard.json" "$T/edit/standard.json" "$T/derived"
 
 成功 research receipt 含新旧标准/IR、真实重编原及生成C compiler receipts、实际单field expression delta；不生成或信任用户自签origin。真实源/正失败证据保留；公开只含原创候选与fixture/说明，不公开生成C或实际Graph、IR、receipt、binary、授权。
+
+**后续独立真实 UBSan 补验：** 保留第一次空间上限 SIGTERM 原件、未执行或覆盖；另在全新目录使用同一真实图生成的 C 源编译 GCC14 UBSan，实际 324 个相同合法输入全与独立 `14+2*x` 一致（退出 0、stderr 空、真实新 ELF SHA `724c87ff93bc91ddf4f45c9d2f3fd4f3b443740c26c797f6a8f0ce815952d6a0`）。累计 1,944 次实际执行（旧、新 Source/IR 1,296 + 新普通 C 324 + 新 UBSan 324）和 8 次 checked overflow 拒绝。第一次失败没有被追认。

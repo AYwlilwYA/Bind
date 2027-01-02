@@ -53,3 +53,5 @@ bind 参数填写原可信实际 CLI 文件，名字不是要求一定叫 1bind�
 原六模块订单 r1 的审计拒绝目标 N60：当前原节点查证、完整真实 root node-list、当前 Core check 和独立 check-ir 均实际通过，自动建原统一请求。原 solver 结果与已有实际验证的单路径预测逐字一致；目标 N60 指纹、checked PC23 同原查证。最后同一真实 Pin 重查节点一致，旧五份权威文件 SHA 保持。新输入候选仍标记未执行，本接口没有重复冒领原运行证据。
 
 实际原 N999999 查询返回 E_REFERENCE（unknown typed stable identity）；另一个原合成图先前真实接受 r3 后退役的 N52，使用其真实当前 Pin 调用本入口，原工具返回 E_ID_RETIRED（typed stable identity retired）。两次均在首个真实节点查询被阻止，不生成候选、不调用 predictor、不尝试复活节点，也不使用不相关图证据。所有保护保持。
+
+**下一步是真实验证，不是让预测为自己作证：** [预测见证到独立 test-only 运行](VERIFY-WITNESS.zh-CN.md)，实际同一图及当前 Pin 的 Source/IR 双运行，区分 MATCH/CONFLICT/UNKNOWN，不自动扩充 Gate 或提交。

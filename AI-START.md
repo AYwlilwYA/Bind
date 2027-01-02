@@ -96,7 +96,7 @@
 
 [独立业务意图可读文本](v24/bind-intent-text/README.zh-CN.md) 可从明确调用/顺序/禁止和有限输入目标生成原参考与搜索意图，真实稳定绑定与原JSON同字节；[真实test-only及路径搜索](v24/bind-g07-root-witness/README-PATH-SEARCH.zh-CN.md) 在原接受图中只读观察用户独立指定的新输入，未执行候选仍UNKNOWN，不改原独立批准规则。
 
-**按目标节点反推输入。** [真实当前图预测命令](v24/bind-root-prediction/GRAPH-PREDICT.zh-CN.md) 直接指定根 DefID、条件 NodeID、方向和可读有限域；先查实际指纹和当前 Pin，再生成请求，返回未执行的候选，不手拼整图或猜业务真值。
+**按目标节点反推输入。** [真实当前图预测命令](v24/bind-root-prediction/GRAPH-PREDICT.zh-CN.md) 直接指定根 DefID、条件 NodeID、方向和可读有限域；先查实际指纹和当前 Pin，再生成请求，返回未执行的候选，不手拼整图或猜业务真值。 随后[实际独立 test-only 验证](v24/bind-root-prediction/VERIFY-WITNESS.zh-CN.md)，只对明确独立业务目标给出 MATCH/CONFLICT/UNKNOWN，不自动更新规则。
 
 **日常直接观察流程和分支。** 真实支持的当前学习工具可使用根命令 `flow catalog / observe / propose`、`branch catalog / observe / search`。先明确 context 和目前已接受 Pin，再查询静态目录，提供独立目标请求，观察原结果或最多一次分支探索。具体参数及真实例子见[统一入口教程](v24/bind-toolsets/README.zh-CN.md)。没有独立参考时的新见证仍是 UNKNOWN / REQUIRED_NOT_APPROVED，不能把实际值写进业务规则充作真值；flow propose 不提交、不自动批准，非空 WAL 下不允许借只读观察提交。
 

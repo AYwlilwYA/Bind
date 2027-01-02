@@ -16,3 +16,5 @@
 [精确合并候选复验](CATALOG-REBASE-REGRESSION.zh-CN.md)；普通双 plan 的真实原创草案和规则在 [radix-plan-example](radix-plan-example/)。
 
 **已公开后的真实回归：** [公开根实际目录查询](PUBLISHED-CATALOG-REGRESSION.zh-CN.md)，默认17与原根逐字一致，显式25与原固定 helper 逐字一致；文件图原 head 与旧入口相同。完整新 prepare/Gate 未执行。
+
+**真实单库普通项目：** [Radix 从草案到 Gate3 与保存图运行](RADIX-ORDINARY.zh-CN.md)，无需复制完整25项目录，独立三规则及三次 Source/checked IR 均一致。
