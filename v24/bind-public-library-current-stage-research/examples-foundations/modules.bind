@@ -1,0 +1,3 @@
+module("app", "app.bind")
+module("paths", "paths.bind")
+module("schedule", "schedule.bind")

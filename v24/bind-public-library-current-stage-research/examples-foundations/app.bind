@@ -1,0 +1,15 @@
+def reject_delivery(reason: text) -> Type({"sum":{"Error":"text","Ok":{"record":{"path":"text","deadline_utc":"text","deadline_seconds":"i64","deadline_nanos":"i64"}}}}):
+    return variant({"sum":{"Error":"text","Ok":{"record":{"path":"text","deadline_utc":"text","deadline_seconds":"i64","deadline_nanos":"i64"}}}}, "Error", reason)
+
+def main(child: text, created_at: text, ttl: text) -> Type({"sum":{"Error":"text","Ok":{"record":{"path":"text","deadline_utc":"text","deadline_seconds":"i64","deadline_nanos":"i64"}}}}):
+    match delivery_path(child=child):
+        case Exit("Error", path_problem):
+            return reject_delivery(reason="PathInvalid")
+        case Exit("Ok", path):
+            if get(path, "directory"):
+                return reject_delivery(reason="FileRequired")
+            match schedule(created_at=created_at, ttl=ttl):
+                case Exit("Error", problem):
+                    return reject_delivery(reason=problem)
+                case Exit("Ok", planned):
+                    return variant({"sum":{"Error":"text","Ok":{"record":{"path":"text","deadline_utc":"text","deadline_seconds":"i64","deadline_nanos":"i64"}}}}, "Ok", {"path":get(path,"path"),"deadline_utc":get(planned,"deadline_utc"),"deadline_seconds":get(planned,"deadline_seconds"),"deadline_nanos":get(planned,"deadline_nanos")})

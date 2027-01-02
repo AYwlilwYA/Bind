@@ -3,10 +3,8 @@
 import argparse, hashlib, json, os, stat, subprocess, sys
 from pathlib import Path
 
-LEARN = ("v24/bind-current-learning/learn-current.py",
-         "e174be73974f736edb131cbb611145906be5880e3d9d35ec8a6a92d712700468")
-WRAPPER = ("v24/bind-current-wrapper/bindlang",
-           "f4dd3305c4e567fcec294cff35d645d12f2e26fd6e80afcfd18fcda60718c318")
+DISPATCH = ("v24/bind-toolsets/dispatch.py",
+            "8e168e4c0dcb4a908479c86bb8e03504ac9395f7cdcaf30a49f531ffbb50fa9d")
 RUNNER = "import sys;raw=sys.argv[1];sys.argv=sys.argv[2:];exec(compile(raw,sys.argv[0],'exec'),{'__name__':'__main__','__file__':sys.argv[0],'__package__':None})"
 ENV = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
 
@@ -40,38 +38,9 @@ def delegate(root, lock, args):
                           env=ENV).returncode
 
 
-def setup(root, args):
-    p = argparse.ArgumentParser(prog="bindlang setup", allow_abbrev=False,
-                                description="Prepare a new independent current source-learning root; never migrate old projects.")
-    p.add_argument("--directory", required=True)
-    p.add_argument("--checkout", default=str(root),
-                   help="explicit complete public checkout; defaults to this launcher checkout")
-    p.add_argument("--legacy-learning", help="explicit existing verified V180 learning root")
-    p.add_argument("--cc", default="/usr/bin/gcc")
-    p.add_argument("--cxx", default="/usr/bin/g++")
-    p.add_argument("--existing-attestation")
-    p.add_argument("--existing-attestation-sha256")
-    a = p.parse_args(args)
-    argv = ["--directory", a.directory, "setup", "--checkout", a.checkout,
-            "--cc", a.cc, "--cxx", a.cxx]
-    for flag in ("legacy-learning", "existing-attestation", "existing-attestation-sha256"):
-        value = getattr(a, flag.replace("-", "_"))
-        if value is not None:
-            argv += ["--" + flag, value]
-    return delegate(root, LEARN, argv)
-
-
 def main(args):
     root = Path(__file__).resolve(strict=True).parent
-    if args[:1] == ["setup"]:
-        return setup(root, args[1:])
-    if args in (["--help"], ["-h"]):
-        print("bindlang setup --directory DIR [--legacy-learning EXISTING_V180]\n"
-              "Prepare the independent current source-learning tool once, then use an explicit context.\n"
-              "bindlang --context CONTEXT graph affected --definition-id ACTUAL_DEF_ID\n", flush=True)
-    # All ordinary parsing, explicitly reviewed start/commit and exact
-    # context/locator/Pin checks remain those of the published wrapper.
-    return delegate(root, WRAPPER, args)
+    return delegate(root, DISPATCH, args)
 
 
 if __name__ == "__main__":

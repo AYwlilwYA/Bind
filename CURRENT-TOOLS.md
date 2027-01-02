@@ -6,9 +6,9 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 
 | 如果你要做什么 | 从哪里开始 |
 | --- | --- |
-| 简短统一命令（公开源码） | [bindlang 当前可选入口](v24/bind-current-wrapper/README.zh-CN.md)，新旧实际学习根按真实身份区分，图查询支持 affected 时走原工具，原规则与新Pin不变；[原 V180 包装器](v24/bind-unified-cli-wrapper-research/README.zh-CN.md)保留 |
+| 简短统一命令（公开源码） | [根 bindlang 与固定工具版本](v24/bind-toolsets/README.zh-CN.md)，默认 current、显式 current-flow 或 legacy，同一 context 与原真实查询/Gate，不迁移旧图；[图优先实操](v24/bind-current-wrapper/README.zh-CN.md) |
 | 新建工程的一键最新源码工具（可选） | [独立当前学习入口](v24/bind-current-learning/README.zh-CN.md)，一条命令准备组合521源码；真实旧核心复用、图查询与流程工作台实测，既有V180工程不迁移 |
-| 完全零基础，从 Hello 到自己编写程序 | [新手第一课](LEARN.zh-CN.md)：公开累计 V180 一条命令学习入口；真实 Git 九阶段、517 文件，43 次实际复验；复用既有真实本机核，不是新正式安装 |
+| 完全零基础，从 Hello 到自己编写程序 | [新手第一课](LEARN.zh-CN.md)：根 bindlang 的真实 Hello 两条规则、图编辑；旧 V180 原43项实测学习入口见[旧教程](LEARN-LEGACY.zh-CN.md)，不自动升级 |
 | 新建草案少写重复的返回类型（可选） | [声明类型自动展开 variant](v24/bind-return-variant-authoring/README.zh-CN.md)，原解析器与5条业务规则实测通过；只生成新草案，不编辑接受图或改变语言核心 |
 | 第一次写程序或修改一个节点（公开源码） | [零基础教程](LEARN.zh-CN.md) / [图编辑快速引导](v24/bind-graph-guide/README.zh-CN.md) |
 | 只查受影响函数与调用关系（独立本机源码） | [一次查清调用影响](v24/bind-affected-v183-integration/README.zh-CN.md) · [补齐公开只读网页资源](v24/bind-affected-v183-integration/STUDIO-ASSETS.zh-CN.md)。原 Gate 和流程诊断实测保留，不改默认 V180、不声称持久增量编译或正式安装 |
@@ -16,6 +16,7 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 | 只取得 GitHub 源码 | [统一学习入口](LEARN.zh-CN.md)（非正式安装） |
 | V186 整合现状 / 十四项目标 | [公开源码及范围](v24/bind-v186-cli-studio-guard-repair/README.zh-CN.md) · [当前目标地图](v24/bind-v186-cli-studio-guard-repair/GOAL-MATRIX.zh-CN.md)，开发机已实际全新安装及复验，最终独立物理复核通过；无公开正式二进制下载，默认学习入口身份不变 |
 | 已有正式工具包，需要查看自己工程支持什么 | 使用实际版本的 "$BIND" project doctor；参见[正式工具入门](v24/START-HERE.zh-CN.md)，再查当前 workspace 和 Pin 的能力 |
+| 实用标准库的统一查找与准备 | [路径、时长与UTC](v24/bind-public-library-current-stage-research/FOUNDATIONS.zh-CN.md)，增加四个真实既有公开纯库；23独立规则、23保存运行及23独立IR匹配；根 bindlang 的 current/current-flow 查找11个候选，选库仍明确，旧锁不变 |
 | 当前521源码工具按坐标准备库 | [可选库查找与多模块准备](v24/bind-public-library-current-stage-research/README.zh-CN.md)，实际 Index+Literal 双重原计划和精确锁；原六候选/CSV五库不变、非自动接受 |
 | 查询公开库与为新项目准备依赖 | [按坐标查库、一键生成新库目录与显式锁](v24/bind-public-library-stage-research/README.zh-CN.md)，原本机规划器实际发现依赖；明确候选名单，不是正式安装，不批准业务规则 |
 | Unicode 字面替换（可选纯库源码） | [Bind.Text.Literal@1](v24/bind-text-literal-replace-library-research/README.zh-CN.md)，支持中文/emoji按标量精确替换、明确容量和错误，26 条独立规则实测；未默认收录 |
@@ -27,6 +28,7 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 | 条件初始化的独立 C 转换入口（研究） | [显式 C→Bind→C 命令](v24/bind-c-conditional-initializer-cli-research/README.zh-CN.md)，实际原标准直接构造与独立IR对照，输出非已接受图，不升级正式入口 |
 | C11 新局部变量的条件初始化（研究） | [惰性三元声明双向转换](v24/bind-c-conditional-initializer-research/README.zh-CN.md)，实际两编译单元 C/Bind/独立IR 往返；严格限域、未对普通项目入口集成 |
 | Python 多模块双向转换（后继兼容源码） | [惰性条件赋值及原检查 SDK](v24/bind-v183-python-conditional-assignment/README.zh-CN.md) · [完整精确源码投影](v24/bind-v183-python-conditional-assignment/PROJECTOR.zh-CN.md)，已有匹配原核心才可执行，不是默认学习入口 |
+| 原生命令参数构造对照（未采用） | [真实原/候选18次编译](v24/bind-native-parser-construction-research/README.zh-CN.md)，机器码和检查相同，但三组无可靠提速，默认未合并 |
 | 中型原生编译性能实测 | [27定义/645指令完整编译基准](v24/bind-native-medium-benchmark-research/README.zh-CN.md)，暖缓存全命中但此次中位仍慢4.8%；记录实际分项、保持全部Gate/独立原生验证 |
 | LLVM 整数溢出优化（研究） | [有限 O1/O2/O3/Os 机器尺寸对照](v24/bind-checked-i64-overflow-intrinsic-research/README.zh-CN.md)，本例 O2 .text 517→431B，O1/O3/Os 也实测缩小；同一50输入四级原/候选实际运行，O0候选验证器拒绝。未测速度、未正式集成 |
 | 跨平台目标机器码（研究） | [Windows x64、ARM Linux、Android 对象](v24/bind-v181-cross-platform-boundary/README.zh-CN.md) · [Windows 栈展开结构](v24/bind-v182-windows-unwind-research/README.zh-CN.md)，仅 Linux x64 实际运行；其他目标未执行或生产SDK集成 |
@@ -66,7 +68,7 @@ python3 "$KIT/verify-scoped-kit.py"
 
 V169 历史全新安装为 23,022 文件；V186 已独立全新安装并核验 23,632 文件，跨模块签名、原锁定表达式编辑、C 局部回调、独立多工程并发、普通项目及工作台接口在新安装再次实际通过。新旧真实工具各自保留，已接受程序不自动迁移。这不是全语言成熟证明；GitHub 没有公开完整机器安装包。
 
-只有源码：**默认只用[累计 V180 一命令学习入口](LEARN.zh-CN.md)**，从完整公开 Git 核验源码并使用真实本机核心。按实际 tool-info 路径使用当前图工具；[同一工具的工作台](STUDIO.zh-CN.md)支持普通编辑和明确只读的分支、独立流程对照。不是正式安装。
+只有源码：**从[零基础统一入口](LEARN.zh-CN.md)使用根 bindlang**，从完整公开 Git 核验源码并使用真实本机核心。已有学习根按[固定工具版本](v24/bind-toolsets/README.zh-CN.md)选择原真实 context；[图工作台](STUDIO.zh-CN.md)使用对应实际路径。不是正式安装。
 
 历史源码核验（非默认使用步骤）：[V168 本机构建](v24/bind-v168-public-source-learning/README.zh-CN.md)曾实际全新编译；[V169 私有函数签名同步](v24/bind-v169-local-signature-recipe/README.zh-CN.md)曾从真实公开 Git 投影并复验；正式 V169 与公开图投影权限仍不同。另有[有限 C 回调局部重绑源码预览](v24/bind-v169-c-callback-local-rebind/README.zh-CN.md)，和公开图投影是两个范围。历史 V178 [统一CLI源码入口](v24/bind-v178-unified-source-local/README.zh-CN.md)曾完成 515 文件、合并候选真实 255 项工具操作与核心 IR 复验，真实公开重投影及 219 次实际复验通过；不必为当前 V180 重复安装。
 

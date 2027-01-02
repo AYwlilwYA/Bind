@@ -23,7 +23,7 @@ LEARN="$HOME/BindCurrent-New"
 
 已有成功的旧 V180 学习环境时，可用 `./bindlang setup --directory "$LEARN" --legacy-learning "$HOME/BindLearn180"` **替代**上面第一条 setup，复用实际原核心，不改旧工程。随后按[图优先操作教程](v24/bind-current-wrapper/README.zh-CN.md)运行 `./bindlang` 的 plan/start、run、graph affected、preview/commit；把教程中的 WRAPPER 设置为当前仓库根目录的 bindlang 绝对路径即可。原根 `learn.py` 与旧项目的原 context 仍可独立使用；不自动迁移、批准或选择当前 Pin。
 
-已实际核验复用真实旧核心的新目录 setup：521项源码文件、原三段公开投影回执、context / tool-info 一致；新加法练习通过3条独立规则，23+19 得到42。该结果是本机源码学习路线，不是新编译核心或正式安装；旧程序与原工具保持不变。
+已实际核验复用真实旧核心的新目录 setup、首个 Hello 程序和局部图修改。固定默认仍为 `current`（521 源码）；想使用新的流程纠错与只读工作台源码，可在已有真实 current 学习根上明确选择 `./bindlang setup --version current-flow --directory NEW --base-learning OLD`。同一套 context/命令，旧工程不升级。详见[统一版本选择](v24/bind-toolsets/README.zh-CN.md)。两个公开路线都不是正式安装。
 
 ## 一个小程序
 

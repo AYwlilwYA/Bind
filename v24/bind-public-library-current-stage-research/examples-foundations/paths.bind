@@ -1,0 +1,4 @@
+use("Bind.Path.Portable@1::join_beneath", "join_delivery_path")
+
+def delivery_path(child: text) -> Returns("join_delivery_path"):
+    return join_delivery_path(base="delivery", child=child)

@@ -1,0 +1,55 @@
+# 同一 bindlang 入口，明确选择工具版本
+
+根目录 `./bindlang` 的 setup、context、tool-info、plan、start、run、graph、preview、commit 保持同一用法。内部现在只有一张固定公开工具版本注册表，版本是**本机源码工具组合**，不是新的语言标准、语言 profile 或业务权限。
+
+- `legacy`：原 V180 学习工具。原 `learn.py` 和真实旧学习根不变。
+- `current`：原实际公开521源码学习工具，仍是固定默认。
+- `current-flow`：实际公开的522源码工具（合并非相邻流程修复提案及独立只读 WAL Studio）。仅显式选择，不自动升级旧项目。不是正式安装或新编译 Core。
+
+## 只准备一次，旧项目不迁移
+
+已有成功学习根时，不需要重新 setup。继续使用原路径的 context，就会读该根唯一真实学习描述符，决定原工具路径，而不是按最新 Git HEAD 自动升级。旧 context v1 文件没有改变。新旧根均不可覆盖、合并或改描述符。
+
+如果还没有521学习根，按 [当前一键学习教程](../bind-current-learning/README.zh-CN.md) 从完整公开 Git、Linux x86-64/WSL、真实 Core 依赖准备：
+
+    REPO="$(pwd -P)"
+    CURRENT="$HOME/BindCurrent-New"
+    ./bindlang setup --directory "$CURRENT" --cc /usr/bin/gcc-14 --cxx /usr/bin/g++-14
+
+不传 --version 默认为 current；显式 --version current 完全相同。原真实 V180 可按原说明显式提供 --legacy-learning。如果要新建 legacy 根，仅选择 --version legacy，原 learn.py 的参数条件不变。
+
+若要试用新522工具，先确认本人已有真实通过 tool-info 的521学习根，明确使用另一条从未存在的新路径：
+
+    FLOW="$HOME/BindCurrentFlow-New"
+    ./bindlang setup --version current-flow --directory "$FLOW" --base-learning "$CURRENT"
+    (set -C; ./bindlang context --repo "$REPO" --learning "$FLOW" > "$HOME/flow-tools-new.json")
+    ./bindlang --context "$HOME/flow-tools-new.json" tool-info
+
+此522路线只接受显式真实521前驱，不支持用任意 source-only 目录替代其完整原 descriptor/Core/库，也不会自动从V180升级。它实际调用原公开522投影和独立七文件 WAL Studio 投影，保存真实成功输出，再次执行原完整验源；固定锚243b4ef…、522源码、真实前驱回执、两个公开库、97构建输入和实际本机 attestation 均受验证。任何不吻合都拒绝，不改业务权限。新 tool-info 的 source_local_studio 指向独立已验证资源，而不混入522源码树。
+
+## 写新程序和看图
+
+使用 [图优先短教程](../bind-current-wrapper/README.zh-CN.md) 的 plan/start/graph/run 流程，把 WRAPPER 设为根目录 `bindlang`，LEARN 设置为明确选择的实际学习根。图接受之前先核对独立规则，接受之后主体就是图而不是草案文本。
+
+    ./bindlang --context /actual/project-context.json graph affected --definition-id ACTUAL_DEF_ID
+
+实际能力仍由同一个原图查询和原 CLI 判定：旧 V180不支持 affected，直接返回 E_SCOPE，不切工具。522新增有界流程/WAL只读能力也受原安全范围限制。使用 tool-info 的真实 bind_executable、source_local_studio 路径按 [合并源码流程说明](../bind-current-flow-merge/README.zh-CN.md) 操作；非相邻提案仍仅只读，不能从候选偷换原审批。无需手动执行版本投影器，也无新的语言 profile。独立业务目标、原静态检查、完整 Gate、当前 Pin/CAS 不变。
+
+新522上下文明确拒绝选择其前驱521/V180学习根内的旧项目。外部目录的项目仍需本人用原 context、真实 locator、真实当前 Pin 选择适配工具；原 CLI 验证身份，不宣称能辨识所有外部旧项目的工具历史。升级工具是新根、新 context；尚不提供自动图迁移。不要转写旧 Pin/locator、复用旧 review/token、或混用两个学习 descriptor。
+
+## 找库、为新草案准备精确库锁
+
+同一入口的 `libraries find` 与 `libraries prepare` 按已经实际核验的工具根选择固定公开候选名单：
+
+    ./bindlang --context "$HOME/flow-tools-new.json" libraries find Bind.Time.Duration@1
+
+legacy 保留原六候选及原工具行为；current 和 current-flow 使用11候选的同一份精确公开名单。五个可选坐标（Literal、Path、Duration、Offset、UTC）只有明确 `--require-coordinate` 才加入候选，真实依赖仍由原 planner 决定。用新草案的 `--text-source`（或 current/current-flow 的 `--module-manifest`）、独立 `--rules-text`、每个明确坐标和不存在的新 `--output` 路径执行 prepare。具体例子见 [实用库说明](../bind-public-library-current-stage-research/FOUNDATIONS.zh-CN.md)。不执行返回命令、不自动批准业务、不安装库、不创建 Store。
+
+实际测试 legacy 原六候选的查找与旧 Bytes 准备、521/522 各11候选查找与明确 Duration@1 双 plan 准备；两个新工具实际生成的精确锁字节相同、无自动授权或 Store。这不是完整标准库生态或跨版本任意兼容证明。
+
+## 实际验证范围
+
+- 新独立522源码学习根从真实既有521学习环境投影。522项源码8,050,977字节，aggregate `be34f2f07e225e22a5bac4aca766687506801201baeb949d7c54433092aa2ec3`，真实公开原投影输出及七项专用 Studio 资源核验，原Core复用。setup 与实际 context/tool-info 输出一致。
+- 原有V180、原有521真实项目继续按原 context check/run（23×19=437、示例9→44）；旧 V180 affected 原 E_SCOPE。新522合成三模块原3 Gate、9→44、四稳定调用与原 refs 一致；错误2→3被原 E_VALIDATOR 拒绝，未写新 Pin。未知/混合描述符、未知版本、重复 setup、缺少或错误前驱、选前驱根内旧图均拒绝。已有原完整源版/Core及原权威文件保持。
+- 从本次实际新投影的 Studio 路径测试本机HTTP：三个静态资源字节一致、真实定义查询、无令牌403和只读会话审查拒绝；SIGINT正常退出。未重新跑本次非空WAL完整流程或浏览器渲染；原公开[该源版独立验证](../bind-current-flow-merge/README.zh-CN.md)保留其具体证据范围。
+- 新/旧版本的真实能力边界见对应源版原独立验证说明；源码工具不是正式安装、广泛跨平台支持、全输入正确证明或成熟语言主张。

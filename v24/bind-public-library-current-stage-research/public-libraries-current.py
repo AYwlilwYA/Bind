@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """Optional current source-tool library staging (no approval, install or Store).
-Use unchanged original public candidate verification, and actual 521 planner.
+Use unchanged original public candidate verification, and actual 521/522 planners.
 """
 import argparse,ast,hashlib,importlib.util,json,os,pathlib,re,subprocess,sys
 P=pathlib.Path
-CLI_SHA='0b8232e0cdb3ba50e059ce60429721252e59de98fb06538ccb25c820c4faf2cd'
+CLI_SHA=frozenset({'0b8232e0cdb3ba50e059ce60429721252e59de98fb06538ccb25c820c4faf2cd','a680df673e565d88096972354b107337245e82ea9e074cb38e16d0b4f7d814d2'})
 PREVIOUS_SHA='70b313f5994bca6ed2689a535b58dc9eff23193f82cf825f315a3ca87f986e13'
 PREVIOUS_CATALOG_SHA='95aec5f8f893a936acd7c2822cb8b7d5c6048d8f0b813167aa1e1cba6bffda82'
 NEW_COORD='Bind.Text.Literal@1'
 NEW_MANIFEST_SHA='1ea04ec84df6831a8a8f991ca3d4acbc0ccba67df59c6c8b3ddab3117f0bcbe8'
+FOUNDATION_MANIFEST_SHA='aac977f9e97a03f6c81a41d1eb4c035c6332af6a1ca3be3dbde18ec983edb831'
+OPTIONAL_COORDS=frozenset({NEW_COORD,'Bind.Path.Portable@1','Bind.Time.Duration@1','Bind.Time.Offset@1','Bind.Time.UTC@1'})
 MAX_MODULES=16
 NAME=re.compile(r'[A-Za-z_][A-Za-z0-9_]{0,127}\Z')
 FILE=re.compile(r'[A-Za-z0-9_.-]{1,128}\.bind\Z')
@@ -53,7 +55,7 @@ def drafts(a,o):
 def prepare(a,o,repo,m,mb,d,src):
     cli=o.path(a.bind); att=o.path(a.attestation); out=o.path(a.output)
     cb=o.capture(cli,2*1024*1024); ab=o.capture(att,o.MAX_MANIFEST)
-    o.need(H(cb)==CLI_SHA and os.access(cli,os.X_OK),'E_ENGINE','exact already prepared public 521 current external CLI required')
+    o.need(H(cb) in CLI_SHA and os.access(cli,os.X_OK),'E_ENGINE','exact already prepared public 521 or 522 current external CLI required')
     o.need(o.SHA.fullmatch(a.attestation_sha256)and H(ab)==a.attestation_sha256 and att.name=='attestation.json','E_PIN','exact real local Core attestation')
     base,option,inputs=drafts(a,o)
     forbidden={repo,cli.parent.parent,att.parent.parent}
@@ -62,8 +64,8 @@ def prepare(a,o,repo,m,mb,d,src):
             if (parent/'learning.json').is_file()or(parent/'learning-current.json').is_file():forbidden.add(parent)
     o.need(not any(out.is_relative_to(x)for x in forbidden) and not os.path.lexists(out)and out.parent.is_dir(),'E_OUTPUT','fresh output outside repository/learning/Core')
     o.need(all(o.coord(x)for x in a.require_coordinate)and len(set(a.require_coordinate))==len(a.require_coordinate),'E_INPUT','unique exact required coordinates')
-    # New optional library is not a default candidate even in this new helper.
-    chosen={k:b for k,b in src.items()if k!=NEW_COORD or k in a.require_coordinate}
+    # Every optional coordinate must be explicitly requested, including its declared dependencies.
+    chosen={k:b for k,b in src.items()if k not in OPTIONAL_COORDS or k in a.require_coordinate}
     o.need(all(k in chosen for k in a.require_coordinate),'E_INPUT','required coordinate missing from explicit candidates')
     by={r['coordinate']:r for r in d['rows']}
     out.mkdir(mode=0o700);cand=out/'candidates';cand.mkdir()
@@ -128,9 +130,9 @@ def main():
         o.need(H(mb)==PREVIOUS_CATALOG_SHA,'E_PIN','unchanged original public catalogue required')
         old=o.parse(mb)
         repo,m,mb,d,src=o.catalog(a)
-        o.need(H(mb) in (PREVIOUS_CATALOG_SHA,NEW_MANIFEST_SHA),'E_PIN','exact original or reviewed additive public candidate manifest required')
-        o.need([r for r in d['rows'] if r['coordinate']!=NEW_COORD]==old['rows'],'E_PIN','unchanged original six public library rows required')
-        o.need(sum(r['coordinate']==NEW_COORD for r in d['rows']) in (0,1),'E_PIN','bounded optional library extension')
+        o.need(H(mb) in (PREVIOUS_CATALOG_SHA,NEW_MANIFEST_SHA,FOUNDATION_MANIFEST_SHA),'E_PIN','exact original or reviewed additive public candidate manifest required')
+        o.need([r for r in d['rows'] if r['coordinate'] not in OPTIONAL_COORDS]==old['rows'],'E_PIN','unchanged original six public library rows required')
+        o.need(len([r for r in d['rows'] if r['coordinate'] in OPTIONAL_COORDS]) in (0,1,5),'E_PIN','bounded optional library extension')
         if a.action=='find':
             query=a.query.casefold();o.need(0<len(query)<=128,'E_INPUT','bounded query')
             result={'ok':True,'scope':'verified explicit public source metadata only; no installed catalogue or approval','matches':[r for r in d['rows']if query in ' '.join([r['coordinate'],*r['exports']]).casefold()],'approval_granted':False,'workspace_created':False}

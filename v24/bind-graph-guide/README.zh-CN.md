@@ -4,7 +4,9 @@
 
 ## 从当前项目开始
 
-在[一条命令学习路线](../../LEARN.zh-CN.md)完成 setup 后，从完整仓库根目录运行：
+如果正在使用根 `./bindlang`，按[统一第一课](../../LEARN.zh-CN.md)准备实际 context 后，可直接执行 `./bindlang --context "$CONTEXT" graph ops`、`graph defs` 等同一引导查询；CONTEXT 是你真实保存的项目配置。工具版本见[固定版本入口](../bind-toolsets/README.zh-CN.md)。
+
+以下原 V180 示例路径适用于已成功按[旧 V180 学习路线](../../LEARN-LEGACY.zh-CN.md)建立的原工具。从完整仓库根运行：
 
 ```bash
 LEARN="$HOME/BindLearn180"  # 改为你实际成功的学习目录

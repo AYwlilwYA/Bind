@@ -1,10 +1,42 @@
-# 从根目录学习工具，打开 Bind 图工作台
+# Bind 图工作台：使用你自己的项目
 
-只需要一套实际公开源码学习工具。普通图编辑、只读分支观察与独立流程对照使用同一个经过验证的 Bind 可执行文件；不必为了不同功能重新下载不同历史版本的编译器。
+## 当前统一入口（建议先看）
+
+从[第一课](LEARN.zh-CN.md)完成 setup 和实际接受的第一个程序。仓库根的 `./bindlang` 使用明确 context；旧 V180、当前源码和显式 current-flow 各使用自己的实际工具，不能把旧项目随意切到新工具。详细版本选择见[统一入口](v24/bind-toolsets/README.zh-CN.md)。
+
+在同一终端内，使用你的**实际已接受项目**的 context。若你刚首次接受第一课的 Hello 且尚未修改它，可直接使用：
+
+```bash
+CONTEXT="$DEMO/project.json"
+LOC="$PROJECT/locator.json"
+PIN="$PROJECT/pin.json"
+INFO="$(./bindlang --context "$CONTEXT" tool-info)"
+field() {
+  printf '%s' "$INFO" | python3 -B -c 'import json,sys; x=json.load(sys.stdin); assert x["ok"] and not x["official_install"] and not x["authority_granted"]; print(x[sys.argv[1]])' "$1"
+}
+BIND="$(field bind_executable)"
+STUDIO_ENTRY="$(field source_local_studio)"
+"$BIND" project source-local check --locator "$LOC" --local-pin "$PIN"
+```
+
+如果项目已经有后继修改，LOC、PIN 和 context 必须使用真实项目和已确认的当前新票据；不照搬上述初始路径。若工具信息不返回 source_local_studio，使用该实际原版本的旧工作台教程，不猜路径。新建一个从未存在的会话目录：
+
+```bash
+SESSION="$HOME/BindStudioSession-New"
+python3 -B "$STUDIO_ENTRY" --bind "$BIND" --locator "$LOC"   --local-pin "$PIN" --session-dir "$SESSION" --port 0
+```
+
+复制终端打印的实际本机地址到同一电脑浏览器；结束时 Ctrl+C。默认只读/预览。只有原工具支持所需编辑、且你明确需要编辑真实项目时，另行启动明确允许的会话；独立业务 Gate 仍不变。
+
+如需新流程工具，先按[固定版本注册表](v24/bind-toolsets/README.zh-CN.md)建立自己的 current-flow 学习根，在该根下建新项目并用其实际 context；可使用 tool-info 返回的独立只读 Studio 路径及[流程/WAL 说明](v24/bind-current-flow-merge/README.zh-CN.md)，不要用非相邻提案绕过原审批。新版工作台真实 HTTP/图查询及只读拒绝已验证；实际浏览器渲染仍未独立验证。
+
+## 附：原 V180 实际工作台练习
+
+下列完整旧例适用于已经通过[旧 V180 教程](LEARN-LEGACY.zh-CN.md)的学习根。它仍是原有合法路线，不要求新用户重复 setup 或为特性切换多个工具。
 
 ## 1. 只准备一次
 
-从完整公开仓库按 [第一门程序教程](LEARN.zh-CN.md) 完成新目录 setup（Linux x86-64 或合适的 WSL2，实际 GCC/G++ 14.2 及其原构建依赖）。不要覆盖旧学习目录或自己造安装证明。
+从完整公开仓库按 [旧 V180 程序教程](LEARN-LEGACY.zh-CN.md) 完成新目录 setup（Linux x86-64 或合适的 WSL2，实际 GCC/G++ 14.2 及其原构建依赖）。不要覆盖旧学习目录或自己造安装证明。
 
 进入仓库根目录，设好刚才真实的学习目录：
 
@@ -35,7 +67,7 @@ STUDIO="$REPO/v24/bind-v181-source-local-flow-studio"
 
 ## 2. 普通图工作台：看已有程序
 
-刚入门时按 [第一门程序教程](LEARN.zh-CN.md) 完成新建 hello 和 plan，先阅读原独立规则。**如果还未接受这个练习**，只有确定认可原规则后才执行：
+刚入门时按 [旧 V180 程序教程](LEARN-LEGACY.zh-CN.md) 完成新建 hello 和 plan，先阅读原独立规则。**如果还未接受这个练习**，只有确定认可原规则后才执行：
 
 ```bash
 PROJECT="$(python3 -I -S -B learn.py --directory "$LEARN" accept hello --accept-reviewed-rules)"

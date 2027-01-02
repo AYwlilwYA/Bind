@@ -1,0 +1,32 @@
+use("Bind.Time.Duration@1::parse", "read_ttl")
+use("Bind.Time.Offset@1::parse", "read_timestamp")
+use("Bind.Time.Offset@1::add_duration", "add_ttl")
+use("Bind.Time.Offset@1::format", "format_deadline")
+
+def schedule_error(reason: text) -> Type({"sum":{"Error":"text","Ok":{"record":{"deadline_utc":"text","deadline_seconds":"i64","deadline_nanos":"i64"}}}}):
+    return variant({"sum":{"Error":"text","Ok":{"record":{"deadline_utc":"text","deadline_seconds":"i64","deadline_nanos":"i64"}}}}, "Error", reason)
+
+def schedule(created_at: text, ttl: text) -> Type({"sum":{"Error":"text","Ok":{"record":{"deadline_utc":"text","deadline_seconds":"i64","deadline_nanos":"i64"}}}}):
+    match read_ttl(text=ttl):
+        case Exit("Error", duration_problem):
+            return schedule_error(reason="DurationInvalid")
+        case Exit("Ok", duration):
+            if get(duration, "seconds") < 1:
+                return schedule_error(reason="TTLPolicy")
+            if get(duration, "seconds") > 259200:
+                return schedule_error(reason="TTLPolicy")
+            if get(duration, "seconds") == 259200 and get(duration, "nanos") != 0:
+                return schedule_error(reason="TTLPolicy")
+            match read_timestamp(text=created_at):
+                case Exit("Error", timestamp_problem):
+                    return schedule_error(reason="TimestampInvalid")
+                case Exit("Ok", stamp):
+                    match add_ttl(duration=duration, instant=get(stamp, "instant")):
+                        case Exit("Error", deadline_problem):
+                            return schedule_error(reason="DeadlineRange")
+                        case Exit("Ok", instant):
+                            match format_deadline(instant=instant, offset_minutes=0):
+                                case Exit("Error", format_problem):
+                                    return schedule_error(reason="UTCFormat")
+                                case Exit("Ok", utc):
+                                    return variant({"sum":{"Error":"text","Ok":{"record":{"deadline_utc":"text","deadline_seconds":"i64","deadline_nanos":"i64"}}}}, "Ok", {"deadline_utc":utc,"deadline_seconds":get(instant,"seconds"),"deadline_nanos":get(instant,"nanos")})

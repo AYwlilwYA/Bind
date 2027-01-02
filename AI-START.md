@@ -2,11 +2,11 @@
 
 **已有程序先用[图编辑快捷引导](v24/bind-graph-guide/README.zh-CN.md)（[简短机器路线](v24/bind-graph-guide/AI-QUICK.json)），只读查询实际操作、节点与调用端口，不猜 JSON 模板或权限。**
 
-**统一的源码本机工具：** [一套CLI支持当前签名、分支、库接收](v24/bind-v178-unified-source-local/README.zh-CN.md)。合并候选完整实际回归，真实公开Git重投影和219项实际操作复验已通过；[当前累计 V180 一命令学习入口](LEARN.zh-CN.md)已从真实 Git 九阶段、517文件、43次操作实际验证；使用 tool-info 读取工具绝对路径。
+**统一的普通开发入口：** 从公开仓库根使用 [`./bindlang`](README.md#第一次使用)。先使用自己实际可用的学习目录，生成明确的 context；已有程序必须使用原工具、真实 locator 及当前已确认的 Pin。不读取当前目录猜工作区，不自动切换版本或迁移图。
 
-[可选 bindlang 统一入口](v24/bind-unified-cli-wrapper-research/README.zh-CN.md)减少路径配置，底层仍是同一个真实工具、独立规则与当前 Pin。
-
-[受影响定义查询研究](v24/bind-affected-definitions-research/README.zh-CN.md)在独立 V180 源码候选一次获取稳定调用闭包，作为定位规划，不跳过完整Gate；当前默认学习工具未集成该候选。
+- [图优先统一命令和真实示例](v24/bind-current-wrapper/README.zh-CN.md)：plan/start、run、graph、preview/commit 全部经过原工具。
+- [当前公开图开发工具](v24/bind-current-learning/README.zh-CN.md)：真实 521 源码学习入口支持受影响定义查询；只读调用闭包不裁剪原完整 Gate。原 V180 工具仍独立支持旧工程，affected 可能返回 E_SCOPE。
+- [统一版本选择](v24/bind-toolsets/README.zh-CN.md)：默认 current，新的 current-flow 源码工具使用同一根入口但须明确选择自己真实的新学习根；已有旧项目按原 context 使用。联合图关系、非相邻提案及非空 WAL 只读工作台的具体范围见[源码合并说明](v24/bind-current-flow-merge/README.zh-CN.md)。不把可选源码认作正式安装。
 
 **Bind 是图语言，不是文件语言。** 程序本体是已接受的带版本对象图；函数、节点和端口拥有稳定身份。可读文字是新建程序的草案或查看图的投影。已有工程不要用 `sed` 修改导出文字、重写整张 JSON 或直接修改 SQLite。只提取任务相关的节点、定义、端口和调用关系。
 
@@ -14,12 +14,25 @@
 
 - Bash 内建 `bind` 与本工具重名。所有命令使用实际可执行文件的绝对路径 `"$BIND"`。先执行 `export PYTHONDONTWRITEBYTECODE=1`，避免在工具目录生成临时 Python 缓存。当前正式 V169 和公开本机学习路线的实际 plan 已返回真实 CLI 绝对路径开头的 start_command，无需手工替换。历史回执若仍以裸 `bind` 开头，只换首词为真实路径，其余审核参数保持原样；不要 `eval`。
 - 持有正式 Linux x86-64 工具包：先按[当前工具说明](CURRENT-TOOLS.md)核验真实包，运行 `"$BIND" project doctor` 和 `"$BIND" project guide --topic graph --limit 4`。以真实版本、能力和 Pin 为准。
-- 只有公开 GitHub 源码：先按[统一学习入口](LEARN.zh-CN.md)准备一次真实工具；用 tool-info 核对绝对路径。图形模式见[同一工具的工作台](STUDIO.zh-CN.md)。本机认证核心不是正式安装，不能替换已有正式工程的权限。
+- 只有公开 GitHub 源码：按[首个程序教程](LEARN.zh-CN.md)准备工具；根 `./bindlang --context CONTEXT tool-info` 核对实际 CLI。图形模式见[同一工具的工作台](STUDIO.zh-CN.md)。本机认证核心不是正式安装，不能替换已有正式工程的权限。
 - 已有工程：先取得其真实当前 Pin、workspace 或 locator，不另建工程冒充修改。只有新项目才使用 plan/start。 如果你只有导出的纯对象图、还没有已接受工作区，可以使用[已有图的本机起盘路线](v24/bind-v172-multifile-typed-locals/OWN-GRAPH.zh-CN.md)，独立规则需要你自己确认。
 
 ## 2. 已有程序：查局部图，提出小修改
 
 日常路线是 **查能力和当前 Pin → 查目标 DefID/NodeID/PortID → 选择原语 → 预览 → 独立规则与提交 → 使用新 Pin**。
+
+公开本机已有程序，先保持项目原工具和明确的 locator/Pin。例如从仓库根调用，`CONTEXT` 是你实际保存的配置：
+
+```bash
+./bindlang --context "$CONTEXT" graph ops
+./bindlang --context "$CONTEXT" graph defs
+./bindlang --context "$CONTEXT" graph ports 'ACTUAL_DEF_ID'
+./bindlang --context "$CONTEXT" graph refs 'ACTUAL_DEF_ID'
+# 支持 affected 的实际工具可直接查跨调用闭包：
+./bindlang --context "$CONTEXT" graph affected --definition-id 'ACTUAL_DEF_ID'
+```
+
+替换 ACTUAL_DEF_ID 为真实查询所得，不猜名字或节点编号。若 E_SCOPE，按实际工具能力继续，不自动改工具身份。
 
 正式工作区，先查能力（路径均来自实际项目）：
 

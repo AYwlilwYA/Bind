@@ -1,0 +1,228 @@
+--- bind
++++ bind
+@@ -630,9 +630,201 @@
+ import typed_signature
+ import typed_signature_delete
+ 
+-def parser():
++class _UnselectedArgumentBuilder:
++    """Discard only construction of unrelated argparse records.
++
++    Every original register function, import, and input/component precheck still
++    runs. No source, policy, engine, Gate, or compiler behavior is cached. A
++    new registration API that is not one of these construction-only methods
++    fails rather than silently claiming equivalent behavior.
++    """
++    def add_parser(self,*a,**kw):return self
++    def add_argument(self,*a,**kw):return self
++    def add_subparsers(self,*a,**kw):return self
++    def add_mutually_exclusive_group(self,*a,**kw):return self
++    def set_defaults(self,*a,**kw):return None
++
++class _OneCommandArgumentBuilder:
++    def __init__(self,real,selected):
++        self.real=real;self.selected=selected
++        self.discard=_UnselectedArgumentBuilder()
++    def add_parser(self,name,*a,**kw):
++        if name==self.selected:return self.real.add_parser(name,*a,**kw)
++        return self.discard
++
++# Exact parser-only equivalence reviewed on this existing registration source
++# set and CPython argparse implementation. A changed/missing module or runtime
++# opts back into the full original parser; it never admits a changed engine.
++_LARGE_NATIVE_REGISTRATION_INPUTS={
++    'root/bind-object-model-unify/experiments/object_view.py':'9f1cbc7d029493edec53f93208052bc21d947b7399b9a1d794f3eea8f8881b4c',
++    'here/annotation_store.py':'a6056b2fbc7c51a4c6dab2226443d626b1b34c1cf69e10cad96c1bd96e16591a',
++    'here/approved_catalog_view.py':'2cb364f6c8ce4f11c8dba90e3bbaeefe1693db697e3988d99525fff424003688',
++    'here/approved_input_view.py':'33ed7b630d76d53884aacc603a2804283d20cc77e419415d411a5b1974567b99',
++    'here/approved_input_witness.py':'15721a34469efa12f4c7f0631d0ed3d2dd83284bd52216869fb66f7377bec229',
++    'here/approved_symbolic_coverage.py':'d0e3a16beeadbe1ea840cb30307bd428f049ee01a0f769a96356274c8b232a30',
++    'here/approved_threshold_repair.py':'824f7456b4f1ad9dc804a409ce538422755adf95d77e244e1e31aade88f81bc8',
++    'here/atomic_serial_prediction.py':'0ead802de318f7dc6520c266f03433edc50c252f4520f40da37d55b7a36185f2',
++    'here/branch_witness_view.py':'2780c4f5dda3b4037c554ddf273e8b70af4f02b8bddf00260a6d2d7bd48a3d47',
++    'here/c_byte_transform_cli.py':'6845334cfa242c9b239efe3b4d951bb46e5bd11cfe1efd7911b4b4c080b88259',
++    'here/c_declaration_cli.py':'1a4b4c3330d419a0ef599744c639ffbe75ad1dd672708d136e770b3526fd808f',
++    'here/c_library_cli.py':'84a98d181736f54d3e43f2036385536bd620412d569b34d223a1dc2c53011ff4',
++    'here/compact_context_index.py':'2b29a980b97b1f1a58dfa596b9e6b647c7c4273565230d81300385293e78f8c0',
++    'here/copy_provenance_index.py':'b12d79878eba57882fedccdc4cda01239b3dcbdcfe543983f1868ada8dfcae98',
++    'here/cross_copy_provenance_index.py':'b7be71a1d6abc289e0913b2d16543498161853b3a06c0b07cc50899c8e66fdbd',
++    'here/definition_lifecycle_index.py':'6e996418b97e0fbdcd08f3b6a097d17af03bbbadbaf021d86afecb6335a51f50',
++    'here/direct_translation_candidate.py':'1378c7c0149a4f1781533c9b468ab185611653cff2f4728b3a9b7745dd8dc769',
++    'here/durable_claim.py':'2e9e6d4df611a20adeaf495f705a903bc02966e233a61a99dcb4004e571ee7c2',
++    'here/durable_worker.py':'712c91fcec994486a1c2614f518e192d6567c39a9f4c10d07b6544bd439f6015',
++    'here/finite_exploration.py':'be82367a557fab14217a2be42067fe51c21b8d5fbbf3acd34c235a38cfe64cb5',
++    'here/fixed_int_trace_witness.py':'803c4ff6b069bce3cafafea65d1d50f8d65b46dc669f0c8ffbff9de3f62ab44c',
++    'here/flow_evidence.py':'e23c99fcbc955b58de97416bb69a7d2c184413d67d505975134fff533d2aa98f',
++    'here/goal_diff.py':'dde50c7e07097e803d1dfe685a5640ddf2a6f9323a67333cda0300e3826038b8',
++    'here/goal_operations.py':'17bf7098b3504f611f754d6961a6db9c2f36f1469486f8929b80fefaf16c9225',
++    'here/graph_index_v34.py':'ddf905bba318af14411ea26bc084e80cb69d548159c3140d94098ff2bdf1b53b',
++    'here/graph_move_history_index.py':'23a9051b128002103dae6a7038eb25bbd6050638ca1af43eab67ad4441189fa8',
++    'here/java_library_cli.py':'c918a3230086d96d4254b0adeb2955030124f4378ee33de8c28d46028551d376',
++    'here/js_target_cli.py':'e9c4d54c1238571e0df0f77a2b4ba47ffe7a4c87882a47133ae963e14698fb77',
++    'here/language_translation.py':'09f562d503bc0d416aa842038c1bc761f156673a965961e5a951ab2f00901107',
++    'here/large_native_cli.py':'12afc8a3fa750265ae484e31af9cdb4660ed001b46eb8ac9ebcdc7d65fe9d695',
++    'here/large_workspace_native.py':'1c1f51df0b4891965373b5232bdcfd6a77248e9a46093bf2c118c35acb6c2533',
++    'here/legacy_schema1_cli.py':'da812ef731cf3039554dae540686a5cd8c02bd1a28ba757e8fa054367f0622ab',
++    'here/multi_entry_history_index.py':'1b7a4e5ec46dac1f9be7d7b856623b67c62dfc153b6532ff17521d9f26cdc4ac',
++    'here/node_definition.py':'8e881a8f8228680ba8adae30312c09d4eda4c0e601176780a2e95115a2d70651',
++    'here/node_extract.py':'6a55a4dc4dbab4dd6e2f4050fb32b0fc82de69a7cf11979fe942eaa24e31fdee',
++    'here/node_fork.py':'ad18e72250db1bd352504548b3348a01002b78180598f13e6363928f9f308c60',
++    'here/node_goal_repair.py':'c19b5458959092330a366e45c49a3b4fba0c2866936cdb59e5e1660987d98983',
++    'here/normalize_translation_candidate.py':'b3f3f75e4a2f5e8dbadacc9f0335735098c647c2abf20fc6efaa1ed014c28dd9',
++    'here/observed_alignment.py':'2281e48a98bb41386515ca44c2decb76f11946c89b603242f33a7d08b8969661',
++    'here/observed_workbench.py':'64d3d0746dbf649d4f7dd60f3fc2c2118d27d35d732272c2f406d205cc0c2f88',
++    'here/owner_impact_index.py':'8670f14eeaec86ea418ea568c8964366e65ae65893ba30046b677515eb0c94f9',
++    'here/package_distribution.py':'46fbe58bc828d53ace5ca1ef15375d66f49d8d3b79bce35c5dec078a2739f8d1',
++    'here/package_resolution.py':'38781a7ec112a9452c6c0af4eea642f323f4765f9c9a474f776efb865be62b4c',
++    'here/package_source_receive.py':'cb9d5a5ac4b75405cfb42decdcc6ae8e928b94a7ba15cee77bbdceb02636eee9',
++    'here/project_context_pack.py':'092bb21e9bc1897beec524131afd6d8764f2c9960652b067bc6e77150ee7a87b',
++    'here/project_file_recipe.py':'dcdafc5c1ae9a373834b798689d872d89a7a70bdc75fbdca3fc08c774af39956',
++    'here/project_file_text.py':'8080f486c36ff1b01b009b2b00f3751ba597def39bb0cb88081200c5b8ce2b01',
++    'here/project_inspect.py':'f6b4d816b9799aebd683f238f9104eee769a4632c64c8b4c3fa465aadf57c10f',
++    'here/project_library_workflow.py':'233113e59fa9c7728cbc74f10b325847aec1e76d614bb8d572cf574738dd3db2',
++    'here/project_onboarding.py':'408c3705c53daf6f47d16d16cec01ff7b3eb193c2941b7b5f7674b11ea3283c5',
++    'here/project_quickstart.py':'29c5db2ffaaa1538bf15da491fa33ec61356fa0d481354f42110ebda2d1041ea',
++    'here/repair_operations.py':'b07ba49724c37be5a8468d8745aca89cbcad729814611cf5d3698a49c02ddc02',
++    'here/rule_coverage_gap.py':'4eaffe2790db362dee0ad9736d5c19450c908e9687f63bafee4b134041b1b625',
++    'here/signature_draft.py':'563d106664d1573e8912a1bc83aeb4d6e915cc1c6d33c699ffcac7d16ed13fab',
++    'here/source_local_text.py':'294cfacaf1fec8a712c5c4045fa11ab24769539bb64ee7e6d7d6868977e5702e',
++    'here/source_local_text_edit.py':'8daa440172cd5a45b07802ce029d48740b2b847efe0d9b3fa2c3ba9d2054fc60',
++    'here/source_local_workspace.py':'d390130cd214258584bf94099534085c99f7563550a29e6b60e9ee0333db5b1e',
++    'here/standard_affected_goal_review.py':'3493cf1217130fe0052ab1a77d3c982e4fb4545de21d6d680a120e1acd7ad0f1',
++    'here/standard_atomic_goal_workflow.py':'659ccb6e4f01f2bd80131c02836674b8d241f870dad7d685cef367cecf7e5b0d',
++    'here/standard_branch_coverage.py':'83ce93d960444efdfddd0d6814804ced6af21c3b9a6cdb2c2586d5530fc1698a',
++    'here/standard_checked_generic_concrete.py':'da14d09ab510fd984f4a7c8f39ca368360e4c8d79aa8e25918dc38e65ed0c913',
++    'here/standard_connection_goal_context.py':'73a07ec24e5a2861f2f81fe56114219ddd7a9bb07e47b0f6fdcd111507e9f634',
++    'here/standard_connection_goal_repair.py':'c613b5603fe00da07c49315a844069a0992b008d2593bbce8c1001310d68a88f',
++    'here/standard_context_adapter.py':'1ac65d5fd71ce9ebc92b7d3b86b12c2d9c667d089b9a2dfbdee5c3d97dd99143',
++    'here/standard_entry.py':'a272cc48031e108ad593398454a1f553472d2703a3c74d8755f18949d330598d',
++    'here/standard_fixed_int_goal_review.py':'aa4e89f7be098cb2e387f152170211548bbf840c91d6d069e8bf03c38400a0ee',
++    'here/standard_goal_diagnose.py':'45780999faf6d8039f7ad1d9ac39bd822db0e2d18c7382f352d752aabd431fa8',
++    'here/standard_goal_revision_review.py':'20e0050673d90f98abe5e539240993c066e1ccd7216a6e9f5048b4a90e63f3ed',
++    'here/standard_goal_wizard.py':'bdff05a66e15c495831b91d6e46896979a81affb7a1d03a19b84e5776c09033d',
++    'here/standard_goal_workflow.py':'07c365c179799afc969834e2c8f370245214ba9f5afd5cbd7f4cb8fd95cfb087',
++    'here/standard_graph_order_goal_repair.py':'6b3377100b1dd14d11204f7294a51c7a5c73e1913095135bff63092802ff891d',
++    'here/standard_language_translation.py':'8dfd3040c8d3cc71375fba687ade8917bdc1be9492e2e9924eee23801a163112',
++    'here/standard_link_boundary_workflow.py':'d87ae6d96d30d0411c242c9a40f407371a80f10a185d1e33ae8dfdf705163a32',
++    'here/standard_local_closed_capture_repair.py':'99480987712eead6304e14e5480933cdbc42fcbf3d7b569765fc6a5e5b8ba431',
++    'here/standard_local_closed_catalog_coverage.py':'d78b42a65d4da1bc9783b75e521fa1df419a9e91fb6b2756538f17783151337a',
++    'here/standard_local_closed_observed_flow.py':'c0b0947fa03d39b7f5bd4c906dffa8a6e2ffeae12960a5b7c5311e3f2a19a9bd',
++    'here/standard_local_closed_revision_flow.py':'79e1853955bb614c61809e9b35a8d141503e86a637ff256759969e45e3217244',
++    'here/standard_lock_metadata.py':'175c44a50801d2f366db527d421df789dbb0e15fb283aee6756758556fc3a546',
++    'here/standard_locked_auto_dual_guard.py':'5b3ad08c46f2ee49402b07171ccb66deb99fa2820539eb33a9911a0d2db189f4',
++    'here/standard_locked_branch_goal_review.py':'4a3510d7cf4af3071df2fa6acea738a2ff201b3835d1ada9010617622e7e837a',
++    'here/standard_locked_catalog_classification.py':'3a545a693161c17829697d8c26a3ac3493aa4390759da48b93b6b68a7cb087ac',
++    'here/standard_locked_current_guard_repair.py':'868e82a730af783dbfac5bdc41b8ea9c0acd51661ced44c7955157552bee5c86',
++    'here/standard_locked_dual_guard_alignment.py':'c90aa24ed5b062520695dfe4a66bd8d13ad03d34cfdfd97d5f238b9f4d8df887',
++    'here/standard_locked_dual_guard_repair.py':'7ec854679568907c294033d8cff1f51a2e7791db59116bfaa0e8104463c2bf76',
++    'here/standard_locked_local_branch_witness.py':'439a4cd4400a7112d47f48ba5b005812bce43a9b12c150850589ab61bd569265',
++    'here/standard_locked_local_guard_repair.py':'a3a8fb38e3a797a3409f0d2496c2f2f79330ad62be4aff702ff92207084dc2f2',
++    'here/standard_locked_observed_connection_repair.py':'bf7d130098459227f4a18d1f10821a64c57ad41f801ec8816838791d9c6d30b8',
++    'here/standard_locked_paired_connection_diagnosis.py':'d1df1317d6482e45f55d646b458ab9db83c482ce16056ba1cf4bf06bb03b43f2',
++    'here/standard_locked_rule_coverage_gap.py':'aed839ccf81b9d2cca722c44666caefa4380378e8d4fcdac22cb9f121105ea62',
++    'here/standard_locked_structured_rule_witness.py':'438ae320112b2a3033e5bd479c58e4ae5195f025889f75f7e69408fe7a86e1f9',
++    'here/standard_locked_typed_goal_review.py':'02fd15bcc091e115b2888bdc410bcffa4d2cbd1a515744998b25ef801fe03213',
++    'here/standard_locked_workflow_goal_repair.py':'8a0058ea143b7796d678d22adaeba2dc19c49e79ea37d2665e494aff97ed6f1a',
++    'here/standard_locked_workflow_goal_review.py':'c6590afa6c7583a3def512d275bfb0678347e1573c32109731365a76d8e42e12',
++    'here/standard_multi_connection_goal_repair.py':'c11b86774b897224c5b312ea3d22601bcee08a359f98e323aba1a83e1f6ea03a',
++    'here/standard_multi_data_distinguishing_witness.py':'8e2f2498d43c7af48fda32d496ca677847a5f8662afd0aaad23ce9b7cba1ff66',
++    'here/standard_multi_data_generic_catalog.py':'feaf3740ea006b12d981c543be630ec91a9b7ae248e4c73018c1fe0a3e84ccd2',
++    'here/standard_multi_data_generic_witness.py':'dbbf155ad51408ea4bfdba6dbcafce1e07317c3b0d79adb7d9f2307d50b49b78',
++    'here/standard_multi_data_prefix_coverage.py':'b3dc882c042ac92938dfab8907ee7aee2838fedbca6dbf667ec128cce139461d',
++    'here/standard_multi_data_root_flow.py':'cf15a654fe029ec342b4e89787e327fa9c09fab01d763589a1808068e6ee717d',
++    'here/standard_multi_data_workflow_goal_alignment.py':'95055d2143919bd7486995755975e849ff50bba42b8f137e45edb0ede37d8a21',
++    'here/standard_multi_data_workflow_goal_repair.py':'f715787a1c962e7404cf6b8b98dc994dc11d5b67e5e2946cd5d884d857678585',
++    'here/standard_multi_goal_workbench.py':'42a8a95a5e159598a4b9d27784bb782d0bde077fd3e56cf9bb0e75a76a4869ea',
++    'here/standard_multi_goal_workflow.py':'81ef32d34ea48bed1de16e8e3c1f7196f85888d684d25a4c25653d0a6ab6a026',
++    'here/standard_multi_threshold_goal_repair.py':'09a666b6e5e9671408df72adcb1dd365c420ee027d08f17a4bace16eebcfa4a3',
++    'here/standard_nested_fixed_goal_review.py':'be074641296e1eb02e7c15e44bd2de7fd22e262918505cee52b2768d8cf96838',
++    'here/standard_ordinary_connection_goal_repair.py':'80d90e132180055274a4d1d5848c30e7985d4602406fc55da6120a6f5785add8',
++    'here/standard_ordinary_goal_scope.py':'7bd3fd6a95f71eeef5f737cf5a98b46693ccbe29b32962a9e2d245c07f2bac97',
++    'here/standard_role_goal_workflow.py':'fdbb7d83d2ed0aa9291503f62e950eb3a15461f72acb5e9d69c977b70ab8366f',
++    'here/standard_root_goal_impact.py':'27528c596f980a4053ebe7ad7a0af3fb94dbeee9193c7e027b681628f7637c64',
++    'here/standard_scope_view.py':'7d84f0f45e4db711d9c52ae2ba467dc8da93eb3c6119d3cc289681cf026898b5',
++    'here/standard_special_metadata.py':'30fb1b5c76a7b1f98f0f98cbc1b31da499ae5b06d10596567f22b7e17161a868',
++    'here/standard_structured_root_goal_repair.py':'5a6adc4d821e2b0dea56c053801288ce782dd5abf05eab1facd6c4268af3fd45',
++    'here/standard_virtual_counterexample.py':'641ab12eb524ba3943b9a92bfd504fd92a76573e16d7b54e2d9e91477e578f3f',
++    'here/statement_history_index.py':'b58c8b99535a66576a359b48662527e59fd35ef7d503882db5a3d1a525b82a50',
++    'here/static_signature_index.py':'dfce6d62351a4f4724a509eec1c2edacc81b9bbc8cab8e876fed1f7960d5208a',
++    'here/structural_goal_repair.py':'968247b9657b649d816fdb9ebe9821f69b89deadb517680d1c7ba4c43062cf93',
++    'here/test_cli.py':'66502bb74cd8af0eb0a314092bc770c5f49f00da0f566fbe37d6f8e4166610af',
++    'here/text_projection_cli.py':'fbbd0d915322065cbedc52dbe7f7e66f62d1de0b4975f75fe0e0bbc85f81442f',
++    'here/typed_case_witness.py':'56add74964003554977a33a7961b039a8aa8366c7ba2aa25656f25fcf0ae4d88',
++    'here/typed_control_view.py':'a2c5377674f321683b261e353e9e21b1fd8808c0b791b7ab36e32f7c4576e702',
++    'here/typed_control_witness.py':'13ead50a33a2c0d8e170f4381e0491d3bc0f6d5ede613853efe13a3c3c2817f0',
++    'here/typed_goal_alignment.py':'1c39da80d18a2b97ac2d8f2a697e740cc45ad3cfd69d43045dc030874434ae50',
++    'here/typed_goal_diagram.py':'4e97b524ba0d4dd0c95a980e83105bc1cab6ddd1a73537b50d70ec339388846b',
++    'here/typed_goal_profile.py':'66a6f386066e0cb313325bffaee5bbae642d5ef73735218bba3ab1e501b80853',
++    'here/typed_index_adapter.py':'8bd01e49c4246b0934d928e116d08bd0058eb2354d6379adf3650494138e14f5',
++    'here/typed_match_evidence.py':'efe46f33bb1e429c1f21d1aff7bcbf5ab34215695b874b8d3b9cabd3765ad286',
++    'here/typed_match_observer.py':'b9b09a4bdc2a0a1213ebadd7417b2d57440a8c482fd8d0c2e55d4af52c4d9be6',
++    'here/typed_node_goal_repair.py':'54736f975b5a6b1bddf3dda88bf47f57d8c20907296979c90cfad543a9464c37',
++    'here/typed_pattern_view.py':'51ad665cfa661556a36dedfb1ec94eab71eddc06efd2e50f81b581626cc12026',
++    'here/typed_pattern_workbench.py':'edb446af477ed6b6b2fdb5a0f73fbc741ff4c35bf15f9e704db5305151e8287c',
++    'here/typed_signature.py':'e0b0b1c38925369d9109f3b95df3dcbaff0c7fb5c52d8f1c06f57ddf20134904',
++    'here/typed_signature_delete.py':'4de57869fed9e76e0e35a2168688f327df0960f0694311fb25e6e710aa6d51f9',
++    'here/typed_symbolic_view.py':'afe43c303f42c792f3c096297e3d115ac25edae6823e803b7f76244de1cd5dba',
++    'here/typed_symbolic_witness.py':'cbd8504484c86051b20a6540a0172f66377fc75591ae3f307d8a6d6e524915f3',
++    'here/typescript_sdk_cli.py':'d0fa4bb9976c726e587b49c170cdc2d0cabdc2b83b317b3961055894a6cd758a',
++    'here/workspace_native.py':'2818abafab84631dd7044e7ec5a0e347b83d412a572029d708f062961667b34a',
++}
++_LARGE_NATIVE_ARGPARSE_SHA='7cc582dcb3b76e2c957f78a3f74e9809d6c311d6aab7bcaa2c9954d0cbff5f30'
++def _large_native_registration_guard():
++    if sys.implementation.name!='cpython' or sys.version_info[:3]!=(3,12,16):return False
++    try:
++        if rawsha(Path(argparse.__file__))!=_LARGE_NATIVE_ARGPARSE_SHA:return False
++        for rel,digest in _LARGE_NATIVE_REGISTRATION_INPUTS.items():
++            place,name=rel.split('/',1);base=HERE if place=='here' else ROOT
++            f=base/name
++            if not f.is_file() or f.resolve()!=f or rawsha(f)!=digest:return False
++        return True
++    except (OSError,ValueError,TypeError):return False
++
++def _large_native_parser_selection(argv):
++    # Preserve full root and command help, unknown commands, and all other
++    # routes. Do not silently alter malformed-command diagnostic semantics.
++    return ('compile-large' if argv and argv[0]=='compile-large'
++            and not any(v in ('-h','--help','--help-full') for v in argv[1:])
++            else None)
++
++def _parse_with_full_fallback(main_parser,argv,selected):
++    try:return main_parser,main_parser.parse_args(argv)
++    except Error:
++        if selected is None:raise
++        full=parser()
++        return full,full.parse_args(argv)
++
++def parser(selected=None):
+     p=Parser(description=__doc__)
+     subs=p.add_subparsers(dest='command',required=True)
++    if selected is not None:
++        need(selected=='compile-large','E_INPUT','only exact compile-large parser selection')
++        subs=_OneCommandArgumentBuilder(subs,selected)
+     legacy_schema1_cli.register(subs)
+     import test_cli
+     test_cli.register(subs)
+@@ -1769,11 +1961,20 @@
+     return {'ok':True,'program':program,'query':result}
+ 
+ def main():
+-    main_parser=parser()
++    selected_parser=_large_native_parser_selection(sys.argv[1:])
++    if selected_parser and not _large_native_registration_guard():selected_parser=None
++    if selected_parser:
++        try:main_parser=parser(selected_parser)
++        except Exception:
++            # The full original path reports any true registration/precheck
++            # exception. Unknown builder methods do not turn into a success.
++            selected_parser=None
++            main_parser=parser()
++    else:main_parser=parser()
+     need(rawsha(HERE/'cli_receipt_help.py')=='fdd35cce5c14b5ce37cf274376377d476bad7a6a9af7b9d66a87f9b5888e03b9','E_ENGINE','exact public receipt/help adapter differs')
+     import cli_receipt_help
+     if cli_receipt_help.show_help(main_parser,sys.argv[1:]):raise SystemExit(0)
+-    args=main_parser.parse_args()
++    main_parser,args=_parse_with_full_fallback(main_parser,sys.argv[1:],selected_parser)
+     if (args.command=='text' and getattr(args,'text_command',None) in ('preview','commit')) or (args.command=='project' and args.project_action=='source-local' and args.source_local_action=='text' and args.local_text_action in ('preview','commit')):
+         need(getattr(args,'full_receipt',None)is None or args.receipt=='compact','E_INPUT','--full-receipt requires explicit --receipt compact')
+         if args.receipt=='compact':
