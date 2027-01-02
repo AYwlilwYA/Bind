@@ -1,0 +1,53 @@
+use("Bind.Date@1::parse", "parse_date")
+use("Bind.Date@1::format", "format_date")
+use("Bind.Date@1::add_business_days", "business_date")
+use("Bind.Date@1::difference", "date_difference")
+use("Bind.Date@1::iso_week", "week_date")
+use("Bind.Date@1::add_months", "month_date")
+
+def failed(reason:text) -> Type({"sum":{"Error":"text","Ok":{"record":{"deadline":"text","next_cycle":"text","elapsed":"i64","iso_year":"i64","iso_week":"i64","iso_weekday":"i64"}}}}):
+    return variant({"sum":{"Error":"text","Ok":{"record":{"deadline":"text","next_cycle":"text","elapsed":"i64","iso_year":"i64","iso_week":"i64","iso_weekday":"i64"}}}}, "Error", reason)
+
+def invoice(issued:text, terms:i64, holidays:list[text]) -> Type({"sum":{"Error":"text","Ok":{"record":{"deadline":"text","next_cycle":"text","elapsed":"i64","iso_year":"i64","iso_week":"i64","iso_weekday":"i64"}}}}):
+    if terms < 0 or terms > 60:
+        return failed("terms")
+    if len(holidays) > 16:
+        return failed("holiday_limit")
+    match parse_date(text=issued):
+        case Exit("Error", bad_issued):
+            return failed("issued")
+        case Exit("Ok", origin):
+            dates = literal([])
+            index = 0
+            while index < len(holidays):
+                match parse_date(text=get(holidays, index)):
+                    case Exit("Error", bad_holiday):
+                        return failed("holiday")
+                    case Exit("Ok", holiday):
+                        dates = append(dates, holiday)
+                index = index + 1
+            match business_date(date=origin, days=terms, holidays=dates):
+                case Exit("Error", bad_deadline):
+                    return failed("calendar")
+                case Exit("Ok", due):
+                    match format_date(date=due):
+                        case Exit("Error", bad_due_text):
+                            return failed("calendar")
+                        case Exit("Ok", due_text):
+                            match date_difference(left=due, right=origin):
+                                case Exit("Error", bad_difference):
+                                    return failed("calendar")
+                                case Exit("Ok", elapsed):
+                                    match week_date(date=due):
+                                        case Exit("Error", bad_week):
+                                            return failed("calendar")
+                                        case Exit("Ok", week):
+                                            match month_date(date=origin, months=1, policy=variant({"sum":{"Clamp":"unit","Reject":"unit"}},"Clamp",None)):
+                                                case Exit("Error", bad_cycle):
+                                                    return failed("calendar")
+                                                case Exit("Ok", cycle):
+                                                    match format_date(date=cycle):
+                                                        case Exit("Error", bad_cycle_text):
+                                                            return failed("calendar")
+                                                        case Exit("Ok", cycle_text):
+                                                            return variant({"sum":{"Error":"text","Ok":{"record":{"deadline":"text","next_cycle":"text","elapsed":"i64","iso_year":"i64","iso_week":"i64","iso_weekday":"i64"}}}}, "Ok", {"deadline":due_text,"next_cycle":cycle_text,"elapsed":elapsed,"iso_year":get(week,"year"),"iso_week":get(week,"week"),"iso_weekday":get(week,"weekday")})

@@ -29,6 +29,7 @@ Bind 0.1 的程序主体是已接受的对象图。不同工具包版本和本�
 | 文件处理、C 静态函数和编译内部性能的扩展研究 | [真实跨块 CSV 文件路线](v24/bind-g10-io-edge/FILE-IO-ENTRY-FUTURE.zh-CN.md) · [有限 C 静态叶函数与反向生成](v24/bind-v188-static-typed-leaf/TYPED-LEAF-STATUS.zh-CN.md) · [图转换局部索引](v24/bind-direct-wire-index-research/README.zh-CN.md)；不是默认工具集成 |
 | V186 整合现状 / 十四项目标 | [公开源码及范围](v24/bind-v186-cli-studio-guard-repair/README.zh-CN.md) · [当前目标地图](v24/bind-v186-cli-studio-guard-repair/GOAL-MATRIX.zh-CN.md)，开发机已实际全新安装及复验，最终独立物理复核通过；无公开正式二进制下载，默认学习入口身份不变 |
 | 已有正式工具包，需要查看自己工程支持什么 | 使用实际版本的 "$BIND" project doctor；参见[正式工具入门](v24/START-HERE.zh-CN.md)，再查当前 workspace 和 Pin 的能力 |
+| 公历、ISO 周、节假日、工作日及账单到期 | [普通 Date 库可选源码入口](v24/bind-date-local-library/README.zh-CN.md)：真实 Date@1/UTC@1 双锁与16独立规则、真实521保存运行和独立IR；既有17候选默认及旧锁不改 |
 | JSON通用路径、合并及定点Decimal（新可选源码版本） | [原纯依赖分离](v24/bind-pure-value-dependency-research/README.zh-CN.md)，旧新15导出105独立案例两核心共840真实运行，521/522真实订单19规则与发票18规则；根17候选实际双计划锁一致，仅显式选择，旧锁保留 |
 | 标准依赖锁预检（独立候选） | [稳定 bind-0.1 选项](v24/bind-standard-package-lock-preflight/README.zh-CN.md)，27实际命令14成功13拒绝，旧V19与显式V37边界保持；默认工具未接入 |
 | JSON 校验与定向字段更新 | [真实 Schema + Validate 组合](v24/bind-public-library-current-stage-research/JSON-VALIDATION.zh-CN.md)：521/522各19 Gate、19保存运行与19独立IR一致，此前13候选及当前17兼容均已核验；完整Pointer/MergePatch/Decimal的source-local mixed闭包仍拒绝 |
