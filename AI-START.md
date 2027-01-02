@@ -75,7 +75,7 @@
 
 ## 5. 失败、并发和输出读取
 
-- `E_STALE`：重新确认当前头和局部图，再提案；不用旧指纹/令牌。正式 `project current-pin --output NEW` 仅从实际包含 `workspace.json` 的已明确工作区目录使用。
+- `E_STALE`：停止当前提案，取得实际最近一次成功提交发布的新 Pin，再查当前图、重新提案；不用旧指纹/令牌。正常本机 locator 本身不提供取得新 Pin 的权限：从实际操作者或明确成功回执的 `--next-pin` 文件取得后继票据；若无法确认，不猜、不复制旧 Pin 或重新建工程代替。只有原工具明确返回的只读 recovery locator 才可用于下条恢复流程。正式 `project current-pin --output NEW` 仅从实际包含 `workspace.json` 的已明确正式工作区目录使用。
 - `E_TYPE` / `E_EDIT` / `E_SCOPE`：实际类型或操作范围不支持。查当前能力，不切换身份或绕过门禁。
 - `E_VALIDATOR`：独立规则拒绝，保留旧版本，不自动改规则。
 - `E_OUTPUT`：先阅读实际错误文字。当前正式 V169 的实际 plan 在审核文件已存在时返回明确的 `review output already exists; no overwrite`，并保留原文件。换新的审核文件名，不覆盖或删除旧证据。

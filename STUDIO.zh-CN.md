@@ -111,7 +111,22 @@ python3 -B "$STUDIO/source_local_studio.py" \
 
 ## 4. 同一个工具，独立流程对照
 
-想检查“结果一样，但程序实际先后顺序是否有问题”，按[七模块库存流程练习第 1 节](v24/bind-v180-source-local-flow-reference/README.zh-CN.md)新建 good 与 bad 独立合成图，使用本页同一真实 BIND、ATT、LIB 完成计划及明确原数值规则。无需重复旧版投影，也无需手工拼流程请求。
+想检查“结果一样，但程序实际先后顺序是否有问题”，使用本页第 1 节取得的同一真实 BIND、ATT、LIB。先设置[七模块库存流程练习](v24/bind-v180-source-local-flow-reference/README.zh-CN.md#建立两个独立练习项目)使用的路径变量：
+
+```bash
+ROOT="$LEARN"
+EXAMPLE="$REPO/v24/bind-v180-source-local-flow-reference/examples/warehouse"
+LIBRARY_DIR="$LIB"
+```
+
+按该练习“建立两个独立练习项目”一节新建 good 与 bad，先计划并亲自确认原数值规则；无需再次投影工具，也无需手工拼流程请求。仅当两个练习首次接受成功、且未被后续编辑时，选择 good 的实际初始票据：
+
+```bash
+LOC="$ROOT/Bind-independent-flow-practice/good/project/locator.json"
+PIN="$ROOT/Bind-independent-flow-practice/good/project/pin.json"
+```
+
+观察 bad 时停止前一会话、另选新的会话目录，并将两个路径都换成同目录下 bad/project 的实际 locator.json、pin.json。若任一图已发生后续提交，用该图真正的当前新 Pin。独立流程目标文件在 `$EXAMPLE/independent-flow-intent.json`。
 
 使用要观察的实际本机锁定项目 locator/Pin，在新会话中启动严格只读流程模式：
 

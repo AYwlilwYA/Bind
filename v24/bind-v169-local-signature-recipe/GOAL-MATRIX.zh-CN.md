@@ -170,3 +170,6 @@
 
 - G10/G12：[CSV 新纯依赖库](../bind-csv-pure-local-research/README.zh-CN.md)在不改变旧作用域/Std/旧库/权限的情况下，新增 Bytes.Pure@1、Stream@2、Batch@2明确坐标；真实 V180 本机和 V169 正式各旧Gate5与8次保存运行（256订单）值和步数一致，306 direct actual 命令含176次新旧字节库对照、24对CSV各两核心原/IR，病态长字段四次预算拒绝仍保留。新坐标不是自动迁移或正式自动目录。
 - G09：[checked i64 溢出 intrinsic O2 研究](../bind-checked-i64-overflow-intrinsic-research/README.zh-CN.md)，原与候选实际同源 checked IR、原 ELF/机器栈检查，原宽算 .text517→431B (-16.6%)，50 冻结输入两对象实际100次，原值/状态/燃料/哨兵一致，45正预算原IR对照。未测速度、全1750或其它优化级，未正式集成。
+
+- G09：同一已检查输入的 intrinsic 研究后续实际 O1 .text574→461B、O3 526→437B、Os517→431B；加上原O2，四级各同一50个冻结输入的原与候选共400次native及24次非法载体控制结果一致，不是400个不同输入。O0原通过而候选被未改动的 verifier 拒绝 seto，未配对运行，保留HOLD；未测速或正式集成。
+- G02/G03/G13：外部公开文档走查六项实际节点/操作查询通过；修正学习目录变量、当前 Pin 获取、实际多模块类型/闭合泛型范围以及工作台流程例完整路径，历史投影明确移入附录。所有相对链接与JSON/裸bind命令静态检查通过。

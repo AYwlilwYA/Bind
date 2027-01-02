@@ -6,19 +6,26 @@
 
 ## 1. 准备统一源码与两个独立练习项目
 
-现在从[当前累计 V180 一命令学习入口](../../LEARN.zh-CN.md)准备工具即可，用实际 tool-info 输出的 bind_executable、library_dir、attestation 作为 BIND、LIBRARY_DIR、ATT；同一个学习工具已实际跑通原七模块双库 Gate15、6条独立流程目标。以下独立投影步骤保留用于核验历史源码，不需要重复安装。
-
-使用真实公开 V179 本机源码投影，是之前统一 V178 的直接后继，并已包含原 `relation` 数值关系观察功能。以下例子继续只用一套 BIND：如果你已有真实 V179 投影、此前真正构建过并验证的本机 Core/attestation，使用新公开投影器从固定 Git 对象精确增加本页六个源码文件；尚未包含此功能的旧 `learn.py` 默认入口不能假装已更新。首次需要真实本机构建请遵循现有公开学习流程。
+按[当前累计 V180 一命令学习入口](../../LEARN.zh-CN.md)完成 setup；如果已有真实 V180 学习目录，不要再构建。在完整仓库根目录运行以下命令，或直接沿用[根工作台教程](../../STUDIO.zh-CN.md)已核验的 BIND、ATT、LIB（LIB 即下方 LIBRARY_DIR）。同一学习工具已实际跑通原七模块双库 Gate15、6条独立流程目标。
 
 ```bash
-# REPO：完整公开 Git 克隆；V179：真实精确旧投影；V180：不存在的新目录。
-PUBLISHED_V180_COMMIT=61bbfedbc34303156fb592cf34b28336afa37c0c
-python3 -I -S -B "$REPO/v24/bind-v180-source-local-flow-reference/project-current-source.py" \
-  --checkout "$REPO" --base-projection "$V179" \
-  --overlay-commit "$PUBLISHED_V180_COMMIT" --directory "$V180"
-export BIND="$V180/source/bind-public-cli-release-v169-next/bind"
-export LIBRARY_DIR="$V180/work/libraries"
+REPO="$(pwd -P)"
+LEARN="$HOME/BindLearn180"  # 改为实际成功的学习目录
+INFO="$(python3 -I -S -B learn.py --directory "$LEARN" tool-info)"
+field() {
+  printf '%s' "$INFO" | python3 -B -c 'import json,sys; x=json.load(sys.stdin); assert x["ok"] and not x["official_install"] and not x["authority_granted"]; print(x[sys.argv[1]])' "$1"
+}
+BIND="$(field bind_executable)"
+ATT="$(field attestation)"
+LIBRARY_DIR="$(field library_dir)"
+ROOT="$LEARN"
+EXAMPLE="$REPO/v24/bind-v180-source-local-flow-reference/examples/warehouse"
+test -x "$BIND" && test -f "$ATT" && test -d "$LIBRARY_DIR"
 ```
+
+Bash 内置 bind 不是编译器；失败先检查真实工具信息，不猜路径或继续重建。
+
+### 建立两个独立练习项目
 
 现有独立数值关系观察与本页调用流程比较是两个功能：`relation` 比较独立的输入/结果数值关系，`flow` 比较独立的调用发生、必须或禁止经过、调用先后。两者使用各自独立明确的参考，不能从实现自动生成正确答案。
 
@@ -114,3 +121,17 @@ PY
 - 仅原 LocalProfile 正常锁定 app，原固定依赖关系保持，纯 synchronous checked schema5；app 的原直接调用与到锁定库的边界可见，锁定库内部不是此 app 的目标。
 - 最多 8 个独立案例，每个最多 32 个 occurrence、32 个 relation；同一调用点计数上限 1024，原 checked 目录最多 512 个函数及 25,000 条指令，至多 16,384 个 trace 事件、5,000,000 步预算。实际范围由原模型检查决定；其他路径不被自动视为通过或不可达。
 - 调用次数、同父先后关系不是数据因果或业务值全路径证明。本命令不推导新规则、不批准、不修复、不提交、不授宿主或原生权限。
+
+## 附录：历史 V179 → V180 独立源码投影核验（非当前入门步骤）
+
+使用真实公开 V179 本机源码投影，是之前统一 V178 的直接后继，并已包含原 `relation` 数值关系观察功能。以下例子继续只用一套 BIND：如果你已有真实 V179 投影、此前真正构建过并验证的本机 Core/attestation，使用新公开投影器从固定 Git 对象精确增加本页六个源码文件；尚未包含此功能的旧 `learn.py` 默认入口不能假装已更新。首次需要真实本机构建请遵循上面的统一公开学习流程。
+
+```bash
+# REPO：完整公开 Git 克隆；V179：真实精确旧投影；V180：不存在的新目录。
+PUBLISHED_V180_COMMIT=61bbfedbc34303156fb592cf34b28336afa37c0c
+python3 -I -S -B "$REPO/v24/bind-v180-source-local-flow-reference/project-current-source.py" \
+  --checkout "$REPO" --base-projection "$V179" \
+  --overlay-commit "$PUBLISHED_V180_COMMIT" --directory "$V180"
+export BIND="$V180/source/bind-public-cli-release-v169-next/bind"
+export LIBRARY_DIR="$V180/work/libraries"
+```

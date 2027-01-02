@@ -12,7 +12,7 @@
     "{ACTUAL_LEARNING_DIRECTORY}",
     "tool-info"
   ],
-  "path": "tool-info.bind_executable is the actual absolute BIND. Use actual accepted locator and current Pin, never guessed paths or the Bash builtin.",
+  "path": "Use the actual successful learning directory (LEARN in the first lesson), then tool-info.bind_executable as absolute BIND. LOC/PIN come from the actual current project acceptance receipt or latest successful commit next-pin file. Only a freshly accepted, never edited hello uses LEARN/hello/project/locator.json and LEARN/hello/project/pin.json. Verify with source-local check before query; never guess paths or use the Bash builtin.",
   "query_prefix": [
     "python3",
     "-I",

@@ -4,13 +4,30 @@
 
 ## 从当前项目开始
 
-在[一条命令学习路线](../../LEARN.zh-CN.md)完成 setup 后，使用实际返回的路径：
+在[一条命令学习路线](../../LEARN.zh-CN.md)完成 setup 后，从完整仓库根目录运行：
 
 ```bash
-python3 -I -S -B learn.py --directory "$LEARNING" tool-info
+LEARN="$HOME/BindLearn180"  # 改为你实际成功的学习目录
+INFO="$(python3 -I -S -B learn.py --directory "$LEARN" tool-info)"
+BIND="$(printf '%s' "$INFO" | python3 -B -c 'import json,sys; x=json.load(sys.stdin); assert x["ok"] and not x["official_install"] and not x["authority_granted"]; print(x["bind_executable"])')"
+test -x "$BIND"
 ```
 
-BIND 是上面返回的实际绝对 `bind_executable`（不要用 Bash 同名内建命令）；LOC 是已接受项目的实际 locator.json；PIN 是当前已接受的 pin.json。没有项目时先按第一课建立项目并审查独立规则。不能拿其他项目的 locator/Pin 混用，也不自动迁移正式工程至本机。
+BIND 是工具真正的绝对路径（Bash 同名内建命令不是编译器）。LOC 是已接受项目的实际 locator.json；PIN 是它当前已接受的版本票据。**仅当你刚按第一课接受了 hello，且它还没有后继提交时**，可直接设置这两个实际初始路径：
+
+```bash
+LOC="$LEARN/hello/project/locator.json"
+PIN="$LEARN/hello/project/pin.json"
+```
+
+其他已有项目或已经编辑过的 hello 必须从该项目的实际接受回执取得 locator 与最近一次成功发布的新 Pin，不照搬初始票据。没有项目先按第一课建立并独立审查规则。核验真实项目后再查图：
+
+```bash
+test -f "$LOC" && test -f "$PIN"
+"$BIND" project source-local check --locator "$LOC" --local-pin "$PIN"
+```
+
+这只读检查实际项目与票据是否匹配；失败先看错误，不继续编辑。不能拿其他项目的 locator/Pin 混用，也不自动迁移正式工程至本机。
 
 从仓库根目录调用：
 
