@@ -7,6 +7,34 @@
 
 ## 精确复建
 
+### 推荐：自动生成，不需要自己替换SHA
+
+将 `build-unified-source.py` 与 `verify-unified-source.py` 放在同一目录。
+准备已经核验的 indexed522 源根、原公开 Git 仓库，以及已公开 child
+补丁和源映射。下列命令默认只在内存重建全部524文件，不写入任何树：
+
+```sh
+python3 -B build-unified-source.py \
+  --checkout /absolute/Bind \
+  --indexed-source /absolute/indexed522 \
+  --child-source-map /absolute/SOURCE-MAP.json \
+  --child-patch /absolute/child-kind.patch
+```
+
+它自动向固定 Git 对象读取两件 LLVM 依赖，严格无模糊应用 child
+补丁，并完成19件精确SHA替换；全部旧/新哈希、模式和最终aggregate
+都会核对。已有新524树：加 `--compare-existing /absolute/new524`，
+将逐文件直接比对实际字节与模式。本次实际 dry-run 以独立物化的统一
+524 进行全文件逐字节/模式对照，GO。首次自动运行的模块文件名
+不一致造成导入失败，改为验证固定SHA的同目录 verifier 文件后通过。
+
+确实需要输出时可添加 `--output /absolute/external/new524`；目标
+必须不存在，父目录必须是真实普通外部路径、与输入树互不包含。
+不覆盖，不创建 descriptor，不执行 setup 或授权；无法确定仓库边界
+则拒绝。输出失败保留部分新目录用于诊断，不删除原任何文件。
+**本轮只验证 dry-run 和现有树比对，没有另落一棵新树，输出模式
+尚未做成功物化测试。** 下面保留精确来源与手工复建说明供独立审核。
+
 1. 以 indexed522 原公开源码/索引补丁及其精确93文件源映射生成独立
    522源码（aggregate
    `4631a1163289a439f4855f8c97ad6a5a76ed867024a265d1d3f2a457e49d5bf7`）。
