@@ -2,7 +2,7 @@
 
 程序图是主体。即使每条 if 的真、假都测试过，也可能从未测试过它们的某种组合。Bind 根据当前接受图的已检查 IR 推导路径，在你给的输入范围内搜索一个尚未实际走过的完整分支序列。找到见证后，分别执行原图和独立 IR，核对真实发生的分支、步骤及调用生命周期。它不会根据程序输出反推业务真值，更不会批准自己的输入或修改程序。
 
-**版本边界：** 这是以已公开 V174 精确本机源码投影为基底、拥有普通 source-local CLI 真实入口的增量；不是 V176 正式安装包，不包含其他并行研究分支或 GUI 增量。实际复用此前真正编译验证过的本机核心，97 个构建输入保持原样；没有重建核心或获得正式/宿主/原生权限。
+**版本边界：** 这是以已公开 V174 精确本机源码投影为基底、拥有普通 source-local CLI 真实入口的增量；不是 V176 正式安装包，不包含其他并行研究分支或 GUI 增量。实际复用此前真正编译验证过的本机核心，97 个构建输入保持原样；没有重建核心或获得正式/宿主/原生权限。 已从实际公开提交 `eaa3010c5a048e99808cc727da87e0105c509f4e` 的 Git 对象全新投影，核验 514 个源文件及两份公共库、10 个公开示例文件，实际重新通过 9 次普通 CLI 操作，4 条原独立规则、32 次求解查询及新完整路径的 Source/IR 复验；原图及规则未改。
 
 ## 1. 得到可执行本机入口
 
@@ -11,8 +11,8 @@
 ```bash
 set -eu
 export PYTHONDONTWRITEBYTECODE=1
-# 在包含本页七个源码文件的公开提交上取得准确 SHA。
-PUBLISHED_V176_COMMIT="$(git -C "$REPO" log -1 --format=%H -- v24/bind-v176-source-local-branch/current-v176-source-overlay)"
+# 固定为已实际公开 Git 复验的精确提交。
+PUBLISHED_V176_COMMIT=eaa3010c5a048e99808cc727da87e0105c509f4e
 python3 -I -S -B "$REPO/v24/bind-v176-source-local-branch/projector.py" \
   --checkout "$REPO" --base-projection "$V174" \
   --overlay-commit "$PUBLISHED_V176_COMMIT" --directory "$V176"
