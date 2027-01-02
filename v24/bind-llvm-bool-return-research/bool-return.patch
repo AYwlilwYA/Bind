@@ -1,0 +1,24 @@
+--- a/llvm_lower_signed_i64_schema4.py
++++ b/llvm_lower_signed_i64_schema4.py
+@@ -30,9 +30,13 @@
+ d=depth(entry,set());assert d<=8 and len(seen)==len(fs)
+ for j,f in enumerate(fs):assert set(states_all[j])==set(range(len(f['code'])))
+ # Separate initial signed-i64 scope. No legacy schema fallback, no external calls, no cast/shift/wrap.
+-assert 1<=len(fs[entry]['ports'])<=4 and typename(fs[entry]['returns'])=='i64' and all(typename(x['type'])=='i64' for x in fs[entry]['ports']),'signed DAG root ABI'
++# Independent research scope: only a closed all-bool-return predicate DAG,
++# signed-i64 input carriers, and original typed LT/call/return operations.
++assert all(typename(f['returns'])=='bool' for f in fs),'research closed bool returns only'
++assert all(r['op'] in ('load','int_compare','call','end') for f in fs for r in f['code']),'research predicate operations only'
++assert 1<=len(fs[entry]['ports'])<=4 and typename(fs[entry]['returns'])=='bool' and all(typename(x['type'])=='i64' for x in fs[entry]['ports']),'signed DAG predicate root ABI'
+ for j,f in enumerate(fs):
+- if j!=entry:assert 1<=len(f['ports'])<=3 and typename(f['returns'])=='i64' and all(typename(x['type'])=='i64' for x in f['ports']),'signed DAG callee ABI'
++ if j!=entry:assert 1<=len(f['ports'])<=3 and typename(f['returns'])=='bool' and all(typename(x['type'])=='i64' for x in f['ports']),'signed DAG callee ABI'
+  for pc,r in enumerate(f['code']):
+   op=r['op'];st,loc=states_all[j][pc]
+   assert all(t in ('i64','bool',None) for t in (*st,*loc))
+@@ -148,4 +152,4 @@
+  emit('}')
+ assert len(proof)==sum(len(f['code'])for f in fs)
+ pathlib.Path('input.ll').write_text('\n'.join(L)+'\n')
+-pathlib.Path('lower-proof.json').write_text(json.dumps({'scope':'detached_pure_checked_signed_i64_schema4_call_dag','ir_sha256':expected,'symbol':sym,'entry':entry,'static_max_depth':d,'independent_original_static_stack_bound':bound,'ops':proof},sort_keys=True,separators=(',',':'))+'\n')
++pathlib.Path('lower-proof.json').write_text(json.dumps({'scope':'detached_pure_checked_bool_return_schema4_call_dag_research','ir_sha256':expected,'symbol':sym,'entry':entry,'static_max_depth':d,'independent_original_static_stack_bound':bound,'ops':proof},sort_keys=True,separators=(',',':'))+'\n')
