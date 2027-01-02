@@ -35,6 +35,8 @@
 
 ## 实际功能练习与示例
 
+- [C→Bind 自动选择原适配器](v24/bind-v177-c-auto-selection/README.zh-CN.md)：明确C11 LP64，三条自动/原显式转换产物与来源逐字一致；源码预览，不猜ABI或失败后回退。
+
 - [C 固定数组循环扫描、库存更新与提前退出](v24/bind-v176-c-array-scan/README.zh-CN.md)：真实三文件 AST 双向转换及完整数组状态独立对照；源码预览，不是任意C/指针兼容。
 
 - **[两家独立库如何共用依赖与重新验证源码](v24/bind-package-source-receive-research/README.zh-CN.md)**：明确版本并存、共享库同哈希复用、冲突不覆盖；本机源接收重新检查，不迁移或伪造原证明，真实公开独立投影与实际40次验证均已复验。
